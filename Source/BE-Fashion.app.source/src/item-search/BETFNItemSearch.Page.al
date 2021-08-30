@@ -4,10 +4,11 @@
 /// </summary>
 page 5407520 "BET FN Item Search"
 {
-    // BEDAV USC 17.07.14
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV CLI 17.12.15 OnLookUp-Trigger angepasst
-    // beterna KWE 22.07.2019 - Action5079248() Aufruf angepasst
+    // USC 17.07.2014
+    // USC 15.10.2015 - Anpassungen an neues Farbdatenmodell.
+    // CLI 17.12.2015 - OnLookUp-Trigger angepasst.
+    // KWE 22.07.2019 - Action5079248() Aufruf angepasst.
+    // SKe 30.08.2021 - #15345 refactoring to cronus sales order list.
 
     ApplicationArea = All;
     Caption = 'Item Search';
@@ -197,11 +198,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            SalesOrderSelectionList_LP: Page "BET FN Sales Order Selctn Lt";
+                            SalesOrderList: Page "Sales Order List";
                         begin
-                            SalesOrderSelectionList_LP.LookupMode(true);
-                            if SalesOrderSelectionList_LP.RunModal() = Action::LookupOK then begin
-                                Text := SalesOrderSelectionList_LP.GetSelectionFilter_FN();
+                            SalesOrderList.LookupMode(true);
+                            if SalesOrderList.RunModal() = Action::LookupOK then begin
+                                Text := SalesOrderList.BETFNGetSelectionFilter();
                                 exit(true);
                             end;
                         end;

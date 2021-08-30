@@ -4,6 +4,8 @@
 /// </summary>
 pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
 {
+    // SKe 30.08.2021 - #15345 added BETFNGetSelectionFilter().
+
     layout
     {
         modify("No.")
@@ -156,4 +158,13 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
         ShipDateStyle_G: Text;
         [InDataSet]
         NoAttention_G: Boolean;
+
+    procedure BETFNGetSelectionFilter(): Text
+    var
+        SalesHeader: Record "Sales Header";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(SalesHeader);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSalesHeader_FN(SalesHeader));
+    end;
 }
