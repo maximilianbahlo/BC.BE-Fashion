@@ -233576,7 +233576,7 @@
         </trans-unit>
         <trans-unit id="Page 1257112683 - Control 1424014054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Sales Orders - Overdue field.</source>
-          <target state="translated">Gibt 'Verkaufsaufträge - überfällig' an.</target>
+          <target state="translated">Gibt 'Verkaufsaufträge - Überfällig' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Activities - Control Sales Orders - Overdue - Property ToolTip</note>
         </trans-unit>
@@ -233612,7 +233612,7 @@
         </trans-unit>
         <trans-unit id="Page 1257112683 - Control 144244605 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Whse. Shipments - Overdue field.</source>
-          <target state="translated">Gibt 'Warenausgänge - überfällig' an.</target>
+          <target state="translated">Gibt 'Warenausgänge - Überfällig' an.</target>
           <note from="Developer" annotates="general" priority="2">.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Activities - Control Whse. Shipments - Overdue - Property ToolTip</note>
         </trans-unit>
@@ -303194,7 +303194,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2439447294 - Field 3913895497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3630819116">
           <source>Purchase Orders - Overdue</source>
-          <target state="translated">EK-Bestellungen - Alle</target>
+          <target state="translated">EK-Bestellungen - Überfällig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cue Ext - Field BET FN Purchase Orders Overdue - Property Caption</note>
         </trans-unit>
@@ -309578,7 +309578,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 4205580619 - Field 3280676032 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
           <source>Sales Orders - Overdue</source>
-          <target state="translated">Verkaufsaufträge - überfällig</target>
+          <target state="translated">Verkaufsaufträge - Überfällig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Sales Orders Overdue - Property Caption</note>
         </trans-unit>
@@ -309608,7 +309608,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 4205580619 - Field 1565130485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
           <source>Whse. Shipments - Overdue</source>
-          <target state="translated">Warenausgänge - überfällig</target>
+          <target state="translated">Warenausgänge - Überfällig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Whse Shpt Overdued - Property Caption</note>
         </trans-unit>
