@@ -4,8 +4,9 @@
 /// </summary>
 page 5232578 "BET FN Model Assigned Colours"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
+    // USC 16.10.2015 - Anpassungen an neues Farbdatenmodell.
+    // KWE 26.04.2019 - Code-Isolierung: RGB Value OnAssistEdit() entfernt.
+    // SKe 30.08.2021 - #15219 added picture factbox.
 
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -97,12 +98,16 @@ page 5232578 "BET FN Model Assigned Colours"
             systempart(Control1905767507; Notes)
             {
                 ApplicationArea = All;
-                Visible = false;
             }
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
-                Visible = false;
+            }
+            part(ColoursAssignedPicturePart; "BET FN Colours Assgd Pic Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Item No." = field("Item No."),
+                            "Colour Code" = field("Colour Code");
             }
         }
     }

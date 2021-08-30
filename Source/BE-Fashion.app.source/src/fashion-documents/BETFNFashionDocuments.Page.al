@@ -5,6 +5,8 @@
 page 5138707 "BET FN Fashion Documents"
 {
 
+    // SKe 30.08.2021 - #15219 Bugfix Caption().
+
     ApplicationArea = All;
     UsageCategory = Lists;
     AutoSplitKey = true;
@@ -389,7 +391,7 @@ page 5138707 "BET FN Fashion Documents"
         FashionDocumentMgt_LC.FillFashionDocumentsArray(RecRef_PRR, SourceArray_G, OptionValueCaption_G);
 
         TableNo_G := RecRef_PRR.Number();
-        TableCaption_G := RecRef_PRR.Name();
+        TableCaption_G := RecRef_PRR.Caption();
 
         Rec.SetRange("Source Table", TableNo_G);
         for i := 1 to ArrayLen(SourceArray_G) do begin
