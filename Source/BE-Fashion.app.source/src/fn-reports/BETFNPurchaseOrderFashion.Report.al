@@ -18,7 +18,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
 
