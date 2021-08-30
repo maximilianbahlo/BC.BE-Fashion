@@ -4,6 +4,10 @@
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
+
+    // SKe 30.08.2021 - #14759 Disable cronus availability notification.
+
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
     var
@@ -98,7 +102,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             // [intercompany] Check if action is allowed for linked IC document
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // [cronus-object-functions]  Check item availability.
+            // [cronus-object-functions] Check item availability.
             SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
 
             // [invoiced-qty] Update "Quantity in Invoice" on sales shipment.
@@ -326,6 +330,16 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     begin
         // [cronus-object-functions]
         SalesLineFunctions_LC.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeCheckItemAvailable', '', false, false)]
+    local procedure OnBeforeCheckItemAvailable_FN(var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; var IsHandled: Boolean; CurrentFieldNo: Integer; xSalesLine: Record "Sales Line")
+    var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        // [cronus-object-functions]
+        // BETFNSalesLineFunctions.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
+        BETFNSalesLineFunctions.HideCronusAvailabilityNotification(SalesLine, IsHandled);
     end;
 }
 
