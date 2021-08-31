@@ -3,7 +3,7 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
-codeunit 5079270 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc Storage"
+codeunit 5079273 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc Storage"
 {
     trigger OnRun()
     begin

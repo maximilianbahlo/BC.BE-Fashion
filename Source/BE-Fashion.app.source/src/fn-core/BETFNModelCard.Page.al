@@ -1947,7 +1947,7 @@ page 5138671 "BET FN Model Card"
                     Tooltip = 'Create Calculation';
                     Image = NewDocument;
                     Promoted = true;
-                    Visible = CalcNewVisible_G;
+                    Visible = CalcNewVisible;
 
                     RunObject = Page "BET FN Calculation";
                     RunPageLink = Season = Field("BET FN Season"),

@@ -3,7 +3,7 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
-codeunit 5079271 "BET FN Fashion Doc Upgrade"
+codeunit 5079272 "BET FN Fashion Doc Upgrade"
 {
     Subtype = Upgrade;
 
