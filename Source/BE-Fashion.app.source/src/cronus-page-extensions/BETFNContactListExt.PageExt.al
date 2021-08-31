@@ -37,7 +37,7 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
                 begin
                     // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }

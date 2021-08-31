@@ -102,23 +102,23 @@ codeunit 5407541 "BET FN WS Mgt"
             SetUpdateLocation(NewLocation_PT.Code, WebshopChannel_P);
     end;
 
-    procedure CallUpdateItemFromFashionDocument(NewFashionDocument_PT: Record "BET FN Fashion Document"; OldFashionDocument_PT: Record "BET FN Fashion Document"; WebshopChannel_P: Code[20])
+    procedure CallUpdateItemFromFashionDocument(BETFNFashionDocumentNew: Record "BET FN Fashion Document"; BETFNFashionDocumentOld: Record "BET FN Fashion Document"; WebshopChannel: Code[20])
     var
-        Item_LT: Record Item;
+        Item: Record Item;
     begin
         //BEDAV SF 17.04.15
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
-        case NewFashionDocument_PT."Source Table" of
+        case BETFNFashionDocumentNew."Source Table" of
             Database::Item:
                 begin
-                    Item_LT.Get(NewFashionDocument_PT."Source Field 1");
-                    SetUpdateItem(Item_LT."No.", WebshopChannel_P);
+                    Item.GetBySystemId(BETFNFashionDocumentNew."Source SystemId");
+                    SetUpdateItem(Item."No.", WebshopChannel);
                 end;
 
             Database::"BET FN Colours Assigned":
                 begin
-                    Item_LT.Get(NewFashionDocument_PT."Source Field 1");
-                    SetUpdateItem(Item_LT."No.", WebshopChannel_P);
+                    Item.GetBySystemId(BETFNFashionDocumentNew."Source SystemId");
+                    SetUpdateItem(Item."No.", WebshopChannel);
                 end;
 
         end;

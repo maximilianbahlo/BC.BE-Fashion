@@ -70,10 +70,8 @@ page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
             {
                 ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
-                              "Source Field 1" = FIELD("Item No."),
-                              "Source Field 2" = FIELD("Size Run"),
+                              "Source SystemId" = FIELD(SystemId),
                               "Default Picture" = CONST(true);
-                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control1900383207; Links)
             {

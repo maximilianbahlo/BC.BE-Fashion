@@ -259,7 +259,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 begin
                     // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             action("BET FN Customer Structure List")

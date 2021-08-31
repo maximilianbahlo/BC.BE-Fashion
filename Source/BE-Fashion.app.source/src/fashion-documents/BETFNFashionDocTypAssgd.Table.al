@@ -1,10 +1,9 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 table 5232723 "BET FN Fashion Doc Typ Assgd"
 {
-
     Caption = 'Assigned Attachment Types';
     DrillDownPageID = "BET FN Fashion Doc Typ Assgd";
     LookupPageID = "BET FN Fashion Doc Typ Assgd";
@@ -26,12 +25,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
 
             trigger OnValidate()
             var
-                AttachmentType_LT: Record "BET FN Attachment Type";
+                BETFNAttachmentType: Record "BET FN Attachment Type";
             begin
-                if AttachmentType_LT.Get("Attachment Type") then
-                    Description := AttachmentType_LT.Description
+                if BETFNAttachmentType.Get("Attachment Type") then
+                    Description := BETFNAttachmentType.Description
                 else
-                    Description := '';   // BEDAV USC 17.07.15
+                    Description := '';
             end;
         }
         field(3; Description; Text[50])
@@ -39,9 +38,13 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
+        field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Type';
+        }
         field(5; "Attachment Type Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
             Caption = 'Attachment Type Description';
             Editable = false;
@@ -87,11 +90,6 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Timeout';
             MinValue = 0;
-        }
-        field(4; "Storage Type"; Enum "BET FN Fashion Doc. Storage Type")
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Storage Type';
         }
     }
 

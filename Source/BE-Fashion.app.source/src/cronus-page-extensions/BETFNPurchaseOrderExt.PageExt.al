@@ -398,7 +398,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }

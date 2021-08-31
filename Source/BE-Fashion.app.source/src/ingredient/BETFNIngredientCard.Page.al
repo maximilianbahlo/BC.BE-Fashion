@@ -994,7 +994,7 @@ page 5138672 "BET FN Ingredient Card"
                         begin
                             // [fashion-documents] ...
                             RecordRef_LRR.GetTable(Rec);
-                            FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                            FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                             // ...[fashion-documents]
                         end;
                     }

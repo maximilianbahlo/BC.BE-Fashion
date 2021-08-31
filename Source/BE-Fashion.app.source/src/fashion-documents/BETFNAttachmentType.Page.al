@@ -1,6 +1,7 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// This page lists the fashion attachment types.
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 page 5138705 "BET FN Attachment Type"
 {

@@ -212,7 +212,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }

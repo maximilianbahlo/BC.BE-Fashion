@@ -98,7 +98,7 @@ page 5079342 "BET FN Material Card"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }

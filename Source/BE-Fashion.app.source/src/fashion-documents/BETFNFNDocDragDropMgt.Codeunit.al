@@ -1,6 +1,7 @@
 /// <summary>
 /// Handles the Fashion document file transfer.
 /// 
+/// Modules: [fashion-documents]
 /// </summary>
 codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 {
@@ -17,11 +18,8 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         TempBlob: Codeunit "Temp Blob";
         InStream: InStream;
         OutStream: OutStream;
-        FashionDocumentsArray: array[4, 3] of Text;
-        OptionValueCaption: array[4] of Text;
     begin
-        BETFNFashionDocumentMgt.FillFashionDocumentsArray(RecRef, FashionDocumentsArray, OptionValueCaption);
-        BETFNFashionDocumentMgt.CreateNewFashionDocFromRecRef(RecRef, BETFNFashionDocument);
+        BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
 
         BETFNFashionDocument."File Name" := FileName;
         BETFNFashionDocument."Original File Name" := BETFNFashionDocument."File Name";

@@ -24,7 +24,7 @@ pageextension 5079257 "BET FN Contact Card Ext" extends "Contact Card"
                 begin
                     // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }

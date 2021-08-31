@@ -146,11 +146,9 @@ page 5138691 "BET FN Admeasurement Scale"
             part(Control5079201; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Table" = CONST(5138689),
-                              "Source Field 1" = FIELD("Item No."),
-                              "Source Field 2" = FIELD("Size Run"),
-                              "Default Picture" = CONST(true);
-                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                SubPageLink = "Source Table" = const(5138689),
+                            "Source SystemId" = field(SystemId),
+                            "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
@@ -196,7 +194,7 @@ page 5138691 "BET FN Admeasurement Scale"
                         RecordRef_LRR: RecordRef;
                     begin
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                     end;
                 }
             }

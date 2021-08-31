@@ -92,7 +92,7 @@ table 5138681 "BET FN Material"
         // PDM
         // [fashion-documents] ...
         RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocuments(RecRef_LRR, false);
         // ...[fashion-documents]
 
         //BEDAV FD 01.02.17...

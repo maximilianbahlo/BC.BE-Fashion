@@ -262,7 +262,7 @@ page 5138689 "BET FN Model List"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }
@@ -283,7 +283,7 @@ page 5138689 "BET FN Model List"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }
@@ -1746,7 +1746,7 @@ page 5138689 "BET FN Model List"
     begin
         // [fashion-documents]...
         RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+        if FashionDocumentMgt_LC.HasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
             ExtDocsVisible_G := true;
         end else begin

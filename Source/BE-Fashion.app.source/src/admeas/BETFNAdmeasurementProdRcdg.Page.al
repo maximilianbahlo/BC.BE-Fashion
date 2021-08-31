@@ -122,9 +122,8 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
             {
                 ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
-                              "Source Field 1" = FIELD("Admeas. Prod. Dev. Doc. No."),
+                              "Source SystemId" = FIELD(SystemId),
                               "Default Picture" = CONST(true);
-                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control5079215; Links)
             {

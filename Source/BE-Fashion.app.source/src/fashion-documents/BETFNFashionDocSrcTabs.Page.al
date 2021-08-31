@@ -1,6 +1,6 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 page 5232722 "BET FN Fashion Doc Src Tabs"
 {
@@ -85,18 +85,18 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
 
                 trigger OnAction()
                 var
-                    FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
-                    FashionDocTypesAssigned_LP: Page "BET FN Fashion Doc Typ Assgd";
+                    BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+                    BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
                 begin
                     if Rec."Source Table No." = 0 then
                         exit;
 
-                    FashionDocTypesAssigned_LT.Reset();
-                    FashionDocTypesAssigned_LT.FilterGroup(2);
-                    FashionDocTypesAssigned_LT.SetRange("Source Table", Rec."Source Table No.");
-                    FashionDocTypesAssigned_LT.FilterGroup(0);
-                    FashionDocTypesAssigned_LP.SetTableView(FashionDocTypesAssigned_LT);
-                    FashionDocTypesAssigned_LP.RunModal();
+                    BETFNFashionDocTypAssgd.Reset();
+                    BETFNFashionDocTypAssgd.FilterGroup(2);
+                    BETFNFashionDocTypAssgd.SetRange("Source Table", Rec."Source Table No.");
+                    BETFNFashionDocTypAssgd.FilterGroup(0);
+                    BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
+                    BETFNFashionDocTypAssgdPage.RunModal();
                 end;
             }
             action("All Tables")

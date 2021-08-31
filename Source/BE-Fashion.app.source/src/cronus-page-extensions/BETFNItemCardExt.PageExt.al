@@ -306,10 +306,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter(ItemPicture)
         {
-            part("BET FN ItemPicturePart"; "BET FN Item Picture Part")
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "Source Table" = const(27),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
         }
         modify(ItemAttributesFactbox)
@@ -730,7 +732,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             group("BET FN Montage")

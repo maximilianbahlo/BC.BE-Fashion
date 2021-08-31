@@ -39,9 +39,9 @@ page 5232614 "BET FN Brand Picture Part"
 
                 trigger OnAction()
                 var
-                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                    BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 begin
-                    BETFNMediaMgt.UploadBrandPicture(Rec);
+                    BETFNTenantMediaMgt.UploadBrandPicture(Rec);
                     CurrPage.Update();
                 end;
             }
@@ -53,9 +53,9 @@ page 5232614 "BET FN Brand Picture Part"
                 ToolTip = 'Download Picture';
                 trigger OnAction()
                 var
-                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                    BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 begin
-                    BETFNMediaMgt.DownloadBrandPictures(Rec);
+                    BETFNTenantMediaMgt.DownloadBrandPictures(Rec);
                 end;
             }
         }

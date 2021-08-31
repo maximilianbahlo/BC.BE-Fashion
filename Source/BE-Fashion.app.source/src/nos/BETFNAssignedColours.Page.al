@@ -150,7 +150,7 @@ page 5079216 "BET FN Assigned Colours"
                 begin
                     // [fashion-documents] ...
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                     // ...[fashion-documents]
                 end;
             }

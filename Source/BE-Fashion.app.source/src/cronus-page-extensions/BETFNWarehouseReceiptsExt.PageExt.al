@@ -166,7 +166,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             action(ExtDocs)
@@ -183,7 +183,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }
@@ -204,7 +204,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
         RecRef_LRR: RecordRef;
     begin
         RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+        if FashionDocumentMgt_LC.HasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
             ExtDocsVisible_G := true;
         end else begin

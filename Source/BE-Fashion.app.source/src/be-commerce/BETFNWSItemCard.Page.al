@@ -883,7 +883,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         // Fashion SF 29.07.16...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...Fashion SF 29.07.16
                     end;
                 }
