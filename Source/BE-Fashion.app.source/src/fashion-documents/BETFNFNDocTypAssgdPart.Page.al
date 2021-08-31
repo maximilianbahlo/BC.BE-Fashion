@@ -4,8 +4,6 @@
 /// </summary>
 page 5079273 "BET FN FN Doc Typ Assgd Part"
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Fashion Document Assigned Attachment Types';
     PageType = ListPart;
     SourceTable = "BET FN Fashion Doc Typ Assgd";
@@ -16,6 +14,8 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
         {
             repeater(Group)
             {
+                ShowCaption = false;
+
                 field("Source Table"; Rec."Source Table")
                 {
                     ApplicationArea = All;

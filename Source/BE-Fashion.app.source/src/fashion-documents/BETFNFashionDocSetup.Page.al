@@ -5,7 +5,8 @@
 /// </summary>
 page 5079272 "BET FN Fashion Document Setup"
 {
-    PageType = Card;
+    PageType = Document;
+    Caption = 'Fashion Document Setup';
     ApplicationArea = All;
     UsageCategory = Administration;
     DataCaptionExpression = Caption;
@@ -47,15 +48,11 @@ page 5079272 "BET FN Fashion Document Setup"
                     }
                 }
             }
-            group(FNDocTypesAssigned)
+            part("BET FN FN Doc Typ Assgd Part"; "BET FN FN Doc Typ Assgd Part")
             {
-                Caption = 'Fashion Document Types Assigned';
-
-                part("BET FN FN Doc Typ Assgd Part"; "BET FN FN Doc Typ Assgd Part")
-                {
-                    ApplicationArea = All;
-                    SubPageLink = "Source Table" = field("Source Table No.");
-                }
+                ApplicationArea = All;
+                SubPageLink = "Source Table" = field("Source Table No.");
+                UpdatePropagation = Both;
             }
         }
     }
