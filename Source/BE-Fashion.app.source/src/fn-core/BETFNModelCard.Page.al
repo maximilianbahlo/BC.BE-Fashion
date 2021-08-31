@@ -1191,7 +1191,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Item Availibility Matrix';
-                        Tooltip = 'Item Availibility Matrix';
+                        Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
                         Promoted = true;
                         PromotedCategory = Category5;

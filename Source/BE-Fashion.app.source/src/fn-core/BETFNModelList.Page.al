@@ -876,8 +876,8 @@ page 5138689 "BET FN Model List"
                     action("Item Availibilitymatrix")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Availibilitymatrix';
-                        Tooltip = 'Item Availibilitymatrix';
+                        Caption = 'Item Availibility Matrix';
+                        Tooltip = 'View the availability for an item.';
                         Image = ItemAvailability;
 
                         trigger OnAction()

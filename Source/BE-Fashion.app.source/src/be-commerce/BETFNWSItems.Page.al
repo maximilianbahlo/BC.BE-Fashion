@@ -277,8 +277,8 @@ page 5407557 "BET FN WS Items"
                     action("Item Availibilitymatrix")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Availibilitymatrix';
-                        Tooltip = 'Item Availibilitymatrix';
+                        Caption = 'Item Availibility Matrix';
+                        Tooltip = 'View the availability for an item.';
                         Image = Reconcile;
 
                         trigger OnAction()

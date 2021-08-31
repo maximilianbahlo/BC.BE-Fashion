@@ -496,8 +496,8 @@ page 5232585 "BET FN Ingredient List"
                     action("Item Availibilitymatrix")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Availibilitymatrix';
-                        Tooltip = 'Item Availibilitymatrix';
+                        Caption = 'Item Availibility Matrix';
+                        Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
                         Promoted = true;
                         PromotedCategory = Process;

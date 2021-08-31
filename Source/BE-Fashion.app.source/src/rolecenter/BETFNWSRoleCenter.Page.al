@@ -91,8 +91,8 @@ page 5407556 "BET FN WS Role Center"
                 action("Item Availibilitymatrix")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item Availibilitymatrix';
-                    Tooltip = 'Item Availibilitymatrix';
+                    Caption = 'Item Availibility Matrix';
+                    Tooltip = 'View the availability for an item.';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
                 }

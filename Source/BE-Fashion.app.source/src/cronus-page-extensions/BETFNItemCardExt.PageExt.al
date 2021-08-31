@@ -570,8 +570,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Item Availibilitymatrix")
             {
                 ApplicationArea = All;
-                Caption = 'Item Availibilitymatrix';
-                Tooltip = 'Item Availibilitymatrix';
+                Caption = 'Item Availibility Matrix';
+                Tooltip = 'View the availability for an item.';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;

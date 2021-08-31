@@ -2080,7 +2080,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                                         NextEntryNo_L := NextEntryNo_L + 10000;
                                                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
-                                                        MatrixBuffer_PT.Colour := TempColoursAssigned_LTT."Colour Code";
+                                                        MatrixBuffer_PT.Colour := SalesLine_PT."BET FN Colour"; // TempColoursAssigned_LTT."Colour Code";
                                                         MatrixBuffer_PT.Description := SalesLine_PT.Description;
                                                         MatrixBuffer_PT."Description 2" := TempColoursAssigned_LTT."Colour Description";
                                                         MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;

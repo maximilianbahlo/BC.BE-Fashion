@@ -92,10 +92,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Item Availibilitymatrix")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item Availibilitymatrix';
+                    Caption = 'Item Availibility Matrix';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN Item Availability Mtx";
-                    ToolTip = 'Item Availibilitymatrix';
+                    Tooltip = 'View the availability for an item.';
                 }
                 action("Wholesale Availibility")
                 {
