@@ -1,23 +1,9 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: [shipping-label]
+/// 
+/// Modules: [fashion-documents] [shipping-label]
 /// </summary>
 table 5232722 "BET FN Fashion Document"
 {
-    // FN Keys:
-    // beterna CLI 05.11.2018 #1062: Source Field 1,Source Field 2,Source Field 3,Source Field 4,Source Table
-    // 
-    // BEDAV DAN 15.04.2014 Neu erstellt für [fashion-documents]
-    // BEDAV SF 17.04.15 BC
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN 11.11.16 MediaSet auf Artikel synchronisieren mit ShowOnCard
-    // BEDAV USC 29.12.16 Feld "Attachment Type Description" Text30 => Text50 (#785)
-    // beterna DAN 18.05.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 25,26 für Blättern und Farbbilder des Artikels
-    // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 100,101 für Filterübergabe
-    // beterna OST 12.01.18 [be-commerce]-Umstellung auf Events
-    // beterna DAN 29.03.18 Feld 27 Externe Verknüpfunksart
-    // beterna CLI 05.11.2018 #1062 Key changed "Show on Card - OnValidate"
-
     Caption = 'Fashion Document';
 
     fields
@@ -33,7 +19,7 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
-        field(4; "Storage Type"; Enum "BET FN Fashion Doc. Storage Type")
+        field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
@@ -45,7 +31,7 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 StorageTypeErr: Label 'The storage type of this attachment type cannot be embedded.';
                 StorageTypeEmptyErr: Label 'The attachment type cannot be empty.';
             begin
@@ -54,7 +40,7 @@ table 5232722 "BET FN Fashion Document"
                 // end;
                 if Rec."Attachment Type" = '' then
                     Error(StorageTypeEmptyErr);
-                if Rec."Storage Type" = Rec."Storage Type"::Embedded then
+                if Rec."Storage Type" = Rec."Storage Type"::"Database" then
                     Error(StorageTypeErr);
             end;
         }
@@ -78,7 +64,6 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
-            //TableRelation = Object.ID WHERE(Type = CONST(Table));
             TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
         }
         field(11; "Source Field 1"; Text[30])
@@ -86,24 +71,36 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(12; "Source Field 2"; Text[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. 2';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(13; "Source Field 3"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. 3';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(14; "Source Field 4"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. 4';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(15; "Colour Code"; Code[35])
         {
@@ -112,38 +109,42 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnLookup()
             var
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                Colour_LT: Record "BET FN Colour";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                BETFNColour: Record "BET FN Colour";
+                Item: Record Item;
             begin
                 if "Source Table" = Database::Item then begin
-                    ColoursAssigned_LT.Reset();
-                    ColoursAssigned_LT.FilterGroup(2);
-                    ColoursAssigned_LT.SetRange("Item No.", "Source Field 1");
-                    ColoursAssigned_LT.FilterGroup(0);
-                    if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
-                        Validate("Colour Code", ColoursAssigned_LT."Colour Code");
+                    BETFNColoursAssigned.Reset();
+                    BETFNColoursAssigned.FilterGroup(2);
+                    Item.GetBySystemId("Source SystemId");
+                    BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+                    BETFNColoursAssigned.FilterGroup(0);
+                    if Page.RunModal(0, BETFNColoursAssigned) = Action::LookupOK then
+                        Validate("Colour Code", BETFNColoursAssigned."Colour Code");
                 end else begin
-                    if Page.RunModal(0, Colour_LT) = Action::LookupOK then
-                        Validate("Colour Code", Colour_LT.Code);
+                    if Page.RunModal(0, BETFNColour) = Action::LookupOK then
+                        Validate("Colour Code", BETFNColour.Code);
                 end;
             end;
 
             trigger OnValidate()
             var
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                Colour_LT: Record "BET FN Colour";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                BETFNColour: Record "BET FN Colour";
+                Item: Record Item;
                 FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
                 ColourNotFoundErr: Label 'Colour %1 is not assigned to item %2.', Comment = '%1 %2';
             begin
                 if "Colour Code" <> '' then begin
                     if "Source Table" = Database::Item then begin
-                        ColoursAssigned_LT.Reset();
-                        ColoursAssigned_LT.SetRange("Item No.", "Source Field 1");
-                        ColoursAssigned_LT.SetRange("Colour Code", "Colour Code");
-                        if ColoursAssigned_LT.IsEmpty() then
-                            Error(ColourNotFoundErr, "Colour Code", "Source Field 1");
+                        BETFNColoursAssigned.Reset();
+                        Item.GetBySystemId("Source SystemId");
+                        BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+                        BETFNColoursAssigned.SetRange("Colour Code", "Colour Code");
+                        if BETFNColoursAssigned.IsEmpty() then
+                            Error(ColourNotFoundErr, "Colour Code", Item."No.");
                     end else begin
-                        Colour_LT.Get("Colour Code");
+                        BETFNColour.Get("Colour Code");
                     end;
                 end;
 
@@ -168,12 +169,13 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocument_LT: Record "BET FN Fashion Document";
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNFashionDocument: Record "BET FN Fashion Document";
+                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
             begin
                 if "Default Picture" then begin
-                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
+                    if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
                 end;
 
@@ -182,22 +184,19 @@ table 5232722 "BET FN Fashion Document"
 
                 // Reset "Show in Item Card" for all other pictures
                 if "Default Picture" then begin
-                    FashionDocument_LT.Reset();
-                    FashionDocument_LT.SetCurrentKey("Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table");
-                    FashionDocument_LT.SetFilter("Entry No.", '<>%1', "Entry No.");
-                    FashionDocument_LT.SetRange("Source Table", "Source Table");
-                    FashionDocument_LT.SetRange("Source Field 1", "Source Field 1");
-                    FashionDocument_LT.SetRange("Source Field 2", "Source Field 2");
-                    FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
-                    FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
-                    FashionDocument_LT.SetRange("Default Picture", true);
-                    FashionDocument_LT.LockTable();
-                    if not FashionDocument_LT.IsEmpty() then
-                        FashionDocument_LT.ModifyAll("Default Picture", false);
+                    BETFNFashionDocument.Reset();
+                    BETFNFashionDocument.SetCurrentKey("Source SystemId");
+                    BETFNFashionDocument.SetFilter("Entry No.", '<>%1', "Entry No.");
+                    BETFNFashionDocument.SetRange("Source Table", "Source Table");
+                    BETFNFashionDocument.SetRange("Source SystemId", "Source SystemId");
+                    BETFNFashionDocument.SetRange("Default Picture", true);
+                    BETFNFashionDocument.LockTable();
+                    if not BETFNFashionDocument.IsEmpty() then
+                        BETFNFashionDocument.ModifyAll("Default Picture", false);
                 end;
 
                 // Update media field on source table
-                FashionDocumentMgt_LC.UpdateMediaOnSourceTable(Rec);
+                BETFNFashionDocumentMgt.UpdateMediaOnSourceTable(Rec);
             end;
         }
         field(19; "Attachment Type"; Code[10])
@@ -208,35 +207,34 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNFashionDocTypAssgd2: Record "BET FN Fashion Doc Typ Assgd";
+                BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
                 EmbeddedFileExistsErr: Label 'The storage type of this attachment type is defined as external. It cannot be used because an embedded file exists.';
             begin
                 if (xRec."Attachment Type" <> Rec."Attachment Type") and ("Attachment Type" <> '') then begin
-                    BETFNFashionDocTypAssgd.Get(Rec."Source Table", Rec."Attachment Type");
+                    BETFNFashionDocTypAssgd2.Get(Rec."Source Table", Rec."Attachment Type");
 
                     // embedded cannot be used with a storage pointer
-                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd."Storage Type" = BETFNFashionDocTypAssgd."Storage Type"::Embedded) then
+                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type" = BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
                         Error(FileuploadSupportBlobOnlyErr);
 
                     // external cannot be used with a mediaset
-                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd."Storage Type" <> BETFNFashionDocTypAssgd."Storage Type"::Embedded) then
+                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type" <> BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
                         Error(EmbeddedFileExistsErr);
 
-                    Rec."Storage Type" := BETFNFashionDocTypAssgd."Storage Type";
+                    Rec."Storage Type" := BETFNFashionDocTypAssgd2."Storage Type";
                 end;
 
                 "Use for Factbox Scrolling" := false;
-                if FashionDocumentMgt_LC.IsPicture(Rec) then
-                    if FashionDocTypesAssigned_LT.Get("Source Table", "Attachment Type") then
-                        "Use for Factbox Scrolling" := FashionDocTypesAssigned_LT."Set Use for Factbox Scrolling";
+                if BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
+                    if BETFNFashionDocTypAssgd.Get("Source Table", "Attachment Type") then
+                        "Use for Factbox Scrolling" := BETFNFashionDocTypAssgd."Set Use for Factbox Scrolling";
             end;
         }
         field(20; "Attachment Type Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
             Caption = 'Attachment Type Description';
             Editable = false;
@@ -255,42 +253,40 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocument_LT: Record "BET FN Fashion Document";
-                FashionDocumentSourceTables_LT: Record "BET FN Fashion Doc Src Tabs";
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNFashionDocument: Record "BET FN Fashion Document";
+                BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
                 ChooseColourCodeErr: Label 'Please choose a Colour Code first.';
             begin
                 // Colours assigned must be used with media fields
-                FashionDocumentSourceTables_LT.Get("Source Table");
-                FashionDocumentSourceTables_LT.Testfield("Use Media on Source Table", true);
+                BETFNFashionDocSrcTabs.Get("Source Table");
+                BETFNFashionDocSrcTabs.Testfield("Use Media on Source Table", true);
 
                 if "Show in Colours Assigned" then begin
-                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
+                    if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OptionNotAllowedErr, FieldCaption("Show in Colours Assigned"));
 
                     if "Colour Code" = '' then
                         Error(ChooseColourCodeErr);
 
-                    FashionDocument_LT.Reset();
-                    FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
-                    FashionDocument_LT.SetFilter("Entry No.", '<>%1', "Entry No.");
-                    FashionDocument_LT.SetRange("Source Table", "Source Table");
-                    FashionDocument_LT.SetRange("Source Field 1", "Source Field 1");
-                    FashionDocument_LT.SetRange("Source Field 2", "Source Field 2");
-                    FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
-                    FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
-                    FashionDocument_LT.SetRange("Colour Code", "Colour Code");
-                    FashionDocument_LT.SetRange("Show in Colours Assigned", true);
-                    FashionDocument_LT.LockTable();
-                    if not FashionDocument_LT.IsEmpty() then
-                        FashionDocument_LT.ModifyAll("Show in Colours Assigned", false);
+                    BETFNFashionDocument.Reset();
+                    BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
+                    BETFNFashionDocument.SetFilter("Entry No.", '<>%1', "Entry No.");
+                    BETFNFashionDocument.SetRange("Source Table", "Source Table");
+                    BETFNFashionDocument.SetRange("Source SystemId", "Source SystemId");
+                    BETFNFashionDocument.SetRange("Colour Code", "Colour Code");
+                    BETFNFashionDocument.SetRange("Show in Colours Assigned", true);
+                    BETFNFashionDocument.LockTable();
+                    if not BETFNFashionDocument.IsEmpty() then
+                        BETFNFashionDocument.ModifyAll("Show in Colours Assigned", false);
 
                     // Update media field on colours assigned table with picture from this fashion document
-                    FashionDocumentMgt_LC.UpdateMediaOnColoursAssignedFromItem(Rec);
+                    BETFNFashionDocumentMgt.UpdateMediaOnColoursAssignedFromItem(Rec);
                 end else
                     // Delete media field on colours assigned table
-                    FashionDocumentMgt_LC.DeleteMediaOnColoursAssigned(Rec);
+                    BETFNFashionDocumentMgt.DeleteMediaOnColoursAssigned(Rec);
             end;
         }
         field(26; "Use for Factbox Scrolling"; Boolean)
@@ -301,11 +297,11 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OnlyAllowedForTypeErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
             begin
                 if "Use for Factbox Scrolling" then
-                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
+                    if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OnlyAllowedForTypeErr, FieldCaption("Use for Factbox Scrolling"));
             end;
         }
@@ -313,6 +309,11 @@ table 5232722 "BET FN Fashion Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Media';
+        }
+        field(28; "Source SystemId"; Guid)
+        {
+            Caption = 'Source SystemId';
+            DataClassification = CustomerContent;
         }
         #region [shipping-label]
         field(5032700; "Tracking-ID"; Text[30])
@@ -335,6 +336,10 @@ table 5232722 "BET FN Fashion Document"
         key(Key3; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table", "Default Picture", "Show in Colours Assigned", "Output Sequence")
         {
         }
+        key(Key4; "Source Table", "Source SystemId")
+        {
+
+        }
     }
 
     fieldgroups
@@ -347,17 +352,17 @@ table 5232722 "BET FN Fashion Document"
 
     trigger OnDelete()
     begin
-        TestField("Delete Not Allowed", false);
+        Rec.TestField("Delete Not Allowed", false);
     end;
 
     trigger OnInsert()
     var
-        FashionDocument_LT: Record "BET FN Fashion Document";
+        BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
         if "Entry No." = 0 then begin
-            FashionDocument_LT.LockTable();
-            if FashionDocument_LT.FindLast() then
-                "Entry No." := FashionDocument_LT."Entry No." + 1
+            BETFNFashionDocument.LockTable();
+            if BETFNFashionDocument.FindLast() then
+                "Entry No." := BETFNFashionDocument."Entry No." + 1
             else
                 "Entry No." := 1;
         end;
@@ -365,9 +370,9 @@ table 5232722 "BET FN Fashion Document"
 
     trigger OnModify()
     var
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then
-            FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
+            BETFNFashionDocumentMgt.GetImageFromURLForFashionDocument(Rec);
     end;
 }

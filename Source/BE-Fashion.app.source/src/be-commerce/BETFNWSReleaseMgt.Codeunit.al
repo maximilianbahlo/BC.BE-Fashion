@@ -638,10 +638,9 @@ codeunit 5407545 "BET FN WS Release Mgt"
                 if TempColoursAssigned_LTT.FindSet() then begin
                     repeat
                         FashionDocument_LT.Reset();
-                        FashionDocument_LT.SetCurrentKey("Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table");  // beterna CLI 05.11.2018 #1062
+                        FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");  // beterna CLI 05.11.2018 #1062
                         FashionDocument_LT.SetRange("Source Table", Database::"BET FN Colours Assigned");
-                        FashionDocument_LT.SetRange("Source Field 1", TempColoursAssigned_LTT."Item No.");
-                        FashionDocument_LT.SetRange("Source Field 2", TempColoursAssigned_LTT."Colour Code");
+                        FashionDocument_LT.SetRange("Source SystemId", TempColoursAssigned_LTT.SystemId);
                         FashionDocument_LT.SetRange("Attachment Type", WebshopPropertiesAssigned_LT."Destination Code 1");
                         if FashionDocument_LT.IsEmpty() then begin
                             ErrorText_L := StrSubstNo(IsEmptyLbl, FashionDocument_LT.TableCaption() + ' Bild für Dateianhangstyp ' + WebshopPropertiesAssigned_LT."Destination Code 1");

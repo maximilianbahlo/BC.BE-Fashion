@@ -416,11 +416,11 @@ xmlport 5407541 "BET FN Item Export"
                             MaxOccurs = Once;
                             tableelement(attachmentvariant; "BET FN Fashion Document")
                             {
-                                LinkFields = "Source Field 1" = FIELD("Item No."), "Source Field 2" = FIELD(Colour);
+                                LinkFields = "Source Table" = const(5079216), "Source SystemId" = field(SystemId);
                                 LinkTable = WebshopItemSelectionVariant;
                                 MinOccurs = Zero;
                                 XmlName = 'attachmentVariant';
-                                SourceTableView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4") WHERE("Source Table" = CONST(5079216));
+                                SourceTableView = SORTING("Source Table", "Source SystemId") WHERE("Source Table" = CONST(5079216));
                                 fieldattribute(type; AttachmentVariant."Attachment Type")
                                 {
                                 }

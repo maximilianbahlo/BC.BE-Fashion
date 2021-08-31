@@ -61,25 +61,19 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnBeforePostedWhseShptHeaderInsert', '', false, false)]
     local procedure OnBeforePostedWhseShptHeaderInsert_FN(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         // [cronus-object-functions] FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
-        WhsePostShipmentFunctions_LC.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
+        BETFNWhsePostShptFuncs.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
 
         // [fashion-documents] Externe Dokumente kopieren.
-        FashionDocumentMgt_LC.CopyFashionDocuments(Database::"Warehouse Shipment Header",
-                                                   WarehouseShipmentHeader."No.",
-                                                   '',
-                                                   '',
-                                                   '',
-                                                   Database::"Posted Whse. Shipment Header",
-                                                   PostedWhseShipmentHeader."No.",
-                                                   '',
-                                                   '',
-                                                   '',
-                                                   false,
-                                                   true);
+        BETFNFashionDocumentMgt.CopyDocuments(Database::"Warehouse Shipment Header",
+            WarehouseShipmentHeader.SystemId,
+            Database::"Posted Whse. Shipment Header",
+            PostedWhseShipmentHeader.SystemId,
+            false
+        );
     end;
 }
 

@@ -229,7 +229,7 @@ page 5232615 "BET FN EDI Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Warehouse Shipments';
-                    Tooltip = 'Warehouse Shipments';
+                    ToolTip = 'View the list of ongoing warehouse shipments.';
                     RunObject = Page "Warehouse Shipment List";
                 }
             }
@@ -534,21 +534,21 @@ page 5232615 "BET FN EDI Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
-                    Tooltip = 'Posted Sales Shipments';
+                    Tooltip = 'Open the list of posted sales shipments.';
                     RunObject = Page "Posted Sales Shipments";
                 }
                 action("Posted Warehouse Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Warehouse Shipments';
-                    Tooltip = 'Posted Warehouse Shipments';
+                    Tooltip = 'Open the list of posted warehouse shipments.';
                     RunObject = Page "Posted Whse. Shipment List";
                 }
                 action("Posted Sales Invoices")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
-                    Tooltip = 'Posted Sales Invoices';
+                    Tooltip = 'Open the list of posted sales credit memos.';
                     RunObject = Page "Posted Sales Invoices";
                 }
                 action("Posted Sales Credit Memos")

@@ -1,17 +1,16 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// This page displays a list of all fashion documents.
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 page 5138707 "BET FN Fashion Documents"
 {
-
     // SKe 30.08.2021 - #15219 Bugfix Caption().
 
     ApplicationArea = All;
     UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Fashion Documents';
-    DataCaptionExpression = Caption();
     DelayedInsert = true;
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -36,7 +35,7 @@ page 5138707 "BET FN Fashion Documents"
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
-                        AttachmentTypeOnAfterValidate();
+                        Rec.CalcFields("Attachment Type Description");
                     end;
                 }
                 field("Attachment Type Description"; Rec."Attachment Type Description")
@@ -62,32 +61,32 @@ page 5138707 "BET FN Fashion Documents"
                 field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
-                    Visible = ShowColour_G;
+                    Visible = ColourVisible;
                     ToolTip = 'Specifies the colour code where the fashion document is assigned to, e.g. a picture in a specific colour.';
                 }
                 field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
                 {
                     ApplicationArea = All;
-                    Visible = ShowColour_G;
+                    Visible = ColourVisible;
                     ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {
                     ApplicationArea = All;
-                    Visible = ShowOutputSequence_G;
+                    Visible = OutputSequenceVisible;
                     ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
                 field("Storage Type"; Rec."Storage Type")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the storage type of the file. Files can be stored embedded in the database or can be referenced by url.';
+                    ToolTip = 'Specifies the storage type of the file.';
                 }
                 field("Storage Pointer"; Rec."Storage Pointer")
                 {
                     ApplicationArea = All;
-                    Editable = IsExternal_G;
-                    ToolTip = 'Specifies the url of an external stored file.';
+                    Editable = StoragePointerVisible;
+                    ToolTip = 'Specifies the storage pointer of the file.';
 
                     trigger OnValidate()
                     begin
@@ -127,33 +126,11 @@ page 5138707 "BET FN Fashion Documents"
                     ToolTip = 'Specifies the source table of the fashion document.';
                     Visible = false;
                 }
-                field("Source Field 1"; Rec."Source Field 1")
+                field("Source Id"; Rec."Source SystemId")
                 {
                     ApplicationArea = All;
-                    CaptionClass = SourceArray_G[1] [2];
-                    Visible = Source1Visible_G;
-                    ToolTip = 'Specifies the primary key field 1 of the source table.';
-                }
-                field("Source Field 2"; Rec."Source Field 2")
-                {
-                    ApplicationArea = All;
-                    CaptionClass = SourceArray_G[2] [2];
-                    Visible = Source2Visible_G;
-                    ToolTip = 'Specifies the primary key field 2 of the source table.';
-                }
-                field("Source Field 3"; Rec."Source Field 3")
-                {
-                    ApplicationArea = All;
-                    CaptionClass = SourceArray_G[3] [2];
-                    Visible = Source3Visible_G;
-                    ToolTip = 'Specifies the primary key field 3 of the source table.';
-                }
-                field("Source Field 4"; Rec."Source Field 4")
-                {
-                    ApplicationArea = All;
-                    CaptionClass = SourceArray_G[4] [2];
-                    Visible = Source4Visible_G;
-                    ToolTip = 'Specifies the primary key field 4 of the source table.';
+                    ToolTip = 'Specifies the source systemid of the source table record.';
+                    Visible = false;
                 }
                 field(SystemModifiedAt; Rec.SystemModifiedAt)
                 {
@@ -185,8 +162,9 @@ page 5138707 "BET FN Fashion Documents"
             part(BETFNFNDocDragDropArea; "BET FN FNDoc DragDrop Area")
             {
                 ApplicationArea = All;
+                Visible = SourceRefInitialized;
             }
-            part(Control5079200; "BET FN Fashion Doc Prevw Part")
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
                 SubPageLink = "Entry No." = FIELD("Entry No.");
@@ -215,12 +193,13 @@ page 5138707 "BET FN Fashion Documents"
                 Ellipsis = true;
                 Image = Import;
                 ToolTip = 'Upload file and store as embedded fashion document.';
+                Visible = SourceRefInitialized;
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G, TableNo_G);
+                    BETFNFashionDocumentMgt.CreateDocumentFromLocal(SourceRef);
                     CurrPage.Update();
                 end;
             }
@@ -230,12 +209,13 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'New (External)';
                 Image = New;
                 ToolTip = 'Create new fashion document that is stored external (URL).';
+                Visible = SourceRefInitialized;
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    FashionDocumentMgt_LC.CreateNewFNDocWithSourceArrayForExternalFile(SourceArray_G, TableNo_G, '');
+                    BETFNFashionDocumentMgt.CreateDocumentFromUrl(SourceRef, '');
                 end;
             }
             action(TakePicture)
@@ -244,12 +224,13 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Take Picture';
                 Image = Camera;
                 ToolTip = 'Activate the camera on the device.';
+                Visible = SourceRefInitialized;
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    FashionDocumentMgt_LC.CreateNewFNDocFromCameraUpload(SourceArray_G, TableNo_G);
+                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
                 end;
             }
             action("Download")
@@ -263,9 +244,11 @@ page 5138707 "BET FN Fashion Documents"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
                 begin
-                    FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec);
+                    // TODO: Storage type by assigned type
+                    BETFNFashionDocStorage := Rec."Storage Type"::Database;
+                    BETFNFashionDocStorage.DownloadFile(Rec);
                 end;
             }
             action(Delete)
@@ -278,9 +261,9 @@ page 5138707 "BET FN Fashion Documents"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    FashionDocumentMgt_LC.RemoveDocument(Rec, true);
+                    BETFNFashionDocumentMgt.RemoveDocument(Rec, true);
                 end;
             }
             action(OpenURL)
@@ -296,7 +279,7 @@ page 5138707 "BET FN Fashion Documents"
                 var
                     FileNotExtErr: Label 'File is not external.';
                 begin
-                    if Rec."Storage Type" <> Rec."Storage Type"::External then
+                    if Rec."Storage Type" <> Rec."Storage Type"::Hyperlink then
                         Error(FileNotExtErr);
 
                     Rec.TestField("Storage Pointer");
@@ -308,7 +291,7 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsExternal_G := Rec."Storage Type" = Rec."Storage Type"::External;
+        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::Hyperlink) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
     end;
 
     trigger OnInit()
@@ -318,113 +301,45 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnOpenPage()
     begin
-        CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourcePage);
-    end;
-
-    var
-        SourcePage: RecordRef;
-        Source1Visible_G: Boolean;
-        Source2Visible_G: Boolean;
-        Source3Visible_G: Boolean;
-        Source4Visible_G: Boolean;
-        SourceArray_G: array[4, 3] of Text;
-        OptionValueCaption_G: array[4] of Text;
-        TableNo_G: Integer;
-        TableCaption_G: Text;
-        ShowColour_G: Boolean;
-        ShowOutputSequence_G: Boolean;
-        Caption_G: Text;
-        IsExternal_G: Boolean;
-        CameraIsAvailable_G: Boolean;
-
-    local procedure Caption(): Text
-    begin
-        Clear(Caption_G);
-
-        if TableCaption_G <> '' then
-            Caption_G := TableCaption_G + ': ';
-
-        if Rec."Source Field 1" <> '' then
-            Caption_G := Caption_G + SourceArray_G[1] [2] + ': ' + SourceArray_G[1] [3] + ', ';
-
-        if Rec."Source Field 2" <> '' then
-            Caption_G := Caption_G + SourceArray_G[2] [2] + ': ' + SourceArray_G[2] [3] + ', ';
-
-        if Rec."Source Field 3" <> '' then
-            Caption_G := Caption_G + SourceArray_G[3] [2] + ': ' + SourceArray_G[3] [3] + ', ';
-
-        if Rec."Source Field 4" <> '' then
-            Caption_G := Caption_G + SourceArray_G[4] [2] + ': ' + SourceArray_G[4] [3];
-
-        Caption_G := DelChr(Caption_G, '>', ', ');
-
-        exit(Caption_G);
-    end;
-
-    local procedure AttachmentTypeOnAfterValidate()
-    begin
-        Rec.CalcFields("Attachment Type Description");
-    end;
-
-    procedure ManageColumns(RecRef_PRR: RecordRef)
-    var
-        FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
-        FashionDocumentSourceTables_LT: Record "BET FN Fashion Doc Src Tabs";
-    begin
-        SourcePage := RecRef_PRR;
-
-        FashionDocTypesAssigned_LT.Reset();
-        FashionDocTypesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
-
-        FashionDocumentSourceTables_LT.Get(RecRef_PRR.Number());
-        ShowColour_G := FashionDocumentSourceTables_LT."Show Colour Code";
-        ShowOutputSequence_G := FashionDocumentSourceTables_LT."Show Output Sequence";
-    end;
-
-    procedure EditFashionDocuments(RecRef_PRR: RecordRef)
-    var
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        i: Integer;
-    begin
-        SourcePage := RecRef_PRR;
-
-        FashionDocumentMgt_LC.FillFashionDocumentsArray(RecRef_PRR, SourceArray_G, OptionValueCaption_G);
-
-        TableNo_G := RecRef_PRR.Number();
-        TableCaption_G := RecRef_PRR.Caption();
-
-        Rec.SetRange("Source Table", TableNo_G);
-        for i := 1 to ArrayLen(SourceArray_G) do begin
-            case i of
-                1:
-                    Rec.SetRange("Source Field 1", SourceArray_G[i] [3]);
-                2:
-                    Rec.SetRange("Source Field 2", SourceArray_G[i] [3]);
-                3:
-                    Rec.SetRange("Source Field 3", SourceArray_G[i] [3]);
-                4:
-                    Rec.SetRange("Source Field 4", SourceArray_G[i] [3]);
-            end;
+        if Format(SourceRef) <> '' then begin
+            SourceRefInitialized := true;
+            CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRef);
+            CurrPage.Caption(SourceRef.Caption() + ' - ' + Format(SourceRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
-
-        SetVisibility();
     end;
 
-    procedure SetVisibility()
     var
-        i: Integer;
+        SourceRef: RecordRef;
+        ColourVisible: Boolean;
+        OutputSequenceVisible: Boolean;
+        SourceRefInitialized: Boolean;
+        StoragePointerVisible: Boolean;
+
+
+    /// <summary>
+    /// Sets the reference to the source table.
+    /// </summary>
+    /// <param name="SourceRef">The RecordRef of the source table.</param>
+    procedure SetSourceRef(Source: RecordRef)
     begin
-        for i := 1 to ArrayLen(SourceArray_G) do begin
-            case i of
-                1:
-                    Source1Visible_G := SourceArray_G[i, 3] <> '';
-                2:
-                    Source2Visible_G := SourceArray_G[i, 3] <> '';
-                3:
-                    Source3Visible_G := SourceArray_G[i, 3] <> '';
-                4:
-                    Source4Visible_G := SourceArray_G[i, 3] <> '';
-            end;
-        end;
+        SourceRef := Source;
+    end;
+
+    procedure ManageColumns(RecRef: RecordRef)
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+    begin
+        BETFNFashionDocTypAssgd.Reset();
+        BETFNFashionDocTypAssgd.SetRange("Source Table", RecRef.Number());
+
+        BETFNFashionDocSrcTabs.Get(RecRef.Number());
+        ColourVisible := BETFNFashionDocSrcTabs."Show Colour Code";
+        OutputSequenceVisible := BETFNFashionDocSrcTabs."Show Output Sequence";
+    end;
+
+    procedure EditFashionDocuments(RecRef: RecordRef)
+    begin
+        Rec.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
     end;
 }

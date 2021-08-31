@@ -982,7 +982,7 @@ page 5138672 "BET FN Ingredient Card"
                     {
                         ApplicationArea = All;
                         Caption = '&External Documents';
-                        Tooltip = 'External Documents';
+                        Tooltip = 'Open the list of attached external documents.';
                         Image = ExternalDocument;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -994,7 +994,7 @@ page 5138672 "BET FN Ingredient Card"
                         begin
                             // [fashion-documents] ...
                             RecordRef_LRR.GetTable(Rec);
-                            FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                            FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                             // ...[fashion-documents]
                         end;
                     }
@@ -1171,7 +1171,7 @@ page 5138672 "BET FN Ingredient Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Return Orders';
-                    Tooltip = 'Return Orders';
+                    ToolTip = 'Open the list of ongoing return orders.';
                     Image = ReturnOrder;
                     RunObject = Page "Purchase Return Orders";
                     RunPageLink = Type = CONST(Item),

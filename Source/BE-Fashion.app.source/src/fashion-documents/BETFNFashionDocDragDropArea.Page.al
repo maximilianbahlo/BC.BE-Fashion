@@ -1,7 +1,7 @@
 /// <summary>
-/// [fashion-documents]
+/// This part defines a drag and drop area for importing fashion documents.
 /// 
-/// Defines a drag and drop area for importing fashion documents.
+/// Modules: [fashion-documents]
 /// </summary>
 page 5079270 "BET FN FNDoc DragDrop Area"
 {

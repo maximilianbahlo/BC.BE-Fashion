@@ -170,7 +170,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 begin
                     // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             action("BET FN Agencies")

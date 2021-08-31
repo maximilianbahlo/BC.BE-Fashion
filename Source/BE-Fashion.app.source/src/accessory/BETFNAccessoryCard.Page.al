@@ -120,7 +120,7 @@ page 5138721 "BET FN Accessory Card"
                     RecRef_LRR: RecordRef;
                 begin
                     RecRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecRef_LRR);
                 end;
             }
         }

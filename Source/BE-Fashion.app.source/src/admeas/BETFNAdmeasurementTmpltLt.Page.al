@@ -49,9 +49,8 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
             {
                 ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138697),
-                              "Source Field 1" = FIELD("Template Name"),
+                              "Source SystemId" = FIELD(SystemId),
                               "Default Picture" = CONST(true);
-                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control1900383207; Links)
             {

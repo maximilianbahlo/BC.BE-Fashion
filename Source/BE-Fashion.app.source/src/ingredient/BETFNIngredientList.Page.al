@@ -684,7 +684,7 @@ page 5232585 "BET FN Ingredient List"
                         begin
                             // [fashion-documents] ...
                             RecordRef_LRR.GetTable(Rec);
-                            FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                            FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                             // ...[fashion-documents]
                         end;
                     }
@@ -860,7 +860,7 @@ page 5232585 "BET FN Ingredient List"
                 {
                     ApplicationArea = All;
                     Caption = 'Return Orders';
-                    Tooltip = 'Return Orders';
+                    ToolTip = 'Open the list of ongoing return orders.';
                     Image = ReturnOrder;
                     RunObject = Page "Purchase Return Orders";
                     RunPageLink = Type = CONST(Item),

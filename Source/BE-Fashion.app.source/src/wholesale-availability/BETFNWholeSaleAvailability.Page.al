@@ -279,8 +279,7 @@ page 5079307 "BET FN Whole Sale Availability"
                 ApplicationArea = All;
                 Provider = Subform;
                 SubPageLink = "Source Table" = CONST(5079216),
-                              "Source Field 1" = FIELD("Item No."),
-                              "Source Field 2" = FIELD(Colour);
+                              "Source SystemId" = FIELD(SystemId);
             }
         }
     }

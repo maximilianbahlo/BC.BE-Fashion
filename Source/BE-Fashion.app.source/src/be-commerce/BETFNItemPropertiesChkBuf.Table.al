@@ -156,7 +156,7 @@ table 5407574 "BET FN Item Properties Chk Buf"
         {
 
             CalcFormula = Count("BET FN Fashion Document" WHERE("Source Table" = CONST(5079216),
-                                                          "Source Field 1" = FIELD("Item No.")));
+                                                          "Source SystemId" = FIELD(SystemId)));
             Caption = 'No. of Attachments';
             Editable = false;
             FieldClass = FlowField;

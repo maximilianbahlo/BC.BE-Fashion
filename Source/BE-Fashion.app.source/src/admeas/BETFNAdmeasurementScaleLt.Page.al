@@ -60,10 +60,8 @@ page 5138700 "BET FN Admeasurement Scale Lt"
             {
                 ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
-                              "Source Field 1" = FIELD("Item No."),
-                              "Source Field 2" = FIELD("Size Run"),
+                              "Source SystemId" = FIELD(SystemId),
                               "Default Picture" = CONST(true);
-                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control1900383207; Links)
             {
@@ -85,7 +83,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedOnly = true;
@@ -97,7 +95,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }

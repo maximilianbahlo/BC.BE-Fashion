@@ -1,6 +1,7 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// This table stores the attachment type.
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 table 5138719 "BET FN Attachment Type"
 {

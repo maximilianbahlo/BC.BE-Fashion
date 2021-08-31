@@ -1409,9 +1409,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if PackageHeader_LT.FindSet(false, false) then
             repeat
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 FashionDocument_LT.SetRange("Source Table", Database::"BET FN Package Header");
-                FashionDocument_LT.SetRange("Source Field 1", PackageHeader_LT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", PackageHeader_LT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", PackageHeader_LT."Tracking ID");
                 if FashionDocument_LT.FindLast() then
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
@@ -1420,9 +1420,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         else
             if WarehouseShipmentHeader_PT."BET FN Last Tracking ID" <> '' then begin
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 FashionDocument_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
-                FashionDocument_LT.SetRange("Source Field 1", WarehouseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", WarehouseShipmentHeader_PT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", WarehouseShipmentHeader_PT."BET FN Last Tracking ID");
                 if not FashionDocument_LT.IsEmpty() then
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
@@ -2016,7 +2016,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             VariantTable_PV.IsRecord():
                 begin
                     RecRef_L.GetTable(VariantTable_PV);
-                    FashionDocumentMgt_LC.CreateNewFashionDocFromRecRef(RecRef_L, FashionDocument_LT);
+                    FashionDocument_LT := FashionDocumentMgt_LC.CreateDocument(RecRef_L);
                     FashionDocument_LT.Validate("Attachment Type", FnLabelCode_L);
                     if CreateReturnLabel_P then
                         FashionDocument_LT.Description := StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_PT."Interface Type"))
@@ -2068,7 +2068,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             VariantTable_PV.IsRecord():
                 begin
                     RecRef_L.GetTable(VariantTable_PV);
-                    FashionDocumentMgt_LC.CreateNewFashionDocFromRecRef(RecRef_L, FashionDocument_LT);
+                    FashionDocument_LT := FashionDocumentMgt_LC.CreateDocument(RecRef_L);
                     FashionDocument_LT.Validate("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Exp. Doc.");
                     FashionDocument_LT.Description := StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_PT."Interface Type"));
                     //      FashionDocumentMgt_LC.ImportNewFile(FashionDocument_LT,
@@ -3704,11 +3704,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if PackageHeader_LT.FindSet(false, false) then
             repeat
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
                     FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
                 FashionDocument_LT.SetRange("Source Table", Database::"BET FN Package Header");
-                FashionDocument_LT.SetRange("Source Field 1", PackageHeader_LT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", PackageHeader_LT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", PackageHeader_LT."Tracking ID");
                 if FashionDocument_LT.FindLast() then begin
                     if AskBeforePrint_P then begin
@@ -3729,11 +3729,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         else
             if WarehouseShipmentHeader_PT."BET FN Last Tracking ID" <> '' then begin
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
                     FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
                 FashionDocument_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
-                FashionDocument_LT.SetRange("Source Field 1", WarehouseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", WarehouseShipmentHeader_PT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", WarehouseShipmentHeader_PT."BET FN Last Tracking ID");
                 //if FashionDocument_LT.FindLast() then begin
                 if not FashionDocument_LT.IsEmpty() then begin
@@ -3879,11 +3879,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if PackageHeaderArchive_LT.FindSet(false, false) then
             repeat
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
                     FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
                 FashionDocument_LT.SetRange("Source Table", Database::"BET FN Package Header Archive");
-                FashionDocument_LT.SetRange("Source Field 1", PackageHeaderArchive_LT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", PackageHeaderArchive_LT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", PackageHeaderArchive_LT."Tracking ID");
                 if FashionDocument_LT.FindLast() then begin
                     if AskBeforePrint_P then begin
@@ -3903,11 +3903,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         else
             if PostedWhseShipmentHeader_PT."BET FN Last Tracking ID" <> '' then begin
                 FashionDocument_LT.Reset();
-                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                 if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
                     FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
                 FashionDocument_LT.SetRange("Source Table", Database::"Posted Whse. Shipment Header");
-                FashionDocument_LT.SetRange("Source Field 1", PostedWhseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Source SystemId", PostedWhseShipmentHeader_PT.SystemId);
                 FashionDocument_LT.SetRange("Tracking-ID", PostedWhseShipmentHeader_PT."BET FN Last Tracking ID");
                 //if FashionDocument_LT.FindLast() then begin
                 if not FashionDocument_LT.IsEmpty() then begin

@@ -296,6 +296,7 @@ report 5407806 "BET FN Item Description PDM"
 
     local procedure GetItemPicture(ItemNo_P: Code[20])
     var
+        Item: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         FashionDocument_LT: Record "BET FN Fashion Document";
         FashionDocumentSourceTables_LT: Record "BET FN Fashion Doc Src Tabs";
@@ -311,11 +312,10 @@ report 5407806 "BET FN Item Description PDM"
             if ColoursAssigned_LT.FindSet() then
                 repeat
                     FashionDocument_LT.Reset();
-                    FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                    FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                     FashionDocument_LT.SetRange("Source Table", Database::"BET FN Colours Assigned");
-                    FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
-                    FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SetRange("Default Picture",true);
+                    FashionDocument_LT.SetRange("Source SystemId", ColoursAssigned_LT.SystemId);
+                    //FashionDocument_LT.SetRange("Default Picture", true);
                     if FashionDocument_LT.FindSet() then
                         repeat
                             GetPicture(FashionDocument_LT);
@@ -330,11 +330,10 @@ report 5407806 "BET FN Item Description PDM"
             if ColoursAssigned_LT.FindSet() then
                 repeat
                     FashionDocument_LT.Reset();
-                    FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                    FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
                     FashionDocument_LT.SetRange("Source Table", Database::Item);
-                    FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
-                    FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SetRange("Default Picture",true);
+                    FashionDocument_LT.SetRange("Source SystemId", ColoursAssigned_LT.SystemId);
+                    //FashionDocument_LT.SetRange("Default Picture", true);
                     FashionDocument_LT.SetRange("Show in Colours Assigned", true);
                     if FashionDocument_LT.FindSet() then
                         repeat
@@ -344,7 +343,6 @@ report 5407806 "BET FN Item Description PDM"
                             ColourCodeArray_G[PictureCounter_L] := ColoursAssigned_LT."Colour Code";
                         until FashionDocument_LT.Next() = 0
                     else begin
-                        FashionDocument_LT.SetRange("Source Field 2");
                         FashionDocument_LT.SetRange("Show in Colours Assigned");
                         FashionDocument_LT.SetRange("Default Picture", true);
                         if FashionDocument_LT.FindFirst() then begin
@@ -360,9 +358,10 @@ report 5407806 "BET FN Item Description PDM"
         //Artikelbild holne wenn kein Artikelbild je Farbe vorhanden ist
         if not PictureAvailable_L then begin
             FashionDocument_LT.Reset();
-            FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+            FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
             FashionDocument_LT.SetRange("Source Table", Database::Item);
-            FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
+            Item.Get(ItemNo_P);
+            FashionDocument_LT.SetRange("Source SystemId", Item.SystemId);
             FashionDocument_LT.SetRange("Default Picture", true);
             if FashionDocument_LT.FindFirst() then begin
                 GetPicture(FashionDocument_LT);

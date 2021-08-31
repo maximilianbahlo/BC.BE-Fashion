@@ -306,10 +306,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter(ItemPicture)
         {
-            part("BET FN ItemPicturePart"; "BET FN Item Picture Part")
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "Source Table" = const(27),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
         }
         modify(ItemAttributesFactbox)
@@ -730,7 +732,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             group("BET FN Montage")
@@ -764,8 +766,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Warehouse Shipments")
             {
                 ApplicationArea = All;
-                Caption = 'Whs. Shipments';
-                Tooltip = 'Whs. Shipments';
+                Caption = 'Warehouse Shipments';
+                ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = ShipmentLines;
                 Promoted = false;
                 RunObject = Page "Whse. Shipment Lines";
@@ -826,7 +828,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
                 ApplicationArea = All;
                 Caption = 'Posted Sales Shipments';
-                Tooltip = 'Posted Sales Shipments';
+                Tooltip = 'Open the list of posted sales shipments.';
                 Image = PostedShipment;
                 RunObject = Page "Posted Sales Shipment Lines";
                 RunPageLink = "No." = FIELD("No.");
@@ -921,8 +923,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Quality Check Documents")
             {
                 ApplicationArea = All;
-                Caption = 'Quality Check Documents';
-                Tooltip = 'Quality Check Documents';
+                Caption = 'Quality Checks';
+                Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
                 RunPageLink = "Item No." = FIELD("No.");

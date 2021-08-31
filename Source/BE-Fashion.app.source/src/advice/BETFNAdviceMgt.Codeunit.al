@@ -82,92 +82,86 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P);
     end;
 
-    local procedure CreateOrFindAdviceHeader(var AdviceHeader_PT: Record "BET FN Advice Header"; var AdviceLine_PT: Record "BET FN Advice Line"; PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
+    local procedure CreateOrFindAdviceHeader(var BETFNAdviceHeader: Record "BET FN Advice Header"; var BETFNAdviceLine: Record "BET FN Advice Line"; PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
     var
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        PostedWhseReceiptLine_PT.TestField("BET FN Order No");
+        PostedWhseReceiptLine.TestField("BET FN Order No");
 
-        Location_LT.Get(PostedWhseReceiptHeader_PT."Location Code");
-        Location_LT.TestField("BET FN Advice Def Target Loc");
+        Location.Get(PostedWhseReceiptHeader."Location Code");
+        Location.TestField("BET FN Advice Def Target Loc");
 
-        AdviceHeader_PT.Reset();
+        BETFNAdviceHeader.Reset();
         //AdviceHeader_PT.SetCurrentKey("Vendor Shipment No.");
-        AdviceHeader_PT.SetCurrentKey("Posted Whs. Receipt No."); //BEDAV FD 15.03.16
-        AdviceHeader_PT.SetRange("Posted Whs. Receipt No.", PostedWhseReceiptHeader_PT."No.");
-        if not AdviceHeader_PT.FindFirst() then begin
+        BETFNAdviceHeader.SetCurrentKey("Posted Whs. Receipt No."); //BEDAV FD 15.03.16
+        BETFNAdviceHeader.SetRange("Posted Whs. Receipt No.", PostedWhseReceiptHeader."No.");
+        if not BETFNAdviceHeader.FindFirst() then begin
 
             //AdviceHeader_PT.Reset();  //BEDAV FD 15.03.16
             //AdviceHeader_PT.SetCurrentKey("Vendor Shipment No."); //BEDAV FD 15.03.16
 
-            AdviceHeader_PT.Init();
-            AdviceHeader_PT."No." := '';
-            AdviceHeader_PT.Insert(true);
+            BETFNAdviceHeader.Init();
+            BETFNAdviceHeader."No." := '';
+            BETFNAdviceHeader.Insert(true);
 
-            AdviceHeader_PT."Creation Date" := WorkDate();
-            AdviceHeader_PT."Created by User" := UserId();
-            AdviceHeader_PT."Location Code" := PostedWhseReceiptHeader_PT."Location Code";
-            AdviceHeader_PT."Vendor Shipment No." := PostedWhseReceiptHeader_PT."Vendor Shipment No.";
-            AdviceHeader_PT."Vendor Invoice No." := PostedWhseReceiptHeader_PT."BET FN Vendor Invoice No";
-            AdviceHeader_PT."First Order No." := PostedWhseReceiptLine_PT."BET FN Order No";
-            if PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, AdviceHeader_PT."First Order No.") then
-                AdviceHeader_PT."Purchaser Code" := PurchaseHeader_LT."Purchaser Code";
+            BETFNAdviceHeader."Creation Date" := WorkDate();
+            BETFNAdviceHeader."Created by User" := UserId();
+            BETFNAdviceHeader."Location Code" := PostedWhseReceiptHeader."Location Code";
+            BETFNAdviceHeader."Vendor Shipment No." := PostedWhseReceiptHeader."Vendor Shipment No.";
+            BETFNAdviceHeader."Vendor Invoice No." := PostedWhseReceiptHeader."BET FN Vendor Invoice No";
+            BETFNAdviceHeader."First Order No." := PostedWhseReceiptLine."BET FN Order No";
+            if PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, BETFNAdviceHeader."First Order No.") then
+                BETFNAdviceHeader."Purchaser Code" := PurchaseHeader."Purchaser Code";
 
-            AdviceHeader_PT."Whse. Receipt No." := PostedWhseReceiptHeader_PT."Whse. Receipt No.";
-            AdviceHeader_PT."Posted Whs. Receipt No." := PostedWhseReceiptHeader_PT."No.";
+            BETFNAdviceHeader."Whse. Receipt No." := PostedWhseReceiptHeader."Whse. Receipt No.";
+            BETFNAdviceHeader."Posted Whs. Receipt No." := PostedWhseReceiptHeader."No.";
 
-            PostedWhseReceiptHeader_PT.CalcFields("BET FN Name");
-            AdviceHeader_PT."Buy-from Vendor No." := PostedWhseReceiptHeader_PT."BET FN Vendor No";
-            AdviceHeader_PT."Buy-from Vendor Name" := PostedWhseReceiptHeader_PT."BET FN Name";
+            PostedWhseReceiptHeader.CalcFields("BET FN Name");
+            BETFNAdviceHeader."Buy-from Vendor No." := PostedWhseReceiptHeader."BET FN Vendor No";
+            BETFNAdviceHeader."Buy-from Vendor Name" := PostedWhseReceiptHeader."BET FN Name";
 
-            AdviceHeader_PT."Posting Date" := WorkDate();
-            AdviceHeader_PT."Expected Receipt Date" := PostedWhseReceiptHeader_PT."BET FN Expected Receipt Date";
-            AdviceHeader_PT."Automatically created" := true;
-            AdviceHeader_PT."Target Location Code" := Location_LT."BET FN Advice Def Target Loc";
-            AdviceHeader_PT."Currency Code" := PostedWhseReceiptHeader_PT."BET FN Currency Code";
+            BETFNAdviceHeader."Posting Date" := WorkDate();
+            BETFNAdviceHeader."Expected Receipt Date" := PostedWhseReceiptHeader."BET FN Expected Receipt Date";
+            BETFNAdviceHeader."Automatically created" := true;
+            BETFNAdviceHeader."Target Location Code" := Location."BET FN Advice Def Target Loc";
+            BETFNAdviceHeader."Currency Code" := PostedWhseReceiptHeader."BET FN Currency Code";
 
-            AdviceHeader_PT."Transport Reference" := PostedWhseReceiptHeader_PT."BET FN Transport Reference";
-            AdviceHeader_PT."Est. Time of Departure ETD" := PostedWhseReceiptHeader_PT."BET FN Estimated Time Of Dep";
-            AdviceHeader_PT."Port of Departure" := PostedWhseReceiptHeader_PT."BET FN Port Of Departure";
-            AdviceHeader_PT."Port of Arrival" := PostedWhseReceiptHeader_PT."BET FN Port Of Arrival";
-            AdviceHeader_PT."Estimated Time of Arrival ETA" := PostedWhseReceiptHeader_PT."BET FN Estimated Time Of Arriv";
-            AdviceHeader_PT."Bill of Lading No." := PostedWhseReceiptHeader_PT."BET FN Bill Of Freight No";
-            AdviceHeader_PT."Container No." := PostedWhseReceiptHeader_PT."BET FN Container No";
-            AdviceHeader_PT."No. of Boxes" := PostedWhseReceiptHeader_PT."BET FN No Of Boxes";
-            AdviceHeader_PT."Type of shipment" := PostedWhseReceiptHeader_PT."BET FN Type Of Shipment";
-            AdviceHeader_PT."Unit Volume" := PostedWhseReceiptHeader_PT."BET FN Unit Volume";
-            AdviceHeader_PT.Weight := PostedWhseReceiptHeader_PT."BET FN Weight";
-            AdviceHeader_PT."Customs Registration No." := PostedWhseReceiptHeader_PT."BET FN Customers Regn No";
-            AdviceHeader_PT."Container Type" := PostedWhseReceiptHeader_PT."BET FN Container Type"; //BEDAV FD 15.03.16
-            AdviceHeader_PT."Transport Method" := PostedWhseReceiptHeader_PT."BET FN Transport Method"; //BEDAV FD 15.03.16
+            BETFNAdviceHeader."Transport Reference" := PostedWhseReceiptHeader."BET FN Transport Reference";
+            BETFNAdviceHeader."Est. Time of Departure ETD" := PostedWhseReceiptHeader."BET FN Estimated Time Of Dep";
+            BETFNAdviceHeader."Port of Departure" := PostedWhseReceiptHeader."BET FN Port Of Departure";
+            BETFNAdviceHeader."Port of Arrival" := PostedWhseReceiptHeader."BET FN Port Of Arrival";
+            BETFNAdviceHeader."Estimated Time of Arrival ETA" := PostedWhseReceiptHeader."BET FN Estimated Time Of Arriv";
+            BETFNAdviceHeader."Bill of Lading No." := PostedWhseReceiptHeader."BET FN Bill Of Freight No";
+            BETFNAdviceHeader."Container No." := PostedWhseReceiptHeader."BET FN Container No";
+            BETFNAdviceHeader."No. of Boxes" := PostedWhseReceiptHeader."BET FN No Of Boxes";
+            BETFNAdviceHeader."Type of shipment" := PostedWhseReceiptHeader."BET FN Type Of Shipment";
+            BETFNAdviceHeader."Unit Volume" := PostedWhseReceiptHeader."BET FN Unit Volume";
+            BETFNAdviceHeader.Weight := PostedWhseReceiptHeader."BET FN Weight";
+            BETFNAdviceHeader."Customs Registration No." := PostedWhseReceiptHeader."BET FN Customers Regn No";
+            BETFNAdviceHeader."Container Type" := PostedWhseReceiptHeader."BET FN Container Type"; //BEDAV FD 15.03.16
+            BETFNAdviceHeader."Transport Method" := PostedWhseReceiptHeader."BET FN Transport Method"; //BEDAV FD 15.03.16
 
-            OnBeforeAdviceHeaderModify(AdviceHeader_PT, PostedWhseReceiptHeader_PT);
-            AdviceHeader_PT.Modify();
+            OnBeforeAdviceHeaderModify(BETFNAdviceHeader, PostedWhseReceiptHeader);
+            BETFNAdviceHeader.Modify();
 
             //Ext.Dokumente kopieren
-            Clear(FashionDocumentMgt_LC);
-            FashionDocumentMgt_LC.CopyFashionDocuments(Database::"Posted Whse. Receipt Header",
-                                                       PostedWhseReceiptHeader_PT."No.",
-                                                       '',
-                                                       '',
-                                                       '',
-                                                       Database::"BET FN Advice Header",
-                                                       AdviceHeader_PT."No.",
-                                                       '',
-                                                       '',
-                                                       '',
-                                                       false,  //Delete
-                                                       true);  //Overwrite
+            Clear(BETFNFashionDocumentMgt);
+            BETFNFashionDocumentMgt.CopyDocuments(Database::"Posted Whse. Receipt Header",
+                PostedWhseReceiptHeader.SystemId,
+                Database::"BET FN Advice Header",
+                BETFNAdviceHeader.SystemId,
+                false
+            );
         end else begin
-            AdviceLine_PT.Reset();
-            AdviceLine_PT.SetRange("Document No.", AdviceHeader_PT."No.");
-            AdviceLine_PT.FindLast();
+            BETFNAdviceLine.Reset();
+            BETFNAdviceLine.SetRange("Document No.", BETFNAdviceHeader."No.");
+            BETFNAdviceLine.FindLast();
         end;
 
-        CreateWhseRequest(AdviceHeader_PT, false);
-        OnAfterCreateOrFindAdviceHeader(AdviceHeader_PT);
+        CreateWhseRequest(BETFNAdviceHeader, false);
+        OnAfterCreateOrFindAdviceHeader(BETFNAdviceHeader);
     end;
 
     local procedure CreateAdvLine(AdviceHeader_PT: Record "BET FN Advice Header"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var AdviceLine_PT: Record "BET FN Advice Line")
@@ -929,53 +923,53 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     // Ende Storno Lieferung
 
-    procedure CreatePostedDocument(AdviceHeader_PT: Record "BET FN Advice Header"; Finish_P: Boolean)
+    procedure CreatePostedDocument(AdviceHeader: Record "BET FN Advice Header"; Finish: Boolean)
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        PostedAdviceHeader_LT: Record "BET FN Posted Advice Header";
-        PostedAdviceLine_LT: Record "BET FN Posted Advice Line";
-        AdviceLine_LT: Record "BET FN Advice Line";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
+        BETFNPostedAdviceLine: Record "BET FN Posted Advice Line";
+        BETFNAdviceLine: Record "BET FN Advice Line";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Posted Advice Nos.");
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.TestField("Posted Advice Nos.");
 
-        PostedAdviceHeader_LT.Init();
-        PostedAdviceHeader_LT.TransferFields(AdviceHeader_PT);
-        PostedAdviceHeader_LT."No. Series" := AdviceHeader_PT."Shipping No. Series";
-        PostedAdviceHeader_LT.TestField("No. Series");
+        BETFNPostedAdviceHeader.Init();
+        BETFNPostedAdviceHeader.TransferFields(AdviceHeader);
+        BETFNPostedAdviceHeader."No. Series" := AdviceHeader."Shipping No. Series";
+        BETFNPostedAdviceHeader.TestField("No. Series");
 
-        PostedAdviceHeader_LT."No." := AdviceHeader_PT."Shipping No.";
-        PostedAdviceHeader_LT.TestField("No.");
+        BETFNPostedAdviceHeader."No." := AdviceHeader."Shipping No.";
+        BETFNPostedAdviceHeader.TestField("No.");
 
-        PostedAdviceHeader_LT."Source Advice No." := AdviceHeader_PT."No.";
-        PostedAdviceHeader_LT."Creation Date" := WorkDate();
-        PostedAdviceHeader_LT."Created by User" := UserId();
-        PostedAdviceHeader_LT.Insert();
+        BETFNPostedAdviceHeader."Source Advice No." := AdviceHeader."No.";
+        BETFNPostedAdviceHeader."Creation Date" := WorkDate();
+        BETFNPostedAdviceHeader."Created by User" := UserId();
+        BETFNPostedAdviceHeader.Insert();
 
-        AdviceLine_LT.Reset();
-        AdviceLine_LT.SetRange("Document No.", AdviceHeader_PT."No.");
-        if AdviceLine_LT.Find('-') then begin
+        BETFNAdviceLine.Reset();
+        BETFNAdviceLine.SetRange("Document No.", AdviceHeader."No.");
+        if BETFNAdviceLine.Find('-') then begin
             repeat
-                PostedAdviceLine_LT.Init();
-                PostedAdviceLine_LT.TransferFields(AdviceLine_LT);
-                PostedAdviceLine_LT."Document No." := PostedAdviceHeader_LT."No.";
+                BETFNPostedAdviceLine.Init();
+                BETFNPostedAdviceLine.TransferFields(BETFNAdviceLine);
+                BETFNPostedAdviceLine."Document No." := BETFNPostedAdviceHeader."No.";
 
                 //BEDAV DAN 22.11.16 Immer die Liefermenge schreiben, damit auch bei Buchen + Abschließen die Liefermengen im geb. Beleg vorhanden sind
-                PostedAdviceLine_LT."Quantity Received" := AdviceLine_LT."Qty. to Receive Total";
-                PostedAdviceLine_LT."Quantity (Base)" := AdviceLine_LT."Qty. to Receive (Base)";  // beterna CLI 25.10.2018 - Ticket #1191
-                PostedAdviceLine_LT.Finished := Finish_P;
-                PostedAdviceLine_LT.Insert();
-            until AdviceLine_LT.Next() = 0;
+                BETFNPostedAdviceLine."Quantity Received" := BETFNAdviceLine."Qty. to Receive Total";
+                BETFNPostedAdviceLine."Quantity (Base)" := BETFNAdviceLine."Qty. to Receive (Base)";  // beterna CLI 25.10.2018 - Ticket #1191
+                BETFNPostedAdviceLine.Finished := Finish;
+                BETFNPostedAdviceLine.Insert();
+            until BETFNAdviceLine.Next() = 0;
         end;
 
-        if Finish_P then begin
-            PostedAdviceHeader_LT.Finished := Finish_P;
-            PostedAdviceHeader_LT."Finished from User" := UserId();
-            PostedAdviceHeader_LT."Finished at Date" := WorkDate();
-            PostedAdviceHeader_LT."Finished at Time" := Time();
-            PostedAdviceHeader_LT."Posting Date" := PostedAdviceHeader_LT."Finished at Date"; //Für NAVIGATE
-            PostedAdviceHeader_LT.Modify();
+        if Finish then begin
+            BETFNPostedAdviceHeader.Finished := Finish;
+            BETFNPostedAdviceHeader."Finished from User" := UserId();
+            BETFNPostedAdviceHeader."Finished at Date" := WorkDate();
+            BETFNPostedAdviceHeader."Finished at Time" := Time();
+            BETFNPostedAdviceHeader."Posting Date" := BETFNPostedAdviceHeader."Finished at Date"; //Für NAVIGATE
+            BETFNPostedAdviceHeader.Modify();
 
             //BEDAV DAN 22.11.16 Verschoben in FinishAdvice
             /*
@@ -985,19 +979,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
 
         //Ext.Dokumente kopieren
-        Clear(FashionDocumentMgt_LC);
-        FashionDocumentMgt_LC.CopyFashionDocuments(Database::"BET FN Advice Header",
-                                                   AdviceHeader_PT."No.",
-                                                   '',
-                                                   '',
-                                                   '',
-                                                   Database::"BET FN Posted Advice Header",
-                                                   PostedAdviceHeader_LT."No.",
-                                                   '',
-                                                   '',
-                                                   '',
-                                                   false,
-                                                   true);
+        Clear(BETFNFashionDocumentMgt);
+        BETFNFashionDocumentMgt.CopyDocuments(Database::"BET FN Advice Header",
+            AdviceHeader.SystemId,
+            Database::"BET FN Posted Advice Header",
+            BETFNPostedAdviceHeader.SystemId,
+            false
+        );
 
     end;
 
@@ -1053,7 +1041,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if not AdviceLine_LT.IsEmpty() then
             AdviceLine_LT.DeleteAll();
         RecordRef_LRR.GetTable(AdviceHeader_PT);
-        FashionDocumentMgt_LC.RemoveDocumentsforRec(RecordRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocuments(RecordRef_LRR, false);
         AdviceHeader_PT.Delete();
 
         OnAfterFinishAdvice(AdviceHeader_PT);

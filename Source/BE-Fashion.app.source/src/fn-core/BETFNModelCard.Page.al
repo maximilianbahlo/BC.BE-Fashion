@@ -1,32 +1,10 @@
 /// <summary>
-/// 
+/// This page shows detailed information about a fashion model.
 /// 
 /// Modules: [fn-core]
 /// </summary>
 page 5138671 "BET FN Model Card"
 {
-    // Fashion TB (Textbausteine)
-    // Fashion PK
-    // 
-    // BEDAV USC 29.08.13 Filtergroup und Filter im OnOpenPage-Trigger entfernt
-    // BEDAV BSF 31.03.2014 - neue Action "VK-Preisliste ausgeben"
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV USC 03.07.2014 neue Action - RelatedInformation - Pflegesymbole
-    // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
-    // BEDAV USC 18.09.15 - fehlende Images für ActionButtons ergänzt (Sharepoint Fehler ID 542)
-    // BEDAV LT 02.03.16 Lagerplatzinhalte
-    // BEDAV USC 24.05.16 Anpassung Action Create Lots
-    // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
-    // BEDAV FD 31.01.17 #646 CaptionClass von Feld verwenden
-    // BEDAV YB 23.02.17 - Fashion Cloud
-    // beterna YB 04.04.17 Fashion Cloud Objekte und Variablen eingefügt
-    // beterna YB 07.04.17 Action Fashion Cloud Info eingefügt
-    // beterna YB 10.04.17 Steuerungsvariable für Fashion Cloud Daten
-    // beterna FD 26.06.17  - #865 Modellkarte aufräumen/restrukturieren
-    // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
-    // beterna MTH 11.09.18 KBS div. Felder eingeblendet
-    // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
-
     UsageCategory = None;
     Caption = 'Model Card';
     DataCaptionFields = "No.", Description;
@@ -542,42 +520,38 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
-                    Visible = ExtDocsNewVisible_G;
+                    Visible = ExtDocsNewVisible;
 
                     trigger OnAction()
                     var
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                        RecRef: RecordRef;
                     begin
-                        // [fashion-documents] ...
-                        RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
+                        RecRef.GetTable(Rec);
+                        BETFNFashionDocumentMgt.EditDocuments(RecRef);
                     end;
                 }
                 action(ExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
-                    Visible = ExtDocsVisible_G;
+                    Visible = ExtDocsVisible;
 
                     trigger OnAction()
                     var
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                        RecRef: RecordRef;
                     begin
-                        // [fashion-documents] ...
-                        RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
+                        RecRef.GetTable(Rec);
+                        BETFNFashionDocumentMgt.EditDocuments(RecRef);
                     end;
                 }
                 action(ProcessChainNew)
@@ -588,23 +562,23 @@ page 5138671 "BET FN Model Card"
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
-                    Visible = ProcessChainNewVisible_G;
+                    Visible = ProcessChainNewVisible;
 
                     trigger OnAction()
                     var
-                        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
+                        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
                     begin
-                        ProcessChainHeader_LT.Reset();
-                        ProcessChainHeader_LT.SetCurrentKey("Item No.");
-                        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
-                        if not ProcessChainHeader_LT.FindFirst() then begin
-                            ProcessChainHeader_LT.Init();
-                            ProcessChainHeader_LT."No." := '';
-                            ProcessChainHeader_LT."Item No." := Rec."No.";
-                            ProcessChainHeader_LT.Insert(true);
+                        BETFNProcessChainHeader.Reset();
+                        BETFNProcessChainHeader.SetCurrentKey("Item No.");
+                        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
+                        if not BETFNProcessChainHeader.FindFirst() then begin
+                            BETFNProcessChainHeader.Init();
+                            BETFNProcessChainHeader."No." := '';
+                            BETFNProcessChainHeader."Item No." := Rec."No.";
+                            BETFNProcessChainHeader.Insert(true);
                         end;
                         Commit();
-                        Page.RunModal(Page::"BET FN Process Chain List", ProcessChainHeader_LT);
+                        Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
                     end;
                 }
                 action(ProcessChain)
@@ -618,7 +592,7 @@ page 5138671 "BET FN Model Card"
                     RunObject = Page "BET FN Process Chain List";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
-                    Visible = ProcessChainVisible_G;
+                    Visible = ProcessChainVisible;
                 }
                 action(PropertiesNew)
                 {
@@ -631,7 +605,7 @@ page 5138671 "BET FN Model Card"
                     RunObject = Page "BET FN Model Property";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", "Line No.");
-                    Visible = PropertiesNewVisible_G;
+                    Visible = PropertiesNewVisible;
                 }
                 action(Properties)
                 {
@@ -644,7 +618,7 @@ page 5138671 "BET FN Model Card"
                     RunObject = Page "BET FN Model Property";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", "Line No.");
-                    Visible = PropertiesVisible_G;
+                    Visible = PropertiesVisible;
                 }
                 action(MaterialNew)
                 {
@@ -654,7 +628,7 @@ page 5138671 "BET FN Model Card"
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
-                    Visible = MaterialNewVisible_G;
+                    Visible = MaterialNewVisible;
 
                     trigger OnAction()
                     begin
@@ -671,7 +645,7 @@ page 5138671 "BET FN Model Card"
                     PromotedCategory = Category4;
                     RunObject = Page "BET FN Material Card";
                     RunPageLink = Code = FIELD("BET FN Main Material");
-                    Visible = MaterialVisible_G;
+                    Visible = MaterialVisible;
                 }
                 group("Colour Matri&x")
                 {
@@ -688,7 +662,7 @@ page 5138671 "BET FN Model Card"
                         RunObject = Page "BET FN Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Colour Position");
-                        Visible = ColourPosnewVisible_G;
+                        Visible = ColourPosNewVisible;
                     }
                     action(ColourPos)
                     {
@@ -701,7 +675,7 @@ page 5138671 "BET FN Model Card"
                         RunObject = Page "BET FN Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Colour Position");
-                        Visible = ColourPosVisible_G;
+                        Visible = ColourPosVisible;
                     }
                     action(ColourMatrixNew)
                     {
@@ -714,7 +688,7 @@ page 5138671 "BET FN Model Card"
                         RunObject = Page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Colour, "Line No.");
-                        Visible = ColourMatrixNewVisible_G;
+                        Visible = ColourMatrixNewVisible;
                     }
                     action(ColourMatrix)
                     {
@@ -727,7 +701,7 @@ page 5138671 "BET FN Model Card"
                         RunObject = Page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Colour, "Line No.");
-                        Visible = ColourMatrixVisible_G;
+                        Visible = ColourMatrixVisible;
                     }
                 }
                 group(Admeasurements)
@@ -742,22 +716,22 @@ page 5138671 "BET FN Model Card"
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
-                        Visible = AdmScaleDesignNewVisible_G;
+                        Visible = AdmScaleDesignNewVisible;
 
                         trigger OnAction()
                         var
-                            AdmScale_LT: Record "BET FN Admeasurement Scale";
-                            SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
+                            BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+                            BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
                         begin
-                            SizeRunsAssi_LT.Reset();
-                            SizeRunsAssi_LT.SetCurrentKey("Item No.");
-                            SizeRunsAssi_LT.SetRange("Item No.", Rec."No.");
-                            if not SizeRunsAssi_LT.IsEmpty() then;
+                            BETFNSizeRunsAssigned.Reset();
+                            BETFNSizeRunsAssigned.SetCurrentKey("Item No.");
+                            BETFNSizeRunsAssigned.SetRange("Item No.", Rec."No.");
+                            if not BETFNSizeRunsAssigned.IsEmpty() then;
 
-                            AdmScale_LT.Reset();
-                            AdmScale_LT.SetRange("Item No.", Rec."No.");
-                            if AdmScale_LT.IsEmpty() then
-                                AdmScale_LT.CreateAdmeasurement(Rec);
+                            BETFNAdmeasurementScale.Reset();
+                            BETFNAdmeasurementScale.SetRange("Item No.", Rec."No.");
+                            if BETFNAdmeasurementScale.IsEmpty() then
+                                BETFNAdmeasurementScale.CreateAdmeasurement(Rec);
                         end;
                     }
                     action(AdmScaleDesign)
@@ -770,7 +744,7 @@ page 5138671 "BET FN Model Card"
                         PromotedCategory = Category4;
                         RunObject = Page "BET FN Admeasurement Scale Lt";
                         RunPageLink = "Item No." = FIELD("No.");
-                        Visible = AdmScaleDesignVisible_G;
+                        Visible = AdmScaleDesignVisible;
                     }
                     action(AdmScaleMonitoringNew)
                     {
@@ -780,13 +754,13 @@ page 5138671 "BET FN Model Card"
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
-                        Visible = AdmScaleMonitoringNewVisible_G;
+                        Visible = AdmScaleMonitoringNewVisible;
 
                         trigger OnAction()
                         var
-                            AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
+                            BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
                         begin
-                            AdmeasProdDevelopm_LT.CreateAdmeasurement(Rec);
+                            BETFNAdmeasProdDvlpmt.CreateAdmeasurement(Rec);
                         end;
                     }
                     action(AdmScaleMonitoring)
@@ -799,48 +773,21 @@ page 5138671 "BET FN Model Card"
                         PromotedCategory = Category4;
                         RunObject = Page "BET FN Admeas Prod Dvlpmt Lt";
                         RunPageLink = "Item No." = FIELD("No.");
-                        Visible = AdmScaleMonitoringVisible_G;
+                        Visible = AdmScaleMonitoringVisible;
                     }
-                }
-                action(CalcNew)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Calculation';
-                    Tooltip = 'Calculation';
-                    Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    Visible = CalcNewVisible_G;
-
-                    trigger OnAction()
-                    var
-                        CalcHead_LT: Record "BET FN Calculation Header";
-                    begin
-                        CalcHead_LT.Reset();
-                        CalcHead_LT.SetCurrentKey("Item No.", Season);
-                        CalcHead_LT.SetRange("Item No.", Rec."No.");
-                        if not CalcHead_LT.IsEmpty() then
-                            exit;
-
-                        CalcHead_LT.Reset();
-                        CalcHead_LT.Init();
-                        CalcHead_LT.Season := Rec."BET FN Season";
-                        CalcHead_LT."Item No." := Rec."No.";
-                        CalcHead_LT.Insert(true);
-                    end;
                 }
                 action(Calc)
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculation';
-                    Tooltip = 'Calculation';
+                    Caption = 'Calculations';
+                    Tooltip = 'Calculations';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
                     RunObject = Page "BET FN Calculation List";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", Season);
-                    Visible = CalcVisible_G;
+                    Visible = CalcVisible;
                 }
             }
             group("&Item")
@@ -849,8 +796,8 @@ page 5138671 "BET FN Model Card"
                 action("&Item Card")
                 {
                     ApplicationArea = All;
-                    Caption = '&Item Card';
-                    Tooltip = 'Item Card';
+                    Caption = 'Item Card';
+                    ToolTip = 'View and edit detailed information for the item.';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -870,24 +817,25 @@ page 5138671 "BET FN Model Card"
                 }
                 group("E&ntries")
                 {
-                    Caption = 'E&ntries';
+                    Caption = 'Entries';
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
                         ApplicationArea = All;
                         Caption = 'Ledger E&ntries';
-                        Tooltip = 'Ledger E&ntries';
+                        ToolTip = 'View the history of transactions that have been posted for the selected record.';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageView = SORTING("Item No.")
+                                      ORDER(Descending);
                         ShortCutKey = 'Ctrl+F7';
                     }
                     action("&Reservation Entries")
                     {
                         ApplicationArea = All;
                         Caption = '&Reservation Entries';
-                        Tooltip = '&Reservation Entries';
+                        Tooltip = 'View all reservations that are made for the item, either manually or automatically.';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -896,9 +844,9 @@ page 5138671 "BET FN Model Card"
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
-                        ApplicationArea = All;
+                        ApplicationArea = Warehouse;
                         Caption = '&Phys. Inventory Ledger Entries';
-                        Tooltip = 'Phys. Inventory Ledger Entries';
+                        Tooltip = 'View how many units of the item you had in stock at the last physical count.';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -906,9 +854,9 @@ page 5138671 "BET FN Model Card"
                     }
                     action("&Value Entries")
                     {
-                        ApplicationArea = All;
+                        ApplicationArea = Basic, Suite;
                         Caption = '&Value Entries';
-                        Tooltip = 'Value Entries';
+                        ToolTip = 'View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -916,9 +864,9 @@ page 5138671 "BET FN Model Card"
                     }
                     action("Warehouse Entries")
                     {
-                        ApplicationArea = All;
+                        ApplicationArea = Warehouse;
                         Caption = 'Warehouse Entries';
-                        Tooltip = 'Warehouse Entries';
+                        ToolTip = 'View the history of quantities that are registered for the item in warehouse activities. ';
                         Image = Warehouse;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -927,8 +875,8 @@ page 5138671 "BET FN Model Card"
                     action("Stock Value Entry")
                     {
                         ApplicationArea = All;
-                        Caption = 'Stock Value Entry';
-                        Tooltip = 'Stock Value Entry';
+                        Caption = 'Stock Value Entries';
+                        Tooltip = 'Stock Value Entries';
                         Image = CostLedger;
                         RunObject = Page "BET FN Stock Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -938,7 +886,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
-                        Tooltip = 'Item Tracking Entries';
+                        ToolTip = 'View serial or lot numbers that are assigned to items.';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -952,7 +900,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Application Worksheet';
-                        Tooltip = 'Application Worksheet';
+                        ToolTip = 'Edit item applications that are automatically created between item ledger entries during item transactions. Use special functions to manually undo or change item application entries.';
                         Image = ApplicationWorksheet;
                         RunObject = Page "Application Worksheet";
                     }
@@ -994,7 +942,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Statistics';
-                        Tooltip = 'Statistics';
+                        ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
                         Image = Statistics;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -1002,17 +950,17 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         var
-                            ItemStatistics_LP: Page "Item Statistics";
+                            ItemStatistics: Page "Item Statistics";
                         begin
-                            ItemStatistics_LP.SetItem(Rec);
-                            ItemStatistics_LP.RunModal();
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
                         end;
                     }
                     action("Entry Statistics")
                     {
                         ApplicationArea = All;
                         Caption = 'Entry Statistics';
-                        Tooltip = 'Entry Statistics';
+                        ToolTip = 'View statistics for item ledger entries.';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
                         RunPageLink = "No." = FIELD("No."),
@@ -1026,8 +974,8 @@ page 5138671 "BET FN Model Card"
                     action("T&urnover")
                     {
                         ApplicationArea = All;
-                        Caption = 'T&urnover';
-                        Tooltip = 'Turnover';
+                        Caption = 'Turnover';
+                        ToolTip = 'View a detailed account of item turnover by periods after you have set the relevant filters for location and variant.';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
                         RunPageLink = "No." = FIELD("No."),
@@ -1067,11 +1015,11 @@ page 5138671 "BET FN Model Card"
                         PromotedCategory = Category5;
                         trigger OnAction()
                         var
-                            BETFNInventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                            BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                         begin
-                            BETFNInventoryMatrix_LP.SetItemNoFilter(rec."No.");
-                            BETFNInventoryMatrix_LP.SetOnlyItemWithInv(true);
-                            BETFNInventoryMatrix_LP.Run();
+                            BETFNInventoryMatrix.SetItemNoFilter(rec."No.");
+                            BETFNInventoryMatrix.SetOnlyItemWithInv(true);
+                            BETFNInventoryMatrix.Run();
                         end;
                     }
                     action("Advanced Inventory Information")
@@ -1085,11 +1033,11 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         var
-                            AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
+                            BETFNAdvancedInventoryInfo: Page "BET FN Advanced Inventory Info";
                         begin
-                            Clear(AdvancedInventoryInformation_LP);
-                            AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
-                            AdvancedInventoryInformation_LP.Run();
+                            Clear(BETFNAdvancedInventoryInfo);
+                            BETFNAdvancedInventoryInfo.SetItemFilter(Rec."No.");
+                            BETFNAdvancedInventoryInfo.Run();
                         end;
                     }
                 }
@@ -1106,7 +1054,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByEvent());
+                            ItemAvailabilityFormsMgt.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt.ByEvent());
                         end;
                     }
                     action(Period)
@@ -1160,7 +1108,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByBOM());
+                            ItemAvailabilityFormsMgt.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt.ByBOM());
                         end;
                     }
                     action(Timeline)
@@ -1198,11 +1146,11 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         var
-                            ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                            BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                         begin
-                            Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                            ItemAvailabilityMatrix_LP.RunModal();
+                            Clear(BETFNItemAvailabilityMtx);
+                            BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."No.");
+                            BETFNItemAvailabilityMtx.RunModal();
                         end;
                     }
                 }
@@ -1210,7 +1158,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Co&mments';
-                    Tooltip = 'Comments';
+                    ToolTip = 'View or add comments for the record.';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -1292,7 +1240,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = '&Units of Measure';
-                        Tooltip = 'Units of Measure';
+                        ToolTip = 'Set up the different units that the item can be traded in, such as piece, box, or hour.';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1301,7 +1249,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Va&riants';
-                        Tooltip = 'Item Variants';
+                        ToolTip = 'View or edit the item''s variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1339,7 +1287,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Substituti&ons';
-                        Tooltip = 'Substitutions';
+                        ToolTip = 'View substitute items that are set up to be sold instead of the item.';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
                         RunPageLink = Type = CONST(Item),
@@ -1349,7 +1297,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Nonstoc&k Items';
-                        Tooltip = 'Nonstock Items';
+                        ToolTip = 'View the list of items that you do not carry in inventory.';
                         Image = NonStockItem;
                         RunObject = Page "Catalog Item List";
                     }
@@ -1357,7 +1305,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = '&Bin Contents';
-                        Tooltip = 'Bin Contents';
+                        ToolTip = 'View the bin content. A bin can hold several different items. Each item that has been fixed to the bin, placed in the bin, or for which the bin is the default bin appears in this window as a separate line. Some of the fields on the lines contain information about the bin for which you are creating bin content, for example, the bin ranking, and you cannot change these values.';
                         Image = BinContent;
                         RunObject = Page "Bin Content";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1371,24 +1319,24 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         var
-                            AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                            RecordRef_LRR: RecordRef;
+                            BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                            RecRef: RecordRef;
                         begin
                             // Fashion TB
-                            RecordRef_LRR.GetTable(Rec);
-                            AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                            RecRef.GetTable(Rec);
+                            BETFNAdvancedTextMgt.EditAdvancedText(RecRef, true);
                         end;
                     }
                 }
                 group(Montage)
                 {
-                    Caption = 'Montage';
+                    Caption = 'Assembly';
                     Image = AssemblyOrder;
                     action("Assembly Header")
                     {
-                        ApplicationArea = All;
+                        ApplicationArea = Assembly;
                         Caption = 'Assembly Header';
-                        Tooltip = 'Assembly Header';
+                        ToolTip = 'Combine components in simple processes without the need of manufacturing functionality. Sell assembled items by building the item to order or by picking from stock.';
                         Image = AssemblyOrder;
                         RunObject = Page "Assembly Orders";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1409,7 +1357,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Translations';
-                    Tooltip = 'Translations';
+                    ToolTip = 'View or edit translated item descriptions. Translated item descriptions are automatically inserted on documents according to the language code.';
                     Image = Translations;
                     RunObject = Page "Item Translations";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1418,7 +1366,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Identifiers';
-                    Tooltip = 'Identifiers';
+                    ToolTip = 'View a unique identifier for each item that you want warehouse employees to keep track of within the warehouse when using handheld devices. The item identifier can include the item number, the variant code and the unit of measure.';
                     Image = BarCode;
                     RunObject = Page "Item Identifiers";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1433,7 +1381,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Structure';
-                    Tooltip = 'Structure';
+                    ToolTip = 'View the BOM structure.';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -1448,7 +1396,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Cost Shares';
-                    Tooltip = 'Cost Shares';
+                    ToolTip = 'View how the costs of underlying items in the BOM roll up to the parent item. The information is organized according to the BOM structure to reflect at which levels the individual costs apply. Each item level can be collapsed or expanded to obtain an overview or detailed view.';
                     Image = CostBudget;
 
                     trigger OnAction()
@@ -1467,7 +1415,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Assembly BOM';
-                        Tooltip = 'Assembly BOM';
+                        ToolTip = 'View or edit the bill of material that specifies which items and resources are required to assemble the assembly item.';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
                         RunPageLink = "Parent Item No." = FIELD("No.");
@@ -1476,7 +1424,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Where-Used';
-                        Tooltip = 'Where-Used';
+                        Tooltip = 'View a list of production BOMs in which the item is used.';
                         Image = Track;
                         RunObject = Page "Where-Used List";
                         RunPageLink = Type = CONST(Item),
@@ -1492,8 +1440,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
+                            Clear(CalculateStandardCost);
+                            CalculateStandardCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1505,8 +1453,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
+                            Clear(CalculateStandardCost);
+                            CalculateStandardCost.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1518,16 +1466,16 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Production BOM';
-                        Tooltip = 'Production BOM';
+                        ToolTip = 'Open the item''s production bill of material to view or edit its components.';
                         Image = BOM;
                         RunObject = Page "Production BOM";
                         RunPageLink = "No." = FIELD("Production BOM No.");
                     }
                     action(Action1117300014)
                     {
-                        ApplicationArea = All;
+                        ApplicationArea = Manufacturing;
                         Caption = 'Where-Used';
-                        Tooltip = 'Where-Used';
+                        Tooltip = 'View a list of production BOMs in which the item is used.';
                         Image = "Where-Used";
 
                         trigger OnAction()
@@ -1547,8 +1495,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
+                            Clear(CalculateStandardCost);
+                            CalculateStandardCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1624,7 +1572,7 @@ page 5138671 "BET FN Model Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
-                    Tooltip = 'Prepayment Percentages';
+                    Tooltip = 'View or edit the percentages of the price that can be paid as a prepayment.';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1649,7 +1597,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Sales Orders';
-                        Tooltip = 'Sales Orders';
+                        Tooltip = 'View a list of ongoing orders for the item.';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1660,7 +1608,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1673,8 +1621,8 @@ page 5138671 "BET FN Model Card"
                     action("Whs. Shipments")
                     {
                         ApplicationArea = All;
-                        Caption = 'Whs. Shipments';
-                        Tooltip = 'Whs. Shipments';
+                        Caption = 'Warehouse Shipments';
+                        ToolTip = 'View the list of ongoing warehouse shipments.';
                         Image = ShipmentLines;
                         RunObject = Page "Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1688,8 +1636,8 @@ page 5138671 "BET FN Model Card"
                     action("Posted Whs. Shipments")
                     {
                         ApplicationArea = All;
-                        Caption = 'Posted Whs. Shipments';
-                        Tooltip = 'Posted Whs. Shipments';
+                        Caption = 'Posted Whse Shipments';
+                        Tooltip = 'Open the list of posted warehouse shipments.';
                         Image = PostedShipment;
                         Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
@@ -1698,8 +1646,8 @@ page 5138671 "BET FN Model Card"
                     action("Sales Shipments")
                     {
                         ApplicationArea = All;
-                        Caption = 'Sales Shipments';
-                        Tooltip = 'Sales Shipments';
+                        Caption = 'Posted Sales Shipments';
+                        Tooltip = 'Open the list of posted sales shipments.';
                         Image = PostedShipment;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = "No." = FIELD("No.");
@@ -1707,8 +1655,8 @@ page 5138671 "BET FN Model Card"
                     action("Posted Invoices")
                     {
                         ApplicationArea = All;
-                        Caption = 'Posted Invoices';
-                        Tooltip = 'Posted Invoices';
+                        Caption = 'Posted Sales Invoices';
+                        Tooltip = 'Open the list of posted sales invoices.';
                         Image = PostedTaxInvoice;
                         Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
@@ -1717,8 +1665,8 @@ page 5138671 "BET FN Model Card"
                     action("Posted Credit Memos")
                     {
                         ApplicationArea = All;
-                        Caption = 'Posted Credit Memos';
-                        Tooltip = 'Posted Credit Memos';
+                        Caption = 'Posted Sales Credit Memos';
+                        Tooltip = 'Open the list of posted sales credit memos.';
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
@@ -1732,7 +1680,7 @@ page 5138671 "BET FN Model Card"
                 action("Ven&dors")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ven&dors';
+                    Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
@@ -1769,13 +1717,11 @@ page 5138671 "BET FN Model Card"
                     Visible = ExtendedPriceEnabled;
                     Promoted = true;
                     ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
                     trigger OnAction()
-                    var
-                        AmountType: Enum "Price Amount Type";
-                        PriceType: Enum "Price Type";
                     begin
-                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
-                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                        Rec.ShowPriceListLines(Enum::"Price Type"::Purchase, Enum::"Price Amount Type"::Price);
+                        UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
                     end;
                 }
                 action(PurchPriceListsDiscounts)
@@ -1787,19 +1733,17 @@ page 5138671 "BET FN Model Card"
                     Visible = ExtendedPriceEnabled;
                     Promoted = true;
                     ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
+
                     trigger OnAction()
-                    var
-                        AmountType: Enum "Price Amount Type";
-                        PriceType: Enum "Price Type";
                     begin
-                        Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
-                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                        Rec.ShowPriceListLines(Enum::"Price Type"::Purchase, Enum::"Price Amount Type"::Discount);
+                        UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
                     end;
                 }
                 action(Action1117300089)
                 {
                     ApplicationArea = All;
-                    Caption = 'Prepa&yment Percentages';
+                    Caption = 'Prepayment Percentages';
                     Tooltip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Purchase Prepmt. Percentages";
@@ -1808,22 +1752,22 @@ page 5138671 "BET FN Model Card"
                 action("Pla&nned Delivery Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Pla&nned Delivery Dates';
+                    Caption = 'Planned Delivery Dates';
                     Tooltip = 'Planned Delivery Dates';
                     Image = CalendarWorkcenter;
 
                     trigger OnAction()
                     var
-                        FashionSetup_LT: Record "BET FN Fashion Setup";
-                        ProdPlan_LT: Record "BET FN Product Planning";
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
+                        BETFNProductPlanning: Record "BET FN Product Planning";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
-                        FashionSetup_LT.Get();
-                        FashionSetup_LT.TestField(FashionSetup_LT."Current Purchase Season");
-                        if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
-                            Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
+                        BETFNFashionSetup.Get();
+                        BETFNFashionSetup.TestField(BETFNFashionSetup."Current Purchase Season");
+                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
+                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
-                            Page.RunModal(0, ProdPlan_LT);
+                            Page.RunModal(0, BETFNProductPlanning);
                     end;
                 }
                 group(Action1117300083)
@@ -1845,7 +1789,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1865,8 +1809,8 @@ page 5138671 "BET FN Model Card"
                     action("Quality Check Documents")
                     {
                         ApplicationArea = All;
-                        Caption = 'Quality Check Documents';
-                        Tooltip = 'Quality Check Documents';
+                        Caption = 'Quality Checks';
+                        Tooltip = 'Quality Checks';
                         Image = Documents;
                         RunObject = Page "BET FN Quality Checksum";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1941,63 +1885,74 @@ page 5138671 "BET FN Model Card"
                 action("Create &Variants")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Variants';
+                    Caption = 'Create Item Variants';
                     Tooltip = 'Create Item Variants';
-                    Image = ItemVariant;
+                    Image = New;
                     Promoted = true;
-                    PromotedCategory = Category5;
 
                     trigger OnAction()
                     var
-                        ItemVar_LT: Record "Item Variant";
-                        CreateVariantsView_LP: Page "BET FN Create Variants View";
+                        ItemVariant: Record "Item Variant";
+                        BETFNCreateVariantsView: Page "BET FN Create Variants View";
                     begin
                         if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
-                            ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
-                            ItemVar_LT.FilterGroup(2);
-                            Page.RunModal(Page::"Item Variants", ItemVar_LT);
+                            ItemVariant.Reset();
+                            ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
+                            ItemVariant.FilterGroup(2);
+                            Page.RunModal(Page::"Item Variants", ItemVariant);
                         end else begin
-                            Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem(Rec."No.");
-                            CreateVariantsView_LP.RunModal();
+                            Clear(BETFNCreateVariantsView);
+                            BETFNCreateVariantsView.DefItem(Rec."No.");
+                            BETFNCreateVariantsView.RunModal();
                         end;
                     end;
                 }
                 action("Create &EAN Numbers")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &EAN Numbers';
-                    Tooltip = 'Create EAN Numbers';
-                    Image = BarCode;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Category5;
+                    Caption = 'Create EAN-Code';
+                    Tooltip = 'Create EAN-Code';
+                    Image = New;
+                    Promoted = true;
 
                     trigger OnAction()
                     var
-                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                        BETFNItemFunctions: Codeunit "BET FN Item Functions";
                         CreateEanCardQst: Label 'Create EAN Card now?';
                     begin
                         if not Confirm(CreateEanCardQst, false) then
                             exit;
-                        ItemFunctions_LC.CreateEANCards_FN(Rec);
+                        BETFNItemFunctions.CreateEANCards_FN(Rec);
                     end;
                 }
                 action("Create &Lots")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Lots';
-                    Tooltip = 'Create &Lots';
+                    Caption = 'Create Lots';
+                    Tooltip = 'Create Lots';
                     Image = NewLotProperties;
+                    Promoted = true;
 
                     trigger OnAction()
                     var
-                        LotMgt_LC: Codeunit "BET FN Lot Mgt";
+                        BETFNLotMgt: Codeunit "BET FN Lot Mgt";
                     begin
-                        // BEDAV USC 24.05.16...
-                        LotMgt_LC.CreateLot(Rec);
-                        // ...BEDAV USC 24.05.16
+                        BETFNLotMgt.CreateLot(Rec);
                     end;
+                }
+                action(CalcNew)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Calculation';
+                    Tooltip = 'Create Calculation';
+                    Image = NewDocument;
+                    Promoted = true;
+                    Visible = CalcNewVisible;
+
+                    RunObject = Page "BET FN Calculation";
+                    RunPageLink = Season = Field("BET FN Season"),
+                                        "Item No." = Field("No.");
+                    RunPageMode = Create;
                 }
             }
         }
@@ -2005,7 +1960,7 @@ page 5138671 "BET FN Model Card"
 
     trigger OnAfterGetRecord()
     begin
-        ItemCostMgt_GC.CalculateAverageCost(Rec, AverageCostLCY_G, AverageCostACY_G);
+        ItemCostMgt.CalculateAverageCost(Rec, AverageCostLCY, AverageCostACY);
         EnablePlanningControls();
 
         ShowDim();
@@ -2042,42 +1997,42 @@ page 5138671 "BET FN Model Card"
     end;
 
     var
-        CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
-        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        ItemCostMgt_GC: Codeunit ItemCostManagement;
+        CalculateStandardCost: Codeunit "Calculate Standard Cost";
+        ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
+        ItemCostMgt: Codeunit ItemCostManagement;
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         [InDataSet]
-        AdmScaleDesignNewVisible_G: Boolean;
+        AdmScaleDesignNewVisible: Boolean;
         [InDataSet]
-        AdmScaleDesignVisible_G: Boolean;
+        AdmScaleDesignVisible: Boolean;
         [InDataSet]
-        AdmScaleMonitoringNewVisible_G: Boolean;
+        AdmScaleMonitoringNewVisible: Boolean;
         [InDataSet]
-        AdmScaleMonitoringVisible_G: Boolean;
+        AdmScaleMonitoringVisible: Boolean;
         [InDataSet]
-        BOMNewVisible_G: Boolean;
+        BOMNewVisible: Boolean;
         [InDataSet]
-        BOMVisible_G: Boolean;
+        BOMVisible: Boolean;
         [InDataSet]
-        CalcNewVisible_G: Boolean;
+        CalcNewVisible: Boolean;
         [InDataSet]
-        CalcVisible_G: Boolean;
+        CalcVisible: Boolean;
         [InDataSet]
-        ColourMatrixNewVisible_G: Boolean;
+        ColourMatrixNewVisible: Boolean;
         [InDataSet]
-        ColourMatrixVisible_G: Boolean;
+        ColourMatrixVisible: Boolean;
         [InDataSet]
-        ColourPosNewVisible_G: Boolean;
+        ColourPosNewVisible: Boolean;
         [InDataSet]
-        ColourPosVisible_G: Boolean;
+        ColourPosVisible: Boolean;
         [InDataSet]
         DampenerPeriodEnable: Boolean;
         [InDataSet]
         DampenerQtyEnable: Boolean;
         [InDataSet]
-        ExtDocsNewVisible_G: Boolean;
+        ExtDocsNewVisible: Boolean;
         [InDataSet]
-        ExtDocsVisible_G: Boolean;
+        ExtDocsVisible: Boolean;
         [InDataSet]
         FDim1Editable: Boolean;
         [InDataSet]
@@ -2105,9 +2060,9 @@ page 5138671 "BET FN Model Card"
         [InDataSet]
         LotAccumulationPeriodEnable: Boolean;
         [InDataSet]
-        MaterialNewVisible_G: Boolean;
+        MaterialNewVisible: Boolean;
         [InDataSet]
-        MaterialVisible_G: Boolean;
+        MaterialVisible: Boolean;
         [InDataSet]
         MaximumInventoryEnable: Boolean;
         [InDataSet]
@@ -2119,13 +2074,13 @@ page 5138671 "BET FN Model Card"
         [InDataSet]
         OverflowLevelEnable: Boolean;
         [InDataSet]
-        ProcessChainNewVisible_G: Boolean;
+        ProcessChainNewVisible: Boolean;
         [InDataSet]
-        ProcessChainVisible_G: Boolean;
+        ProcessChainVisible: Boolean;
         [InDataSet]
-        PropertiesNewVisible_G: Boolean;
+        PropertiesNewVisible: Boolean;
         [InDataSet]
-        PropertiesVisible_G: Boolean;
+        PropertiesVisible: Boolean;
         [InDataSet]
         ReorderPointEnable: Boolean;
         [InDataSet]
@@ -2133,18 +2088,18 @@ page 5138671 "BET FN Model Card"
         [InDataSet]
         ReschedulingPeriodEnable: Boolean;
         [InDataSet]
-        RoutingNewVisible_G: Boolean;
+        RoutingNewVisible: Boolean;
         [InDataSet]
-        RoutingVisible_G: Boolean;
+        RoutingVisible: Boolean;
         [InDataSet]
         SafetyLeadTimeEnable: Boolean;
         [InDataSet]
         SafetyStockQtyEnable: Boolean;
         [InDataSet]
         TimeBucketEnable: Boolean;
-        AverageCostACY_G: Decimal;
-        AverageCostLCY_G: Decimal;
-        DimCaption_G: array[10] of Text[30];
+        AverageCostACY: Decimal;
+        AverageCostLCY: Decimal;
+        DimCaption: array[10] of Text[30];
         ExtendedPriceEnabled: Boolean;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
@@ -2206,153 +2161,153 @@ page 5138671 "BET FN Model Card"
 
     procedure ShowDim()
     var
-        FashionDefDim_LT: Record "BET FN Fashion Default Dim";
-        DimEdit_L: array[10] of Boolean;
+        BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
+        DimEdit: array[10] of Boolean;
     begin
-        FashionDefDim_LT.FashDimCaptions(DimCaption_G); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
-        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit_L);
+        BETFNFashionDefaultDim.FashDimCaptions(DimCaption); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
+        BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
 
-        FDim1Editable := DimEdit_L[1];
-        FDim2Editable := DimEdit_L[2];
-        FDim3Editable := DimEdit_L[3];
-        FDim4Editable := DimEdit_L[4];
-        FDim5Editable := DimEdit_L[5];
-        FDim6Editable := DimEdit_L[6];
-        FDim7Editable := DimEdit_L[7];
-        FDim8Editable := DimEdit_L[8];
-        FDim9Editable := DimEdit_L[9];
-        FDim10Editable := DimEdit_L[10];
+        FDim1Editable := DimEdit[1];
+        FDim2Editable := DimEdit[2];
+        FDim3Editable := DimEdit[3];
+        FDim4Editable := DimEdit[4];
+        FDim5Editable := DimEdit[5];
+        FDim6Editable := DimEdit[6];
+        FDim7Editable := DimEdit[7];
+        FDim8Editable := DimEdit[8];
+        FDim9Editable := DimEdit[9];
+        FDim10Editable := DimEdit[10];
     end;
 
-    procedure SetActionsVisible(Item_PT: Record Item)
+    procedure SetActionsVisible(Item: Record Item)
     var
-        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
-        ModelProperty_LT: Record "BET FN Model Property";
-        ColourPosition_LT: Record "BET FN Colour Position";
-        ColourPositionMatrix_LT: Record "BET FN Colour Position Matrix";
-        AdmeasurementScale_LT: Record "BET FN Admeasurement Scale";
-        AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
-        CalcHead_LT: Record "BET FN Calculation Header";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        RecRef_LRR: RecordRef;
+        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
+        BETFNModelProperty: Record "BET FN Model Property";
+        BETFNColourPosition: Record "BET FN Colour Position";
+        BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNCalculationHeader: Record "BET FN Calculation Header";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecRef: RecordRef;
     begin
         // [fashion-documents]..
-        RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
-            ExtDocsNewVisible_G := false;
-            ExtDocsVisible_G := true;
+        RecRef.GetTable(Rec);
+        if BETFNFashionDocumentMgt.HasDocument(RecRef) then begin
+            ExtDocsNewVisible := false;
+            ExtDocsVisible := true;
         end else begin
-            ExtDocsNewVisible_G := true;
-            ExtDocsVisible_G := false;
+            ExtDocsNewVisible := true;
+            ExtDocsVisible := false;
         end;
         // ..[fashion-documents]
 
         // Lieferkette/Prozesskette
-        ProcessChainHeader_LT.Reset();
-        ProcessChainHeader_LT.SetCurrentKey("Item No.");
-        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
-        if ProcessChainHeader_LT.IsEmpty() then begin
-            ProcessChainNewVisible_G := true;
-            ProcessChainVisible_G := false;
+        BETFNProcessChainHeader.Reset();
+        BETFNProcessChainHeader.SetCurrentKey("Item No.");
+        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
+        if BETFNProcessChainHeader.IsEmpty() then begin
+            ProcessChainNewVisible := true;
+            ProcessChainVisible := false;
         end else begin
-            ProcessChainNewVisible_G := false;
-            ProcessChainVisible_G := true;
+            ProcessChainNewVisible := false;
+            ProcessChainVisible := true;
         end;
 
         // Eigenschaften
-        ModelProperty_LT.Reset();
-        ModelProperty_LT.SetCurrentKey("Item No.", "Line No.");
-        ModelProperty_LT.SetRange("Item No.", Item_PT."No.");
-        if ModelProperty_LT.IsEmpty() then begin
-            PropertiesNewVisible_G := true;
-            PropertiesVisible_G := false;
+        BETFNModelProperty.Reset();
+        BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
+        BETFNModelProperty.SetRange("Item No.", Item."No.");
+        if BETFNModelProperty.IsEmpty() then begin
+            PropertiesNewVisible := true;
+            PropertiesVisible := false;
         end else begin
-            PropertiesNewVisible_G := false;
-            PropertiesVisible_G := true;
+            PropertiesNewVisible := false;
+            PropertiesVisible := true;
         end;
 
         // Material
-        if Item_PT."BET FN Main Material" = '' then begin
-            MaterialNewVisible_G := true;
-            MaterialVisible_G := false;
+        if Item."BET FN Main Material" = '' then begin
+            MaterialNewVisible := true;
+            MaterialVisible := false;
         end else begin
-            MaterialNewVisible_G := false;
-            MaterialVisible_G := true;
+            MaterialNewVisible := false;
+            MaterialVisible := true;
         end;
 
         // Farbpositionen
-        ColourPosition_LT.Reset();
-        ColourPosition_LT.SetCurrentKey("Item No.", "Colour Position");
-        ColourPosition_LT.SetRange("Item No.", Item_PT."No.");
-        if ColourPosition_LT.IsEmpty() then begin
-            ColourPosNewVisible_G := true;
-            ColourPosVisible_G := false;
+        BETFNColourPosition.Reset();
+        BETFNColourPosition.SetCurrentKey("Item No.", "Colour Position");
+        BETFNColourPosition.SetRange("Item No.", Item."No.");
+        if BETFNColourPosition.IsEmpty() then begin
+            ColourPosNewVisible := true;
+            ColourPosVisible := false;
         end else begin
-            ColourPosNewVisible_G := false;
-            ColourPosVisible_G := true;
+            ColourPosNewVisible := false;
+            ColourPosVisible := true;
         end;
 
         // Farbmatrix
-        ColourPositionMatrix_LT.Reset();
-        ColourPositionMatrix_LT.SetCurrentKey("Item No.", Colour, "Line No.");
-        ColourPositionMatrix_LT.SetRange("Item No.", Item_PT."No.");
-        if ColourPositionMatrix_LT.IsEmpty() then begin
-            ColourMatrixNewVisible_G := true;
-            ColourMatrixVisible_G := false;
+        BETFNColourPositionMatrix.Reset();
+        BETFNColourPositionMatrix.SetCurrentKey("Item No.", Colour, "Line No.");
+        BETFNColourPositionMatrix.SetRange("Item No.", Item."No.");
+        if BETFNColourPositionMatrix.IsEmpty() then begin
+            ColourMatrixNewVisible := true;
+            ColourMatrixVisible := false;
         end else begin
-            ColourMatrixNewVisible_G := false;
-            ColourMatrixVisible_G := true;
+            ColourMatrixNewVisible := false;
+            ColourMatrixVisible := true;
         end;
 
         // Entwurf Maßtabelle
-        AdmeasurementScale_LT.Reset();
-        AdmeasurementScale_LT.SetRange("Item No.", Item_PT."No.");
-        if AdmeasurementScale_LT.IsEmpty() then begin
-            AdmScaleDesignNewVisible_G := true;
-            AdmScaleDesignVisible_G := false;
+        BETFNAdmeasurementScale.Reset();
+        BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
+        if BETFNAdmeasurementScale.IsEmpty() then begin
+            AdmScaleDesignNewVisible := true;
+            AdmScaleDesignVisible := false;
         end else begin
-            AdmScaleDesignNewVisible_G := false;
-            AdmScaleDesignVisible_G := true;
+            AdmScaleDesignNewVisible := false;
+            AdmScaleDesignVisible := true;
         end;
 
         // Produktüberwachung Maßtabelle
-        AdmeasProdDevelopm_LT.Reset();
-        AdmeasProdDevelopm_LT.SetRange("Item No.", Item_PT."No.");
-        if AdmeasProdDevelopm_LT.IsEmpty() then begin
-            AdmScaleMonitoringNewVisible_G := true;
-            AdmScaleMonitoringVisible_G := false;
+        BETFNAdmeasProdDvlpmt.Reset();
+        BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
+        if BETFNAdmeasProdDvlpmt.IsEmpty() then begin
+            AdmScaleMonitoringNewVisible := true;
+            AdmScaleMonitoringVisible := false;
         end else begin
-            AdmScaleMonitoringNewVisible_G := false;
-            AdmScaleMonitoringVisible_G := true;
+            AdmScaleMonitoringNewVisible := false;
+            AdmScaleMonitoringVisible := true;
         end;
 
         // Kalkulation
-        CalcHead_LT.Reset();
-        CalcHead_LT.SetRange("Item No.", Item_PT."No.");
-        if CalcHead_LT.IsEmpty() then begin
-            CalcNewVisible_G := true;
-            CalcVisible_G := false;
+        BETFNCalculationHeader.Reset();
+        BETFNCalculationHeader.SetRange("Item No.", Item."No.");
+        if BETFNCalculationHeader.IsEmpty() then begin
+            CalcNewVisible := true;
+            CalcVisible := false;
         end else begin
-            CalcNewVisible_G := false;
-            CalcVisible_G := true;
+            CalcNewVisible := false;
+            CalcVisible := true;
         end;
 
         // Arbeitsplan
-        if Item_PT."Routing No." = '' then begin
-            RoutingNewVisible_G := true;
-            RoutingVisible_G := false;
+        if Item."Routing No." = '' then begin
+            RoutingNewVisible := true;
+            RoutingVisible := false;
         end else begin
-            RoutingNewVisible_G := false;
-            RoutingVisible_G := true;
+            RoutingNewVisible := false;
+            RoutingVisible := true;
         end;
 
         // Stückliste
-        if Item_PT."Production BOM No." = '' then begin
-            BOMNewVisible_G := true;
-            BOMVisible_G := false;
+        if Item."Production BOM No." = '' then begin
+            BOMNewVisible := true;
+            BOMVisible := false;
         end else begin
-            BOMNewVisible_G := false;
-            BOMVisible_G := true;
+            BOMNewVisible := false;
+            BOMVisible := true;
         end;
     end;
 
@@ -2374,7 +2329,7 @@ page 5138671 "BET FN Model Card"
     begin
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
-        if PriceListLine.IsEmpty then
+        if PriceListLine.IsEmpty() then
             exit(CreateNewTxt);
         exit(ViewExistingTxt);
     end;

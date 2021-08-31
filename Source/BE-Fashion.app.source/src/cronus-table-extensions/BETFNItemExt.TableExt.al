@@ -741,7 +741,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5138670; "BET FN Attachments"; Boolean)
         {
             CalcFormula = Exist("BET FN Fashion Document" WHERE("Source Table" = CONST(27),
-                                                          "Source Field 1" = FIELD("No.")));
+                                                          "Source SystemId" = FIELD(SystemId)));
             Caption = 'Attachments';
             Editable = false;
             FieldClass = FlowField;

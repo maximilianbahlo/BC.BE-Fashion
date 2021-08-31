@@ -249,7 +249,7 @@ page 5138689 "BET FN Model List"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -262,7 +262,7 @@ page 5138689 "BET FN Model List"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }
@@ -270,7 +270,7 @@ page 5138689 "BET FN Model List"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -283,7 +283,7 @@ page 5138689 "BET FN Model List"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }
@@ -1229,7 +1229,7 @@ page 5138689 "BET FN Model List"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1354,7 +1354,7 @@ page 5138689 "BET FN Model List"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1374,8 +1374,8 @@ page 5138689 "BET FN Model List"
                     action("Quality Check Documents")
                     {
                         ApplicationArea = All;
-                        Caption = 'Quality Check Documents';
-                        Tooltip = 'Quality Check Documents';
+                        Caption = 'Quality Checks';
+                        Tooltip = 'Quality Checks';
                         Image = Documents;
                         RunObject = Page "BET FN Quality Checksum";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1746,7 +1746,7 @@ page 5138689 "BET FN Model List"
     begin
         // [fashion-documents]...
         RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+        if FashionDocumentMgt_LC.HasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
             ExtDocsVisible_G := true;
         end else begin

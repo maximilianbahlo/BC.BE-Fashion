@@ -947,7 +947,7 @@ page 5407557 "BET FN WS Items"
                 {
                     ApplicationArea = All;
                     Caption = 'Return Orders';
-                    Tooltip = 'Return Orders';
+                    ToolTip = 'Open the list of ongoing return orders.';
                     Image = ReturnOrder;
                     RunObject = Page "Purchase Return Orders";
                     RunPageLink = Type = CONST(Item),

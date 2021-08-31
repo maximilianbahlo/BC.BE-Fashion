@@ -98316,7 +98316,6 @@
         <trans-unit id="Codeunit 472568925 - Method 3534827957 - NamedType 2294161522" size-unit="char" translate="yes" xml:space="preserve">
           <source>No corresponding Price Source Type found for Sales Price Type %1.</source>
           <target state="translated">Für die Verkaufspreisart %1 wurde kein entsprechender Preisherkunftstyp gefunden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 Sales Price Type.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Price Calc - Method SalesTypeToPriceSourceType - NamedType PriceListMissingErr</note>
         </trans-unit>
@@ -98325,6 +98324,12 @@
           <target state="translated">Keine BE-Fashion Einrichtung gefunden. Bitte öffnen Sie "Fashion Setup" um BE-Fashion zu konfigurieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Setup - Method GetFashionSetup - NamedType NoSetupFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 282602744 - Method 2605627012 - NamedType 2138144800" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must set up user ID %1 in the User Setup window.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">You must set up user ID %1 in the User Setup window.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Setup - Method GetUserSetup - NamedType UserIdNotInSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1613538130 - Method 1757464309 - NamedType 1359181463" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 already exists for item %3.</source>
@@ -101865,6 +101870,12 @@
           <target state="translated">Frage Werte ab</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CalcPhysInvOrderByQuery - NamedType QueryDataLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2530805830 - Method 1948028105 - NamedType 3597588690" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CheckIfPhysInvtLineCalcIsAllowed - NamedType CreatedFromPhysInvMgtErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2530805830 - Method 3691287426 - NamedType 2068525013" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Document</source>
@@ -109079,8 +109090,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Scale Lt - Control Version No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2711229752 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Scale Lt - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -116675,8 +116687,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300112 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 78233301 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300110 - Property ToolTip</note>
         </trans-unit>
@@ -116927,8 +116940,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -116939,14 +116953,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 4145081315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Whs. Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 4145081315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
@@ -117989,8 +118005,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300015 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2961070435 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300013 - Property ToolTip</note>
         </trans-unit>
@@ -118241,8 +118258,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -118253,14 +118271,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 4145081315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Whs. Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 4145081315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
@@ -123731,8 +123751,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Component Providing Crd - Action S&amp;hipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2413690241 - Action 2793837715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Invoices</source>
-          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Component Providing Crd - Action SalesInv - Property ToolTip</note>
         </trans-unit>
@@ -128311,14 +128332,12 @@
         <trans-unit id="Page 2599503177 - Action 1253289846 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview of all distributions</source>
           <target state="translated">Übersicht aller Verteiler</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action List all Distributions - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 1253289846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overview of all distributions</source>
           <target state="translated">Übersicht aller Verteiler</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action List all Distributions - Property Caption</note>
         </trans-unit>
@@ -128343,21 +128362,18 @@
         <trans-unit id="Page 2599503177 - Action 1162404852 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Order</source>
           <target state="translated">Verkaufsauftrag</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action &amp;Order - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 1162404852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Order</source>
           <target state="translated">Verkaufsauftrag</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action &amp;Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 1162404852 - Method 1377591017 - NamedType 72896027" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no sales order for this distribution line.</source>
           <target state="translated">Es gibt keinen Verkaufsauftrag zu dieser Verteilerzeile.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action &amp;Order - Method OnAction - NamedType NoOrderExistErr</note>
         </trans-unit>
@@ -128370,21 +128386,18 @@
         <trans-unit id="Page 2599503177 - Action 3720960067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Sales Orders</source>
           <target state="translated">Verkaufsaufträge errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action Create Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 3720960067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Sales Orders</source>
           <target state="translated">Verkaufsaufträge errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action Create Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2599503177 - Action 3720960067 - Method 1377591017 - NamedType 2067819169" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Sales Orders from Distribution Order?</source>
           <target state="translated">Sollen aus dem Verteiler Verkaufsaufträge errichtet werden?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Order - Action Create Orders - Method OnAction - NamedType CreateOrdersQst</note>
         </trans-unit>
@@ -134659,8 +134672,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Sales Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2549413704 - Action 3434938165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Invoices</source>
-          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Sales Invoices - Property ToolTip</note>
         </trans-unit>
@@ -134671,8 +134685,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Sales Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2549413704 - Action 1840709038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -134683,8 +134698,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Sales Shipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2549413704 - Action 3653668057 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Warehouse Shipments</source>
-          <target state="translated">Geb. Warenausgänge</target>
+          <source>Open the list of posted warehouse shipments.</source>
+          <target state="translated">Öffnet die Liste gebuchter Warenausgänge.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Posted Warehouse Shipments - Property ToolTip</note>
         </trans-unit>
@@ -134761,8 +134777,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Sales Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2549413704 - Action 1558066289 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Role Center - Action Warehouse Shipment List - Property ToolTip</note>
         </trans-unit>
@@ -138655,8 +138672,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Action1119402019 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2636675437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Action1119402021 - Property ToolTip</note>
         </trans-unit>
@@ -140407,8 +140425,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Sales Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3434938165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Invoices</source>
-          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Sales Invoices - Property ToolTip</note>
         </trans-unit>
@@ -140419,8 +140438,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Sales Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1840709038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -140431,8 +140451,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Sales Shipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3653668057 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Warehouse Shipments</source>
-          <target state="translated">Geb. Warenausgänge</target>
+          <source>Open the list of posted warehouse shipments.</source>
+          <target state="translated">Öffnet die Liste gebuchter Warenausgänge.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Posted Warehouse Shipments - Property ToolTip</note>
         </trans-unit>
@@ -140953,8 +140974,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Sales Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 1558066289 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Warehouse Shipment List - Property ToolTip</note>
         </trans-unit>
@@ -167275,8 +167297,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Fashion Details - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 3372226281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action &amp;External Documents - Property ToolTip</note>
         </trans-unit>
@@ -167671,8 +167694,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action PurchPriceListsDiscounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -168571,8 +168595,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action PurchPriceListsDiscounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -173341,8 +173366,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Distribution Lines - Action Show Keep in Stock Qty. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3229938762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Distribution List</source>
-          <target state="translated">Artikelverteilung Übers.</target>
+          <source>Item Distributions</source>
+          <target state="translated">Artikelverteilungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Distribution List - Property Caption</note>
         </trans-unit>
@@ -179599,8 +179625,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Warehouse Receipts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 295131730 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Warehouse Shipments - Property ToolTip</note>
         </trans-unit>
@@ -180097,8 +180124,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Posted Purchase Receipts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1840709038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Posted Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -186349,20 +186377,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Item - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1858756521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Card</source>
-          <target state="translated">Artikelkarte</target>
+          <source>View and edit detailed information for the item.</source>
+          <target state="translated">Zeigt detaillierte Informationen über den Artikel an oder bearbeitet diese.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Item Card - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1858756521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Item Card</source>
-          <target state="translated">&amp;Artikelkarte</target>
+          <source>Item Card</source>
+          <target state="translated">Artikelkarte</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Item Card - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Comments</source>
-          <target state="translated">Bemerkungen</target>
+          <source>View or add comments for the record.</source>
+          <target state="translated">Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Co&amp;mments - Property ToolTip</note>
         </trans-unit>
@@ -186373,14 +186404,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Co&amp;mments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 956727360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;ntries</source>
-          <target state="translated">&amp;Posten</target>
+          <source>Entries</source>
+          <target state="translated">Posten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action E&amp;ntries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3827382521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Phys. Inventory Ledger Entries</source>
-          <target state="translated">&amp;Inventurposten</target>
+          <source>View how many units of the item you had in stock at the last physical count.</source>
+          <target state="translated">Zeigen Sie an, wie viele Einheiten des Artikels bei der letzten physischen Zählung auf Lager waren.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Phys. Inventory Ledger Entries - Property ToolTip</note>
         </trans-unit>
@@ -186391,8 +186424,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Phys. Inventory Ledger Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3647306376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Reservation Entries</source>
-          <target state="translated">&amp;Reservierungsposten</target>
+          <source>View all reservations that are made for the item, either manually or automatically.</source>
+          <target state="translated">Zeigt die Posten für alle manuell oder automatisch durchgeführten Reservierungen an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Reservation Entries - Property ToolTip</note>
         </trans-unit>
@@ -186403,8 +186437,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Reservation Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2270291913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Value Entries</source>
-          <target state="translated">Wertposten</target>
+          <source>View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.</source>
+          <target state="translated">Zeigt die Historie der gebuchten Beträge an, die den Wert des Artikels beeinflussen. Wertposten werden für jede Transaktionen des Artikels erstellt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Value Entries - Property ToolTip</note>
         </trans-unit>
@@ -186415,8 +186450,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Value Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1239327232 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Application Worksheet</source>
-          <target state="translated">Ausgleichsvorschlag</target>
+          <source>Edit item applications that are automatically created between item ledger entries during item transactions. Use special functions to manually undo or change item application entries.</source>
+          <target state="translated">Bearbeiten Sie Artikelausgleiche, die automatisch zwischen Artikelposten während Artikeltransaktionen erstellt werden. Verwenden Sie besondere Funktionen, um Artikelausgleichsposten manuell zurückzunehmen oder zu ändern.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Application Worksheet - Property ToolTip</note>
         </trans-unit>
@@ -186451,8 +186487,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Deducer Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 162725634 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Tracking Entries</source>
-          <target state="translated">Artikel&amp;verfolgungsposten</target>
+          <source>View serial or lot numbers that are assigned to items.</source>
+          <target state="translated">Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Item &amp;Tracking Entries - Property ToolTip</note>
         </trans-unit>
@@ -186463,8 +186500,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Item &amp;Tracking Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1111476699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
-          <target state="translated">&amp;Posten</target>
+          <source>View the history of transactions that have been posted for the selected record.</source>
+          <target state="translated">Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Ledger E&amp;ntries - Property ToolTip</note>
         </trans-unit>
@@ -186487,20 +186525,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Sales Bonus Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3662869281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Stock Value Entry</source>
+          <source>Stock Value Entries</source>
           <target state="translated">VK-Lagerwertposten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Stock Value Entry - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3662869281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Stock Value Entry</source>
+          <source>Stock Value Entries</source>
           <target state="translated">VK-Lagerwertposten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Stock Value Entry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3183467001 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Entries</source>
-          <target state="translated">Lagerplatzposten</target>
+          <source>View the history of quantities that are registered for the item in warehouse activities. </source>
+          <target state="translated">Zeigt die Historie der Mengen an, die für den Artikel in Lageraktivitäten registriert werden. </target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Warehouse Entries - Property ToolTip</note>
         </trans-unit>
@@ -186511,8 +186552,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Warehouse Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3076206668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Identifiers</source>
-          <target state="translated">Artikelbarcodes</target>
+          <source>View a unique identifier for each item that you want warehouse employees to keep track of within the warehouse when using handheld devices. The item identifier can include the item number, the variant code and the unit of measure.</source>
+          <target state="translated">Zeigt einen eindeutigen Bezeichner für jeden Artikel an, der innerhalb des Lagers bei Verwendung eines mobilen Gerätes verfolgt werden soll. Der Artikelbarcode kann die Artikelnr., den Variantencode und die Einheit enthalten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Identifiers - Property ToolTip</note>
         </trans-unit>
@@ -186673,8 +186715,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Item Details - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 4285823019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bin Contents</source>
-          <target state="translated">Lagerplatzinhalt</target>
+          <source>View the bin content. A bin can hold several different items. Each item that has been fixed to the bin, placed in the bin, or for which the bin is the default bin appears in this window as a separate line. Some of the fields on the lines contain information about the bin for which you are creating bin content, for example, the bin ranking, and you cannot change these values.</source>
+          <target state="translated">Zeigt den Lagerplatzinhalt an. Ein Lagerplatz kann mehrere verschiedene Artikel enthalten. Jeder Artikel, der mit dem Lagerplatz verknüpft wurde, am Lagerplatz eingelagert wurde oder für den der Lagerplatz der Standardlagerplatz ist, wird in diesem Fenster in einer separaten Zeile angezeigt. Einige der Felder in den Zeilen enthalten Informationen über den Lagerplatz, für den Sie Lagerplatzinhalt wie etwa die Lagerplatzpriorität erstellen, und Sie können diese Werte nicht ändern.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Bin Contents - Property ToolTip</note>
         </trans-unit>
@@ -186709,8 +186752,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Oversizes - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1934293742 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Units of Measure</source>
-          <target state="translated">Einheiten</target>
+          <source>Set up the different units that the item can be traded in, such as piece, box, or hour.</source>
+          <target state="translated">Richtet die verschiedenen Einheiten ein, in denen der Artikel gehandelt werden kann, wie Stück, Karton oder Stunde.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &amp;Units of Measure - Property ToolTip</note>
         </trans-unit>
@@ -186793,8 +186837,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Lots - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3696516953 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Nonstock Items</source>
-          <target state="translated">Katalogartikel</target>
+          <source>View the list of items that you do not carry in inventory.</source>
+          <target state="translated">Zeigt die Liste der Artikel an, die Sie nicht im Lager führen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Nonstoc&amp;k Items - Property ToolTip</note>
         </trans-unit>
@@ -186829,8 +186874,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Size Runs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1127181102 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Substitutions</source>
-          <target state="translated">Ersatzartikel</target>
+          <source>View substitute items that are set up to be sold instead of the item.</source>
+          <target state="translated">Zeigen Sie Ersatzartikel an, die eingerichtet sind, um anstelle des Artikels verkauft zu werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Substituti&amp;ons - Property ToolTip</note>
         </trans-unit>
@@ -186841,8 +186887,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Substituti&amp;ons - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 560452558 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Variants</source>
-          <target state="translated">Artikelvarianten</target>
+          <source>View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.</source>
+          <target state="translated">Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Va&amp;riants - Property ToolTip</note>
         </trans-unit>
@@ -186865,14 +186912,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Washing Labels - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3247000253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Montage</source>
+          <source>Assembly</source>
           <target state="translated">Montage</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Montage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2091775483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assembly Header</source>
-          <target state="translated">Montagekopf</target>
+          <source>Combine components in simple processes without the need of manufacturing functionality. Sell assembled items by building the item to order or by picking from stock.</source>
+          <target state="translated">Komponenten in einfachen Verfahren ohne Fertigungsfunktionen kombinieren. Montierte Artikel verkaufen, indem Artikel durch Auftragsmontage erstellt oder aus dem Lager kommissioniert werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Assembly Header - Property ToolTip</note>
         </trans-unit>
@@ -186913,8 +186962,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Statistics - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 975666187 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Statistics</source>
-          <target state="translated">Statistik</target>
+          <source>View statistical information, such as the value of posted entries, for the record.</source>
+          <target state="translated">Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300147 - Property ToolTip</note>
         </trans-unit>
@@ -186925,8 +186975,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300147 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 162786187 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Entry Statistics</source>
-          <target state="translated">Buchungsstatistik</target>
+          <source>View statistics for item ledger entries.</source>
+          <target state="translated">Zeigt die Statistik für Artikelposten an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Entry Statistics - Property ToolTip</note>
         </trans-unit>
@@ -186937,20 +186988,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Entry Statistics - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3764889183 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Turnover</source>
-          <target state="translated">Umsatz</target>
+          <source>View a detailed account of item turnover by periods after you have set the relevant filters for location and variant.</source>
+          <target state="translated">Zeigt eine detaillierte Aufstellung des Artikelumsatzes nach Perioden an, nachdem Sie die gewünschten Filter für Lagerort und Variante festgelegt haben.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action T&amp;urnover - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3764889183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>T&amp;urnover</source>
-          <target state="translated">&amp;Umsatz</target>
+          <source>Turnover</source>
+          <target state="translated">Umsatz</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action T&amp;urnover - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2653012956 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Translations</source>
-          <target state="translated">Übersetzungen</target>
+          <source>View or edit translated item descriptions. Translated item descriptions are automatically inserted on documents according to the language code.</source>
+          <target state="translated">Zeigt übersetzte Artikelbeschreibungen an oder bearbeitet sie. Übersetzte Artikelbeschreibungen werden automatisch gemäß dem Sprachcode in Belege eingefügt.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Translations - Property ToolTip</note>
         </trans-unit>
@@ -187021,28 +187075,18 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action AdmScaleMonitoringNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 4171318679 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation</source>
-          <target state="translated">Kalkulation</target>
+          <source>Calculations</source>
+          <target state="translated">Kalkulationen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Calc - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 4171318679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Calculation</source>
-          <target state="translated">&amp;Kalkulation</target>
+          <source>Calculations</source>
+          <target state="translated">Kalkulationen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Calc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1456164491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation</source>
-          <target state="translated">Kalkulation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action CalcNew - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1456164491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation</source>
-          <target state="translated">Kalkulation</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action CalcNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3559286431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Matri&amp;x</source>
@@ -187099,8 +187143,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action ColourPosNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -187111,8 +187156,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -187261,8 +187307,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300083 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3085431502 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300081 - Property ToolTip</note>
         </trans-unit>
@@ -187297,14 +187344,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Advices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2616744569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Quality Check Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2616744569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Quality Check Documents - Property Caption</note>
         </trans-unit>
@@ -187315,8 +187364,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300089 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3892037142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepa&amp;yment Percentages</source>
-          <target state="translated">&amp;Vorauszahlungsprozentsätze</target>
+          <source>Prepayment Percentages</source>
+          <target state="translated">Vorauszahlungs Prozentsätze</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300089 - Property Caption</note>
         </trans-unit>
@@ -187351,8 +187401,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Pla&amp;nned Delivery Dates - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2718363635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pla&amp;nned Delivery Dates</source>
-          <target state="translated">Geplante Liefer&amp;termine</target>
+          <source>Planned Delivery Dates</source>
+          <target state="translated">Geplante Liefertermine</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Pla&amp;nned Delivery Dates - Property Caption</note>
         </trans-unit>
@@ -187393,8 +187444,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Ven&amp;dors - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1911892283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ven&amp;dors</source>
-          <target state="translated">&amp;Kreditoren</target>
+          <source>Vendors</source>
+          <target state="translated">Kreditoren</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Ven&amp;dors - Property Caption</note>
         </trans-unit>
@@ -187411,8 +187463,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Assemb&amp;ly - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2167191298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assembly BOM</source>
-          <target state="translated">Montagestückliste</target>
+          <source>View or edit the bill of material that specifies which items and resources are required to assemble the assembly item.</source>
+          <target state="translated">Anzeigen oder Bearbeiten der Stückliste an, der die Artikel und Ressourcen erforderlich, um den Montageartikel zu montieren erhalten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action AssemblyBOM - Property ToolTip</note>
         </trans-unit>
@@ -187447,8 +187500,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Calc. Unit Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3114594945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Where-Used</source>
-          <target state="translated">Artikelverwendungsübersicht</target>
+          <source>View a list of production BOMs in which the item is used.</source>
+          <target state="translated">Zeigt eine Liste der Fertigungsstücklisten an, in denen der Artikel verwendet wird.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Where-Used - Property ToolTip</note>
         </trans-unit>
@@ -187459,8 +187513,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Where-Used - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3599785199 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cost Shares</source>
-          <target state="translated">Kostenanteile</target>
+          <source>View how the costs of underlying items in the BOM roll up to the parent item. The information is organized according to the BOM structure to reflect at which levels the individual costs apply. Each item level can be collapsed or expanded to obtain an overview or detailed view.</source>
+          <target state="translated">Zeigt an, wie die Kosten der zugrunde liegenden Artikel in der Stückliste zu den übergeordneten Artikeln berechnet werden. Diese Informationen sind gemäß der Stücklistenstruktur unterteilt, um zu zeigen, welche Kosten auf den jeweiligen Ebenen entstehen. Jede Artikelebene kann erweitert oder reduziert werden, um eine Übersicht oder eine detaillierte Ansicht zu erhalten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Cost Shares - Property ToolTip</note>
         </trans-unit>
@@ -187489,8 +187544,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300012 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2323373818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Where-Used</source>
-          <target state="translated">Artikelverwendungsübersicht</target>
+          <source>View a list of production BOMs in which the item is used.</source>
+          <target state="translated">Zeigt eine Liste der Fertigungsstücklisten an, in denen der Artikel verwendet wird.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300014 - Property ToolTip</note>
         </trans-unit>
@@ -187501,8 +187557,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300014 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1211261581 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production BOM</source>
-          <target state="translated">Fertigungsstückliste</target>
+          <source>Open the item's production bill of material to view or edit its components.</source>
+          <target state="translated">Öffnet die Fertigungsstückliste des Artikels, um dessen Komponenten anzuzeigen oder zu bearbeiten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Production BOM - Property ToolTip</note>
         </trans-unit>
@@ -187513,8 +187570,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Production BOM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2369427383 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Structure</source>
-          <target state="translated">Kundenstruktur</target>
+          <source>View the BOM structure.</source>
+          <target state="translated">Zeigt die Stücklistenstruktur an.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Structure - Property ToolTip</note>
         </trans-unit>
@@ -187537,8 +187595,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Orders</source>
-          <target state="translated">Verkaufsaufträge</target>
+          <source>View a list of ongoing orders for the item.</source>
+          <target state="translated">Zeigt eine Liste laufender Bestellungen für den Artikel.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Orders - Property ToolTip</note>
         </trans-unit>
@@ -187549,8 +187608,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -187561,14 +187621,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 4145081315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Whs. Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 4145081315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
@@ -187591,56 +187653,65 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2320419527 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Credit Memos</source>
-          <target state="translated">Geb. Gutschriften</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Credit Memos - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2320419527 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Credit Memos</source>
-          <target state="translated">Geb. Gutschriften</target>
+          <source>Posted Sales Credit Memos</source>
+          <target state="translated">Geb. Verkaufsgutschriften</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1424590445 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Invoices</source>
-          <target state="translated">Geb. Rechnungen</target>
+          <source>Open the list of posted sales invoices.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufsrechnungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Invoices - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1424590445 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Invoices</source>
-          <target state="translated">Geb. Rechnungen</target>
+          <source>Posted Sales Invoices</source>
+          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2207612500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Whs. Shipments</source>
-          <target state="translated">Geb. Warenausgänge</target>
+          <source>Open the list of posted warehouse shipments.</source>
+          <target state="translated">Öffnet die Liste gebuchter Warenausgänge.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Whs. Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2207612500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Whs. Shipments</source>
-          <target state="translated">Geb. Warenausgänge</target>
+          <source>Posted Whse Shipments</source>
+          <target state="translated">Gebuchte Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Posted Whs. Shipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3790224389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Shipments</source>
-          <target state="translated">Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Sales Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3790224389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Shipments</source>
-          <target state="translated">Verkaufslieferungen</target>
+          <source>Posted Sales Shipments</source>
+          <target state="translated">Geb. Verkaufslieferungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Sales Shipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 1361257300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepayment Percentages</source>
-          <target state="translated">Vorauszahlungs Prozentsätze</target>
+          <source>View or edit the percentages of the price that can be paid as a prepayment.</source>
+          <target state="translated">Zeigt die Prozentsätze des Preises an, oder ermöglicht deren Bearbeitung, die als Vorauszahlung beglichen werden können.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Prepa&amp;yment Percentages - Property ToolTip</note>
         </trans-unit>
@@ -187704,6 +187775,20 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2782619524 - Action 1456164491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Calculation.</source>
+          <target state="needs-translation"/>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action CalcNew - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2782619524 - Action 1456164491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Calculation</source>
+          <target state="translated">Kalkulation errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action CalcNew - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2394472684 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a copy of the current item.</source>
           <target state="translated">Erstellen Sie eine Kopie des aktuellen Artikels.</target>
@@ -187717,32 +187802,37 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action CopyItem - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 242266516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create EAN Numbers</source>
-          <target state="translated">EAN-Nummern errichten</target>
+          <source>Create EAN-Code</source>
+          <target state="translated">EAN-Code errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;EAN Numbers - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 242266516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;EAN Numbers</source>
-          <target state="translated">EAN-Nummer errichten</target>
+          <source>Create EAN-Code</source>
+          <target state="translated">EAN-Code errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;EAN Numbers - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 242266516 - Method 1377591017 - NamedType 1111353232" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create EAN Card now?</source>
-          <target state="translated">EAN-Sätze jetzt errichten?</target>
+          <source>Create EAN-Code now?</source>
+          <target state="translated">EAN-Code jetzt errichten?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;EAN Numbers - Method OnAction - NamedType CreateEanCardQst</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3273979426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;Lots</source>
-          <target state="translated">Errichte &amp;Lots</target>
+          <source>Create Lots</source>
+          <target state="translated">Lots errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;Lots - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3273979426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;Lots</source>
-          <target state="translated">Errichte &amp;Lots</target>
+          <source>Create Lots</source>
+          <target state="translated">Lots errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;Lots - Property Caption</note>
         </trans-unit>
@@ -187753,8 +187843,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;Variants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3123461770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;Variants</source>
-          <target state="translated">Varianten errichten</target>
+          <source>Create Item Variants</source>
+          <target state="translated">Artikelvarianten erstellen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;Variants - Property Caption</note>
         </trans-unit>
@@ -188017,8 +188108,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300092 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 4016811515 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300093 - Property ToolTip</note>
         </trans-unit>
@@ -188041,14 +188133,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Advices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2616744569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Quality Check Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2616744569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Quality Check Documents - Property Caption</note>
         </trans-unit>
@@ -188893,8 +188987,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action ColourPosNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -188905,8 +189000,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -189025,8 +189121,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -216007,8 +216104,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Advice - Action &amp;Navigate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3516839426 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Advice - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -233887,8 +233985,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Sales Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 1558066289 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Warehouse Shipment List - Property ToolTip</note>
         </trans-unit>
@@ -234283,8 +234382,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Posted Sales Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 3434938165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Invoices</source>
-          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Posted Sales Invoices - Property ToolTip</note>
         </trans-unit>
@@ -234295,8 +234395,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Posted Sales Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 1840709038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Posted Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -239785,8 +239886,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1610550040 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -239797,8 +239899,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1610550040 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction Card - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -239935,8 +240038,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 160679806 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -239947,8 +240051,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 160679806 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sanction List - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -255043,8 +255148,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Colours Assigned - Action Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 78428688 - Action 932315347 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Colours Assigned - Action External Documents - Property ToolTip</note>
         </trans-unit>
@@ -260173,8 +260279,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Action5079267 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 1463995712 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Action5079265 - Property ToolTip</note>
         </trans-unit>
@@ -260743,8 +260850,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action EAN - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 932315347 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action External Documents - Property ToolTip</note>
         </trans-unit>
@@ -261013,8 +261121,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -261025,14 +261134,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Return Orders - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 4145081315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Whs. Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1781601314 - Action 4145081315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Item Card - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
@@ -261787,8 +261898,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action PurchPriceListsDiscounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 2778639561 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return Orders</source>
-          <target state="translated">Reklamationen</target>
+          <source>Open the list of ongoing return orders.</source>
+          <target state="translated">Öffnet eine Liste laufender Reklamationen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Return Orders - Property ToolTip</note>
         </trans-unit>
@@ -263587,8 +263699,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Posted Sales Credit Memos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 852475356 - Action 3434938165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Invoices</source>
-          <target state="translated">Geb. Verkaufsrechnungen</target>
+          <source>Open the list of posted sales credit memos.</source>
+          <target state="translated">Öffnet die Liste gebuchter Verkaufsgutschriften.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Posted Sales Invoices - Property ToolTip</note>
         </trans-unit>
@@ -263599,8 +263712,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Posted Sales Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 852475356 - Action 1840709038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Posted Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -282127,14 +282241,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Customer Block Changelog Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 3610159463 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Warehouse Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 3610159463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Warehouse Shipments - Property Caption</note>
         </trans-unit>
@@ -283021,14 +283137,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Receipts - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1303737808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Quality Check Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1303737808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Quality Check Documents - Property Caption</note>
         </trans-unit>
@@ -283327,14 +283445,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Size Runs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3610159463 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Whs. Shipments</source>
-          <target state="translated">Warenausgänge</target>
+          <source>View the list of ongoing warehouse shipments.</source>
+          <target state="translated">Die Liste laufender Warenausgänge anzeigen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Warehouse Shipments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3610159463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Whs. Shipments</source>
+          <source>Warehouse Shipments</source>
           <target state="translated">Warenausgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Warehouse Shipments - Property Caption</note>
         </trans-unit>
@@ -283411,8 +283531,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Posted Warehouse Shipments - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 2796843292 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Posted Sales Shipments</source>
-          <target state="translated">Geb. Verkaufslieferungen</target>
+          <source>Open the list of posted sales shipments.</source>
+          <target state="translated">Öffnet die Liste der gebuchten Verkaufslieferungen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Sales Shipments - Property ToolTip</note>
         </trans-unit>
@@ -289201,14 +289322,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN OUT ORDERS - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 1303737808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Quality Check Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 1303737808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Quality Check Documents</source>
-          <target state="translated">Qualitätsprüfungen</target>
+          <source>Quality Checks</source>
+          <target state="translated">Qualitätskontrollen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Quality Check Documents - Property Caption</note>
         </trans-unit>
@@ -290359,8 +290482,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Rcpt Lns Ext - Control BET FN Vendor Shipment No - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1049524685 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -290371,8 +290495,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1049524685 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -290383,8 +290508,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Ret Ord Lt Ext - Action ExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1155552686 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -290395,8 +290521,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1155552686 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -292963,8 +293090,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BET FN Create Shipping Label - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 73301075 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -292975,8 +293103,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 73301075 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -293077,8 +293206,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Create Shipping Label - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -293089,8 +293219,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -295321,8 +295452,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2058996613 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -295333,8 +295465,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2058996613 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>
@@ -295519,8 +295652,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Control BET FN Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3795077316 - Action 1433309894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocs - Property ToolTip</note>
         </trans-unit>
@@ -295531,8 +295665,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocs - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3795077316 - Action 2053131578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 871564246">
-          <source>External Documents</source>
-          <target state="translated">Externe Dokumente</target>
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipts Ext - Action ExtDocsNew - Property ToolTip</note>
         </trans-unit>

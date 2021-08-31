@@ -1,11 +1,10 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// This page shows the default picture of a fashion document. Use "Picture"-field on item table or fashion documents.
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 page 5232588 "BET FN Fashion Doc Prevw Part"
 {
-    // Show default picture from fashion document. Use "Picture"-field on item table or fashion documents.
-
     Caption = 'Fashion Document';
     DeleteAllowed = false;
     Editable = false;
@@ -25,7 +24,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
                 ShowCaption = false;
                 ToolTip = 'Specifies the media preview.';
             }
-            field(NoOfPicturesText; NoOfPicturesText_G)
+            field(NoOfPicturesText; PictureCountTxt)
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -60,86 +59,73 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
 
     trigger OnAfterGetCurrRecord()
     begin
-        NoOfPicturesText_G := GetNoOfPicturesText();
-    end;
-
-    trigger OnAfterGetRecord()
-    begin
+        PictureCountTxt := GetNoOfPicturesText();
     end;
 
     trigger OnOpenPage()
     var
-        UserSetup_LT: Record "User Setup";
+        UserSetup: Record "User Setup";
     begin
-        if (UserSetup_LT.Get(UserId()) and UserSetup_LT."BET FN Hide Fashion Documents") or HideAttachment_G then
-            UserHideAttachment_G := true;
+        if (UserSetup.Get(UserId()) and not UserSetup."BET FN Hide Fashion Documents") then
+            AttachmentVisible := true;
     end;
 
     var
-        HideAttachment_G: Boolean;
-        UserHideAttachment_G: Boolean;
-        NoOfPicturesText_G: Text[30];
+        AttachmentVisible: Boolean;
+        PictureCountTxt: Text[30];
 
-    procedure SetHideAttachment(HideAttachment_P: Boolean)
+    /// <summary>
+    /// Sets the visibility of the attachment.
+    /// </summary>
+    /// <param name="Visible">True if attachment visible. False otherwise.</param>
+    procedure SetAttachmentVisibility(Visible: Boolean)
     begin
-        HideAttachment_G := HideAttachment_P;
+        AttachmentVisible := Visible;
     end;
 
     local procedure GetNoOfPicturesText(): Text
     var
-        FashionDocument_LT: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1';
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1 : number of fashion documents.';
     begin
         // Get no. of pictures for current Rec
-        FashionDocument_LT.Reset();
-        FashionDocument_LT.SetCurrentKey("Output Sequence");
-        FashionDocument_LT.SetRange("Source Table", Rec."Source Table");
-        FashionDocument_LT.SetRange("Source Field 1", Rec."Source Field 1");
-        if Rec."Source Field 2" <> '' then
-            FashionDocument_LT.SetRange("Source Field 2", Rec."Source Field 2");
-        if Rec."Source Field 3" <> '' then
-            FashionDocument_LT.SetRange("Source Field 3", Rec."Source Field 3");
-        if Rec."Source Field 4" <> '' then
-            FashionDocument_LT.SetRange("Source Field 4", Rec."Source Field 4");
-        FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
-        exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
+        BETFNFashionDocument.Reset();
+        BETFNFashionDocument.SetCurrentKey("Output Sequence");
+        BETFNFashionDocument.SetRange("Source Table", Rec."Source Table");
+        BETFNFashionDocument.SetRange("Source SystemId", Rec."Source SystemId");
+        BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
+        exit(StrSubstNo(NoOfPicturesTextLbl, BETFNFashionDocument.Count()));
     end;
 
     local procedure OpenFashionDocuments()
     var
-        FashionDocument_LT: Record "BET FN Fashion Document";
-        FashionDocumentsPictures_LP: Page "BET FN Fashion Documents Pics";
-        IsHandled_L: Boolean;
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        BETFNFashionDocumentsPics: Page "BET FN Fashion Documents Pics";
+        IsHandled: Boolean;
     begin
         // Show pictures
         // exit if no fn document exists
-        IsHandled_L := false;
-        OnBeforeOpenFashionDocuments(Rec, IsHandled_L);
-        if IsHandled_L then
+        IsHandled := false;
+        OnBeforeOpenFashionDocuments(Rec, IsHandled);
+        if IsHandled then
             exit;
 
-        if (Rec."Source Table" = 0) or (Rec."Source Field 1" = '') then
+        if (Rec."Source Table" = 0) or (IsNullGuid(Rec."Source SystemId")) then
             exit;
 
         Rec.FilterGroup(2);
-        FashionDocument_LT.Reset();
-        FashionDocument_LT.SetCurrentKey("Output Sequence");
-        FashionDocument_LT.SetRange("Source Table", Rec."Source Table");
-        FashionDocument_LT.SetRange("Source Field 1", Rec."Source Field 1");
-        if Rec."Source Field 2" <> '' then
-            FashionDocument_LT.SetRange("Source Field 2", Rec."Source Field 2");
-        if Rec."Source Field 3" <> '' then
-            FashionDocument_LT.SetRange("Source Field 3", Rec."Source Field 3");
-        if Rec."Source Field 4" <> '' then
-            FashionDocument_LT.SetRange("Source Field 4", Rec."Source Field 4");
-        FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
-        FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
-        FashionDocumentsPictures_LP.SetShowColour(true);
-        FashionDocumentsPictures_LP.Run();
+        BETFNFashionDocument.Reset();
+        BETFNFashionDocument.SetCurrentKey("Output Sequence");
+        BETFNFashionDocument.SetRange("Source Table", Rec."Source Table");
+        BETFNFashionDocument.SetRange("Source SystemId", Rec."Source SystemId");
+        BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
+        BETFNFashionDocumentsPics.SetTableView(BETFNFashionDocument);
+        BETFNFashionDocumentsPics.SetShowColour(true);
+        BETFNFashionDocumentsPics.Run();
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOpenFashionDocuments(FashionDocument_PT: Record "BET FN Fashion Document"; var IsHandled_L: Boolean)
+    local procedure OnBeforeOpenFashionDocuments(BETFNFashionDocument: Record "BET FN Fashion Document"; var IsHandled: Boolean)
     begin
     end;
 

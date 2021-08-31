@@ -1,10 +1,9 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 page 5232723 "BET FN Fashion Doc Typ Assgd"
 {
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Fashion Document Assigned Attachment Types';
@@ -60,31 +59,31 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.';
                 }
-                field("HTTP Request BasicAuth"; Rec."Basic Auth")
+                field("Basic Auth"; Rec."Basic Auth")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if basic authorization is used for the http request.';
+                    ToolTip = 'Specifies if basic authorization is used for the http request.';
                 }
                 field("HTTP Request User"; Rec."HTTP Request User")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the user that is called for the http request (BasicAuth).';
+                    ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
                 }
                 field("HTTP Request Password"; Rec."HTTP Request Password")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the user that is called for the http request (BasicAuth).';
+                    ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
                     ExtendedDatatype = Masked;
                 }
                 field("Default Windows Auth"; Rec."Default Windows Auth")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Sets the HttpClient credentials to use the default network credentials for Windows authentication.';
+                    ToolTip = 'Sets the HttpClient credentials to use the default network credentials for Windows authentication.';
                 }
-                field("Timeout"; Rec."Timeout")
+                field(Timeout; Rec.Timeout)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Sets the duration in milliseconds to wait before the request times out.';
+                    ToolTip = 'Sets the duration in milliseconds to wait before the request times out.';
                 }
             }
         }

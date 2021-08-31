@@ -42,10 +42,11 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
-            // [fashion-documents] Copy fashion documents for item
-            BETFNFashionDocumentMgt.CopyFashionDocuments(Database::Item, SourceItem."No.", '', '', '',
-                                            Database::Item, TargetItem."No.", '', '', '',
-                                            false, false);
+            BETFNFashionDocumentMgt.CopyDocuments(
+                Database::Item, SourceItem.SystemId,
+                Database::Item, TargetItem.SystemId,
+                false
+            );
         end;
     end;
 
@@ -281,9 +282,11 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
-            BETFNFashionDocumentMgt.CopyFashionDocuments(Database::"BET FN Colours Assigned", BETFNColoursAssigned."Item No.", BETFNColoursAssigned."Colour Code", '', '',
-                                            Database::"BET FN Colours Assigned", BETFNColoursAssigned2."Item No.", BETFNColoursAssigned2."Colour Code", '', '',
-                                            false, false);
+            BETFNFashionDocumentMgt.CopyDocuments(
+                Database::"BET FN Colours Assigned", BETFNColoursAssigned.SystemId,
+                Database::"BET FN Colours Assigned", BETFNColoursAssigned2.SystemId,
+                false
+            );
         end;
     end;
 

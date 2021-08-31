@@ -1,12 +1,9 @@
 /// <summary>
-/// [fashion-documents]
-/// Modules: 
+/// 
+/// Modules: [fashion-documents]
 /// </summary>
 table 5232724 "BET FN Fashion Doc Src Tabs"
 {
-    // BEDAV DAN 15.04.2014 Neu erstellt für [fashion-documents]
-    // beterna DAN 29.03.18 Storage Type um Link erweitert
-
     Caption = 'Fashion Document Source Tables';
 
     fields
@@ -17,7 +14,6 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
-            //TableRelation = Object.ID WHERE(Type = CONST(Table));
             TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
         }
         field(2; "Source Table Name"; Text[30])

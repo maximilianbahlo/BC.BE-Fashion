@@ -251,7 +251,7 @@ page 5232603 "BET FN Logistician Role Center"
                 ApplicationArea = All;
                 Caption = 'Warehouse Shipments';
                 RunObject = Page "Warehouse Shipment List";
-                ToolTip = 'Warehouse Shipments';
+                ToolTip = 'View the list of ongoing warehouse shipments.';
             }
             action(Packages)
             {
@@ -405,7 +405,7 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
                     RunObject = Page "Posted Sales Shipments";
-                    ToolTip = 'Posted Sales Shipments';
+                    Tooltip = 'Open the list of posted sales shipments.';
                 }
                 action("Posted Transfer Receipts")
                 {

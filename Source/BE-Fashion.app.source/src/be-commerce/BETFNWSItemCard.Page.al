@@ -873,7 +873,7 @@ page 5407558 "BET FN WS Item Card"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = Text;
 
                     trigger OnAction()
@@ -883,7 +883,7 @@ page 5407558 "BET FN WS Item Card"
                     begin
                         // Fashion SF 29.07.16...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...Fashion SF 29.07.16
                     end;
                 }
@@ -1143,7 +1143,7 @@ page 5407558 "BET FN WS Item Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1153,8 +1153,8 @@ page 5407558 "BET FN WS Item Card"
                     action("Whs. Shipments")
                     {
                         ApplicationArea = All;
-                        Caption = 'Whs. Shipments';
-                        Tooltip = 'Whs. Shipments';
+                        Caption = 'Warehouse Shipments';
+                        ToolTip = 'View the list of ongoing warehouse shipments.';
                         Image = NewWarehouseShipment;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -1347,7 +1347,7 @@ page 5407558 "BET FN WS Item Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),

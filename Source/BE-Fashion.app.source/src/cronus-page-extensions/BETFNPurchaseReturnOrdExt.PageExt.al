@@ -95,7 +95,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Promoted = true;
                 PromotedCategory = Category11;
@@ -107,14 +107,14 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
             action(ExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Promoted = true;
                 PromotedCategory = Category11;
@@ -126,7 +126,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }
@@ -157,7 +157,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         RecRef_LRR: RecordRef;
     begin
         RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
+        if FashionDocumentMgt_LC.HasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
             ExtDocsVisible_G := true;
         end else begin

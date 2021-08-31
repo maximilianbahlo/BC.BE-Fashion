@@ -398,7 +398,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     RecordRef_LRR: RecordRef;
                 begin
                     RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
         }
@@ -510,8 +510,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN Quality Check Documents")
             {
                 ApplicationArea = All;
-                Caption = 'Quality Check Documents';
-                Tooltip = 'Quality Check Documents';
+                Caption = 'Quality Checks';
+                Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
                 RunPageLink = "Order No." = FIELD("No.");

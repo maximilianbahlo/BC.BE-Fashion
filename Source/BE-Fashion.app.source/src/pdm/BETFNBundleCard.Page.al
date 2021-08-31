@@ -1236,7 +1236,7 @@ page 5079217 "BET FN Bundle Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1250,8 +1250,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Whs. Shipments")
                     {
                         ApplicationArea = All;
-                        Caption = 'Whs. Shipments';
-                        Tooltip = 'Whs. Shipments';
+                        Caption = 'Warehouse Shipments';
+                        ToolTip = 'View the list of ongoing warehouse shipments.';
                         Image = ShipmentLines;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -1429,7 +1429,7 @@ page 5079217 "BET FN Bundle Card"
                     {
                         ApplicationArea = All;
                         Caption = 'Return Orders';
-                        Tooltip = 'Return Orders';
+                        ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),

@@ -275,7 +275,7 @@ page 5232560 "BET FN Posted Advice"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = ExternalDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -287,7 +287,7 @@ page 5232560 "BET FN Posted Advice"
                     begin
                         // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
                 }
