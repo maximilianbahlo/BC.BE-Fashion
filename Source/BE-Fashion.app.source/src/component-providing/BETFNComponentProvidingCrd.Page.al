@@ -202,7 +202,7 @@ page 5407834 "BET FN Component Providing Crd"
             {
                 ApplicationArea = All;
                 Caption = 'Posted Sales Invoices';
-                Tooltip = 'Posted Sales Invoices';
+                Tooltip = 'Open the list of posted sales credit memos.';
                 Image = ItemInvoice;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "BET FN Component Prov Doc No" = FIELD("No.");

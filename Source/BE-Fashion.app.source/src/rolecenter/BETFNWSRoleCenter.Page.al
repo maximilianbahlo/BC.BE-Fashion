@@ -282,7 +282,7 @@ page 5407556 "BET FN WS Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
-                    Tooltip = 'Posted Sales Shipments';
+                    Tooltip = 'Open the list of posted sales shipments.';
                     RunObject = Page "Posted Sales Shipments";
                 }
                 action("Posted Whse. Shipments")
@@ -296,7 +296,7 @@ page 5407556 "BET FN WS Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
-                    Tooltip = 'Posted Sales Invoices';
+                    Tooltip = 'Open the list of posted sales credit memos.';
                     RunObject = Page "Posted Sales Invoices";
                 }
                 action("Posted Return Receipts")

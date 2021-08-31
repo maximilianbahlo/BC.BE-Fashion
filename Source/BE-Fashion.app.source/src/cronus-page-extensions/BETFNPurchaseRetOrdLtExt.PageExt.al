@@ -12,7 +12,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -31,7 +31,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Promoted = true;
                 PromotedCategory = Category4;

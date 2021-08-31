@@ -317,7 +317,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 ApplicationArea = All;
                 Caption = 'Warehouse Shipments';
                 RunObject = Page "Warehouse Shipment List";
-                ToolTip = 'Warehouse Shipments';
+                ToolTip = 'View the list of ongoing warehouse shipments.';
             }
             action("Quality Checks")
             {
@@ -359,7 +359,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
                     RunObject = Page "Posted Sales Shipments";
-                    ToolTip = 'Posted Sales Shipments';
+                    Tooltip = 'Open the list of posted sales shipments.';
                 }
                 action("Posted Whse. Shipments")
                 {
@@ -373,7 +373,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
                     RunObject = Page "Posted Sales Invoices";
-                    ToolTip = 'Posted Sales Invoices';
+                    Tooltip = 'Open the list of posted sales credit memos.';
                 }
                 action("Posted Return Receipts")
                 {

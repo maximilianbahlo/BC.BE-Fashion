@@ -288,8 +288,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             action("BET FN Warehouse Shipments")
             {
                 ApplicationArea = All;
-                Caption = 'Whs. Shipments';
-                Tooltip = 'Whs. Shipments';
+                Caption = 'Warehouse Shipments';
+                ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = Shipment;
                 RunObject = Page "Warehouse Shipment List";
                 RunPageLink = "BET FN Destination Type" = CONST(Customer),

@@ -85,7 +85,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedOnly = true;

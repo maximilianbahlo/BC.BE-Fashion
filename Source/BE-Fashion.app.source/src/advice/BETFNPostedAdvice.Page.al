@@ -275,7 +275,7 @@ page 5232560 "BET FN Posted Advice"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = ExternalDocument;
                     Promoted = true;
                     PromotedCategory = Process;

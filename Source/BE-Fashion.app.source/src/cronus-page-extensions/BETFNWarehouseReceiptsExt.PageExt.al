@@ -156,7 +156,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
 
@@ -173,7 +173,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
-                Tooltip = 'External Documents';
+                Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;
 

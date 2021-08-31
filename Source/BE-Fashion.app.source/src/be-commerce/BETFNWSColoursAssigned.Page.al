@@ -136,7 +136,7 @@ page 5407578 "BET FN WS Colours Assigned"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'External Documents';
+                    Tooltip = 'Open the list of attached external documents.';
                     Image = Text;
 
                     trigger OnAction()

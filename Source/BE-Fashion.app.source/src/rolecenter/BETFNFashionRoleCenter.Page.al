@@ -1210,7 +1210,7 @@ page 5232620 "BET FN Fashion Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Warehouse Shipments';
-                    Tooltip = 'Warehouse Shipments';
+                    ToolTip = 'View the list of ongoing warehouse shipments.';
                     RunObject = Page "Warehouse Shipment List";
                 }
                 action("Collective Invoice Lists")
@@ -1348,14 +1348,14 @@ page 5232620 "BET FN Fashion Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
-                    Tooltip = 'Posted Sales Invoices';
+                    Tooltip = 'Open the list of posted sales credit memos.';
                     RunObject = Page "Posted Sales Invoices";
                 }
                 action("Posted Sales Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
-                    Tooltip = 'Posted Sales Shipments';
+                    Tooltip = 'Open the list of posted sales shipments.';
                     RunObject = Page "Posted Sales Shipments";
                 }
                 action("Posted Sales Credit Memos")
@@ -1383,7 +1383,7 @@ page 5232620 "BET FN Fashion Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Warehouse Shipments';
-                    Tooltip = 'Posted Warehouse Shipments';
+                    Tooltip = 'Open the list of posted warehouse shipments.';
                     RunObject = Page "Posted Whse. Shipment List";
                 }
                 action("Issued Reminders")
@@ -1588,7 +1588,7 @@ page 5232620 "BET FN Fashion Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Warehouse Shipments';
-                    Tooltip = 'Warehouse Shipments';
+                    ToolTip = 'View the list of ongoing warehouse shipments.';
                     RunObject = Page "Warehouse Shipment List";
                 }
                 action("Package List")
