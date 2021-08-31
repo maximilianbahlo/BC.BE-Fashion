@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407811 "BET FN T38PurchaseHeaderEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
@@ -11,17 +14,16 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchOrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [cronus-object-functions] Set "Deleted Manually" on record.
-                PurchaseHeaderFunctions_LC.SetDeletedManually(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [cronus-object-functions] Set "Deleted Manually" on record.
+            PurchaseHeaderFunctions_LC.SetDeletedManually(Rec);
 
-                // [purch-header-split] Split Order Verarbeitung nach Löschen einer EK-Bestellung.
-                PurchOrderSplitMgt_LC.ProcessSplitHeaderOnPurchHeaderDelete(Rec);
+            // [purch-header-split] Split Order Verarbeitung nach Löschen einer EK-Bestellung.
+            PurchOrderSplitMgt_LC.ProcessSplitHeaderOnPurchHeaderDelete(Rec);
 
-                // [consignment] Reset consignment invoice entries.
-                ConsignmentMgt_LC.ResetConsignmentInvoice_FN(Rec);
-            end;
+            // [consignment] Reset consignment invoice entries.
+            ConsignmentMgt_LC.ResetConsignmentInvoice_FN(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterDeleteEvent', '', false, false)]
@@ -31,17 +33,16 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [commission] 
-                CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [commission] 
+            CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
 
-                // [intercompany] Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird.
-                ICPostingMgt_LC.SendICPurchOrderOnPurchHeaderDelete(Rec);
+            // [intercompany] Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird.
+            ICPostingMgt_LC.SendICPurchOrderOnPurchHeaderDelete(Rec);
 
-                // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
-                ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
-            end;
+            // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
+            ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Buy-from Vendor No.', false, false)]

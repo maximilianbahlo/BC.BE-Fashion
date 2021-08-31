@@ -4,13 +4,18 @@
 /// </summary>
 codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
         // [cronus-object-functions]
-        ProductionBOMLineFunctions_LC.DeleteAssignedData(Rec, RunTrigger);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            ProductionBOMLineFunctions_LC.DeleteAssignedData(Rec, RunTrigger);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeInsertEvent', '', false, false)]

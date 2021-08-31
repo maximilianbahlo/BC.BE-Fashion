@@ -4,13 +4,15 @@
 /// </summary>
 codeunit 5407644 "BET FN T222ShiptoAddressEH"
 {
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Ship-to Address"; RunTrigger: Boolean)
     var
         ShiptoAddressFunctions_LC: Codeunit "BET FN Ship To Address Funcs";
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
     begin
-        if RunTrigger then begin
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [cronus-object-functions]
             ShiptoAddressFunctions_LC.CheckIfDeletionIsAllowed(Rec, RunTrigger);
 

@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407848 "BET FN T5071CampaignEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::Campaign, 'OnAfterValidateEvent', 'BET FN Action Reduction Pctg', false, false)]
     local procedure OnAfterValidateActionReduction_FN(var Rec: Record Campaign; var xRec: Record Campaign; CurrFieldNo: Integer)
     var
@@ -71,9 +74,10 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
-        if RunTrigger then
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [retail-action]
             RetailActionMgt_LC.DeleteRetailActionFromCampaign(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, 'OnBeforeModifyEvent', '', false, false)]

@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407803 "BET FN T36SalesHeaderEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
@@ -20,15 +23,14 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [commission] Set "commission calculation header" status to closed.
-                if (Rec."Document Type" = Rec."Document Type"::"Credit Memo") then
-                    CommissionMgt_LC.ResetCommissionHeaderClosed(2, Rec."No.");
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [commission] Set "commission calculation header" status to closed.
+            if (Rec."Document Type" = Rec."Document Type"::"Credit Memo") then
+                CommissionMgt_LC.ResetCommissionHeaderClosed(2, Rec."No.");
 
-                // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
-                ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
-            end;
+            // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
+            ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'BET FN Customer Block Rsn Code', false, false)]

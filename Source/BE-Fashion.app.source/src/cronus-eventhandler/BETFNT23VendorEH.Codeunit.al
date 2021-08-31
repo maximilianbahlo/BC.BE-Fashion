@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407810 "BET FN T23VendorEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterValidateEvent', 'BET FN Vendor Type', false, false)]
     local procedure OnAfterValidateVendorType_FN(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
@@ -37,7 +40,7 @@ codeunit 5407810 "BET FN T23VendorEH"
     var
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";
     begin
-        If RunTrigger then begin
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [cronus-object-functions] Delete assigned vendor oversizes.
             VendorFunctions_LC.DeleteAssignedOverSizes(Rec);
 

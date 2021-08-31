@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407830 "BET FN T39PurchaseLineEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
@@ -42,20 +45,19 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [advice] Check if advice line exists.
-                AdviceMgt_LC.CheckIfDeleteOrderLine(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [advice] Check if advice line exists.
+            AdviceMgt_LC.CheckIfDeleteOrderLine(Rec);
 
-                // [intercompany] Check if action is allowed for linked IC document.
-                ICPostingMgt_LC.PurchLineCheckChange(Rec, 0);
+            // [intercompany] Check if action is allowed for linked IC document.
+            ICPostingMgt_LC.PurchLineCheckChange(Rec, 0);
 
-                // [[invoiced-qty] Reset "Quantity in Invoice" on purchase receipt line.
-                BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
+            // [[invoiced-qty] Reset "Quantity in Invoice" on purchase receipt line.
+            BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
 
-                // [invoiced-qty] Reset "Quantity in Cr. Memo" on return shipment line.
-                BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
-            end;
+            // [invoiced-qty] Reset "Quantity in Cr. Memo" on return shipment line.
+            BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterDeleteEvent', '', false, false)]
@@ -68,26 +70,25 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         LotMgt_LC: Codeunit "BET FN Lot Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [commission] Delete sales commission lines for purchase line.
-                CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [commission] Delete sales commission lines for purchase line.
+            CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
 
-                // [component-providing] Create or update Purchase Component Line.
-                PurchaseComponentMgt_LC.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
+            // [component-providing] Create or update Purchase Component Line.
+            PurchaseComponentMgt_LC.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
 
-                // [adv-text] Adv Text Mgt delete.
-                FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
+            // [adv-text] Adv Text Mgt delete.
+            FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
 
-                // [consignment] Reset consigment entries.
-                ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
+            // [consignment] Reset consigment entries.
+            ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
 
-                // [cronus-object-functions] Delete Reservation entries.
-                PurchaseLineFunctions_LC.DeleteReservEntryLine_FN(Rec);
+            // [cronus-object-functions] Delete Reservation entries.
+            PurchaseLineFunctions_LC.DeleteReservEntryLine_FN(Rec);
 
-                // [lot] Delete all purchase lines with same lot code.
-                LotMgt_LC.DeleteLotFromPurchaseLine_FN(Rec);
-            end;
+            // [lot] Delete all purchase lines with same lot code.
+            LotMgt_LC.DeleteLotFromPurchaseLine_FN(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeUpdateDirectUnitCost', '', false, false)]

@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407802 "BET FN T18CustomerEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertCustomer_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
@@ -39,7 +42,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         CustomerFunctions_LC: Codeunit "BET FN Customer Functions";
     begin
         // beterna KWE 16.08.2019
-        if RunTrigger then begin
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [cronus-object-functions] Reset "Customer No." on linked contacts.
             CustomerFunctions_LC.DeleteCustomerNoOnContacts(Rec);
 

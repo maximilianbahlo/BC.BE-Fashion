@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407829 "BET FN T5232722FashionDocEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"BET FN Fashion Document", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "BET FN Fashion Document"; RunTrigger: Boolean)
     var
@@ -29,9 +32,10 @@ codeunit 5407829 "BET FN T5232722FashionDocEH"
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
-        // [be-commerce]
-        if RunTrigger and not Rec.IsTemporary() then
+        if RunTrigger and (not Rec.IsTemporary) then begin
+            // [be-commerce]
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, Rec, '');
+        end;
     end;
 }
 

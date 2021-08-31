@@ -6,7 +6,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 {
 
     // SKe 30.08.2021 - #14759 Disable cronus availability notification.
-
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
@@ -42,20 +42,19 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [cronus-object-functions] Set block order quantity if sales order is a block order.
-                SalesLineFunctions_LC.SetBlockOrderQuantity(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [cronus-object-functions] Set block order quantity if sales order is a block order.
+            SalesLineFunctions_LC.SetBlockOrderQuantity(Rec);
 
-                // [invoiced-qty] Reset "Quantity in Cr. Memo" on return receipt line.
-                BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
+            // [invoiced-qty] Reset "Quantity in Cr. Memo" on return receipt line.
+            BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
 
-                // [invoiced-qty] Reset "Quantity in Invoice" on sales shipment line.
-                BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
+            // [invoiced-qty] Reset "Quantity in Invoice" on sales shipment line.
+            BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
 
-                // [intercompany] Check if action is allowed for linked IC document.
-                ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
-            end;
+            // [intercompany] Check if action is allowed for linked IC document.
+            ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterDeleteEvent', '', false, false)]
@@ -67,24 +66,23 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         LotMgt_LC: Codeunit "BET FN Lot Mgt";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [commission] Delete sales commission lines for sales line.
-                CommissionMgt_LC.DeleteSalesDocCommissionLines(Rec);
+        if RunTrigger and not Rec.IsTemporary() then begin
+            // [commission] Delete sales commission lines for sales line.
+            CommissionMgt_LC.DeleteSalesDocCommissionLines(Rec);
 
-                // [general-sales] Substitute orders: clear linked sales line.
-                SubstituteOrderMgt_LC.DeleteLinksForOrderSalesLines(Rec);
-                SubstituteOrderMgt_LC.DeleteLinksForReturnOrderSalesLines(Rec);
+            // [general-sales] Substitute orders: clear linked sales line.
+            SubstituteOrderMgt_LC.DeleteLinksForOrderSalesLines(Rec);
+            SubstituteOrderMgt_LC.DeleteLinksForReturnOrderSalesLines(Rec);
 
-                // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
-                WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
+            // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
+            WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
 
-                // [lot] Delete all sales lines with same lot code.
-                LotMgt_LC.DeleteLotFromSalesLine_FN(Rec);
+            // [lot] Delete all sales lines with same lot code.
+            LotMgt_LC.DeleteLotFromSalesLine_FN(Rec);
 
-                // [adv-text] Adv Text Mgt delete.
-                FashionExtendedTextMgt_LC.TraceSalesLineOnDelete(Rec);
-            end;
+            // [adv-text] Adv Text Mgt delete.
+            FashionExtendedTextMgt_LC.TraceSalesLineOnDelete(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Quantity', false, false)]

@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407824 "BET FN T5401ItemVariantEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
     var
@@ -52,9 +55,10 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     var
         KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
     begin
-        if RunTrigger then
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [nos] Delete keep in stock quantities for item variant
             KeepInStockMgt_LC.DeleteKeepInStockQuantities(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeRenameEvent', '', false, false)]

@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
 {
+
+    // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
@@ -18,9 +21,10 @@ codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
     var
         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
     begin
-        if RunTrigger then
+        if RunTrigger and not Rec.IsTemporary() then begin
             // [edi] Clear link to whse receipt header on in desadv.
             INDESADVMgt_LC.ClearAssignedINDESADV(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnAfterValidateEvent', 'Location Code', false, false)]
