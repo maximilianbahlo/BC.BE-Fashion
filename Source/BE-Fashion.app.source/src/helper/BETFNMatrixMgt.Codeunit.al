@@ -41,6 +41,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
     // beterna CLI 04.03.19 Code-Isolierung, eingefügt aus COD9200
     // beterna CLI 06.08.19 Code-Isolierung, Funktionsaufrufe angepasst
     // beterna CLI 07.08.19 Code-Isolierung, Funktionsaufrufe angepasst
+    // SKe 31.08.2021 #15164.
 
 
     trigger OnRun()
@@ -2080,9 +2081,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                         MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                                                         NextEntryNo_L := NextEntryNo_L + 10000;
                                                         MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
-                                                        MatrixBuffer_PT.Colour := SalesLine_PT."BET FN Colour"; // TempColoursAssigned_LTT."Colour Code";
+                                                        MatrixBuffer_PT.Colour := ''; // TempColoursAssigned_LTT."Colour Code";
                                                         MatrixBuffer_PT.Description := SalesLine_PT.Description;
-                                                        MatrixBuffer_PT."Description 2" := TempColoursAssigned_LTT."Colour Description";
+                                                        MatrixBuffer_PT."Description 2" := ''; // TempColoursAssigned_LTT."Colour Description";
                                                         MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                                                         if SalesLineFound_L then begin
                                                             MatrixBuffer_PT."Delivery Date" := TempSalesLine_LTT."Shipment Date";
