@@ -78,7 +78,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
         {
             group("BET FN BeFashion")
             {
-                Caption = 'Fashion';
+                Caption = 'BE-Fashion';
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;

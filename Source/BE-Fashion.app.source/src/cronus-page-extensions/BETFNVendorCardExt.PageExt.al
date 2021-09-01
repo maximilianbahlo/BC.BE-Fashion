@@ -24,7 +24,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         {
             group("BET FN Fashion")
             {
-                Caption = 'Fashion';
+                Caption = 'BE-Fashion';
                 field("BET FN Vendor Type"; Rec."BET FN Vendor Type")
                 {
                     ApplicationArea = All;

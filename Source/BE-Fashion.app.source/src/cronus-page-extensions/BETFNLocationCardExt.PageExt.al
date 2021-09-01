@@ -85,7 +85,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
         {
             group("BET FN BeFashion")
             {
-                Caption = 'Fashion';
+                Caption = 'BE-Fashion';
                 field("BET FN Type"; Rec."BET FN Type")
                 {
                     ApplicationArea = All;
