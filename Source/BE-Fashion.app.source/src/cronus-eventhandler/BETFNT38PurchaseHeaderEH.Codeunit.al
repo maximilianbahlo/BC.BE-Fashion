@@ -6,6 +6,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
 {
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
+    // SKe 01.09.2021 - #14891 removed OnAfterValidateAgencyNo_FN(), OnAfterValidateFactoryNo_FN().
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
@@ -51,25 +52,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
     begin
         // [vendory-type] Fill factory and agency.
-        VendorTypeMgt_LC.OnAfterValidateBuyFromVendor(Rec, xRec, CurrFieldNo);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'BET FN Agency No', false, false)]
-    local procedure OnAfterValidateAgencyNo_FN(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    var
-        VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
-    begin
-        // [vendory-type] Fill agency fields from assigned agency vendor.
-        VendorTypeMgt_LC.GetAgencyFieldsFromVendor(Rec, xRec, CurrFieldNo);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'BET FN Factory No', false, false)]
-    local procedure OnAfterValidateFactoryNo_FN(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    var
-        VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
-    begin
-        // [vendory-type] Fill factory fields from assigned agency vendor.
-        VendorTypeMgt_LC.GetFactoryFieldsFromVendor(Rec, xRec, CurrFieldNo);
+        VendorTypeMgt_LC.GetDefaultAgencyAndFactory(Rec, xRec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterInitRecord', '', false, false)]

@@ -4,206 +4,209 @@
 /// </summary>
 codeunit 5407718 "BET FN Vendor Type Mgt"
 {
-    // beterna FD 09.03.17  - #867 New object
-    // beterna FD 10.03.17  - temporary
-    // beterna FD 23.05.17  - Umstellung auf extended Tabellen
-    // beterna DAN 16.10.17 - Absicherung, wenn Validate Vendor vor Insert
-
+    // FD  09.03.2017 - #867 New object.
+    // FD  10.03.2017 - temporary.
+    // FD  23.05.2017 - Umstellung auf extended Tabellen.
+    // DAN 16.10.2017 - Absicherung, wenn Validate Vendor vor Insert.
+    // SKe 01.09.2021 - #14891 refactoring vendor type.
 
     trigger OnRun()
     begin
     end;
 
-    procedure CheckIfChangeOfVendorTypeIsAllowed(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
+    procedure CheckIfChangeOfVendorTypeIsAllowed(var Vendor: Record Vendor; var xVendor: Record Vendor)
     var
-        AgenciesAssigned_LT: Record "BET FN Agencies Assigned";
-        FactoriesAssigned_LT: Record "BET FN Factories Assigned";
+        BETFNAgenciesAssigned: Record "BET FN Agencies Assigned";
+        BETFNFactoriesAssigned: Record "BET FN Factories Assigned";
         CannotBeChangedErr: Label '%1 cannot be changed. Found at least one relating entry in table %2.', Comment = '%1 %2';
     begin
-        //Aufruf über CU 5407810 T_23_Vendor_EH
-        if Rec.IsTemporary() then
+        if Vendor.IsTemporary() then
             exit;
 
-        if (Rec."BET FN Vendor Type" <> xRec."BET FN Vendor Type") and
-               (xRec."BET FN Vendor Type" <> xRec."BET FN Vendor Type"::Vendor)
+        if (Vendor."BET FN Vendor Type" <> xVendor."BET FN Vendor Type") and
+               (xVendor."BET FN Vendor Type" <> xVendor."BET FN Vendor Type"::Vendor)
             then begin
-            case xRec."BET FN Vendor Type" of
-                xRec."BET FN Vendor Type"::Agency:
+            case xVendor."BET FN Vendor Type" of
+                xVendor."BET FN Vendor Type"::Agency:
                     begin
-                        AgenciesAssigned_LT.Reset();
-                        AgenciesAssigned_LT.SetCurrentKey("Agency No.");
-                        AgenciesAssigned_LT.SetRange("Agency No.", Rec."No.");
-                        if not AgenciesAssigned_LT.IsEmpty() then
-                            Error(CannotBeChangedErr, Rec.FieldCaption(Rec."BET FN Vendor Type"), AgenciesAssigned_LT.TableCaption());
+                        BETFNAgenciesAssigned.Reset();
+                        BETFNAgenciesAssigned.SetRange("Agency No.", xVendor."No.");
+                        if not BETFNAgenciesAssigned.IsEmpty() then
+                            Error(CannotBeChangedErr, xVendor.FieldCaption(xVendor."BET FN Vendor Type"), BETFNAgenciesAssigned.TableCaption());
                     end;
-                xRec."BET FN Vendor Type"::Factory:
+                xVendor."BET FN Vendor Type"::Factory:
                     begin
-                        FactoriesAssigned_LT.Reset();
-                        FactoriesAssigned_LT.SetCurrentKey("Factory No.");
-                        FactoriesAssigned_LT.SetRange("Factory No.", Rec."No.");
-                        if not FactoriesAssigned_LT.IsEmpty() then
-                            Error(CannotBeChangedErr, Rec.FieldCaption(Rec."BET FN Vendor Type"), FactoriesAssigned_LT.TableCaption());
+                        BETFNFactoriesAssigned.Reset();
+                        BETFNFactoriesAssigned.SetRange("Factory No.", xVendor."No.");
+                        if not BETFNFactoriesAssigned.IsEmpty() then
+                            Error(CannotBeChangedErr, xVendor.FieldCaption(xVendor."BET FN Vendor Type"), BETFNFactoriesAssigned.TableCaption());
                     end;
             end;
         end;
     end;
 
-    procedure SetFactoryCertified(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
+    procedure GetAgencyFieldsFromVendor(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header")
     var
-        FactoriesAssigned_LT: Record "BET FN Factories Assigned";
+        Vendor: Record Vendor;
+    begin
+        if PurchaseHeader.IsTemporary() then
+            exit;
+
+        if PurchaseHeader."BET FN Agency No" <> xPurchaseHeader."BET FN Agency No" then begin
+            PurchaseHeader.TestStatusOpen();
+
+            if (PurchaseHeader."BET FN Agency No" = '') then begin
+                ClearAgencyFieldsOnPurchaseHeader(PurchaseHeader);
+            end else begin
+                Vendor.Get(PurchaseHeader."BET FN Agency No");
+                Vendor.TestField("BET FN Vendor Type", Vendor."BET FN Vendor Type"::Agency);
+                FillAgencyFieldsOnPurchaseHeader(PurchaseHeader, Vendor);
+            end;
+        end;
+    end;
+
+    procedure GetFactoryFieldsFromVendor(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header")
+    var
+        Vendor: Record Vendor;
+    begin
+        if PurchaseHeader.IsTemporary() then
+            exit;
+
+        if PurchaseHeader."BET FN Factory No" <> xPurchaseHeader."BET FN Factory No" then begin
+            PurchaseHeader.TestStatusOpen();
+
+            if (PurchaseHeader."BET FN Factory No" = '') then begin
+                ClearFactoryFieldsOnPurchaseHeader(PurchaseHeader);
+            end else begin
+                Vendor.Get(PurchaseHeader."BET FN Factory No");
+                Vendor.TestField("BET FN Vendor Type", Vendor."BET FN Vendor Type"::Factory);
+                FillFactoryFieldsOnPurchaseHeader(PurchaseHeader, Vendor);
+            end;
+        end;
+    end;
+
+    procedure OnAfterValidateAgencyCity(var PurchaseHeader: Record "Purchase Header"; CurrFieldNo: Integer)
+    var
+        PostCode: Record "Post Code";
+    begin
+        if PurchaseHeader.IsTemporary() then
+            exit;
+
+        PostCode.ValidateCity(PurchaseHeader."BET FN Agency City", PurchaseHeader."BET FN Agency Posting Code", PurchaseHeader."BET FN Agency County", PurchaseHeader."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
+    end;
+
+    procedure OnAfterValidateAgencyPostCode(PurchaseHeader: Record "Purchase Header"; CurrFieldNo: Integer)
+    var
+        PostCode: Record "Post Code";
+    begin
+        if PurchaseHeader.IsTemporary() then
+            exit;
+
+        PostCode.ValidatePostCode(PurchaseHeader."BET FN Agency City", PurchaseHeader."BET FN Agency Posting Code", PurchaseHeader."BET FN Agency County", PurchaseHeader."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
+    end;
+
+    procedure GetDefaultAgencyAndFactory(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header")
+    begin
+        if PurchaseHeader.IsTemporary() then
+            exit;
+
+        if PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order then
+            exit;
+
+        if xPurchaseHeader."Buy-from Vendor No." <> PurchaseHeader."Buy-from Vendor No." then begin
+            PurchaseHeader.Validate("BET FN Agency No", '');
+            PurchaseHeader.Validate("BET FN Factory No", '');
+        end;
+
+        PurchaseHeader.Validate("BET FN Agency No", GetDefaultAgencyByVendorNo(PurchaseHeader."Buy-from Vendor No."));
+        PurchaseHeader.Validate("BET FN Factory No", GetDefaultFactoryByVendorNo(PurchaseHeader."Buy-from Vendor No."));
+
+    end;
+
+    procedure SetFactoryCertified(var PurchaseHeader: Record Vendor; var xPurchaseHeader: Record Vendor; CurrFieldNo: Integer)
+    var
+        BETFNFactoriesAssigned: Record "BET FN Factories Assigned";
         OnlyFactoryVendorsCanBeCertifiedErr: Label 'Only vendors of type factory can be certified.';
     begin
-        //Aufruf über CU 5407810 T_23_Vendor_EH
-        if Rec.IsTemporary() then
+        if PurchaseHeader.IsTemporary() then
             exit;
 
-        if Rec."BET FN Factory Certified" and
-            (Rec."BET FN Factory Certified" <> xRec."BET FN Factory Certified") and
-            (CurrFieldNo = Rec.FieldNo(Rec."BET FN Factory Certified"))
+        if PurchaseHeader."BET FN Factory Certified" and
+            (PurchaseHeader."BET FN Factory Certified" <> xPurchaseHeader."BET FN Factory Certified") and
+            (CurrFieldNo = PurchaseHeader.FieldNo(PurchaseHeader."BET FN Factory Certified"))
         then
-            if Rec."BET FN Vendor Type" <> Rec."BET FN Vendor Type"::Factory then
+            if PurchaseHeader."BET FN Vendor Type" <> PurchaseHeader."BET FN Vendor Type"::Factory then
                 Error(OnlyFactoryVendorsCanBeCertifiedErr);
 
-        FactoriesAssigned_LT.Reset();
-        FactoriesAssigned_LT.SetCurrentKey("Factory No.");
-        FactoriesAssigned_LT.SetRange("Factory No.", Rec."No.");
-        if not FactoriesAssigned_LT.IsEmpty() then
-            FactoriesAssigned_LT.ModifyAll(Certified, Rec."BET FN Factory Certified");
-
+        BETFNFactoriesAssigned.Reset();
+        BETFNFactoriesAssigned.SetRange("Factory No.", PurchaseHeader."No.");
+        BETFNFactoriesAssigned.LockTable();
+        if not BETFNFactoriesAssigned.IsEmpty() then
+            BETFNFactoriesAssigned.ModifyAll(Certified, PurchaseHeader."BET FN Factory Certified");
     end;
 
-    procedure OnAfterValidateBuyFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    local procedure ClearAgencyFieldsOnPurchaseHeader(var PurchaseHeader: Record "Purchase Header")
     begin
-        //Aufruf über CU 5407811 T_38_PurchHeader_EH
-        if Rec.IsTemporary() then
-            exit;
-
-        if Rec."Document Type" <> Rec."Document Type"::Order then
-            exit;
-
-        if xRec."Buy-from Vendor No." <> Rec."Buy-from Vendor No." then begin
-            Rec.Validate(Rec."BET FN Agency No", '');
-            Rec.Validate(Rec."BET FN Factory No", '');
-        end;
-
-        Rec.Validate(Rec."BET FN Agency No", GetDefaultAgencyByVendorNo(Rec."Buy-from Vendor No."));
-        Rec.Validate(Rec."BET FN Factory No", GetDefaultFactoryByVendorNo(Rec."Buy-from Vendor No."));
-
+        PurchaseHeader."BET FN Agency Name" := '';
+        PurchaseHeader."BET FN Agency Name 2" := '';
+        PurchaseHeader."BET FN Agency Address" := '';
+        PurchaseHeader."BET FN Agency Address 2" := '';
+        PurchaseHeader."BET FN Agency City" := '';
+        PurchaseHeader."BET FN Agency Posting Code" := '';
+        PurchaseHeader."BET FN Agency County" := '';
+        PurchaseHeader."BET FN Agency Country Rgn Code" := '';
     end;
 
-    procedure GetAgencyFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    local procedure ClearFactoryFieldsOnPurchaseHeader(var PurchaseHeader: Record "Purchase Header")
+    begin
+        PurchaseHeader."BET FN Factory Name" := '';
+    end;
+
+    local procedure FillAgencyFieldsOnPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; Vendor: Record Vendor)
+    begin
+        PurchaseHeader."BET FN Agency Name" := Vendor.Name;
+        PurchaseHeader."BET FN Agency Name 2" := Vendor."Name 2";
+        PurchaseHeader."BET FN Agency Address" := Vendor.Address;
+        PurchaseHeader."BET FN Agency Address 2" := Vendor."Address 2";
+        PurchaseHeader."BET FN Agency City" := Vendor.City;
+        PurchaseHeader."BET FN Agency Posting Code" := Vendor."Post Code";
+        PurchaseHeader."BET FN Agency County" := Vendor.County;
+        PurchaseHeader."BET FN Agency Country Rgn Code" := Vendor."Country/Region Code";
+    end;
+
+    local procedure FillFactoryFieldsOnPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; Vendor: Record Vendor)
+    begin
+        PurchaseHeader."BET FN Factory Name" := Vendor.Name;
+    end;
+
+    local procedure GetDefaultAgencyByVendorNo(BuyFromVendorNo: Code[20]): Code[20]
     var
-        Vendor_LT: Record Vendor;
-        PurchHeader_LT: Record "Purchase Header";
+        BETFNAgenciesAssigned: Record "BET FN Agencies Assigned";
     begin
-        //Aufruf über CU 5407811 T_38_PurchHeader_EH
-        if Rec.IsTemporary() then
-            exit;
+        BETFNAgenciesAssigned.Reset();
+        BETFNAgenciesAssigned.SetRange("Vendor No.", BuyFromVendorNo);
+        BETFNAgenciesAssigned.SetRange(Default, true);
+        if BETFNAgenciesAssigned.IsEmpty() then
+            BETFNAgenciesAssigned.SetRange(Default);
+        if BETFNAgenciesAssigned.FindFirst() then
+            exit(BETFNAgenciesAssigned."Agency No.");
 
-        if Rec."BET FN Agency No" <> xRec."BET FN Agency No" then
-            Rec.TestStatusOpen();
-
-        PurchHeader_LT.LockTable();
-        if PurchHeader_LT.Get(Rec."Document Type", Rec."No.") then begin
-            //beterna DAN 16.10.17 IF
-            if Vendor_LT.Get(Rec."BET FN Agency No") then begin
-                Vendor_LT.TestField("BET FN Vendor Type", Vendor_LT."BET FN Vendor Type"::Agency);
-
-                PurchHeader_LT."BET FN Agency Name" := Vendor_LT.Name;
-                PurchHeader_LT."BET FN Agency Name 2" := Vendor_LT."Name 2";
-                PurchHeader_LT."BET FN Agency Address" := Vendor_LT.Address;
-                PurchHeader_LT."BET FN Agency Address 2" := Vendor_LT."Address 2";
-                PurchHeader_LT."BET FN Agency City" := Vendor_LT.City;
-                PurchHeader_LT."BET FN Agency Posting Code" := Vendor_LT."Post Code";
-                PurchHeader_LT."BET FN Agency County" := Vendor_LT.County;
-                PurchHeader_LT."BET FN Agency Country Rgn Code" := Vendor_LT."Country/Region Code";
-            end else begin
-                PurchHeader_LT."BET FN Agency Name" := '';
-                PurchHeader_LT."BET FN Agency Name 2" := '';
-                PurchHeader_LT."BET FN Agency Address" := '';
-                PurchHeader_LT."BET FN Agency Address 2" := '';
-                PurchHeader_LT."BET FN Agency City" := '';
-                PurchHeader_LT."BET FN Agency Posting Code" := '';
-                PurchHeader_LT."BET FN Agency County" := '';
-                PurchHeader_LT."BET FN Agency Country Rgn Code" := '';
-            end;
-
-            PurchHeader_LT.Modify();
-        end;                                                           //beterna DAN 16.10.17 Ende IF
+        exit('');
     end;
 
-    procedure OnAfterValidateAgencyCity(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    local procedure GetDefaultFactoryByVendorNo(BuyFromVendorNo: Code[20]): Code[20]
     var
-        PostCode_LT: Record "Post Code";
+        BETFNFactoriesAssigned: Record "BET FN Factories Assigned";
     begin
-        //Aufruf über CU 5407811 T_38_PurchHeader_EH
-        if Rec.IsTemporary() then
-            exit;
+        BETFNFactoriesAssigned.Reset();
+        BETFNFactoriesAssigned.SetRange("Vendor No.", BuyFromVendorNo);
+        BETFNFactoriesAssigned.SetRange(Default, true);
+        if BETFNFactoriesAssigned.IsEmpty() then
+            BETFNFactoriesAssigned.SetRange(Default);
+        if BETFNFactoriesAssigned.FindFirst() then
+            exit(BETFNFactoriesAssigned."Factory No.");
 
-        PostCode_LT.ValidateCity(Rec."BET FN Agency City", Rec."BET FN Agency Posting Code", Rec."BET FN Agency County", Rec."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
-    end;
-
-    procedure OnAfterValidateAgencyPostCode(Rec: Record "Purchase Header"; xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    var
-        PostCode_LT: Record "Post Code";
-    begin
-        //Aufruf über CU 5407811 T_38_PurchHeader_EH
-        if Rec.IsTemporary() then
-            exit;
-
-        PostCode_LT.ValidatePostCode(Rec."BET FN Agency City", Rec."BET FN Agency Posting Code", Rec."BET FN Agency County", Rec."BET FN Agency Country Rgn Code", (CurrFieldNo <> 0) and GuiAllowed());
-    end;
-
-    procedure GetFactoryFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    var
-        Vendor_LT: Record Vendor;
-        PurchHeader_LT: Record "Purchase Header";
-    begin
-        //Aufruf über CU 5407811 T_38_PurchHeader_EH
-        if Rec.IsTemporary() then
-            exit;
-
-        if Rec."BET FN Factory No" <> xRec."BET FN Factory No" then
-            Rec.TestStatusOpen();
-
-        PurchHeader_LT.LockTable();
-        if PurchHeader_LT.Get(Rec."Document Type", Rec."No.") then begin
-            //beterna DAN 16.10.17 IF
-            if Vendor_LT.Get(Rec."BET FN Factory No") then begin
-                Vendor_LT.TestField("BET FN Vendor Type", Vendor_LT."BET FN Vendor Type"::Factory);
-
-                PurchHeader_LT."BET FN Factory Name" := Vendor_LT.Name;
-            end else
-                PurchHeader_LT."BET FN Factory Name" := '';
-
-            PurchHeader_LT.Modify();
-        end;                                                                    //beterna DAN 16.10.17 Ende IF
-    end;
-
-    local procedure GetDefaultAgencyByVendorNo(BuyFromVendorNo_P: Code[20]): Code[20]
-    var
-        AgenciesAssigned_LT: Record "BET FN Agencies Assigned";
-    begin
-        AgenciesAssigned_LT.Reset();
-        AgenciesAssigned_LT.SetRange("Vendor No.", BuyFromVendorNo_P);
-        AgenciesAssigned_LT.SetRange(Default, true);
-        if AgenciesAssigned_LT.IsEmpty() then
-            AgenciesAssigned_LT.SetRange(Default);
-        if AgenciesAssigned_LT.FindFirst() then
-            exit(AgenciesAssigned_LT."Agency No.");
-    end;
-
-    local procedure GetDefaultFactoryByVendorNo(BuyFromVendorNo_P: Code[20]): Code[20]
-    var
-        FactoriesAssigned_LT: Record "BET FN Factories Assigned";
-    begin
-        FactoriesAssigned_LT.Reset();
-        FactoriesAssigned_LT.SetRange("Vendor No.", BuyFromVendorNo_P);
-        FactoriesAssigned_LT.SetRange(Default, true);
-        if FactoriesAssigned_LT.IsEmpty() then
-            FactoriesAssigned_LT.SetRange(Default);
-        if FactoriesAssigned_LT.FindFirst() then
-            exit(FactoriesAssigned_LT."Factory No.");
+        exit('');
     end;
 }
 

@@ -5,9 +5,7 @@
 page 5407792 "BET FN Agencies Assigned"
 {
     // beterna FD 09.03.17  - #867 New object
-
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    // SKe 01.09.2021 - #14891 refactoring vendor type.
     Caption = 'Agencies Assigned';
     PageType = List;
     SourceTable = "BET FN Agencies Assigned";

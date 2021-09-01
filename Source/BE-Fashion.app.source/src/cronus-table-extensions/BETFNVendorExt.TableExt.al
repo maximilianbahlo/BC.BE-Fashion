@@ -1,21 +1,22 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [vendor-type] [edi] [consignment]
 /// </summary>
 tableextension 5232704 "BET FN Vendor Ext" extends Vendor
 {
-    // Fashion [edi],KBS,[consignment],SM,TB
+    // Fashion ,KBS,,SM,TB
     // 
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 06.11.15 neues Feld "Purchase only allowed Variants"
-    // BEDAV FD  17.12.15 neues Feld "Sanction Template No." aus Sanktionsverwaltung (SM)
+    // USC 16.10.2015 - Anpassungen an neues Farbdatenmodell.
+    // USC 06.11.2015 - neues Feld "Purchase only allowed Variants".
+    // FD  17.12.2015 - neues Feld "Sanction Template No." aus Sanktionsverwaltung (SM).
     // 
-    // beterna FD 09.03.17  - #867 neue Felder für Strukturierung der Kreditoren nach (Lieferant, Agentur und Werk)
-    //                        5407704..5407709
-    //                      - Kennzeichnung Warenlieferant
-    // beterna MTH 25.07.18 KBS Feld 5407830 "Prod. Component Location Code"
-    // beterna KWE 15.08.2019 - OnDelete() in COD5407810 ausgelagert
-    // beterna CLI 06.09.19 #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst
+    // FD  09.03.2017 - #867 neue Felder für Strukturierung der Kreditoren nach (Lieferant, Agentur und Werk).
+    //                - 5407704..5407709
+    //                - Kennzeichnung Warenlieferant.
+    // MTH 25.07.2018 - KBS Feld 5407830 "Prod. Component Location Code".
+    // KWE 15.08.2019 - OnDelete() in COD5407810 ausgelagert.
+    // CLI 06.09.2019 - #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst.
+    // SKe 01.09.2021 - #14891 refactoring vendor type.
 
     fields
     {
@@ -176,6 +177,14 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Vendor Type';
             OptionCaption = 'Vendor,Agency,Factory';
             OptionMembers = Vendor,Agency,Factory;
+
+            trigger OnValidate()
+            var
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
+            begin
+                // [vendor-type] Check if change of vendor type is allowed.
+                BETFNVendorTypeMgt.CheckIfChangeOfVendorTypeIsAllowed(Rec, xRec);
+            end;
         }
         field(5407705; "BET FN No Of Factories Assgd"; Integer)
         {
@@ -195,6 +204,14 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         {
             DataClassification = CustomerContent;
             Caption = 'Factory Certified';
+
+            trigger OnValidate()
+            var
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
+            begin
+                // [vendor-type] Set "Factory Certified" on assigned factories.
+                BETFNVendorTypeMgt.SetFactoryCertified(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5407708; "BET FN Certification No"; Code[10])
         {

@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [vendory-type]
 /// </summary>
 tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 {
@@ -58,6 +58,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
     //                          Due Date - OnValidate(), Vendor Order No. - OnValidate(), "Payment Terms Code - OnValidate() in COD5407811 ausgelagert
     //                        - "RecreateCommissionLines_FN" in COD5079402 ausgelagert
     // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
+    // SKe 01.09.2021 - #14891 refactoring vendor type.
 
     fields
     {
@@ -660,12 +661,28 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
             TableRelation = "BET FN Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+
+            trigger OnValidate()
+            var
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
+            begin
+                // [vendory-type] Fill agency fields from assigned agency vendor.
+                BETFNVendorTypeMgt.GetAgencyFieldsFromVendor(Rec, xRec);
+            end;
         }
         field(5407719; "BET FN Factory No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
             TableRelation = "BET FN Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+
+            trigger OnValidate()
+            var
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
+            begin
+                // [vendory-type] Fill factory fields from assigned agency vendor.
+                BETFNVendorTypeMgt.GetFactoryFieldsFromVendor(Rec, xRec);
+            end;
         }
         #region FN KBS
         field(5407830; "BET FN Component Providing D"; Date)
@@ -723,14 +740,13 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
             else
             if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
             trigger OnValidate()
             var
-                VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
             begin
-                VendorTypeMgt_LC.OnAfterValidateAgencyCity(Rec, xRec, CurrFieldNo);
+                // [vendory-type] Validate agency city.
+                BETFNVendorTypeMgt.OnAfterValidateAgencyCity(Rec, CurrFieldNo);
             end;
         }
         field(5407716; "BET FN Agency Posting Code"; Code[20])
@@ -740,14 +756,13 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
             else
             if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
             trigger OnValidate()
             var
-                VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
+                BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
             begin
-                VendorTypeMgt_LC.OnAfterValidateAgencyPostCode(Rec, xRec, CurrFieldNo);
+                // [vendory-type] Validate agency post code.
+                BETFNVendorTypeMgt.OnAfterValidateAgencyPostCode(Rec, CurrFieldNo);
             end;
         }
         field(5407717; "BET FN Agency County"; Text[30])
