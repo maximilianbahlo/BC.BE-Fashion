@@ -184,6 +184,15 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
         ExpRecptDateStyle_G := PurchaseHeaderFunctions_LC.SetExpRecptDateStyle_FN(Rec);
     end;
 
+    procedure BETFNGetSelectionFilter(): Text
+    var
+        PurchaseHeader: Record "Purchase Header";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(PurchaseHeader);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForPurchHeader_FN(PurchaseHeader));
+    end;
+
     var
         NoAttention_G: Boolean;
         ExpRecptDateStyle_G: Text;

@@ -181,11 +181,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            PurchaseOrderSelectionList_LP: Page "BET FN Purchase Ord Selctn Lt";
+                            PurchaseOrderList: Page "Purchase Order List";
                         begin
-                            PurchaseOrderSelectionList_LP.LookupMode(true);
-                            if PurchaseOrderSelectionList_LP.RunModal() = Action::LookupOK then begin
-                                Text := PurchaseOrderSelectionList_LP.GetSelectionFilter_FN();
+                            PurchaseOrderList.LookupMode(true);
+                            if PurchaseOrderList.RunModal() = Action::LookupOK then begin
+                                Text := PurchaseOrderList.BETFNGetSelectionFilter();
                                 exit(true);
                             end;
                         end;
