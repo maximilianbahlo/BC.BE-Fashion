@@ -17,6 +17,11 @@ page 5407687 "BET FN MDE Bin Contents"
         {
             repeater(Group)
             {
+                field("Bin Code"; Rec."Bin Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the current bin code.';
+                }
                 field("Bin Description"; Rec."BET FN Bin Description")
                 {
                     ApplicationArea = All;
