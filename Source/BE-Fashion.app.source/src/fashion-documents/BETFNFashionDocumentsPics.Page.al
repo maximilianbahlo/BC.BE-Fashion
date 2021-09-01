@@ -5,8 +5,7 @@
 /// </summary>
 page 5079201 "BET FN Fashion Documents Pics"
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
+
     AutoSplitKey = true;
     Caption = 'Fashion Documents Pictures';
     DeleteAllowed = false;

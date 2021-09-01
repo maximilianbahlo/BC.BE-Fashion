@@ -3,10 +3,10 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
-page 5079272 "BET FN Fashion Document Setup"
+page 5079272 "BET FN Fashion Documents Setup"
 {
-    PageType = Document;
-    Caption = 'Fashion Document Setup';
+    PageType = Card;
+    Caption = 'Fashion Documents Setup';
     ApplicationArea = All;
     UsageCategory = Administration;
     DataCaptionExpression = Caption;
@@ -53,6 +53,35 @@ page 5079272 "BET FN Fashion Document Setup"
                 ApplicationArea = All;
                 SubPageLink = "Source Table" = field("Source Table No.");
                 UpdatePropagation = Both;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Fashion Document Source Tables")
+            {
+                ApplicationArea = All;
+                Caption = 'Fashion Document Source Tables';
+                Tooltip = 'Fashion Document Source Tables';
+                RunObject = Page "BET FN Fashion Doc Src Tabs";
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Image = ShowList;
+            }
+            action("Fashion Document Attachment Types")
+            {
+                ApplicationArea = All;
+                Caption = 'Fashion Document Attachment Types';
+                Tooltip = 'Fashion Document Attachment Types';
+                RunObject = Page "BET FN Attachment Type";
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Image = ShowList;
             }
         }
     }

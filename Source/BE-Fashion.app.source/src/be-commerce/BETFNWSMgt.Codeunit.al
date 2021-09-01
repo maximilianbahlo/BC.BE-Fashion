@@ -105,6 +105,7 @@ codeunit 5407541 "BET FN WS Mgt"
     procedure CallUpdateItemFromFashionDocument(BETFNFashionDocumentNew: Record "BET FN Fashion Document"; BETFNFashionDocumentOld: Record "BET FN Fashion Document"; WebshopChannel: Code[20])
     var
         Item: Record Item;
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
         //BEDAV SF 17.04.15
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
@@ -117,10 +118,9 @@ codeunit 5407541 "BET FN WS Mgt"
 
             Database::"BET FN Colours Assigned":
                 begin
-                    Item.GetBySystemId(BETFNFashionDocumentNew."Source SystemId");
-                    SetUpdateItem(Item."No.", WebshopChannel);
+                    BETFNColoursAssigned.GetBySystemId(BETFNFashionDocumentNew."Source SystemId");
+                    SetUpdateItem(BETFNColoursAssigned."Item No.", WebshopChannel);
                 end;
-
         end;
     end;
 

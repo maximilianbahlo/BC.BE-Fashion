@@ -302,7 +302,7 @@ table 5232722 "BET FN Fashion Document"
                 OnlyAllowedForTypeErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
             begin
                 if "Use for Factbox Scrolling" then
-                    if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
+                    if (not IsNullGuid(Rec.Media.MediaId())) and (not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId())) then ///
                         Error(OnlyAllowedForTypeErr, FieldCaption("Use for Factbox Scrolling"));
             end;
         }
