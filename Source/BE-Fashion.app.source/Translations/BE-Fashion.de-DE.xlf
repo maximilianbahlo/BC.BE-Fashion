@@ -101884,7 +101884,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CalcPhysInvOrderByQuery - NamedType QueryDataLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2530805830 - Method 1948028105 - NamedType 3597588690" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated</source>
+          <source>The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated.</source>
           <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CheckIfPhysInvtLineCalcIsAllowed - NamedType CreatedFromPhysInvMgtErr</note>
@@ -116267,15 +116267,13 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -117583,15 +117581,13 @@
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -137368,14 +137364,12 @@
         <trans-unit id="Page 1932313237 - Control 1393361878 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the storage pointer of the file.</source>
           <target state="needs-adaptation">Gibt die URL einer extern gespeicherte Datei an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Storage Pointer - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Control 613473307 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the storage type of the file.</source>
           <target state="needs-adaptation">Gibt die Speicherart der Datei an. Dateien können in der Datenbank eingebettet sein oder extern per URL referenziert werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Storage Type - Property ToolTip</note>
         </trans-unit>
@@ -167219,15 +167213,13 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -168121,15 +168113,13 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -179865,15 +179855,13 @@
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -181388,12 +181376,6 @@
           <target state="translated">Bestand: </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Contents - NamedType InventoryLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 475631676 - Control 2814799924 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the current bin code.</source>
-          <target state="needs-translation"/>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Contents - Control Bin Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 475631676 - Control 1253980861 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Bin Description where the item located.</source>
@@ -186701,8 +186683,7 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2584742231 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action &lt;Item Availibility Matrix&gt; - Property ToolTip</note>
         </trans-unit>
@@ -187848,8 +187829,7 @@
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 242266516 - Method 1377591017 - NamedType 1111353232" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create EAN Card now?</source>
-          <target state="needs-adaptation">EAN-Code jetzt errichten?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">EAN-Code jetzt errichten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Create &amp;EAN Numbers - Method OnAction - NamedType CreateEanCardQst</note>
         </trans-unit>
@@ -188341,15 +188321,13 @@
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -225139,738 +225117,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Lines Stats - Control Received Quantity - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1867250110 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Report,Request Approval,Print/Send,Order,Release,Posting,Navigate</source>
-          <target state="translated">Neu,Prozess,Bericht,Genehmigung anfordern,Drucken/Senden,Bestellung,Freigeben,Buchen,Navigieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Property PromotedActionCategories</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Orders</source>
-          <target state="translated">Einkaufsbestellungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - NamedType 1897169794" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 out of %2 selected orders are ready for post. \Do you want to continue and post them?</source>
-          <target state="translated">%1 von %2 ausgewählten Aufträgen sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?</target>
-          <note from="Developer" annotates="general" priority="2">%1 - selected count, %2 - total count</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - NamedType ReadyToPostQst</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2251746532 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Agency Name.</source>
-          <target state="translated">Gibt 'Agenturname' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Agency Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1299051292 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Agency No.</source>
-          <target state="translated">Gibt 'Agenturnr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Agency No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 636392376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the sum of amounts in the Line Amount field on the purchase order lines.</source>
-          <target state="translated">Gibt die Summe der Betr´Š¢ge im Feld "Zeilenbetrag" in den Bestellzeilen an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Amount - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1650118938 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the total of the amounts, including VAT, on all the lines on the document.</source>
-          <target state="translated">Gibt die Summe der Betr´Š¢ge einschlie´Š¢lich MwSt. f´Š¢r alle Positionen des Belegs an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Amount Including VAT - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4268793104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the sum, in LCY, for items that have been received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.</source>
-          <target state="translated">Gibt die Summe in MW f´Š¢r eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" f´Š¢r Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Amount Received Not Invoiced (LCY) - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 310319997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the amount excluding VAT for the items on the order that have been received but are not yet invoiced.</source>
-          <target state="translated">Gibt den Betrag ohne MwSt. f´Š¢r die Artikel der Bestellung an, die geliefert, aber noch nicht in Rechnung gestellt wurden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Amount Received Not Invoiced excl. VAT (LCY) - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3294270728 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the ID of the user who is responsible for the document.</source>
-          <target state="translated">Gibt die ID des Benutzers an, der f´Š¢r den Beleg verantwortlich ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Assigned User ID - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4003957413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from Address.</source>
-          <target state="translated">Gibt die Eink. von der Adresse an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Address - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1455637603 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from Address 2.</source>
-          <target state="translated">Gibt die Eink. von Adresse 2 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Address 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3425279406 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from City.</source>
-          <target state="translated">Gibt die Eink. von Ort</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from City - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1750733095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the contact person at the vendor who delivered the items.</source>
-          <target state="translated">Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Contact - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2931503505 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the city of the vendor who delivered the items.</source>
-          <target state="translated">Gibt den Ort des Kreditors an, der die Artikel geliefert hat.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1976942833 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from County.</source>
-          <target state="translated">Gibt die Eink. von Bundesregion an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from County - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 852404356 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the post code of the vendor who delivered the items.</source>
-          <target state="translated">Gibt die Postleitzahl des Kreditors an, der die Artikel geliefert hat.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3230600482 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the vendor who delivered the items.</source>
-          <target state="translated">Gibt den Namen des Kreditors an, der die Artikel geliefert hat.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Vendor Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3183194544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Buy-from Vendor Name 2.</source>
-          <target state="translated">Gibt die Eink. von Kreditor Name 2 an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Vendor Name 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3792369418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the vendor who delivered the items.</source>
-          <target state="translated">Gibt den Namen des Kreditors an, der die Artikel geliefert hat.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Buy-from Vendor No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4198939294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the code of the currency of the amounts on the purchase lines.</source>
-          <target state="translated">Gibt den Währungscode der Beträge in den Einkaufszeilen an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Currency Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 580412389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when the related document was created.</source>
-          <target state="translated">Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Document Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4085727052 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies when the purchase invoice is due for payment.</source>
-          <target state="translated">Legt das Datum fest, an dem die Einkaufsrechnung zur Zahlung fällig ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Due Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3469770434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Expected Receipt Date.</source>
-          <target state="translated">Gibt 'Erw. Wareneingangsdatum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Expected Receipt Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2294965869 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Factory Name.</source>
-          <target state="translated">Gibt 'Werkname' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Factory Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1949938925 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Factory No.</source>
-          <target state="translated">Gibt 'Werknr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Factory No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3423211158 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the status of a job queue entry that handles the posting of purchase orders.</source>
-          <target state="translated">Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Bestellungen verarbeiten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Job Queue Status - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a code for the location where you want the items to be placed when they are received.</source>
-          <target state="translated">Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Location Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
-          <target state="translated">Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 232479808 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the order is a NOS-Order.</source>
-          <target state="translated">Gibt an, ob es sich bei der Bestellung um eine NOS-Bestellung handelt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control NOS Order - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3946380207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the order address of the related vendor.</source>
-          <target state="translated">Gibt die Bestelladresse des verkn´Š¢pften Kreditors an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Order Address Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2632124822 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order Date.</source>
-          <target state="translated">Gibt 'Auftrags datum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Order Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2573472933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order Season.</source>
-          <target state="translated">Gibt 'Bestellsaison' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Order Season - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1640365651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order Type (variable).</source>
-          <target state="translated">Gibt 'Auftragsart (variabel)' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Order Type (variable) - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1970704690 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the person to contact about an invoice from this vendor.</source>
-          <target state="translated">Gibt den Namen der Person an, an die Sie sich bez´Š¢glich einer Rechnung von diesem Kreditor wenden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Pay-to Contact - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4079742056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the country/region code of the address.</source>
-          <target state="translated">Gibt den Länder-/Regionscode der Adresse an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Pay-to Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3472859787 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the vendor who you received the invoice from.</source>
-          <target state="translated">Gibt den Namen des Kreditors an, von dem Sie die Rechnung erhalten haben.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Pay-to Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1168556525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the post code of the vendor that you received the invoice from.</source>
-          <target state="translated">Gibt die PLZ des Kreditors an, von dem Sie die Rechnung erhalten haben.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Pay-to Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3941277175 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the vendor that you received the invoice from.</source>
-          <target state="translated">Gibt die Nummer des Kreditors an, von dem Sie die Rechnung erhalten haben.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Pay-to Vendor No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 235293238 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.</source>
-          <target state="translated">Gibt den Skontosatz an, der gew´Š¢hrt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Payment Discount % - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3855271124 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies how to make payment, such as with bank transfer, cash, or check.</source>
-          <target state="translated">Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Payment Method Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 966740350 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.</source>
-          <target state="translated">Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Payment Terms Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when the posting of the purchase document will be recorded.</source>
-          <target state="translated">Gibt das Datum an, an dem die Buchung des Einkaufsbelegs erfasst wird.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Posting Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3268709882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.</source>
-          <target state="translated">Gibt zusätzliche Buchungsinformationen für den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefügt werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Posting Description - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 801304080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies which purchaser is assigned to the vendor.</source>
-          <target state="translated">Gibt an, welcher Einkäufer dem Kreditor zugewiesen ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Purchaser Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1041421801 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Replenishment No.</source>
-          <target state="translated">Gibt 'Nachsortierbelegnr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Replenishment No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1602222300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date that you want the vendor to deliver to the ship-to address. The value in the field is used to calculate the latest date you can order the items to have them delivered on the requested receipt date. If you do not need delivery on a specific date, you can leave the field blank.</source>
-          <target state="translated">Gibt das Datum an, an dem der Kreditor die Bestellung an die Lieferadresse liefern soll. Der Wert im Feld wird verwendet, um das sp´Š¢teste Datum zu berechnen, an dem Sie die Artikel bestellen k´Š¢nnen und diese am gew´Š¢nschten Wareneingangsdatum geliefert werden. Wenn Sie keine Lieferung an einem bestimmten Tag ben´Š¢tigen, k´Š¢nnen Sie das Feld leer lassen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Requested Receipt Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 993414011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a code for an alternate shipment address if you want to ship to another address than the one that has been entered automatically. This field is also used in case of drop shipment.</source>
-          <target state="translated">Gibt einen Code für eine alternative Lieferadresse an, um zu einer anderen Adresse als der automatisch eingegebenen zu liefern. Dieses Feld wird auch im Falle von Direktlieferungen verwendet.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Ship-to Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 929198632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the contact person at the address that the items are shipped to.</source>
-          <target state="translated">Gibt den Namen der Kontaktperson an der Adresse an, an die die Artikel geliefert werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Ship-to Contact - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3354576322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the country/region code of the address that the items are shipped to.</source>
-          <target state="translated">Gibt den Länder-/Regionscode der Lieferadresse für die Artikel an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Ship-to Country/Region Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2743501653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the name of the customer at the address that the items are shipped to.</source>
-          <target state="translated">Gibt den Namen des Debitors an der Adresse an, an den die Artikel geliefert werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Ship-to Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 3172878019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the postal code of the address that the items are shipped to.</source>
-          <target state="translated">Gibt die Postleitzahl der Lieferadresse f´Š¢r die Artikel an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Ship-to Post Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2205104606 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the delivery conditions of the related shipment, such as free on board (FOB).</source>
-          <target state="translated">Gibt die Lieferbedingungen der zugeh´Š¢rigen Lieferung an, z. B. "Frei an Bord" (FOB).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Shipment Method Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1577567912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
-          <target state="translated">Gibt den Code für Shortcutdimension 1 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster 'Finanzbuchhaltung Einrichtung' eingerichtet haben).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Shortcut Dimension 1 Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1003760969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
-          <target state="translated">Gibt den Code für Shortcutdimension 2 an (einer der beiden globalen Dimensionscodes, die Sie im Fenster 'Finanzbuchhaltung Einrichtung' eingerichtet haben).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Shortcut Dimension 2 Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.</source>
-          <target state="translated">Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Status - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 2778420860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Total Outstanding Quantity of Items.</source>
-          <target state="translated">Gibt die Gesamtausgabeartikel an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Total Outst. Quantity Items - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 1130900121 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the total quantity of items in the purchase order.</source>
-          <target state="translated">Gibt die Gesamtmenge der Artikel in der Bestellung an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Total Quantity Items - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Control 4100388452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the compensation agreement identification number, sometimes referred to as the RMA No. (Returns Materials Authorization).</source>
-          <target state="translated">Gibt die Identifikationsnummer einer Entsch´Š¢digungsvereinbarung an, die manchmal als RMA-Nr. bezeichnet wird.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Control Vendor Authorization No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3324780168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Documents</source>
-          <target state="translated">Belege</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Documents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1592251668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View a list of ongoing purchase invoices for the order.</source>
-          <target state="translated">Zeigt eine Liste laufender Einkaufsrechnungen für den Auftrag an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostedPurchaseInvoices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1592251668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoices</source>
-          <target state="translated">Rechnungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostedPurchaseInvoices - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 631521978 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View related posted sales invoices that involve a prepayment. </source>
-          <target state="translated">Zeigt zugehörige gebuchte Verkaufsrechnungen an, die eine Vorauszahlung benötigen. </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostedPurchasePrepmtInvoices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 631521978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepa&amp;yment Invoices</source>
-          <target state="translated">&amp;Vorauszahlungsrechnungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostedPurchasePrepmtInvoices - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4201453209 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View related posted sales credit memos that involve a prepayment. </source>
-          <target state="translated">Zeigt zugehörige gebuchte Verkaufsgutschriften an, die eine Vorauszahlung benötigen. </target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Prepayment Credi&amp;t Memos - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4201453209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepayment Credi&amp;t Memos</source>
-          <target state="translated">Vorauszahlungsgu&amp;tschriften</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Prepayment Credi&amp;t Memos - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 966610113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View a list of posted purchase receipts for the order.</source>
-          <target state="translated">Zeigt eine Liste gebuchter Einkaufslieferungen für den Auftrag an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Receipts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 966610113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Receipts</source>
-          <target state="translated">Lieferungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Receipts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4051756668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>O&amp;rder</source>
-          <target state="translated">Auf&amp;trag</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action O&amp;rder - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3860314472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.</source>
-          <target state="translated">Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Approvals - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3860314472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approvals</source>
-          <target state="translated">Genehmigungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Approvals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3000180178 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or add comments for the record.</source>
-          <target state="translated">Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Co&amp;mments - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
-          <target state="translated">Be&amp;merkungen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Co&amp;mments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2173385693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.</source>
-          <target state="translated">Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Dimensions - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions</source>
-          <target state="translated">Dimensionen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View statistical information, such as the value of posted entries, for the record.</source>
-          <target state="translated">Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Statistics - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 84074407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Statistics</source>
-          <target state="translated">Statistik</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Statistics - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1484878399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse</source>
-          <target state="translated">Lager</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Warehouse - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 626952520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View items that are inbound or outbound on inventory put-away or inventory pick documents for the transfer order.</source>
-          <target state="translated">Zeigt Artikel an, die bei gebuchten Lagereinlagerungen oder Lagerkommissionierungen für den Umlagerungsauftrag ein- oder ausgehend sind.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action In&amp;vt. Put-away/Pick Lines - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 626952520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In&amp;vt. Put-away/Pick Lines</source>
-          <target state="translated">Lager&amp;belegzeilen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action In&amp;vt. Put-away/Pick Lines - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 770987266 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View ongoing warehouse receipts for the document, in advanced warehouse configurations.</source>
-          <target state="translated">Zeigt laufende Wareneingänge für den Beleg in erweiterten Lagerkonfigurationen an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Whse. Receipt Lines - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 770987266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. Receipt Lines</source>
-          <target state="translated">Wareneingangszeilen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Whse. Receipt Lines - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3406667849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Release</source>
-          <target state="translated">Freigeben</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Action10 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4032263875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Release the document to the next stage of processing. When a document is released, it will be included in all availability calculations from the expected receipt date of the items. You must reopen the document before you can make changes to it.</source>
-          <target state="translated">Gibt den Beleg für die nächste Stufe der Verarbeitung frei. Wenn ein Beleg freigegeben wird, wird er in alle Verfügbarkeitsberechnungen ab dem erwarteten Eingangsdatum der Artikel einbezogen. Sie müssen den Beleg erneut öffnen, bevor Sie an Ihm Änderungen vornehmen können.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Release - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Re&amp;lease</source>
-          <target state="translated">Freigeben</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Release - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2071937805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed</source>
-          <target state="translated">Öffnen Sie den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status „Freigegeben“ und müssen geöffnet werden, bevor sie geändert werden können.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Reopen - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2071937805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Re&amp;open</source>
-          <target state="translated">Stat&amp;us zurücksetzen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Reopen - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2131274615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse</source>
-          <target state="translated">Lager</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Action12 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1845035571 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.</source>
-          <target state="translated">Erstellt einen Wareneingang, um einen Wareneingangs- und Einlagerungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Create &amp;Whse. Receipt - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1845035571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;Whse. Receipt</source>
-          <target state="translated">&amp;Wareneingang errichten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Create &amp;Whse. Receipt - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 875193488 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create an inventory put-away or inventory pick to handle items on the document according to a basic warehouse configuration that does not require warehouse receipt or shipment documents.</source>
-          <target state="translated">Erstellt eine Lagereinlagerung oder Lagerkommissionierung, um Artikel auf dem Beleg gemäß der grundlegenden Lagerkonfiguration zu bewegen, was keine Wareneingangs- oder Warenausgangsbelege erfordert.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Create Inventor&amp;y Put-away/Pick - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 875193488 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Inventor&amp;y Put-away/Pick</source>
-          <target state="translated">La&amp;gerbelege erstellen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Create Inventor&amp;y Put-away/Pick - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3358678337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print</source>
-          <target state="translated">Drucken</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Action9 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1002420131 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepare to print the document. The report request window for the document opens where you can specify what to include on the print-out.</source>
-          <target state="translated">Bereiten Sie das Drucken des Belegs vor. Das Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Print - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1002420131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Print</source>
-          <target state="translated">&amp;Drucken</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Print - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4174539456 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepare to send the document according to the vendor's sending profile, such as attached to an email. The Send document to window opens first so you can confirm or select a sending profile.</source>
-          <target state="translated">Senden Sie den Beleg dem Sendeprofil des Kreditors entsprechend, z. B. als E-Mail-Anhang. Das Fenster „Beleg senden an“ wird zuerst geöffnet, damit Sie ein Sendeprofil bestätigen oder auswählen können.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Send - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4174539456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send</source>
-          <target state="translated">Senden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Send - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>F&amp;unctions</source>
-          <target state="translated">F&amp;unktion</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action F&amp;unctions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2994701408 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.</source>
-          <target state="translated">Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Delete Invoiced - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2994701408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Invoiced Orders</source>
-          <target state="translated">Fakturierte Aufträge löschen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Delete Invoiced - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3156369981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send the document to the intercompany outbox or directly to the intercompany partner if automatic transaction sending is enabled.</source>
-          <target state="translated">Den Beleg an den Intercompanyausgang oder direkt an den Intercompanypartner senden, sofern das automatische Senden von Transaktionen aktiviert ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Send IC Purchase Order - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3156369981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send IC Purchase Order</source>
-          <target state="translated">IC-Bestellung senden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Send IC Purchase Order - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2245087378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>P&amp;osting</source>
-          <target state="translated">Bu&amp;chung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action P&amp;osting - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 100309497 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the OTB Statistic.</source>
-          <target state="translated">Gibt 'OTB Statistik' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action OTB Statistic - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 100309497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>OTB Statistic</source>
-          <target state="translated">OTB Statistik</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action OTB Statistic - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2282416948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.</source>
-          <target state="translated">Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf die entsprechenden Konten in den Firmenbüchern ab.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Post - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2282416948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>P&amp;ost</source>
-          <target state="translated">Bu&amp;chen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Post - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 513012614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.</source>
-          <target state="translated">Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostAndPrint - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 513012614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post and &amp;Print</source>
-          <target state="translated">Buchen und d&amp;rucken</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostAndPrint - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3618967696 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post several documents at once. A report request window opens where you can specify which documents to post.</source>
-          <target state="translated">Bucht mehrere Belege gleichzeitig. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, welche Belege gebucht werden sollen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostBatch - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 3618967696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post &amp;Batch</source>
-          <target state="translated">&amp;Stapelbuchen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action PostBatch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4266201246 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Review the different types of entries that will be created when you post the document or journal.</source>
-          <target state="translated">Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Preview - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 4266201246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Preview Posting</source>
-          <target state="translated">Buchungsvorschau</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Preview - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1833865282 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Remove the scheduled processing of this record from the job queue.</source>
-          <target state="translated">Entfernt die geplante Verarbeitung dieses Datensatzes aus der Aufgabenwarteschlange.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action RemoveFromJobQueue - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 1833865282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Remove From Job Queue</source>
-          <target state="translated">Aus Aufgabenwarteschlange entfernen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action RemoveFromJobQueue - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 913412068 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.</source>
-          <target state="translated">Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action TestReport - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 913412068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Test Report</source>
-          <target state="translated">Testbericht</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action TestReport - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 2364670106 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request Approval</source>
-          <target state="translated">Genehmigungsanforderung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action Request Approval - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 858296388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel the approval request.</source>
-          <target state="translated">Storniert die Genehmigungsanforderung.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action CancelApprovalRequest - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Approval Re&amp;quest</source>
-          <target state="translated">&amp;Genehmigungsanforderung stornieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action CancelApprovalRequest - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 383335270 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request approval of the document.</source>
-          <target state="translated">Fordert eine Genehmigung für den Beleg an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action SendApprovalRequest - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1867250110 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send A&amp;pproval Request</source>
-          <target state="translated">&amp;Genehmigungsanforderung senden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Ord Selctn Lt - Action SendApprovalRequest - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 788016073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
           <target state="translated">Zeilen</target>
@@ -227763,15 +227009,13 @@
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -234203,15 +233447,13 @@
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -249151,15 +248393,13 @@
         </trans-unit>
         <trans-unit id="Page 3133068746 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3133068746 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store Manager Role Ctr - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -261135,15 +260375,13 @@
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2200712659 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Items - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -262583,15 +261821,13 @@
         </trans-unit>
         <trans-unit id="Page 852475356 - Action 1049742761 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 852475356 - Action 1049742761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN WS Role Center - Action Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -282048,8 +281284,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Get Shipment Lines Ext - Control BET FN Size Run - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3341571432 - Control 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
-          <source>Fashion</source>
-          <target state="translated">Fashion</target>
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN GL Account Card Ext - Control BET FN Fashion - Property Caption</note>
         </trans-unit>
@@ -282409,15 +281646,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 891215072 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 891215072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -283929,15 +283164,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 891215072 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>View the availability for an item.</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Zeigen Sie die Verfügbarkeit für einen Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Item Availibilitymatrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 891215072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Item Availibility Matrix</source>
-          <target state="needs-adaptation">Artikelverfügbarkeitsmatrix</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Artikelverfügbarkeitsmatrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Item Availibilitymatrix - Property Caption</note>
         </trans-unit>
@@ -284590,8 +283823,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Sales Return Bin Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Fashion</source>
-          <target state="translated">Fashion</target>
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -290422,8 +289656,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Invoice Ext - Control BET FN Shipment Method Desc - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2617542629 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
-          <source>Fashion</source>
-          <target state="translated">Fashion</target>
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Invoice Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -293626,8 +292861,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Retail Consignment Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Control 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>Fashion</source>
-          <target state="translated">Fashion</target>
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Fashion - Property Caption</note>
         </trans-unit>
