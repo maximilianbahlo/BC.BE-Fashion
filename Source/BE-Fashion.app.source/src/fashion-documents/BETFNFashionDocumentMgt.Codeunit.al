@@ -22,7 +22,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure CreateDocument(RecRef: RecordRef) BETFNFashionDocument: Record "BET FN Fashion Document"
     begin
         BETFNFashionDocument.Init();
-        BETFNFashionDocument."Entry No." := 0;
         BETFNFashionDocument."Source Table" := RecRef.Number();
         BETFNFashionDocument."Source SystemId" := RecRef.Field(RecRef.SystemIdNo()).Value();
         BETFNFashionDocument.Insert(true);
@@ -37,7 +36,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure CreateDocument(SourceTable: Integer; SourceSystemId: Guid) BETFNFashionDocument: Record "BET FN Fashion Document"
     begin
         BETFNFashionDocument.Init();
-        BETFNFashionDocument."Entry No." := 0;
         BETFNFashionDocument."Source Table" := SourceTable;
         BETFNFashionDocument."Source SystemId" := SourceSystemId;
         BETFNFashionDocument.Insert(true);
@@ -117,22 +115,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentInsert: Record "BET FN Fashion Document";
-        NextEntryNo: Integer;
     begin
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
         BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
         BETFNFashionDocument.SetRange("Source SystemId", SourceSystemId);
-        if BETFNFashionDocument.FindSet(true, false) then begin
-
-            // Find last entry no.
-            BETFNFashionDocumentInsert.Reset();
-            BETFNFashionDocumentInsert.LockTable();
-            if BETFNFashionDocumentInsert.FindLast() then
-                NextEntryNo := BETFNFashionDocumentInsert."Entry No." + 1
-            else
-                NextEntryNo := 1;
-
+        if BETFNFashionDocument.FindSet(true, false) then
             repeat
                 // Check if destination record already exists
                 BETFNFashionDocumentInsert.Reset();
@@ -144,8 +132,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
                     BETFNFashionDocumentInsert.Init();
                     BETFNFashionDocumentInsert.TransferFields(BETFNFashionDocument);
-                    BETFNFashionDocumentInsert."Entry No." := NextEntryNo;
-                    NextEntryNo := NextEntryNo + 1;
                     BETFNFashionDocumentInsert."Source Table" := DestinationTableNo;
                     BETFNFashionDocumentInsert."Source SystemId" := DestinationSystemId;
                     BETFNFashionDocumentInsert.Insert();
@@ -154,7 +140,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                         RemoveDocument(BETFNFashionDocument, false);
                 end;
             until BETFNFashionDocument.Next() = 0;
-        end;
     end;
 
     /// <summary>

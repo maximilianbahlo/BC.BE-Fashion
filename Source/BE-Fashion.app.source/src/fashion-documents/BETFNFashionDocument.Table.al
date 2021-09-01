@@ -10,6 +10,7 @@ table 5232722 "BET FN Fashion Document"
     {
         field(1; "Entry No."; Integer)
         {
+            AutoIncrement = true;
             DataClassification = CustomerContent;
             Caption = 'No.';
             NotBlank = true;
@@ -353,19 +354,6 @@ table 5232722 "BET FN Fashion Document"
     trigger OnDelete()
     begin
         Rec.TestField("Delete Not Allowed", false);
-    end;
-
-    trigger OnInsert()
-    var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-    begin
-        if "Entry No." = 0 then begin
-            BETFNFashionDocument.LockTable();
-            if BETFNFashionDocument.FindLast() then
-                "Entry No." := BETFNFashionDocument."Entry No." + 1
-            else
-                "Entry No." := 1;
-        end;
     end;
 
     trigger OnModify()
