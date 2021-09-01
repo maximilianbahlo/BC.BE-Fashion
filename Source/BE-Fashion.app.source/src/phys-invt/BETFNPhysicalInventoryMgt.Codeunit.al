@@ -1431,7 +1431,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure CheckIfPhysInvtLineCalcIsAllowed(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         BETFNPhysicalInventoryMgt: Record "BET FN Physical Inventory Mgt";
-        CreatedFromPhysInvMgtErr: Label 'The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated';
+        CreatedFromPhysInvMgtErr: Label 'The phys. inv. order was created from phys. inventory management as a inventory comparison. No lines are calculated.';
     begin
         // SKe 30.08.2021
         // Aus report 5880.
