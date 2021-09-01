@@ -100,58 +100,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             }
         }
 
-        addafter(NewPurchaseInvoice)
-        {
-            action("BET FN NewPurchaseInvoice_FN")
-            {
-                ApplicationArea = Basic, Suite;
-                Caption = 'Purchase Invoice';
-                Image = NewPurchaseInvoice;
-                Promoted = true;
-                PromotedCategory = Category4;
-                RunPageMode = Create;
-                ToolTip = 'Create a new purchase invoice for items or services.';
-
-                trigger OnAction()
-                var
-                    PurchaseHeader: Record "Purchase Header";
-                begin
-                    PurchaseHeader.Init();
-                    PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Invoice);
-                    PurchaseHeader.Insert(true);
-                    PurchaseHeader.Validate("Buy-from Vendor No.", Rec."No.");
-                    PurchaseHeader.Modify(true);
-                    Page.Run(Page::"Purchase Invoice", PurchaseHeader);
-                end;
-            }
-        }
-
-        addafter(NewPurchaseOrder)
-        {
-            action("BET FN NewPurchaseOrder_FN")
-            {
-                ApplicationArea = Suite;
-                Caption = 'Purchase Order';
-                Image = Document;
-                Promoted = true;
-                PromotedCategory = Category4;
-                RunPageMode = Create;
-                ToolTip = 'Create a new purchase order.';
-
-                trigger OnAction()
-                var
-                    PurchaseHeader: Record "Purchase Header";
-                begin
-                    PurchaseHeader.Init();
-                    PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Order);
-                    PurchaseHeader.Insert(true);
-                    PurchaseHeader.Validate("Buy-from Vendor No.", Rec."No.");
-                    PurchaseHeader.Modify(true);
-                    Page.Run(Page::"Purchase Order", PurchaseHeader);
-                end;
-            }
-        }
-
         addfirst(processing)
         {
             group("BET FN Information")
@@ -165,7 +113,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Ellipsis = true;
                     Image = Statistics;
                     Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
                     RunPageLink = "Buy-from Vendor No. Filter" = FIELD("No.");
                 }
@@ -177,7 +124,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Ellipsis = true;
                     Image = GetLines;
                     Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Purchase Lines Selctn";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                 }
@@ -188,7 +134,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Tooltip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
                     Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Inventory Matrix";
                     RunPageLink = "Vendor Filter" = FIELD("No.");
                 }

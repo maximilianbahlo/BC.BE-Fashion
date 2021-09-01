@@ -258,8 +258,8 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 action("BET FN Posted Invoice")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Invoice';
-                    Tooltip = 'Posted Invoice';
+                    Caption = 'Posted Invoices';
+                    Tooltip = 'Posted Invoices';
                     Image = PostedTaxInvoice;
                     RunObject = Page "Posted Purchase Invoices";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
@@ -288,8 +288,8 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 action("BET FN Posted Return Shipment")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Return Shipment';
-                    Tooltip = 'Posted Return Shipment';
+                    Caption = 'Posted Return Shipments';
+                    Tooltip = 'Posted Return Shipments';
                     Image = PostedReturnReceipt;
                     RunObject = Page "Posted Return Shipments";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
@@ -299,65 +299,11 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             action("BET FN Purchase Order Archive")
             {
                 ApplicationArea = All;
-                Caption = 'Purchase Order Archiv';
-                Tooltip = 'Purchase Order Archiv';
+                Caption = 'Purchase Order Archives';
+                Tooltip = 'Purchase Order Archives';
                 Image = Archive;
                 RunObject = Page "Purchase Order Archives";
                 RunPageLink = "Buy-from Vendor No." = FIELD("No.");
-            }
-        }
-
-        addafter(NewPurchaseInvoice)
-        {
-            action("BET FN NewPurchaseInvoice_FN")
-            {
-                ApplicationArea = Basic, Suite;
-                Caption = 'Purchase Invoice';
-                Image = NewPurchaseInvoice;
-                Promoted = true;
-                PromotedCategory = Category6;
-                RunPageMode = Create;
-                ToolTip = 'Create a new purchase invoice for items or services.';
-                Visible = NOT IsOfficeAddin_G;
-
-                trigger OnAction()
-                var
-                    PurchaseHeader: Record "Purchase Header";
-                begin
-                    PurchaseHeader.Init();
-                    PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Invoice);
-                    PurchaseHeader.Insert(true);
-                    PurchaseHeader.Validate("Buy-from Vendor No.", Rec."No.");
-                    PurchaseHeader.Modify(true);
-                    Page.Run(Page::"Purchase Invoice", PurchaseHeader);
-                end;
-            }
-        }
-
-        addafter(NewPurchaseOrder)
-        {
-            action("BET FN NewPurchaseOrder_FN")
-            {
-                ApplicationArea = Suite;
-                Caption = 'Purchase Order';
-                Image = Document;
-                Promoted = true;
-                PromotedCategory = Category6;
-                RunPageMode = Create;
-                ToolTip = 'Create a new purchase order.';
-                Visible = NOT IsOfficeAddin_G;
-
-                trigger OnAction()
-                var
-                    PurchaseHeader: Record "Purchase Header";
-                begin
-                    PurchaseHeader.Init();
-                    PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Order);
-                    PurchaseHeader.Insert(true);
-                    PurchaseHeader.Validate("Buy-from Vendor No.", Rec."No.");
-                    PurchaseHeader.Modify(true);
-                    Page.Run(Page::"Purchase Order", PurchaseHeader);
-                end;
             }
         }
 
