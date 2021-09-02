@@ -268,8 +268,8 @@ page 5232615 "BET FN EDI Role Center"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EANs';
-                    Tooltip = 'EANs';
+                    Caption = 'EAN Codes';
+                    Tooltip = 'Open the list of EAN Codes.';
                     RunObject = Page "BET FN EAN List";
                 }
             }

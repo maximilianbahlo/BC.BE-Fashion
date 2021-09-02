@@ -317,8 +317,8 @@ page 5079468 "BET FN IN SLSRPT Subpage"
                 action(EANs)
                 {
                     ApplicationArea = All;
-                    Caption = 'EANs';
-                    Tooltip = 'EANs';
+                    Caption = 'EAN Codes';
+                    Tooltip = 'Open the list of EAN Codes.';
                     Image = ListPage;
                     RunObject = Page "BET FN EAN List";
                     RunPageLink = "Item No." = FIELD("Item No. (internal)"),

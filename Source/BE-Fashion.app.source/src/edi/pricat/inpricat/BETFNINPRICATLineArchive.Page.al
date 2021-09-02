@@ -678,8 +678,8 @@ page 5079466 "BET FN IN PRICAT Line Archive"
             action(EANs)
             {
                 ApplicationArea = All;
-                Caption = 'EANs';
-                Tooltip = 'EANs';
+                Caption = 'EAN Codes';
+                Tooltip = 'Open the list of EAN Codes.';
                 Image = ListPage;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -306,9 +306,9 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EANs';
+                    Caption = 'EAN Codes';
                     RunObject = Page "BET FN EAN List";
-                    ToolTip = 'EANs';
+                    Tooltip = 'Open the list of EAN Codes.';
                 }
                 action("Brands List")
                 {

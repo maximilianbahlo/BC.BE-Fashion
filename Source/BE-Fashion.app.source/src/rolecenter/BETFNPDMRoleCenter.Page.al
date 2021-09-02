@@ -264,9 +264,9 @@ page 5232618 "BET FN PDM Role Center"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EANs';
+                    Caption = 'EAN Codes';
                     RunObject = Page "BET FN EAN List";
-                    ToolTip = 'EANs';
+                    Tooltip = 'Open the list of EAN Codes.';
                 }
                 action(Bundles)
                 {
