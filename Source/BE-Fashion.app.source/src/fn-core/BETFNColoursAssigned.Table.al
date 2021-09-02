@@ -301,7 +301,7 @@ table 5079216 "BET FN Colours Assigned"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Colour Code", "Colour Description")
+        fieldgroup(DropDown; "Colour Code", "Colour Description", "Picture (Media)")
         {
         }
     }
@@ -426,5 +426,6 @@ table 5079216 "BET FN Colours Assigned"
         Height_L := 25;
         ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
     end;
+
 }
 

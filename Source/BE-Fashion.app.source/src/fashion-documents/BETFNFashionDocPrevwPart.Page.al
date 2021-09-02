@@ -28,11 +28,12 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             {
                 ApplicationArea = All;
                 ShowCaption = false;
-                ToolTip = 'Specifies the number of assigned pictures.';
+                ToolTip = 'Specifies the number of assigned fashion documents.';
+                Visible = not HideNoOfAssignedDocuments;
 
                 trigger OnDrillDown()
                 begin
-                    OpenFashionDocuments();
+                    OpenPictures();
                 end;
             }
         }
@@ -45,21 +46,32 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             action(OpenFashionDocumentsAction)
             {
                 ApplicationArea = All;
-                Caption = 'Show pictures';
+                Caption = 'Show Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures that are assigned to this record.';
 
                 trigger OnAction()
                 begin
-                    OpenFashionDocuments();
+                    OpenPictures();
                 end;
+            }
+            action(EditFashionDocuments)
+            {
+                ApplicationArea = All;
+                Image = ShowList;
+                Caption = 'Fashion Documents';
+                ToolTip = 'Fashion Documents.';
+                RunObject = Page "BET FN Fashion Documents";
+                RunPageLink = "Source Table" = FIELD("Source Table"),
+                              "Source SystemId" = FIELD("Source SystemId");
             }
         }
     }
 
     trigger OnAfterGetCurrRecord()
     begin
-        PictureCountTxt := GetNoOfPicturesText();
+        if not HideNoOfAssignedDocuments then
+            PictureCountTxt := GetNoOfDocumentsText();
     end;
 
     trigger OnOpenPage()
@@ -72,6 +84,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
 
     var
         AttachmentVisible: Boolean;
+        HideNoOfAssignedDocuments: Boolean;
         PictureCountTxt: Text[30];
 
     /// <summary>
@@ -83,7 +96,12 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         AttachmentVisible := Visible;
     end;
 
-    local procedure GetNoOfPicturesText(): Text
+    procedure SetNoOfAssignedDocumentsVisibility(Hide: Boolean)
+    begin
+        HideNoOfAssignedDocuments := Hide;
+    end;
+
+    local procedure GetNoOfDocumentsText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1 : number of fashion documents.';
@@ -97,13 +115,13 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         exit(StrSubstNo(NoOfPicturesTextLbl, BETFNFashionDocument.Count()));
     end;
 
-    local procedure OpenFashionDocuments()
+    local procedure OpenPictures()
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentsPics: Page "BET FN Fashion Documents Pics";
         IsHandled: Boolean;
     begin
-        // Show pictures
+        // Show Documents
         // exit if no fn document exists
         IsHandled := false;
         OnBeforeOpenFashionDocuments(Rec, IsHandled);
@@ -120,7 +138,8 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
         BETFNFashionDocument.SetRange("Source SystemId", Rec."Source SystemId");
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
         BETFNFashionDocumentsPics.SetTableView(BETFNFashionDocument);
-        BETFNFashionDocumentsPics.SetShowColour(true);
+        if Rec."Source Table" = Database::Item then
+            BETFNFashionDocumentsPics.SetShowColour(true);
         BETFNFashionDocumentsPics.Run();
     end;
 

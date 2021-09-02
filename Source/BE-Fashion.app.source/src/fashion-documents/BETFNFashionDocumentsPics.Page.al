@@ -94,7 +94,7 @@ page 5079201 "BET FN Fashion Documents Pics"
         }
         area(factboxes)
         {
-            part(Control5079200; "BET FN Fashion Doc Prevw Part")
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
                 SubPageLink = "Entry No." = FIELD("Entry No.");
@@ -175,6 +175,7 @@ page 5079201 "BET FN Fashion Documents Pics"
         }
     }
 
+
     trigger OnAfterGetCurrRecord()
     begin
         StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::Hyperlink) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
@@ -191,6 +192,7 @@ page 5079201 "BET FN Fashion Documents Pics"
             SourceRefInitialized := true;
             CurrPage.Caption(SourceRef.Caption() + ' - ' + Format(SourceRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
+        CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 
     var

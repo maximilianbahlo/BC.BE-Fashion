@@ -94,11 +94,12 @@ page 5079216 "BET FN Assigned Colours"
             {
                 ApplicationArea = All;
             }
-            part(ColoursAssignedPicturePart; "BET FN Colours Assgd Pic Part")
+            part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = field("Item No."),
-                            "Colour Code" = field("Colour Code");
+                SubPageLink = "Source Table" = const(5079216),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
         }
     }

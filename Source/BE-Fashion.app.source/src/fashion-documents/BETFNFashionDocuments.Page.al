@@ -294,10 +294,10 @@ page 5138707 "BET FN Fashion Documents"
         StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::Hyperlink) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
     end;
 
-    trigger OnInit()
-    begin
-        CurrPage.LookupMode(true);
-    end;
+    // trigger OnInit()
+    // begin
+    //     CurrPage.LookupMode(true);
+    // end;
 
     trigger OnOpenPage()
     begin
@@ -306,6 +306,7 @@ page 5138707 "BET FN Fashion Documents"
             CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRef);
             CurrPage.Caption(SourceRef.Caption() + ' - ' + Format(SourceRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
+        CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 
     var

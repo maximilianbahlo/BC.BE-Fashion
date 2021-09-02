@@ -515,6 +515,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="BETFNFashionDocument">The media of this fashion document will be transfered to the colours assigned media field.</param>
     procedure UpdateMediaOnColoursAssignedFromItem(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
+        Item: Record Item;
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
     begin
@@ -523,10 +524,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
         BETFNFashionDocSrcTabs.Get(Database::"BET FN Colours Assigned");
 
-        BETFNColoursAssigned.GetBySystemId(BETFNFashionDocument."Source SystemId");
-
-        // if not IsNullGuid(ColoursAssigned."Picture (Media)".MediaId()) then
-        //   DeleteTenantMediaSet(ColoursAssigned."Picture (Media)".MediaId());
+        Item.GetBySystemId(BETFNFashionDocument."Source SystemId");
+        BETFNColoursAssigned.Get(Item."No.", BETFNFashionDocument."Colour Code");
 
         Clear(BETFNColoursAssigned."Picture (Media)");
         BETFNColoursAssigned."Picture (Media)".Insert(BETFNFashionDocument.Media.Item(1));
