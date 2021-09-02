@@ -17,7 +17,7 @@ table 5079220 "BET FN EAN"
     // beterna CLI 09.12.2018 - Feld 11 Product Group Code im Zuge Upgrade auf BC130 gelöscht
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
 
-    Caption = 'EAN-Code';
+    Caption = 'EAN Code';
     DataCaptionFields = "Code", "Item No.";
     DrillDownPageID = "BET FN EAN List";
     LookupPageID = "BET FN EAN List";

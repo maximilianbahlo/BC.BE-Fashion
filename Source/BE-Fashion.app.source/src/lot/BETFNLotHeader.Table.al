@@ -182,7 +182,7 @@ table 5079211 "BET FN Lot Header"
         field(20; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
 
             trigger OnValidate()

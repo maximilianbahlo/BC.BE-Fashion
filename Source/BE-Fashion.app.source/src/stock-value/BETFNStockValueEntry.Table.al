@@ -158,7 +158,7 @@ table 5232589 "BET FN Stock Value Entry"
         field(33; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             Description = 'BEDAV SF 23.04.15';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;

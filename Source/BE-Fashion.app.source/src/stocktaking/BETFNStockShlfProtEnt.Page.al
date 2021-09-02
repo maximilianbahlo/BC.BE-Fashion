@@ -59,7 +59,7 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Unknown Barcode"; Rec."Unknown Barcode")
                 {

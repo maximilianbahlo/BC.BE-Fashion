@@ -128,7 +128,7 @@ table 5407709 "BET FN EDI Export Entry"
         field(103; EAN; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
         }
         field(110; "Size Run"; Code[10])

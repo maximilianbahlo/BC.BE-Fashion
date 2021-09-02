@@ -944,8 +944,8 @@ page 5232585 "BET FN Ingredient List"
                 action("Create &EAN Numbers")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &EAN Numbers';
-                    Tooltip = 'Create EAN Numbers';
+                    Caption = 'Create EAN Codes';
+                    Tooltip = 'Create EAN Codes';
                     Image = BarCode;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -953,7 +953,7 @@ page 5232585 "BET FN Ingredient List"
                     trigger OnAction()
                     var
                         ItemFunctions_LC: Codeunit "BET FN Item Functions";
-                        CreateEanCardQst: Label 'Create EAN Card now?';
+                        CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
                         if not Confirm(CreateEanCardQst, false) then
                             exit;

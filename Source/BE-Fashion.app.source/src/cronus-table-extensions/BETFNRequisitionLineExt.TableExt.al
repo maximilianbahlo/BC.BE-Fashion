@@ -99,7 +99,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "Item Identifier".Code WHERE("Item No." = FIELD("No."));
             ValidateTableRelation = false;
 

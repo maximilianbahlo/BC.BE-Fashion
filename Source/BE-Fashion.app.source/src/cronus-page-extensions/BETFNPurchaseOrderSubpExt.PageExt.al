@@ -187,7 +187,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

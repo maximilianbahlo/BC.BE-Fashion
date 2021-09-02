@@ -77,7 +77,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

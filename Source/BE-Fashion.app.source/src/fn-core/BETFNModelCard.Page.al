@@ -1918,7 +1918,7 @@ page 5138671 "BET FN Model Card"
                     trigger OnAction()
                     var
                         BETFNItemFunctions: Codeunit "BET FN Item Functions";
-                        CreateEanCardQst: Label 'Create EAN Card now?';
+                        CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
                         if not Confirm(CreateEanCardQst, false) then
                             exit;

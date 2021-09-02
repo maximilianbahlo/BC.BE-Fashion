@@ -83,7 +83,7 @@ table 5407712 "BET FN EDI Export Line"
         field(30; EAN; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Variant Code" = FIELD("Variant Code"));
         }

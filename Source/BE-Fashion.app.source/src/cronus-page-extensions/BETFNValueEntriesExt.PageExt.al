@@ -42,7 +42,7 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
             field("BET FN Reason Code"; Rec."Reason Code")
             {

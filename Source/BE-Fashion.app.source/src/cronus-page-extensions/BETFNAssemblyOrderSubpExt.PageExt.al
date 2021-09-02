@@ -40,7 +40,7 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

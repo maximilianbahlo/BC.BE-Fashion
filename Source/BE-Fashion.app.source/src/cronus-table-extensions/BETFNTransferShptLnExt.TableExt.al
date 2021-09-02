@@ -44,7 +44,7 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

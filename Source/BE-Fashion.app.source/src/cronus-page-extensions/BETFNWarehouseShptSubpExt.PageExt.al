@@ -50,7 +50,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
                 Editable = false;
                 Visible = false;
             }

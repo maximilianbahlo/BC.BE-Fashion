@@ -397,7 +397,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Create &EAN Numbers")
             {
                 ApplicationArea = All;
-                Caption = 'Create &EAN Numbers';
+                Caption = 'Create EAN Codes';
                 Tooltip = 'Create &EAN Numbers';
                 Image = BarCode;
                 Promoted = true;
@@ -406,7 +406,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 trigger OnAction()
                 var
                     ItemFunctions_LC: Codeunit "BET FN Item Functions";
-                    CreateEANCardQst: Label 'Create EAN Card now?';
+                    CreateEANCardQst: Label 'Create EAN Codes now?';
                 begin
                     if not Confirm(CreateEANCardQst, false) then
                         exit;

@@ -40,7 +40,7 @@ pageextension 5407887 "BET FN Regd Mvmt Subp Ext" extends "Registered Movement S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

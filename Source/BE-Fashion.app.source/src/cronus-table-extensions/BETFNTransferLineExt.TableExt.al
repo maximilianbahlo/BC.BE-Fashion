@@ -107,7 +107,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
 

@@ -31,7 +31,7 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 
@@ -73,7 +73,7 @@ pageextension 5407725 "BET FN Phys InvtRecod Subp Ext" extends "Phys. Invt. Reco
             field("BET FN EAN Code Phys Invt File"; Rec."BET FN EAN Code Phys Invt File")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code).';
+                Tooltip = 'Specifies the EAN-Code.';
                 Editable = Rec."BET FN Has Error";
             }
             field("BET FN Orig Data PhysInvt File"; Rec."BET FN Orig Data PhysInvt File")

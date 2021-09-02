@@ -48,7 +48,7 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
     }

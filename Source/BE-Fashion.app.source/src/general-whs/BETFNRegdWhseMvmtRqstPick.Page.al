@@ -82,7 +82,7 @@ page 5407739 "BET FN Regd WhseMvmt Rqst Pick"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                     Editable = Rec."Manuell created";
                 }
                 field(Description; Rec.Description)

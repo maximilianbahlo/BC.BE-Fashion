@@ -46,7 +46,7 @@ page 5232718 "BET FN Pickg Prpsl Presel Dtl"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
                 {

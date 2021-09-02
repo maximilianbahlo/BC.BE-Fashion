@@ -204,7 +204,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
             else

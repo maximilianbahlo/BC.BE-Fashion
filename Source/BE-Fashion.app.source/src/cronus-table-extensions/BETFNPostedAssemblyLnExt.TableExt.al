@@ -39,7 +39,7 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
         field(5079204; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),

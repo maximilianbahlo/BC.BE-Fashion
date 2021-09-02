@@ -76,7 +76,7 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
         field(14; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

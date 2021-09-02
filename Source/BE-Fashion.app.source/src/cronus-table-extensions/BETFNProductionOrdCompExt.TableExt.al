@@ -81,7 +81,7 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 

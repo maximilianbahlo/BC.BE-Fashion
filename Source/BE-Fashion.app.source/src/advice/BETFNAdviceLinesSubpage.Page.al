@@ -69,7 +69,7 @@ page 5232558 "BET FN Advice Lines Subpage"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")

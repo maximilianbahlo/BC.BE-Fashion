@@ -59,7 +59,7 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

@@ -191,7 +191,7 @@ table 5079451 "BET FN IN PRICAT Line"
         field(1015; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1016; "Vendor Item No."; Text[35])
         {

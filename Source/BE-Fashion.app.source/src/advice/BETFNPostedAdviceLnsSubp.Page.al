@@ -51,7 +51,7 @@ page 5232561 "BET FN Posted Advice Lns Subp"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")

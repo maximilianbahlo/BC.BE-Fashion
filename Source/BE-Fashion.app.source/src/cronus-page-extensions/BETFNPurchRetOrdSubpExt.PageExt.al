@@ -26,7 +26,7 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
                 Visible = false;
             }
         }

@@ -89,7 +89,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

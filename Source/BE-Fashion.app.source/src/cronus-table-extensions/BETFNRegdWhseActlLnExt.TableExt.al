@@ -46,7 +46,7 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
         field(5232655; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

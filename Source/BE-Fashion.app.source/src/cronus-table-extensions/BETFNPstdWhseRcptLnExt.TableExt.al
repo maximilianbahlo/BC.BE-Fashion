@@ -57,7 +57,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),

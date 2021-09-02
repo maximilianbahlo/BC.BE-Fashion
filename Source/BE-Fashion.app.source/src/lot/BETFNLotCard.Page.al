@@ -99,7 +99,7 @@ page 5079211 "BET FN Lot Card"
                     field("EAN-Code"; Rec."EAN-Code")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN-Code.';
+                        Tooltip = 'Specifies the EAN Code.';
                         Editable = false;
                     }
                     field("Shop Class Code"; Rec."Shop Class Code")
@@ -156,7 +156,7 @@ page 5079211 "BET FN Lot Card"
 
                     trigger OnAction()
                     var
-                        CreateEanCardQst: Label 'Create EAN Card now?';
+                        CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
                         if Rec."EAN-Code" = '' then begin
                             if not Confirm(CreateEanCardQst, false) then

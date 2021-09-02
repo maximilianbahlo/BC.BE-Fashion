@@ -331,7 +331,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Error Message Text</returns>
     procedure GetScanEANFirstLabel(): Text
     var
-        ScanEANFirstErr: Label 'Please scan a EAN code first';
+        ScanEANFirstErr: Label 'Please scan an EAN code first';
     begin
         exit(ScanEANFirstErr);
     end;

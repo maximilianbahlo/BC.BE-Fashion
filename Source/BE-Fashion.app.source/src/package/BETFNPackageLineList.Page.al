@@ -41,7 +41,7 @@ page 5232553 "BET FN Package Line List"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {

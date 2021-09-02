@@ -26,7 +26,7 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {

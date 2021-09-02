@@ -45,7 +45,7 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

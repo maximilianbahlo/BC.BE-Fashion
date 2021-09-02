@@ -306,7 +306,7 @@ table 5407679 "BET FN Scan Check Line"
         }
         field(5079220; "EAN-Code"; Code[20])
         {
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             Description = 'FN';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;

@@ -78,7 +78,7 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(17; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
         }
         field(20; "Ident Numbers Type"; Option)

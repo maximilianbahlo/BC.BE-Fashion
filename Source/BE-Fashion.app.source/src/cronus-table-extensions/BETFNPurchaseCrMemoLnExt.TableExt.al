@@ -91,7 +91,7 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = if (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
             else

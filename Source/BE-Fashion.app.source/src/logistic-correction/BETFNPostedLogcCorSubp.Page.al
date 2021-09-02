@@ -68,7 +68,7 @@ page 5407662 "BET FN Posted Logc Cor Subp"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

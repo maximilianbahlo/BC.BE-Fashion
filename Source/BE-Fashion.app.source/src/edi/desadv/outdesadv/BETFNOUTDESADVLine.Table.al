@@ -117,7 +117,7 @@ table 5079486 "BET FN OUT DESADV Line"
         field(1013; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1014; "Vendor Item No."; Text[35])
         {

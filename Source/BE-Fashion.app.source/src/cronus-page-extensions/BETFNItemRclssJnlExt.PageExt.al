@@ -35,7 +35,7 @@ pageextension 5407714 "BET FN Item Rclss Jnl Ext" extends "Item Reclass. Journal
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

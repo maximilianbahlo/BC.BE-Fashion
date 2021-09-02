@@ -42,7 +42,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

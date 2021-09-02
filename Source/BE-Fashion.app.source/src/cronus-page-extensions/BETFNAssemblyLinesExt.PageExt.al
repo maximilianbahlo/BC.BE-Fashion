@@ -36,7 +36,7 @@ pageextension 5407681 "BET FN Assembly Lines Ext" extends "Assembly Lines"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
     }

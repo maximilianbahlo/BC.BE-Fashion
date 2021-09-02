@@ -167,7 +167,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(15; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = if ("Item No." = FILTER(<> ''),
                                 "Variant Code" = FILTER(= '')) "BET FN EAN" WHERE("Item No." = FIELD("Item No."))
             else

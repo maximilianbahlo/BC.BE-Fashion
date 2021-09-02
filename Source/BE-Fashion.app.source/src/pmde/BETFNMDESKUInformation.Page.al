@@ -47,7 +47,7 @@ page 5407720 "BET FN MDE SKU Information"
             field(ScannedValue_G; ScannedValue_G)
             {
                 ApplicationArea = All;
-                Caption = 'EAN-Code';
+                Caption = 'EAN Code';
                 Importance = Promoted;
                 Style = Strong;
                 StyleExpr = true;

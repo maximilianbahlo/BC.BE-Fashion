@@ -35,7 +35,7 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
                 Visible = false;
             }
         }

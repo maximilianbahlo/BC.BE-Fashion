@@ -56,7 +56,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

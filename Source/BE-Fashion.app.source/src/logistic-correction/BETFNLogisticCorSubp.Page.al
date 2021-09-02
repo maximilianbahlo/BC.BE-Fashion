@@ -60,7 +60,7 @@ page 5407659 "BET FN Logistic Cor Subp"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

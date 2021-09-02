@@ -40,7 +40,7 @@ table 5079416 "BET FN Package Line"
         field(5; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             Description = 'USC 13.04.11 Code13 => Code20';
             TableRelation = "BET FN EAN";
         }

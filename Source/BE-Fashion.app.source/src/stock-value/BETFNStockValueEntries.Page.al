@@ -66,7 +66,7 @@ page 5232589 "BET FN Stock Value Entries"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

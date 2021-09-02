@@ -171,7 +171,7 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(1021; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1022; "Vendor Item No."; Text[35])
         {

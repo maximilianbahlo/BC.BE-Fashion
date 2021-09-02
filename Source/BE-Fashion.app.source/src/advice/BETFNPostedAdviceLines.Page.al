@@ -99,7 +99,7 @@ page 5232629 "BET FN Posted Advice Lines"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")

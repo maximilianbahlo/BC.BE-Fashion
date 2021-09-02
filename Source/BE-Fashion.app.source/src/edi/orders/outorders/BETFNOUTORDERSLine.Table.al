@@ -65,7 +65,7 @@ table 5079459 "BET FN OUT ORDERS Line"
         field(1004; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1005; "Vendor Item No."; Text[35])
         {

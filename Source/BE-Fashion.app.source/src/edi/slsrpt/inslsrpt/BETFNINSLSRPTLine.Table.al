@@ -98,7 +98,7 @@ table 5079461 "BET FN IN SLSRPT Line"
         field(1006; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1007; "Vendor Item No."; Text[35])
         {

@@ -86,7 +86,7 @@ page 5232714 "BET FN Picking Proposal Lines"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                     Editable = false;
                     Visible = false;
                 }

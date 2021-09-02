@@ -24,7 +24,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 
             CalcFormula = Lookup("BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                                  "Variant Code" = FIELD("Variant Code")));
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             Editable = false;
             FieldClass = FlowField;
         }

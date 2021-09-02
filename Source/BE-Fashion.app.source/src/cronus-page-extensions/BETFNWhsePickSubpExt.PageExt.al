@@ -11,7 +11,7 @@ pageextension 5079254 "BET FN Whse Pick Subp Ext" extends "Whse. Pick Subform"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 Editable = false;
-                ToolTip = 'Specifies the EAN-Code.';
+                ToolTip = 'Specifies the EAN Code.';
                 ApplicationArea = All;
             }
         }

@@ -53,7 +53,7 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
         }
@@ -87,7 +87,7 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
         field(5079226; "BET FN EAN Code Phys Invt File"; Code[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code (Phys. Invt. File)';
+            Caption = 'EAN Code (Phys. Invt. File)';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {

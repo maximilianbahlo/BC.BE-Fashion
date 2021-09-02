@@ -40,7 +40,7 @@ pageextension 5079232 "BET FN Warehouse Mvmt Subp Ext" extends "Warehouse Moveme
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
 

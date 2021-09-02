@@ -49,7 +49,7 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         field(7; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }

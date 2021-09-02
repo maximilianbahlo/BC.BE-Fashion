@@ -34,7 +34,7 @@ table 5079468 "BET FN OUT INVRPT Line"
         field(1002; EAN; Text[13])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
         }
         field(1003; "Vendor Item No."; Text[35])
         {

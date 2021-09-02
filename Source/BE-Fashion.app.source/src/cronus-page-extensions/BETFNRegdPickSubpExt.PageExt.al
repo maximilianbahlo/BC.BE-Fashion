@@ -12,8 +12,8 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Caption = 'EAN-Code';
-                ToolTip = 'Specifies the EAN-Code.';
+                Caption = 'EAN Code';
+                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Whse. Document Type"; Rec."Whse. Document Type")
             {

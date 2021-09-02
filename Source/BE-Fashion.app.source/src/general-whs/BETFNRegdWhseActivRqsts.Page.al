@@ -133,7 +133,7 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
                 field("EAN-Code"; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN-Code.';
+                    Tooltip = 'Specifies the EAN Code.';
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {

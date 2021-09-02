@@ -365,7 +365,7 @@ table 5407677 "BET FN MDE Process"
         }
         field(803; EAN; Code[20])
         {
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN EAN";
         }

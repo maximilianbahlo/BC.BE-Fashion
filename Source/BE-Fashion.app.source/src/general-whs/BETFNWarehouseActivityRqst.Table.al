@@ -409,7 +409,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(5232655; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
 

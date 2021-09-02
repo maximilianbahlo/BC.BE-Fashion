@@ -106,7 +106,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(15; "EAN-Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN-Code';
+            Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
         }
         field(16; "Reason Code"; Code[10])

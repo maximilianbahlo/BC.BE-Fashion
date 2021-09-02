@@ -40,7 +40,7 @@ pageextension 5407728 "BET FN Posted Assembly Ord Ext" extends "Posted Assembly 
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN-Code.';
+                Tooltip = 'Specifies the EAN Code.';
             }
         }
     }
