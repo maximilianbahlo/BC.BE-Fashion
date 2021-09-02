@@ -43,7 +43,7 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Free Text Attribute Descr.';
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     var
                         WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
                     begin
@@ -55,6 +55,8 @@ page 5407570 "BET FN Free Text Attrs Assgd"
                                                                    true,
                                                                    false,
                                                                    Rec.FieldNo("Free Text Attribute Descr."));
+
+                        CurrPage.Update();
                     end;
                 }
                 field("Free Text"; Rec."Free Text")

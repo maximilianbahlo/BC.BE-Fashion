@@ -145,7 +145,7 @@ page 5407558 "BET FN WS Item Card"
                         Caption = 'Meta Title';
                         Editable = false;
 
-                        trigger OnLookup(var Text: Text): Boolean
+                        trigger OnDrillDown()
                         var
                             TableTranslation_LT: Record "BET FN Table Translation";
                         begin
@@ -236,7 +236,7 @@ page 5407558 "BET FN WS Item Card"
                         Caption = 'Meta Title';
                         Editable = false;
 
-                        trigger OnLookup(var Text: Text): Boolean
+                        trigger OnDrillDown()
                         var
                             TableTranslation_LT: Record "BET FN Table Translation";
                         begin
@@ -1453,7 +1453,7 @@ page 5407558 "BET FN WS Item Card"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                action("Release")
+                action(Release)
                 {
                     ApplicationArea = All;
                     Caption = 'Release';
@@ -1643,7 +1643,7 @@ page 5407558 "BET FN WS Item Card"
                         ItemExport_LX.Run();
                     end;
                 }
-                action("Items")
+                action(Items)
                 {
                     ApplicationArea = All;
                     Caption = 'Items';

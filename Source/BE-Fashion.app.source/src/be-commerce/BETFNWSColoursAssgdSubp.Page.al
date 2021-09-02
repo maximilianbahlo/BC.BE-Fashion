@@ -37,7 +37,7 @@ page 5407575 "BET FN WS Colours Assgd Subp"
                     Caption = 'Webshop Description';
                     Editable = false;
 
-                    trigger OnLookup(var Text: Text): Boolean
+                    trigger OnDrillDown()
                     begin
                         LookUpDescription();
                     end;
