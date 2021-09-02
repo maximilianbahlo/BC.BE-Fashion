@@ -33,7 +33,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Next Start Calculation';
-            Description = 'FN';
 
             trigger OnValidate()
             var
@@ -58,7 +57,6 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'No. of Seconds between Runs';
-            Description = 'FN';
 
             trigger OnValidate()
             begin

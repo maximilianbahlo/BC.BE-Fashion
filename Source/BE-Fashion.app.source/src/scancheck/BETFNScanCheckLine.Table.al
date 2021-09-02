@@ -253,27 +253,23 @@ table 5407679 "BET FN Scan Check Line"
         field(5079205; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Total";
             DataClassification = CustomerContent;
         }
         field(5079207; Size; Code[10])
         {
             Caption = 'Size Code';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
             DataClassification = CustomerContent;
         }
         field(5079208; "Sequence Size"; Integer)
         {
             Caption = 'Sequence Size';
-            Description = 'FN';
             DataClassification = CustomerContent;
         }
         field(5079215; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'FN';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
             DataClassification = CustomerContent;
 
@@ -307,7 +303,6 @@ table 5407679 "BET FN Scan Check Line"
         field(5079220; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             DataClassification = CustomerContent;

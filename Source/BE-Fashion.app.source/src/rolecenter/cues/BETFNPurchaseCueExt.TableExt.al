@@ -13,7 +13,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         {
 
             Caption = 'Overdue Date Filter';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowFilter;
         }
@@ -22,7 +21,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Invoice)));
             Caption = 'Purchase Invoices - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -31,7 +29,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order)));
             Caption = 'Purchase Orders - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -42,7 +39,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
                                                          "Expected Receipt Date" = FIELD("BET FN Overdue Date Filter"),
                                                          "BET FN Total Outstd Qty Items" = FILTER(> 0)));
             Caption = 'Purchase Orders - Overdue';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -51,7 +47,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER("Credit Memo")));
             Caption = 'Purchase Credit Memos - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -60,7 +55,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = Count("BET FN Advice Header");
             Caption = 'Advices - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -69,7 +63,6 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
 
             CalcFormula = Count("BET FN Advice Header" WHERE("Expected Receipt Date" = FIELD("BET FN Overdue Date Filter")));
             Caption = 'Advices - Overdue';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }

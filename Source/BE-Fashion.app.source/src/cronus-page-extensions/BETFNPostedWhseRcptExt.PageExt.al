@@ -240,7 +240,6 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                 ApplicationArea = All;
                 Caption = 'Create Advice';
                 Tooltip = 'Create Advice';
-                Description = 'FN';
                 Image = CreateDocument;
 
                 trigger OnAction()

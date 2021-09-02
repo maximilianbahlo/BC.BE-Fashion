@@ -17,7 +17,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         {
 
             Caption = 'Overdue Date Filter';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowFilter;
         }
@@ -26,7 +25,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order)));
             Caption = 'Sales Orders - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -37,7 +35,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
                                                       "Shipment Date" = FIELD("BET FN Overdue Date Filter"),
                                                       "Completely Shipped" = FILTER(false)));
             Caption = 'Sales Orders - Overdue';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -46,7 +43,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
 
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Invoice)));
             Caption = 'Sales Invoices - All';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -174,7 +170,6 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
                                                       Status = const(Open)));
             Caption = 'Sales Orders - Open';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }

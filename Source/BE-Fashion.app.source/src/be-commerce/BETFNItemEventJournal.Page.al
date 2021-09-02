@@ -144,7 +144,6 @@ page 5407562 "BET FN Item Event Journal"
                 ApplicationArea = All;
                 Caption = 'Webshop Item Card';
                 Tooltip = 'Webshop Item Card';
-                Description = 'FN';
                 Image = ViewPage;
                 Promoted = true;
                 PromotedCategory = Process;

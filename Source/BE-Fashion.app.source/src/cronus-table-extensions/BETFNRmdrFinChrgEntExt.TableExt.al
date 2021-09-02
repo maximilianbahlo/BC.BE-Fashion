@@ -10,8 +10,7 @@ tableextension 5232691 "BET FN Rmdr Fin Chrg Ent Ext" extends "Reminder/Fin. Cha
         //{
         //    DataClassification = CustomerContent;
         //    Caption = 'Canceled';
-        //    Description = 'FN';
-        //    InitValue = false;
+        //            //    InitValue = false;
         //}
         field(5079201; "BET FN Canceled By"; Code[50])
         {

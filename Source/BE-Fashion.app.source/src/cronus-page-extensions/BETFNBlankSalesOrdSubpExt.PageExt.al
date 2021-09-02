@@ -13,7 +13,6 @@ pageextension 5407692 "BET FN Blank SalesOrd Subp Ext" extends "Blanket Sales Or
                 ApplicationArea = All;
                 Caption = 'Matri&x Input';
                 Tooltip = 'Matri&x Input';
-                Description = 'FN';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+F7';
 

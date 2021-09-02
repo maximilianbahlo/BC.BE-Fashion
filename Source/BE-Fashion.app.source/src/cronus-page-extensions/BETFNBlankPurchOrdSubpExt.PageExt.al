@@ -13,7 +13,6 @@ pageextension 5407691 "BET FN Blank PurchOrd Subp Ext" extends "Blanket Purchase
                 ApplicationArea = All;
                 Caption = 'Matri&x Input';
                 Tooltip = 'Matri&x Input';
-                Description = 'FN';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+F7';
 

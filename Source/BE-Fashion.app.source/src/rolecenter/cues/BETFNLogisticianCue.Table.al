@@ -158,7 +158,6 @@ table 5232581 "BET FN Logistician Cue"
 
             CalcFormula = Count("BET FN Advice Header" WHERE("Expected Receipt Date" = FIELD("Overdue Date Filter")));
             Caption = 'Advices - Overdue';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }

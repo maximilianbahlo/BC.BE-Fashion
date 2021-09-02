@@ -217,7 +217,6 @@ page 5232558 "BET FN Advice Lines Subpage"
             group(Line)
             {
                 Caption = 'Line';
-                Description = 'FN';
                 Image = "Action";
                 action(Dimensions)
                 {

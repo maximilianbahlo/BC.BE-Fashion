@@ -315,7 +315,6 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Main Waregroup Code';
             DataClassification = CustomerContent;
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
         }
@@ -323,7 +322,6 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Divison Code';
             DataClassification = CustomerContent;
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Division";
         }
@@ -331,7 +329,6 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -339,7 +336,6 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
             Caption = 'Main Waregroup Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -347,7 +343,6 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
             Caption = 'Division Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }

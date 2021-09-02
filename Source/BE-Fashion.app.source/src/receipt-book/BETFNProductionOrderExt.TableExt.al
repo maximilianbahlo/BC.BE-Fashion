@@ -13,7 +13,6 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                                                                                 "Prod. Order No." = FIELD("No.")));
             Caption = 'Remaining Qty. (Base)';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -24,7 +23,6 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                                                                                "Prod. Order No." = FIELD("No.")));
             Caption = 'Finished Qty. (Base)';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -32,13 +30,11 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
         {
             DataClassification = CustomerContent;
             Caption = 'Splitted';
-            Description = 'FN';
         }
         field(5138664; "BET FN Source No Fashion"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. Fashion';
-            Description = 'FN';
 
             trigger OnValidate()
             var
@@ -103,7 +99,6 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredients completed';
-            Description = 'FN';
         }
     }
 }

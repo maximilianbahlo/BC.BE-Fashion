@@ -129,7 +129,6 @@ table 5079415 "BET FN Package Header"
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
-            Description = 'FN';
             TableRelation = "Shipping Agent";
 
             trigger OnValidate()
@@ -144,7 +143,6 @@ table 5079415 "BET FN Package Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            Description = 'FN';
             TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
         }
         field(50; Volume; Decimal)
@@ -202,63 +200,54 @@ table 5079415 "BET FN Package Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Pstd. Whs. Shipment No.';
-            Description = 'FN';
             TableRelation = "Warehouse Shipment Header";
         }
         field(5407508; "Shipment Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Date';
-            Description = 'FN';
             Editable = false;
         }
         field(5407509; "Ship-to Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name';
-            Description = 'FN';
             Editable = false;
         }
         field(5407510; "Ship-to Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name 2';
-            Description = 'FN';
             Editable = false;
         }
         field(5407511; "Ship-to Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address';
-            Description = 'FN';
             Editable = false;
         }
         field(5407512; "Ship-to Address 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address 2';
-            Description = 'FN';
             Editable = false;
         }
         field(5407513; "Ship-to City"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to City';
-            Description = 'FN';
             Editable = false;
         }
         field(5407514; "Ship-to Contact"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Contact';
-            Description = 'FN';
             Editable = false;
         }
         field(5407515; "Ship-to Post Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Post Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = "Post Code";
             ValidateTableRelation = false;
@@ -267,14 +256,12 @@ table 5079415 "BET FN Package Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to County';
-            Description = 'FN';
             Editable = false;
         }
         field(5407517; "Ship-to Country/Region Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = "Country/Region";
         }
@@ -282,7 +269,6 @@ table 5079415 "BET FN Package Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            Description = 'FN';
             Editable = false;
         }
         field(5407550; Quantity; Decimal)
@@ -292,7 +278,6 @@ table 5079415 "BET FN Package Header"
             CalcFormula = Sum("BET FN Package Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -300,7 +285,6 @@ table 5079415 "BET FN Package Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Manual Package';
-            Description = 'FN';
         }
         field(5407561; "Package was weighted"; Boolean)
         {
