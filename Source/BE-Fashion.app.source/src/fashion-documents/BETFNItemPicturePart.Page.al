@@ -145,16 +145,17 @@ page 5232583 "BET FN Item Picture Part"
             BETFNFashionDocument.SetRange("Default Picture", true);
 
             if BETFNFashionDocument.FindFirst() then
-                // Rec.Picture.Insert(FashionDocument_LT.Media.MediaId());
                 Rec.Picture := BETFNFashionDocument.Media;
         end;
     end;
 
     local procedure OpenFashionDocumentsForColoursAssigned()
     var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentsPics: Page "BET FN Fashion Documents Pics";
         IsHandled: Boolean;
+        FilterString: Text;
     begin
         // Show pictures for assigned colours
         IsHandled := false;
@@ -162,15 +163,31 @@ page 5232583 "BET FN Item Picture Part"
         if IsHandled then
             exit;
 
+        BETFNColoursAssigned.Reset();
+        BETFNColoursAssigned.SetRange("Item No.", Rec."No.");
+        if BETFNColoursAssigned.FindSet() then begin
+            repeat
+                AddToFilter(FilterString, BETFNColoursAssigned.SystemId);
+            until BETFNColoursAssigned.Next() = 0;
+        end;
+
         Rec.FilterGroup(2);
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetCurrentKey("Output Sequence");
         BETFNFashionDocument.SetRange("Source Table", Database::"BET FN Colours Assigned");
-        BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
+        BETFNFashionDocument.SetFilter("Source SystemId", FilterString);
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
         BETFNFashionDocumentsPics.SetTableView(BETFNFashionDocument);
         BETFNFashionDocumentsPics.SetShowColour(true);
         BETFNFashionDocumentsPics.Run();
+    end;
+
+    local procedure AddToFilter(var FilterString: Text; MyNo: Guid)
+    begin
+        if FilterString = '' then
+            FilterString := MyNo
+        else
+            FilterString += '|' + MyNo;
     end;
 
     local procedure OpenFashionDocumentsForItem()
