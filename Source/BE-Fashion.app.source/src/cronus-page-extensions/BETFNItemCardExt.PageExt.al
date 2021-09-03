@@ -728,9 +728,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN EditFashionDocuments")
             {
                 ApplicationArea = All;
-                Caption = 'Fashion Documents';
+                Caption = 'External Documents';
                 Image = Documents;
-                ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
+                ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
 
                 trigger OnAction()
                 var

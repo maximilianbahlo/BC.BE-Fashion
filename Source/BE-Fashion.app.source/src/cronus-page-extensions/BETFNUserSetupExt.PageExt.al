@@ -29,7 +29,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             field("BET FN Hide Fashion Documents"; Rec."BET FN Hide Fashion Documents")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if Fashion Documents are hidden.';
+                Tooltip = 'Specifies if External Documents are hidden.';
             }
             field("BET FN Photo Camera Path"; Rec."BET FN Photo Camera Path")
             {

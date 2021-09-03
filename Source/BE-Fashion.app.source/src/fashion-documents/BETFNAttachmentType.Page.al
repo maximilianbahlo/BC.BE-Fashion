@@ -6,7 +6,7 @@
 page 5138705 "BET FN Attachment Type"
 {
     ApplicationArea = All;
-    Caption = 'Fashion Document Attachment Types';
+    Caption = 'External Document Attachment Types';
     PageType = List;
     SourceTable = "BET FN Attachment Type";
     UsageCategory = Lists;

@@ -10,7 +10,7 @@ page 5138707 "BET FN Fashion Documents"
     ApplicationArea = All;
     UsageCategory = Lists;
     AutoSplitKey = true;
-    Caption = 'Fashion Documents';
+    Caption = 'External Documents';
     DelayedInsert = true;
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -29,7 +29,7 @@ page 5138707 "BET FN Fashion Documents"
                 field("Attachment Type"; Rec."Attachment Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the attachment type for the fashion document.';
+                    ToolTip = 'Specifies the attachment type for the external document.';
                     ShowMandatory = true;
 
                     trigger OnValidate()
@@ -41,7 +41,7 @@ page 5138707 "BET FN Fashion Documents"
                 field("Attachment Type Description"; Rec."Attachment Type Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the attachment type description for the fashion document.';
+                    ToolTip = 'Specifies the attachment type description for the external document.';
                 }
                 field("Default Picture"; Rec."Default Picture")
                 {
@@ -56,13 +56,13 @@ page 5138707 "BET FN Fashion Documents"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the description of this fashion document.';
+                    ToolTip = 'Specifies the description of this external document.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Visible = ColourVisible;
-                    ToolTip = 'Specifies the colour code where the fashion document is assigned to, e.g. a picture in a specific colour.';
+                    ToolTip = 'Specifies the colour code where the external document is assigned to, e.g. a picture in a specific colour.';
                 }
                 field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
                 {
@@ -105,7 +105,7 @@ page 5138707 "BET FN Fashion Documents"
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies if fashion document can be edited.';
+                    ToolTip = 'Specifies if external document can be edited.';
                 }
                 field("Original File Name"; Rec."Original File Name")
                 {
@@ -116,14 +116,14 @@ page 5138707 "BET FN Fashion Documents"
                 field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the entry no. of the fashion document.';
+                    ToolTip = 'Specifies the entry no. of the external document.';
                     Visible = false;
                     Editable = false;
                 }
                 field("Source Table"; Rec."Source Table")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the source table of the fashion document.';
+                    ToolTip = 'Specifies the source table of the external document.';
                     Visible = false;
                 }
                 field("Source Id"; Rec."Source SystemId")
@@ -192,7 +192,7 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Upload';
                 Ellipsis = true;
                 Image = Import;
-                ToolTip = 'Upload file and store as embedded fashion document.';
+                ToolTip = 'Upload file and store as embedded external document.';
                 Visible = SourceRefInitialized;
 
                 trigger OnAction()
@@ -208,7 +208,7 @@ page 5138707 "BET FN Fashion Documents"
                 ApplicationArea = All;
                 Caption = 'New (External)';
                 Image = New;
-                ToolTip = 'Create new fashion document that is stored external (URL).';
+                ToolTip = 'Create new external document that is stored external (URL).';
                 Visible = SourceRefInitialized;
 
                 trigger OnAction()
@@ -257,7 +257,7 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Delete';
                 Ellipsis = true;
                 Image = Delete;
-                ToolTip = 'Delete fashion document.';
+                ToolTip = 'Delete external document.';
 
                 trigger OnAction()
                 var

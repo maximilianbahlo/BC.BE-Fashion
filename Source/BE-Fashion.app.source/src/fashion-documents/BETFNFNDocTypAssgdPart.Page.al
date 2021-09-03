@@ -4,7 +4,7 @@
 /// </summary>
 page 5079273 "BET FN FN Doc Typ Assgd Part"
 {
-    Caption = 'Fashion Document Assigned Attachment Types';
+    Caption = 'External Document Assigned Attachment Types';
     PageType = ListPart;
     SourceTable = "BET FN Fashion Doc Typ Assgd";
 
@@ -21,7 +21,7 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies the source table id where the fashion documents are assigned to.';
+                    ToolTip = 'Specifies the source table id where the external documents are assigned to.';
                 }
                 field("Attachment Type"; Rec."Attachment Type")
                 {

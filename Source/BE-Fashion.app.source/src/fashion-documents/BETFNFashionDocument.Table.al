@@ -4,7 +4,7 @@
 /// </summary>
 table 5232722 "BET FN Fashion Document"
 {
-    Caption = 'Fashion Document';
+    Caption = 'External Document';
 
     fields
     {

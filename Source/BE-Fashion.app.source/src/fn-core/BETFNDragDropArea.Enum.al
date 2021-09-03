@@ -19,7 +19,7 @@ enum 5079222 "BET FN DragDrop Area" implements "BET ADD DragDrop"
     /// </summary>
     value(1; "Fashion Documents")
     {
-        Caption = 'Fashion Documents';
+        Caption = 'External Documents';
         Implementation = "BET ADD DragDrop" = "BET FN FNDoc DragDrop Mgt";
     }
 }

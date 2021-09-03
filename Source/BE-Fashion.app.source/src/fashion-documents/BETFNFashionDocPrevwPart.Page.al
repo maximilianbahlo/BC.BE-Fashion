@@ -5,7 +5,7 @@
 /// </summary>
 page 5232588 "BET FN Fashion Doc Prevw Part"
 {
-    Caption = 'Fashion Document';
+    Caption = 'External Document';
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -28,7 +28,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             {
                 ApplicationArea = All;
                 ShowCaption = false;
-                ToolTip = 'Specifies the number of assigned fashion documents.';
+                ToolTip = 'Specifies the number of assigned external documents.';
                 Visible = not HideNoOfAssignedDocuments;
 
                 trigger OnDrillDown()
@@ -59,8 +59,8 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             {
                 ApplicationArea = All;
                 Image = ShowList;
-                Caption = 'Fashion Documents';
-                ToolTip = 'Fashion Documents.';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 RunObject = Page "BET FN Fashion Documents";
                 RunPageLink = "Source Table" = FIELD("Source Table"),
                               "Source SystemId" = FIELD("Source SystemId");
@@ -104,7 +104,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     local procedure GetNoOfDocumentsText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1 : number of fashion documents.';
+        NoOfPicturesTextLbl: Label 'External Documents: %1', Comment = '%1 : number of external documents.';
     begin
         // Get no. of pictures for current Rec
         BETFNFashionDocument.Reset();

@@ -19,7 +19,7 @@ tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
         }
         field(5079202; "BET FN Copy Fashion Documents"; Boolean)
         {
-            Caption = 'Fashion documents';
+            Caption = 'External documents';
             DataClassification = CustomerContent;
         }
         field(5079203; "BET FN Selected Variants Fltr"; Text[2048])

@@ -7,7 +7,7 @@ page 5079201 "BET FN Fashion Documents Pics"
 {
 
     AutoSplitKey = true;
-    Caption = 'Fashion Documents Pictures';
+    Caption = 'External Documents Pictures';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -120,11 +120,11 @@ page 5079201 "BET FN Fashion Documents Pics"
             {
                 ApplicationArea = All;
                 Image = Edit;
-                Caption = 'Edit Fashion Documents';
+                Caption = 'Edit External Documents';
                 Promoted = true;
                 PromotedOnly = true;
                 PromotedCategory = Process;
-                ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
+                ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
 
                 trigger OnAction()
                 var

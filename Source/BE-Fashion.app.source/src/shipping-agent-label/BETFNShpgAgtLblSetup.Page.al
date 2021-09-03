@@ -68,7 +68,7 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 field("Create FN Document"; Rec."Create FN Document")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if Fashion Document will be created.';
+                    Tooltip = 'Specifies if External Document will be created.';
                 }
                 field("Attachment Type for Label"; Rec."Attachment Type for Label")
                 {

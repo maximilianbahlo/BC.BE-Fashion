@@ -4,7 +4,7 @@
 /// </summary>
 table 5232724 "BET FN Fashion Doc Src Tabs"
 {
-    Caption = 'Fashion Document Source Tables';
+    Caption = 'External Document Source Tables';
 
     fields
     {

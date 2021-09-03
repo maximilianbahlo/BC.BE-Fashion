@@ -70,8 +70,8 @@ page 5232583 "BET FN Item Picture Part"
             {
                 ApplicationArea = All;
                 Image = Edit;
-                Caption = 'Edit Fashion Documents';
-                ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
+                Caption = 'Edit External Documents';
+                ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
 
                 trigger OnAction()
                 var
@@ -116,7 +116,7 @@ page 5232583 "BET FN Item Picture Part"
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'External Documents: %1', Comment = '%1';
     begin
 
         // Get no. of pictures for current item

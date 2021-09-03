@@ -6,7 +6,7 @@
 page 5079272 "BET FN Fashion Documents Setup"
 {
     PageType = Card;
-    Caption = 'Fashion Documents Setup';
+    Caption = 'External Documents Setup';
     ApplicationArea = All;
     UsageCategory = Administration;
     DataCaptionExpression = Caption;
@@ -18,7 +18,7 @@ page 5079272 "BET FN Fashion Documents Setup"
         {
             group(FNDocSourceTables)
             {
-                Caption = 'Fashion Document Source Tables';
+                Caption = 'External Document Source Tables';
 
                 repeater(General)
                 {
@@ -64,8 +64,8 @@ page 5079272 "BET FN Fashion Documents Setup"
             action("Fashion Document Source Tables")
             {
                 ApplicationArea = All;
-                Caption = 'Fashion Document Source Tables';
-                Tooltip = 'Fashion Document Source Tables';
+                Caption = 'External Document Source Tables';
+                Tooltip = 'External Document Source Tables';
                 RunObject = Page "BET FN Fashion Doc Src Tabs";
                 Promoted = true;
                 PromotedCategory = Process;
@@ -75,8 +75,8 @@ page 5079272 "BET FN Fashion Documents Setup"
             action("Fashion Document Attachment Types")
             {
                 ApplicationArea = All;
-                Caption = 'Fashion Document Attachment Types';
-                Tooltip = 'Fashion Document Attachment Types';
+                Caption = 'External Document Attachment Types';
+                Tooltip = 'External Document Attachment Types';
                 RunObject = Page "BET FN Attachment Type";
                 Promoted = true;
                 PromotedCategory = Process;

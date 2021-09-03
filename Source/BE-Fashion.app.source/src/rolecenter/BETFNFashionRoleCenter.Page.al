@@ -650,15 +650,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Fashion Document Source Tables")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Document Source Tables';
-                    Tooltip = 'Fashion Document Source Tables';
+                    Caption = 'External Document Source Tables';
+                    Tooltip = 'External Document Source Tables';
                     RunObject = Page "BET FN Fashion Doc Src Tabs";
                 }
                 action("Fashion Document Attachment Types")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Document Attachment Types';
-                    Tooltip = 'Fashion Document Attachment Types';
+                    Caption = 'External Document Attachment Types';
+                    Tooltip = 'External Document Attachment Types';
                     RunObject = Page "BET FN Attachment Type";
                 }
             }

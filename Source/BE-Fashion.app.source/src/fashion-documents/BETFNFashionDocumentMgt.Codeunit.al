@@ -172,7 +172,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
-    /// Deletes a fashion document and it's media on the source table.
+    /// Deletes a external document and it's media on the source table.
     /// </summary>
     /// <param name="BETFNFashionDocument">The fashion document that will be deleted.</param>
     /// <param name="Prompt">True will ask for confirmation. false otherwise.</param>
@@ -205,9 +205,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure RemoveDocuments(RecRef: RecordRef; ShowWarning: Boolean)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        DeleteRecordAndAttachmentsQst: Label 'Fashion Document found. Delete Record and Attachments?';
+        DeleteRecordAndAttachmentsQst: Label 'External Document found. Delete Record and Attachments?';
         ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
-        DocumentDeletionErr: Label 'Error while deleting the fashion document.';
+        DocumentDeletionErr: Label 'Error while deleting the external document.';
     begin
         BETFNFashionDocument.SetRange("Source Table", RecRef.Number());
         BETFNFashionDocument.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());

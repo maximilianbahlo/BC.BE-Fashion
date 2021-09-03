@@ -947,7 +947,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         field(1001; "Create FN Document"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create Fashion Document';
+            Caption = 'Create External Document';
         }
         field(1002; "Create Link"; Boolean)
         {

@@ -5,7 +5,7 @@
 page 5232722 "BET FN Fashion Doc Src Tabs"
 {
     ApplicationArea = All;
-    Caption = 'Fashion Document Source Tables';
+    Caption = 'External Document Source Tables';
     PageType = List;
     SourceTable = "BET FN Fashion Doc Src Tabs";
     UsageCategory = Lists;
@@ -19,7 +19,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 field("Source Table No."; Rec."Source Table No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the table id where fashion documents should be attached.';
+                    ToolTip = 'Specifies the table id where external documents should be attached.';
 
                     trigger OnValidate()
                     begin
@@ -36,12 +36,12 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 field("Show Colour Code"; Rec."Show Colour Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the colour code is visible in the fashion document list.';
+                    ToolTip = 'Specifies if the colour code is visible in the external document list.';
                 }
                 field("Show Output Sequence"; Rec."Show Output Sequence")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the output sequence is visible in the fashion document list.';
+                    ToolTip = 'Specifies if the output sequence is visible in the external document list.';
                 }
                 field("Use Media on Source Table"; Rec."Use Media on Source Table")
                 {

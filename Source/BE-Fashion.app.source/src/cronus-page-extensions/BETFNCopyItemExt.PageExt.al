@@ -59,7 +59,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Fashion Documents"; Rec."BET FN Copy Fashion Documents")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the fashion documents will be copied.';
+                ToolTip = 'Specifies if the external documents will be copied.';
             }
             field("BET FN Copy Washing Labels"; Rec."BET FN Copy Washing Labels")
             {
