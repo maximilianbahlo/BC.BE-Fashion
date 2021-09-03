@@ -16,7 +16,7 @@ table 5407840 "BET FN External Link"
 
             Caption = 'Table ID';
             DataClassification = CustomerContent;
-            TableRelation = "Object Metadata"."Object ID" WHERE("Object Type" = FILTER(Table));
+            TableRelation = "AllObj"."Object ID" where("Object Type" = filter(Table));
         }
         field(2; "Code"; Code[20])
         {

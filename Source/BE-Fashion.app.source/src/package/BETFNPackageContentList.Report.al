@@ -192,7 +192,6 @@ report 5079414 "BET FN Package Content List"
                 trigger OnAfterGetRecord()
                 var
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    Media_LT: Record Media;
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                     BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
@@ -562,7 +561,6 @@ report 5079414 "BET FN Package Content List"
 
                 trigger OnAfterGetRecord()
                 var
-                    Media_LT: Record Media;
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                     RecRef_LTR: RecordRef;
