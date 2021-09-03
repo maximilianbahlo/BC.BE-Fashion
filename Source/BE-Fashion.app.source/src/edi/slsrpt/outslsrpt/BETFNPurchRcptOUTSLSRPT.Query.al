@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -97,4 +96,3 @@ query 5407709 "BET FN Purch Rcpt OUT SLSRPT"
         }
     }
 }
-#endif

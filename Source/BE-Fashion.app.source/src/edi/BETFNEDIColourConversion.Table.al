@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -91,4 +90,3 @@ table 5079445 "BET FN EDI Colour Conversion"
     {
     }
 }
-#endif

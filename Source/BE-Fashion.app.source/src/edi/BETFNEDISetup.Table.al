@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -791,4 +790,3 @@ table 5079440 "BET FN EDI Setup"
         // ... beterna BL 16.03.2017
     end;
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -154,4 +153,3 @@ table 5407702 "BET FN GLN Participants"
         Error('Verboten.');
     end;
 }
-#endif

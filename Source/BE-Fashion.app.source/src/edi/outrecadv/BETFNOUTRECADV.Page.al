@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -253,4 +252,3 @@ page 5232661 "BET FN OUT RECADV"
         }
     }
 }
-#endif

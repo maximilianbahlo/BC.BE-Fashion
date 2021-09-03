@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -524,4 +523,3 @@ table 5407700 "BET FN EDI Partner"
         Error('Verboten.');
     end;
 }
-#endif

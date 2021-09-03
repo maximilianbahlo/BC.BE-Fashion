@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -2124,4 +2123,3 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 }
-#endif

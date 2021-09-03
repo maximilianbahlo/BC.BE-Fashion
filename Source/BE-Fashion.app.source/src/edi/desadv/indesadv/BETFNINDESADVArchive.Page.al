@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -298,4 +297,3 @@ page 5079431 "BET FN IN DESADV Archive"
         }
     }
 }
-#endif

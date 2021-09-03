@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -77,4 +76,3 @@ query 5407701 "BET FN Purchase Receipt Search"
         }
     }
 }
-#endif

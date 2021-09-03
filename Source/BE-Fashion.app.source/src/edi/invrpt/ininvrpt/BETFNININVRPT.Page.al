@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -568,4 +567,3 @@ page 5079472 "BET FN IN INVRPT"
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -49,4 +48,3 @@ table 5407714 "BET FN EDI Partner Season Conv"
     {
     }
 }
-#endif

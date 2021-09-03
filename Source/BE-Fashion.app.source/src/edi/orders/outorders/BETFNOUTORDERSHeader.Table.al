@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -342,4 +341,3 @@ table 5079458 "BET FN OUT ORDERS Header"
         end;
     end;
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -68,4 +67,3 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         HideDialog_G := HideDialog_P;
     end;
 }
-#endif

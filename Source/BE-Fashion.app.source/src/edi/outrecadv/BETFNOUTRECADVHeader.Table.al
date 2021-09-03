@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -250,4 +249,3 @@ table 5232662 "BET FN OUT RECADV Header"
         end;
     end;
 }
-#endif

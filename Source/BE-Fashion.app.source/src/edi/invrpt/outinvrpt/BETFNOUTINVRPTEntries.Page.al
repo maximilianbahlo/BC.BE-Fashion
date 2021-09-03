@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -188,4 +187,3 @@ page 5407772 "BET FN OUT INVRPT Entries"
         Rec.FilterGroup(0);
     end;
 }
-#endif

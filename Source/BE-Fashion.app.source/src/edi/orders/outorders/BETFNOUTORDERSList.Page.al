@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -274,4 +273,3 @@ page 5079463 "BET FN OUT ORDERS List"
     {
     }
 }
-#endif

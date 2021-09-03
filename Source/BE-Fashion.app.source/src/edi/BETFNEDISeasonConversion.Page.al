@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -59,4 +58,3 @@ page 5079446 "BET FN EDI Season Conversion"
     {
     }
 }
-#endif

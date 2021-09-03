@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -383,4 +382,3 @@ page 5079493 "BET FN IN DESADV"
         }
     }
 }
-#endif

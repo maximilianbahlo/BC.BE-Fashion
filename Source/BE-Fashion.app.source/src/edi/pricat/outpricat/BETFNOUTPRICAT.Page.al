@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -179,4 +178,3 @@ page 5079453 "BET FN OUT PRICAT"
         CurrPage.Update();
     end;
 }
-#endif

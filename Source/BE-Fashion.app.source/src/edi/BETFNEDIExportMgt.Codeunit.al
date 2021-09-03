@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1716,4 +1715,3 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         exit(true);
     end;
 }
-#endif

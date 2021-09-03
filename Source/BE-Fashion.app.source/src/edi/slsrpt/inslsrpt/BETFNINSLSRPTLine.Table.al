@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -333,4 +332,3 @@ table 5079461 "BET FN IN SLSRPT Line"
         exit('');
     end;
 }
-#endif

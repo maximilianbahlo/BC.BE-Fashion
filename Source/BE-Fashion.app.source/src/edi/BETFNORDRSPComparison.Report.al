@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -301,4 +300,3 @@ report 5079453 "BET FN ORDRSP Comparison"
         BTEORDRSPHeaderGlob := BTEORDRSPHeader;
     end;
 }
-#endif

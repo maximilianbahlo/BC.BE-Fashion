@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -111,4 +110,3 @@ page 5232587 "BET FN IN REMADV Subpage"
     {
     }
 }
-#endif

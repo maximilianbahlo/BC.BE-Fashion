@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Defines a drag and drop area for importing EDI files.
@@ -65,4 +64,3 @@ page 5079471 "BET FN EDI DragDrop Area"
         BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
         TempBETFNEDIFileBrowser2: Record "BET FN EDI File Browser" temporary;
 }
-#endif

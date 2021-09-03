@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -454,4 +453,3 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
         OUTINVOICHeader_LT.Get("No.");
     end;
 }
-#endif

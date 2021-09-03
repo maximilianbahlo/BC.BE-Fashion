@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -336,4 +335,3 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         end;
     end;
 }
-#endif

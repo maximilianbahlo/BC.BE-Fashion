@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -721,4 +720,3 @@ page 5079451 "BET FN IN PRICAT Subpage"
         }
     }
 }
-#endif

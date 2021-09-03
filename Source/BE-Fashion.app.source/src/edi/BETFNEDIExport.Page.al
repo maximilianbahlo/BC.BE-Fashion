@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -190,4 +189,3 @@ page 5407770 "BET FN EDI Export"
         Rec.TestField("EDI Export Entry Created", false);
     end;
 }
-#endif

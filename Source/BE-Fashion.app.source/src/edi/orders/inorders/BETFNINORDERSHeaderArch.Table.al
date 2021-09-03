@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -449,4 +448,3 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         end;
     end;
 }
-#endif

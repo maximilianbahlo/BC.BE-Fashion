@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -37,4 +36,3 @@ table 5232664 "BET FN RECADV Diff IN Qty Rsn"
     {
     }
 }
-#endif

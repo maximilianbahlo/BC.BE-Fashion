@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -111,4 +110,3 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         end;
     end;
 }
-#endif

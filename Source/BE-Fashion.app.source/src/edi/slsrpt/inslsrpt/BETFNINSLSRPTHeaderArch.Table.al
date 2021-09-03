@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -316,4 +315,3 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", "No.", 0); //beterna BL 16.03.2017
     end;
 }
-#endif

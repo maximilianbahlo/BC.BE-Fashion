@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -423,4 +422,3 @@ page 5079467 "BET FN IN SLSRPT"
         }
     }
 }
-#endif

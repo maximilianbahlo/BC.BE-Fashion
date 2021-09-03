@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -138,4 +137,3 @@ table 5232663 "BET FN OUT RECADV Line"
     {
     }
 }
-#endif

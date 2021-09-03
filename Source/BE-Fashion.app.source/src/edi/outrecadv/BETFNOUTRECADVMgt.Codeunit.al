@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -374,4 +373,3 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
 
     end;
 }
-#endif

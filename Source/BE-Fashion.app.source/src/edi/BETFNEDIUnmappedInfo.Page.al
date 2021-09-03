@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -144,4 +143,3 @@ page 5407763 "BET FN EDI Unmapped Info"
             UnmappedColours_G := EDIColourConversion_LT.Count();
     end;
 }
-#endif

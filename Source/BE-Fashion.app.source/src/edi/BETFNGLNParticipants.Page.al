@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -93,4 +92,3 @@ page 5407753 "BET FN GLN Participants"
     {
     }
 }
-#endif

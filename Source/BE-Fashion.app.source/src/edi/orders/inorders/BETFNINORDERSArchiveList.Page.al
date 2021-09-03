@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -380,4 +379,3 @@ page 5407786 "BET FN IN ORDERS Archive List"
         }
     }
 }
-#endif

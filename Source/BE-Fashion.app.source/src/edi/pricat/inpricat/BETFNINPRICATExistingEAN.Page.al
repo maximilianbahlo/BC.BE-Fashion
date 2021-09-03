@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -502,4 +501,3 @@ page 5079465 "BET FN IN PRICAT Existing EAN"
     {
     }
 }
-#endif

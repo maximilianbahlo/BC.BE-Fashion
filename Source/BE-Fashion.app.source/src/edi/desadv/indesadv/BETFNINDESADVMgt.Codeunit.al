@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1304,4 +1303,3 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     end;
 
 }
-#endif

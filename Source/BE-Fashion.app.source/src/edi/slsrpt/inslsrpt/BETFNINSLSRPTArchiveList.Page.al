@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -312,4 +311,3 @@ page 5407779 "BET FN IN SLSRPT Archive List"
         }
     }
 }
-#endif

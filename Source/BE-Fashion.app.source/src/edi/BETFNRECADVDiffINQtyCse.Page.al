@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -56,4 +55,3 @@ page 5232666 "BET FN RECADV Diff IN Qty Cse"
     {
     }
 }
-#endif

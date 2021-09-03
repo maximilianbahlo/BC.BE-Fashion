@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -108,4 +107,3 @@ page 5407771 "BET FN EDI Export Subpage"
     {
     }
 }
-#endif

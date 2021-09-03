@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// 
 /// 
@@ -827,4 +826,3 @@ page 5079489 "BET FN IN INVOIC"
     var
         ININVOICMgt_GC: Codeunit "BET FN IN INVOIC Mgt";
 }
-#endif

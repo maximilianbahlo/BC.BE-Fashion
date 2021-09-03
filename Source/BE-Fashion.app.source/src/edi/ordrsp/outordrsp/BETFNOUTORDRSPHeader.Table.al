@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -168,4 +167,3 @@ table 5079473 "BET FN OUT ORDRSP Header"
         end;
     end;
 }
-#endif

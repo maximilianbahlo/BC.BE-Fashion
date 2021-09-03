@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -439,4 +438,3 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         // ...BEDAV FL 09.02.17
     end;
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -186,4 +185,3 @@ page 5407768 "BET FN EDI Export Handler List"
     var
         EDIExportMgt_GC: Codeunit "BET FN EDI Export Mgt";
 }
-#endif

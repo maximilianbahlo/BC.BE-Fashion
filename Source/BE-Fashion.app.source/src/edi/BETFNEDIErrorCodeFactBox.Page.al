@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -39,4 +38,3 @@ page 5407758 "BET FN EDI Error Code FactBox"
     {
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -213,4 +212,3 @@ page 5079487 "BET FN OUT ORDRSP Subpage"
     {
     }
 }
-#endif

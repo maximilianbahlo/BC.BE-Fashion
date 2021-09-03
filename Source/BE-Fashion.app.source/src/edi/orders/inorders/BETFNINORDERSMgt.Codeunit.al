@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -938,4 +937,3 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
     end;
 }
-#endif

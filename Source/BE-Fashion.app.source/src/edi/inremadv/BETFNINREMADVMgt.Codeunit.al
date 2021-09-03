@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -415,4 +414,3 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         exit(true);
     end;
 }
-#endif

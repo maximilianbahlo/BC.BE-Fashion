@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -68,4 +67,3 @@ table 5407726 "BET FN EDI Ptnr INVRPT Doc Typ"
     {
     }
 }
-#endif

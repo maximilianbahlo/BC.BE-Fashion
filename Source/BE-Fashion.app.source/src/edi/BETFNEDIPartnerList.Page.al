@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -182,4 +181,3 @@ page 5407750 "BET FN EDI Partner List"
         }
     }
 }
-#endif

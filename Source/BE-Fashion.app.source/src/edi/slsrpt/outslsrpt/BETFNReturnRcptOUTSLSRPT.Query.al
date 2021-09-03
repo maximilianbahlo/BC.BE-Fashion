@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -94,4 +93,3 @@ query 5407710 "BET FN Return Rcpt OUT SLSRPT"
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -360,4 +359,3 @@ page 5079478 "BET FN IN ORDRSP"
             if EDIPartner_GT.Get(Rec."EDI Partner Code") then;
     end;
 }
-#endif

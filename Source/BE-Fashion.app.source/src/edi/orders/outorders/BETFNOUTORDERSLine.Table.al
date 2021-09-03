@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -161,4 +160,3 @@ table 5079459 "BET FN OUT ORDERS Line"
     {
     }
 }
-#endif

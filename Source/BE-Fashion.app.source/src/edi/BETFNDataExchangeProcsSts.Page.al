@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -557,4 +556,3 @@ page 5232555 "BET FN Data Exchange Procs Sts"
         IdentifyStatusLbl: Label 'Identify status, please wait.';
         PlaceholderLbl: Label 'Placeholder';
 }
-#endif

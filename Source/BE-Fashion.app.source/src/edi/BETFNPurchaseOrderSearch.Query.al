@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -69,4 +68,3 @@ query 5407700 "BET FN Purchase Order Search"
         }
     }
 }
-#endif

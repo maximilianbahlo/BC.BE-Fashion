@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [cues]
 /// Modules: 
@@ -613,4 +612,3 @@ table 5079491 "BET FN EDI Cue"
     {
     }
 }
-#endif

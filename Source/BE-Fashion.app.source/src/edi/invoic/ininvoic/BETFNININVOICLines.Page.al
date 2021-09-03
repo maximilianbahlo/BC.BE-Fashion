@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -382,4 +381,3 @@ page 5079492 "BET FN IN INVOIC Lines"
     {
     }
 }
-#endif

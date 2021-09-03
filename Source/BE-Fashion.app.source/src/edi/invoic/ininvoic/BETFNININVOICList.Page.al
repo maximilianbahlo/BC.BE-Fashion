@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -526,4 +525,3 @@ page 5079491 "BET FN IN INVOIC List"
     var
         ININVOICMgt_GC: Codeunit "BET FN IN INVOIC Mgt";
 }
-#endif

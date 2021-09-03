@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -164,4 +163,3 @@ page 5079426 "BET FN OUT SLSRPT List"
     {
     }
 }
-#endif

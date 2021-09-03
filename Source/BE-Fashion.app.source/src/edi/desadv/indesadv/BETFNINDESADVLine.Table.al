@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -339,4 +338,3 @@ table 5079482 "BET FN IN DESADV Line"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN DESADV Line", "Document No.", "Line No.");
     end;
 }
-#endif

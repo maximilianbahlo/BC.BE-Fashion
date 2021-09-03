@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -545,4 +544,3 @@ table 5079455 "BET FN OUT PRICAT Line"
     {
     }
 }
-#endif

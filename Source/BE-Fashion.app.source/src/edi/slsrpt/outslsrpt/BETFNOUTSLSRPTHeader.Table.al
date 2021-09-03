@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -242,4 +241,3 @@ table 5079462 "BET FN OUT SLSRPT Header"
         end;
     end;
 }
-#endif

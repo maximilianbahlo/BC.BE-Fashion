@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -185,4 +184,3 @@ page 5079496 "BET FN OUT DESADV"
         }
     }
 }
-#endif

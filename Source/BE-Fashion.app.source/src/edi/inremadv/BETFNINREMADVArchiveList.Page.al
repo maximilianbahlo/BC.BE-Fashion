@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -149,4 +148,3 @@ page 5232598 "BET FN IN REMADV Archive List"
     {
     }
 }
-#endif

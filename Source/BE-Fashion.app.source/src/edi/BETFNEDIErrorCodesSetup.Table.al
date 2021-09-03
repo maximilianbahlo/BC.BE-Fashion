@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -345,4 +344,3 @@ table 5407704 "BET FN EDI Error Codes Setup"
         Error('Verboten.');
     end;
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -355,4 +354,3 @@ page 5079482 "BET FN IN ORDRSP Arch Subpage"
         }
     }
 }
-#endif

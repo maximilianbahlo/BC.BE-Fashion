@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -166,4 +165,3 @@ table 5079454 "BET FN OUT PRICAT Header"
         end;
     end;
 }
-#endif

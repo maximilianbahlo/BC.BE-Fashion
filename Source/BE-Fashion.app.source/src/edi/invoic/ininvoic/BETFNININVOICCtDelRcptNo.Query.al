@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -43,4 +42,3 @@ query 5407707 "BET FN IN INVOIC Ct Del RcptNo"
         }
     }
 }
-#endif

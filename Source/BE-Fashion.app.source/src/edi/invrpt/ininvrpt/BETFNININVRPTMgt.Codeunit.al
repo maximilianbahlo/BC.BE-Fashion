@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1725,4 +1724,3 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         end;
     end;
 }
-#endif

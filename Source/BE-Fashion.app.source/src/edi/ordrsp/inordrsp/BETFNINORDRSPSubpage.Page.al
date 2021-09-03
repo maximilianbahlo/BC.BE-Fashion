@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -398,4 +397,3 @@ page 5079479 "BET FN IN ORDRSP Subpage"
         }
     }
 }
-#endif

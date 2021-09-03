@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -553,4 +552,3 @@ page 5079454 "BET FN OUT PRICAT Subpage"
     {
     }
 }
-#endif

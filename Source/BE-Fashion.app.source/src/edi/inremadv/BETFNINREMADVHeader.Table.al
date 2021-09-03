@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -241,4 +240,3 @@ table 5232532 "BET FN IN REMADV Header"
         end;
     end;
 }
-#endif

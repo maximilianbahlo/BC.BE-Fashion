@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -167,4 +166,3 @@ table 5232533 "BET FN IN REMADV Line"
         EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
     end;
 }
-#endif

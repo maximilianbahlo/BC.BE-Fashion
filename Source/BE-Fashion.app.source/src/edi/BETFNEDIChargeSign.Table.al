@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -55,4 +54,3 @@ table 5407725 "BET FN EDI Charge Sign"
             exit('');
     end;
 }
-#endif

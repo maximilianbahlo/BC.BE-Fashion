@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -1001,4 +1000,3 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             until SalesShipmentLine_LT.Next() = 0;
     end;
 }
-#endif

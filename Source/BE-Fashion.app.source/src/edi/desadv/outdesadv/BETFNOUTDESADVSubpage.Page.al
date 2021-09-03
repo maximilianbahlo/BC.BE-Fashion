@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -170,4 +169,3 @@ page 5079497 "BET FN OUT DESADV Subpage"
     {
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -502,4 +501,3 @@ table 5079465 "BET FN IN INVRPT Header"
         NavigateForm.Run();
     end;
 }
-#endif

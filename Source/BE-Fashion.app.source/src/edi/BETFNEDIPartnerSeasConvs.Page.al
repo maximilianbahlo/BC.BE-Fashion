@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -58,4 +57,3 @@ page 5407774 "BET FN EDI Partner Seas Convs"
     {
     }
 }
-#endif

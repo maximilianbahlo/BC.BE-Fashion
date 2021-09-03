@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -77,4 +76,3 @@ query 5407702 "BET FN Purchase Ret Shpt Srch"
         }
     }
 }
-#endif

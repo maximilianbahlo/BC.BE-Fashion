@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -61,4 +60,3 @@ table 5079446 "BET FN EDI Season Conversion"
     {
     }
 }
-#endif

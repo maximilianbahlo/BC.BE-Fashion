@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -143,4 +142,3 @@ table 5407710 "BET FN EDI Export Handler"
         Error('Verboten.');
     end;
 }
-#endif

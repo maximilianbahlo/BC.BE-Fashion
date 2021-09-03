@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -95,4 +94,3 @@ table 5407706 "BET FN EDI Error Codes  Arch"
         Error('Verboten.');
     end;
 }
-#endif

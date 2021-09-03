@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -68,4 +67,3 @@ page 5407752 "BET FN GLN List"
         }
     }
 }
-#endif

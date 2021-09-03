@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// Provides EDI storage implementation details.
 /// 
@@ -44,4 +43,3 @@ interface "BET FN EDI Storage"
     /// <returns>true if file write was successful, false otherwise.</returns>
     procedure WriteFile(FileContent: List of [Text]; FileName: Text[250]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
 }
-#endif

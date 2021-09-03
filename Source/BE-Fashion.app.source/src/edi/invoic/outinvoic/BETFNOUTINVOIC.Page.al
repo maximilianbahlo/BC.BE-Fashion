@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -499,4 +498,3 @@ page 5079421 "BET FN OUT INVOIC"
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -7,7 +6,6 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 {
     // BEDAV FL 09.02.17 - Objekt NEU
     // beterna BL 16.03.2017 - OnRun Trigger, INORDERSArchive_DeleteOldData (#857)
-
 
     trigger OnRun()
     begin
@@ -373,4 +371,3 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         exit(10);
     end;
 }
-#endif

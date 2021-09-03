@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -74,4 +73,3 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
     {
     }
 }
-#endif

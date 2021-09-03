@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// Provides the error handling implementation for unknown EDI storage values.
 /// 
@@ -55,4 +54,3 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         Message(StrSubstNo(InvalidValueErr, BETFNEDISetup.FieldCaption("Storage Provider"), BETFNEDISetup.TableCaption()));
     end;
 }
-#endif

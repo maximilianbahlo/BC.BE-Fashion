@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -88,4 +87,3 @@ page 5079430 "BET FN IN DESADV Cor Prot"
     {
     }
 }
-#endif

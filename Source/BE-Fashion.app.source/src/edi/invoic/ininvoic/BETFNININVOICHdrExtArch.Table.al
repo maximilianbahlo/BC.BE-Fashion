@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [edi]
 /// Modules: 
@@ -441,4 +440,3 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
     {
     }
 }
-#endif
