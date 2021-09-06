@@ -5,6 +5,7 @@
 pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 {
     // beterna SKe 27.02.2020 AttachmentPreviewPart mit ItemPicturePart ersetzt. Client crashed sonst in BC15.
+    // beterna JZW 06.09.2021 Field Lead Time Calculation add after expected receipt date wegen WI#1884
 
     layout
     {
@@ -56,6 +57,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     ToolTip = 'Specifies the Expected Receipt Date.';
                 }
 
+                field("BET FN Lead Time Calculation"; Rec."Lead Time Calculation")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lead Time Calculation.';
+                }
 
                 field("BET FN Component Providing D"; Rec."BET FN Component Providing D")
                 {
