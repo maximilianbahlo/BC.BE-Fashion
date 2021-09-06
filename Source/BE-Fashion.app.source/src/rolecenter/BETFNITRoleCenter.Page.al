@@ -252,7 +252,7 @@ page 5407550 "BET FN IT Role Center"
                     ApplicationArea = All;
                     Caption = 'Active Sessions';
                     Tooltip = 'Active Sessions';
-                    RunObject = Page "BET FN Active Session List";
+                    RunObject = Page "Concurrent Session List";
                 }
             }
             group("Printer Selection")

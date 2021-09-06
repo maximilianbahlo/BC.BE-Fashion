@@ -46,8 +46,8 @@ page 5407551 "BET FN IT Activities"
                 {
                     Tooltip = 'Specifies the value of the Active Sessions field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Active Session List";
-                    LookupPageID = "BET FN Active Session List";
+                    DrillDownPageID = "Concurrent Session List";
+                    LookupPageID = "Concurrent Session List";
                 }
             }
             cuegroup("E-Mail")
