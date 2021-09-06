@@ -353,7 +353,9 @@ table 5079415 "BET FN Package Header"
 
                         Width_L := 40;
                         Height_L := 25;
+#if ONPREM
                         ColorFunctions_LC.CreateImageFromColor(MultipickingColour_LT."RGB Value", Width_L, Height_L, OutStream_L);
+#endif
                     end;
                 // ...Fashion FL 21.04.16
             end;

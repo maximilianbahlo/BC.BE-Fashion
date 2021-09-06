@@ -37,7 +37,9 @@ table 5407676 "BET FN Multipicking Colour"
 
             trigger OnValidate()
             begin
+#if ONPREM
                 ValidateColour("RGB Value");
+#endif
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
@@ -50,7 +52,9 @@ table 5407676 "BET FN Multipicking Colour"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
+#if ONPREM
                 ValidateColour("RGB Value");
+#endif
             end;
         }
         field(5138672; "RGB Value (Green)"; Integer)
@@ -106,6 +110,7 @@ table 5407676 "BET FN Multipicking Colour"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
+#if ONPREM
     procedure ValidateColour(Color_P: Integer)
     var
         OutStream_L: OutStream;
@@ -118,5 +123,6 @@ table 5407676 "BET FN Multipicking Colour"
         Height_L := 25;
         ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
     end;
+#endif
 }
 
