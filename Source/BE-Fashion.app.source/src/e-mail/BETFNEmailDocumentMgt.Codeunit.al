@@ -1,7 +1,6 @@
-#if ONPREM
 /// <summary>
-/// [e-mail]
-/// Modules: 
+/// 
+/// Modules: [e-mail]
 /// </summary>
 codeunit 5079207 "BET FN Email Document Mgt"
 {
@@ -13,26 +12,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
     trigger OnRun()
     begin
         SendEMailDocumentEntryNAS();
-    end;
-
-    [EventSubscriber(ObjectType::Table, 112, 'OnAfterInsertEvent', '', false, false)]
-    local procedure InsertEMailDocumentFromSalesInvHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
-    begin
-        //Trigger
-        if Rec.IsTemporary() then
-            exit;
-
-        CreateEMailDocumentEntry(Database::"Sales Invoice Header", 0, Rec."No.", false);
-    end;
-
-    [EventSubscriber(ObjectType::Table, 114, 'OnAfterInsertEvent', '', false, false)]
-    local procedure InsertEMailDocumentFromSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
-    begin
-        //Trigger
-        if Rec.IsTemporary() then
-            exit;
-
-        CreateEMailDocumentEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.", false);
     end;
 
     local procedure CreateEMailDocumentEntry(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20]; Manual_P: Boolean): Integer
@@ -603,22 +582,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         exit(Language_P);
     end;
 
-    [EventSubscriber(ObjectType::Table, 112, 'OnAfterInsertEvent', '', false, false)]
-    local procedure SetToPrintOnSalesInvoiceHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
-    begin
-        //Trigger
-        Rec."BET FN To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.", 0);
-        Rec.Modify();
-    end;
-
-    [EventSubscriber(ObjectType::Table, 114, 'OnAfterInsertEvent', '', false, false)]
-    local procedure SetToPrintOnSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
-    begin
-        //Trigger
-        Rec."BET FN To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.", 1);
-        Rec.Modify();
-    end;
-
     procedure CheckToPrintDocument(CustomerNo_P: Code[20]; Type_P: Option Invoice,"Cr.Memo"): Boolean
     var
         TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
@@ -720,5 +683,44 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         exit(true);
     end;
+
+    #region events
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", 'OnAfterInsertEvent', '', false, false)]
+    local procedure SetToPrintOnSalesInvoiceHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
+    begin
+        //Trigger
+        Rec."BET FN To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.", 0);
+        Rec.Modify();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", 'OnAfterInsertEvent', '', false, false)]
+    local procedure InsertEMailDocumentFromSalesInvHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
+    begin
+        //Trigger
+        if Rec.IsTemporary() then
+            exit;
+
+        CreateEMailDocumentEntry(Database::"Sales Invoice Header", 0, Rec."No.", false);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterInsertEvent', '', false, false)]
+    local procedure InsertEMailDocumentFromSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
+    begin
+        //Trigger
+        if Rec.IsTemporary() then
+            exit;
+
+        CreateEMailDocumentEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.", false);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterInsertEvent', '', false, false)]
+    local procedure SetToPrintOnSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
+    begin
+        //Trigger
+        Rec."BET FN To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.", 1);
+        Rec.Modify();
+    end;
+
+    #endregion events
 }
-#endif

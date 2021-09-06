@@ -1,7 +1,6 @@
-#if ONPREM
 /// <summary>
-/// [e-mail]
-/// Modules: 
+/// 
+/// Modules: [e-mail]
 /// </summary>
 page 5232566 "BET FN Email Document Entries"
 {
@@ -143,4 +142,3 @@ page 5232566 "BET FN Email Document Entries"
         }
     }
 }
-#endif

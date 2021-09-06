@@ -1,7 +1,6 @@
-#if ONPREM
 /// <summary>
-/// [e-mail]
-/// Modules: 
+/// 
+/// Modules: [e-mail]
 /// </summary>
 table 5079421 "BET FN Report PDF Path Storage"
 {
@@ -90,4 +89,3 @@ table 5079421 "BET FN Report PDF Path Storage"
             Error(InvalidCharactersErr);
     end;
 }
-#endif

@@ -1,7 +1,6 @@
-#if ONPREM
 /// <summary>
-/// [e-mail]
-/// Modules: 
+/// 
+/// Modules: [e-mail]
 /// </summary>
 table 5079422 "BET FN Email Document Entry"
 {
@@ -163,4 +162,3 @@ table 5079422 "BET FN Email Document Entry"
         Error(RenameNotAllowedErr);
     end;
 }
-#endif
