@@ -327,7 +327,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
                     end;
                 }
-                usercontrol("BET ADD ScanField"; "BET ADD ScanField")
+                usercontrol("BET FN ScanField"; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
@@ -335,8 +335,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         Caption_L: Label 'Scanfield';
                     begin
-                        CurrPage."BET ADD ScanField".Caption(Caption_L);
-                        CurrPage."BET ADD ScanField".Create();
+                        CurrPage."BET FN ScanField".Caption(Caption_L);
+                        CurrPage."BET FN ScanField".Create();
                     end;
 
                     trigger OnValidate(Value: Text)

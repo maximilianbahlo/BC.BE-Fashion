@@ -38,7 +38,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -223,8 +223,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -303,7 +303,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -337,10 +337,10 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
@@ -348,9 +348,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     begin
         case true of
             WarehouseReceiptHeader_GT."No." = '':
-                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Wareneingang');
+                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Wareneingang');
             else
-                CurrPage.BETADDScanField.Caption('Scanne/Menge/Barcode');
+                CurrPage.BETFNScanField.Caption('Scanne/Menge/Barcode');
         end;
     end;
 

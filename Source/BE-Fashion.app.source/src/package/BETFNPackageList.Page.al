@@ -198,7 +198,7 @@ page 5232552 "BET FN Package List"
             group(Line)
             {
                 Caption = 'Line';
-                action(ExtDocs)
+                action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';

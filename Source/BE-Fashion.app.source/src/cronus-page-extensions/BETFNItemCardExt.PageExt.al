@@ -306,7 +306,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter(ItemPicture)
         {
-            part(Control5079205; "BET FN Item Picture Part")
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");

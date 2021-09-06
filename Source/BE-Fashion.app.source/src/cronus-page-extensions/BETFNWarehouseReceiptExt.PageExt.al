@@ -369,7 +369,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         }
         addlast(navigation)
         {
-            action(ExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -388,7 +388,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -427,7 +427,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     begin
         IsBinMandatory(rec."Location Code");
         IsSourceAdvice();
-        CurrPage.WhseReceiptLines.Page.SetQSQuantEditable(not IsSourceAdvice_G);
+        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
         SetCreateAdviceAllowed(rec."Location Code");
     end;
 
@@ -435,7 +435,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     begin
         IsBinMandatory(rec."Location Code");
         IsSourceAdvice();
-        CurrPage.WhseReceiptLines.Page.SetQSQuantEditable(not IsSourceAdvice_G);
+        CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
         SetCreateAdviceAllowed(rec."Location Code");
     end;
 

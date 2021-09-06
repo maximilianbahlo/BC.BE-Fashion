@@ -245,7 +245,7 @@ page 5138689 "BET FN Model List"
             group(Model)
             {
                 Caption = 'Model';
-                action(ExtDocsNew)
+                action(BETFNExtDocsNew)
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
@@ -266,7 +266,7 @@ page 5138689 "BET FN Model List"
                         // ...[fashion-documents]
                     end;
                 }
-                action(ExtDocs)
+                action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';

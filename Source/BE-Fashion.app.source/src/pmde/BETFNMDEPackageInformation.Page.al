@@ -32,7 +32,7 @@ page 5407723 "BET FN MDE Package Information"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -181,8 +181,8 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(MDEInformationMgt_GC.GetMDEScanTitle());
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -202,7 +202,7 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -220,10 +220,10 @@ page 5407723 "BET FN MDE Package Information"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 

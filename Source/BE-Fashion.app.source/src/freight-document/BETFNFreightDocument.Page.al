@@ -106,14 +106,14 @@ page 5079332 "BET FN Freight Document"
             group(Scan)
             {
                 Caption = 'Scan';
-                usercontrol(BETADDScanField; "BET ADD ScanField")
+                usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.BETADDScanField.Caption('Scan');
-                        CurrPage.BETADDScanField.Create();
+                        CurrPage.BETFNScanField.Caption('Scan');
+                        CurrPage.BETFNScanField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -130,7 +130,7 @@ page 5079332 "BET FN Freight Document"
 
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field(Cancel; Cancel_G)

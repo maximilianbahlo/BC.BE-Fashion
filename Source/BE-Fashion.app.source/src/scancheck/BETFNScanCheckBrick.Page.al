@@ -33,15 +33,15 @@ page 5407685 "BET FN Scan Check Brick"
                         // end;
                     end;
                 }
-                usercontrol(BETADDScanField; "BET ADD ScanField")
+                usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.BETADDScanField.Caption(BarcodeScanCapLbl);
-                        CurrPage.BETADDScanField.Focus();
-                        CurrPage.BETADDScanField.Create();
+                        CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
+                        CurrPage.BETFNScanField.Focus();
+                        CurrPage.BETFNScanField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -62,7 +62,7 @@ page 5407685 "BET FN Scan Check Brick"
 
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field(Cancel_G; Cancel_G)

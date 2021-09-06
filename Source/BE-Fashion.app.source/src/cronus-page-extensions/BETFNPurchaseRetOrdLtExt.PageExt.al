@@ -8,7 +8,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
     {
         addlast("&Return Order")
         {
-            action(ExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -27,7 +27,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

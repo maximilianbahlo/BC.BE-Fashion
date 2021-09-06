@@ -34,7 +34,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -298,18 +298,18 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     local procedure InitializeScanField()
     begin
         if TempMDEProcess_GTT."Container No." = '' then begin
-            CurrPage.BETADDScanField.Value('');
-            CurrPage.BETADDScanField.Caption(RecordContainerLbl);
-            CurrPage.BETADDScanField.Create();
+            CurrPage.BETFNScanField.Value('');
+            CurrPage.BETFNScanField.Caption(RecordContainerLbl);
+            CurrPage.BETFNScanField.Create();
         end else begin
             if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-                CurrPage.BETADDScanField.Value('');
-                CurrPage.BETADDScanField.Caption(RecordBinLbl);
-                CurrPage.BETADDScanField.Create();
+                CurrPage.BETFNScanField.Value('');
+                CurrPage.BETFNScanField.Caption(RecordBinLbl);
+                CurrPage.BETFNScanField.Create();
             end else begin
-                CurrPage.BETADDScanField.Value('');
-                CurrPage.BETADDScanField.Caption(ScanRecordPickingCarriageLbl);
-                CurrPage.BETADDScanField.Create();
+                CurrPage.BETFNScanField.Value('');
+                CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
+                CurrPage.BETFNScanField.Create();
             end;
         end;
     end;
@@ -363,7 +363,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -389,34 +389,34 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.BETADDScanField.Value('');
-            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Waagennummer');
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Value('');
+            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Waagennummer');
+            CurrPage.BETFNScanField.Enable();
         end else
             if TempMDEProcess_GTT."Container No." = '' then begin
-                CurrPage.BETADDScanField.Value('');
-                CurrPage.BETADDScanField.Caption('Erfasse Behälternr.');
-                CurrPage.BETADDScanField.Enable();
+                CurrPage.BETFNScanField.Value('');
+                CurrPage.BETFNScanField.Caption('Erfasse Behälternr.');
+                CurrPage.BETFNScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Value('');
-                    CurrPage.BETADDScanField.Caption('Erfasse Stellplatz');
-                    CurrPage.BETADDScanField.Enable();
+                    CurrPage.BETFNScanField.Value('');
+                    CurrPage.BETFNScanField.Caption('Erfasse Stellplatz');
+                    CurrPage.BETFNScanField.Enable();
                 end else
                     if TempMDEProcess_GTT.Barcode = '' then begin
-                        CurrPage.BETADDScanField.Value('');
-                        CurrPage.BETADDScanField.Caption('Erfasse Barcode');
-                        CurrPage.BETADDScanField.Enable();
+                        CurrPage.BETFNScanField.Value('');
+                        CurrPage.BETFNScanField.Caption('Erfasse Barcode');
+                        CurrPage.BETFNScanField.Enable();
                     end;
             end;
     end;

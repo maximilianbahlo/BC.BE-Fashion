@@ -271,7 +271,7 @@ page 5232560 "BET FN Posted Advice"
                         AdviceMgt_LC.Navigate(Rec."Posting Date", Rec."No.");
                     end;
                 }
-                action(ExtDocs)
+                action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';

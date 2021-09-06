@@ -79,7 +79,7 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
     {
         addfirst(Processing)
         {
-            action("Show Source Document")
+            action("BET FN Show Source Document")
             {
                 AccessByPermission = TableData "Sales Price Access" = R;
                 ApplicationArea = Basic, Suite;

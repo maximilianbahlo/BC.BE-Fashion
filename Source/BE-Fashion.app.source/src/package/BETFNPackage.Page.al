@@ -244,7 +244,7 @@ page 5232550 "BET FN Package"
                     RunObject = Page "Warehouse Shipment";
                     RunPageLink = "No." = FIELD("Shipment No.");
                 }
-                action(ExtDocs)
+                action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';
