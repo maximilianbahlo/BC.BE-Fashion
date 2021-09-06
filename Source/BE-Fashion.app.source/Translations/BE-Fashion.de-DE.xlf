@@ -19854,7 +19854,6 @@
         <trans-unit id="Table 1115446115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Src Tabs - Property Caption</note>
         </trans-unit>
@@ -19981,7 +19980,6 @@
         <trans-unit id="Table 65077076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document</source>
           <target state="translated">Externes Dokument</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Property Caption</note>
         </trans-unit>
@@ -83498,7 +83496,6 @@
         <trans-unit id="Table 2907375602 - Field 1723782429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create External Document</source>
           <target state="translated">Externes Dokument errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shipping Agt Lbl Setup - Field Create FN Document - Property Caption</note>
         </trans-unit>
@@ -97659,7 +97656,6 @@
         <trans-unit id="Codeunit 611412178 - Method 2555696006 - NamedType 3753453589" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document found. Delete Record and Attachments?</source>
           <target state="translated">Externe Dokumente gefunden. Datensatz und Dokumente wirklich löschen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocuments - NamedType DeleteRecordAndAttachmentsQst</note>
         </trans-unit>
@@ -97672,7 +97668,6 @@
         <trans-unit id="Codeunit 611412178 - Method 2555696006 - NamedType 3455016050" size-unit="char" translate="yes" xml:space="preserve">
           <source>Error while deleting the external document.</source>
           <target state="translated">Fehler beim Löschen des Externen Dokuments.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocuments - NamedType DocumentDeletionErr</note>
         </trans-unit>
@@ -100630,7 +100625,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 109212819 - NamedType 1085875209" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scanned value "%1" is too long.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der gescannte Wert "%1" ist zu lang.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method CheckScanValueFormat - NamedType ScanValueTooLongErr</note>
         </trans-unit>
@@ -100666,7 +100661,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 2645970331 - NamedType 2812843030" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scanned value "%1" is no valid barcode.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der gescannte Wert "%1"ist kein gültiger Barcode.  </target>
           <note from="Developer" annotates="general" priority="2">%1: scanned value</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetScanValueNotValid - NamedType ScanValueNotValidErr</note>
         </trans-unit>
@@ -107444,120 +107439,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Accountant Role Ctr FN - Action User Personalization - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1292859453 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Report,Session,SQL Trace</source>
-          <target state="translated">Neu,Verarbeiten,Bericht,Session,SQL-Ablaufverfolgung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Property PromotedActionCategories</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Active Sessions</source>
-          <target state="translated">Aktive Sessions</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 1212258331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Client Type.</source>
-          <target state="translated">Gibt 'Clientart' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Client Type - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 1212258331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Client Type</source>
-          <target state="translated">Clientart</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Client Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3725197100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the SQL Tracing.</source>
-          <target state="translated">Gibt 'SQL-Ablaufverfolgung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control IsSQLTracing - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3725197100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>SQL Tracing</source>
-          <target state="translated">SQL-Ablaufverfolgung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control IsSQLTracing - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3195452294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Login Date.</source>
-          <target state="translated">Gibt 'Anmeldedatum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Login Datetime - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3195452294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Login Date</source>
-          <target state="translated">Anmeldedatum</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Login Datetime - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3935890327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Server Computer Name.</source>
-          <target state="translated">Gibt 'Servercomputername' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Server Computer Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 3935890327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Server Computer Name</source>
-          <target state="translated">Servercomputername</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Server Computer Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 1960287909 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Server Instance Name.</source>
-          <target state="translated">Gibt 'Serverinstanzname' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Server Instance Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 1960287909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Server Instance Name</source>
-          <target state="translated">Serverinstanzname</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control Server Instance Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 591262642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Session ID.</source>
-          <target state="translated">Gibt 'Session-ID' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control SessionIdText - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 591262642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Session ID</source>
-          <target state="translated">Session-ID</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control SessionIdText - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the User ID.</source>
-          <target state="translated">Gibt 'Benutzer ID' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control User ID - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Control 2708250016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>User ID</source>
-          <target state="translated">Benutzer ID</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Control User ID - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Action 4201581576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Kill Session</source>
-          <target state="translated">Session schließen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Action Kill Session - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Action 4201581576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Kill Session</source>
-          <target state="translated">Session schließen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Action Kill Session - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1292859453 - Action 4201581576 - Method 1377591017 - NamedType 2079741606" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to kill the Session? (%1, %2)</source>
-          <target state="translated">Wollen Sie folgende Session schließen?(%1, %2)</target>
-          <note from="Developer" annotates="general" priority="2">%1, %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Active Session List - Action Kill Session - Method OnAction - NamedType KillSessionQst</note>
-        </trans-unit>
         <trans-unit id="Page 2443039809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Admeas. Column Template Line</source>
           <target state="translated">Maßtabelle Spaltenüberschriftenzeile</target>
@@ -108482,23 +108363,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Control Description - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1637699631 - Action 1602096457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Admeasurement scale column</source>
-          <target state="translated">&amp;Maßtabellen Spalte</target>
+        <trans-unit id="Page 1637699631 - Action 453526569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Admeasurement scale Column</source>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale column - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale Column - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1637699631 - Action 1364191116 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Column</source>
-          <target state="translated">&amp;Spalten</target>
+        <trans-unit id="Page 1637699631 - Action 453526569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Admeasurement scale Column</source>
+          <target state="translated">Maßtabellen Spalte</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Column - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1637699631 - Action 1364191116 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Column</source>
-          <target state="translated">&amp;Spalten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Column - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale Column - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1946049673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Admeas. Prod. Recording</source>
@@ -112475,7 +112350,6 @@
         <trans-unit id="Page 3995603886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
           <target state="translated">Externe Dokumente Anhangsarten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Attachment Type - Property Caption</note>
         </trans-unit>
@@ -122244,7 +122118,6 @@
         <trans-unit id="Page 2224008241 - Method 2917400936 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents: %1</source>
           <target state="translated">Externe Dokumente: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours Assgd Pic Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -122263,14 +122136,12 @@
         <trans-unit id="Page 2224008241 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents for this assigned colour, e.g. set a new default picture.</source>
           <target state="translated">Bearbeiten Sie die Externen Dokumente für diese zugeordnete Farbe, z. B. ein neues Vorgabebild.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours Assgd Pic Part - Action EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2224008241 - Action 2081394104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents</source>
           <target state="translated">Externe Dokumente editieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours Assgd Pic Part - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -137055,14 +136926,12 @@
         <trans-unit id="Page 3675503994 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document</source>
           <target state="translated">Externes Dokument</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3675503994 - Method 2634016969 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents: %1</source>
           <target state="translated">Externe Dokumente: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 : number of external documents.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Method GetNoOfDocumentsText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -137075,12 +136944,11 @@
         <trans-unit id="Page 3675503994 - Control 1138001662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of assigned external documents.</source>
           <target state="translated">Gibt die Anzahl der zugewiesenen Bilder an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Control NoOfPicturesText - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3675503994 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>External Documents.</source>
+          <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
@@ -137089,7 +136957,6 @@
         <trans-unit id="Page 3675503994 - Action 2081394104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -137108,7 +136975,6 @@
         <trans-unit id="Page 1115446115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Src Tabs - Property Caption</note>
         </trans-unit>
@@ -137121,14 +136987,12 @@
         <trans-unit id="Page 1115446115 - Control 297530362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the colour code is visible in the external document list.</source>
           <target state="translated">Gibt an ob der Farbcode in den Externen Dokumenten angezeigt wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Src Tabs - Control Show Colour Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1115446115 - Control 2588251669 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the output sequence is visible in the external document list.</source>
           <target state="translated">Gibt an ob die Ausgabereihenfolge in den Externen Dokumenten angezeigt wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Src Tabs - Control Show Output Sequence - Property ToolTip</note>
         </trans-unit>
@@ -137147,7 +137011,6 @@
         <trans-unit id="Page 1115446115 - Control 76420432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the table id where external documents should be attached.</source>
           <target state="translated">Gibt die Tabellen-ID an welcher die Externen Dokumente zugeordnet werden sollen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Src Tabs - Control Source Table No. - Property ToolTip</note>
         </trans-unit>
@@ -137196,7 +137059,6 @@
         <trans-unit id="Page 1911337900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Assigned Attachment Types</source>
           <target state="translated">Externes Dokument Zugeordnete Anhangstypen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Property Caption</note>
         </trans-unit>
@@ -137263,7 +137125,6 @@
         <trans-unit id="Page 1911337900 - Control 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source table id where the external documents are assigned to.</source>
           <target state="translated">Gibt die Herkunftstabellen-ID an welcher die Herkunftstabelle zugeordnet ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Source Table - Property ToolTip</note>
         </trans-unit>
@@ -137288,28 +137149,24 @@
         <trans-unit id="Page 1932313237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Control 113792163 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type for the external document.</source>
           <target state="translated">Gibt den Dateianhangstyp für das Externe Dokument an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Attachment Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Control 1049673521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type description for the external document.</source>
           <target state="translated">Gibt die Dateianhangstypbeschreibung für das Externe Dokument an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Attachment Type Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Control 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the colour code where the external document is assigned to, e.g. a picture in a specific colour.</source>
           <target state="translated">Gibt den Farbcode an, der dem Externen Dokument zugeordnet ist, z.B. das Bild einer bestimmten Farbe.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Colour Code - Property ToolTip</note>
         </trans-unit>
@@ -137322,14 +137179,12 @@
         <trans-unit id="Page 1932313237 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the description of this external document.</source>
           <target state="translated">Gibt die Beschreibung des Externen Dokuments an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Control 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the entry no. of the external document.</source>
           <target state="translated">Gibt die Lfd. Nr. des Externen Dokuments an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Entry No. - Property ToolTip</note>
         </trans-unit>
@@ -137354,7 +137209,6 @@
         <trans-unit id="Page 1932313237 - Control 865398282 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if external document can be edited.</source>
           <target state="translated">Gibt an ob ein Externes Dokument editiert werden kann.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Read Only - Property ToolTip</note>
         </trans-unit>
@@ -137373,7 +137227,6 @@
         <trans-unit id="Page 1932313237 - Control 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source table of the external document.</source>
           <target state="translated">Gibt die Herkunftstabelle des Externen Dokuments an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Source Table - Property ToolTip</note>
         </trans-unit>
@@ -137422,7 +137275,6 @@
         <trans-unit id="Page 1932313237 - Action 2477294019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete external document.</source>
           <target state="translated">Externes Dokument löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Delete - Property ToolTip</note>
         </trans-unit>
@@ -137447,7 +137299,6 @@
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create new external document that is stored external (URL).</source>
           <target state="translated">Neues Externes Dokument erstellen, welches extern gespeichert ist (URL).</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property ToolTip</note>
         </trans-unit>
@@ -137490,7 +137341,6 @@
         <trans-unit id="Page 1932313237 - Action 4142070087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upload file and store as embedded external document.</source>
           <target state="translated">Datei importieren und als eingebettetes Externes Dokument speichern.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File - Property ToolTip</note>
         </trans-unit>
@@ -137509,7 +137359,6 @@
         <trans-unit id="Page 753667950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents Pictures</source>
           <target state="translated">Externe Dokumente Bilder</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Property Caption</note>
         </trans-unit>
@@ -137582,14 +137431,12 @@
         <trans-unit id="Page 753667950 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents for this item, e.g. set a new default picture.</source>
           <target state="translated">Externe Dokumente editieren und z.B. ein neues Vorgabebild wählen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Action EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 753667950 - Action 2081394104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents</source>
           <target state="translated">Externe Dokumente editieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -137614,42 +137461,36 @@
         <trans-unit id="Page 2101958712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents Setup</source>
           <target state="translated">Externe Dokumente Einrichtung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Control 1799120660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Control FNDocSourceTables - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 3361421147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
           <target state="translated">Externe Dokumente Anhangsarten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Attachment Types - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 3361421147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
           <target state="translated">Externe Dokumente Anhangsarten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Attachment Types - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 2250987181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Source Tables - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Action 2250987181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Fashion Document Source Tables - Property Caption</note>
         </trans-unit>
@@ -139924,28 +139765,24 @@
         <trans-unit id="Page 4178348180 - Action 3361421147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
           <target state="translated">Externe Dokumente Anhangsarten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Attachment Types - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 3361421147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Attachment Types</source>
           <target state="translated">Externe Dokumente Anhangsarten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Attachment Types - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2250987181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Source Tables - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2250987181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Source Tables</source>
           <target state="translated">Externe Dokumente Herkunftstabellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Document Source Tables - Property Caption</note>
         </trans-unit>
@@ -140647,7 +140484,7 @@
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 586431853 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Management of Receipt Differences.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lieferdifferenzen ermitteln</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Receipt Difference - Property ToolTip</note>
         </trans-unit>
@@ -143414,7 +143251,6 @@
         <trans-unit id="Page 3013698149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Assigned Attachment Types</source>
           <target state="translated">Externes Dokument Zugeordnete Anhangstypen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Property Caption</note>
         </trans-unit>
@@ -143481,7 +143317,6 @@
         <trans-unit id="Page 3013698149 - Control 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source table id where the external documents are assigned to.</source>
           <target state="translated">Gibt die Herkunftstabellen-ID an welcher die Herkunftstabelle zugeordnet ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Source Table - Property ToolTip</note>
         </trans-unit>
@@ -174394,7 +174229,6 @@
         <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents: %1</source>
           <target state="translated">Externe Dokumente: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -174413,14 +174247,12 @@
         <trans-unit id="Page 2032218999 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents for this item, e.g. set a new default picture.</source>
           <target state="translated">Externe Dokumente editieren und z.B. ein neues Vorgabebild wählen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2032218999 - Action 2081394104 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Edit External Documents</source>
           <target state="translated">Externe Dokumente editieren</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Action EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -184332,7 +184164,7 @@
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3891454143 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the scanfield for the MDE.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das Scanfeld für das MDE an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control Location - Property ToolTip</note>
         </trans-unit>
@@ -226914,7 +226746,7 @@
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 586431853 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Management of Receipt Differences.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lieferdifferenzen ermitteln</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Receipt Difference - Property ToolTip</note>
         </trans-unit>
@@ -245491,7 +245323,6 @@
         <trans-unit id="Page 4112112404 - Control 1723782429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if External Document will be created.</source>
           <target state="translated">Gibt an, ob Externes Dokument erstellt wird.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shpg Agt Lbl Setup - Control Create FN Document - Property ToolTip</note>
         </trans-unit>
@@ -280571,6 +280402,84 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Comment Sheet - Control BET FN Picking Document - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Action 4201581576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Kill Session</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Action 4201581576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Kill Session</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Action 4201581576 - Method 1377591017 - NamedType 2079741606" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 221291391">
+          <source>Would you like to kill the Session? (%1, %2)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Method OnAction - NamedType KillSessionQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3725197100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Specifies the SQL Tracing.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control IsSQLTracing - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3725197100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>SQL Tracing</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control IsSQLTracing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3195452294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Specifies the Login Date.</source>
+          <target state="translated">Gibt 'Anmeldedatum' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Login Datetime - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3195452294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Login Date</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Login Datetime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3935890327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Specifies the Server Computer Name.</source>
+          <target state="translated">Gibt 'Servercomputername' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Computer Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 3935890327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Server Computer Name</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Computer Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 1960287909 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Specifies the Server Instance Name.</source>
+          <target state="translated">Gibt 'Serverinstanzname' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Instance Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 1960287909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Server Instance Name</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Instance Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 591262642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Specifies the Session ID.</source>
+          <target state="translated">Gibt 'Session-ID' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control SessionIdText - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 221291391 - Control 591262642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
+          <source>Session ID</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control SessionIdText - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 4278772634 - Action 1079422880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3542408424">
           <source>&amp;External Documents</source>
           <target state="translated">&amp;Externe Dokumente</target>
@@ -280616,7 +280525,6 @@
         <trans-unit id="PageExtension 2025433350 - Control 2026399266 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the external documents will be copied.</source>
           <target state="translated">Gibt an ob die Externen Dokumente kopiert werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Fashion Documents - Property ToolTip</note>
         </trans-unit>
@@ -281781,14 +281689,12 @@
         <trans-unit id="PageExtension 3899317133 - Action 1587933337 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Edit External Documents for this item, e.g. set a new default picture.</source>
           <target state="translated">Externe Dokumente editieren und z.B. ein neues Vorgabebild wählen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 1587933337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN EditFashionDocuments - Property Caption</note>
         </trans-unit>
@@ -287990,6 +287896,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Expected Receipt Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Control 967157389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Specifies the Lead Time Calculation.</source>
+          <target state="translated">Gibt 'Lieferzeit' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Lead Time Calculation - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Control 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Specifies the "Shipment Date Ex Work".</source>
           <target state="translated">Gibt das "Warenausgangsdatum ab Werk" an.</target>
@@ -292475,7 +292387,6 @@
         <trans-unit id="PageExtension 2477125264 - Control 583844149 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 337631938">
           <source>Specifies if External Documents are hidden.</source>
           <target state="translated">Gibt an, ob Externe Dokumente versteckt sind.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN User Setup Ext - Control BET FN Hide Fashion Documents - Property ToolTip</note>
         </trans-unit>
@@ -295806,7 +295717,6 @@
         <trans-unit id="TableExtension 1113861694 - Field 2026399266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1654136332">
           <source>External documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Copy Item Buffer Ext - Field BET FN Copy Fashion Documents - Property Caption</note>
         </trans-unit>
@@ -312997,7 +312907,6 @@
         <trans-unit id="TableExtension 2477125264 - Field 583844149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Hide External Documents</source>
           <target state="translated">Externe Dokumente nicht anzeigen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN User Setup Ext - Field BET FN Hide Fashion Documents - Property Caption</note>
         </trans-unit>
@@ -315260,7 +315169,6 @@
         <trans-unit id="Enum 1889470687 - EnumValue 286947900 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN DragDrop Area - EnumValue Fashion Documents - Property Caption</note>
         </trans-unit>
