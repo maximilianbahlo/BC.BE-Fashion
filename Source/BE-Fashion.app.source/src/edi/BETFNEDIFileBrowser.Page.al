@@ -82,6 +82,7 @@ page 5079441 "BET FN EDI File Browser"
             group("F&unctions")
             {
                 Caption = 'F&unctions';
+#if ONPREM
                 action("Read from &EDI Import Path")
                 {
                     ApplicationArea = All;
@@ -100,6 +101,7 @@ page 5079441 "BET FN EDI File Browser"
                         BETFNEDIMgt.UpdateFileBrowser(Rec);
                     end;
                 }
+#endif
                 action("Import files")
                 {
                     ApplicationArea = All;
@@ -115,7 +117,9 @@ page 5079441 "BET FN EDI File Browser"
                     begin
                         CurrPage.SetSelectionFilter(Rec);
                         BETFNEDIMgt.InitFileImportFromBrowser(Rec);
+#if ONPREM
                         BETFNEDIMgt.UpdateFileBrowser(Rec);
+#endif
                         Rec.Reset();
                     end;
                 }
@@ -127,7 +131,9 @@ page 5079441 "BET FN EDI File Browser"
     var
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
+#if ONPREM
         BETFNEDIMgt.UpdateFileBrowser(Rec);
+#endif
         CurrPage.DragDrop.Page.SetRecord(Rec);
     end;
 

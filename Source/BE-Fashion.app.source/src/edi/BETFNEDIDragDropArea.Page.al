@@ -56,7 +56,9 @@ page 5079471 "BET FN EDI DragDrop Area"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
         TempBETFNEDIFileBrowser2.Reset();
+#if ONPREM
         BETFNEDIMgt.UpdateFileBrowser(TempBETFNEDIFileBrowser2);
+#endif
         CurrPage.Update(false);
     end;
 

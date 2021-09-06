@@ -40,6 +40,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         FileNotFoundErr: Label 'Could not find file';
         DownloadFailedErr: Label 'Could not download file';
 
+#if ONPREM
     procedure UpdateFileBrowser(var EDIFileBrowser_PT: Record "BET FN EDI File Browser")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -82,6 +83,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             until NameValueBuffer.Next() = 0;
         end;
     end;
+#endif
 
     procedure InitFileImportFromBrowser(var EDIFileBrowser_PT: Record "BET FN EDI File Browser")
     var

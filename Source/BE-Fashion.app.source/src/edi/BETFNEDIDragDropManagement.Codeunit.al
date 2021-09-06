@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// Handles the EDI file transfer.
 /// 
@@ -36,3 +37,4 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         FileManagement.BLOBExportToServerFile(TempBlob, ImportPath);
     end;
 }
+#endif
