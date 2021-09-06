@@ -50,19 +50,15 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
     {
         area(navigation)
         {
-            group("&Admeasurement scale column")
+            action("&Admeasurement scale Column")
             {
-                Caption = '&Admeasurement scale column';
-                action("&Column")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Column';
-                    Tooltip = '&Column';
-                    Image = Column;
-                    RunObject = Page "BET FN Admeas Col Tmplt Ln";
-                    RunPageLink = "Admeas. Template Column Header" = FIELD(Code);
-                    RunPageView = SORTING("Admeas. Template Column Header", Caption);
-                }
+                ApplicationArea = All;
+                Caption = '&Admeasurement scale Column';
+                Tooltip = 'Specifies the Admeasurement scale Column';
+                Image = Column;
+                RunObject = Page "BET FN Admeas Col Tmplt Ln";
+                RunPageLink = "Admeas. Template Column Header" = FIELD(Code);
+                RunPageView = SORTING("Admeas. Template Column Header", Caption);
             }
         }
     }
