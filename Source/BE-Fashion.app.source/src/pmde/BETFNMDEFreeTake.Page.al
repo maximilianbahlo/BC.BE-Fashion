@@ -36,7 +36,7 @@ page 5407677 "BET FN MDE Free Take"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -188,8 +188,8 @@ page 5407677 "BET FN MDE Free Take"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -244,7 +244,7 @@ page 5407677 "BET FN MDE Free Take"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -273,22 +273,22 @@ page 5407677 "BET FN MDE Free Take"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
+            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
         end else
             if TempMDEProcess_GTT."Bin Code" = '' then begin
-                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
+                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
             end else begin
-                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Barcode (oder Quell-Stellplatz)');
+                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Barcode (oder Quell-Stellplatz)');
             end;
     end;
 

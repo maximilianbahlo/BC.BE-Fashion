@@ -39,7 +39,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -363,18 +363,18 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if FromExternal_G then begin
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.BETADDScanField.Caption(RegisterPackageLbl);
+                CurrPage.BETFNScanField.Caption(RegisterPackageLbl);
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Caption(RecordBinLbl);
+                    CurrPage.BETFNScanField.Caption(RecordBinLbl);
                 end else begin
-                    CurrPage.BETADDScanField.Caption(RecordBarcodeLbl);
+                    CurrPage.BETFNScanField.Caption(RecordBarcodeLbl);
                 end;
             end;
         end else begin
-            CurrPage.BETADDScanField.Caption(ScanRecordPickLbl);
+            CurrPage.BETFNScanField.Caption(ScanRecordPickLbl);
         end;
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -467,7 +467,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -498,10 +498,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
@@ -517,23 +517,23 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure UpdatePutBoxID()
     begin
         if TempMDEProcess_GTT."Source Document No." = '' then begin
-            CurrPage.BETADDScanField.Value('');
-            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Kommissionierung');
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Value('');
+            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Kommissionierung');
+            CurrPage.BETFNScanField.Enable();
         end else
             if TempMDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.BETADDScanField.Value('');
-                CurrPage.BETADDScanField.Caption('Registriere Paket');
-                CurrPage.BETADDScanField.Enable();
+                CurrPage.BETFNScanField.Value('');
+                CurrPage.BETFNScanField.Caption('Registriere Paket');
+                CurrPage.BETFNScanField.Enable();
             end else begin
                 if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETADDScanField.Value('');
-                    CurrPage.BETADDScanField.Caption('Erfasse Stellplatz');
-                    CurrPage.BETADDScanField.Enable();
+                    CurrPage.BETFNScanField.Value('');
+                    CurrPage.BETFNScanField.Caption('Erfasse Stellplatz');
+                    CurrPage.BETFNScanField.Enable();
                 end else begin
-                    CurrPage.BETADDScanField.Value('');
-                    CurrPage.BETADDScanField.Caption('Erfasse Barcode');
-                    CurrPage.BETADDScanField.Enable();
+                    CurrPage.BETFNScanField.Value('');
+                    CurrPage.BETFNScanField.Caption('Erfasse Barcode');
+                    CurrPage.BETFNScanField.Enable();
                 end;
             end;
     end;
@@ -643,7 +643,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         // if not Evaluate(DecimalBuffer_L,Value_P) then
         //  Error(Text002_G);
         // MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        // CurrPage.BETADDScanField.Focus();
+        // CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ScanWhseDocument(Value_P: Text; var HasError_P: Boolean)

@@ -70,14 +70,14 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             group("BET FN Item")
             {
                 Caption = 'Item';
-                usercontrol(BETADDScanField; "BET ADD ScanField")
+                usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.BETADDScanField.Caption('Scan');
-                        CurrPage.BETADDScanField.Create();
+                        CurrPage.BETFNScanField.Caption('Scan');
+                        CurrPage.BETFNScanField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -111,7 +111,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         Cancel_G := false;
                         CurrPage.Update(false);
                         CurrPage.TransferLines.Page.BETFNFindLastRecord();
-                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

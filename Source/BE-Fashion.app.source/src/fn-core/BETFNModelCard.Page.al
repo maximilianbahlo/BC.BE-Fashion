@@ -516,7 +516,7 @@ page 5138671 "BET FN Model Card"
             group("&Model")
             {
                 Caption = '&Model';
-                action(ExtDocsNew)
+                action(BETFNExtDocsNew)
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';
@@ -535,7 +535,7 @@ page 5138671 "BET FN Model Card"
                         BETFNFashionDocumentMgt.EditDocuments(RecRef);
                     end;
                 }
-                action(ExtDocs)
+                action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
                     Caption = '&External Documents';

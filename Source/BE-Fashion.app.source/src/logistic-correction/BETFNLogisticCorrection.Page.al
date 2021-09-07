@@ -94,14 +94,14 @@ page 5407658 "BET FN Logistic Correction"
             group(Item)
             {
                 Caption = 'Item';
-                usercontrol(BETADDScanField; "BET ADD ScanField")
+                usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.BETADDScanField.Caption('Scannen');
-                        CurrPage.BETADDScanField.Create();
+                        CurrPage.BETFNScanField.Caption('Scannen');
+                        CurrPage.BETFNScanField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -135,7 +135,7 @@ page 5407658 "BET FN Logistic Correction"
                                                                         QtyScannedLastSKU_G,
                                                                         QtyTotalScanned_G);
                         Cancel_G := false;
-                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field(Cancel; Cancel_G)

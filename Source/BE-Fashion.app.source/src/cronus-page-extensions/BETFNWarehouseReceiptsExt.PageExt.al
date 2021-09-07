@@ -152,7 +152,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
     {
         addlast(navigation)
         {
-            action(ExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -169,7 +169,7 @@ pageextension 5079234 "BET FN Warehouse Receipts Ext" extends "Warehouse Receipt
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

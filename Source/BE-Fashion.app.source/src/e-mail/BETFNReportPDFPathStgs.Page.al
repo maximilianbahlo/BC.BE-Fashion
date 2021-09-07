@@ -1,7 +1,6 @@
-#if ONPREM
 /// <summary>
-/// [e-mail]
-/// Modules: 
+/// 
+/// Modules: [e-mail]
 /// </summary>
 page 5232565 "BET FN Report PDF Path Stgs"
 {
@@ -45,4 +44,3 @@ page 5232565 "BET FN Report PDF Path Stgs"
     {
     }
 }
-#endif

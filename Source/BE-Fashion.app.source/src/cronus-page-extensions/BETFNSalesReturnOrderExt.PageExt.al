@@ -61,14 +61,14 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             group("BET FN Item")
             {
                 Caption = 'Item';
-                usercontrol(BETADDScanField; "BET ADD Scanfield")
+                usercontrol(BETFNScanField; "BET ADD Scanfield")
                 {
                     ApplicationArea = All;
 
                     trigger OnReady()
                     begin
-                        CurrPage.BETADDScanField.Caption('Scannfeld');
-                        CurrPage.BETADDScanField.Create();
+                        CurrPage.BETFNScanField.Caption('Scannfeld');
+                        CurrPage.BETFNScanField.Create();
                     end;
 
                     trigger OnValidate(Value: Text)
@@ -101,7 +101,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
                         CurrPage.Update(false);
                         CurrPage.SalesLines.Page.BETFNFindLastRecord();
-                        CurrPage.BETADDScanField.Focus();
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -280,7 +280,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addlast("&Return Order")
         {
-            action(ExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -299,7 +299,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

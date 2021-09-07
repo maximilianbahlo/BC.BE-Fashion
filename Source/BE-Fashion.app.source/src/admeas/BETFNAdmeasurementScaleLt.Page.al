@@ -79,7 +79,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
     {
         area(processing)
         {
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';

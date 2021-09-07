@@ -215,7 +215,7 @@ page 5407665 "BET FN Sanction Card"
                 RunPageLink = "BET FN Source Type" = CONST(5407665),
                               "BET FN Source No" = FIELD("No.");
             }
-            action(ExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -232,7 +232,7 @@ page 5407665 "BET FN Sanction Card"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(ExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

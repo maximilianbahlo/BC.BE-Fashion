@@ -36,7 +36,7 @@ page 5407678 "BET FN MDE Free Put Away"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -203,8 +203,8 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -259,7 +259,7 @@ page 5407678 "BET FN MDE Free Put Away"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -288,22 +288,22 @@ page 5407678 "BET FN MDE Free Put Away"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
     local procedure UpdatePutBox()
     begin
         if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.BETADDScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
+            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
         end else
             if TempMDEProcess_GTT.Barcode = '' then begin
-                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Barcode');
+                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Barcode');
             end else begin
-                CurrPage.BETADDScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
+                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
             end;
     end;
 

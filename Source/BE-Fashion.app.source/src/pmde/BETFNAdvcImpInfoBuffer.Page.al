@@ -288,6 +288,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 Caption = 'F&unctions';
                 action("Create Whs. Receipt")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Whse. Receipt';
                     Image = CreateWhseLoc;
                     Promoted = true;
@@ -339,6 +340,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
         {
             action("Open Document")
             {
+                ApplicationArea = All;
                 Caption = 'Open Document';
                 Image = View;
                 Promoted = true;

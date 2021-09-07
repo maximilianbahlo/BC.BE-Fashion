@@ -34,7 +34,7 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETADDScanField; "BET ADD ScanField")
+            usercontrol(BETFNScanField; "BET ADD ScanField")
             {
                 ApplicationArea = All;
 
@@ -214,8 +214,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(ScanLocationLbl);
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Create();
     end;
 
     /// <summary>
@@ -263,7 +263,7 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure ClearPutBox()
     begin
-        CurrPage.BETADDScanField.Value('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     /// <summary>
@@ -292,10 +292,10 @@ page 5407676 "BET FN MDE Put Away"
     begin
         if Activate then begin
             DeactivateScan := not Activate;
-            CurrPage.BETADDScanField.Enable();
+            CurrPage.BETFNScanField.Enable();
         end else begin
             DeactivateScan := Activate;
-            CurrPage.BETADDScanField.Disable();
+            CurrPage.BETFNScanField.Disable();
         end;
     end;
 
@@ -304,7 +304,7 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure UpdatePutBox()
     begin
-        CurrPage.BETADDScanField.Caption(MDEPutAwayMgt_GC.GetPutBoxCaption(TempMDEProcess_GTT));
+        CurrPage.BETFNScanField.Caption(MDEPutAwayMgt_GC.GetPutBoxCaption(TempMDEProcess_GTT));
         CurrPage.BETADDToggleSwitch.State(TempMDEProcess_GTT."Is Cancel");
     end;
 

@@ -27,7 +27,7 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
     {
         addfirst(Processing)
         {
-            action("Show Source Document")
+            action("BET FN Show Source Document")
             {
                 AccessByPermission = TableData "Sales Price Access" = R;
                 ApplicationArea = Basic, Suite;

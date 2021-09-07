@@ -1,6 +1,6 @@
 /// <summary>
-/// [brand]
-/// Modules: 
+/// 
+/// Modules: [brand]
 /// </summary>
 page 5079226 "BET FN Brands List"
 {
@@ -69,6 +69,7 @@ page 5079226 "BET FN Brands List"
     {
         area(processing)
         {
+#if ONPREM
             action("Upload Picture")
             {
                 ApplicationArea = All;
@@ -79,12 +80,14 @@ page 5079226 "BET FN Brands List"
 
                 trigger OnAction()
                 var
-                    BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+                    BETFNBrandManagement: Codeunit "BET FN Brand Management";
                 begin
-                    BETFNTenantMediaMgt.UploadBrandPicture(Rec);
+                    BETFNBrandManagement.UploadBrandPicture(Rec);
                     CurrPage.Update();
                 end;
             }
+#endif
+#if ONPREM
             action("Download Picture")
             {
                 ApplicationArea = All;
@@ -93,11 +96,12 @@ page 5079226 "BET FN Brands List"
                 ToolTip = 'Download Picture';
                 trigger OnAction()
                 var
-                    BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+                    BETFNBrandManagement: Codeunit "BET FN Brand Management";
                 begin
-                    BETFNTenantMediaMgt.DownloadBrandPictures(Rec);
+                    BETFNBrandManagement.DownloadBrandPictures(Rec);
                 end;
             }
+#endif
         }
         area(navigation)
         {
