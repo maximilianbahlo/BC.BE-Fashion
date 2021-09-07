@@ -45887,7 +45887,7 @@
         </trans-unit>
         <trans-unit id="Table 1070760040 - Field 452831436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan State</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scan Status</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Process - Field Scan State - Property Caption</note>
         </trans-unit>
@@ -100631,19 +100631,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 2972644579 - NamedType 3320579999" size-unit="char" translate="yes" xml:space="preserve">
           <source>No item variant found for scanned barcode "%1".</source>
-          <target state="needs-translation"/>
+          <target state="translated">Keine Artikelvariante für den gescannten Barcode "%1" gefunden. </target>
           <note from="Developer" annotates="general" priority="2">%1: scanned barcode</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetNoVariantForEANError - NamedType NoVariantFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 3167906690 - NamedType 707349567" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please scan a bin code first</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bitte zuerst einen Lagerplatz scannen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetScanBinFirst - NamedType ScanBinFirstErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 3949179470 - NamedType 1216040140" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Bin</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scan den Lagerplatzcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetScanBinLabel - NamedType ScanBinLbl</note>
         </trans-unit>
@@ -100655,7 +100655,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 240922111 - NamedType 2867544753" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan EAN</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scan den EAN-Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetScanEANLabel - NamedType ScanEANLbl</note>
         </trans-unit>
@@ -101225,7 +101225,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3853409242 - Method 395562653 - NamedType 3208978843" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan or select a location first</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanne oder wähle einen Lagerplatz zuerst aus. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Put Away Mgt - Method ScanEANAndBin - NamedType SelectALocationErr</note>
         </trans-unit>
@@ -108365,7 +108365,7 @@
         </trans-unit>
         <trans-unit id="Page 1637699631 - Action 453526569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Admeasurement scale Column</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Maßtabellenspalte.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale Column - Property ToolTip</note>
         </trans-unit>
@@ -136950,7 +136950,6 @@
         <trans-unit id="Page 3675503994 - Action 2081394104 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents</source>
           <target state="translated">Externe Dokumente</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Action EditFashionDocuments - Property ToolTip</note>
         </trans-unit>
@@ -143256,7 +143255,7 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 113792163 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type that is assigned to the source table.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Dateianhangstyp an, welcher der Herkunftstabelle zugeordnet ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Attachment Type - Property ToolTip</note>
         </trans-unit>
@@ -143310,7 +143309,7 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 1883857046 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the use for factbox scrolling is set by default for this attachment type.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob Factbox-Blättern standardmäßig gesetzt wird für diesen Dateianhangstyp.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Set Use for Factbox Scrolling - Property ToolTip</note>
         </trans-unit>
@@ -181284,7 +181283,7 @@
         </trans-unit>
         <trans-unit id="Page 475631676 - Control 2814799924 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current bin code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gib 'aktuellen Lagerplatzcode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Bin Contents - Control Bin Code - Property ToolTip</note>
         </trans-unit>
@@ -279684,19 +279683,19 @@
         </trans-unit>
         <trans-unit id="PageExtension 292824936 - Control 1252926728 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3967890522">
           <source>Specifies the Component Colour.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Komponenten Farbe' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly BOM Ext - Control BET FN Component Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 292824936 - Control 1769180003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3967890522">
           <source>Specifies the Component Size.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Komponenten Größe' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly BOM Ext - Control BET FN Component Size - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 292824936 - Control 243974124 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3967890522">
           <source>Specifies the Component Size Run.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Größengang des Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly BOM Ext - Control BET FN Component Size Run - Property ToolTip</note>
         </trans-unit>
@@ -280404,31 +280403,31 @@
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Action 4201581576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Kill Session</source>
-          <target state="needs-translation"/>
+          <target state="translated">Session schließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Action 4201581576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Kill Session</source>
-          <target state="needs-translation"/>
+          <target state="translated">Session schließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Action 4201581576 - Method 1377591017 - NamedType 2079741606" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 221291391">
           <source>Would you like to kill the Session? (%1, %2)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wollen Sie die Session schließen?(%1, %2)</target>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Action Kill Session - Method OnAction - NamedType KillSessionQst</note>
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 3725197100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Specifies the SQL Tracing.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'SQL-Ablaufverfolgung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control IsSQLTracing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 3725197100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>SQL Tracing</source>
-          <target state="needs-translation"/>
+          <target state="translated">SQL-Ablaufverfolgung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control IsSQLTracing - Property Caption</note>
         </trans-unit>
@@ -280440,7 +280439,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 3195452294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Login Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Anmeldedatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Login Datetime - Property Caption</note>
         </trans-unit>
@@ -280452,7 +280451,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 3935890327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Server Computer Name</source>
-          <target state="needs-translation"/>
+          <target state="translated">Servercomputername</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Computer Name - Property Caption</note>
         </trans-unit>
@@ -280464,7 +280463,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 1960287909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Server Instance Name</source>
-          <target state="needs-translation"/>
+          <target state="translated">Serverinstanzname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control Server Instance Name - Property Caption</note>
         </trans-unit>
@@ -280476,7 +280475,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 221291391 - Control 591262642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3771526505">
           <source>Session ID</source>
-          <target state="needs-translation"/>
+          <target state="translated">Session-ID</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Concurrent Ssn List Ext - Control SessionIdText - Property Caption</note>
         </trans-unit>
@@ -280530,31 +280529,31 @@
         </trans-unit>
         <trans-unit id="PageExtension 2025433350 - Control 1698193242 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the model properties will be copied.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gib an, ob die Modell Eigenschaften kopiert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Model Property - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2025433350 - Control 3617649442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the washing labels will be copied.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Waschetiketten kopiert werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Washing Labels - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2025433350 - Control 2445709447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the colour matrix will be copied.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gib an, ob die Farbmatrix kopiert wird. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Colour Matrix - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2025433350 - Control 686956713 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the colour positions will be copied.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gib an, ob die Farbpositionen kopiert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Colour Position - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2025433350 - Control 1230647612 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3872257548">
           <source>Specifies if the process chain will be copied.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gib an, ob die Prozesskette kopiert werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Copy Item Ext - Control BET FN Copy Process Chain - Property ToolTip</note>
         </trans-unit>
@@ -315294,7 +315293,7 @@
         </trans-unit>
         <trans-unit id="Enum 3131609456 - EnumValue 146219450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="translated">Reihenfolge </target>
+          <target state="translated">Bestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Model Procedure Doc Typ - EnumValue Order - Property Caption</note>
         </trans-unit>
