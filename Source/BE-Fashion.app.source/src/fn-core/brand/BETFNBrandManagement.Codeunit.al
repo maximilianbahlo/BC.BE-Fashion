@@ -3,7 +3,7 @@
 /// 
 /// Modules: [brand]
 /// </summary>
-codeunit 5079274 "BET FN Brand Management"
+codeunit 5079276 "BET FN Brand Management"
 {
     trigger OnRun()
     begin
