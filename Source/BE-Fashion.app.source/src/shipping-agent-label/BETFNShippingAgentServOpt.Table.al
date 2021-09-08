@@ -133,7 +133,7 @@ table 5232667 "BET FN Shipping Agent Serv Opt"
             DataClassification = CustomerContent;
             Description = 'TE';
         }
-        field(1130; "DHL Ex. Data Staging"; Enum "BET FN DHL Express Data Staging")
+        field(1130; "DHL Ex. Data Staging"; Enum "BET FN DHL Exps Data Staging")
         {
             Caption = 'DHL Express Data Staging';
             DataClassification = CustomerContent;

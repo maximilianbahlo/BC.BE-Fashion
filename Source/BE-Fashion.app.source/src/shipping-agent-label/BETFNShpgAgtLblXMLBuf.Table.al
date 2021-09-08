@@ -14,7 +14,7 @@ table 5232730 "BET FN Shpg Agt Lbl XML Buf"
             DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
-        field(20; "Line Type"; Enum "BET FN Shipping Agent Label XML Line Type")
+        field(20; "Line Type"; Enum "BET FN Shpg Agt Lbl XML Ln Typ")
         {
             DataClassification = CustomerContent;
             Caption = 'Line Type';

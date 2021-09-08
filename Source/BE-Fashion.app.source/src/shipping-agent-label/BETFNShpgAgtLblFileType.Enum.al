@@ -3,7 +3,7 @@
 ///  
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079211 "BET FN Shipping Agent Label File Type"
+enum 5079211 "BET FN Shpg Agt Lbl File Type"
 {
     Extensible = true;
 

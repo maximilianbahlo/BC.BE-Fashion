@@ -1129,19 +1129,19 @@ table 5079200 "BET FN Fashion Setup"
         }
         #endregion [restacking]
         #region [core-data-creation]
-        field(5407862; "Item Creation Purchase Price"; Enum "BET FN Item Creation Price List Type")
+        field(5407862; "Item Creation Purchase Price"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Item Creation Purchase Price List';
             DataClassification = CustomerContent;
         }
-        field(5407863; "Item Creation Sales Price"; Enum "BET FN Item Creation Price List Type")
+        field(5407863; "Item Creation Sales Price"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Item Creation Sales Price List';
             DataClassification = CustomerContent;
         }
         #endregion [core-data-creation]
         #region [price-management]
-        field(5407864; "Price Mgt Sales Price List"; Enum "BET FN Item Creation Price List Type")
+        field(5407864; "Price Mgt Sales Price List"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Price Mgt Sales Price List';
             DataClassification = CustomerContent;

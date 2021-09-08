@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079217 "BET FN Shipping Agent Label Notification"
+enum 5079217 "BET FN Shpg Agt Lbl Notif"
 {
     Extensible = true;
 

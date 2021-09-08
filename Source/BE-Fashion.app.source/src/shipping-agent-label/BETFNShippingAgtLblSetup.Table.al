@@ -17,7 +17,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
-        field(10; "Print Type PDF"; Enum "BET FN Shipping Agent Label Print Type PDF")
+        field(10; "Print Type PDF"; Enum "BET FN Shpg Agt Lbl PrtTyp PDF")
         {
             DataClassification = CustomerContent;
             Caption = 'Print Type PDF';
@@ -174,7 +174,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'DHL Intraship Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(191; "DHL Intraship Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(191; "DHL Intraship Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Intraship Label File Type';
@@ -266,7 +266,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'UPS Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(292; "UPS Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(292; "UPS Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Label File Type';
@@ -362,7 +362,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'DPD Cloud Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(392; "DPD Cloud Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(392; "DPD Cloud Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Label File Type';
@@ -495,7 +495,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'DPD Core Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(492; "DPD Core Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(492; "DPD Core Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Label File Type';
@@ -620,7 +620,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'DHL Shipping Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(591; "DHL Shipping Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(591; "DHL Shipping Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Shipping Label File Type';
@@ -685,17 +685,17 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'PCH Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(691; "PCH Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(691; "PCH Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Label File Type';
         }
-        field(692; "PCH Label Size"; Enum "BET FN Shipping Agent Label PCH Label Size")
+        field(692; "PCH Label Size"; Enum "BET FN Shpg Agt Lbl PCH Lbl Sz")
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Label Size';
         }
-        field(693; "PCH Label Layout"; Enum "BET FN Shipping Agent Label PCH Label Layout")
+        field(693; "PCH Label Layout"; Enum "BET FN Shpg Agt Lbl PCH LblLyo")
         {
             DataClassification = CustomerContent;
             Caption = 'PC Label Layout';
@@ -808,7 +808,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
             MinValue = 0;
         }
-        field(791; "DHL Express Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(791; "DHL Express Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             Caption = 'DHL Label File Type Express';
             DataClassification = CustomerContent;
@@ -873,7 +873,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
-        field(810; "FedEx Label File Type"; Enum "BET FN Shipping Agent Label File Type")
+        field(810; "FedEx Label File Type"; Enum "BET FN Shpg Agt Lbl File Type")
         {
             Caption = 'FedEx Label File Type';
             DataClassification = CustomerContent;

@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079210 "BET FN Shipping Agent Label Freight Payer"
+enum 5079210 "BET FN Shpg Agt Lbl Frt Payer"
 {
     Extensible = true;
 

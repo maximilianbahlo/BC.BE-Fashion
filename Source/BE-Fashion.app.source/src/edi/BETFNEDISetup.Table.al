@@ -669,12 +669,12 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'Storage Provider';
         }
-        field(310; "Purchase Price List Type"; Enum "BET FN Item Creation Price List Type")
+        field(310; "Purchase Price List Type"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Purchase Price List Type';
             DataClassification = CustomerContent;
         }
-        field(311; "Sales Price List Type"; Enum "BET FN Item Creation Price List Type")
+        field(311; "Sales Price List Type"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Sales Price List Type';
             DataClassification = CustomerContent;

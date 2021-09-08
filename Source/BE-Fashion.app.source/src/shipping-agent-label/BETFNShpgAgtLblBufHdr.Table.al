@@ -265,12 +265,12 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
             DataClassification = CustomerContent;
             Caption = 'Ext. Doc. No.';
         }
-        field(1200; Notification; Enum "BET FN Shipping Agent Label Notification")
+        field(1200; Notification; Enum "BET FN Shpg Agt Lbl Notif")
         {
             DataClassification = CustomerContent;
             Caption = 'Notification';
         }
-        field(1250; "Freight Payer"; Enum "BET FN Shipping Agent Label Freight Payer")
+        field(1250; "Freight Payer"; Enum "BET FN Shpg Agt Lbl Frt Payer")
         {
             Caption = 'Freight Payer';
             DataClassification = CustomerContent;
@@ -564,7 +564,7 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
             Caption = 'DHL Express Return Label';
             DataClassification = CustomerContent;
         }
-        field(5079415; "DHL Ex. Data Staging"; Enum "BET FN DHL Express Data Staging")
+        field(5079415; "DHL Ex. Data Staging"; Enum "BET FN DHL Exps Data Staging")
         {
             Caption = 'DHL Express Data Staging';
             DataClassification = CustomerContent;

@@ -1,7 +1,7 @@
 /// <summary>
 /// [core-data-creation]
 /// </summary>
-enum 5079205 "BET FN Item Creation Price List Type"
+enum 5079205 "BET FN Item Creation Pr Lt Typ"
 {
     Extensible = true;
 

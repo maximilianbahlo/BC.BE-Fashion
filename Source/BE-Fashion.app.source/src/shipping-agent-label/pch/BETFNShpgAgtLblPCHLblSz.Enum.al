@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079214 "BET FN Shipping Agent Label PCH Label Size"
+enum 5079214 "BET FN Shpg Agt Lbl PCH Lbl Sz"
 {
     Extensible = true;
 

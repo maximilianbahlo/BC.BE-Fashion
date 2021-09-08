@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079209 "BET FN DHL Express Data Staging"
+enum 5079209 "BET FN DHL Exps Data Staging"
 {
     Extensible = true;
 

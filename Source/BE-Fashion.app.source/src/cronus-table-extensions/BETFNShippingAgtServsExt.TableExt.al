@@ -94,7 +94,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             DataClassification = CustomerContent;
             Caption = 'DHL Go Green';
         }
-        field(5079305; "BET FN DHL Notification"; Enum "BET FN Shipping Agent Label Notification")
+        field(5079305; "BET FN DHL Notification"; Enum "BET FN Shpg Agt Lbl Notif")
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Notification';

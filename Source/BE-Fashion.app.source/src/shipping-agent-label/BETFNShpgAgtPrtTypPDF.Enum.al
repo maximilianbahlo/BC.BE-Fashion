@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079213 "BET FN Shipping Agent Label Print Type PDF"
+enum 5079213 "BET FN Shpg Agt Lbl PrtTyp PDF"
 {
     Extensible = true;
 

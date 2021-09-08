@@ -3,7 +3,7 @@
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>
-enum 5079212 "BET FN Shipping Agent Label XML Line Type"
+enum 5079212 "BET FN Shpg Agt Lbl XML Ln Typ"
 {
     Extensible = true;
 

@@ -2956,7 +2956,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    procedure InsNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; LineType_P: Enum "BET FN Shipping Agent Label XML Line Type"; NodeName_P: Text[250]; Value_P: Text[250])
+    procedure InsNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; LineType_P: Enum "BET FN Shpg Agt Lbl XML Ln Typ"; NodeName_P: Text[250]; Value_P: Text[250])
     var
         EntryNo_L: Integer;
         Level_L: Integer;
@@ -3620,7 +3620,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Enum "BET FN Shipping Agent Label File Type"; InterfaceType_P: Enum "BET FN Shipping Agent"; Preview_P: Boolean)
+    procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Enum "BET FN Shpg Agt Lbl File Type"; InterfaceType_P: Enum "BET FN Shipping Agent"; Preview_P: Boolean)
     var
         DefaultPrinter_L: Text;
         TestPrinter_L: Text;
@@ -3657,7 +3657,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RecordLink_LT: Record "Record Link";
         RecordRef_L: RecordRef;
         FileName_L: Text;
-        FileType_L: Enum "BET FN Shipping Agent Label File Type";
+        FileType_L: Enum "BET FN Shpg Agt Lbl File Type";
         FoundDoc_L: Boolean;
         TableCaption_L: Text;
         DocumentNo_L: Text;
@@ -3830,7 +3830,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RecordLink_LT: Record "Record Link";
         RecordRef_L: RecordRef;
         FileName_L: Text;
-        FileType_L: Enum "BET FN Shipping Agent Label File Type";
+        FileType_L: Enum "BET FN Shpg Agt Lbl File Type";
         FoundDoc_L: Boolean;
         TableCaption_L: Text;
         DocumentNo_L: Text;
