@@ -1,8 +1,7 @@
 page 5079418 "BET FN DragDrop Area"
 {
     PageType = Card;
-    ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
 
     layout
     {

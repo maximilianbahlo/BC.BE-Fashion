@@ -33,16 +33,24 @@ table 5232722 "BET FN Fashion Document"
             trigger OnValidate()
             var
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                StorageTypeErr: Label 'The storage type of this attachment type cannot be embedded.';
+                FileManagement: Codeunit "File Management";
+                FileNameErr: Label '%1 is not a valide file name.', Comment = '%1 = file name';
                 StorageTypeEmptyErr: Label 'The attachment type cannot be empty.';
+                StorageTypeErr: Label 'The storage type of this attachment type cannot be embedded.';
             begin
-                // if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
-                //FashionDocumentMgt_LC.CheckURL("Storage Pointer");
-                // end;
                 if Rec."Attachment Type" = '' then
                     Error(StorageTypeEmptyErr);
                 if Rec."Storage Type" = Rec."Storage Type"::"Database" then
                     Error(StorageTypeErr);
+
+#if ONPREM
+                if Rec."Storage Type" = Rec."Storage Type"::"Local Network Share" then begin
+                    if (xRec."Storage Pointer" <> Rec."Storage Pointer") and (Rec."Storage Pointer" <> '') then begin
+                        if not FileManagement.IsValidFileName(Rec."Storage Pointer") then
+                            Error(FileNameErr);
+                    end;
+                end;
+#endif
             end;
         }
         field(6; "File Name"; Text[150])
@@ -174,8 +182,12 @@ table 5232722 "BET FN Fashion Document"
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
+                MissingThumbnailErr: Label 'This external document hast no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.';
             begin
                 if "Default Picture" then begin
+                    if IsNullGuid(Rec.Media.MediaId()) then
+                        Error(MissingThumbnailErr);
+
                     if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
                 end;
@@ -361,6 +373,12 @@ table 5232722 "BET FN Fashion Document"
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then
-            BETFNFashionDocumentMgt.GetImageFromURLForFashionDocument(Rec);
+            BETFNFashionDocumentMgt.CreateThumbnail(Rec);
+    end;
+
+    trigger OnInsert()
+    begin
+        Rec.TestField("Source Table");
+        Rec.TestField("Source SystemId");
     end;
 }

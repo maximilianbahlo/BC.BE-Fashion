@@ -24,7 +24,7 @@ page 5232583 "BET FN Item Picture Part"
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
             }
-            field(NoOfPicturesText; NoOfPicturesText_G)
+            field(NoOfPicturesText; NoOfPicturesText)
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -87,7 +87,7 @@ page 5232583 "BET FN Item Picture Part"
 
     trigger OnAfterGetCurrRecord()
     begin
-        NoOfPicturesText_G := GetNoOfPicturesText();
+        NoOfPicturesText := GetNoOfPicturesText();
     end;
 
     trigger OnAfterGetRecord()
@@ -100,23 +100,23 @@ page 5232583 "BET FN Item Picture Part"
         UserSetup: Record "User Setup";
     begin
         if UserSetup.Get(UserId()) and UserSetup."BET FN Hide Fashion Documents" then
-            UserHideAttachment_G := true;
+            UserHideAttachment := true;
     end;
 
     var
-        UserHideAttachment_G: Boolean;
-        HideAttachment_G: Boolean;
-        NoOfPicturesText_G: Text[30];
+        UserHideAttachment: Boolean;
+        HideAttachment: Boolean;
+        NoOfPicturesText: Text[30];
 
     procedure SetHideAttachment(HideAttachment: Boolean)
     begin
-        HideAttachment_G := HideAttachment;
+        HideAttachment := HideAttachment;
     end;
 
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'External Documents: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
     begin
 
         // Get no. of pictures for current item
@@ -132,7 +132,7 @@ page 5232583 "BET FN Item Picture Part"
         BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
         // Get image for item
-        if UserHideAttachment_G then
+        if UserHideAttachment then
             exit;
         // Show MediaSet field from item - bugged in bc16
         if IsNullGuid(Rec.Picture.MediaId()) then begin

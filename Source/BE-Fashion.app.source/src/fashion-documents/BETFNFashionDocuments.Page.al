@@ -36,6 +36,7 @@ page 5138707 "BET FN Fashion Documents"
                     begin
                         CurrPage.SaveRecord();
                         Rec.CalcFields("Attachment Type Description");
+                        SetStoragePointEditable();
                     end;
                 }
                 field("Attachment Type Description"; Rec."Attachment Type Description")
@@ -186,69 +187,52 @@ page 5138707 "BET FN Fashion Documents"
     {
         area(processing)
         {
+            action("New Ext. File Doc.")
+            {
+                ApplicationArea = All;
+                Caption = 'New';
+                Image = New;
+                ToolTip = 'Create a new external document.';
+                Visible = SourceRefInitialized;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.CreateDocument(SourceRef);
+                end;
+            }
             action("Upload File")
             {
                 ApplicationArea = All;
                 Caption = 'Upload';
                 Ellipsis = true;
                 Image = Import;
-                ToolTip = 'Upload file and store as embedded external document.';
+                ToolTip = 'Upload a file.';
                 Visible = SourceRefInitialized;
 
                 trigger OnAction()
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.CreateDocumentFromLocal(SourceRef);
+                    BETFNFashionDocumentMgt.UploadFile(Rec);
                     CurrPage.Update();
                 end;
             }
-            action("New Ext. File Doc.")
+            action("Open")
             {
                 ApplicationArea = All;
-                Caption = 'New (External)';
-                Image = New;
-                ToolTip = 'Create new external document that is stored external (URL).';
-                Visible = SourceRefInitialized;
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.CreateDocumentFromUrl(SourceRef, '');
-                end;
-            }
-            action(TakePicture)
-            {
-                ApplicationArea = All;
-                Caption = 'Take Picture';
-                Image = Camera;
-                ToolTip = 'Activate the camera on the device.';
-                Visible = SourceRefInitialized;
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
-                end;
-            }
-            action("Download")
-            {
-                ApplicationArea = All;
-                Caption = 'Download';
+                Caption = 'Open';
                 Ellipsis = true;
                 Image = Export;
                 ShortCutKey = 'Shift+Ctrl+L';
-                ToolTip = 'Download embedded file.';
+                ToolTip = 'Open file.';
 
                 trigger OnAction()
                 var
-                    BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    // TODO: Storage type by assigned type
-                    BETFNFashionDocStorage := Rec."Storage Type"::Database;
-                    BETFNFashionDocStorage.DownloadFile(Rec);
+                    BETFNFashionDocumentMgt.OpenFile(Rec);
                 end;
             }
             action(Delete)
@@ -266,24 +250,19 @@ page 5138707 "BET FN Fashion Documents"
                     BETFNFashionDocumentMgt.RemoveDocument(Rec, true);
                 end;
             }
-            action(OpenURL)
+            action(TakePicture)
             {
                 ApplicationArea = All;
-                Image = DocInBrowser;
-                Caption = 'Open URL';
-                Promoted = true;
-                PromotedCategory = Process;
-                ToolTip = 'Open URL in default browser';
+                Caption = 'Take Picture';
+                Image = Camera;
+                ToolTip = 'Activate the camera on the device.';
+                Visible = SourceRefInitialized;
 
                 trigger OnAction()
                 var
-                    FileNotExtErr: Label 'File is not external.';
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    if Rec."Storage Type" <> Rec."Storage Type"::Hyperlink then
-                        Error(FileNotExtErr);
-
-                    Rec.TestField("Storage Pointer");
-                    Hyperlink(Rec."Storage Pointer");
+                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
                 end;
             }
         }
@@ -291,13 +270,8 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnAfterGetCurrRecord()
     begin
-        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::Hyperlink) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
+        SetStoragePointEditable();
     end;
-
-    // trigger OnInit()
-    // begin
-    //     CurrPage.LookupMode(true);
-    // end;
 
     trigger OnOpenPage()
     begin
@@ -342,5 +316,22 @@ page 5138707 "BET FN Fashion Documents"
     procedure EditFashionDocuments(RecRef: RecordRef)
     begin
         Rec.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+    end;
+
+    local procedure SetStoragePointEditable()
+    begin
+        case Rec."Storage Type" of
+            Rec."Storage Type"::URL, Rec."Storage Type"::"Local Network Share":
+                StoragePointerVisible := true;
+            Rec."Storage Type"::Database:
+                StoragePointerVisible := false;
+            else
+                OnElseStoragePointerVisible(Rec, StoragePointerVisible);
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseStoragePointerVisible(BETFNFashionDocument: Record "BET FN Fashion Document"; var StoragePointerVisible: Boolean)
+    begin
     end;
 }

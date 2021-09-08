@@ -12,25 +12,37 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 
     procedure FinalizeTransfer(RecRef: RecordRef; Data: Text; FileName: Text);
     var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         Base64Convert: Codeunit "Base64 Convert";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         TempBlob: Codeunit "Temp Blob";
+        BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
         InStream: InStream;
         OutStream: OutStream;
+        ChooseAttachmentCnfrm: Label 'Please choose an attachment type.';
     begin
-        BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
+        if RecRef.Number = 0 then
+            exit;
 
-        BETFNFashionDocument."File Name" := FileName;
-        BETFNFashionDocument."Original File Name" := BETFNFashionDocument."File Name";
-        if BETFNFashionDocument.Description = '' then
-            BETFNFashionDocument.Description := BETFNFashionDocument."File Name";
-        BETFNFashionDocument."Storage Pointer" := '';
-        Clear(BETFNFashionDocument.Media);
+        if not Confirm(ChooseAttachmentCnfrm) then
+            exit;
+
+        BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrm;
+        BETFNFashionDocTypAssgdPage.Editable := false;
+        BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
+        BETFNFashionDocTypAssgdPage.LookupMode(true);
+        if not (BETFNFashionDocTypAssgdPage.RunModal() = Action::LookupOK) then
+            exit;
+
+        BETFNFashionDocTypAssgdPage.GetRecord(BETFNFashionDocTypAssgd);
+
+        BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
+        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionDocTypAssgd."Attachment Type");
+
         TempBlob.CreateOutStream(OutStream);
         Base64Convert.FromBase64(Data, OutStream);
-        TempBlob.CreateInStream(InStream);
-        BETFNFashionDocument.Media.ImportStream(InStream, BETFNFashionDocument.Description);
-        BETFNFashionDocument.Modify(true);
+        BETFNFashionDocumentMgt.UploadBase64(BETFNFashionDocument, Data, FileName);
     end;
+
 }

@@ -3,6 +3,7 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
+
 codeunit 5232724 "BET FN Fashion Document Mgt"
 {
     trigger OnRun()
@@ -42,24 +43,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
-    /// Creates a new fashion document from an externally hosted file.
-    /// </summary>
-    /// <param name="RecRef">The RecordRef of the source table.</param>
-    /// <param name="Url">The url to the file.</param>
-    procedure CreateDocumentFromUrl(RecRef: RecordRef; Url: Text)
-    var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-    begin
-        BETFNFashionDocument := CreateDocument(RecRef);
-
-        BETFNFashionDocument."Storage Type" := BETFNFashionDocument."Storage Type"::Hyperlink;
-
-        if Url <> '' then
-            BETFNFashionDocument.Validate("Storage Pointer", Url);
-        BETFNFashionDocument.Modify(true);
-    end;
-
-    /// <summary>
     /// Creates a new fashion document from a camera upload.
     /// </summary>
     /// <param name="RecRef">The RecordRef of the source table.</param>
@@ -84,23 +67,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             BETFNFashionDocument."Storage Type" := BETFNFashionDocument."Storage Type"::Database;
             BETFNFashionDocument.Modify(true);
         end;
-    end;
-
-    /// <summary>
-    /// Creates a new fashion document from a local file.
-    /// </summary>
-    /// <param name="RecRef">The RecordRef of the source table.</param>
-    procedure CreateDocumentFromLocal(RecRef: RecordRef)
-    var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
-        CreatingNewDocumentErr: Label 'Error creating new document.';
-    begin
-        BETFNFashionDocument := CreateDocument(RecRef);
-        // TODO: Storage type by assigned type
-        BETFNFashionDocStorage := BETFNFashionDocument."Storage Type"::Database;
-        if not BETFNFashionDocStorage.UploadFile(BETFNFashionDocument, '') then
-            Error(CreatingNewDocumentErr);
     end;
 
     /// <summary>
@@ -301,66 +267,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
-    /// Get image from external url and store in media-field of fashion document.
-    /// </summary>
-    /// <param name="BETFNFashionDocument">The fashion document in which the image will be embedded.</param>
-    procedure GetImageFromURLForFashionDocument(var BETFNFashionDocument: Record "BET FN Fashion Document")
-    var
-        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        Base64Convert: Codeunit "Base64 Convert";
-        TempBlob: Codeunit "Temp Blob";
-        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-        IsHandled: Boolean;
-        Client: HttpClient;
-        Response: HttpResponseMessage;
-        InStream: InStream;
-        ResponseInStream: InStream;
-        Format1Lbl: Label '%1:%2', Locked = true;
-        Format2Lbl: Label 'Basic %1', Locked = true;
-        HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
-        HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
-        OutStream: OutStream;
-    begin
-        IsHandled := false;
-        OnBeforeGetImageFromURLForFashionDocument(BETFNFashionDocument, IsHandled);
-        if IsHandled then
-            exit;
-
-        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
-        if not BETFNFashionDocTypAssgd."Create thumbnail" then
-            exit;
-
-        Client.Clear();
-
-        if BETFNFashionDocTypAssgd."Basic Auth" then
-            if (BETFNFashionDocTypAssgd."HTTP Request User" <> '') and (BETFNFashionDocTypAssgd."HTTP Request Password" <> '') then begin
-                TempBlob.CreateInStream(InStream);
-                TempBlob.CreateOutStream(OutStream);
-                OutStream.WriteText(StrSubstNo(Format1Lbl, BETFNFashionDocTypAssgd."HTTP Request User", BETFNFashionDocTypAssgd."HTTP Request Password"));
-                Client.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
-            end;
-
-        if BETFNFashionDocTypAssgd."Default Windows Auth" then
-            Client.UseDefaultNetworkWindowsAuthentication();
-
-        if BETFNFashionDocTypAssgd.Timeout > 0 then
-            Client.Timeout(BETFNFashionDocTypAssgd.Timeout);
-
-        if not Client.Get(BETFNFashionDocument."Storage Pointer", Response) then
-            Error(HttpResponseErr);
-
-        if not Response.IsSuccessStatusCode() then
-            Error(HttpStatusErr, Response.HttpStatusCode);
-
-        Response.Content().ReadAs(ResponseInStream);
-        BETFNFashionDocument.Media.ImportStream(ResponseInStream, BETFNFashionDocument.Description);
-        if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) then
-            BETFNTenantMediaMgt.ShrinkTenantMediaSet(BETFNFashionDocument.Media.MediaId())
-        else
-            Clear(BETFNFashionDocument.Media);
-    end;
-
-    /// <summary>
     /// Get default picture in temp blob.
     /// </summary>
     /// <param name="TempBlob">The temp blob which will contain the picture.</param>
@@ -434,34 +340,62 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         end;
     end;
 
-    procedure MovePictures()
+    procedure CreateThumbnail(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        Item: Record Item;
-        BETFNFashionDocument: Record "BET FN Fashion Document";
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
         TempBlob: Codeunit "Temp Blob";
-        InStream: InStream;
+        ResponseInStream: InStream;
     begin
-        // TEMPORARY fn upgrade function. delete wenn blob is deleted.
-        BETFNFashionDocument.SetRange("Source Table", Database::Item);
-        //FashionDocument.SetFilter("File Extension", '%1|%2', 'jpg', 'png');
-        BETFNFashionDocument.SetRange("Storage Type", BETFNFashionDocument."Storage Type"::"Database");
-        BETFNFashionDocument.FindSet();
-        BETFNFashionDocSrcTabs.Get(BETFNFashionDocument."Source Table");
-        BETFNFashionDocSrcTabs."Use Media on Source Table" := true;
-        BETFNFashionDocSrcTabs.Modify();
-        repeat
-            if Item.GetBySystemId(BETFNFashionDocument."Source SystemId") then begin
-                GetPictureFromFDocInBlob(BETFNFashionDocument, TempBlob);
-                TempBlob.CreateInStream(InStream);
-                BETFNFashionDocument.Media.ImportStream(InStream, BETFNFashionDocument."File Name");
-                BETFNFashionDocument.Modify();
-                if BETFNFashionDocument."Default Picture" then begin
-                    BETFNFashionDocument.Validate("Default Picture", true);
-                    BETFNFashionDocument.Modify();
-                end;
-            end;
-        until BETFNFashionDocument.Next() = 0;
+        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+        if not BETFNFashionDocTypAssgd."Create thumbnail" then
+            exit;
+
+        FetchFileFromRemote(BETFNFashionDocument, TempBlob);
+
+        TempBlob.CreateInStream(ResponseInStream);
+        BETFNFashionDocument.Media.ImportStream(ResponseInStream, BETFNFashionDocument.Description);
+        if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) then
+            BETFNTenantMediaMgt.ShrinkTenantMediaSet(BETFNFashionDocument.Media.MediaId())
+        else
+            Clear(BETFNFashionDocument.Media);
+    end;
+
+    procedure OpenFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+    begin
+        GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.OpenFile(BETFNFashionDocument);
+    end;
+
+    procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+    begin
+        GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.UploadFile(BETFNFashionDocument);
+    end;
+
+    procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
+    var
+        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+    begin
+        GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.UploadBase64(BETFNFashionDocument, Data, FileName);
+    end;
+
+    local procedure FetchFileFromRemote(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
+    var
+        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+    begin
+        GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.FetchFileFromRemote(BETFNFashionDocument, TempBlob);
+    end;
+
+    local procedure GetHandler(var BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage"; BETFNFashionDocument: Record "BET FN Fashion Document")
+    begin
+        BETFNFashionDocStorage := BETFNFashionDocument."Storage Type";
     end;
 
     #endregion

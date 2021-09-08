@@ -15,14 +15,16 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     value(0; "Database")
     {
         Caption = 'Database';
+        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
     }
 
     /// <summary>
-    /// Store files externally (access via hyperlink).
+    /// Store files externally (access via URL).
     /// </summary>
-    value(1; Hyperlink)
+    value(1; URL)
     {
-        Caption = 'Hyperlink';
+        Caption = 'URL';
+        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc URL Storage";
     }
 
     /// <summary>
@@ -31,5 +33,6 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     value(2; "Local Network Share")
     {
         Caption = 'Local Network Share';
+        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc LAN Storage";
     }
 }

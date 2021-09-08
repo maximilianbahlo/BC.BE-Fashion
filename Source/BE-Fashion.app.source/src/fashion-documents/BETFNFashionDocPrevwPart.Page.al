@@ -104,7 +104,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     local procedure GetNoOfDocumentsText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'External Documents: %1', Comment = '%1 : number of external documents.';
+        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1 : number of external documents.';
     begin
         // Get no. of pictures for current Rec
         BETFNFashionDocument.Reset();

@@ -5,12 +5,15 @@
 /// </summary>
 codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc Storage"
 {
-    trigger OnRun()
-    begin
 
+    procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
+    var
+        FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';
+    begin
+        Message(FileEmbeddedErr);
     end;
 
-    procedure DownloadFile(BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean;
+    procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         TenantMedia: Record "Tenant Media";
         DataCompression: Codeunit "Data Compression";
@@ -40,28 +43,55 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
         DataCompression.CloseZipArchive();
         TempBlob.CreateInStream(ZipInStream);
         DownloadFromStream(ZipInStream, DialogTitleTxt, '', '', ZipFileName);
-        exit(true);
     end;
 
-    procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document"; FilePath: Text[250]): Boolean;
+    procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
+        FileManagement: Codeunit "File Management";
         FileInStream: InStream;
-        ClientFileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
+        ClientFileName: Text;
     begin
         BETFNFashionDocument.TestField("Read Only", false);
+        BETFNFashionDocument.TestField("Attachment Type");
 
         Clear(BETFNFashionDocument.Media);
         if not UploadIntoStream(SelectPictureTxt, '', '', ClientFileName, FileInStream) then
-            exit(false);
+            exit; // user cancelled upload
 
-        BETFNFashionDocument."File Name" := ClientFileName;
-        BETFNFashionDocument."Original File Name" := ClientFileName;
-        if BETFNFashionDocument.Description = '' then
-            BETFNFashionDocument.Description := BETFNFashionDocument."File Name";
-        BETFNFashionDocument."Storage Pointer" := '';
+        UpdateFields(BETFNFashionDocument, ClientFileName);
+
         BETFNFashionDocument.Media.ImportStream(FileInStream, ClientFileName);
         BETFNFashionDocument.Modify(true);
-        exit(true);
+    end;
+
+    procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
+    var
+        TempBlob: Codeunit "Temp Blob";
+        Base64Convert: Codeunit "Base64 Convert";
+        FileManagement: Codeunit "File Management";
+        FileOutStream: OutStream;
+        FileInStream: InStream;
+    begin
+        Clear(BETFNFashionDocument.Media);
+        TempBlob.CreateOutStream(FileOutStream);
+        Base64Convert.FromBase64(Data, FileOutStream);
+        TempBlob.CreateInStream(FileInStream);
+
+        UpdateFields(BETFNFashionDocument, FileName);
+
+        BETFNFashionDocument.Media.ImportStream(FileInStream, BETFNFashionDocument.Description);
+        BETFNFashionDocument.Modify(true);
+    end;
+
+    local procedure UpdateFields(var BETFNFashionDocument: Record "BET FN Fashion Document"; FileName: Text)
+    var
+        FileManagement: Codeunit "File Management";
+    begin
+        BETFNFashionDocument."File Name" := FileName;
+        BETFNFashionDocument."Original File Name" := FileName;
+        if BETFNFashionDocument.Description = '' then
+            BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
+        BETFNFashionDocument."Storage Pointer" := '';
     end;
 }

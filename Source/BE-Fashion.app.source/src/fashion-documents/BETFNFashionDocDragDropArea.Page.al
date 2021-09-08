@@ -8,7 +8,7 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     PageType = CardPart;
     ApplicationArea = All;
     UsageCategory = Administration;
-    Caption = 'Local file import';
+    Caption = 'File Upload';
 
     layout
     {
@@ -49,5 +49,12 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     procedure SetRecRef(RecRef2: RecordRef)
     begin
         RecRef := RecRef2;
+    end;
+
+    local procedure GetAttachmentType()
+    var
+        myInt: Integer;
+    begin
+
     end;
 }

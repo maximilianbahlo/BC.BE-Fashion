@@ -69,22 +69,32 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
                 }
+#if ONPREM
                 field("HTTP Request Password"; Rec."HTTP Request Password")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
                     ExtendedDatatype = Masked;
                 }
+
                 field("Default Windows Auth"; Rec."Default Windows Auth")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Sets the HttpClient credentials to use the default network credentials for Windows authentication.';
                 }
+#endif
                 field(Timeout; Rec.Timeout)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Sets the duration in milliseconds to wait before the request times out.';
                 }
+#if ONPREM
+                field("Local Network Share Base Path"; Rec."Local Network Share Base Path")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the path to the local network share. This directory will be used to store the attached files.';
+                }
+#endif
             }
         }
     }

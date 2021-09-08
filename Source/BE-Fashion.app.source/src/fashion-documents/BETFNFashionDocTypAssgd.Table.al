@@ -70,6 +70,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Basic Authentication';
         }
+#if ONPREM
         field(10; "HTTP Request Password"; Text[30])
         {
             DataClassification = CustomerContent;
@@ -85,12 +86,36 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Default Windows Authentication';
         }
+#endif
         field(13; "Timeout"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Timeout';
             MinValue = 0;
         }
+#if ONPREM
+        field(14; "Local Network Share Base Path"; Text[250])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Local Network Share Base Path';
+
+            trigger OnValidate()
+            var
+                FileManagement: Codeunit "File Management";
+                NotExistingErr: Label 'Directory ''%1'' does not exist. Uploads to this directory will fail.', Comment = '%1 = path';
+                FileNameErr: Label '%1 is not a valide file name.', Comment = '%1 = file name';
+            begin
+                Rec.TestField("Storage Type", Rec."Storage Type"::"Local Network Share");
+                if (xRec."Local Network Share Base Path" <> Rec."Local Network Share Base Path") and (Rec."Local Network Share Base Path" <> '') then begin
+                    if not FileManagement.IsValidFileName(Rec."Local Network Share Base Path") then
+                        Error(FileNameErr);
+
+                    if not FileManagement.ServerDirectoryExists(Rec."Local Network Share Base Path") then
+                        Message(NotExistingErr, "Local Network Share Base Path");
+                end;
+            end;
+        }
+#endif
     }
 
     keys

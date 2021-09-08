@@ -152,24 +152,23 @@ page 5079201 "BET FN Fashion Documents Pics"
                     BETFNFashionDocumentMgt.EditDocuments(RecRef);
                 end;
             }
-            action(OpenURL)
+            action("Open")
             {
                 ApplicationArea = All;
-                Image = DocInBrowser;
-                Caption = 'Open URL';
+                Caption = 'Open';
+                Ellipsis = true;
+                Image = Export;
+                ShortCutKey = 'Shift+Ctrl+L';
+                ToolTip = 'Open file.';
                 Promoted = true;
+                PromotedIsBig = true;
                 PromotedCategory = Process;
-                ToolTip = 'Open URL in default browser';
 
                 trigger OnAction()
                 var
-                    FileNotExtErr: Label 'File is not external.';
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    if Rec."Storage Type" <> Rec."Storage Type"::Hyperlink then
-                        Error(FileNotExtErr);
-
-                    Rec.TestField("Storage Pointer");
-                    Hyperlink(Rec."Storage Pointer");
+                    BETFNFashionDocumentMgt.OpenFile(Rec);
                 end;
             }
         }
@@ -178,7 +177,7 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnAfterGetCurrRecord()
     begin
-        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::Hyperlink) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
+        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::URL) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
     end;
 
     trigger OnInit()
