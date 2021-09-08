@@ -355,7 +355,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"New Price List");
+        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -460,7 +460,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Existing Price List");
+        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -584,7 +584,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetItemCreationSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -699,7 +699,7 @@ codeunit 92002 "BET FN Core Data Creation"
 
         // [GIVEN] Setup default sales price list header
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create purchase line with fixed item no
         ItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("No."), DATABASE::"Purchase Line");
@@ -801,7 +801,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -896,7 +896,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Price List Type"::"New Price List");
+        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -1000,7 +1000,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Initialize();
         BETFNFashionSetup.Get();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Price List Type"::"Existing Price List");
+        SetItemCreationPurchasePriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
 
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
@@ -1094,14 +1094,14 @@ codeunit 92002 "BET FN Core Data Creation"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
-    local procedure SetItemCreationSalesPriceListType(NewType: Enum "BET FN Item Creation Price List Type")
+    local procedure SetItemCreationSalesPriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Creation Sales Price" := NewType;
         BETFNFashionSetup.Modify();
     end;
 
-    local procedure SetItemCreationPurchasePriceListType(NewType: Enum "BET FN Item Creation Price List Type")
+    local procedure SetItemCreationPurchasePriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Creation Purchase Price" := NewType;

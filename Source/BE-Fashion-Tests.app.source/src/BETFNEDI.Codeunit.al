@@ -290,7 +290,7 @@ codeunit 92025 "BET FN EDI"
         BETFNFashionSetup.Get();
         BETFNHelpersSetup.EnableEDIMasterDataCreation();
         BETFNHelpersSetup.DisableUseVendorColourAsInternal();
-        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceListOption(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
 
         // [GIVEN] Setup default sales and purchaseprice list header        
@@ -555,7 +555,7 @@ codeunit 92025 "BET FN EDI"
         BETFNFashionSetup.Get();
         BETFNHelpersSetup.EnableEDIMasterDataCreation();
         BETFNHelpersSetup.DisableUseVendorColourAsInternal();
-        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"New Price List");
+        SetPriceListOption(Enum::"BET FN Item Creation Pr Lt Typ"::"New Price List");
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
 
         // [GIVEN] Disable default sales and purchase price list header  
@@ -834,7 +834,7 @@ codeunit 92025 "BET FN EDI"
         BETFNFashionSetup.Get();
         BETFNHelpersSetup.EnableEDIMasterDataCreation();
         BETFNHelpersSetup.DisableUseVendorColourAsInternal();
-        SetPriceListOption(Enum::"BET FN Item Creation Price List Type"::"Existing Price List");
+        SetPriceListOption(Enum::"BET FN Item Creation Pr Lt Typ"::"Existing Price List");
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
 
         // [GIVEN] Disable default sales and purchase price list header  
@@ -1105,7 +1105,7 @@ codeunit 92025 "BET FN EDI"
         Assert.RecordCount(PriceListLine, 1);
     end;
 
-    local procedure SetPriceListOption(NewValue: Enum "BET FN Item Creation Price List Type")
+    local procedure SetPriceListOption(NewValue: Enum "BET FN Item Creation Pr Lt Typ")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
     begin

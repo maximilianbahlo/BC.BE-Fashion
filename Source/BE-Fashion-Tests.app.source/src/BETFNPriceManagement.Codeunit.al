@@ -663,7 +663,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new item and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemFN(Item, ItemVariant);
@@ -701,7 +701,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -740,7 +740,7 @@ codeunit 92022 "BET FN Price Management"
         SetFNSetupReductionLevel(0); // item reduction
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new price mgt line
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -797,7 +797,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -854,7 +854,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -904,7 +904,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -955,7 +955,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new price management and reduce sales price by 10%
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -1031,7 +1031,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
-        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Price List Type"::"Default Price List");
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
 
         // [GIVEN] Create new price management
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
@@ -1132,7 +1132,7 @@ codeunit 92022 "BET FN Price Management"
 
     #region helpers
 
-    local procedure SetPriceMgtSalesPriceListType(NewType: Enum "BET FN Item Creation Price List Type")
+    local procedure SetPriceMgtSalesPriceListType(NewType: Enum "BET FN Item Creation Pr Lt Typ")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
