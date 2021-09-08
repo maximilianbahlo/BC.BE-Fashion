@@ -98333,7 +98333,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 282602744 - Method 2605627012 - NamedType 2138144800" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must set up user ID %1 in the User Setup window.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sie müssen die Benutzer-ID %1 im Fenster Benutzer-Setup einrichten.</target>
           <note from="Developer" annotates="general" priority="2">You must set up user ID %1 in the User Setup window.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Setup - Method GetUserSetup - NamedType UserIdNotInSetupErr</note>
         </trans-unit>
