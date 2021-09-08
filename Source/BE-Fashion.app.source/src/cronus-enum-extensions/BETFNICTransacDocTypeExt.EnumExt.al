@@ -1,8 +1,8 @@
 /// <summary>
-/// [cronus-enum-extensions]
-/// Modules: [intercompany]
+/// 
+/// Modules: [cronus-enum-extensions] [intercompany]
 /// </summary>
-enumextension 5079202 "BET FN IC Transaction Document Type Ext" extends "IC Transaction Document Type"
+enumextension 5079202 "BET FN IC Transac Doc Type Ext" extends "IC Transaction Document Type"
 {
     value(7; "Posted Shipment/Receipt")
     {
