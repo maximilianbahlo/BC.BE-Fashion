@@ -140,11 +140,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Advice Import Info")
                 {
                     ApplicationArea = All;
-                    Caption = 'Advice Import Info';
+                    Caption = 'Expected Whse. Receipts';
                     Image = Item;
-                    // RunObject = Page "BET FN Advice Import Info Fltr";
                     RunObject = Codeunit "BET FN Advice Import Info Mgt";
-                    ToolTip = 'Advice Import Info';
+                    ToolTip = 'Expected Whse. Receipts';
                 }
             }
             group(Administration)

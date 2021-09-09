@@ -150,10 +150,10 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Advice Import Info")
                 {
                     ApplicationArea = All;
-                    Caption = 'Advice Import Info';
+                    Caption = 'Expected Whse. Receipts';
                     Image = Item;
                     RunObject = Codeunit "BET FN Advice Import Info Mgt";
-                    ToolTip = 'Advice Import Info';
+                    ToolTip = 'Expected Whse. Receipts';
                 }
                 action("Document Search Fashion")
                 {

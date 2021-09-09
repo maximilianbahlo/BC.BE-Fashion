@@ -3,7 +3,7 @@
 /// </summary>
 page 5407735 "BET FN Advc Imp Info Buffer"
 {
-    Caption = 'Advice Import Informations';
+    Caption = 'Expected Whse. Receipts';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -289,51 +289,50 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 action("Create Whs. Receipt")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create Whse. Receipt';
-                    Image = CreateWhseLoc;
+                    Caption = 'Create &Whse. Receipt';
+                    Image = NewReceipt;
                     Promoted = true;
                     PromotedCategory = Process;
-                    ToolTip = 'Specifies the Create Whse. Receipt action.';
+                    ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
 
                     trigger OnAction()
                     var
-                        PurchaseHeader_LT: Record "Purchase Header";
-                        AdviceHeader_LT: Record "BET FN Advice Header";
-                        FNPurchaseMgt_LC: Codeunit "BET FN Fashion Purchase Mgt";
+                        PurchaseHeader: Record "Purchase Header";
+                        BETFNAdviceHeader: Record "BET FN Advice Header";
+                        GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+                        BETFNAdviceMgt: Codeunit "BET FN Advice Mgt";
                     begin
 
                         case Rec."Source Type" of
                             Database::"Purchase Header":
                                 begin
-                                    PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, Rec."Source No.");
-                                    Clear(FNPurchaseMgt_LC);
-                                    FNPurchaseMgt_LC.CreateWhsReceiptFromPurchOrder(PurchaseHeader_LT, true);
+                                    PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, Rec."Source No.");
+                                    GetSourceDocInbound.CreateFromPurchOrder(PurchaseHeader);
                                 end;
 
                             Database::"BET FN Advice Header":
                                 begin
-                                    AdviceHeader_LT.Get(Rec."Source No.");
-                                    Clear(FNPurchaseMgt_LC);
-                                    FNPurchaseMgt_LC.CreateWhsReceiptFromAdviceOrder(AdviceHeader_LT, true);
+                                    BETFNAdviceHeader.Get(Rec."Source No.");
+                                    BETFNAdviceMgt.CreateWhsReceiptFromAdviceOrder(BETFNAdviceHeader, true);
                                 end;
                         end;
                     end;
                 }
-                // action("Physical Whse. Receipt")
-                // {
-                //     Caption = 'Physical Whse. Receipt';
-                //     Image = Calculate;
-                //     ToolTip = 'Specifies the Physical Whse. Receipt action.';
-                //     Promoted = true;
-                //     PromotedCategory = Process;
+                action("Physical Whse. Receipt")
+                {
+                    Caption = 'Calculate Expected Whse. Receipts';
+                    Image = Calculate;
+                    ToolTip = 'Calculate Expected Whse. Receipts.';
+                    Promoted = true;
+                    PromotedCategory = Process;
 
-                //     trigger OnAction()
-                //     var
-                //         TempAdviceInformationBufferMDE_LTT: Record "BET FN Advc Info Buffer MDE" temporary;
-                //     begin
-                //         TempAdviceInformationBufferMDE_LTT.CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec,true);
-                //     end;
-                // }
+                    trigger OnAction()
+                    var
+                        BETFNAdviceImportInfoMgt: Codeunit "BET FN Advice Import Info Mgt";
+                    begin
+                        BETFNAdviceImportInfoMgt.CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(Rec, true);
+                    end;
+                }
             }
         }
         area(navigation)
@@ -346,11 +345,13 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Specifies the Open Document action.';
+                ToolTip = 'Opens the source document.';
 
                 trigger OnAction()
+                var
+                    BETFNAdviceImportInfoMgt: Codeunit "BET FN Advice Import Info Mgt";
                 begin
-                    Rec.OpenDocument();
+                    BETFNAdviceImportInfoMgt.OpenDocument(Rec);
                 end;
             }
         }

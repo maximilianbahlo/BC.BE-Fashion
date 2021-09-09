@@ -310,9 +310,9 @@ page 5232557 "BET FN Advice"
                 action("Create Whs. Receipt")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create Whs. Receipt';
-                    Tooltip = 'Create Whs. Receipt';
-                    Image = CreateWhseLoc;
+                    Caption = 'Create &Whse. Receipt';
+                    ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
+                    Image = NewReceipt;
                     Promoted = true;
                     PromotedCategory = Process;
 

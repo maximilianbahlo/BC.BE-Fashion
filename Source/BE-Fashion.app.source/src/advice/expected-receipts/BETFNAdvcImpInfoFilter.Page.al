@@ -19,7 +19,7 @@ page 5079411 "BET FN Advc Imp Info Filter"
             {
                 field(LocationFilter_G; LocationFilter_G)
                 {
-                    Caption = 'Location Filter';
+                    Caption = 'Location Code Filter';
                     TableRelation = Location;
                     ApplicationArea = All;
                 }
