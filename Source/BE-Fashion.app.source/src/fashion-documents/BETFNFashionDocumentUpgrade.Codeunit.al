@@ -106,6 +106,56 @@ codeunit 5079272 "BET FN Fashion Doc Upgrade"
         end;
     end;
 
+    procedure MovePictures()
+    var
+        FashionDocument: Record "BET FN Fashion Document";
+        FashionDocumentSourceTables: Record "BET FN Fashion Doc Src Tabs";
+        Item: Record Item;
+        TempBlob: Codeunit "Temp Blob";
+        InStream: InStream;
+    begin
+        // FN upgrade function: blob to media
+        FashionDocument.SetRange("Source Table", Database::Item);
+        //FashionDocument.SetFilter("File Extension", '%1|%2', 'jpg', 'png');
+        FashionDocument.SetRange("Storage Type", FashionDocument."Storage Type"::Database);
+        FashionDocument.FindSet();
+        FashionDocumentSourceTables.Get(FashionDocument."Source Table");
+        FashionDocumentSourceTables."Use Media on Source Table" := true;
+        FashionDocumentSourceTables.Modify();
+        repeat
+            if Item.Get(FashionDocument."Source Field 1") then begin
+                GetPictureFromFDocInBlob(FashionDocument, TempBlob);
+                TempBlob.CreateInStream(InStream);
+                FashionDocument.Media.ImportStream(InStream, FashionDocument."File Name");
+                FashionDocument.Modify();
+                if FashionDocument."Default Picture" then begin
+                    FashionDocument.Validate("Default Picture", true);
+                    FashionDocument.Modify();
+                end;
+            end;
+        until FashionDocument.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Get Picture from Fashion Document in TempBlob.
+    /// </summary>
+    /// <param name="FashionDocument_PT">The source fashion document that contains a media field.</param>
+    /// <param name="TempBlob_PC">The target temp blob in which the media field will be streamed.</param>
+    local procedure GetPictureFromFDocInBlob(FashionDocument_PT: Record "BET FN Fashion Document"; var TempBlob_PC: Codeunit "Temp Blob")
+    var
+        TenantMedia_LT: Record "Tenant Media";
+        InStream_L: InStream;
+        OutStream_L: OutStream;
+    begin
+        TempBlob_PC.CreateOutStream(OutStream_L);
+        if FashionDocument_PT.Media.Count() > 0 then begin
+            TenantMedia_LT.get(FashionDocument_PT.Media.ITEM(1));
+            TenantMedia_LT.CalcFields(Content);
+            TenantMedia_LT.Content.CreateInStream(InStream_L);
+            CopyStream(OutStream_L, InStream_L);
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]]);
     begin

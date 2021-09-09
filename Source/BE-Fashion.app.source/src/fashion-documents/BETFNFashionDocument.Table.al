@@ -258,6 +258,9 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(25; "Show in Colours Assigned"; Boolean)
         {
