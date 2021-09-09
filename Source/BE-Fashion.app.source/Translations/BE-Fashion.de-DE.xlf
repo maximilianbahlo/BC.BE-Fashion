@@ -3081,18 +3081,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3575835963 - Method 1591457455 - NamedType 1503338092" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create View for Physical Whse. Receipt. Continue?</source>
-          <target state="translated">Erstellung Übersicht Physischer Wareneingang. Fortfahren?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Method CreateBufferForPurchaseOrdersAndAdvices - NamedType CreateView_Qst</note>
-        </trans-unit>
-        <trans-unit id="Table 3575835963 - Method 1591457455 - NamedType 2515605581" size-unit="char" translate="yes" xml:space="preserve">
-          <source>get %1...</source>
-          <target state="translated">%1 übernehmen...</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advc Info Buffer MDE - Method CreateBufferForPurchaseOrdersAndAdvices - NamedType Get_Lbl</note>
-        </trans-unit>
         <trans-unit id="Table 3575835963 - Field 3824744856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill of Lading No.</source>
           <target state="translated">Frachtbriefnr.</target>
@@ -95109,6 +95097,18 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Advanced Text Mgt - Method FillAdvancedTextArray - NamedType OnlyForOneKeyFieldErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1128182382 - Method 1591457455 - NamedType 1503338092" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Should an overview of the expected warehouse receipts be calculated?</source>
+          <target state="translated">Soll eine Übersicht über die zu erwartenden Wareneingänge berechnet werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Advice Import Info Mgt - Method CreateBufferForPurchaseOrdersAndAdvices - NamedType CreateView_Qst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1128182382 - Method 1591457455 - NamedType 2515605581" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get %1...</source>
+          <target state="translated">Hole %1...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Advice Import Info Mgt - Method CreateBufferForPurchaseOrdersAndAdvices - NamedType Get_Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3923625867 - Method 2887373740 - NamedType 1319747553" size-unit="char" translate="yes" xml:space="preserve">
           <source>Min. one adviceline existing (advice: %1 Adviceline: %2)</source>
           <target state="translated">Mindestens eine Aviszeile vorhanden (Avis: %1 Aviszeile: %2)</target>
@@ -97874,48 +97874,6 @@
           <target state="translated">Total %1</target>
           <note from="Developer" annotates="general" priority="2">%1 = Currency Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Layout Mgt - NamedType TotalTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 62268628 - NamedType 1806509079" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No orderline selected.</source>
-          <target state="translated">Keine Bestellzeile gewählt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method AddPurchLineToWhsReceipt - NamedType NoOrderlineSelectedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 4048903660 - NamedType 2259228722" size-unit="char" translate="yes" xml:space="preserve">
-          <source>It was not possible to create a whse. receipt document.</source>
-          <target state="translated">Es konnte kein WE-Beleg errichtet werden (keine Restmenge bzw. WE-Beleg schon errichtet).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromAdviceOrder - NamedType CouldNotCreateWHSReceiptDocumentMsg</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 4048903660 - NamedType 2373545295" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to create a whs. receipt for Advice %1?</source>
-          <target state="translated">Möchten Sie für Avis %1 einen Wareneingang errichten?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromAdviceOrder - NamedType CreateWHSReceiptForAdviceQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 4048903660 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceled from User.</source>
-          <target state="translated">Abbruch durch Benutzer.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromAdviceOrder - NamedType CancelledByUserErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 785778628 - NamedType 2828252649" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to create a whs. receipt for order %1?</source>
-          <target state="translated">Wollen Sie für Bestellung %1 einen WE-Beleg errichten?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromPurchOrder - NamedType CreateWHSReceiptForOrderQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 785778628 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceled from User.</source>
-          <target state="translated">Abbruch durch Benutzer.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromPurchOrder - NamedType CancelledByUserErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3542296366 - Method 785778628 - NamedType 2259228722" size-unit="char" translate="yes" xml:space="preserve">
-          <source>It was not possible to create a whse. receipt document.</source>
-          <target state="translated">Es konnte kein WE-Beleg errichtet werden (keine Restmenge bzw. WE-Beleg schon errichtet).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Purchase Mgt - Method CreateWhsReceiptFromPurchOrder - NamedType CouldNotCreateWHSReceiptDocumentMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1106173794 - Method 1665861916 - NamedType 4236218040" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planning setup not found.</source>
@@ -110452,8 +110410,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advanced Text Mgt Tabs - Action TextCategories - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Advice Import Informations</source>
-          <target state="translated">Avis Importinformationen</target>
+          <source>Expected Whse. Receipts</source>
+          <target state="translated">Erwartete Wareneingänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Property Caption</note>
         </trans-unit>
@@ -110740,8 +110699,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Control Weight - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Action 2153707693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Open Document action.</source>
-          <target state="translated">Beleg öffnen</target>
+          <source>Opens the source document.</source>
+          <target state="translated">Öffnet das Herkunftsdokument.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Open Document - Property ToolTip</note>
         </trans-unit>
@@ -110758,16 +110718,30 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Action 1597981894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Create Whse. Receipt action.</source>
-          <target state="translated">Errichte Wareneingang</target>
+          <source>Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.</source>
+          <target state="translated">Erstellt einen Wareneingang, um einen Wareneingangs- und Einlagerungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Create Whs. Receipt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Action 1597981894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Whse. Receipt</source>
-          <target state="translated">Errichte Wareneingang</target>
+          <source>Create &amp;Whse. Receipt</source>
+          <target state="translated">&amp;Wareneingang errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Create Whs. Receipt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2380075739 - Action 2816106906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Expected Whse. Receipts.</source>
+          <target state="translated">Erw. Wareneingänge berechnen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Physical Whse. Receipt - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2380075739 - Action 2816106906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate Expected Whse. Receipts</source>
+          <target state="translated">Erw. Wareneingänge berechnen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Physical Whse. Receipt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 198529691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts Filter</source>
@@ -110788,8 +110762,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Filter - Control ExpectedReceiptDateFilter_G - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 198529691 - Control 3929798423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Location Filter</source>
-          <target state="translated">Lagerortfilter</target>
+          <source>Location Code Filter</source>
+          <target state="translated">Lagerortcode-Filter</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Filter - Control LocationFilter_G - Property Caption</note>
         </trans-unit>
@@ -111094,14 +111069,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advice - Action Canceled Advice - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1799743097 - Action 1597981894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Whs. Receipt</source>
-          <target state="translated">Wareneingang errichten</target>
+          <source>Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.</source>
+          <target state="translated">Erstellt einen Wareneingang, um einen Wareneingangs- und Einlagerungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advice - Action Create Whs. Receipt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1799743097 - Action 1597981894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Whs. Receipt</source>
-          <target state="translated">Wareneingang errichten</target>
+          <source>Create &amp;Whse. Receipt</source>
+          <target state="translated">&amp;Wareneingang errichten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advice - Action Create Whs. Receipt - Property Caption</note>
         </trans-unit>
@@ -122172,7 +122149,6 @@
         <trans-unit id="Page 2224008241 - Method 2917400936 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pictures: %1</source>
           <target state="translated">Bilder: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours Assgd Pic Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -136987,7 +136963,6 @@
         <trans-unit id="Page 3675503994 - Method 2634016969 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pictures: %1</source>
           <target state="translated">Bilder: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 : number of external documents.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Prevw Part - Method GetNoOfDocumentsText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -137144,7 +137119,6 @@
         <trans-unit id="Page 1911337900 - Control 1660940640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the HttpClient credentials to use the default network credentials for Windows authentication.</source>
           <target state="translated">Legt die HttpClient-Credentials so fest, dass die Standard-Netzwerk-Credentials für die Windows-Authentifizierung verwendet werden.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Default Windows Auth - Property ToolTip</note>
         </trans-unit>
@@ -137199,7 +137173,6 @@
         <trans-unit id="Page 1911337900 - Control 2554608773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the duration in milliseconds to wait before the request times out.</source>
           <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Timeout - Property ToolTip</note>
         </trans-unit>
@@ -137350,14 +137323,12 @@
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a new external document.</source>
           <target state="translated">Erstellen Sie ein neues Externes Dokument.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New</source>
           <target state="translated">Neu</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action New Ext. File Doc. - Property Caption</note>
         </trans-unit>
@@ -137388,7 +137359,6 @@
         <trans-unit id="Page 1932313237 - Action 4142070087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upload a file.</source>
           <target state="translated">Datei importieren und als eingebettetes Externes Dokument speichern.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File - Property ToolTip</note>
         </trans-unit>
@@ -143419,7 +143389,6 @@
         <trans-unit id="Page 579679959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>File Upload</source>
           <target state="translated">Datei-Upload</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FNDoc DragDrop Area - Property Caption</note>
         </trans-unit>
@@ -174314,7 +174283,6 @@
         <trans-unit id="Page 2032218999 - Method 2917400936 - NamedType 3432619684" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pictures: %1</source>
           <target state="translated">Bilder: %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Picture Part - Method GetNoOfPicturesText - NamedType NoOfPicturesTextLbl</note>
         </trans-unit>
@@ -179797,14 +179765,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1358221625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Advice Import Info</source>
-          <target state="translated">Avis Importinformationen</target>
+          <source>Expected Whse. Receipts</source>
+          <target state="translated">Erwartete Wareneingänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Advice Import Info - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1358221625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Advice Import Info</source>
+          <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Advice Import Info - Property Caption</note>
         </trans-unit>
@@ -226975,14 +226945,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Advanced Inventory Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 1358221625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Advice Import Info</source>
-          <target state="translated">Avis Importinformationen</target>
+          <source>Expected Whse. Receipts</source>
+          <target state="translated">Erwartete Wareneingänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Advice Import Info - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 1358221625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Advice Import Info</source>
+          <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Advice Import Info - Property Caption</note>
         </trans-unit>
