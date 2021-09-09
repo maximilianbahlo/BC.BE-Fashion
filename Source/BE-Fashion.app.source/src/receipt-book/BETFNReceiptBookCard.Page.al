@@ -6,8 +6,7 @@ page 5079393 "BET FN Receipt Book Card"
 {
     // BEDAV FD 17.12.15 Mängelliste + Feldeinblendung Herkunftsbeleg + WE errichten (SM)
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Receipt Book Card';
     PageType = Card;
     SourceTable = "BET FN Receipt Book";
