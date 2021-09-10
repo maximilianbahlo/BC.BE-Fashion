@@ -5,7 +5,6 @@
 /// </summary>
 codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc Storage"
 {
-
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
         FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';

@@ -1,11 +1,10 @@
 /// <summary>
-/// Provides the error handling implementation for URL fashion document storage values.
+/// Provides the handling implementation for URL fashion document storage values.
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
 codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Storage"
 {
-
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocument.TestField("Storage Pointer");
@@ -18,17 +17,17 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
         BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-        IsHandled: Boolean;
+        OutStream: OutStream;
+        ResponseOutStream: OutStream;
+        InStream: InStream;
+        ResponseInStream: InStream;
         Client: HttpClient;
         Response: HttpResponseMessage;
-        InStream: InStream;
+        IsHandled: Boolean;
         Format1Lbl: Label '%1:%2', Locked = true;
         Format2Lbl: Label 'Basic %1', Locked = true;
         HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
         HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
-        OutStream: OutStream;
-        ResponseOutStream: OutStream;
-        ResponseInStream: InStream;
     begin
         Client.Clear();
 
@@ -52,7 +51,7 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
             Error(HttpResponseErr);
 
         if not Response.IsSuccessStatusCode() then
-            Error(HttpStatusErr, Response.HttpStatusCode);
+            Error(HttpStatusErr, Response.HttpStatusCode());
 
         Response.Content().ReadAs(ResponseInStream);
 
@@ -63,7 +62,7 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
 
     procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        CannotUploadMsg: Label 'Files referenced via a URL cannot be uploaded. Please insert a URL in the field %1 instead.', Comment = '%1 storage pointer';
+        CannotUploadMsg: Label 'Files referenced via a URL cannot be uploaded. Please insert a URL in the field %1 instead.', Comment = '%1: Storage pointer';
     begin
         Message(CannotUploadMsg, BETFNFashionDocument.FieldCaption("Storage Pointer"));
         exit;
@@ -73,5 +72,4 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
     var
     begin
     end;
-
 }

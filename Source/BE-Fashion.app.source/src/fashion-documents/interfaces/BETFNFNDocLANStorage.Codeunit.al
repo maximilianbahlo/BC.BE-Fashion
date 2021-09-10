@@ -1,5 +1,4 @@
 #if ONPREM
-
 /// <summary>
 /// Provides the handling implementation for local network share fashion document storage values.
 /// 
@@ -7,11 +6,6 @@
 /// </summary>
 codeunit 5079275 "BET FN FN Doc LAN Storage" implements "BET FN Fashion Doc Storage"
 {
-    trigger OnRun()
-    begin
-    end;
-
-
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         FileManagement: Codeunit "File Management";
@@ -191,7 +185,9 @@ codeunit 5079275 "BET FN FN Doc LAN Storage" implements "BET FN Fashion Doc Stor
         exit(FriendlyName);
     end;
 
-    #endregion
+    #endregion helper
+
+    #region events
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateNewFileName(BETFNFashionDocument: Record "BET FN Fashion Document"; var SafeFileName: Text; var IsHandled: Boolean)
@@ -203,5 +199,6 @@ codeunit 5079275 "BET FN FN Doc LAN Storage" implements "BET FN Fashion Doc Stor
     begin
     end;
 
-#endif
+    #endregion events
 }
+#endif

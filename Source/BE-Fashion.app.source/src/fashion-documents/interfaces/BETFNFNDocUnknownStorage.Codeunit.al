@@ -1,12 +1,12 @@
 /// <summary>
-/// Provides the error handling implementation for unkown fashion document storage values.
+/// Provides the error handling implementation for unknown fashion document storage values.
+/// 
 /// Modules: [fashion-documents]
 /// </summary>
 codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc Storage"
 {
     var
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
-
 
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
@@ -42,9 +42,8 @@ codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc 
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
     begin
-        // TODO: Storage type by assigned type
         Message(StrSubstNo(InvalidValueErr, BETFNFashionDocTypAssgd.FieldCaption("Storage Type"), BETFNFashionDocTypAssgd.TableCaption()));
     end;
 
-    #endregion
+    #endregion helper
 }
