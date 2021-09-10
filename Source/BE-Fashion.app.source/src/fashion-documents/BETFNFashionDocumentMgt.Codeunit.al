@@ -363,7 +363,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     procedure OpenFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
     begin
         GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.OpenFile(BETFNFashionDocument);
@@ -371,7 +371,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
     begin
         GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.UploadFile(BETFNFashionDocument);
@@ -379,7 +379,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
     var
-        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
     begin
         GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.UploadBase64(BETFNFashionDocument, Data, FileName);
@@ -387,13 +387,13 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     local procedure FetchFileFromRemote(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
-        BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage";
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
     begin
         GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.FetchFileFromRemote(BETFNFashionDocument, TempBlob);
     end;
 
-    local procedure GetHandler(var BETFNFashionDocStorage: interface "BET FN Fashion Doc Storage"; BETFNFashionDocument: Record "BET FN Fashion Document")
+    local procedure GetHandler(var BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage"; BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocStorage := BETFNFashionDocument."Storage Type";
     end;
