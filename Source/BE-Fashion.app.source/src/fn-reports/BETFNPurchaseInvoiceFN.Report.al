@@ -14,11 +14,8 @@ report 5079405 "BET FN Purchase Invoice FN"
     // FN SF 17.04.15 Artikelnr2. schaltbar
     // FN DP 17.12.15 Layoutanpassungen
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInvoiceFN.rdlc';
-
     Caption = 'Purchase - Invoice';
     PreviewMode = PrintLayout;
 

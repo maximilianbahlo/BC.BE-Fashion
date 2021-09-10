@@ -5,7 +5,7 @@
 report 5079366 "BET FN Purchase Invt Per Vend"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInventoryperVendor.rdlc';
     Caption = 'Purchase Inventory per Vendor';

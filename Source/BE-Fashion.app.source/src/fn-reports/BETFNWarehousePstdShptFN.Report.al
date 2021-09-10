@@ -17,13 +17,12 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     // beterna CLI 05.11.2018 #1087 PrintSize
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung globale Variable in Fkt. "FormatAddressFields" (COD365 -> COD5079419)
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    ApplicationArea = Warehouse;
+    UsageCategory = Documents;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedShipmentFN.rdlc';
 
-    Caption = 'Whse. - Posted Shipment';
-    PreviewMode = PrintLayout;
+    Caption = 'Warehouse Posted Shipment';
 
     dataset
     {

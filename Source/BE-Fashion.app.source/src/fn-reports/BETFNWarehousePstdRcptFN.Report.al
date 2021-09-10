@@ -9,13 +9,11 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
     // BEDAV   HW  12.09.16 Picture angepasst
     // beterna ROP 14.06.18 #1141, Anp. Posted Whse. Receipt Header - OnAfterGetRecord()
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    ApplicationArea = Warehouse;
+    UsageCategory = Documents;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedReceiptFN.rdlc';
-
-    Caption = 'Whse. - Posted Receipt';
-    PreviewMode = PrintLayout;
+    Caption = 'Warehouse Posted Receipt';
 
     dataset
     {

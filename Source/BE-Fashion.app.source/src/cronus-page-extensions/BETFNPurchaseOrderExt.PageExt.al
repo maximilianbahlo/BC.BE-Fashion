@@ -53,7 +53,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 field("BET FN Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = all;
-                    Caption = 'Expected Receipt Date';
                     ToolTip = 'Specifies the Expected Receipt Date.';
                 }
 

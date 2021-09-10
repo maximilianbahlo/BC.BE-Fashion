@@ -13,11 +13,8 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
     // BEDAV   SF  20.05.16 Barcode aus ADDIN generieren
     // beterna ROP 18.06.18 #1141, Anp. zum Andruck von 40 Größen
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReturnOrderConfirmationFN.rdlc';
-
     Caption = 'Return Order Confirmation';
     PreviewMode = PrintLayout;
 

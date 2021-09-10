@@ -32,11 +32,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
     // beterna CLI 02.10.19 Entfernung OPP-Modul, Globale Variablen (OPPDisc2_G..OPPDisc5_G) angelegt, Dataset angepasst, Code auskommentiert
 
-    ApplicationArea = All;
-    UsageCategory = Lists;
+
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesInvoiceFN.rdlc';
-
+    EnableHyperlinks = true;
     Caption = 'Sales - Invoice';
     Permissions = TableData "Sales Shipment Buffer" = rimd;
     PreviewMode = PrintLayout;

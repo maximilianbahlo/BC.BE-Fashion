@@ -7,10 +7,9 @@ report 5079360 "BET FN Outstanding Orders"
     // BEDAV CLI 08.04.16 Ticket 516 -> Bericht kompilierbar gemacht, Feld PurchaseLine."Quantity (Single)" entfernt
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/OutstandingOrders.rdlc';
-
     Caption = 'Outstanding Orders';
 
     dataset

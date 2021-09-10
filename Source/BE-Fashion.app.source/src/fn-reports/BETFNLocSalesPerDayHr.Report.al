@@ -5,7 +5,7 @@
 report 5079368 "BET FN Loc Sales Per Day Hr"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/LocationSalesperDayHour.rdlc';
     Caption = 'Location Sales per Day and Hour';

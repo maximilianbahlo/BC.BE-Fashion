@@ -5,10 +5,10 @@
 report 5079362 "BET FN Item Variant Info"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemVariantInformation.rdlc';
-    Caption = 'Item Variant Information';
+    Caption = 'Item Overview';
 
     dataset
     {
