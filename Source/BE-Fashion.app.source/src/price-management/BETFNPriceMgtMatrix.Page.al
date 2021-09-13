@@ -721,8 +721,8 @@ page 5232625 "BET FN Price Mgt Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Disband Matrix';
-                    Tooltip = 'Disband Matrix';
-                    Image = CalculateLines;
+                    Tooltip = 'Disband the matrix and apply the changes to the source document';
+                    Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;

@@ -1,7 +1,6 @@
 /// <summary>
-/// 
-/// 
-/// Modules: [purch-line-matrix]
+/// [purch-line-matrix]
+/// Modules: 
 /// </summary>
 page 5079330 "BET FN Purchase Line Matrix"
 {
@@ -21,10 +20,10 @@ page 5079330 "BET FN Purchase Line Matrix"
 
     AutoSplitKey = true;
     Caption = 'Purchase Line Matrix';
-    DataCaptionFields = "Document Type", "Document No.";
+    DataCaptionExpression = ShowCaption();
     DeleteAllowed = false;
     InsertAllowed = false;
-    PageType = Worksheet;
+    PageType = ListPlus;
     SourceTable = "BET FN Purchase Line Matrix";
     UsageCategory = None;
 
@@ -34,798 +33,799 @@ page 5079330 "BET FN Purchase Line Matrix"
         {
             group("Purchase Matrix")
             {
-                Caption = 'Purchase Matrix';
-                group(Control1119402000)
+                Caption = 'General';
+                ShowCaption = false;
+                field("Show Sizes In Header"; ShowSizesInHeader)
                 {
-                    ShowCaption = false;
-                    field("Show Sizes In Header"; ShowSizesInHeader)
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if sizes will be shown in  the header.';
-                        Caption = 'Show Sizes in Header';
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if sizes will be shown in  the header.';
+                    Caption = 'Show Sizes in Header';
 
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update(false);
-                        end;
-                    }
-                    field("Show Price Line"; ShowPriceLine_G)
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if price lines will be shown.';
-                        Caption = 'Show Prices';
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(false);
+                    end;
+                }
+                field("Show Price Line"; ShowPriceLine_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if price lines will be shown.';
+                    Caption = 'Show Prices';
 
-                        trigger OnValidate()
-                        begin
-                            UpdateLineFilters();
-                        end;
-                    }
-                    field("Show Sum Lines"; ShowSumLines_G)
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if total lines will be shown.';
-                        Caption = 'Show Sums and Separators';
+                    trigger OnValidate()
+                    begin
+                        UpdateLineFilters();
+                    end;
+                }
+                field("Show Sum Lines"; ShowSumLines_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if total lines will be shown.';
+                    Caption = 'Show Sums and Separators';
 
-                        trigger OnValidate()
-                        begin
-                            UpdateLineFilters();
-                        end;
-                    }
+                    trigger OnValidate()
+                    begin
+                        UpdateLineFilters();
+                    end;
                 }
             }
-            repeater(Control1)
+            group("Lines")
             {
-                FreezeColumn = "Size Run";
-                IndentationColumn = 0;
-                ShowCaption = false;
-                field("Document Type"; Rec."Document Type")
+                Caption = 'Lines';
+                repeater(Control1)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
-                    Visible = false;
-                }
-                field("Line Type"; Rec."Line Type")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
-                }
-                field("Document No."; Rec."Document No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
-                    Visible = false;
-                }
-                field("Entry No."; Rec."Entry No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
-                    Visible = false;
-                }
-                field("Item No."; Rec."Item No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-                    Visible = ItemNoVisible_G;
-                }
-                field("Vendor Item No."; Rec."Vendor Item No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
-                    Visible = VendorItemNoVisible_G;
-                }
-                field("Lot Code"; Rec."Lot Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Code.';
-                    Visible = LotCodeVisible_G;
-                }
-                field("Lot Quantity"; Rec."Lot Quantity")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Quantity.';
-                    Editable = LotQuantityEditable_G;
-                    Visible = LotQuantityVisible_G;
+                    FreezeColumn = "Size Run";
+                    IndentationColumn = 0;
+                    ShowCaption = false;
+                    field("Document Type"; Rec."Document Type")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Type.';
+                        Visible = false;
+                    }
+                    field("Line Type"; Rec."Line Type")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Line Type.';
+                    }
+                    field("Document No."; Rec."Document No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
+                        Visible = false;
+                    }
+                    field("Entry No."; Rec."Entry No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Entry No.';
+                        Visible = false;
+                    }
+                    field("Item No."; Rec."Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Visible = ItemNoVisible_G;
+                    }
+                    field("Vendor Item No."; Rec."Vendor Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
+                        Visible = VendorItemNoVisible_G;
+                    }
+                    field("Lot Code"; Rec."Lot Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Code.';
+                        Visible = LotCodeVisible_G;
+                    }
+                    field("Lot Quantity"; Rec."Lot Quantity")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Quantity.';
+                        Editable = LotQuantityEditable_G;
+                        Visible = LotQuantityVisible_G;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        LotQuantityOnAfterValidate();
-                    end;
-                }
-                field(Colour; Rec.Colour)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
-                    Editable = ColourEditable;
-                }
-                field("Colour Description"; Rec."Colour Description")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
-                    Editable = ColourTextEditable_G;
-                }
-                field("Statistic Colour Code"; Rec."Statistic Colour Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
-                    Editable = StatisticColourEditable;
-                }
-                field("Vendor Colour Code"; Rec."Vendor Colour Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Colour Code.';
-                }
-                field("Vendor Colour Description"; Rec."Vendor Colour Description")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Colour Description.';
-                }
-                field("Assigned Order Line No."; Rec."Assigned Order Line No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Assigned Order Line No.';
-                    Visible = false;
-                }
-                field("Size Run"; Rec."Size Run")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
-                }
-                field("Size Line Line No."; Rec."Size Line Line No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Line Line No.';
-                    Visible = false;
-                }
-                field("Field 1"; Rec."Field 1")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
-                    CaptionClass = GetCaptionClassValue(1);
-                    Editable = FieldEditable1_G;
-                    Enabled = FieldEditable1_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            LotQuantityOnAfterValidate();
+                        end;
+                    }
+                    field(Colour; Rec.Colour)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
+                        Editable = ColourEditable;
+                    }
+                    field("Colour Description"; Rec."Colour Description")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
+                        Editable = ColourTextEditable_G;
+                    }
+                    field("Statistic Colour Code"; Rec."Statistic Colour Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Statistic Colour Code.';
+                        Editable = StatisticColourEditable;
+                    }
+                    field("Vendor Colour Code"; Rec."Vendor Colour Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Colour Code.';
+                    }
+                    field("Vendor Colour Description"; Rec."Vendor Colour Description")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Colour Description.';
+                    }
+                    field("Assigned Order Line No."; Rec."Assigned Order Line No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Assigned Order Line No.';
+                        Visible = false;
+                    }
+                    field("Size Run"; Rec."Size Run")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
+                    }
+                    field("Size Line Line No."; Rec."Size Line Line No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Line Line No.';
+                        Visible = false;
+                    }
+                    field("Field 1"; Rec."Field 1")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 1.';
+                        CaptionClass = GetCaptionClassValue(1);
+                        Editable = FieldEditable1_G;
+                        Enabled = FieldEditable1_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field1_OnAfterValidate();
-                    end;
-                }
-                field("Field 2"; Rec."Field 2")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
-                    CaptionClass = GetCaptionClassValue(2);
-                    Editable = FieldEditable2_G;
-                    Enabled = FieldEditable2_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field1_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 2"; Rec."Field 2")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 2.';
+                        CaptionClass = GetCaptionClassValue(2);
+                        Editable = FieldEditable2_G;
+                        Enabled = FieldEditable2_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field2_OnAfterValidate();
-                    end;
-                }
-                field("Field 3"; Rec."Field 3")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
-                    CaptionClass = GetCaptionClassValue(3);
-                    Editable = FieldEditable3_G;
-                    Enabled = FieldEditable3_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field2_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 3"; Rec."Field 3")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 3.';
+                        CaptionClass = GetCaptionClassValue(3);
+                        Editable = FieldEditable3_G;
+                        Enabled = FieldEditable3_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field3_OnAfterValidate();
-                    end;
-                }
-                field("Field 4"; Rec."Field 4")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
-                    CaptionClass = GetCaptionClassValue(4);
-                    Editable = FieldEditable4_G;
-                    Enabled = FieldEditable4_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field3_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 4"; Rec."Field 4")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 4.';
+                        CaptionClass = GetCaptionClassValue(4);
+                        Editable = FieldEditable4_G;
+                        Enabled = FieldEditable4_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field4_OnAfterValidate();
-                    end;
-                }
-                field("Field 5"; Rec."Field 5")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
-                    CaptionClass = GetCaptionClassValue(5);
-                    Editable = FieldEditable5_G;
-                    Enabled = FieldEditable5_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field4_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 5"; Rec."Field 5")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 5.';
+                        CaptionClass = GetCaptionClassValue(5);
+                        Editable = FieldEditable5_G;
+                        Enabled = FieldEditable5_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field5_OnAfterValidate();
-                    end;
-                }
-                field("Field 6"; Rec."Field 6")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
-                    CaptionClass = GetCaptionClassValue(6);
-                    Editable = FieldEditable6_G;
-                    Enabled = FieldEditable6_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field5_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 6"; Rec."Field 6")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 6.';
+                        CaptionClass = GetCaptionClassValue(6);
+                        Editable = FieldEditable6_G;
+                        Enabled = FieldEditable6_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field6_OnAfterValidate();
-                    end;
-                }
-                field("Field 7"; Rec."Field 7")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
-                    CaptionClass = GetCaptionClassValue(7);
-                    Editable = FieldEditable7_G;
-                    Enabled = FieldEditable7_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field6_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 7"; Rec."Field 7")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 7.';
+                        CaptionClass = GetCaptionClassValue(7);
+                        Editable = FieldEditable7_G;
+                        Enabled = FieldEditable7_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field7_OnAfterValidate();
-                    end;
-                }
-                field("Field 8"; Rec."Field 8")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
-                    CaptionClass = GetCaptionClassValue(8);
-                    Editable = FieldEditable8_G;
-                    Enabled = FieldEditable8_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field7_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 8"; Rec."Field 8")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 8.';
+                        CaptionClass = GetCaptionClassValue(8);
+                        Editable = FieldEditable8_G;
+                        Enabled = FieldEditable8_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field8_OnAfterValidate();
-                    end;
-                }
-                field("Field 9"; Rec."Field 9")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
-                    CaptionClass = GetCaptionClassValue(9);
-                    Editable = FieldEditable9_G;
-                    Enabled = FieldEditable9_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field8_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 9"; Rec."Field 9")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 9.';
+                        CaptionClass = GetCaptionClassValue(9);
+                        Editable = FieldEditable9_G;
+                        Enabled = FieldEditable9_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field9_OnAfterValidate();
-                    end;
-                }
-                field("Field 10"; Rec."Field 10")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
-                    CaptionClass = GetCaptionClassValue(10);
-                    Editable = FieldEditable10_G;
-                    Enabled = FieldEditable10_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field9_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 10"; Rec."Field 10")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 10.';
+                        CaptionClass = GetCaptionClassValue(10);
+                        Editable = FieldEditable10_G;
+                        Enabled = FieldEditable10_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field10_OnAfterValidate();
-                    end;
-                }
-                field("Field 11"; Rec."Field 11")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
-                    CaptionClass = GetCaptionClassValue(11);
-                    Editable = FieldEditable11_G;
-                    Enabled = FieldEditable11_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field10_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 11"; Rec."Field 11")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 11.';
+                        CaptionClass = GetCaptionClassValue(11);
+                        Editable = FieldEditable11_G;
+                        Enabled = FieldEditable11_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field11_OnAfterValidate();
-                    end;
-                }
-                field("Field 12"; Rec."Field 12")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
-                    CaptionClass = GetCaptionClassValue(12);
-                    Editable = FieldEditable12_G;
-                    Enabled = FieldEditable12_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field11_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 12"; Rec."Field 12")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 12.';
+                        CaptionClass = GetCaptionClassValue(12);
+                        Editable = FieldEditable12_G;
+                        Enabled = FieldEditable12_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field12_OnAfterValidate();
-                    end;
-                }
-                field("Field 13"; Rec."Field 13")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
-                    CaptionClass = GetCaptionClassValue(13);
-                    Editable = FieldEditable13_G;
-                    Enabled = FieldEditable13_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field12_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 13"; Rec."Field 13")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 13.';
+                        CaptionClass = GetCaptionClassValue(13);
+                        Editable = FieldEditable13_G;
+                        Enabled = FieldEditable13_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field13_OnAfterValidate();
-                    end;
-                }
-                field("Field 14"; Rec."Field 14")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
-                    CaptionClass = GetCaptionClassValue(14);
-                    Editable = FieldEditable14_G;
-                    Enabled = FieldEditable14_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field13_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 14"; Rec."Field 14")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 14.';
+                        CaptionClass = GetCaptionClassValue(14);
+                        Editable = FieldEditable14_G;
+                        Enabled = FieldEditable14_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field14_OnAfterValidate();
-                    end;
-                }
-                field("Field 15"; Rec."Field 15")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
-                    CaptionClass = GetCaptionClassValue(15);
-                    Editable = FieldEditable15_G;
-                    Enabled = FieldEditable15_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field14_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 15"; Rec."Field 15")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 15.';
+                        CaptionClass = GetCaptionClassValue(15);
+                        Editable = FieldEditable15_G;
+                        Enabled = FieldEditable15_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field15_OnAfterValidate();
-                    end;
-                }
-                field("Field 16"; Rec."Field 16")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
-                    CaptionClass = GetCaptionClassValue(16);
-                    Editable = FieldEditable16_G;
-                    Enabled = FieldEditable16_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field15_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 16"; Rec."Field 16")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 16.';
+                        CaptionClass = GetCaptionClassValue(16);
+                        Editable = FieldEditable16_G;
+                        Enabled = FieldEditable16_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field16_OnAfterValidate();
-                    end;
-                }
-                field("Field 17"; Rec."Field 17")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
-                    CaptionClass = GetCaptionClassValue(17);
-                    Editable = FieldEditable17_G;
-                    Enabled = FieldEditable17_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field16_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 17"; Rec."Field 17")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 17.';
+                        CaptionClass = GetCaptionClassValue(17);
+                        Editable = FieldEditable17_G;
+                        Enabled = FieldEditable17_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field17_OnAfterValidate();
-                    end;
-                }
-                field("Field 18"; Rec."Field 18")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
-                    CaptionClass = GetCaptionClassValue(18);
-                    Editable = FieldEditable18_G;
-                    Enabled = FieldEditable18_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field17_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 18"; Rec."Field 18")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 18.';
+                        CaptionClass = GetCaptionClassValue(18);
+                        Editable = FieldEditable18_G;
+                        Enabled = FieldEditable18_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field18_OnAfterValidate();
-                    end;
-                }
-                field("Field 19"; Rec."Field 19")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
-                    CaptionClass = GetCaptionClassValue(19);
-                    Editable = FieldEditable19_G;
-                    Enabled = FieldEditable19_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field18_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 19"; Rec."Field 19")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 19.';
+                        CaptionClass = GetCaptionClassValue(19);
+                        Editable = FieldEditable19_G;
+                        Enabled = FieldEditable19_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field19_OnAfterValidate();
-                    end;
-                }
-                field("Field 20"; Rec."Field 20")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
-                    CaptionClass = GetCaptionClassValue(20);
-                    Editable = FieldEditable20_G;
-                    Enabled = FieldEditable20_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field19_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 20"; Rec."Field 20")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 20.';
+                        CaptionClass = GetCaptionClassValue(20);
+                        Editable = FieldEditable20_G;
+                        Enabled = FieldEditable20_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field20_OnAfterValidate();
-                    end;
-                }
-                field("Field 21"; Rec."Field 21")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
-                    CaptionClass = GetCaptionClassValue(21);
-                    Editable = FieldEditable21_G;
-                    Enabled = FieldEditable21_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field20_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 21"; Rec."Field 21")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 21.';
+                        CaptionClass = GetCaptionClassValue(21);
+                        Editable = FieldEditable21_G;
+                        Enabled = FieldEditable21_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field21_OnAfterValidate();
-                    end;
-                }
-                field("Field 22"; Rec."Field 22")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
-                    CaptionClass = GetCaptionClassValue(22);
-                    Editable = FieldEditable22_G;
-                    Enabled = FieldEditable22_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field21_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 22"; Rec."Field 22")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 22.';
+                        CaptionClass = GetCaptionClassValue(22);
+                        Editable = FieldEditable22_G;
+                        Enabled = FieldEditable22_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field22_OnAfterValidate();
-                    end;
-                }
-                field("Field 23"; Rec."Field 23")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
-                    CaptionClass = GetCaptionClassValue(23);
-                    Editable = FieldEditable23_G;
-                    Enabled = FieldEditable23_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field22_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 23"; Rec."Field 23")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 23.';
+                        CaptionClass = GetCaptionClassValue(23);
+                        Editable = FieldEditable23_G;
+                        Enabled = FieldEditable23_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field23_OnAfterValidate();
-                    end;
-                }
-                field("Field 24"; Rec."Field 24")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
-                    CaptionClass = GetCaptionClassValue(24);
-                    Editable = FieldEditable24_G;
-                    Enabled = FieldEditable24_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field23_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 24"; Rec."Field 24")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 24.';
+                        CaptionClass = GetCaptionClassValue(24);
+                        Editable = FieldEditable24_G;
+                        Enabled = FieldEditable24_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field24_OnAfterValidate();
-                    end;
-                }
-                field("Field 25"; Rec."Field 25")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
-                    CaptionClass = GetCaptionClassValue(25);
-                    Editable = FieldEditable25_G;
-                    Enabled = FieldEditable25_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field24_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 25"; Rec."Field 25")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 25.';
+                        CaptionClass = GetCaptionClassValue(25);
+                        Editable = FieldEditable25_G;
+                        Enabled = FieldEditable25_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field25_OnAfterValidate();
-                    end;
-                }
-                field("Field 26"; Rec."Field 26")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
-                    CaptionClass = GetCaptionClassValue(26);
-                    Editable = FieldEditable26_G;
-                    Enabled = FieldEditable26_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field25_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 26"; Rec."Field 26")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 26.';
+                        CaptionClass = GetCaptionClassValue(26);
+                        Editable = FieldEditable26_G;
+                        Enabled = FieldEditable26_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field26_OnAfterValidate();
-                    end;
-                }
-                field("Field 27"; Rec."Field 27")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
-                    CaptionClass = GetCaptionClassValue(27);
-                    Editable = FieldEditable27_G;
-                    Enabled = FieldEditable27_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field26_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 27"; Rec."Field 27")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 27.';
+                        CaptionClass = GetCaptionClassValue(27);
+                        Editable = FieldEditable27_G;
+                        Enabled = FieldEditable27_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field27_OnAfterValidate();
-                    end;
-                }
-                field("Field 28"; Rec."Field 28")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
-                    CaptionClass = GetCaptionClassValue(28);
-                    Editable = FieldEditable28_G;
-                    Enabled = FieldEditable28_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field27_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 28"; Rec."Field 28")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 28.';
+                        CaptionClass = GetCaptionClassValue(28);
+                        Editable = FieldEditable28_G;
+                        Enabled = FieldEditable28_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field28_OnAfterValidate();
-                    end;
-                }
-                field("Field 29"; Rec."Field 29")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
-                    CaptionClass = GetCaptionClassValue(29);
-                    Editable = FieldEditable29_G;
-                    Enabled = FieldEditable29_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field28_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 29"; Rec."Field 29")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 29.';
+                        CaptionClass = GetCaptionClassValue(29);
+                        Editable = FieldEditable29_G;
+                        Enabled = FieldEditable29_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field29_OnAfterValidate();
-                    end;
-                }
-                field("Field 30"; Rec."Field 30")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
-                    CaptionClass = GetCaptionClassValue(30);
-                    Editable = FieldEditable30_G;
-                    Enabled = FieldEditable30_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field29_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 30"; Rec."Field 30")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 30.';
+                        CaptionClass = GetCaptionClassValue(30);
+                        Editable = FieldEditable30_G;
+                        Enabled = FieldEditable30_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field30_OnAfterValidate();
-                    end;
-                }
-                field("Field 31"; Rec."Field 31")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 31.';
-                    CaptionClass = GetCaptionClassValue(31);
-                    Editable = FieldEditable31_G;
-                    Enabled = FieldEditable31_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field30_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 31"; Rec."Field 31")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 31.';
+                        CaptionClass = GetCaptionClassValue(31);
+                        Editable = FieldEditable31_G;
+                        Enabled = FieldEditable31_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field31_OnAfterValidate();
-                    end;
-                }
-                field("Field 32"; Rec."Field 32")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 32.';
-                    CaptionClass = GetCaptionClassValue(32);
-                    Editable = FieldEditable32_G;
-                    Enabled = FieldEditable32_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field31_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 32"; Rec."Field 32")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 32.';
+                        CaptionClass = GetCaptionClassValue(32);
+                        Editable = FieldEditable32_G;
+                        Enabled = FieldEditable32_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field32_OnAfterValidate();
-                    end;
-                }
-                field("Field 33"; Rec."Field 33")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 33.';
-                    CaptionClass = GetCaptionClassValue(33);
-                    Editable = FieldEditable33_G;
-                    Enabled = FieldEditable33_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field32_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 33"; Rec."Field 33")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 33.';
+                        CaptionClass = GetCaptionClassValue(33);
+                        Editable = FieldEditable33_G;
+                        Enabled = FieldEditable33_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field33_OnAfterValidate();
-                    end;
-                }
-                field("Field 34"; Rec."Field 34")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 34.';
-                    CaptionClass = GetCaptionClassValue(34);
-                    Editable = FieldEditable34_G;
-                    Enabled = FieldEditable34_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field33_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 34"; Rec."Field 34")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 34.';
+                        CaptionClass = GetCaptionClassValue(34);
+                        Editable = FieldEditable34_G;
+                        Enabled = FieldEditable34_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field34_OnAfterValidate();
-                    end;
-                }
-                field("Field 35"; Rec."Field 35")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 35.';
-                    CaptionClass = GetCaptionClassValue(35);
-                    Editable = FieldEditable35_G;
-                    Enabled = FieldEditable35_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field34_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 35"; Rec."Field 35")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 35.';
+                        CaptionClass = GetCaptionClassValue(35);
+                        Editable = FieldEditable35_G;
+                        Enabled = FieldEditable35_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field35_OnAfterValidate();
-                    end;
-                }
-                field("Field 36"; Rec."Field 36")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 36.';
-                    CaptionClass = GetCaptionClassValue(36);
-                    Editable = FieldEditable36_G;
-                    Enabled = FieldEditable36_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field35_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 36"; Rec."Field 36")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 36.';
+                        CaptionClass = GetCaptionClassValue(36);
+                        Editable = FieldEditable36_G;
+                        Enabled = FieldEditable36_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field36_OnAfterValidate();
-                    end;
-                }
-                field("Field 37"; Rec."Field 37")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 37.';
-                    CaptionClass = GetCaptionClassValue(37);
-                    Editable = FieldEditable37_G;
-                    Enabled = FieldEditable37_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field36_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 37"; Rec."Field 37")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 37.';
+                        CaptionClass = GetCaptionClassValue(37);
+                        Editable = FieldEditable37_G;
+                        Enabled = FieldEditable37_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field37_OnAfterValidate();
-                    end;
-                }
-                field("Field 38"; Rec."Field 38")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 38.';
-                    CaptionClass = GetCaptionClassValue(38);
-                    Editable = FieldEditable38_G;
-                    Enabled = FieldEditable38_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field37_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 38"; Rec."Field 38")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 38.';
+                        CaptionClass = GetCaptionClassValue(38);
+                        Editable = FieldEditable38_G;
+                        Enabled = FieldEditable38_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field38_OnAfterValidate();
-                    end;
-                }
-                field("Field 39"; Rec."Field 39")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 39.';
-                    CaptionClass = GetCaptionClassValue(39);
-                    Editable = FieldEditable39_G;
-                    Enabled = FieldEditable39_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field38_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 39"; Rec."Field 39")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 39.';
+                        CaptionClass = GetCaptionClassValue(39);
+                        Editable = FieldEditable39_G;
+                        Enabled = FieldEditable39_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field39_OnAfterValidate();
-                    end;
-                }
-                field("Field 40"; Rec."Field 40")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 40.';
-                    CaptionClass = GetCaptionClassValue(40);
-                    Editable = FieldEditable40_G;
-                    Enabled = FieldEditable40_G;
-                    Style = Strong;
-                    StyleExpr = FieldsEmphasize;
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field39_OnAfterValidate();
+                        end;
+                    }
+                    field("Field 40"; Rec."Field 40")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 40.';
+                        CaptionClass = GetCaptionClassValue(40);
+                        Editable = FieldEditable40_G;
+                        Enabled = FieldEditable40_G;
+                        Style = Strong;
+                        StyleExpr = FieldsEmphasize;
 
-                    trigger OnValidate()
-                    begin
-                        CurrPage.SaveRecord();
-                        Field40_OnAfterValidate();
-                    end;
-                }
-                field("Total Qty."; Rec."Total Qty.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Qty.';
-                }
-                field(Amount; Rec.Amount)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                            Field40_OnAfterValidate();
+                        end;
+                    }
+                    field("Total Qty."; Rec."Total Qty.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Qty.';
+                    }
+                    field(Amount; Rec.Amount)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Amount.';
+                    }
                 }
             }
         }
@@ -909,21 +909,25 @@ page 5079330 "BET FN Purchase Line Matrix"
                         UpdateLineFilters();
                     end;
                 }
-                action("&Transfer Matrix")
+                action("&Disband  Matrix")
                 {
                     ApplicationArea = All;
-                    Caption = '&Transfer Matrix';
-                    Tooltip = '&Transfer Matrix';
-                    Image = CalculateLines;
+                    Caption = 'Disband Matrix';
+                    Tooltip = 'Disband the matrix and apply the changes to the source document';
+                    Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'Alt+F7';
 
                     trigger OnAction()
+                    var
+                        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                     begin
-                        Rec.DisbandMatrixlineOrder(Rec);
-                        CurrPage.Close();
+                        if BETFNPurchLnMatrixMgt.DisbandMatrixlineOrder(Rec, false) then begin
+                            MatrixDisbandedFromActionMenu := true;
+                            CurrPage.Close();
+                        end;
                     end;
                 }
                 action("&Add New Colour Line")
@@ -936,9 +940,11 @@ page 5079330 "BET FN Purchase Line Matrix"
                     PromotedCategory = Process;
 
                     trigger OnAction()
+                    var
+                        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                     begin
                         // BEDAV USC 06.11.15 ..
-                        AddNewColourLine();
+                        BETFNPurchLnMatrixMgt.AddNewColourLine(xRec);
                         SetFieldsEditable();
                         //.. BEDAV USC 06.11.15
                     end;
@@ -983,7 +989,12 @@ page 5079330 "BET FN Purchase Line Matrix"
     end;
 
     trigger OnClosePage()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
+        if not MatrixDisbandedFromActionMenu then
+            BETFNPurchLnMatrixMgt.DisbandMatrixlineOrder(Rec, true);
+
         MatrixLine_GT.SetRange("Document Class", Rec."Document Class");
         MatrixLine_GT.SetRange("Document Type", Rec."Document Type");
         MatrixLine_GT.SetRange("Document No.", Rec."Document No.");
@@ -1043,6 +1054,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         LotQuantityVisible_G := true;
         LotCodeVisible_G := true;
         VendorItemNoVisible_G := true;
+        MatrixDisbandedFromActionMenu := false;
     end;
 
     trigger OnOpenPage()
@@ -1093,31 +1105,10 @@ page 5079330 "BET FN Purchase Line Matrix"
         Matrix_GT: Record "BET FN Purchase Line Matrix";
         MatrixLine_GT: Record "BET FN Purchase Line Matrix";
         OrderLine_GT: Record "Purchase Line";
-        ItemNo_G: Code[20];
-        ItemDescr_G: array[5] of Text[50];
-        SizeCaption_G: array[40] of Code[30];
-        ShowPriceLine_G: Boolean;
-        Prefacing_G: Boolean;
-        ShowSizesInHeader: Boolean;
-        ShowSumLines_G: Boolean;
-        [InDataSet]
-        ItemNoVisible_G: Boolean;
-        [InDataSet]
-        VendorItemNoVisible_G: Boolean;
-        [InDataSet]
-        LotCodeVisible_G: Boolean;
-        [InDataSet]
-        LotQuantityVisible_G: Boolean;
-        [InDataSet]
-        FieldsEmphasize: Boolean;
-        [InDataSet]
-        LotQuantityEditable_G: Boolean;
         [InDataSet]
         ColourEditable: Boolean;
         [InDataSet]
         ColourTextEditable_G: Boolean;
-        [InDataSet]
-        StatisticColourEditable: Boolean;
         [InDataSet]
         FieldEditable1_G: Boolean;
         [InDataSet]
@@ -1198,6 +1189,28 @@ page 5079330 "BET FN Purchase Line Matrix"
         FieldEditable39_G: Boolean;
         [InDataSet]
         FieldEditable40_G: Boolean;
+        [InDataSet]
+        FieldsEmphasize: Boolean;
+        [InDataSet]
+        ItemNoVisible_G: Boolean;
+        [InDataSet]
+        LotCodeVisible_G: Boolean;
+        [InDataSet]
+        LotQuantityEditable_G: Boolean;
+        [InDataSet]
+        LotQuantityVisible_G: Boolean;
+        MatrixDisbandedFromActionMenu: Boolean;
+        Prefacing_G: Boolean;
+        ShowPriceLine_G: Boolean;
+        ShowSizesInHeader: Boolean;
+        ShowSumLines_G: Boolean;
+        [InDataSet]
+        StatisticColourEditable: Boolean;
+        [InDataSet]
+        VendorItemNoVisible_G: Boolean;
+        ItemNo_G: Code[20];
+        SizeCaption_G: array[40] of Code[30];
+        ItemDescr_G: array[5] of Text[50];
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Purchase Line Matrix")
     begin
@@ -1450,331 +1463,413 @@ page 5079330 "BET FN Purchase Line Matrix"
     end;
 
     local procedure LotQuantityOnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.UpdateLotQuantity(Rec);
-        Rec.AddUp(Rec);
+        BETFNPurchLnMatrixMgt.UpdateLotQuantity(Rec);
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
         CurrPage.Update(false);
     end;
 
     local procedure Field1_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 1" := Rec.FormatCell(Rec, Rec.FieldNo("Field 1"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 1"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 1" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 1"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 1"));
         CurrPage.Update(false);
     end;
 
     local procedure Field2_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 2" := Rec.FormatCell(Rec, Rec.FieldNo("Field 2"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 2"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 2" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 2"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 2"));
         CurrPage.Update(false);
     end;
 
     local procedure Field3_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 3" := Rec.FormatCell(Rec, Rec.FieldNo("Field 3"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 3"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 3" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 3"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 3"));
         CurrPage.Update(false);
     end;
 
     local procedure Field4_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 4" := Rec.FormatCell(Rec, Rec.FieldNo("Field 4"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 4"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 4" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 4"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 4"));
         CurrPage.Update(false);
     end;
 
     local procedure Field5_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 5" := Rec.FormatCell(Rec, Rec.FieldNo("Field 5"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 5"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 5" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 5"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 5"));
 
         CurrPage.Update(false);
     end;
 
     local procedure Field6_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 6" := Rec.FormatCell(Rec, Rec.FieldNo("Field 6"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 6"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 6" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 6"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 6"));
         CurrPage.Update(false);
     end;
 
     local procedure Field7_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 7" := Rec.FormatCell(Rec, Rec.FieldNo("Field 7"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 7"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 7" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 7"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 7"));
         CurrPage.Update(false);
     end;
 
     local procedure Field8_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 8" := Rec.FormatCell(Rec, Rec.FieldNo("Field 8"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 8"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 8" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 8"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 8"));
         CurrPage.Update(false);
     end;
 
     local procedure Field9_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 9" := Rec.FormatCell(Rec, Rec.FieldNo("Field 9"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 9"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 9" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 9"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 9"));
         CurrPage.Update(false);
     end;
 
     local procedure Field10_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 10" := Rec.FormatCell(Rec, Rec.FieldNo("Field 10"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 10"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 10" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 10"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 10"));
         CurrPage.Update(false);
     end;
 
     local procedure Field11_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 11" := Rec.FormatCell(Rec, Rec.FieldNo("Field 11"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 11"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 11" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 11"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 11"));
         CurrPage.Update(false);
     end;
 
     local procedure Field12_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 12" := Rec.FormatCell(Rec, Rec.FieldNo("Field 12"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 12"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 12" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 12"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 12"));
         CurrPage.Update(false);
     end;
 
     local procedure Field13_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 13" := Rec.FormatCell(Rec, Rec.FieldNo("Field 13"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 13"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 13" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 13"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 13"));
         CurrPage.Update(false);
     end;
 
     local procedure Field14_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 14" := Rec.FormatCell(Rec, Rec.FieldNo("Field 14"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 14"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 14" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 14"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 14"));
         CurrPage.Update(false);
     end;
 
     local procedure Field15_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 15" := Rec.FormatCell(Rec, Rec.FieldNo("Field 15"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 15"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 15" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 15"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 15"));
         CurrPage.Update(false);
     end;
 
     local procedure Field16_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 16" := Rec.FormatCell(Rec, Rec.FieldNo("Field 16"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 16"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 16" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 16"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 16"));
         CurrPage.Update(false);
     end;
 
     local procedure Field17_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 17" := Rec.FormatCell(Rec, Rec.FieldNo("Field 17"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 17"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 17" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 17"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 17"));
         CurrPage.Update(false);
     end;
 
     local procedure Field18_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 18" := Rec.FormatCell(Rec, Rec.FieldNo("Field 18"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 18"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 18" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 18"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 18"));
         CurrPage.Update(false);
     end;
 
     local procedure Field19_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 19" := Rec.FormatCell(Rec, Rec.FieldNo("Field 19"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 19"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 19" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 19"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 19"));
         CurrPage.Update(false);
     end;
 
     local procedure Field20_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 20" := Rec.FormatCell(Rec, Rec.FieldNo("Field 20"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 20"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 20" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 20"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 20"));
         CurrPage.Update(false);
     end;
 
     local procedure Field21_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 21" := Rec.FormatCell(Rec, Rec.FieldNo("Field 21"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 21"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 21" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 21"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 21"));
         CurrPage.Update(false);
     end;
 
     local procedure Field22_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 22" := Rec.FormatCell(Rec, Rec.FieldNo("Field 22"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 22"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 22" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 22"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 22"));
         CurrPage.Update(false);
     end;
 
     local procedure Field23_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 23" := Rec.FormatCell(Rec, Rec.FieldNo("Field 23"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 23"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 23" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 23"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 23"));
         CurrPage.Update(false);
     end;
 
     local procedure Field24_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 24" := Rec.FormatCell(Rec, Rec.FieldNo("Field 24"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 24"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 24" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 24"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 24"));
         CurrPage.Update(false);
     end;
 
     local procedure Field25_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 25" := Rec.FormatCell(Rec, Rec.FieldNo("Field 25"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 25"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 25" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 25"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 25"));
 
         CurrPage.Update(false);
     end;
 
     local procedure Field26_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 26" := Rec.FormatCell(Rec, Rec.FieldNo("Field 26"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 26"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 26" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 26"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 26"));
         CurrPage.Update(false);
     end;
 
     local procedure Field27_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 27" := Rec.FormatCell(Rec, Rec.FieldNo("Field 27"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 27"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 27" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 27"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 27"));
         CurrPage.Update(false);
     end;
 
     local procedure Field28_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 28" := Rec.FormatCell(Rec, Rec.FieldNo("Field 28"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 28"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 28" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 28"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 28"));
         CurrPage.Update(false);
     end;
 
     local procedure Field29_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 29" := Rec.FormatCell(Rec, Rec.FieldNo("Field 29"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 29"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 29" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 29"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 29"));
         CurrPage.Update(false);
     end;
 
     local procedure Field30_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 30" := Rec.FormatCell(Rec, Rec.FieldNo("Field 30"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 30"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 30" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 30"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 30"));
         CurrPage.Update(false);
     end;
 
     local procedure Field31_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 31" := Rec.FormatCell(Rec, Rec.FieldNo("Field 31"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 31"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 31" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 31"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 31"));
         CurrPage.Update(false);
     end;
 
     local procedure Field32_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 32" := Rec.FormatCell(Rec, Rec.FieldNo("Field 32"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 32"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 32" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 32"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 32"));
         CurrPage.Update(false);
     end;
 
     local procedure Field33_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 33" := Rec.FormatCell(Rec, Rec.FieldNo("Field 33"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 33"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 33" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 33"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 33"));
         CurrPage.Update(false);
     end;
 
     local procedure Field34_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 34" := Rec.FormatCell(Rec, Rec.FieldNo("Field 34"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 34"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 34" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 34"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 34"));
         CurrPage.Update(false);
     end;
 
     local procedure Field35_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 35" := Rec.FormatCell(Rec, Rec.FieldNo("Field 35"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 35"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 35" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 35"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 35"));
         CurrPage.Update(false);
     end;
 
     local procedure Field36_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 36" := Rec.FormatCell(Rec, Rec.FieldNo("Field 36"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 36"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 36" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 36"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 36"));
         CurrPage.Update(false);
     end;
 
     local procedure Field37_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 37" := Rec.FormatCell(Rec, Rec.FieldNo("Field 37"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 37"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 37" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 37"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 37"));
         CurrPage.Update(false);
     end;
 
     local procedure Field38_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 38" := Rec.FormatCell(Rec, Rec.FieldNo("Field 38"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 38"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 38" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 38"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 38"));
         CurrPage.Update(false);
     end;
 
     local procedure Field39_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 39" := Rec.FormatCell(Rec, Rec.FieldNo("Field 39"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 39"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 39" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 39"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 39"));
         CurrPage.Update(false);
     end;
 
     local procedure Field40_OnAfterValidate()
+    var
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
-        Rec.AddUp(Rec);
-        Rec."Field 40" := Rec.FormatCell(Rec, Rec.FieldNo("Field 40"));
-        Rec.PriceToRightSide(Rec, Rec.FieldNo("Field 40"));
+        BETFNPurchLnMatrixMgt.AddUp(Rec);
+        Rec."Field 40" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 40"));
+        BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 40"));
         CurrPage.Update(false);
     end;
 
@@ -1794,71 +1889,20 @@ page 5079330 "BET FN Purchase Line Matrix"
             exit(SizeCaption_G[FieldNo_P]);
     end;
 
-    local procedure AddNewColourLine()
+    local procedure ShowCaption(): Text
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        PurchLineMatrix_LT: Record "BET FN Purchase Line Matrix";
-        PurchLineMatrixSize_LT: Record "BET FN Purchase Line Matrix";
-        Vendor_LT: Record Vendor;
-        LineNo_L: Integer;
-        ColourCode_L: Code[35];
-        ColourDescription_L: Text[50];
-        StatisticColour_L: Code[10];
-        ColourExistsErr: Label 'Colour %1 %2 is already exists in table %3', Comment = '%1 %2 %3';
-        VendorColour_L: Code[35];
-        VendorColourDescription_L: Text[50];
+        Vendor: Record Vendor;
+        VendorName: Text;
     begin
-        // BEDAV USC 06.11.15 ..
-        PurchLineMatrixSize_LT.Reset();
-        PurchLineMatrixSize_LT.SetRange("Document Class", xRec."Document Class");
-        PurchLineMatrixSize_LT.SetRange("Document Type", xRec."Document Type");
-        PurchLineMatrixSize_LT.SetRange("Document No.", xRec."Document No.");
-        PurchLineMatrixSize_LT.SetRange("Line Type", PurchLineMatrixSize_LT."Line Type"::Size);
-        PurchLineMatrixSize_LT.SetRange("Entry No.", xRec."Size Line Line No.");
-        PurchLineMatrixSize_LT.Find('-');
-
-        PurchLineMatrix_LT.Reset();
-        PurchLineMatrix_LT.SetRange("Document Class", PurchLineMatrix_LT."Document Class"::Purchase);
-        PurchLineMatrix_LT.SetRange("Document Type", PurchLineMatrixSize_LT."Document Type");
-        PurchLineMatrix_LT.SetRange("Document No.", PurchLineMatrixSize_LT."Document No.");
-        PurchLineMatrix_LT.SetRange("Item No.", PurchLineMatrixSize_LT."Item No.");
-        PurchLineMatrix_LT.SetRange("Size Run", PurchLineMatrixSize_LT."Size Run");
-        PurchLineMatrix_LT.SetRange("Line Type", PurchLineMatrix_LT."Line Type"::"Qty.");
-        if PurchLineMatrix_LT.FindLast() then
-            LineNo_L := PurchLineMatrix_LT."Entry No." + 100
-        else
-            LineNo_L := PurchLineMatrixSize_LT."Entry No." + 100;
-
-        PurchLineMatrix_LT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
-        if PurchLineMatrix_LT.FindSet() then
-            Error(ColourExistsErr, ColoursAssigned_LT."Colour Code", ColoursAssigned_LT."Colour Description", PurchLineMatrix_LT.TableCaption())
-        else begin
-            PurchLineMatrix_LT.Init();
-            PurchLineMatrix_LT."Document Class" := PurchLineMatrix_LT."Document Class"::Purchase;
-            PurchLineMatrix_LT."Document Type" := PurchLineMatrixSize_LT."Document Type";
-            PurchLineMatrix_LT."Document No." := PurchLineMatrixSize_LT."Document No.";
-            PurchLineMatrix_LT."Entry No." := LineNo_L;
-            PurchLineMatrix_LT."Item Category Code" := PurchLineMatrixSize_LT."Item Category Code";
-            PurchLineMatrix_LT."Item No." := PurchLineMatrixSize_LT."Item No.";
-            PurchLineMatrix_LT."Assigned Order Line No." := PurchLineMatrixSize_LT."Assigned Order Line No.";
-            PurchLineMatrix_LT."Line Type" := PurchLineMatrix_LT."Line Type"::"Qty.";
-            PurchLineMatrix_LT."Size Run" := PurchLineMatrixSize_LT."Size Run";
-            PurchLineMatrix_LT."Size Line Line No." := PurchLineMatrixSize_LT."Size Line Line No.";
-            PurchLineMatrix_LT."Buy-from Vendor No." := PurchLineMatrixSize_LT."Buy-from Vendor No.";
-            PurchLineMatrix_LT."Vendor Item No." := PurchLineMatrixSize_LT."Vendor Item No.";
-            PurchLineMatrix_LT.Colour := ColourCode_L;
-            PurchLineMatrix_LT."Colour Description" := ColourDescription_L;
-            PurchLineMatrix_LT."Statistic Colour Code" := StatisticColour_L;
-            PurchLineMatrix_LT."Vendor Colour Code" := VendorColour_L;
-            PurchLineMatrix_LT."Vendor Colour Description" := VendorColourDescription_L;
-            PurchLineMatrix_LT."Lot Quantity" := 1;
-            PurchLineMatrix_LT.Insert();
-        end;
-
-        Vendor_LT.Get(PurchLineMatrix_LT."Buy-from Vendor No.");
-        if Vendor_LT."BET FN Purch Only Allowd Vrnts" then
-            PurchLineMatrix_LT.CheckItemVariant(PurchLineMatrix_LT);
-        //..BEDAV USC 06.11.15
+        if Vendor.Get(Rec."Buy-from Vendor No.") then begin
+            if StrLen(Vendor.Name) > 30 then
+                VendorName := Copystr(Vendor.Name, 1, 30) + '...'
+            else
+                VendorName := Vendor.Name;
+            exit(Format(Rec."Document Type") + ' ' + Rec."Document No." + ' ∙ ' + Vendor."No." + ' ' + VendorName)
+        end else
+            exit('');
     end;
+
 }
 

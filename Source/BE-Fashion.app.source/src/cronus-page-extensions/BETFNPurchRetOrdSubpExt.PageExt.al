@@ -39,8 +39,8 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
             action("BET FN Matrix Input")
             {
                 ApplicationArea = All;
-                Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                Caption = 'Matri&x Input';
+                Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -48,9 +48,9 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
 
                 trigger OnAction()
                 var
-                    PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                    BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                 begin
-                    PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
                 end;
             }
         }

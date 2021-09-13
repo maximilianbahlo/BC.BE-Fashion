@@ -808,7 +808,7 @@ page 5079368 "BET FN Transfer Line Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Disband Matrix';
-                    Tooltip = 'Disband Matrix';
+                    Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;

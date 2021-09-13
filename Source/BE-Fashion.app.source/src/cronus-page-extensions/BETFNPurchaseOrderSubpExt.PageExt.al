@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [purch-line-matrix]
 /// </summary>
 pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order Subform"
 {
@@ -277,13 +277,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Code.';
-                Visible = ShowVendorColours_G;
+                Visible = BETFNShowVendorColours;
             }
             field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Vendor Colour Description.';
-                Visible = ShowVendorColours_G;
+                Visible = BETFNShowVendorColours;
             }
             field("BET FN Label Type"; Rec."BET FN Label Type")
             {
@@ -389,7 +389,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    BETFNCallPurchaseLineMatrix(false, true);
+                    BETFNCallPurchaseLineMatrixLot(false, true);
                 end;
             }
         }
@@ -523,33 +523,18 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             action("BET FN Matrix Prefacing")
             {
                 ApplicationArea = All;
-                Caption = 'Matrix Prefacing';
-                Tooltip = 'Matrix Prefacing';
+                Caption = 'Matri&x Input';
+                Tooltip = 'Open the purchase line matrix.';
                 Ellipsis = true;
                 Image = CalculateLines;
-                ShortCutKey = 'STGR+F7';
+                ShortCutKey = 'Alt+F7';
                 Promoted = true;
                 PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
-                    BETFNMatrixOpenPrefacing();
-                end;
-            }
-            action("BET FN Stock Receipt Matrix")
-            {
-                ApplicationArea = All;
-                Caption = 'Stock Receipt Matrix';
-                Tooltip = 'Stock Receipt Matrix';
-                Ellipsis = true;
-                Enabled = false;
-                Image = CalculateLines;
-                ShortCutKey = 'Alt+F8';
-                Visible = false;
-
-                trigger OnAction()
-                begin
-                    BETFNMatrixOpenStockReceipt();
+                    // [purch-line-matrix]
+                    BETFNCallPurchaseLineMatrix();
                 end;
             }
             action("BET FN Activate Cancel")
@@ -557,7 +542,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Caption = 'Activate cancel';
                 Tooltip = 'Activate cancel';
-                Image = Start;
+                Image = CancelLine;
                 Promoted = true;
                 PromotedIsBig = true;
 
@@ -571,7 +556,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Caption = 'Deactivate cancel';
                 Tooltip = 'Deactivate cancel';
-                Image = Stop;
+                Image = CancelLine;
                 Promoted = true;
                 PromotedIsBig = true;
 
@@ -585,7 +570,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     var
         [InDataSet]
-        ShowVendorColours_G: Boolean;
+        BETFNShowVendorColours: Boolean;
 
     procedure BETFNCreateItem()
     var
@@ -617,63 +602,21 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    procedure BETFNMatrixOpenPrefacing()
+    procedure BETFNCallPurchaseLineMatrix()
     var
-        MatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        Item_LT: Record Item;
-        Vendor_LT: Record Vendor;
-        PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
+        Vendor: Record Vendor;
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         // BEDAV USC 16.10.15..
-        Vendor_LT.Get(Rec."Buy-from Vendor No.");
-        MatrixLine_LT.SetVendorColours(Vendor_LT."BET FN Use Vendor Colours");
+        Vendor.Get(Rec."Buy-from Vendor No.");
+        BETFNPurchLnMatrixMgt.SetVendorColours(Vendor."BET FN Use Vendor Colours");
         // ..BEDAV USC 16.10.15
 
         BETFNCreateItem();
 
-        Rec.TestField(Type, Rec.Type::Item);
-        Rec.TestField("No.");
-        if not Item_LT.Get(Rec."No.") then begin
-            Rec."No." := '';
-            Rec.Modify();
-        end;
+        BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
 
-        MatrixLine_LT.CreateLines(Rec, true);
-        Commit();
-        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Purchase);
-        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
-        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2&<>%3', MatrixLine_LT."Line Type"::"Unit Cost",
-                                                             MatrixLine_LT."Line Type"::"Gross Sales Price",
-                                                             MatrixLine_LT."Line Type"::"Label Price");
-        PurchaseLineMatrix_LP.DefPrefacing(Rec, true);
-        PurchaseLineMatrix_LP.RunModal();
         CurrPage.Update();  // BEDAV USC
-        Clear(PurchaseLineMatrix_LP);
-    end;
-
-    procedure BETFNMatrixOpenStockReceipt()
-    var
-        MatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
-    begin
-        Rec.TestField(Type, Rec.Type::Item);
-
-        BETFNCreateItem();
-
-        Rec.TestField("No.");
-        MatrixLine_LT.CreateLines(Rec, false);
-        Commit();
-        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Purchase);
-        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
-        MatrixLine_LT.SetRange("Document No.", Rec."Document No.");
-        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2&<>%3', MatrixLine_LT."Line Type"::"Unit Cost",
-                                                             MatrixLine_LT."Line Type"::"Gross Sales Price",
-                                                             MatrixLine_LT."Line Type"::"Label Price");
-
-        PurchaseLineMatrix_LP.DefPrefacing(Rec, false);
-        PurchaseLineMatrix_LP.RunModal();
-        Clear(PurchaseLineMatrix_LP);
     end;
 
     procedure BETFNShowIDNREntries()
@@ -724,7 +667,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Rec.Modify();
     end;
 
-    procedure BETFNCallPurchaseLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
+    local procedure BETFNCallPurchaseLineMatrixLot(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
         BETFNPurchLineMatrixLot: Page "BET FN Purch Line Matrix Lot";
     begin
@@ -792,7 +735,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     begin
         // BEDAV USC 05.11.15...
         if Vendor_LT.Get(VendorNo_P) then
-            ShowVendorColours_G := Vendor_LT."BET FN Use Vendor Colours";
+            BETFNShowVendorColours := Vendor_LT."BET FN Use Vendor Colours";
         // ..BEDAV USC 05.11.15
         CurrPage.Update();  //beterna DAN 15.11.17
     end;

@@ -16,7 +16,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
     //                                   - "Quantity TotalEmphasize" -> QuantityTotalEmphasize_G
     //                                   - "Amount TotalEmphasize" -> AmountTotalEmphasize_G
 
-    Caption = 'Sls. Line Matrix';
+    Caption = 'Sales Line Matrix';
+    DataCaptionExpression = ShowCaption();
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = ListPlus;
@@ -31,27 +32,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
             group(General)
             {
                 Caption = 'General';
-                field("No."; SalesHeader_GT."No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
-                    Caption = 'No.';
-                    Editable = false;
-                }
-                field("Sell-to Customer No."; SalesHeader_GT."Sell-to Customer No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
-                    Caption = 'Customer No.';
-                    Editable = false;
-                }
-                field("Sell-to Customer Name"; SalesHeader_GT."Sell-to Customer Name")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer Name.';
-                    Caption = 'Customer Name';
-                    Editable = false;
-                }
+                ShowCaption = false;
                 field(IgnoreAvail; SuspendAvailCheck_G)
                 {
                     ApplicationArea = All;
@@ -887,6 +868,55 @@ page 5079313 "BET FN Sales Line Matrix 2"
     {
         area(processing)
         {
+            group(Functions)
+            {
+                Caption = 'F&unctions';
+                Visible = FnBtnVisible;
+                action("Delete quantities for date")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Delete quantities for date';
+                    Tooltip = 'Delete quantities for date';
+                    Image = DeleteQtyToHandle;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    Visible = FnBtnVisible;
+
+                    trigger OnAction()
+                    begin
+                        CallDeleteQuantitiesForDate();
+                    end;
+                }
+                action("Disband Matrix")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Disband Matrix';
+                    Tooltip = 'Disband the matrix and apply the changes to the source document';
+                    Image = RefreshLines;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Alt+F7';
+                    Visible = FnBtnVisible;
+
+                    trigger OnAction()
+                    begin
+                        //BEDAV SF 18.03.16...
+                        if DisbandMatrix(false) then begin
+                            MatrixDisbandedFromActionMenu := true;
+                            //...BEDAV SF 18.03.16
+                            //STATT:
+                            /*
+                            MatrixMgt_LC.DisbandMatrixIntoSalesLine(MatrixBufferTemp_GTT,SalesLine_GT);
+                            
+                            MatrixBufferTemp_GTT.Reset();
+                            MatrixBufferTemp_GTT.DeleteAll();
+                            CurrPage.EDITABLE(false);
+                            */
+                            CurrPage.Close();
+                        end;
+                    end;
+                }
+            }
             action(AvailabilityBtn)
             {
                 ApplicationArea = All;
@@ -911,55 +941,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                             AvailabilityEditing_LP.GetUpdatedMatrixBuffer(TempMatrixBufferForProcesses_GTT);
                     end;
                 end;
-            }
-            group(Functions)
-            {
-                Caption = 'F&unctions';
-                Visible = FnBtnVisible;
-                action("Delete quantities for date")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Delete quantities for date';
-                    Tooltip = 'Delete quantities for date';
-                    Image = DeleteQtyToHandle;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    Visible = FnBtnVisible;
-
-                    trigger OnAction()
-                    begin
-                        CallDeleteQuantitiesForDate();
-                    end;
-                }
-                action("Disband Matrix")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Disband Matrix';
-                    Tooltip = 'Disband Matrix';
-                    Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    ShortCutKey = 'Alt+F7';
-                    Visible = FnBtnVisible;
-
-                    trigger OnAction()
-                    begin
-                        //BEDAV SF 18.03.16...
-                        if DisbandMatrix(false) then begin
-                            DisbandMatrixFromActionMenü_G := true;
-                            //...BEDAV SF 18.03.16
-                            //STATT:
-                            /*
-                            MatrixMgt_LC.DisbandMatrixIntoSalesLine(MatrixBufferTemp_GTT,SalesLine_GT);
-                            
-                            MatrixBufferTemp_GTT.Reset();
-                            MatrixBufferTemp_GTT.DeleteAll();
-                            CurrPage.EDITABLE(false);
-                            */
-                            CurrPage.Close();
-                        end;
-                    end;
-                }
             }
         }
     }
@@ -993,7 +974,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
     trigger OnClosePage()
     begin
         //BEDAV SF 18.03.16...
-        if not DisbandMatrixFromActionMenü_G then
+        if not MatrixDisbandedFromActionMenu then
             if DisbandMatrix(true) then;
         //...BEDAV SF 18.03.16
     end;
@@ -1094,7 +1075,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         ItemNoVisible := true;
         SubFormVisible := true;
 
-        DisbandMatrixFromActionMenü_G := false; //BEDAV SF 18.03.16
+        MatrixDisbandedFromActionMenu := false; //BEDAV SF 18.03.16
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -1312,7 +1293,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible39_G: Boolean;
         [InDataSet]
         FieldVisible40_G: Boolean;
-        "DisbandMatrixFromActionMenü_G": Boolean;
+        MatrixDisbandedFromActionMenu: Boolean;
         MaxSizes_G: Integer;
 
     procedure SetupMatrixForm()
@@ -1989,6 +1970,21 @@ page 5079313 "BET FN Sales Line Matrix 2"
             CurrPage.Editable(false);
         end;
         exit(true);
+    end;
+
+    local procedure ShowCaption(): Text
+    var
+        Customer: Record Customer;
+        CustomerName: Text;
+    begin
+        if Customer.Get(SalesLine_GT."Sell-to Customer No.") then begin
+            if StrLen(Customer.Name) > 30 then
+                CustomerName := Copystr(Customer.Name, 1, 30) + '...'
+            else
+                CustomerName := Customer.Name;
+            exit(Format(SalesLine_GT."Document Type") + ' ' + SalesLine_GT."Document No." + ' ∙ ' + Customer."No." + ' ' + CustomerName)
+        end else
+            exit('');
     end;
 }
 

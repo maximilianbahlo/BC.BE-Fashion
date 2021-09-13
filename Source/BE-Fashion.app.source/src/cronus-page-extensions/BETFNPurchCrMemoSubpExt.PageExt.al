@@ -49,15 +49,15 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
             {
                 ApplicationArea = All;
                 Caption = 'Matri&x Input';
-                Tooltip = 'Matri&x Input';
+                Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+F7';
 
                 trigger OnAction()
                 var
-                    PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                    BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                 begin
-                    PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
                 end;
             }
         }

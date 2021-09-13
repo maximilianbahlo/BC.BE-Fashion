@@ -620,21 +620,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    procedure MatrixOpenPrefacing_FN(PurchaseLine_PT: Record "Purchase Line")
-    var
-        MatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        PurchaseLineMatrix_LP: Page "BET FN Purchase Line Matrix";
-    begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        PurchaseLine_PT.TestField(Type, PurchaseLine_PT.Type::Item);
-        PurchaseLine_PT.TestField("No.");
-        MatrixLine_LT.CreateLines(PurchaseLine_PT, true);
-        Commit();
-        PurchaseLineMatrix_LP.DefPrefacing(PurchaseLine_PT, true);
-        PurchaseLineMatrix_LP.RunModal();
-        Clear(PurchaseLineMatrix_LP);
-    end;
-
     procedure SetNOSInHeader_FN(PurchLine_PT: Record "Purchase Line")
     var
         PurchHeader_LT: Record "Purchase Header";

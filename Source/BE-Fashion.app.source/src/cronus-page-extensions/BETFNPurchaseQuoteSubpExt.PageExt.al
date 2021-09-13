@@ -33,16 +33,16 @@ pageextension 5407881 "BET FN Purchase Quote Subp Ext" extends "Purchase Quote S
             action("BET FN Matrix Input")
             {
                 ApplicationArea = All;
-                Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                Caption = 'Matri&x Input';
+                Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+F7';
 
                 trigger OnAction()
                 var
-                    PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                    BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
                 begin
-                    PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                    BETFNPurchLnMatrixMgt.MatrixOpenPrefacing(Rec);
                 end;
             }
         }

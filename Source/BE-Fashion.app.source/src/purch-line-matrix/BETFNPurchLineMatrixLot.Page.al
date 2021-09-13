@@ -1,7 +1,6 @@
 /// <summary>
-/// 
-/// 
-/// Modules: [purch-line-matrix]
+/// [purch-line-matrix]
+/// Modules: 
 /// </summary>
 page 5079373 "BET FN Purch Line Matrix Lot"
 {
@@ -998,7 +997,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                 {
                     ApplicationArea = All;
                     Caption = 'Disband Matrix';
-                    Tooltip = 'Disband Matrix';
+                    Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;

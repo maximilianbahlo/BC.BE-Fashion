@@ -210,97 +210,110 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 end;
             }
         }
-
-        addafter("F&unctions")
+        addafter("&Line")
         {
-            action("BET FN Distribution Shipment Dates")
+            group("BET FN F&unctions")
             {
-                ApplicationArea = All;
-                Caption = 'Distribution Shipment Dates';
-                Tooltip = 'Distribution Shipment Dates';
-                Image = Track;
+                Caption = 'F&unctions';
+                Image = "Action";
+                action("BET FN Matrix In")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Matri&x Input';
+                    Tooltip = 'Open the sales line matrix.';
+                    Image = CalculateLines;
+                    ShortCutKey = 'Alt+F7';
+                    Promoted = true;
+                    PromotedIsBig = true;
 
-                trigger OnAction()
-                begin
-                    BETFNCallDistribShipDate();
-                end;
-            }
-            action("BET FN Matrix In")
-            {
-                ApplicationArea = All;
-                Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
-                Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                    trigger OnAction()
+                    begin
+                        BETFNCallSalesLineMatrix(false, true);
+                    end;
+                }
+                action("BET FN Matrix Delivery")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Matrix Delivery';
+                    Tooltip = 'Matrix Delivery';
+                    Image = ShowMatrix;
+                    ShortCutKey = 'Alt+F8';
 
-                trigger OnAction()
-                begin
-                    BETFNCallSalesLineMatrix(false, true);
-                end;
-            }
-            action("BET FN Matrix Delivery")
-            {
-                ApplicationArea = All;
-                Caption = 'Matrix Delivery';
-                Tooltip = 'Matrix Delivery';
-                Image = ShowMatrix;
-                ShortCutKey = 'Alt+F8';
+                    trigger OnAction()
+                    begin
+                        BETFNMatrixOpenStockReceipt();
+                    end;
+                }
+                action("BET FN Activate Cancel")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Activate cancel';
+                    Tooltip = 'Activate cancel';
+                    Image = CancelLine;
+                    Promoted = true;
+                    PromotedIsBig = true;
 
-                trigger OnAction()
-                begin
-                    BETFNMatrixOpenStockReceipt();
-                end;
-            }
-            action("BET FN Activate Cancel")
-            {
-                ApplicationArea = All;
-                Caption = 'Activate cancel';
-                Tooltip = 'Activate cancel';
-                Image = CancelLine;
+                    trigger OnAction()
+                    begin
+                        BETFNCancelSelectedLines(true);
+                    end;
+                }
+                action("BET FN Deactivate Cancel")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Deactivate cancel';
+                    Tooltip = 'Deactivate cancel';
+                    Image = Stop;
 
-                trigger OnAction()
-                begin
-                    BETFNCancelSelectedLines(true);
-                end;
-            }
-            action("BET FN Deactivate Cancel")
-            {
-                ApplicationArea = All;
-                Caption = 'Deactivate cancel';
-                Tooltip = 'Deactivate cancel';
-                Image = Stop;
+                    trigger OnAction()
+                    begin
+                        BETFNCancelSelectedLines(false);
+                    end;
+                }
+                action("BET FN Change Commission %")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Commission %';
+                    Tooltip = 'Change Commission %';
+                    Image = Percentage;
+                    Promoted = true;
+                    PromotedIsBig = true;
 
-                trigger OnAction()
-                begin
-                    BETFNCancelSelectedLines(false);
-                end;
-            }
-            action("BET FN Change Commission %")
-            {
-                ApplicationArea = All;
-                Caption = 'Change Commission %';
-                Tooltip = 'Change Commission %';
-                Image = Percentage;
+                    trigger OnAction()
+                    begin
+                        BETFNChangeCommission(); //BEDAV SF 04.05.15...
+                    end;
+                }
+                action("BET FN Change Warehouse Shipment Dates")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Warehouse Shipment Dates';
+                    Tooltip = 'Change Warehouse Shipment Dates';
+                    Image = ChangeDates;
+                    Promoted = true;
+                    PromotedIsBig = true;
 
-                trigger OnAction()
-                begin
-                    BETFNChangeCommission(); //BEDAV SF 04.05.15...
-                end;
-            }
-            action("BET FN Change Warehouse Shipment Dates")
-            {
-                ApplicationArea = All;
-                Caption = 'Change Warehouse Shipment Dates';
-                Tooltip = 'Change Warehouse Shipment Dates';
-                Image = ChangeDates;
+                    trigger OnAction()
+                    begin
+                        BETFNChangeWhseShipmentDate(); //BEDAV SF 04.05.15
+                    end;
+                }
+                action("BET FN Distribution Shipment Dates")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Distribution Shipment Dates';
+                    Tooltip = 'Distribution Shipment Dates';
+                    Image = Track;
+                    Promoted = true;
+                    PromotedIsBig = true;
 
-                trigger OnAction()
-                begin
-                    BETFNChangeWhseShipmentDate(); //BEDAV SF 04.05.15
-                end;
+                    trigger OnAction()
+                    begin
+                        BETFNCallDistribShipDate();
+                    end;
+                }
             }
         }
-
         addafter(SelectItemSubstitution)
         {
             action("BET FN DocCommissionLines")

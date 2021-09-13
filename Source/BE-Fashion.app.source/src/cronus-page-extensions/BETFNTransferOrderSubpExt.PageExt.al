@@ -102,7 +102,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             action("BET FN Matrix Input")
             {
                 ApplicationArea = All;
-                Caption = 'Matrix Input';
+                Caption = 'Matri&x Input';
                 Tooltip = 'Matrix Input';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+F7';
