@@ -72621,36 +72621,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4287608159 - Method 656037643 - NamedType 3659721562" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No Size Run to Item %1 found.</source>
-          <target state="translated">Keine Größengänge zu Artikel %1 gefunden.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Method CreateLines - NamedType NoSizeRunFoundErr</note>
-        </trans-unit>
-        <trans-unit id="Table 4287608159 - Method 2602788502 - NamedType 3085223924" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line not found with Lot Code %1 Colour %2 Size%3.</source>
-          <target state="translated">Keine Einkaufszeile mit Lot %1 Farbe %2 Größe %3 gefunden.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Method PickQuantity - NamedType LineNotFoundErr</note>
-        </trans-unit>
-        <trans-unit id="Table 4287608159 - Method 2602788502 - NamedType 858068841" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quantity &lt;&gt; Lot Quantity (Base) * Lot Quantity.</source>
-          <target state="translated">Gesamtmenge ist kein Vielfaches der Lot-Basismenge.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Method PickQuantity - NamedType QuantityNotLotQuantityErr</note>
-        </trans-unit>
-        <trans-unit id="Table 4287608159 - Method 3872748084 - NamedType 4149261028" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Size must not be empty.</source>
-          <target state="translated">Größe darf nicht leer sein.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Method TestCell - NamedType SizeMustNotBeEmptyErr</note>
-        </trans-unit>
-        <trans-unit id="Table 4287608159 - Method 3872748084 - NamedType 2929875412" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Input must be numeric.</source>
-          <target state="translated">Die Eingabe muss numerisch sein.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Method TestCell - NamedType InputMustBeNumericErr</note>
-        </trans-unit>
         <trans-unit id="Table 4287608159 - Field 636392376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount</source>
           <target state="translated">Betrag</target>
@@ -97962,7 +97932,7 @@
         <trans-unit id="Codeunit 1105841571 - Method 1139572727 - NamedType 3390346205" size-unit="char" translate="yes" xml:space="preserve">
           <source>Files referenced via a URL cannot be uploaded. Please insert a URL in the field %1 instead.</source>
           <target state="translated">Dateien, auf die über eine URL verwiesen wird, können nicht hochgeladen werden. Bitte geben Sie stattdessen eine URL in das Feld %1 ein.</target>
-          <note from="Developer" annotates="general" priority="2">%1 storage pointer</note>
+          <note from="Developer" annotates="general" priority="2">%1: Storage pointer</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method UploadFile - NamedType CannotUploadMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1646361192 - Method 2106125587 - NamedType 230381468" size-unit="char" translate="yes" xml:space="preserve">
@@ -102890,6 +102860,48 @@
           <target state="translated">Sie können Artikelzuschläge nur für Zeilentypen (Artikel) zuweisen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Freight Chrg Mgt - Method ShowItemChargeAssgnt_FN - NamedType ItemChargeAssignmentErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 2650985813 - NamedType 3745979079" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour %1 %2 is already existing in table %3</source>
+          <target state="translated">Die Farbe %1 %2 ist bereits in Tabelle %3 vorhanden</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method AddNewColourLine - NamedType ColourExistsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 656037643 - NamedType 3659721562" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Size Run to Item %1 found.</source>
+          <target state="translated">Keine Größengänge zu Artikel %1 gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method CreateLines - NamedType NoSizeRunFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 295612264 - NamedType 1773452862" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to disband the Matrix?</source>
+          <target state="translated">Möchten Sie die Matrix auflösen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method DisbandMatrixlineOrder - NamedType DisbandMatrixQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 2602788502 - NamedType 3085223924" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line not found with Lot Code %1 Colour %2 Size%3.</source>
+          <target state="translated">Keine Einkaufszeile mit Lot %1 Farbe %2 Größe %3 gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method PickQuantity - NamedType LineNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 2602788502 - NamedType 858068841" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity &lt;&gt; Lot Quantity (Base) * Lot Quantity.</source>
+          <target state="translated">Gesamtmenge ist kein Vielfaches der Lot-Basismenge.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method PickQuantity - NamedType QuantityNotLotQuantityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 3872748084 - NamedType 4149261028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size must not be empty.</source>
+          <target state="translated">Größe darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method TestCell - NamedType SizeMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3500090476 - Method 3872748084 - NamedType 2929875412" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Input must be numeric.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method TestCell - NamedType InputMustBeNumericErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2666984773 - Method 336256693 - NamedType 1633458802" size-unit="char" translate="yes" xml:space="preserve">
           <source>Only items can be transferred intercompany.</source>
@@ -108375,17 +108387,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Control Description - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1637699631 - Action 453526569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Admeasurement scale Column</source>
-          <target state="translated">Gibt 'Maßtabellenspalte.' an.</target>
+        <trans-unit id="Page 1637699631 - Action 1098532233 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Columns</source>
+          <target state="translated">&amp;Spalten</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale Column - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement Scale Column - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 1637699631 - Action 453526569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Admeasurement scale Column</source>
-          <target state="translated">Maßtabellen Spalte</target>
+        <trans-unit id="Page 1637699631 - Action 1098532233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Columns</source>
+          <target state="translated">&amp;Spalten</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement scale Column - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Admeasurement Col Tmplt - Action &amp;Admeasurement Scale Column - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1946049673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Admeas. Prod. Recording</source>
@@ -110412,13 +110424,12 @@
         <trans-unit id="Page 2380075739 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - NamedType 2236923040" size-unit="char" translate="yes" xml:space="preserve">
           <source>&lt;-5d&gt;</source>
-          <target state="needs-translation"/>
+          <target state="translated">&lt;-5d&gt;</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - NamedType CalcDate_Lbl</note>
         </trans-unit>
@@ -110701,7 +110712,6 @@
         <trans-unit id="Page 2380075739 - Action 2153707693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens the source document.</source>
           <target state="translated">Öffnet das Herkunftsdokument.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Open Document - Property ToolTip</note>
         </trans-unit>
@@ -110720,14 +110730,12 @@
         <trans-unit id="Page 2380075739 - Action 1597981894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.</source>
           <target state="translated">Erstellt einen Wareneingang, um einen Wareneingangs- und Einlagerungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Create Whs. Receipt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2380075739 - Action 1597981894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create &amp;Whse. Receipt</source>
           <target state="translated">&amp;Wareneingang errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Buffer - Action Create Whs. Receipt - Property Caption</note>
         </trans-unit>
@@ -110764,7 +110772,6 @@
         <trans-unit id="Page 198529691 - Control 3929798423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Code Filter</source>
           <target state="translated">Lagerortcode-Filter</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advc Imp Info Filter - Control LocationFilter_G - Property Caption</note>
         </trans-unit>
@@ -111071,14 +111078,12 @@
         <trans-unit id="Page 1799743097 - Action 1597981894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.</source>
           <target state="translated">Erstellt einen Wareneingang, um einen Wareneingangs- und Einlagerungsprozess gemäß einer erweiterten Lagerkonfiguration zu starten.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advice - Action Create Whs. Receipt - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1799743097 - Action 1597981894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create &amp;Whse. Receipt</source>
           <target state="translated">&amp;Wareneingang errichten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Advice - Action Create Whs. Receipt - Property Caption</note>
         </trans-unit>
@@ -179767,14 +179772,12 @@
         <trans-unit id="Page 161601526 - Action 1358221625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Advice Import Info - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 1358221625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Advice Import Info - Property Caption</note>
         </trans-unit>
@@ -219445,8 +219448,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Matrix - Action F&amp;unction - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4038166965 - Action 3702452267 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
+          <source>Disband the matrix and apply the changes to the source document</source>
+          <target state="translated">Matrix auflösen und die Änderungen auf das Herkunftsdokument anwenden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Matrix - Action Disband Price Matrix - Property ToolTip</note>
         </trans-unit>
@@ -223555,8 +223559,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2381892287 - Action 3889432136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
+          <source>Disband the matrix and apply the changes to the source document</source>
+          <target state="translated">Matrix auflösen und die Änderungen auf das Herkunftsdokument anwenden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Disband Matrix - Property ToolTip</note>
         </trans-unit>
@@ -224064,11 +224069,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 4287608159 - Method 2650985813 - NamedType 3745979079" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour %1 %2 is already exists in table %3</source>
-          <target state="translated">Die Farbe %1 %2 ist bereits in Tabelle %3 vorhanden</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Method AddNewColourLine - NamedType ColourExistsErr</note>
+        <trans-unit id="Page 4287608159 - Control 3471137671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Control Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4287608159 - Control 636392376 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Amount.</source>
@@ -224419,8 +224424,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Control Vendor Item No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4287608159 - Control 2292939948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Matrix</source>
-          <target state="translated">Einkaufsmatrix</target>
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Control Purchase Matrix - Property Caption</note>
         </trans-unit>
@@ -224478,6 +224484,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Add New Colour Line - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4287608159 - Action 4133028182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disband the matrix and apply the changes to the source document</source>
+          <target state="translated">Matrix auflösen und die Änderungen auf das Herkunftsdokument anwenden</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Disband  Matrix - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4287608159 - Action 4133028182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disband Matrix</source>
+          <target state="translated">Matrix auflösen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Disband  Matrix - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4287608159 - Action 298428522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>&amp;Show Price Line</source>
           <target state="translated">&amp;Zeige Preis Zeilen</target>
@@ -224489,18 +224507,6 @@
           <target state="translated">&amp;Zeige Preis Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Show Price Line - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 4287608159 - Action 1947798882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Transfer Matrix</source>
-          <target state="translated">&amp;Übertrage Matrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Transfer Matrix - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 4287608159 - Action 1947798882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Transfer Matrix</source>
-          <target state="translated">&amp;Übertrage Matrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Line Matrix - Action &amp;Transfer Matrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4287608159 - Action 1795220753 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hide Total Lines</source>
@@ -226947,14 +226953,12 @@
         <trans-unit id="Page 314141807 - Action 1358221625 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Advice Import Info - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 1358221625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expected Whse. Receipts</source>
           <target state="translated">Erwartete Wareneingänge</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Advice Import Info - Property Caption</note>
         </trans-unit>
@@ -235341,8 +235345,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix - Action &amp;Transfer Matrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1298953232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sls. Line Matrix</source>
-          <target state="translated">Verkaufszeile Matrix</target>
+          <source>Sales Line Matrix</source>
+          <target state="translated">Verkaufszeilenmatrix</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Property Caption</note>
         </trans-unit>
@@ -235387,42 +235392,6 @@
           <target state="translated">Verfügbarkeit ignorieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control IgnoreAvail - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the No.</source>
-          <target state="translated">Gibt 'Nr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No.</source>
-          <target state="translated">Nr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 1474036805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Sell-to Customer Name.</source>
-          <target state="translated">Gibt 'Verk. an. Name' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control Sell-to Customer Name - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 1474036805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer Name</source>
-          <target state="translated">Debitorenname</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control Sell-to Customer Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 1225278069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Sell-to Customer No.</source>
-          <target state="translated">Gibt 'Verk. an Deb.-Nr.-Filter' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control Sell-to Customer No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1298953232 - Control 1225278069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer No.</source>
-          <target state="translated">Debitorennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Control Sell-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1298953232 - Control 3471137671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
@@ -235785,8 +235754,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Action Delete quantities for date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1298953232 - Action 3889432136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
+          <source>Disband the matrix and apply the changes to the source document</source>
+          <target state="translated">Matrix auflösen und die Änderungen auf das Herkunftsdokument anwenden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Action Disband Matrix - Property ToolTip</note>
         </trans-unit>
@@ -249303,8 +249273,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Transfer Line Matrix - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3111451903 - Action 3889432136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disband Matrix</source>
-          <target state="translated">Matrix auflösen</target>
+          <source>Disband the matrix and apply the changes to the source document</source>
+          <target state="translated">Matrix auflösen und die Änderungen auf das Herkunftsdokument anwenden</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Transfer Line Matrix - Action Disband Matrix - Property ToolTip</note>
         </trans-unit>
@@ -266157,8 +266128,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Restg Scan Request - Control PrintQty - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2373504465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Variant Information</source>
-          <target state="translated">Artikelvarianten Informationen</target>
+          <source>Item Overview</source>
+          <target state="translated">Artikelübersicht</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Variant Info - Property Caption</note>
         </trans-unit>
@@ -266493,8 +266465,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Loc Sales Per Day Hr - NamedType WednesdayCaption_Control198Lbl</note>
         </trans-unit>
         <trans-unit id="Report 3734047169 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Neg. Adjmt. List</source>
-          <target state="translated">Abgangsliste</target>
+          <source>Negative Adjustments</source>
+          <target state="translated">Abgänge</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Negative Adjustment - Property Caption</note>
         </trans-unit>
@@ -278295,8 +278268,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Transfer Shipment FN - Control Show Internal Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3297766980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. - Posted Receipt</source>
-          <target state="translated">Geb. Wareneingang</target>
+          <source>Warehouse Posted Receipt</source>
+          <target state="translated">Gebuchter Wareneingang</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Warehouse Pstd Rcpt FN - Property Caption</note>
         </trans-unit>
@@ -278421,8 +278395,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Warehouse Pstd Rcpt FN - Control PrintMatrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1916862678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. - Posted Shipment</source>
-          <target state="translated">Geb. Warenausgang</target>
+          <source>Warehouse Posted Shipment</source>
+          <target state="translated">Gebuchter Warenausgang</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Warehouse Pstd Shpt FN - Property Caption</note>
         </trans-unit>
@@ -278697,8 +278672,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Warehouse Pstd Shpt FN - Control PrintReferenceSize - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1015964646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. - Receipt</source>
+          <source>Warehouse Receipt</source>
           <target state="translated">Wareneingang</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Warehouse Receipt FN - Property Caption</note>
         </trans-unit>
@@ -280431,8 +280407,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bins Ext - Control BET FN No Of Bin Contents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2502098307 - Action 1197794692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1843696368">
-          <source>Matri&amp;x Input</source>
-          <target state="translated">Matri&amp;xerfassung</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Blank PurchOrd Subp Ext - Action BET FN Matri&amp;x Input - Property ToolTip</note>
         </trans-unit>
@@ -280443,8 +280420,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Blank PurchOrd Subp Ext - Action BET FN Matri&amp;x Input - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2245423023 - Action 1197794692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 884441745">
-          <source>Matri&amp;x Input</source>
-          <target state="translated">Matri&amp;xerfassung</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Blank SalesOrd Subp Ext - Action BET FN Matri&amp;x Input - Property ToolTip</note>
         </trans-unit>
@@ -287103,8 +287081,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Whse Shpt Subp Ext - Control BET FN Unit Price - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3851666587 - Action 1197794692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1521900543">
-          <source>Matri&amp;x Input</source>
-          <target state="translated">Matri&amp;xerfassung</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Cr Memo Subp Ext - Action BET FN Matri&amp;x Input - Property ToolTip</note>
         </trans-unit>
@@ -287211,14 +287190,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Pr List Lns Ext - Control BET FN Size Run - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2026105972 - Action 569850922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
-          <source>Matrix Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2026105972 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
@@ -287948,12 +287929,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Expected Receipt Date - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 3374413095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Expected Receipt Date</source>
-          <target state="translated">Erw. Wareneingangsdatum</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Expected Receipt Date - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Control 967157389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Specifies the Lead Time Calculation.</source>
           <target state="translated">Gibt 'Lieferzeit' an.</target>
@@ -288525,28 +288500,18 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Deactivate Cancel - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 1443620181 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Matrix Prefacing</source>
-          <target state="translated">Vorerfassungsmatrix</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix Prefacing - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 1443620181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Matrix Prefacing</source>
-          <target state="translated">Vorerfassungsmatrix</target>
+          <source>Matri&amp;x Input</source>
+          <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix Prefacing - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 742288272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Stock Receipt Matrix</source>
-          <target state="translated">Wareneingangsmatrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Stock Receipt Matrix - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3388045917 - Action 742288272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
-          <source>Stock Receipt Matrix</source>
-          <target state="translated">Wareneingangsmatrix</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Stock Receipt Matrix - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 550801012 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Brand.</source>
@@ -288879,14 +288844,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Prices Ext - Control BET FN Size Run - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 889217481 - Action 569850922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 997943925">
-          <source>Matrix Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <source>Open the purchase line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Quote Subp Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 889217481 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 997943925">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Quote Subp Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
@@ -289365,8 +289332,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Cr Memo Subp Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2814259975 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1056066689">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Cr Memo Subp Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
@@ -290912,6 +290880,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN InsertAdvancedTexts - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3572049477 - Action 1563342576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>F&amp;unctions</source>
+          <target state="translated">F&amp;unktionen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN F&amp;unctions - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1808626352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Activate cancel</source>
           <target state="translated">Storno aktivieren</target>
@@ -290985,14 +290959,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix Delivery - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1345819641 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
-          <source>Matrix Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <source>Open the sales line matrix.</source>
+          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix In - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1345819641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix In - Property Caption</note>
         </trans-unit>
@@ -291339,8 +291315,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Quote Subpage Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 286235025 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 416138076">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Quote Subpage Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
@@ -291441,8 +291418,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
@@ -292299,8 +292277,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Action BET FN Matrix Input - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2764889981 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
-          <source>Matrix Input</source>
+          <source>Matri&amp;x Input</source>
           <target state="translated">Matrixerfassung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Action BET FN Matrix Input - Property Caption</note>
         </trans-unit>
