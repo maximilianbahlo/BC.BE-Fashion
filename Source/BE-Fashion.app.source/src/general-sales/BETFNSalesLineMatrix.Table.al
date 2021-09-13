@@ -1510,8 +1510,8 @@ table 5079331 "BET FN Sales Line Matrix"
         TempTotalQty_L: Decimal;
         SizeCode_L: Code[10];
         CheckLotConsistency_L: Boolean;
-        QuantityErr: Label 'Quantity <> Lot Quantity (Base) * Lot Quantity.';
-        LineNotFoundErr: Label 'Line not found with Lot Code %1 Colour %2 Size%3.', Comment = '%1, %2, %3';
+        QuantityErr: Label 'The total quantity is not a multiple of the base quantity of the lot..';
+        LineNotFoundErr: Label 'Line not found with Lot Code %1 Colour %2 Size %3.', Comment = '%1, %2, %3';
     begin
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
