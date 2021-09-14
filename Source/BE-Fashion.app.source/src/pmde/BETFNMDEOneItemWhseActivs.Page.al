@@ -261,7 +261,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         MDEOneItemPickWhseMgt_GC: Codeunit "BET FN MDE One ItemPickWhseMgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        ScannedValueIs_G: Option Error,"Whse.Document",Bin,EAN,Location,Quantity,Package,,"Picking Carriage","Container No.";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU";
         DeactivateScan_G: Boolean;
         StyleNextEAN_G: Text;
@@ -329,23 +329,23 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then begin
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
                 end;
 
-                if not (ScannedValueIs_G in [ScannedValueIs_G::"Picking Carriage", ScannedValueIs_G::"Container No.", ScannedValueIs_G::EAN, ScannedValueIs_G::Bin]) then begin
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::"Picking Trolley", BETFNMDEScannedValue::"Container", BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Bin]) then begin
                     HasError_L := true;
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                 end;
 
                 if not HasError_L then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::"Picking Carriage":
+                    case BETFNMDEScannedValue of
+                        BETFNMDEScannedValue::"Picking Trolley":
                             ScanPickingCarriage(Value, HasError_L);
-                        ScannedValueIs_G::Bin:
+                        BETFNMDEScannedValue::Bin:
                             StartProcess(Value, HasError_L);
-                        ScannedValueIs_G::"Container No.":
+                        BETFNMDEScannedValue::"Container":
                             StartProcess(Value, HasError_L);
-                        ScannedValueIs_G::EAN:
+                        BETFNMDEScannedValue::EAN:
                             StartProcess(Value, HasError_L);
                     end;
                 end;

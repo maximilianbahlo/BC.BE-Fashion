@@ -10,10 +10,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Determines the corresponding value of Enum "BET FN MDE Scanned Value" for a scanned barcode
     /// </summary>
     /// <param name="Value"></param>
-    /// <returns></returns>
+    /// <returns>Value of Enum "BET FN MDE Scanned Value" depending on the scanned barcode</returns>
     procedure WhatIsScanned(Value: Code[20]): Enum "BET FN MDE Scanned Value"
     var
         Bin: Record Bin;
@@ -120,11 +120,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Get item variant from a barcode
     /// </summary>
     /// <param name="Barcode"></param>
     /// <param name="ItemVariant2"></param>
-    /// <returns></returns>
+    /// <returns>true, if Item Variant was found, false if not Item Variant was found</returns>
     [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
     procedure GetItemVariantFromBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
@@ -163,11 +163,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Get item varinat from item reference barcode
     /// </summary>
     /// <param name="Barcode"></param>
     /// <param name="ItemVariant2"></param>
-    /// <returns></returns>
+    /// <returns>true, if Item Variant was found, false if no Item Variant was found</returns>
     procedure GetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
         ItemReference: Record "Item Reference";
@@ -191,7 +191,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Get barcode from item variant
     /// </summary>
     /// <param name="ItemVariant_PT"></param>
     /// <param name="BarCode_P"></param>
@@ -229,7 +229,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Get barcode from item variant
     /// </summary>
     /// <param name="ItemVariant"></param>
     /// <param name="Barcode"></param>
@@ -290,11 +290,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Check if field "Location Code" is set on MDE Buffer
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
     /// <param name="ErrorText"></param>
-    /// <returns></returns>
+    /// <returns>true, if field "Location Code" is set, false if field "Location Code" is not set</returns>
     procedure CheckLocationMDEBuffer(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
     var
         SelectALocationErr: Label 'Scan or select a location first';
@@ -475,11 +475,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
     #region Lookup
 
     /// <summary>
-    /// 
+    /// Checks if a valid warehouse employee is selected or scanned
     /// </summary>
     /// <param name="WarehouseEmployee"></param>
     /// <param name="InputBarcode"></param>
-    /// <returns></returns>
+    /// <returns>true, if selected warehouse employee is valid, false if selected warehouse employee is not valid</returns>
     procedure LookupWarehouseEmpoyee(var WarehouseEmployee: Record "Warehouse Employee"; InputBarcode: Text): Boolean
     begin
         if InputBarcode <> '' then begin
@@ -496,13 +496,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Checks, if selected or scanned warehouse activity number is valid
     /// </summary>
     /// <param name="WarehouseActivityHeader"></param>
     /// <param name="BETFNMDEProcess"></param>
     /// <param name="InputBarcode"></param>
     /// <param name="BETFNPickingType"></param>
-    /// <returns></returns>
+    /// <returns>true if scanned warehouse activity number is valid, false if its not valid</returns>
     procedure LookUpActivityHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNMDEProcess: Record "BET FN MDE Process"; InputBarcode: Text; BETFNPickingType: Enum "BET FN Picking Type"): Boolean
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
@@ -816,10 +816,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Shows a numpad to input a number on a touch screen
     /// </summary>
     /// <param name="Value"></param>
-    /// <returns></returns>
+    /// <returns>the entered number</returns>
     procedure LookupNumpad(Value: Decimal): Decimal
     var
         BETFNMDENumpad: Page "BET FN MDE Numpad";
@@ -896,7 +896,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Show SKUs assigned to a bin
     /// </summary>
     /// <param name="Location_P"></param>
     /// <param name="Bin_P"></param>
@@ -914,10 +914,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Calculates Availability of a given bin content
     /// </summary>
     /// <param name="BinContent"></param>
-    /// <returns></returns>
+    /// <returns>the available quantity of a bin content</returns>
     procedure GetAvailabilityBinContent(BinContent: Record "Bin Content"): Decimal
     begin
         BinContent.CalcFields(Quantity);
@@ -927,13 +927,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Calculate availability of a specific variant on a specific bin
     /// </summary>
     /// <param name="LocationCode"></param>
     /// <param name="ItemNo"></param>
     /// <param name="VariantCode"></param>
     /// <param name="BinCode"></param>
-    /// <returns></returns>
+    /// <returns>available variant quantity on a bin</returns>
     procedure GetVariantAvailabilityOnBin(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; BinCode: Code[20]): Decimal
     var
         BinContent: Record "Bin Content";
@@ -950,7 +950,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Get bins, where a item variant is available
     /// </summary>
     /// <param name="ItemNo"></param>
     /// <param name="VariantCode"></param>
@@ -1149,7 +1149,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     #region Checkl Scan
 
     /// <summary>
-    /// 
+    /// Check MDE Buffer Table for cancel scan
     /// </summary>
     /// <param name="BETFNMDEProcess"></param>
     procedure CheckMDEProcessForCancel(var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
@@ -1183,7 +1183,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// 
+    /// Check MDE Buffer Table for processing scan
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
     procedure CheckMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)

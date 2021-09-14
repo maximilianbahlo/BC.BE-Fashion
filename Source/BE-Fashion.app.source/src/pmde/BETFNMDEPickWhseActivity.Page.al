@@ -319,7 +319,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
-        ScannedValueIs_G: Option Error,"Whse.Document",Bin,EAN,Location,Quantity,Package;
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU","Kein Paket";
         AwaitingPackage_G: Boolean;
         DeactivateScan_G: Boolean;
@@ -394,10 +394,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     // 5 --> Menge
                     // 6 --> Paket (wenn vorhanden)
                     // 7 --> Wareneingang
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
 
                 AwaitingPackage_G := TempMDEProcess_GTT."Curr. Package to Pick in" = '';
-                if not (ScannedValueIs_G in [ScannedValueIs_G::"Whse.Document", ScannedValueIs_G::Bin, ScannedValueIs_G::EAN, ScannedValueIs_G::Quantity, ScannedValueIs_G::Package]) then begin
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::WAH, BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Quantity, BETFNMDEScannedValue::Package]) then begin
                     if not AwaitingPackage_G then begin
                         HasError_L := true;
                         ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
@@ -408,16 +408,16 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 //      UpdatePutBoxID();
 
                 if not HasError_L then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::"Whse.Document":
+                    case BETFNMDEScannedValue of
+                        BETFNMDEScannedValue::"WAH":
                             ScanWhseDocument(Value, HasError_L);
-                        ScannedValueIs_G::Quantity:
+                        BETFNMDEScannedValue::Quantity:
                             ScanQuantity(Value);
-                        ScannedValueIs_G::Bin:
+                        BETFNMDEScannedValue::Bin:
                             ScanEANandBIN(Value, HasError_L);
-                        ScannedValueIs_G::EAN:
+                        BETFNMDEScannedValue::EAN:
                             ScanEANandBIN(Value, HasError_L);
-                        ScannedValueIs_G::Package:
+                        BETFNMDEScannedValue::Package:
                             ScanPackage(TempMDEProcess_GTT, Value, HasError_L);
                         else begin
                                 CheckAndCreateAwaitingPackage(TempMDEProcess_GTT, HasError_L, Value);//Paket muss angescannt werden (neu, oder vorhanden)?
@@ -632,7 +632,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         Clear(WarehouseActivityHeader_GT);
         Clear(WarehouseActivityLine_GT);
         Clear(AwaitingPackage_G);
-        Clear(ScannedValueIs_G);
+        Clear(BETFNMDEScannedValue);
     end;
 
     local procedure StartNodeQuantityField(Value_P: Text)

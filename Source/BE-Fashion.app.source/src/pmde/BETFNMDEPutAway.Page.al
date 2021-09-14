@@ -173,7 +173,7 @@ page 5407676 "BET FN MDE Put Away"
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
-        ScannedValueIs_G: Option Error,WAH,Bin,EAN,Location,Quantity;
+        BETFNMDEScannedValue: ENUM "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
         ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1, %2';
         EnterADecimalErr: Label 'Put a decimal number.';

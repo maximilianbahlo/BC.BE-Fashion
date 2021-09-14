@@ -147,7 +147,7 @@ page 5407720 "BET FN MDE SKU Information"
         WarehouseEmployee_GT: Record "Warehouse Employee";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        ScannedValueIs_G: Option Error,"Whse.Document",Bin,EAN,Location,Quantity,Package;
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
         DeactivateScan_G: Boolean;
         ScannedValue_G: Code[20];
@@ -185,18 +185,18 @@ page 5407720 "BET FN MDE SKU Information"
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
 
-                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Location]) then begin
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location]) then begin
                     HasError_L := true;
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                 end;
 
                 if not HasError_L then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Location:
+                    case BETFNMDEScannedValue of
+                        BETFNMDEScannedValue::Location:
                             ScanLocation(Value, HasError_L);
-                        ScannedValueIs_G::EAN:
+                        BETFNMDEScannedValue::EAN:
                             ScanEAN(Value, HasError_L);
                     end;
                 end;
