@@ -274,7 +274,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>true if string format ok, false if string format not ok.</returns>
     procedure CheckScanValueFormat(Value: Text; ErrorText: Text): Boolean
     var
-        ScanValueTooLongErr: Label 'The scanned value "%1" is too long.';
+        ScanValueTooLongErr: Label 'The scanned value "%1" is too long.', Comment = '%1: scanned value';
     begin
         if Value = '' then begin
             ErrorText := GetScanValueNotValid(Value);
@@ -283,6 +283,24 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         if StrLen(Value) > 20 then begin
             ErrorText := StrSubstNo(ScanValueTooLongErr, Value);
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="ErrorText"></param>
+    /// <returns></returns>
+    procedure CheckLocationMDEBuffer(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
+    var
+        SelectALocationErr: Label 'Scan or select a location first';
+    begin
+        if TempBETFNMDEProcess."Location Code" = '' then begin
+            ErrorText := SelectALocationErr;
             exit(false);
         end;
 
@@ -329,7 +347,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// Returns error message text scan EAN first.
     /// </summary>
     /// <returns>Error Message Text</returns>
-    procedure GetScanEANFirstLabel(): Text
+    procedure GetScanEANFirstError(): Text
     var
         ScanEANFirstErr: Label 'Please scan an EAN code first';
     begin
@@ -349,7 +367,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
 
     /// <summary>
-    /// returns Error Message no variant found for barcode
+    /// Returns Error Message no variant found for barcode
     /// </summary>
     /// <param name="Value"></param>
     /// <returns>Error Message Text</returns>
@@ -358,6 +376,98 @@ codeunit 5407666 "BET FN MDE General Mgt"
         NoVariantFoundErr: Label 'No item variant found for scanned barcode "%1".', Comment = '%1: scanned barcode';
     begin
         exit(StrSubstNo(NoVariantFoundErr, Value));
+    end;
+
+    /// <summary>
+    /// Returns Label for Cancel Button
+    /// </summary>
+    /// <returns>Label for Cancel Button</returns>
+    procedure GetCancelLabel(): Text
+    var
+        ActivateCancelLbl: Label 'Cancel';
+    begin
+        exit(ActivateCancelLbl);
+    end;
+
+    /// <summary>
+    /// Returns Error Message no valid location selected
+    /// </summary>
+    /// <returns>Error Message Text</returns>
+
+    procedure GetNoValidLocationError(): Text
+    var
+        NoLocationSelected: Label 'No location selected';
+    begin
+        exit(NoLocationSelected);
+    end;
+
+    /// <summary>
+    /// Returns Scan Location Label
+    /// </summary>
+    /// <returns>Label Scan Location</returns>
+    procedure GetScanLocationLabel(): Text
+    var
+        ScanLocationLbl: Label 'Scan Location';
+    begin
+        exit(ScanLocationLbl);
+    end;
+
+    /// <summary>
+    /// Returns Scan Target Bin Put Box Label
+    /// </summary>
+    /// <returns>Label Scan Target Bin</returns>
+
+    procedure GetScanTargetBinLabel(): Text
+    var
+        ScanTargetBinLbl: Label 'Scan Target Bin';
+    begin
+        exit(ScanTargetBinLbl);
+    end;
+
+    /// <summary>
+    /// Returns Scan Source Bin Put Box Label
+    /// </summary>
+    /// <returns>Label Scan Source Bin</returns>
+    procedure GetScanSourceBinLabel(): Text
+    var
+        ScanSourceBinLbl: Label 'Scan Source Bin';
+    begin
+        exit(ScanSourceBinLbl);
+    end;
+
+    /// <summary>
+    /// Returns Error Message Text missing target bin
+    /// </summary>
+    /// <returns>Error Message Text missing target bin</returns>
+
+    procedure GetMissingTargetBinErr(): Text
+    var
+        MissingTargetBinErr: Label 'Please scan target bin first.';
+    begin
+        exit(MissingTargetBinErr);
+    end;
+
+    /// <summary>
+    /// Returns Error Message Text missing source bin
+    /// </summary>
+    /// <returns>Error Message Text missing source bin</returns>
+
+    procedure GetMissingSourceBinErr(): Text
+    var
+        MissingSourceBinErr: Label 'Please scan source bin first.';
+    begin
+        exit(MissingSourceBinErr);
+    end;
+
+    /// <summary>
+    /// Returns Error Message Text missing quantity
+    /// </summary>
+    /// <returns>Error Message Text missing quantity</returns>
+    procedure GetMissingQuantityErr(): Text
+    var
+        MissingQtyErr: Label 'Please insert Quantity.';
+    begin
+        exit(MissingQtyErr);
     end;
 
     #endregion
