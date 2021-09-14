@@ -13,15 +13,15 @@ page 5407677 "BET FN MDE Free Take"
     {
         area(content)
         {
-            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+            usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+            usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDButton; "BET ADD Button")
+            usercontrol(BETFNButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -49,7 +49,7 @@ page 5407677 "BET FN MDE Free Take"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
+            usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -166,8 +166,8 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Text(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
-        CurrPage.BETADDButton.Width('100%');
+        CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
+        CurrPage.BETFNButton.Width('100%');
     end;
 
     /// <summary>
@@ -190,8 +190,8 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Create();
     end;
 
     /// <summary>
@@ -218,8 +218,8 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
-        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Create();
     end;
 
     /// <summary>
@@ -247,7 +247,7 @@ page 5407677 "BET FN MDE Free Take"
     /// <param name="Message">The message to display during the sound.</param>
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message <> '' then begin
@@ -261,8 +261,8 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure UpdateXpansionControls()
     begin
-        CurrPage.BETADDScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabel(TempBETFNMDEProcess));
-        CurrPage.BETADDToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
+        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabel(TempBETFNMDEProcess));
+        CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
     end;
 
     /// <summary>

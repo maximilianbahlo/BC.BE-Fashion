@@ -12,15 +12,15 @@ page 5407676 "BET FN MDE Put Away"
     {
         area(content)
         {
-            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+            usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+            usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDButton; "BET ADD Button")
+            usercontrol(BETFNButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -48,7 +48,7 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
+            usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -185,8 +185,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Text(PutAwayLbl);
-        CurrPage.BETADDButton.Width('100%');
+        CurrPage.BETFNButton.Text(PutAwayLbl);
+        CurrPage.BETFNButton.Width('100%');
     end;
 
     /// <summary>
@@ -212,8 +212,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETADDScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
-        CurrPage.BETADDScanField.Create();
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Create();
     end;
 
     /// <summary>
@@ -240,8 +240,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
-        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Create();
     end;
 
     /// <summary>
@@ -274,7 +274,7 @@ page 5407676 "BET FN MDE Put Away"
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message <> '' then begin
@@ -303,8 +303,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure UpdateXpansionControlls()
     begin
-        CurrPage.BETADDScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
-        CurrPage.BETADDToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
+        CurrPage.BETFNScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
+        CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
     end;
 
     /// <summary>
