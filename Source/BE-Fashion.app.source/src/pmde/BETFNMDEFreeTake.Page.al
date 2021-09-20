@@ -67,13 +67,13 @@ page 5407677 "BET FN MDE Free Take"
             {
                 ApplicationArea = All;
                 Caption = 'Location | Target Bin';
-                ToolTip = 'Specifies the current Location and the target bin';
+                ToolTip = 'Specifies the current location and the target bin.';
             }
             field(LocationSourceBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Scanned Descr.")
             {
                 ApplicationArea = All;
                 Caption = 'Location | Source Bin';
-                ToolTip = 'Specifies the current Location and the source bin.';
+                ToolTip = 'Specifies the current location and the source bin.';
             }
             field("TempBETFNMDEProcess.Quantity"; TempBETFNMDEProcess.Quantity)
             {
@@ -81,7 +81,7 @@ page 5407677 "BET FN MDE Free Take"
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
-                ToolTip = 'Specifies the quantity for recording. Start with Quantity =1.';
+                ToolTip = 'Specifies the quantity for recording. Start with quantity = 1.';
 
                 trigger OnAssistEdit()
                 begin
@@ -206,11 +206,12 @@ page 5407677 "BET FN MDE Free Take"
             DeactivateScan := true;
             if not BETFNMDEFreeMovementMgt.HandleScanFieldValidateFreeTake(TempBETFNMDEProcess, Value, ErrorText) then
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
-        end;
-        UpdateXpansionControls();
-        ClearPutBox();
 
-        DeactivateScan := false;
+            UpdateXpansionControls();
+            ClearPutBox();
+
+            DeactivateScan := false;
+        end;
     end;
 
     /// <summary>
@@ -261,7 +262,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure UpdateXpansionControls()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabel(TempBETFNMDEProcess));
+        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
     end;
 
