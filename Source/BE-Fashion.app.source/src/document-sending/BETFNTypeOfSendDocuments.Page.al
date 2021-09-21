@@ -1,11 +1,11 @@
 /// <summary>
-/// [fn-core]
-/// Modules: 
+/// 
+/// Modules: [document-sending]
 /// </summary>
 page 5232690 "BET FN Type Of Send Documents"
 {
     ApplicationArea = All;
-    Caption = 'Type of Send Doucments';
+    Caption = 'Types of Document Sending';
     PageType = List;
     SourceTable = "BET FN Type Of Send Document";
     UsageCategory = Lists;
@@ -44,7 +44,7 @@ page 5232690 "BET FN Type Of Send Documents"
                 field("E-Mail"; Rec."E-Mail")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the document should be sent as an E-Mail.';
+                    Tooltip = 'Specifies if the document should be sent as an Email.';
                 }
                 field(EDI; Rec.EDI)
                 {

@@ -771,20 +771,6 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Test E-Mail Address';
             Description = 'BEDAV SF 23.03.16';
         }
-        field(701; "Standard Text E-Mail SalesInv."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Standard Text E-Mail Sales Invoice';
-            Description = 'BEDAV SF 23.03.16';
-            TableRelation = "Standard Text";
-        }
-        field(702; "Standard Text E-Mail SalesCrMe"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Standard Text E-Mail Sales Cr. Memo';
-            Description = 'BEDAV SF 23.03.16';
-            TableRelation = "Standard Text";
-        }
         field(800; "Use Vendor Colour as Internal"; Boolean)
         {
             DataClassification = CustomerContent;

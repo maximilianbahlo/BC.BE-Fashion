@@ -1,16 +1,16 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 315 "Sales Inv.-Printed".
-/// Modules: [cronus-object-functions]
+/// Modules: [email]
 /// </summary>
 codeunit 5407857 "BET FN C315SalesInvPrintedEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv.-Printed", 'OnBeforeModify', '', false, false)]
     local procedure OnBeforeModify(var SalesInvoiceHeader: Record "Sales Invoice Header")
     var
-        SalesInvoiceHeaderFunctions_LC: Codeunit "BET FN Sales Invoice Hdr Funcs";
+        BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";
     begin
-        // [cronus-object-functions] Set "Printed" On "Sales Invoice Header".
-        SalesInvoiceHeaderFunctions_LC.SetPrintedOnSalesInvoiceHeader(SalesInvoiceHeader);
+        // [email] Set "Printed" On "Sales Invoice Header".
+        BETFNDocumentSendingMgt.SetPrintedOnSalesInvoiceHeader(SalesInvoiceHeader);
     end;
 }
 

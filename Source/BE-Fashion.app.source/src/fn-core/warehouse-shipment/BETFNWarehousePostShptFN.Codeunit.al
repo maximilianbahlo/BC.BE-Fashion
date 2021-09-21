@@ -1448,21 +1448,21 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             SetPostSalesInvoice_FN(TempSalesHeaderCreated_LTT, TempSalesInvoicesToPost_GTT);
     end;
 
-    local procedure SetPostSalesInvoice_FN(var SalesHeaderCreated_PTT: Record "Sales Header" temporary; var SalesInvoicesToPost_PTT: Record "Sales Header" temporary)
+    local procedure SetPostSalesInvoice_FN(var TempSalesHeaderCreated: Record "Sales Header" temporary; var TempSalesHeaderInvoice: Record "Sales Header" temporary)
     var
-        EMailDocumentMgt_LC: Codeunit "BET FN Email Document Mgt";
+        BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
         // BEDAV SF 29.03.16
         // Wenn Rechnung in Paket, dann Rechnung sofort Buchen
-        SalesHeaderCreated_PTT.Reset();
-        if SalesHeaderCreated_PTT.FindSet() then
+        TempSalesHeaderCreated.Reset();
+        if TempSalesHeaderCreated.FindSet() then
             repeat
-                if EMailDocumentMgt_LC.CheckDocumentInPackage(SalesHeaderCreated_PTT."Bill-to Customer No.", 0) then begin
-                    SalesInvoicesToPost_PTT.Init();
-                    SalesInvoicesToPost_PTT.TransferFields(SalesHeaderCreated_PTT);
-                    SalesInvoicesToPost_PTT.Insert();
+                if BETFNDocumentDeliveryMgt.CheckDocumentInPackage(TempSalesHeaderCreated."Bill-to Customer No.", Enum::"BET FN Document Delivery Types"::"Sales Invoice") then begin
+                    TempSalesHeaderInvoice.Init();
+                    TempSalesHeaderInvoice.TransferFields(TempSalesHeaderCreated);
+                    TempSalesHeaderInvoice.Insert();
                 end;
-            until SalesHeaderCreated_PTT.Next() = 0;
+            until TempSalesHeaderCreated.Next() = 0;
     end;
 
     local procedure BETFNPostSalesInvoice(var SalesInvoicesToPost_PTT: Record "Sales Header" temporary)

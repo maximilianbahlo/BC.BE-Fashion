@@ -164,11 +164,12 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             InitValue = 90;
         }
         #endregion [customer-structure]
+        #region [document-sending]
         field(5079259; "BET FN Type Of Send Cr Memo"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Type of Send Cr.Memo';
-            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Cr.Memo"));
+            Caption = 'Sales Cr. Memo Sending Type';
+            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Sales Cr.Memo"));
 
             trigger OnValidate()
             var
@@ -178,7 +179,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 if "BET FN Type Of Send Cr Memo" <> '' then begin
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Cr Memo");
                     case TypeofSendDocument_LT.Type of
-                        TypeofSendDocument_LT.Type::"Cr.Memo":
+                        TypeofSendDocument_LT.Type::"Sales Cr.Memo":
                             begin
                                 //BEDAV LT 21.06.16 Bedingung
                                 if TypeofSendDocument_LT.EDI then begin
@@ -194,8 +195,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079260; "BET FN Type Of Send Invoice"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Type of Send Invoice';
-            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST(Invoice));
+            Caption = 'Sales Invoice Sending Type';
+            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Sales Invoice"));
 
             trigger OnValidate()
             var
@@ -205,7 +206,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 if "BET FN Type Of Send Invoice" <> '' then begin
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Invoice");
                     case TypeofSendDocument_LT.Type of
-                        TypeofSendDocument_LT.Type::Invoice:
+                        TypeofSendDocument_LT.Type::"Sales Invoice":
                             begin
                                 //BEDAV LT 21.06.16 Bedingung
                                 if TypeofSendDocument_LT.EDI then begin
@@ -218,6 +219,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 end;
             end;
         }
+        #endregion [document-sending]
         field(5079261; "BET FN Package List"; Option)
         {
             DataClassification = CustomerContent;

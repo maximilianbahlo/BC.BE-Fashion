@@ -1,10 +1,10 @@
 /// <summary>
-/// [fn-core]
-/// Modules: 
+/// 
+/// Modules: [document-sending]
 /// </summary>
 table 5079430 "BET FN Type Of Send Document"
 {
-    Caption = 'Type of Send Document';
+    Caption = 'Type of Document Sending';
     DrillDownPageID = "BET FN Type Of Send Documents";
     LookupPageID = "BET FN Type Of Send Documents";
 
@@ -18,7 +18,7 @@ table 5079430 "BET FN Type Of Send Document"
         field(2; Description; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Beschreibung';
+            Caption = 'Description';
         }
         field(3; "In Package"; Boolean)
         {
@@ -27,7 +27,7 @@ table 5079430 "BET FN Type Of Send Document"
 
             trigger OnValidate()
             begin
-                TestField(Type, Type::Invoice);
+                TestField(Type, Type::"Sales Invoice");
             end;
         }
         field(4; Letter; Boolean)
@@ -38,19 +38,17 @@ table 5079430 "BET FN Type Of Send Document"
         field(5; "E-Mail"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'E-Mail';
+            Caption = 'Email';
         }
         field(6; EDI; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'EDI';
         }
-        field(7; Type; Option)
+        field(7; Type; Enum "BET FN Document Delivery Types")
         {
             DataClassification = CustomerContent;
-            Caption = 'Type';
-            OptionCaption = 'Invoice,Cr.Memo';
-            OptionMembers = Invoice,"Cr.Memo";
+            Caption = 'Document Type';
         }
     }
 

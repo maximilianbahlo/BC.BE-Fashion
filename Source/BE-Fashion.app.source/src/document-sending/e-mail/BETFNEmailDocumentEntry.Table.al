@@ -1,10 +1,11 @@
 /// <summary>
 /// 
-/// Modules: [e-mail]
+/// 
+/// Modules: [email] [document-sending]
 /// </summary>
 table 5079422 "BET FN Email Document Entry"
 {
-    Caption = 'E - Mail Document Entry';
+    Caption = 'Email Document Entry';
     DrillDownPageID = "BET FN Email Document Entries";
     LookupPageID = "BET FN Email Document Entries";
 
@@ -14,10 +15,10 @@ table 5079422 "BET FN Email Document Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Entry No.';
+            AutoIncrement = true;
         }
         field(9; "Source Type Name"; Text[249])
         {
-
             CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Source Type")));
             Caption = 'Source Type Name';
@@ -35,79 +36,81 @@ table 5079422 "BET FN Email Document Entry"
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
         field(12; "Source No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by ''Source SystemId''';
+            ObsoleteTag = '18.0';
         }
-        field(13; "Created At"; Date)
+        field(13; "Source SystemId"; Guid)
         {
             DataClassification = CustomerContent;
-            Caption = 'Created At';
+            Caption = 'Source SystemId';
+            Editable = false;
         }
-        field(14; "Created Time"; Time)
+        field(20; "Error Email Sent"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Created Time';
+            Caption = 'Error Email Sent';
         }
-        field(20; "Error E-Mail Send"; Boolean)
+        field(21; "Email Sent"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Error E-Mail Send';
-        }
-        field(21; "E-Mail Sent"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'E-Mail Sent';
+            Caption = 'Email Sent';
 
             trigger OnValidate()
             begin
-                if "E-Mail Sent" then begin
-                    "E-Mail Sent at" := WorkDate();
-                    "E-Mail Sent time" := Time();
+                if "Email Sent" then begin
+                    "Email Sent at" := WorkDate();
+                    "Email Sent time" := Time();
                 end else begin
-                    "E-Mail Sent at" := 0D;
-                    "E-Mail Sent time" := 0T;
+                    "Email Sent at" := 0D;
+                    "Email Sent time" := 0T;
                 end;
             end;
         }
-        field(22; "E-Mail Sent at"; Date)
+        field(22; "Email Sent at"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'E-Mail Sent at';
+            Caption = 'Email Sent At';
         }
-        field(23; "E-Mail Sent time"; Time)
+        field(23; "Email Sent time"; Time)
         {
             DataClassification = CustomerContent;
-            Caption = 'E-Mail Sent time';
+            Caption = 'Email Sent Time';
         }
-        field(24; "Reset E-Mail Send"; Boolean)
+        field(24; "Reset Email Send"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Reset E-Mail Send';
+            Caption = 'Reset Email Send';
 
             trigger OnValidate()
             begin
-                if "Reset E-Mail Send" then begin
-                    "Reset E-Mail Send at" := WorkDate();
-                    "Reset E-Mail Send time" := Time();
+                if "Reset Email Send" then begin
+                    "Reset Email Send at" := WorkDate();
+                    "Reset Email Send time" := Time();
                 end else begin
-                    "Reset E-Mail Send at" := 0D;
-                    "Reset E-Mail Send time" := 0T;
+                    "Reset Email Send at" := 0D;
+                    "Reset Email Send time" := 0T;
                 end;
             end;
         }
-        field(25; "Reset E-Mail Send at"; Date)
+        field(25; "Reset Email Send at"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Reset E-Mail Send at';
+            Caption = 'Reset Email Send at';
         }
-        field(26; "Reset E-Mail Send time"; Time)
+        field(26; "Reset Email Send time"; Time)
         {
             DataClassification = CustomerContent;
-            Caption = 'Reset E-Mail Send time';
+            Caption = 'Reset Email Send time';
         }
         field(30; "Created Entry Manual"; Boolean)
         {
@@ -125,7 +128,7 @@ table 5079422 "BET FN Email Document Entry"
         key(Key2; "Source No.", "Source Type", "Source Subtype")
         {
         }
-        key(Key3; "E-Mail Sent", "Reset E-Mail Send", "Error E-Mail Send")
+        key(Key3; "Email Sent", "Reset Email Send", "Error Email Sent")
         {
         }
     }
@@ -136,23 +139,7 @@ table 5079422 "BET FN Email Document Entry"
 
     trigger OnDelete()
     begin
-        TestField("E-Mail Sent", false);
-    end;
-
-    trigger OnInsert()
-    var
-        EMailDocumentEntry_LT: Record "BET FN Email Document Entry";
-    begin
-        EMailDocumentEntry_LT.Reset();
-        EMailDocumentEntry_LT.LockTable();
-        if EMailDocumentEntry_LT.FindLast() then begin
-            "Entry No." := EMailDocumentEntry_LT."Entry No." + 1;
-        end else begin
-            "Entry No." := 1;
-        end;
-
-        "Created At" := WorkDate();
-        "Created Time" := Time();
+        Rec.TestField("Email Sent", false);
     end;
 
     trigger OnRename()

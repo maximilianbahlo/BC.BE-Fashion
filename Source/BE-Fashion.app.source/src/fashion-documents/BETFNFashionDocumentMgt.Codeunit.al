@@ -123,6 +123,21 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     end;
 
     /// <summary>
+    /// Call the fashion document page.
+    /// </summary>
+    /// <param name="RecRef">The RecRef of the record for which the fashion documents should be edited.</param>
+    procedure OpenDocuments(RecRef: RecordRef)
+    var
+        BETFNFashionDocuments: Page "BET FN Fashion Documents";
+    begin
+        BETFNFashionDocuments.SetSourceRef(RecRef);
+        BETFNFashionDocuments.ManageColumns(RecRef);
+        BETFNFashionDocuments.EditFashionDocuments(RecRef);
+        BETFNFashionDocuments.Editable := false;
+        BETFNFashionDocuments.Run();
+    end;
+
+    /// <summary>
     /// Checks if a fashion document exists.
     /// </summary>
     /// <param name="RecRef">RecRef of source table that should be checked</param>

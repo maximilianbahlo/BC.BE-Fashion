@@ -105,14 +105,6 @@ page 5407550 "BET FN IT Role Center"
                     Image = Setup;
                     RunObject = Page "BET FN Notif Use Setup View";
                 }
-                action("Report PDF Path Storages")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Report PDF Path Storages';
-                    Tooltip = 'Report PDF Path Storages';
-                    Image = Report;
-                    RunObject = Page "BET FN Report PDF Path Stgs";
-                }
                 action("Controll Line Company Setup")
                 {
                     ApplicationArea = All;

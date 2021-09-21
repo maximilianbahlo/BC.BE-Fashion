@@ -279,8 +279,8 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(112),
-                                                                 "E-Mail Sent" = CONST(false),
-                                                                 "Error E-Mail Send" = CONST(true)));
+                                                                 "Email Sent" = CONST(false),
+                                                                 "Error Email Sent" = CONST(true)));
             Caption = 'No. of Errors EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -289,8 +289,8 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(114),
-                                                                 "E-Mail Sent" = CONST(false),
-                                                                 "Error E-Mail Send" = CONST(true)));
+                                                                 "Email Sent" = CONST(false),
+                                                                 "Error Email Sent" = CONST(true)));
             Caption = 'No. of Errors EMail CrMemo';
             Editable = false;
             FieldClass = FlowField;
@@ -299,8 +299,8 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(112),
-                                                                 "E-Mail Sent" = CONST(false),
-                                                                 "Error E-Mail Send" = CONST(false)));
+                                                                 "Email Sent" = CONST(false),
+                                                                 "Error Email Sent" = CONST(false)));
             Caption = 'No. of Open EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -309,8 +309,8 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(114),
-                                                                 "E-Mail Sent" = CONST(false),
-                                                                 "Error E-Mail Send" = CONST(false)));
+                                                                 "Email Sent" = CONST(false),
+                                                                 "Error Email Sent" = CONST(false)));
             Caption = 'No. of Open EMail Credit Memo';
             Editable = false;
             FieldClass = FlowField;
