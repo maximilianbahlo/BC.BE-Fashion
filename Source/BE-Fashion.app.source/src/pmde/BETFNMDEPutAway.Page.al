@@ -12,15 +12,15 @@ page 5407676 "BET FN MDE Put Away"
     {
         area(content)
         {
-            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+            usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+            usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDButton; "BET ADD Button")
+            usercontrol(BETFNButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -48,7 +48,7 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
+            usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -62,35 +62,35 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateToggleSwitch(Value);
                 end;
             }
-            field(Location; WarehouseEmployee_GT."Location Code")
+            field(Location; WarehouseEmployee."Location Code")
             {
                 ApplicationArea = All;
                 Caption = 'Location Code';
                 Editable = false;
                 ToolTip = 'Specifies the scanfield for the MDE.';
             }
-            field("MDEProcess_GTT.Barcode"; TempMDEProcess_GTT.Barcode)
+            field("MDEProcess_GTT.Barcode"; TempBETFNMDEProcess.Barcode)
             {
                 ApplicationArea = All;
                 Caption = 'Barcode';
                 Editable = false;
                 ToolTip = 'Specifies the current Barcode.';
             }
-            field(ItemDescription; TempMDEProcess_GTT."Item Description" + ' ' + TempMDEProcess_GTT."Colour Description" + ' ' + TempMDEProcess_GTT.Size)
+            field(ItemDescription; TempBETFNMDEProcess."Item Description" + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
             {
                 ApplicationArea = All;
                 Caption = 'Item Desc.';
                 Editable = false;
                 ToolTip = 'Specifies the current Item incl. FN Attributes.';
             }
-            field(FirstBinText; TempMDEProcess_GTT."First Bin Text")
+            field(FirstBinText; TempBETFNMDEProcess."First Bin Text")
             {
                 ApplicationArea = All;
                 Caption = 'Bin Proposal';
                 Editable = false;
                 ToolTip = 'Specifies the current Bin. Additional bin are displayed. All associated bins can be displayed via functions.';
             }
-            field("MDEProcess_GTT.Quantity"; TempMDEProcess_GTT.Quantity)
+            field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
@@ -108,14 +108,14 @@ page 5407676 "BET FN MDE Put Away"
                     SetScanFactor();
                 end;
             }
-            field(LastScanText; TempMDEProcess_GTT."Last Scan Text")
+            field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
                 ApplicationArea = All;
                 Caption = 'Last Scan (EAN | Quantity | Bin)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
-            field(LastScanValue; TempMDEProcess_GTT."Last Item Description Scanned")
+            field(LastScanValue; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 ApplicationArea = All;
                 Caption = 'Last Item';
@@ -142,7 +142,7 @@ page 5407676 "BET FN MDE Put Away"
                 var
                     BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Item No.", TempMDEProcess_GTT."Variant Code") then
+                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
                         BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText());
                 end;
             }
@@ -160,7 +160,7 @@ page 5407676 "BET FN MDE Put Away"
                     Item: Record Item;
                     BETFNMDEPicturePreview: Page "BET FN MDE Picture Preview";
                 begin
-                    Item.Get(TempMDEProcess_GTT."Item No.");
+                    Item.Get(TempBETFNMDEProcess."Item No.");
                     BETFNMDEPicturePreview.SetItem(Item);
                     BETFNMDEPicturePreview.RunModal();
                 end;
@@ -169,26 +169,24 @@ page 5407676 "BET FN MDE Put Away"
     }
 
     var
-        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        WarehouseEmployee_GT: Record "Warehouse Employee";
-        MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        MDEPutAwayMgt_GC: Codeunit "BET FN MDE Put Away Mgt";
-        ScannedValueIs_G: Option Error,WAH,Bin,EAN,Location,Quantity;
+        WarehouseEmployee: Record "Warehouse Employee";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
+        BETFNMDEScannedValue: ENUM "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
         ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1, %2';
         EnterADecimalErr: Label 'Put a decimal number.';
         ChooseLocationErr: Label 'Select Location.';
         PutAwayLbl: Label 'Put Away';
-        ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel';
 
     /// <summary>
     /// Initializes the Button controladdin.
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Text(PutAwayLbl);
-        CurrPage.BETADDButton.Width('100%');
+        CurrPage.BETFNButton.Text(PutAwayLbl);
+        CurrPage.BETFNButton.Width('100%');
     end;
 
     /// <summary>
@@ -196,17 +194,17 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure ValidateButton()
     var
-        Value_P: Text;
+        Value: Text;
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan then
             exit;
 
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, Value_P) then begin
-            TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            MDEPutAwayMgt_GC.InitMDEProcessForPutAwayFromReceipt(TempMDEProcess_GTT);
+        if BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
+            TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
+            BETFNMDEPutAwayMgt.InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
         end;
-        UpdatePutBox();
+        UpdateXpansionControlls();
     end;
 
     /// <summary>
@@ -214,25 +212,25 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
         CurrPage.BETFNScanField.Create();
     end;
 
     /// <summary>
     /// Validates the ScanField controladdin.
     /// </summary>
-    /// <param name="Value_P">The new value of the ScanField.</param>
-    local procedure ValidateScanField(Value_P: Text)
+    /// <param name="Value">The new value of the ScanField.</param>
+    local procedure ValidateScanField(Value: Text)
     var
         ErrorText: Text;
     begin
         if (not DeactivateScan) then begin
             DeactivateScan := true;
-            if not MDEPutAwayMgt_GC.HandleScanFieldValidate(TempMDEProcess_GTT, Value_P, ErrorText) then
+            if not BETFNMDEPutAwayMgt.HandleScanFieldValidate(TempBETFNMDEProcess, Value, ErrorText) then
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
 
         end;
-        UpdatePutBox();
+        UpdateXpansionControlls();
         ClearPutBox();
         DeactivateScan := false;
     end;
@@ -242,8 +240,8 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
-        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Create();
     end;
 
     /// <summary>
@@ -255,9 +253,10 @@ page 5407676 "BET FN MDE Put Away"
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan then
             exit;
-        TempMDEProcess_GTT."Is Cancel" := not TempMDEProcess_GTT."Is Cancel";
+        TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
         ClearPutBox();
     end;
+
     /// <summary>
     /// Clear Put Box after scan input is processed
     /// </summary>
@@ -271,12 +270,11 @@ page 5407676 "BET FN MDE Put Away"
     /// </summary>
     /// <param name="BETFNAudioType">Audio Type</param>
     /// <param name="Message">Message Text</param>
-    /// 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message <> '' then begin
@@ -284,6 +282,7 @@ page 5407676 "BET FN MDE Put Away"
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
     end;
+
     /// <summary>
     /// Enables or disables scan field during scan processing
     /// </summary>
@@ -302,16 +301,19 @@ page 5407676 "BET FN MDE Put Away"
     /// <summary>
     /// Update Put Box Label depending on scan state
     /// </summary>
-    local procedure UpdatePutBox()
+    local procedure UpdateXpansionControlls()
     begin
-        CurrPage.BETFNScanField.Caption(MDEPutAwayMgt_GC.GetPutBoxCaption(TempMDEProcess_GTT));
-        CurrPage.BETADDToggleSwitch.State(TempMDEProcess_GTT."Is Cancel");
+        CurrPage.BETFNScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
+        CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
     local procedure SetScanFactor()
     begin
         DeactivateScan := true;
-        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_GC.LookupNumpad(TempMDEProcess_GTT.Quantity);
+        TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
     end;
 

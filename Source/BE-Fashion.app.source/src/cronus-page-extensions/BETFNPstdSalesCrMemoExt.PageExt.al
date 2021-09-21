@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [email]
 /// </summary>
 pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Credit Memo"
 {
@@ -51,8 +51,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     Tooltip = 'E - Mail Entries';
                     Image = Entries;
                     RunObject = Page "BET FN Email Document Entries";
-                    RunPageLink = "Source Type" = CONST(114),
-                                  "Source No." = FIELD("No.");
+                    RunPageLink = "Source Type" = CONST(114), "Source SystemId" = field(SystemId);
                 }
             }
             group("BET FN EDI")
@@ -93,9 +92,24 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 begin
                     // Fashion BEDAV SF 23.03.16..
                     Clear(EMailDocumentMgt_LC);
-                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Cr.Memo Header", 0, Rec."No.");
+                    EMailDocumentMgt_LC.CreateAndSendEmailDocumentEntryFromDocument(Database::"Sales Cr.Memo Header", Rec.SystemId);
                 end;
             }
         }
+        #region [email]
+        addlast(navigation)
+        {
+            action(ActionName)
+            {
+                ApplicationArea = All;
+                Caption = 'Email Document Entries';
+                Tooltip = 'Show the assigned emails for this document.';
+                Image = Email;
+                RunObject = Page "BET FN Email Document Entries";
+                RunPageLink = "Source Type" = CONST(114),
+                              "Source SystemId" = FIELD(SystemId);
+            }
+        }
+        #endregion
     }
 }

@@ -18,7 +18,7 @@ $SourcePath = Join-Path $PSScriptRoot "..\..\"
 
 # login to azure
 Write-Host "login to azure..." -ForegroundColor Magenta
-az login
+az login --allow-no-subscriptions
 
 # Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically

@@ -1,11 +1,10 @@
 /// <summary>
-/// [pmde]
-/// Modules:
+/// 
+/// 
+/// Modules: [pmde]
 /// </summary>
 page 5407677 "BET FN MDE Free Take"
 {
-    // beterna SFI 30.06.20 FN1426 Rechtschreibung
-
     Caption = 'MDE Free Take';
     PageType = Document;
     UsageCategory = None;
@@ -14,15 +13,15 @@ page 5407677 "BET FN MDE Free Take"
     {
         area(content)
         {
-            usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+            usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+            usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
                 ApplicationArea = All;
             }
-            usercontrol(BETADDButton; "BET ADD Button")
+            usercontrol(BETFNButton; "BET ADD Button")
             {
                 ApplicationArea = All;
 
@@ -50,7 +49,7 @@ page 5407677 "BET FN MDE Free Take"
                     ValidateScanField(Value);
                 end;
             }
-            usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
+            usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
                 ApplicationArea = All;
 
@@ -64,25 +63,25 @@ page 5407677 "BET FN MDE Free Take"
                     ValidateToggleSwitch(Value);
                 end;
             }
-            field(LocationTargetBin; WarehouseEmployee_GT."Location Code" + ' | ' + TempMDEProcess_GTT."Transfer Bin Scanned Descr.")
+            field(LocationTargetBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
                 ApplicationArea = All;
                 Caption = 'Location | Target Bin';
-                ToolTip = 'Specifies the current Location and the target bin';
+                ToolTip = 'Specifies the current location and the target bin.';
             }
-            field(LocationSourceBin; WarehouseEmployee_GT."Location Code" + ' | ' + TempMDEProcess_GTT."Bin Scanned Descr.")
+            field(LocationSourceBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Scanned Descr.")
             {
                 ApplicationArea = All;
                 Caption = 'Location | Source Bin';
-                ToolTip = 'Specifies the current Location and the source bin.';
+                ToolTip = 'Specifies the current location and the source bin.';
             }
-            field("MDEProcess_GTT.Quantity"; TempMDEProcess_GTT.Quantity)
+            field("TempBETFNMDEProcess.Quantity"; TempBETFNMDEProcess.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
-                ToolTip = 'Specifies the quantity for recording. Start with Quantity =1.';
+                ToolTip = 'Specifies the quantity for recording. Start with quantity = 1.';
 
                 trigger OnAssistEdit()
                 begin
@@ -94,14 +93,14 @@ page 5407677 "BET FN MDE Free Take"
                     SetScanFactor();
                 end;
             }
-            field(LastScanText; TempMDEProcess_GTT."Last Scan Text")
+            field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
                 ApplicationArea = All;
                 Caption = 'Last Scan (Bin | Quantity | EAN)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
-            field(LastItem; TempMDEProcess_GTT."Last Item Description Scanned")
+            field(LastItem; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 ApplicationArea = All;
                 Caption = 'Last Item';
@@ -126,10 +125,10 @@ page 5407677 "BET FN MDE Free Take"
 
                 trigger OnAction()
                 var
-                    MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
+                    BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not MDEGeneralMgt_LC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Last Item No. Scanned", TempMDEProcess_GTT."Last Item Variant Scanned") then begin
-                        MDEGeneralMgt_LC.ShowErrorText(GetLastErrorText);
+                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Last Item No. Scanned", TempBETFNMDEProcess."Last Item Variant Scanned") then begin
+                        BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
                     end;
                 end;
             }
@@ -144,206 +143,152 @@ page 5407677 "BET FN MDE Free Take"
 
                 trigger OnAction()
                 var
-                    Item_LT: Record Item;
-                    MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
+                    Item: Record Item;
+                    BETFNMDEPicturePreview: Page "BET FN MDE Picture Preview";
                 begin
-                    Item_LT.Get(TempMDEProcess_GTT."Last Item No. Scanned");
-                    MDEPicturePreview_LP.SetItem(Item_LT);
-                    MDEPicturePreview_LP.RunModal();
+                    Item.Get(TempBETFNMDEProcess."Last Item No. Scanned");
+                    BETFNMDEPicturePreview.SetItem(Item);
+                    BETFNMDEPicturePreview.RunModal();
                 end;
             }
         }
     }
 
     var
-        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        WarehouseEmployee_GT: Record "Warehouse Employee";
-        MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        MDEFreeMovementMgt_GC: Codeunit "BET FN MDE Free Movement Mgt";
-        ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU";
-        ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity;
-        DeactivateScan_G: Boolean;
-        ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        EnterADecimalErr: Label 'Put a decimal number.';
-        ChooseLocationErr: Label 'Select Location.';
-        FreeTakeLbl: Label 'Free Take';
-        ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel';
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        DeactivateScan: Boolean;
 
+    /// <summary>
+    /// Initializes the Button.
+    /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETADDButton.Text(FreeTakeLbl);
-        CurrPage.BETADDButton.Width('100%');
+        CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
+        CurrPage.BETFNButton.Width('100%');
     end;
 
+    /// <summary>
+    /// Validates the Button.
+    /// </summary>
     local procedure ValidateButton()
+    var
+        WarehouseEmployee: Record "Warehouse Employee";
     begin
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
-            TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            MDEFreeMovementMgt_GC.InitMDEProcessForFreeTake(TempMDEProcess_GTT);
+        if BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
+            TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
+            BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
         end;
-        UpdatePutBox();
+        UpdateXpansionControls();
         ClearPutBox();
     end;
 
+    /// <summary>
+    /// Initializes the ScanField.
+    /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(ScanLocationLbl);
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
         CurrPage.BETFNScanField.Create();
     end;
 
+    /// <summary>
+    /// Validates the ScanField.
+    /// </summary>
+    /// <param name="Value">The scanned value.</param>
     local procedure ValidateScanField(Value: Text)
     var
-        HasError_L: Boolean;
+        ErrorText: Text;
     begin
-        if (not DeactivateScan_G) then begin
-            if Value <> '' then begin
-                HasError_L := StrLen(Value) > 20;
-                if not HasError_L then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
-                if not (ScannedValueIs_G in [ScannedValueIs_G::Bin, ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity]) then begin
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                    HasError_L := true;
-                end;
+        if (not DeactivateScan) then begin
+            DeactivateScan := true;
+            if not BETFNMDEFreeMovementMgt.HandleScanFieldValidateFreeTake(TempBETFNMDEProcess, Value, ErrorText) then
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
 
-                if not HasError_L then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Lagerort:
-                            ScanLocation(Value, HasError_L);
-                        ScannedValueIs_G::Bin:
-                            ScanEANandBIN(Value, HasError_L); //Ziel und Quelle
-                        ScannedValueIs_G::EAN:
-                            ScanEANandBIN(Value, HasError_L);
-                        ScannedValueIs_G::Quantity:
-                            ScanQuantity(Value);
-                    end;
-                end;
-                UpdatePutBox();
-                if HasError_L then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreeTakeCaption()));
-                end;
-            end;
-        end else
-            PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value, MDEFreeMovementMgt_GC.GetFreeTakeCaption()));
+            UpdateXpansionControls();
+            ClearPutBox();
 
-        ClearPutBox();
+            DeactivateScan := false;
+        end;
     end;
 
+    /// <summary>
+    /// Initializes the ToggleSwitch.
+    /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETADDToggleSwitch.Caption(ActivateCancelLbl);
-        CurrPage.BETADDToggleSwitch.Create();
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Create();
     end;
 
+    /// <summary>
+    /// Validates the ToggleSwitch.
+    /// </summary>
+    /// <param name="Value">The new value of the ToggleSwitch.</param>
     local procedure ValidateToggleSwitch(Value: Boolean)
     begin
-        TempMDEProcess_GTT."Is Cancel" := not TempMDEProcess_GTT."Is Cancel";
+        TempBETFNMDEProcess."Is Cancel" := Value;
         ClearPutBox();
     end;
 
+    /// <summary>
+    /// Clears the ScanField.
+    /// </summary>
     local procedure ClearPutBox()
     begin
         CurrPage.BETFNScanField.Value('');
     end;
 
-    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
-    var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
+    /// <summary>
+    /// Plays a sound.
+    /// </summary>
+    /// <param name="BETFNAudioType">The sound to play.</param>
+    /// <param name="Message">The message to display during the sound.</param>
+    local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
-        case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := ScanValueIsNotValidErr;
-            ErrorOption_G::Lagerort:
-                Message_P := ChooseLocationErr;
-            ErrorOption_G::"Fehler in CU":
-                Message_P := GetLastErrorText;
-        end;
-
-        if Message_P <> '' then begin
-            DeactivateScan_G := true;
-            DeactivateScan_G := not MDEGeneralMgt_LC.ShowErrorText(Message_P);
+        if Message <> '' then begin
+            DeactivateScan := true;
+            DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
+    /// <summary>
+    /// Updates Controladdin controls.
+    /// </summary>
+    local procedure UpdateXpansionControls()
     begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
+        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
+        CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
     end;
 
-    local procedure UpdatePutBox()
-    begin
-        if TempMDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Ziel-Stellplatz');
-        end else
-            if TempMDEProcess_GTT."Bin Code" = '' then begin
-                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Quell-Stellplatz');
-            end else begin
-                CurrPage.BETFNScanField.Caption('Scanne/Erfasse Barcode (oder Quell-Stellplatz)');
-            end;
-    end;
-
+    /// <summary>
+    /// Sets the scan factor.
+    /// </summary>
     local procedure SetScanFactor()
     var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        DeactivateScan_G := true;
-        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
-        DeactivateScan_G := false;
+        DeactivateScan := true;
+        TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
+        DeactivateScan := false;
     end;
 
     #region Scan
 
-    local procedure ScanLocation(Value_P: Text; var HasError_P: Boolean)
+    /// <summary>
+    /// Sets the scan quantity.
+    /// </summary>
+    /// <param name="Value">The new quantity.</param>
+    local procedure ScanQuantity(Value: Text)
     begin
-        if not MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, Value_P) then
-            HasError_P := true;
-        if not HasError_P then begin
-            TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            MDEFreeMovementMgt_GC.InitMDEProcessForFreeTake(TempMDEProcess_GTT);
-            UpdatePutBox();
-        end;
+        Evaluate(TempBETFNMDEProcess.Quantity, Value);
     end;
 
-    local procedure ScanQuantity(Value_P: Text)
-    begin
-        Evaluate(TempMDEProcess_GTT.Quantity, Value_P);
-    end;
-
-    local procedure ScanEANandBIN(Value_P: Text; var HasError_P: Boolean)
-    var
-        MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
-    begin
-        if WarehouseEmployee_GT."Location Code" = '' then begin
-            ErrorOption_G := ErrorOption_G::Lagerort;
-            HasError_P := true;
-        end;
-
-        if not HasError_P then begin
-            TempMDEProcess_GTT."Scan Input" := Value_P;
-
-            if not MDEPostDocuments_LC.Run(TempMDEProcess_GTT) then begin
-                HasError_P := true;
-                ErrorOption_G := ErrorOption_G::"Fehler in CU";
-            end;
-
-            if not TempMDEProcess_GTT."Is Cancel" then begin  // if (NOT HasError_L) and (ScannedValueIs_G = ScannedValueIs_G::EAN) then begin
-                CurrPage.BETADDToggleSwitch.Caption('Storno');
-                CurrPage.BETADDToggleSwitch.Enable();
-                CurrPage.BETADDToggleSwitch.State(false);
-            end;
-        end;
-    end;
-
-    #endregion
+    #endregion Scan
 }
 

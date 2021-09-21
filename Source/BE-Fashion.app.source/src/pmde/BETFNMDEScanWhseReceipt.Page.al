@@ -166,7 +166,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         MDEWhseReceiptProcessMgt_GC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
         MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
-        ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity,Paket,Wareneingang;
+        BETFNMDEScannedValue: ENUM "BET FN MDE Scanned Value";
         DeactivateScan_G: Boolean;
         FirstLine_G: Text;
         ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
@@ -240,21 +240,21 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
-                    ScannedValueIs_G := MDEGeneralMgt_GC.WhatIsScanned(Value);
-                if not (ScannedValueIs_G in [ScannedValueIs_G::EAN, ScannedValueIs_G::Lagerort, ScannedValueIs_G::Quantity, ScannedValueIs_G::Wareneingang]) then begin // beterna SFI 30.06.20
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location, BETFNMDEScannedValue::Quantity, BETFNMDEScannedValue::"Whse. Receipt"]) then begin // beterna SFI 30.06.20
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                     HasError_L := true;
                 end;
 
                 if not HasError_L then begin
-                    case ScannedValueIs_G of
-                        ScannedValueIs_G::Lagerort:
+                    case BETFNMDEScannedValue of
+                        BETFNMDEScannedValue::Location:
                             ScanLocation(TempMDEProcess_GTT, WarehouseEmployee_GT, HasError_L, Value);
-                        ScannedValueIs_G::Wareneingang:
+                        BETFNMDEScannedValue::"Whse. Receipt":
                             ScanWhseReceipt(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, Value);
-                        ScannedValueIs_G::Quantity:
+                        BETFNMDEScannedValue::Quantity:
                             ScanQuantity(TempMDEProcess_GTT, Value);
-                        ScannedValueIs_G::EAN:
+                        BETFNMDEScannedValue::EAN:
                             ScanEAN(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, ErrorOption_G, Value);
                         else begin
                                 if Value <> '' then begin

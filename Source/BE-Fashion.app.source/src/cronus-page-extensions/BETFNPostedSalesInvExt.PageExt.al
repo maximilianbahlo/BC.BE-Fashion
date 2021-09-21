@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [email]
 /// </summary>
 pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoice"
 {
@@ -92,11 +92,11 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
                 trigger OnAction()
                 var
-                    EMailDocumentMgt_LC: Codeunit "BET FN Email Document Mgt";
+                    BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
                 begin
                     // Fashion BEDAV SF 23.03.16
-                    Clear(EMailDocumentMgt_LC);
-                    EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(Database::"Sales Invoice Header", 0, Rec."No.");
+                    Clear(BETFNEmailDocumentMgt);
+                    BETFNEmailDocumentMgt.CreateAndSendEmailDocumentEntryFromDocument(Database::"Sales Invoice Header", Rec.SystemId);
                 end;
             }
         }
@@ -185,8 +185,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Tooltip = 'E-Mail Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Email Document Entries";
-                RunPageLink = "Source Type" = CONST(112),
-                                  "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = CONST(112), "Source SystemId" = field(SystemId);
             }
         }
 
@@ -211,5 +210,20 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 }
             }
         }
+        #region [email]
+        addlast(navigation)
+        {
+            action(ActionName)
+            {
+                ApplicationArea = All;
+                Caption = 'Email Document Entries';
+                Tooltip = 'Show the assigned emails for this document.';
+                Image = Email;
+                RunObject = Page "BET FN Email Document Entries";
+                RunPageLink = "Source Type" = CONST(112),
+                              "Source SystemId" = FIELD(SystemId);
+            }
+        }
+        #endregion
     }
 }

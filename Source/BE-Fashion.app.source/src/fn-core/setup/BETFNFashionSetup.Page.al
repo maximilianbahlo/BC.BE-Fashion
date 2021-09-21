@@ -52,6 +52,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Test Database.';
                 }
+                field("Test E-Mail Address"; Rec."Test E-Mail Address")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the E-Mail Address that is used for testing.';
+                }
                 field("Default Distribution Option"; Rec."Default Distribution Option")
                 {
                     ApplicationArea = All;
@@ -874,25 +879,6 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a document with a posting date before the defined date can be deleted.';
-                }
-            }
-            group("Send E-Mail")
-            {
-                Caption = 'Send E-Mail';
-                field("Test E-Mail Address"; Rec."Test E-Mail Address")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the E-Mail Address that is used for testing.';
-                }
-                field("Standard Text E-Mail SalesInv."; Rec."Standard Text E-Mail SalesInv.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the standard text that is used for sales invoices sent by e-mail.';
-                }
-                field("Standard Text E-Mail SalesCrMe"; Rec."Standard Text E-Mail SalesCrMe")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the standard text that is used for sales credit memos sent by e-mail.';
                 }
             }
         }
