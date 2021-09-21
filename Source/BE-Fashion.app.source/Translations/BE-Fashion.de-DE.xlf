@@ -18558,6 +18558,7 @@
         <trans-unit id="Table 2052798168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>E - Mail Document Entry</source>
           <target state="translated">E - Mail Dokumentenposten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Property Caption</note>
         </trans-unit>
@@ -18574,8 +18575,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Created At - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1954934154 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Created Entry Manual</source>
+          <source>Manually created Entry</source>
           <target state="translated">Manuell erstellter Posten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Created Entry Manual - Property Caption</note>
         </trans-unit>
@@ -18586,20 +18588,20 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Created Time - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 2633396351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E-Mail Sent</source>
-          <target state="translated">E-Mail versendet</target>
+          <source>E-Mail sent</source>
+          <target state="translated">E-Mail gesendet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field E-Mail Sent - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1706224164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E-Mail Sent at</source>
-          <target state="translated">E-Mail versendet am</target>
+          <source>Email send date</source>
+          <target state="translated">E-Mail-Versanddatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field E-Mail Sent at - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1611874420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E-Mail Sent time</source>
-          <target state="translated">E-Mail versendet Zeit</target>
+          <source>Email send date</source>
+          <target state="translated">E-Mail-Versanddatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field E-Mail Sent time - Property Caption</note>
         </trans-unit>
@@ -18616,20 +18618,20 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Error E-Mail Send - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 1644245420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reset E-Mail Send</source>
-          <target state="translated">E-Mail Versand zurückgesetzt</target>
+          <source>Reset E-Mail sent</source>
+          <target state="translated">"E-Mail gesendet" zurücksetzen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Reset E-Mail Send - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 2878619295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reset E-Mail Send at</source>
-          <target state="translated">E-Mail Versand zurückgesetzt am</target>
+          <source>E-mail sent reset date</source>
+          <target state="translated">Rücksetzdatum "E-Mail gesendet"</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Reset E-Mail Send at - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 998308271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reset E-Mail Send time</source>
-          <target state="translated">E-Mail Versand zurückgesetzt Zeit</target>
+          <source>E-mail sent reset time</source>
+          <target state="translated">Rücksetzeit "E-Mail gesendet"</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Reset E-Mail Send time - Property Caption</note>
         </trans-unit>
@@ -80680,14 +80682,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Line Matrix - Method CreateLines - NamedType NoSizeRunFoundErr</note>
         </trans-unit>
         <trans-unit id="Table 3445682946 - Method 2602788502 - NamedType 1473162410" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Quantity &lt;&gt; Lot Quantity (Base) * Lot Quantity.</source>
+          <source>The total quantity is not a multiple of the base quantity of the lot..</source>
           <target state="translated">Gesamtmenge ist kein Vielfaches der Lot-Basismenge.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Line Matrix - Method PickQuantity - NamedType QuantityErr</note>
         </trans-unit>
         <trans-unit id="Table 3445682946 - Method 2602788502 - NamedType 3085223924" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line not found with Lot Code %1 Colour %2 Size%3.</source>
+          <source>Line not found with Lot Code %1 Colour %2 Size %3.</source>
           <target state="translated">Keine Einkaufszeile mit Lot %1 Farbe %2 Größe %3 gefunden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Line Matrix - Method PickQuantity - NamedType LineNotFoundErr</note>
         </trans-unit>
@@ -88422,6 +88426,7 @@
         <trans-unit id="Table 503831635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type of Send Document</source>
           <target state="translated">Art der Dokumentenzustellung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Type Of Send Document - Property Caption</note>
         </trans-unit>
@@ -88440,12 +88445,14 @@
         <trans-unit id="Table 503831635 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Beschreibung</source>
           <target state="translated">Beschreibung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Type Of Send Document - Field Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 503831635 - Field 1541011875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-Mail</source>
           <target state="translated">E-Mail</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Type Of Send Document - Field E-Mail - Property Caption</note>
         </trans-unit>
@@ -88470,6 +88477,7 @@
         <trans-unit id="Table 503831635 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type</source>
           <target state="translated">Art</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Type Of Send Document - Field Type - Property Caption</note>
         </trans-unit>
@@ -96539,13 +96547,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 952513932 - NamedType 320294358" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 - %2 %3</source>
-          <target state="translated">%1 - %2 %3</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 = Customer Name. %2 = Document Type %3 = Invoice No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Mailing Funcs - NamedType EmailSubjectCapTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 952513932 - NamedType 2518826450" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales %1 %2.pdf</source>
-          <target state="translated">Vertrieb %1 %2.pdf</target>
+          <target state="translated">Verkaufs %1 %2.pdf</target>
           <note from="Developer" annotates="general" priority="2">%1 = Document Type %2 = Invoice No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Mailing Funcs - NamedType ReportAsPdfFileNameMsg</note>
         </trans-unit>
@@ -97524,6 +97532,7 @@
         <trans-unit id="Codeunit 1393624490 - Method 751627583 - NamedType 207942650" size-unit="char" translate="yes" xml:space="preserve">
           <source>For %1 %2 exists an E-Mail Entry.\Still Continue?</source>
           <target state="translated">Für %1 %2 existiert bereits ein E-Mail Posten.\Dennoch Fortfahren?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method CreateAndSendEMailDocumentEntryFromDocument - NamedType EmailEntryExistsQst</note>
         </trans-unit>
@@ -97536,12 +97545,14 @@
         <trans-unit id="Codeunit 1393624490 - Method 751627583 - NamedType 4009299602" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want send E-Mail for Document  %1 %2?\Continue?</source>
           <target state="translated">Wollen Sie für den Beleg %1 %2 eine E-Mail versenden?.\Fortfahren?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method CreateAndSendEMailDocumentEntryFromDocument - NamedType SendEmailQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 751627583 - NamedType 2843321232" size-unit="char" translate="yes" xml:space="preserve">
           <source>E - Mail was sent.</source>
           <target state="translated">E - Mail wurde gesendet.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method CreateAndSendEMailDocumentEntryFromDocument - NamedType EmailWasSentMsg</note>
         </trans-unit>
@@ -97554,6 +97565,7 @@
         <trans-unit id="Codeunit 1393624490 - Method 678765410 - NamedType 3308664257" size-unit="char" translate="yes" xml:space="preserve">
           <source>Filter muss mit gegeben werden.</source>
           <target state="translated">Filter muss mit gegeben werden.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method ResetEMailDocumentEntryBatch - NamedType FilterMustBeSetErr</note>
         </trans-unit>
@@ -97572,12 +97584,14 @@
         <trans-unit id="Codeunit 1393624490 - Method 256727161 - NamedType 33448730" size-unit="char" translate="yes" xml:space="preserve">
           <source>Funktion wurde falsch aufgerufen.</source>
           <target state="translated">Funktion wurde falsch aufgerufen.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method SendEMailDocumentEntryBatch - NamedType WrongFunctionCallErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 256727161 - NamedType 2387380684" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want the E-Mails (No. of Records: %1)?\Continue?</source>
           <target state="translated">Wollen Sie die Mails versenden (Anzahl Datensätze:%1)?\Fortfahren?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method SendEMailDocumentEntryBatch - NamedType SendMailsQst</note>
         </trans-unit>
@@ -102875,7 +102889,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3500090476 - Method 295612264 - NamedType 1773452862" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to disband the Matrix?</source>
-          <target state="translated">Möchten Sie die Matrix auflösen?</target>
+          <target state="translated">Wollen Sie die Matrix auflösen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method DisbandMatrixlineOrder - NamedType DisbandMatrixQst</note>
         </trans-unit>
@@ -102899,7 +102913,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3500090476 - Method 3872748084 - NamedType 2929875412" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Input must be numeric.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Eingabe muss numerisch sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purch Ln Matrix Mgt - Method TestCell - NamedType InputMustBeNumericErr</note>
         </trans-unit>
@@ -135858,6 +135872,7 @@
         <trans-unit id="Page 143942678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>E - Mail Document Entries</source>
           <target state="translated">E - Mail Dokumentenposten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Email Document Entries - Property Caption</note>
         </trans-unit>
@@ -135887,7 +135902,7 @@
         </trans-unit>
         <trans-unit id="Page 143942678 - Control 1706224164 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies E-Mail sending date.</source>
-          <target state="translated">Gibt das Datum der E-Mail an.</target>
+          <target state="translated">Gibt das Sendedatum der E-Mail an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Email Document Entries - Control E-Mail Sent at - Property ToolTip</note>
         </trans-unit>
@@ -135917,13 +135932,13 @@
         </trans-unit>
         <trans-unit id="Page 143942678 - Control 2878619295 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the reset date.</source>
-          <target state="translated">Gibt das Resenturdatum an.</target>
+          <target state="translated">Gibt das Rücksetzdatum an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Email Document Entries - Control Reset E-Mail Send at - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 143942678 - Control 998308271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the reset time.</source>
-          <target state="translated">Gibt die zurückgesetzt Zeit an.</target>
+          <target state="translated">Gibt die Rücksetzzeit an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Email Document Entries - Control Reset E-Mail Send time - Property ToolTip</note>
         </trans-unit>
@@ -135966,6 +135981,7 @@
         <trans-unit id="Page 143942678 - Action 266246362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the selected E-Mails</source>
           <target state="translated">Sendet die ausgewählten E-Mails</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Email Document Entries - Action Send Entries - Property ToolTip</note>
         </trans-unit>
@@ -235346,7 +235362,7 @@
         </trans-unit>
         <trans-unit id="Page 1298953232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Line Matrix</source>
-          <target state="translated">Verkaufszeilenmatrix</target>
+          <target state="translated">Verkaufszeile Matrix</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Line Matrix 2 - Property Caption</note>
@@ -249684,6 +249700,7 @@
         <trans-unit id="Page 2456936958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type of Send Doucments</source>
           <target state="translated">Art der Dokumentenzustellung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Type Of Send Documents - Property Caption</note>
         </trans-unit>
@@ -249702,6 +249719,7 @@
         <trans-unit id="Page 2456936958 - Control 1541011875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the document should be sent as an E-Mail.</source>
           <target state="translated">Gibt an, ob der Beleg als E-Mail gesendet werden soll.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Type Of Send Documents - Control E-Mail - Property ToolTip</note>
         </trans-unit>
@@ -287198,7 +287216,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2026105972 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2937746743">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purch Ret Ord Subp Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -288508,7 +288526,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 1443620181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Matrix Prefacing - Property Caption</note>
@@ -288852,7 +288870,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 889217481 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 997943925">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Quote Subp Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -289333,7 +289351,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2814259975 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1056066689">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Cr Memo Subp Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -290882,7 +290900,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1563342576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>F&amp;unctions</source>
-          <target state="translated">F&amp;unktionen</target>
+          <target state="translated">F&amp;unktion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN F&amp;unctions - Property Caption</note>
         </trans-unit>
@@ -290960,14 +290978,14 @@
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1345819641 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Open the sales line matrix.</source>
-          <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
+          <target state="translated">Öffnen Sie die Verkaufszeilenmatrix.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix In - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Action 1345819641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Matrix In - Property Caption</note>
@@ -291316,7 +291334,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 286235025 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 416138076">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Quote Subpage Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -291419,7 +291437,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -292278,7 +292296,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2764889981 - Action 569850922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Matri&amp;x Input</source>
-          <target state="translated">Matrixerfassung</target>
+          <target state="translated">Matri&amp;xerfassung</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Action BET FN Matrix Input - Property Caption</note>
@@ -296035,13 +296053,15 @@
         </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 4189730759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Type of Send Cr.Memo</source>
-          <target state="translated">Art der Gutschriftszustellung</target>
+          <target state="translated">Art des Gutschriftsversands</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Type Of Send Cr Memo - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 2286591217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Type of Send Invoice</source>
-          <target state="translated">Art der Rechnungszustellung</target>
+          <target state="translated">Art des Rechnungsversands</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Type Of Send Invoice - Property Caption</note>
         </trans-unit>
