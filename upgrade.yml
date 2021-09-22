@@ -42,6 +42,11 @@ stages:
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
     - task: DeleteFiles@1
+      displayName: 'Remove .netpackages'
+      inputs:
+        SourceFolder: '$(BaseFolder)\$(ProjectName)data\dynamics\Source\'
+        Contents: '*'
+    - task: DeleteFiles@1
       displayName: 'Remove project'
       inputs:
         SourceFolder: '$(BaseFolder)\$(ProjectName)'
