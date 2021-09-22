@@ -2,7 +2,7 @@
 /// Codeunit contains event subscribers for codeunit 44 "Report Management".
 /// Modules: [fn-reports]
 /// </summary>
-codeunit 5079277 "BET FN C44ReportManagementEH"
+codeunit 5079280 "BET FN C44ReportManagementEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, 'OnAfterSubstituteReport', '', false, false)]
     local procedure OnSubstituteReport_BETFN(ReportId: Integer; var NewReportId: Integer)

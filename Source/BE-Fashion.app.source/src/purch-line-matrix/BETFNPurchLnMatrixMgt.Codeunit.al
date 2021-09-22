@@ -2,7 +2,7 @@
 /// [purch-line-matrix]
 /// Modules: 
 /// </summary>
-codeunit 5079279 "BET FN Purch Ln Matrix Mgt"
+codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 {
 
     var
