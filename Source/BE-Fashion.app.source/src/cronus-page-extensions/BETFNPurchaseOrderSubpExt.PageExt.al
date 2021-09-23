@@ -147,6 +147,38 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
 
         }
+
+        addafter("Location Code")
+        {
+            field("BET FN Lot Code"; Rec."BET FN Lot Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Code.';
+                Visible = false;
+
+                trigger OnValidate()
+                begin
+                    CurrPage.Update(true);
+                end;
+            }
+            field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Quantity.';
+                Visible = false;
+
+                trigger OnValidate()
+                begin
+                    CurrPage.Update(true);
+                end;
+            }
+            field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Quantity (Base).';
+                Visible = false;
+            }
+        }
         addafter("Variant Code")
         {
             field("BET FN Colour"; Rec."BET FN Colour")
@@ -214,34 +246,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Tooltip = 'Specifies the Advertised Quantity.';
                 Visible = false;
             }
-            field("BET FN Lot Code"; Rec."BET FN Lot Code")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Code.';
-                Visible = false;
 
-                trigger OnValidate()
-                begin
-                    CurrPage.Update(true);
-                end;
-            }
-            field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity.';
-                Visible = false;
-
-                trigger OnValidate()
-                begin
-                    CurrPage.Update(true);
-                end;
-            }
-            field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity (Base).';
-                Visible = false;
-            }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
