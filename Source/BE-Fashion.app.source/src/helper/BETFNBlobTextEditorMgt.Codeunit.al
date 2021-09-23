@@ -43,12 +43,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
                 exit(false);
         end;
 
-        TempBLOB_LC.CreateInStream(InStream_L);
-        while not InStream_L.EOS() do begin
-            InStream_L.ReadText(Text_L);
-        end;
-
-        FieldRef_L.Value(Text_L);
+        TempBLOB_LC.ToFieldRef(FieldRef_L);
 
         if not DontModify_P then begin
             BLOBTable_P.Modify(RunTrigger_P);

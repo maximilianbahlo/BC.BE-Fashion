@@ -270,15 +270,19 @@ codeunit 5407544 "BET FN WS Text Mgt"
             exit(TableTranslation_LT.Text);
     end;
 
-    procedure GetFirstLanguageChannelFromItem(Item_PT: Record Item; Language_PT: Code[10]; var WebshopChannel_P: Code[20]): Boolean
+    procedure GetFirstLanguageChannelFromItem(Item_PT: Record Item; Language_P: Code[10]; var WebshopChannel_P: Code[20]): Boolean
     var
         TableTranslation_LT: Record "BET FN Table Translation";
     begin
+        if WebshopChannel_P <> '' then begin
+            exit(true);
+        end;
+
         Clear(WebshopChannel_P);
         TableTranslation_LT.Reset();
         TableTranslation_LT.SetRange("Table ID", Database::Item);
         TableTranslation_LT.SetRange("Code 2", Item_PT."No.");
-        TableTranslation_LT.SetRange("Language Code", Language_PT);
+        TableTranslation_LT.SetRange("Language Code", Language_P);
         if TableTranslation_LT.FindSet() then
             repeat
                 if TableTranslation_LT."Formatted Text".HasValue() then begin
