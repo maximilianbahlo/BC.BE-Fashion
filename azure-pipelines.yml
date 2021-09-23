@@ -121,8 +121,10 @@ stages:
       inputs:
         Script: |
           # Get BE-terna Controladdins version
-          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna GmbH_BE-terna Controladdins_*.app"
+          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app"
           $controladdinVersion = ($file.BaseName -Split "_")[2]
+          $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna_BE-Code_*.app"
+          $becodeVersion = ($file.BaseName -Split "_")[2]
           
           # Update BE-Fashion app.json
           $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
@@ -131,6 +133,9 @@ stages:
           # update BE-terna Controladdins version in dependencies
           $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
           $depNode.version = $controladdinVersion
+          # update BE-Code version in dependencies
+          $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Code" }
+          $depNode.version = $becodeVersion
           # update version
           $appJSON.version = $appJSON.version+$(Build.BuildId)
           $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
