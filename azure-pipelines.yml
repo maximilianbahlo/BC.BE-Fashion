@@ -100,6 +100,7 @@ stages:
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
     - task: UniversalPackages@0
+      displayName: 'Get BC.BE-Code'
       inputs:
         command: 'download'
         downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
