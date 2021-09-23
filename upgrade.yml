@@ -41,17 +41,26 @@ stages:
         arguments: '-BaseFolder $(BaseFolder)'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
-    - task: DeleteFiles@1
-      displayName: 'Remove .netpackages'
+    - task: InlinePowershell@1
+      displayName: 'Delete existing project'
       inputs:
-        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source'
-        Contents: '*'
-    - task: DeleteFiles@1
-      displayName: 'Remove project'
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(ProjectName)'
-        Contents: '*'
-        RemoveSourceFolder: true
+        Script: |
+          function Remove-PathToLongDirectory 
+          {
+              Param(
+                  [string]$directory
+              )
+          
+              # create a temporary (empty) directory
+              $parent = [System.IO.Path]::GetTempPath()
+              [string] $name = [System.Guid]::NewGuid()
+              $tempDirectory = New-Item -ItemType Directory -Path (Join-Path $parent $name)
+          
+              robocopy /MIR $tempDirectory.FullName $directory | out-null
+              Remove-Item $directory -Force | out-null
+              Remove-Item $tempDirectory -Force | out-null
+          }
+          Remove-PathToLongDirectory -directory '$(BaseFolder)\$(ProjectName)'
     - task: DeleteFiles@1
       displayName: 'Delete existing source database .bak'
       inputs:
@@ -197,13 +206,6 @@ stages:
           }
         ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
       continueOnError: true
-    - task: PowerShell@2
-      displayName: 'Publish System and System Application'
-      enabled: false
-      inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Publish-SystemApp.ps1'
-        errorActionPreference: continue
-        ignoreLASTEXITCODE: true
     - task: PowerShell@2
       displayName: 'Publish System Application'
       inputs:

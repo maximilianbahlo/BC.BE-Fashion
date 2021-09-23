@@ -236,7 +236,7 @@
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Source\\BE-terna GmbH_BE-terna Controladdins_*.app",
+        "AppFile":  "C:\\Source\\BE-terna_BE-terna Controladdins_*.app",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 0,

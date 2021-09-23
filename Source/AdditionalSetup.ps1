@@ -27,11 +27,20 @@ az extension add --name azure-devops
 # Get latest BE-terna Controladdins
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
 Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna GmbH_BE-terna Controladdins_*.app")
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "*" --path $SourcePath
+
+# Get latest BE-Code
+# https://dev.azure.com/BE-terna-Development/BC.BE-Code/
+Write-Host "Get latest BE-Code..." -ForegroundColor Magenta
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
+if($ExistingApp){
+    Remove-Item -Path $ExistingApp.FullName
+   }
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.becode-release" --version "*" --path $SourcePath
 
 # Copy dotnetpackages to BE-Fashion
 Write-Host "Copy dotnetpackages to BE-Fashion..." -ForegroundColor Magenta

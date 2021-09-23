@@ -1,8 +1,8 @@
 {
     "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
     "name": "BE-Fashion",
-    "publisher": "BE-terna GmbH",
-    "version": "18.3.27240.27480",
+    "publisher": "BE-terna",
+    "version": "18.5.29545.0",
     "brief": "BE-Fashion",
     "description": "BE-Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
     "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
@@ -13,12 +13,19 @@
     "dependencies": [{
         "id": "b7410277-5d42-4ef0-84a6-d7094455e1aa",
         "name": "BE-terna Controladdins",
-        "publisher": "BE-terna GmbH",
+        "publisher": "BE-terna",
         "version": "18.2.26217.26490"
-    }],
+    },
+    {
+        "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
+        "name": "BE-Code",
+        "publisher": "BE-terna",
+        "version": "18.0.0.0"
+    }
+],
     "screenshots": [],
     "platform": "18.0.0.0",
-    "application": "18.3.0.0",
+    "application": "18.5.0.0",
     "idRanges": [{
             "from": 5079200,
             "to": 5079499

@@ -1,8 +1,8 @@
 {
     "id": "776916b8-9ccb-4b66-9272-c0542e6290de",
     "name": "BE-Fashion Tests",
-    "publisher": "BE-terna GmbH",
-    "version": "18.3.27240.27480",
+    "publisher": "BE-terna",
+    "version": "18.5.29545.0",
     "brief": "BE-Fashion Tests",
     "description": "BE-Fashion Tests",
     "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
@@ -14,42 +14,42 @@
             "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
             "publisher": "Microsoft",
             "name": "Library Assert",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         },
         {
             "id": "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
             "publisher": "Microsoft",
             "name": "Any",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         },
         {
             "id": "9856ae4f-d1a7-46ef-89bb-6ef056398228",
             "publisher": "Microsoft",
             "name": "System Application Test Library",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         },
         {
             "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
             "publisher": "Microsoft",
             "name": "Library Variable Storage",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         },
         {
             "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
             "publisher": "Microsoft",
             "name": "Tests-TestLibraries",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         },
         {
             "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
-            "publisher": "BE-terna GmbH",
+            "publisher": "BE-terna",
             "name": "BE-Fashion",
-            "version": "18.3.27240.27480"
+            "version": "18.5.29545.0"
         }
     ],
     "screenshots": [],
     "platform": "18.0.0.0",
-    "application": "18.3.0.0",
+    "application": "18.5.0.0",
     "idRanges": [{
         "from": 92000,
         "to": 93000
