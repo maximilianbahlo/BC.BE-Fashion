@@ -1370,176 +1370,88 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     keys
     {
-        // Fashion Keys:  Document Type,Job No.,Job Task No.
-        //                Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Expected Receipt Date
-        //                Document Type,Document No.,Type,No.,Location Code,Colour,Size Run,Direct Unit Cost,Size  => Terminaufteilung
-        //                Document Type,Document No.,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => Terminaufteilung;
-        //                Buy-from Vendor No.,Vendor Item No.,Location Code,Document Type,Type  => Bestellzeil in WE holen
-        //                Document Type,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => WE-Matrixerfassung
-        //                No.,Variant Code,Location Code,Expected Receipt Date,Document Type,Type,Colour,Size,Size Run  => Matrix
-        //                Receipt No.,Receipt Line No.,Document Type  => Kommissionsrechnung
-        //                Document Type,Type,Buy-from Vendor No.,No.,Variant Code,Location Code,Item Category Code,Expected Receipt Date,Size Run,Size,Colour,Purchaser Code,Due Date
-        //                Document Type,Type,Expected Receipt Date  => Auskunft erwarteter WE
-        //                EAN-Code,Quantity Received,Outstanding Quantity  => EDI
-        //                Document No.,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %  => Matrix
-        //                No.,Variant Code,Document Type,Type,Location Code,Expected Receipt Date
-        //                Document No.,Type,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %,Lot Code
-        //                Document No.,Status,Document Type,Type,No.,Colour,Size Run,Size,Outstanding Quantity  => Wareneingangsmatrix
-        //                Document Type,Order Season,Type,Status,Main Waregroup,Brand,Expected Receipt Date  => Planung
-        // alte FN-Keys:
-        // key(Key1; "Document Type", "Document No.", "Line No.")
-        // {
-        // }
-        // key(Key2; "Document No.", "Line No.", "Document Type")
-        // {
-        //     Clustered = true;
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key3; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date")
-        // {
-        //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", "Document Type", Type;
-        //     SumIndexFields = "Outstanding Qty. (Base)";
-        // }
-        // key(Key4; "Document Type", "Pay-to Vendor No.", "Currency Code", "Document No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
-        // }
-        // key(Key5; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Location Code", "Expected Receipt Date")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SQLIndex = "Pay-to Vendor No.", "Currency Code", "Document Type";
-        //     SumIndexFields = "Outstanding Qty. (Base)";
-        // }
-        // key(Key6; "Document Type", "Pay-to Vendor No.", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Currency Code", "Document No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
-        // }
-        // key(Key7; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Blanket Order No.", "Blanket Order Line No.", "Document Type";
-        // }
-        // key(Key8; "Document Type", Type, "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", "Document Type", Type;
-        // }
-        // key(Key9; "Document Type", "Document No.", "Location Code")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Document No.", "Location Code", "Document Type";
-        //     SumIndexFields = Amount, "Amount Including VAT";
-        // }
-        // key(Key10; "Document Type", "Receipt No.", "Receipt Line No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key11; Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key12; "Document Type", "Buy-from Vendor No.", Type, "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Buy-from Vendor No.", Type, "Expected Receipt Date", "Document Type";
-        // }
-        // key(Key13; "Document Type", "Job No.", "Job Task No.", "Document No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Job No.", "Job Task No.", "Document Type";
-        //     SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
-        // }
-        // key(Key19; "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Quantity, "Outstanding Quantity", "Lot Quantity (Base)", "Lot Quantity";
-        // }
-        // key(Key20; "Document Type", "Document No.", Type, "No.", "Location Code", Colour, "Size Run", "Direct Unit Cost", Size)
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key21; "Document Type", "Document No.", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Document No.", "No.", Colour, "Size Run", Type, "Expected Receipt Date", "Location Code", Size, "Document Type";
-        //     SumIndexFields = Quantity, "Outstanding Quantity";
-        // }
-        // key(Key22; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key23; "Document Type", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key24; "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Document Type", Type, Colour, Size, "Size Run")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
-        // }
-        // key(Key25; "Receipt No.", "Receipt Line No.", "Document Type")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Outstanding Qty. (Base)";
-        // }
-        // key(Key26; "Document Type", Type, "Buy-from Vendor No.", "No.", "Variant Code", "Location Code", "Item Category Code", "Expected Receipt Date", "Size Run", Size, Colour, "Purchaser Code", "Due Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key27; "Document Type", Type, "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key28; "EAN-Code", "Quantity Received", "Outstanding Quantity")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Outstanding Quantity";
-        // }
-        // key(Key29; "Document No.", "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key30; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Outstanding Quantity";
-        // }
-        // key(Key31; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "Lot Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity, "Outstanding Quantity";
-        // }
+        key("BET FN Key1"; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN EAN Code")
+        {
+        }
+        key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key3"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", Type, "Document Type", "Document No.", "Line No.")
+        {
+            SumIndexFields = "Outstanding Qty. (Base)";
+        }
+        key("BET FN Key5"; "Pay-to Vendor No.", "Currency Code", "Document Type", "Document No.", "Line No.")
+        {
+            Enabled = false;
+            MaintainSIFTIndex = false;
+            MaintainSQLIndex = true;
+            SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
+        }
+
+        key("BET FN Key7"; "Blanket Order No.", "Blanket Order Line No.", "Document Type")
+        {
+        }
+        key("BET FN Key8"; "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", Type, "Document Type", "Document No.", "Line No.")
+        {
+        }
+
+        key("BET FN Key12"; "Buy-from Vendor No.", Type, "Expected Receipt Date", "Document Type", "Document No.", "Line No.")
+        {
+        }
+        key("BET FN Key13"; "Job No.", "Job Task No.", "Document Type", "Document No.", "Line No.")
+        {
+            MaintainSIFTIndex = false;
+            SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
+        }
+
+        //ToDo es sollten alle Abfragen von Farbe, Größengang, Größe auf Variante umgestellt werden
+        key("BET FN Key21"; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        {
+        }
+
+        key("BET FN Key22"; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type)
+        {
+            MaintainSIFTIndex = false;
+        }
+
+
+        key("BET FN Key25"; "Receipt No.", "Receipt Line No.", "Document Type", "Document No.", "Line No.")
+        {
+            MaintainSIFTIndex = false;
+            SumIndexFields = "Outstanding Qty. (Base)";
+        }
+
+        key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key28"; "BET FN EAN Code")
+        {
+            MaintainSIFTIndex = true;
+            //SumIndexFields = "Quantity Received", "Outstanding Quantity";
+        }
+
+        key("BET FN Key30"; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
+        {
+        }
+        key("BET FN Key31"; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
+        {
+        }
+        key("BET FN Key4"; "BET FN Lot Code")
+        {
+
+        }
         // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
         // {
         //     MaintainSIFTIndex = false;
         //     MaintainSQLIndex = false;
         //     SumIndexFields = "Outstanding Quantity";
         // }
-        // key(Key33; "Document Type", "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SQLIndex = "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date", "Document Type";
-        //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
-        // }
-        key(Key1; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN EAN Code")
+        key("BET FN Key33"; "bet fn Order Season", "bet fn Status", "BET FN Main Waregroup", "BET FN Brand")
         {
         }
+
     }
 
     local procedure GetItem_BETFN(var Item_PT: Record Item; ItemNo_P: Code[20])
