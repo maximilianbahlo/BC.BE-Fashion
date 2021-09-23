@@ -667,7 +667,7 @@ page 5079457 "BET FN Availability Editing"
                         SetCompleteShipmentDate(TempAvailabilityMatrixLine_GTT, TempAvailMatrixLineShow_GTT);
                     end;
                 }
-                action(Transfer)
+                action(Save)
                 {
                     ApplicationArea = All;
                     Caption = 'Transfer';
@@ -754,6 +754,16 @@ page 5079457 "BET FN Availability Editing"
         "Field 2Editable" := true;
         "Field 1Editable" := true;
         IgnoreAvailVisible := true;
+    end;
+
+    trigger OnClosePage()
+    var
+        DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
+    begin
+        if Confirm(DisbandMatrixQst) then
+            CallDisband();
+
+        CurrPage.Close();
     end;
 
     trigger OnOpenPage()
