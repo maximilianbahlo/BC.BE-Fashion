@@ -99,7 +99,14 @@ stages:
         Contents: '**'
         TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
         OverWrite: true
-
+    - task: UniversalPackages@0
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+        feedsToUse: 'internal'
+        vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
+        vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
+        vstsPackageVersion: '*'
     - task: UniversalPackages@0
       displayName: 'Get BC.Controladdins'
       inputs:
