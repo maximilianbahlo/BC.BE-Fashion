@@ -468,23 +468,15 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
     keys
     {
-        // Fashion Keys:  No.,Item No.,Source No.,Location Code,Variant Code,Source Type,Source Subtype,Due Date
-        //                No.,Source Type,Source Subtype,Source No.,Item No.,Size Run,Colour,Size  => Wareneingangsmatrix
-        // 
-        // Alte Fashion Keys:
-        // key(Key2; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Document")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Outstanding", "Qty. to Receive", Quantity, Amount, "Amount (LCY)", "Amount Qty. to Receive", "Amount (LCY) Qty. to Receive";
-        // }
-        // key(Key12; "No.", "Item No.", "Source No.", "Location Code", "Variant Code", "Source Type", "Source Subtype", "Due Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. to Receive";
-        // }
-        // key(Key13; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Size Run", Colour, Size)
-        // {
-        //     SumIndexFields = "Qty. to Receive";
-        // }
+        key("BET FN Key2"; "Source Document")
+        {
+        }
+        key("BET FN Key12"; "No.", "Item No.", "Source No.", "Location Code", "Variant Code", "Source Type", "Source Subtype", "Due Date")
+        {
+        }
+        key(Key13; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Variant Code")
+        {
+            SumIndexFields = "Qty. to Receive";
+        }
     }
 }

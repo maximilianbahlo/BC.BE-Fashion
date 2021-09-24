@@ -61,12 +61,11 @@ tableextension 5079203 "BET FN IC Inbox Transac Ext" extends "IC Inbox Transacti
 
     keys
     {
-        // alte FN Keys
-        // key(Key3; "Document No.", "Document Type", "IC Partner Code")
-        // {
-        // }
-        // key(Key4; "Whse. Receipt No.")
-        // {
-        // }
+        key("BET FN Key3"; "Document No.", "Document Type", "IC Partner Code")
+        {
+        }
+        key("BET FN Key4"; "BET FN Warehouse Receipt No")
+        {
+        }
     }
 }

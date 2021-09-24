@@ -961,7 +961,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
         key("BET FN Key15"; "bet fn Size Run", "bet fn Size", "bet fn Colour", "BET FN Lot Code")
         {
-
         }
 
         key("BET FN Key18"; "BET FN Order Type Variable", "BET FN Status", "bet fn Block Order", "Bet fn Priority", "bet fn Order Date")
@@ -970,7 +969,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
         key("BET FN Key23"; "BET FN EAN Code")
         {
-
         }
         key("BET FN Key24"; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
         {

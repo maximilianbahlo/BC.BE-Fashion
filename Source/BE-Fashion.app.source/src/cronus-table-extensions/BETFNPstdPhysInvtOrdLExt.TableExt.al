@@ -112,7 +112,8 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
 
     keys
     {
-        // Alte Fashion Keys:
+        // Alte Fashion Keys: 
+        // TK 24.090.21 Kann so nicht angelegt werden - bei Beadrf muss die Belgnummer geklont werden und darauf der Sift
         // key(Key1; "Document No.", "Line No.")
         // {
         //     Clustered = true;
