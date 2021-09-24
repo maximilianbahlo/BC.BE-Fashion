@@ -781,21 +781,17 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
     keys
     {
-        // Fashion Keys:  Document Type,Shipment Date
-        //                Attached to Block Order No.
-        // 
-        // Fashion Keys:
-        key(BETFNKey10; Status, "Shipment Date", "Responsibility Center")
+        key("BET FN Key10"; Status, "Shipment Date", "Responsibility Center")
         {
         }
-        key(BETFNKey11; "Document Date")
+        key("BET FN Key11"; "Document Date")
         {
         }
-        key(BETFNKey12; "Shipment Date", Status, "Location Code", "Responsibility Center")
+        key("BET FN Key12"; "Shipment Date", Status, "Location Code", "Responsibility Center")
         {
         }
-        // key(BETFNKey13; "BET FN Attached To Blk Ord No") #todo BC18.1 wieder einkommentieren
-        // {
-        // }
+        key(BETFNKey13; "BET FN Attached To Blk Ord No")
+        {
+        }
     }
 }

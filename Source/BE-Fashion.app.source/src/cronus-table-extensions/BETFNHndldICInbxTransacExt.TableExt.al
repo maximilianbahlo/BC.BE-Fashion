@@ -49,9 +49,8 @@ tableextension 5079205 "BET FN HndldICInbxTransac Ext" extends "Handled IC Inbox
 
     keys
     {
-        // alte FN Keys:
-        // key(Key2; "Whse. Receipt No.")
-        // {
-        // }
+        key(Key2; "BET FN Warehouse Receipt No")
+        {
+        }
     }
 }

@@ -377,26 +377,16 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 
     keys
     {
-        // Fashion Keys:  Document No.,Item No.,Variant Code  => Matrix
-        //                Item No.,Variant Code,Transfer-to Code,Derived From Line No.,Shipment Date  => NOS
-        // 
-        // Fashion Keys:
-        // key(Key5; "Item No.")
-        // {
-        // }
-        // key(Key6; "Document No.", "Item No.", "Variant Code")
-        // {
-        // }
-        // key(Key7; "Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date")
-        // {
-        //     SumIndexFields = "Outstanding Quantity";
-        // }
-        // key(Key8; "Transfer-to Code", "Receipt Date", "Item No.", "Variant Code")
-        // {
-        // }
-        // key(Key9; "Transfer-from Code", "Shipment Date", "Item No.", "Variant Code")
-        // {
-        // }
+        key("BET FN Key7"; "Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date")
+        {
+            SumIndexFields = "Outstanding Quantity";
+        }
+        key("BET FN Key8"; "Document No.", "Item No.", "Variant Code")
+        {
+        }
+        key("BET FN Key9"; "Item No.")
+        {
+        }
     }
 
     local procedure TestStatusOpen_BETFN(TransferLine_PT: Record "Transfer Line")

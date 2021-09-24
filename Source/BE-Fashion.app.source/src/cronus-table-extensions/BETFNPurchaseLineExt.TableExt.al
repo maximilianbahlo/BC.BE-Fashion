@@ -1381,6 +1381,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             SumIndexFields = "Outstanding Qty. (Base)";
         }
+        key("BET FN Key4"; "BET FN Lot Code")
+        {
+
+        }
         key("BET FN Key5"; "Pay-to Vendor No.", "Currency Code", "Document Type", "Document No.", "Line No.")
         {
             Enabled = false;
@@ -1410,7 +1414,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
         }
 
-        key("BET FN Key22"; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type)
+        key("BET FN Key22"; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type, "Document No.", "Line No.")
         {
             MaintainSIFTIndex = false;
         }
@@ -1422,7 +1426,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             SumIndexFields = "Outstanding Qty. (Base)";
         }
 
-        key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date")
+        key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date", "Document No.", "Line No.")
         {
             MaintainSIFTIndex = false;
         }
@@ -1438,10 +1442,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key31"; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
         {
         }
-        key("BET FN Key4"; "BET FN Lot Code")
-        {
 
-        }
         // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
         // {
         //     MaintainSIFTIndex = false;
