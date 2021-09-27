@@ -63,7 +63,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         NextLineNo_L: Integer;
         CompanyName_L: Text[30];
         NotAbleToShipTxt: Label 'Not able to ship';
+        IsHandled: Boolean;
     begin
+        OnBeforeInitCalculation(SalesLine_PT, AvailabilityMatrixLineTemp_PT, IsEditable_P, SizeCode_P, CompanyName_L, IsHandled);
+        if IsHandled then
+            exit;
+
         NextLineNo_L := 10000;
         FromDate_L := CalcDate('<-CW>', WorkDate());
         ToDate_L := CalcDate('<CW>', WorkDate());
@@ -2837,5 +2842,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         Page.Run(Page::"Posted Sales Credit Memos", TempSalesCrMemoHeader_LTT);
     end;
+    #region Event Publisher
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitCalculation(var SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean; SizeCode_P: Code[10]; var CompanyName_P: Text[30]; var IsHandled: Boolean)
+    begin
+    end;
+    #endregion    
 }
 
