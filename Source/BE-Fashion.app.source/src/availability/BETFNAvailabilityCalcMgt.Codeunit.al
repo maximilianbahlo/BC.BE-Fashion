@@ -1702,8 +1702,13 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Item_LT: Record Item;
         DecimalSumBuffer_L: Decimal;
         VariantCode_L: Code[10];
+        IsHandled: Boolean;
     begin
         // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+        OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
+        if IsHandled then
+            exit(DecimalSumBuffer_L);
+
         Item_LT.Get(ItemNo_P);
         if (SizeCode_P = '') and (not DefaultItemHasNoItemVariant(ItemNo_P)) then
             exit(0);
@@ -2845,6 +2850,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     #region Event Publisher
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInitCalculation(var SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean; SizeCode_P: Code[10]; var CompanyName_P: Text[30]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]; IsAvailPerLatestShipDate_P: Boolean; DecimalBuffer: Decimal; IsHandled: Boolean)
     begin
     end;
     #endregion    
