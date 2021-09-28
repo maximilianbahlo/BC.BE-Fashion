@@ -1,0 +1,91 @@
+# Name: BE-Fashion FastBuild CI pipeline
+
+trigger:
+- main
+
+pool:
+  name: BC.BE-Fashion
+  demands:
+    agent.name -equals $(AgentName)
+
+steps:
+  - task: DeleteFiles@1
+    displayName: 'Delete Source Directory'
+    inputs:
+      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+      Contents: '*'
+  - task: CopyFiles@2
+    displayName: 'Copy sources to container'
+    inputs:
+      SourceFolder: '$(Build.SourcesDirectory)'
+      Contents: '**'
+      TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+      OverWrite: true
+  - task: UniversalPackages@0
+    displayName: 'Get BC.BE-Code'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+      feedsToUse: 'internal'
+      vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
+      vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
+      vstsPackageVersion: '*'
+  - task: UniversalPackages@0
+    displayName: 'Get BC.Controladdins'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+      feedsToUse: 'internal'
+      vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+      vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
+      vstsPackageVersion: '*'
+  - task: InlinePowershell@1
+    displayName: 'Update app.jsons'
+    inputs:
+      Script: |
+        # Get BE-terna Controladdins version
+        $file = Get-Item -Path "$(Agent.BuildDirectory)\work\.alpackages\BE-terna_BE-terna Controladdins_*.app"
+        $controladdinVersion = ($file.BaseName -Split "_")[2]
+        $file = Get-Item -Path "$(Agent.BuildDirectory)\work\.alpackages\BE-terna_BE-Code_*.app"
+        $becodeVersion = ($file.BaseName -Split "_")[2]
+        
+        # Update BE-Fashion app.json
+        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
+        $appJSON = @{}
+        $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+        # update BE-terna Controladdins version in dependencies
+        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
+        $depNode.version = $controladdinVersion
+        # update BE-Code version in dependencies
+        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Code" }
+        $depNode.version = $becodeVersion
+        # update version
+        $appJSON.version = $appJSON.version+$(Build.BuildId)
+        $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
+        # update target
+        $appJSON.target = "$(AppTarget)"
+        $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
+        
+        # Update BE-Fashion Tests app.json
+        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json"
+        $appJSON2 = @{}
+        $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
+        # update BE-Fashion version in dependencies
+        $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
+        $depNode.version = $appJSON.version
+        # update version
+        $appJSON2.version = $appJSON2.version+$(Build.BuildId)
+        $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
+        # update target
+        $appJSON.target = "$(AppTarget)"
+        $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
+  - task: PowerShell@2
+    displayName: 'Call FastBuild.ps1'
+    inputs:
+      filePath: 'D:\Repos\BC.PSScripts\FastBuild\FastBuild.ps1'
+      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory)'
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish artifacts'
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)'
+      publishLocation: 'pipeline'
