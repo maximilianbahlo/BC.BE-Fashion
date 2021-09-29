@@ -89,3 +89,13 @@ steps:
     inputs:
       targetPath: '$(Build.ArtifactStagingDirectory)'
       publishLocation: 'pipeline'
+  - task: UniversalPackages@0
+    condition: eq(variables['AppTarget'], 'OnPrem')
+    inputs:
+      command: 'publish'
+      publishDirectory: '$(Build.ArtifactStagingDirectory)'
+      feedsToUsePublish: 'internal'
+      vstsFeedPublish: '65e25f07-c0d1-475a-95de-e3ca7ad41788'
+      vstsFeedPackagePublish: 'bc.be-fashion'
+      versionOption: 'custom'
+      versionPublish: '$(PackageVersion).$(Build.BuildId)'
