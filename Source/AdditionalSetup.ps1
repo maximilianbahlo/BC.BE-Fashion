@@ -31,7 +31,7 @@ $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dyna
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "*" --path $SourcePath
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "18.0.*" --path $SourcePath
 
 # Get latest BE-Code
 # https://dev.azure.com/BE-terna-Development/BC.BE-Code/
