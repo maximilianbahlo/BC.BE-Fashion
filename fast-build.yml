@@ -38,7 +38,7 @@ steps:
       feedsToUse: 'internal'
       vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
       vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
-      vstsPackageVersion: '*'
+      vstsPackageVersion: '$(BCControladdinsVersion)'
   - task: InlinePowershell@1
     displayName: 'Update app.jsons'
     inputs:
@@ -83,7 +83,7 @@ steps:
     displayName: 'Call FastBuild.ps1'
     inputs:
       filePath: 'D:\Repos\BC.PSScripts\FastBuild\FastBuild.ps1'
-      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory)'
+      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     inputs:

@@ -193,22 +193,3 @@ stages:
         testResultsFiles: '*.xml'
         searchFolder: '$(Agent.BuildDirectory)\TestResults\'
         testRunTitle: 'BE-Fashion Tests'
-        
-- stage: artifacts
-  displayName: Publish Build Artifacts
-  jobs:
-  - job: artifacts
-    displayName: 'Publish Artifacts'
-    steps:
-    - task: CopyFiles@2
-      inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
-        Contents: |
-          **\*.app
-          !**\.alpackages\*.app
-        TargetFolder: $(Build.ArtifactStagingDirectory)
-        flattenFolders: true
-    - task: PublishPipelineArtifact@1
-      inputs:
-        targetPath: '$(Build.ArtifactStagingDirectory)'
-        publishLocation: 'pipeline'
