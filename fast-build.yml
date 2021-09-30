@@ -39,6 +39,15 @@ steps:
       vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
       vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
       vstsPackageVersion: '$(BCControladdinsVersion)'
+  - task: CopyFiles@2
+    displayName: 'Copy BC.BE-Code, BC.Controladdins to results'
+    inputs:
+      SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages'
+      Contents: |
+        BE-terna_BE-terna Controladdins_*.app
+        BE-terna_BE-Code_*.app
+      TargetFolder: '$(Build.ArtifactStagingDirectory)'
+      flattenFolders: true
   - task: InlinePowershell@1
     displayName: 'Update app.jsons'
     inputs:
@@ -90,7 +99,7 @@ steps:
       targetPath: '$(Build.ArtifactStagingDirectory)'
       publishLocation: 'pipeline'
   - task: UniversalPackages@0
-    condition: eq(variables['AppTarget'], 'OnPrem')
+    condition: ne(variables['ArtifactSelect'], 'NextMajor')
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
