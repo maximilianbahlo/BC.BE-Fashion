@@ -1757,7 +1757,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
+        IsHandled: Boolean;
     begin
+        OnBeforeSendICSalesOrder(SalesHeader_PT, IsDelete_P, IsHandled);
+        if IsHandled then
+            exit;
+
         if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or
            (SalesHeader_PT."Sell-to IC Partner Code" = '')
         then
@@ -2781,5 +2786,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         GLEntry."BET FN Intercompany Transac No" := GenJournalLine."BET FN Intercompany Transac No";
     end;
+
+    #region EventPublisher
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean; IsHandled: Boolean)
+    begin
+    end;
+    #endregion
 }
 
