@@ -188,6 +188,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SourcePurchHeader_LT."BET FN Intercompany Dest Co" := CompanyName();
             SourcePurchHeader_LT."BET FN Intercompany Dest Subt" := SalesHeader_LT."Document Type".AsInteger();
             SourcePurchHeader_LT."BET FN Intercompany Dest No" := SalesHeader_LT."No.";
+            OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader_LT, SourcePurchHeader_LT, ICInboxTransaction_PT);
             SourcePurchHeader_LT.Modify();
         end;
 
@@ -253,6 +254,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesLine_LT."BET FN Intercompany Src Subt" := SourcePurchLine_LT."Document Type".AsInteger();
                     SalesLine_LT."BET FN Intercompany Source No" := SourcePurchLine_LT."Document No.";
                     SalesLine_LT."BET FN Intercompany Src Ln No" := SourcePurchLine_LT."Line No.";
+
+                    OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine_LT, SourcePurchLine_LT, ICInboxTransaction_PT);
                     SalesLine_LT.Modify();
 
                     SourcePurchLine_LT."BET FN Intercompany Dest Co" := CompanyName();
@@ -1056,6 +1059,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ModifySalesHeader_L := true;
         end;
 
+        UpdateICSalesHeader_OnBeforeModifySalesHeader(SalesHeader_PT, SourcePurchHeader_PT, InboxDetails_P, ModifySalesHeader_L);
+
         if ModifySalesHeader_L then
             SalesHeader_PT.Modify();
     end;
@@ -1154,6 +1159,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
             SalesHeader_LT."BET FN Intercompany Src Subt" := 0;
             SalesHeader_LT."BET FN Intercompany Source No" := ReturnShpmtHeader_LT."No.";
+            OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(SalesHeader_LT, ReturnShpmtHeader_LT, ICInboxTransaction_PT);
             SalesHeader_LT.Modify();
 
             NextLineNo_L := 10000;
@@ -1184,6 +1190,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 SalesLine_LT."BET FN Intercompany Src Subt" := 0;
                 SalesLine_LT."BET FN Intercompany Source No" := ReturnShpmtLine_LT."Document No.";
                 SalesLine_LT."BET FN Intercompany Src Ln No" := ReturnShpmtLine_LT."Line No.";
+
+                OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(SalesLine_LT, ReturnShpmtLine_LT, ICInboxTransaction_PT);
 
                 SalesLine_LT.Modify();
             until ReturnShpmtLine_LT.Next() = 0;
@@ -2787,11 +2795,37 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLEntry."BET FN Intercompany Transac No" := GenJournalLine."BET FN Intercompany Transac No";
     end;
 
+
     #region EventPublisher
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean; IsHandled: Boolean)
     begin
     end;
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(var SalesHeader: Record "Sales Header"; ReturnShipmentHeader: Record "Return Shipment Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(var SalesLine: Record "Sales Line"; ReturnShipmentLine: Record "Return Shipment Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure UpdateICSalesHeader_OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
+    begin
+    end;
     #endregion
+
 }
 
