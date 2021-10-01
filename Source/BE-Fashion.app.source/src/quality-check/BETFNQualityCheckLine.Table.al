@@ -333,7 +333,7 @@ table 5407591 "BET FN Quality Check Line"
 
             trigger OnValidate()
             var
-                ReleaseNotAllowedErr: Label 'Freigabe nicht möglich.\\Es sind nicht alle Prüfungsergebnisse genehmigt worden.\Bitte prüfen Sie nochmals die Ergebnisse.';
+                ReleaseNotAllowedErr: Label 'Relase not possible.\\Not all check results have been approved.\Please check the results again.';
             begin
                 CheckFinished(Rec);
                 TestField("Return Putaway Created", false);

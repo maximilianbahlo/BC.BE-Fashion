@@ -44,12 +44,12 @@ table 5138643 "BET FN Planning Document Level"
         field(1000; "Index Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebenencode';
+            Caption = 'Index Code';
         }
         field(1001; "Index Description"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebenenbeschreibung';
+            Caption = 'Index Description';
         }
         field(1002; "Index Table No."; Integer)
         {
@@ -246,7 +246,7 @@ table 5138643 "BET FN Planning Document Level"
         field(12041; "Plan Gross Sales Pr. Red. %"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Plan VK Abschrift %';
+            Caption = 'Plan Gross Sales Pr. Red. %';
             Description = 'Planwerte';
         }
         field(12050; "Plan Sales Am. Purchase"; Boolean)

@@ -53,7 +53,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
                 Agent_LT: Record "BET FN Agent";
                 Customer_LT: Record Customer;
                 Vendor_LT: Record Vendor;
-                ProvisionLinesExistingErr: Label 'Es existieren bereits Provsionszeilen zu dem Vertreter "%1".', Comment = '%1';
+                ProvisionLinesExistingErr: Label 'Commission lines already exist for Agent "%1".', Comment = '%1';
             begin
                 TestField(Status, Status::open);
 
@@ -109,10 +109,10 @@ table 5079327 "BET FN Commission Calcu Hdr"
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
-                CommissionCanOnlyBeClosedErr: Label 'Der Provisionsbeleg darf nur geschlossen werden. ';
-                NoCommissionLinesErr: Label 'Keine Provisionszeilen erfasst.';
-                CloseCommissionQst: Label 'Möchten Sie den Provisionsbeleg wirklich abschließen?';
-                CommissionCannotBeEditedErr: Label 'Der Provisionsbeleg darf nicht mehr bearbeitet werden.';
+                CommissionCanOnlyBeClosedErr: Label 'The commission document can only be closed. ';
+                NoCommissionLinesErr: Label 'No commission lines recorded.';
+                CloseCommissionQst: Label 'Do you really want to close the commission document?';
+                CommissionCannotBeEditedErr: Label 'The commission document can no longer be edited.';
             begin
                 TestField("Agent No.");
 

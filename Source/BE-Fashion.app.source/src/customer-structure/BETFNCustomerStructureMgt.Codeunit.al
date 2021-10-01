@@ -707,7 +707,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     procedure ProcessShipToAddrModification(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
-        CannotModifyAddressErr: Label 'You can´t modify the Address at this Customer. \ For modifying the Address you have to use Customer %1.', Comment = '%1';
+        CannotModifyAddressErr: Label 'You cannot modify the Address here. \To modify the Address you have to use Customer %1.', Comment = '%1';
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB222 "Ship-to Address" - OnModify().

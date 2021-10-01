@@ -84,7 +84,7 @@ page 5407764 "BET FN Export Schedule List"
                 field("Earliest Export Date"; Rec."Earliest Export Date")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the earliest export date.';
+                    Tooltip = 'Specifies the earliest export date.';
                 }
                 field("Last Export Date"; Rec."Last Export Date")
                 {
@@ -112,8 +112,8 @@ page 5407764 "BET FN Export Schedule List"
             action("Berechne nächstes Export Datum")
             {
                 ApplicationArea = All;
-                Caption = 'Berechne nächstes Export Datum';
-                Tooltip = 'Berechne nächstes Export Datum';
+                Caption = 'Calculate next export date';
+                Tooltip = 'Calculate next export date';
                 Image = CalculateHierarchy;
                 Visible = false;
 

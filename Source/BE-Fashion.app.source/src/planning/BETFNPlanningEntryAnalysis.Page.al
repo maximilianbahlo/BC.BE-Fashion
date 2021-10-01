@@ -200,7 +200,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 field(FDim7Filter; FilterArray_G[17])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 7.Filter.';
+                    Tooltip = 'Specifies the Fashion Dimension 7Filter.';
                     Caption = 'FDim7 Filter';
                     TableRelation = "BET FN Fashion Dimension 7";
                     Visible = false;
@@ -239,7 +239,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the CreateByQuery.';
-                    Caption = 'Per Query füllen';
+                    Caption = 'Create by Query';
                 }
             }
             repeater(Group)
@@ -279,7 +279,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 1 Description.';
-                    Caption = 'Ebene 1';
+                    Caption = 'Level 1';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
@@ -287,7 +287,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 2 Description.';
-                    Caption = 'Ebene 2';
+                    Caption = 'Level 2';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
@@ -295,7 +295,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 3 Description.';
-                    Caption = 'Ebene 3';
+                    Caption = 'Level 3';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
@@ -303,7 +303,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Level 4 Description.';
-                    Caption = 'Ebene 4';
+                    Caption = 'Level 4';
                     StyleExpr = Style_G;
                     Visible = false;
                 }

@@ -631,7 +631,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     // var
     //     ToDo_L: Text;
     begin
-        /*TODO f³r Umschichtungen
+        /*TODO für Umschichtungen
         LastRestackDate_LT.Reset();
         LastRestackDate_LT.SetCurrentKey("Item No.","Colour Code","Last Restacking Date");
         LastRestackDate_LT.SetRange("Item No.",ItemNo_P);
@@ -716,11 +716,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         Item_LT: Record Item;
         IncludeNOS_L: Boolean;
         IncludeReturn_L: Boolean;
-        NoTranscriptPossibleErr: Label 'In der Verdichtungsart %1 ist keine Abschrift möglich.', Comment = '%1';
-        CancelledMsg: Label 'Abgebrochen';
-        ReduceCompleteItemQst: Label 'Wollen Sie wirklich den kompletten Artikel %1 reduzieren?', Comment = '%1';
-        ReduceItemInColourQst: Label 'Wollen Sie wirklich den Artikel %1 in der Farbe %2 reduzieren?', Comment = '%1 %2';
-        ItemHasFollowingPropertiesQst: Label 'Der Artikel %1 verfügt über folgende abschriftsrelevante Eigenschaften:\\%2: %3\%4: %5\\Trotzdem fortfahren?', Comment = '%1 %2 %3 %4 %5';
+        NoTranscriptPossibleErr: Label 'Depreciation is not possible for compression type %1.', Comment = '%1';
+        CancelledMsg: Label 'Canceled';
+        ReduceCompleteItemQst: Label 'Do you really want to depreciate the complete item %1?', Comment = '%1';
+        ReduceItemInColourQst: Label 'Do you really want to depreciate item %1, colour %2?', Comment = '%1 %2';
+        ItemHasFollowingPropertiesQst: Label 'Item %1 has the following properties relevant for depreciation:\\%2: %3\%4: %5\\Continue anyway?', Comment = '%1 %2 %3 %4 %5';
     begin
         if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then begin
             if ControllingMatrix_PT.NOS or (ControllingMatrix_PT."Item Status" = ControllingMatrix_PT."Item Status"::Retoure) then begin
@@ -860,10 +860,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     procedure CallCreateRestacking(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU)
     var
-        RestackingNotPossibleErr: Label 'In compression type %1 is no restacking possible.', Comment = '%1';
+        RestackingNotPossibleErr: Label 'Restacking is not possible for compression type %1.', Comment = '%1';
         CancelledMsg: Label 'Canceled';
         RestackCompleteItemQst: Label 'Do you really want to restack the complete item %1?', Comment = '%1';
-        RestackItemInColourQst: Label 'Do you really want to restack the item %1 in colour %2?', Comment = '%1 %2';
+        RestackItemInColourQst: Label 'Do you really want to restack the item %1, colour %2?', Comment = '%1 %2';
     begin
         // beterna FD 05.09.18
         case CompressionType_P of
@@ -1083,9 +1083,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         Confirmed_L: Boolean;
-        SelectedItemDoesNotExistErr: Label 'The selected Item does not exist. The change does not succeed.';
-        ChangePriceQst: Label 'Wollen Sie den akt. Abschriftenpreis in Höhe von %1 auf %2 ändern?', Comment = '%1 %2';
-        DeleteItemQst: Label 'Do you want to delete the Item %1 with colour from the Gross Sales Price Reduction Document? %2', Comment = '%1 %2';
+        SelectedItemDoesNotExistErr: Label 'The selected Item does not exist. The price was not updated.';
+        ChangePriceQst: Label 'Do you want to change the current depreciation price of %1 to %2?', Comment = '%1 %2';
+        DeleteItemQst: Label 'Do you want to delete Item %1, colour %2 from the Gross Sales Price Reduction Document?', Comment = '%1 %2';
     begin
         Clear(DialogMgt_LC);
 
@@ -1131,7 +1131,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         MatrixEntryNo_L: Integer;
         UpdateLbl: Label 'Update';
         ThereAreXWithValueZeroQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
-        CancelledMsg: Label 'Canceled.';
+        CancelledMsg: Label 'Canceled';
     begin
         if CheckIfNewPriceIsZero(ControllingMatrix_PTT) then begin
             if not Confirm(StrSubstNo(ThereAreXWithValueZeroQst, ControllingMatrix_PTT.FieldCaption("New Gr. Sales Price")), true) then begin

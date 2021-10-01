@@ -293,8 +293,8 @@ page 5407682 "BET FN Scan Check"
             action(CompleteConfirm)
             {
                 ApplicationArea = All;
-                Caption = 'Komplett bestätigen';
-                Tooltip = 'Komplett bestätigen';
+                Caption = 'Complete Confirmation';
+                Tooltip = 'Complete Confirmation';
                 Image = Confirm;
                 Promoted = true;
                 PromotedCategory = Process;

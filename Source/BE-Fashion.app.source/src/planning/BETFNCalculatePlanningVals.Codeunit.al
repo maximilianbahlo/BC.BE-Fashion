@@ -22,16 +22,16 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         PlanDoc_GT: Record "BET FN Planning Document";
         DepMatrix_GT: Record "BET FN Planning Document";
         BoolVar_G: Boolean;
-        PricesMustBeGreaterThanZeroErr: Label 'Preise müssen größer als 0 sein.';
-        PriceChangeMustNotBeZeroErr: Label 'Preisänderung %1 muß < 100 sein.', Comment = '%1';
-        FixAmountMustNotBeZeroErr: Label 'Fixierte Menge %1 darf nicht 0 sein.', Comment = '%1';
-        FixValueMustNotBeZeroErr: Label 'Fixierter Wert %1 darf nicht 0 sein.', Comment = '%1';
-        NegativeInventoryNotPossibleErr: Label 'Negativer Bestand ist nicht zulässig.';
-        FixPriceMustNotBeZeroErr: Label 'Fixierter Preis %1 darf nicht 0 sein.', Comment = '%1';
+        PricesMustBeGreaterThanZeroErr: Label 'Prices must be greater than 0.';
+        PriceChangeMustNotBeZeroErr: Label 'Price change %1 must be < 100.', Comment = '%1';
+        FixAmountMustNotBeZeroErr: Label 'Fixed amount %1 must not be 0.', Comment = '%1';
+        FixValueMustNotBeZeroErr: Label 'Fixed value %1 must not be 0.', Comment = '%1';
+        NegativeInventoryNotPossibleErr: Label 'Negative inventory is not allowed.';
+        FixPriceMustNotBeZeroErr: Label 'Fixed price %1 must not be 0.', Comment = '%1';
 
     procedure EnterFromViewTable(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     var
-        PlanningOrderNotFoundErr: Label 'Planungsbeleg nicht gefunden.';
+        PlanningOrderNotFoundErr: Label 'Planning order not found.';
     begin
         PlanDoc_GT.Get(PlanView_RT."Planning Document No.");
         //### 13.04.07: Berechnungsvorschriften nicht mehr pro Ebene sondern pro Beleg:
@@ -431,7 +431,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             //### Preise ###
             //##############
 
-            
+
             //#################
             //### VK-Preise ###
             //#################
@@ -667,7 +667,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             //#######################
             //### Spannen / Kalk. ###
             //#######################
-            
+
             2520:
                 //### Plan Umsatz-Spanne
                 begin

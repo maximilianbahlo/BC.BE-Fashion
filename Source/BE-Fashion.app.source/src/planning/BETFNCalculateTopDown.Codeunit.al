@@ -1124,7 +1124,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
     procedure CalcTotalsDeltaAndDistr(SumArray_P: array[30] of Decimal; SumArrayFixed_P: array[30] of Decimal; var SumArrayDelta_R: array[30] of Decimal; var SumArrayDistr_R: array[30] of Decimal; PlanView_PT: Record "BET FN Planning View")
     var
         i_L: Integer;
-        FixValueLargerThanDistributionValueErr: Label 'Fixierter Wert größer als zu verteilender Wert [%1].', Comment = '%1';
+        FixValueLargerThanDistributionValueErr: Label 'Fixed value is greater than the value to be distributed [%1].', Comment = '%1';
     begin
         //### für alle Werte Differenzen berechnen (Summe gesamt - Summe fixierte Zeilen)
         //### der Rest, der bleibt, kann verteilt werden

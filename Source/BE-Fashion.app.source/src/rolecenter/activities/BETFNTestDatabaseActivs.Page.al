@@ -14,7 +14,7 @@ page 5407736 "BET FN Test Database Activs"
         {
             cuegroup("Testcenter Einkauf")
             {
-                Caption = 'Testcenter Einkauf';
+                Caption = 'Test Center Purchase';
 
                 actions
                 {
@@ -34,15 +34,15 @@ page 5407736 "BET FN Test Database Activs"
             }
             cuegroup("Testcenter Verkauf")
             {
-                Caption = 'Testcenter Verkauf';
+                Caption = 'Test Center Sales';
 
                 actions
                 {
                     action("Aufträge erstellen")
                     {
                         ApplicationArea = All;
-                        Caption = 'Aufträge erstellen';
-                        Tooltip = 'Aufträge erstellen';
+                        Caption = 'Create Sales Orders';
+                        Tooltip = 'Create Sales Orders';
                         Image = TileRed;
 
                         trigger OnAction()
@@ -61,15 +61,15 @@ page 5407736 "BET FN Test Database Activs"
             }
             cuegroup("Testcenter Bestand / Verkäufe")
             {
-                Caption = 'Testcenter Bestand / Verkäufe';
+                Caption = 'Test Center Inventory / Sales';
 
                 actions
                 {
                     action("Bestand / Abverkäufe buchen")
                     {
                         ApplicationArea = All;
-                        Caption = 'Bestand / Abverkäufe buchen';
-                        Tooltip = 'Bestand / Abverkäufe buchen';
+                        Caption = 'Post Inventory / Sales';
+                        Tooltip = 'Post Inventory / Sales';
                         Image = TileYellow;
 
                         trigger OnAction()

@@ -56,7 +56,7 @@ table 5407677 "BET FN MDE Process"
         }
         field(99; "Scan Input"; Code[20])
         {
-            Caption = 'Scann Eingabe';
+            Caption = 'Scan Input';
             DataClassification = CustomerContent;
         }
         field(100; "Bin Code"; Code[20])
@@ -117,17 +117,17 @@ table 5407677 "BET FN MDE Process"
         }
         field(111; "First Bin allready ass."; Code[20])
         {
-            Caption = 'First Bin allready ass.';
+            Caption = 'First Bin already assigned';
             DataClassification = CustomerContent;
         }
         field(112; "First Bin allready ass. Desc."; Text[150])
         {
-            Caption = 'First Bin allready ass. Desc.';
+            Caption = 'First Bin already ass. Desc.';
             DataClassification = CustomerContent;
         }
         field(113; "First Bin allready ass. Qty"; Decimal)
         {
-            Caption = 'First Bin allready ass. Qty';
+            Caption = 'First Bin already ass. Qty.';
             DataClassification = CustomerContent;
         }
         field(114; "First Bin Text"; Text[100])
@@ -175,7 +175,7 @@ table 5407677 "BET FN MDE Process"
         }
         field(300; "Next Item No For Pick"; Code[20])
         {
-            Caption = 'Next Item No For Pick';
+            Caption = 'Next Item No. For Pick';
             DataClassification = CustomerContent;
         }
         field(301; "Next Variant For Pick"; Code[10])
@@ -190,7 +190,7 @@ table 5407677 "BET FN MDE Process"
         }
         field(304; "Next Item Descr. For Pick"; Text[100])
         {
-            Caption = 'Nächste Next Item Description For Pick';
+            Caption = 'Next Item Description For Pick';
             DataClassification = CustomerContent;
         }
         field(305; "Next Bin Code For Pick"; Code[20])

@@ -367,8 +367,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 action("Open Phys. Inventory öffnen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Open Phys. Inventory öffnen';
-                    Tooltip = 'Open Phys. Inventory öffnen';
+                    Caption = 'Open Phys. Inventory Order';
+                    Tooltip = 'Open Phys. Inventory Order';
                     Image = OpenWorksheet;
                     Promoted = true;
                     PromotedCategory = Process;

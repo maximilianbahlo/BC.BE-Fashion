@@ -425,7 +425,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             trigger OnValidate()
             var
                 UserSetup_LT: Record "User Setup";
-                PostBySchedulerQst: Label 'Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?', Comment = '%1, %2, %3';
+                PostBySchedulerQst: Label 'Do you really want to post %1 %2 from %2 with the Scheduler?', Comment = '%1, %2, %3';
             begin
                 UserSetup_LT.Get(UserId());
                 //!!!UserSetup_GT.TestField("Allow Sched. To Post Phys. Inv",true);
@@ -483,7 +483,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
 
             CalcFormula = Exist("Phys. Invt. Record Header" WHERE("Order No." = FIELD("Document No."),
                                                                    Status = FILTER(<> Finished)));
-            Caption = 'Not Finish Recording exists';
+            Caption = 'Unfinished Recording exists';
             Description = 'BEDAV bg LT 06.02.15';
             Editable = false;
             FieldClass = FlowField;

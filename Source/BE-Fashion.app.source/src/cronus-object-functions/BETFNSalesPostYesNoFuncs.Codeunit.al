@@ -29,7 +29,7 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
-        FunctionalityNotSupportedErr: Label 'Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.';
+        FunctionalityNotSupportedErr: Label 'Posting without a COMMIT is currently not supported.';
     begin
         // beterna SKe 24.04.2019
         // Buchung CU 80 ohne COMMIT.

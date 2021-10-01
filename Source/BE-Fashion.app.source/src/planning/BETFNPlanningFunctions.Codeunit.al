@@ -17,12 +17,12 @@ codeunit 5138647 "BET FN Planning Functions"
     end;
 
     var
-        PlanningDocumentNotFoundErr: Label 'Planungsbeleg nicht gefunden.';
-        PlanningDocumentLevelNotFoundErr: Label 'Planungsbelegebene nicht gefunden.';
-        FixateQst: Label '%1 fixieren?', Comment = '%1';
-        CancelFixationQst: Label 'Fixierung für %1 aufheben?', Comment = '%1';
-        FixationOnDateNotPossibleErr: Label 'Fixierung auf Datumsebene nicht möglich. ';
-        FixatingLinesLbl: Label 'Fixiere Zeilen...';
+        PlanningDocumentNotFoundErr: Label 'Planning document not found.';
+        PlanningDocumentLevelNotFoundErr: Label 'Planning document level not found.';
+        FixateQst: Label 'fixate %1?', Comment = '%1';
+        CancelFixationQst: Label 'Cancel fixation for %1?', Comment = '%1';
+        FixationOnDateNotPossibleErr: Label 'Fixation not possible on date level. ';
+        FixatingLinesLbl: Label 'Fixating lines...';
 
     procedure CountBufferRecords_obsolete(DocNo_P: Code[20])
     var
@@ -191,7 +191,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         Window_L: Dialog;
         i_L: Integer;
-        ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equal. \Continue?';
+        ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equally. \Continue?';
         ProgressLbl: Label 'Progress: #1## of #2##', Comment = '%1 %2';
     begin
         //### löscht alle Prozentwerte für die Verteilung in der Puffertabelle
@@ -769,7 +769,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanLevelInsert_LT: Record "BET FN Planning Level";
         TotalDocLevel_LT: Record "BET FN Planning Document Level";
         Window: Dialog;
-        CouldNotCreateReceiptLevelErr: Label 'Belegebenen konnten nicht angelegt werden.';
+        CouldNotCreateReceiptLevelErr: Label 'Document levels could not be created.';
         CreateLevelTxt: Label 'Create level #1#######', Comment = '%1';
     begin
         //### Funktion zum automatischen Anlegen der Ebenen (laut Einstellung im Planungstyp)
@@ -1679,7 +1679,7 @@ codeunit 5138647 "BET FN Planning Functions"
     var
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
         Window_L: Dialog;
-        DeletePlanningEntriesLbl: Label 'Delete Planning Entries...';
+        DeletePlanningEntriesLbl: Label 'Deleting Planning Entries...';
     begin
         //### Löschen der Planungsposten (z.B. bei Rücksetzen oder Löschen der Belege)
         PlanningEntry_LT.Reset();

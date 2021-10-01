@@ -67,7 +67,7 @@ table 5407563 "BET FN WS Document Line Arch"
         field(103; "Unit Price"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Einzelpreis';
+            Caption = 'Unit Price';
         }
         field(104; Quantity; Decimal)
         {

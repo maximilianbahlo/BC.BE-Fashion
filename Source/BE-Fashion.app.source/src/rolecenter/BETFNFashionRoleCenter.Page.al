@@ -739,15 +739,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Model Procedur Taks")
                 {
                     ApplicationArea = All;
-                    Caption = 'Model Procedur Taks';
-                    Tooltip = 'Model Procedur Taks';
+                    Caption = 'Model Procedure Taks';
+                    Tooltip = 'Model Procedure Taks';
                     RunObject = Page "BET FN Model Procedure Tasks";
                 }
                 action("Model Procedur Template")
                 {
                     ApplicationArea = All;
-                    Caption = 'Model Procedur Template';
-                    Tooltip = 'Model Procedur Template';
+                    Caption = 'Model Procedure Template';
+                    Tooltip = 'Model Procedure Template';
                     RunObject = Page "BET FN Model Procedure Tmplt";
                 }
                 action("Admeasurement Scale Templates")
@@ -1236,8 +1236,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Salespeople/Purchasers")
                 {
                     ApplicationArea = All;
-                    Caption = 'Salespeople/Purchasers';
-                    Tooltip = 'Salespeople/Purchasers';
+                    Caption = 'Salespersons/Purchasers';
+                    Tooltip = 'Salespersons/Purchasers';
                     RunObject = Page "Salespersons/Purchasers";
                     Visible = false;
                 }
@@ -1450,8 +1450,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Salespeople)
                 {
                     ApplicationArea = All;
-                    Caption = 'Salespeople';
-                    Tooltip = 'Salespeople';
+                    Caption = 'Salespersons';
+                    Tooltip = 'Salespersons';
                     RunObject = Page "Salespersons/Purchasers";
                     RunPageView = WHERE("BET FN Purchaser Yes No" = CONST(false));
                 }
@@ -1887,43 +1887,43 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Einrichtung Layout")
                 {
                     ApplicationArea = All;
-                    Caption = 'Einrichtung Layout';
-                    Tooltip = 'Einrichtung Layout';
+                    Caption = 'Setup Layout';
+                    Tooltip = 'Setup Layout';
                     RunObject = Page "BET FN Planning Layout Tmplts";
                 }
                 action("Einrichtung Planungsebenen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Einrichtung Planungsebenen';
-                    Tooltip = 'Einrichtung Planungsebenen';
+                    Caption = 'Setup Planning Levels';
+                    Tooltip = 'Setup Planning Levels';
                     RunObject = Page "BET FN Planning Levels";
                 }
                 action("Einrichtung Geschäftsjahr")
                 {
                     ApplicationArea = All;
-                    Caption = 'Einrichtung Geschäftsjahr';
-                    Tooltip = 'Einrichtung Geschäftsjahr';
+                    Caption = 'Setup Fiscal Year';
+                    Tooltip = 'Setup Fiscal Year';
                     RunObject = Page "BET FN Financial Year";
                 }
                 action("Einrichtung Planungstypen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Einrichtung Planungstypen';
-                    Tooltip = 'Einrichtung Planungstypen';
+                    Caption = 'Setup Planning Types';
+                    Tooltip = 'Setup Planning Types';
                     RunObject = Page "BET FN Planning Type";
                 }
                 action("Einrichtung Export Feldreferenzen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Einrichtung Export Feldreferenzen';
-                    Tooltip = 'Einrichtung Export Feldreferenzen';
+                    Caption = 'Setup Export Field References';
+                    Tooltip = 'Setup Export Field References';
                     RunObject = Page "BET FN Planning Export Fld Ref";
                 }
                 action(Planungsposten)
                 {
                     ApplicationArea = All;
-                    Caption = 'Planungsposten';
-                    Tooltip = 'Planungsposten';
+                    Caption = 'Planning Entries';
+                    Tooltip = 'Planning Entries';
                     RunObject = Page "BET FN Planning Entries DWH";
                 }
             }
@@ -2212,8 +2212,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("ermission Sets")
                 {
                     ApplicationArea = All;
-                    Caption = 'ermission Sets';
-                    Tooltip = 'ermission Sets';
+                    Caption = 'Permission Sets';
+                    Tooltip = 'Permission Sets';
                     RunObject = Page "Permission Sets";
                 }
             }

@@ -126,7 +126,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
-        CreateNewQualityCheckDocumentQst: Label 'Do you want to create an new Quality Check Document?\Continue?';
+        CreateNewQualityCheckDocumentQst: Label 'Do you want to create a new Quality Check Document?\Continue?';
         QualityCheckWasCreatedMsg: Label 'Quality Check Document was created.';
         NoQmLinesFoundErr: Label 'No QM lines were found.';
     begin
@@ -207,7 +207,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
-        TransferAlreadyReleasedErr: Label 'Umbuchung bereits freigegeben.';
+        TransferAlreadyReleasedErr: Label 'Transfer is released already.';
     begin
         QualityCheckHeader_LT.LockTable();
         QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
@@ -301,7 +301,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         TransferHeader_LT: Record "Transfer Header";
         PostWhseReceiptQuality_LC: Codeunit "BET FN Posting Whse Rcpt Qlty";
         PostTransfer_L: Boolean;
-        CreateTransferOrderQst: Label 'Wollen Sie wirkliche die Restmengen aus Beleg %1 umlagern?', Comment = '%1';
+        CreateTransferOrderQst: Label 'Do you really want to transfer the remaining quantities from document %1?', Comment = '%1';
         PostTransferOrderQst: Label 'Post created transfer order immediately?';
     begin
         QualityCheckHeader_PT.TestField("Transfer Order QM Qty. Created", false);
@@ -343,8 +343,8 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         NextLineNo_L: Integer;
         QtyToTransfer_L: Decimal;
-        NoDestinationLocationChosenErr: Label 'Kein Ziellagerort ausgewählt.';
-        NothingToTransferErr: Label 'Es gibt nichts umzulagern.';
+        NoDestinationLocationChosenErr: Label 'No destination location selected.';
+        NothingToTransferErr: Label 'There is nothing to transfer.';
     begin
         if ToLocation_P = '' then
             Error(NoDestinationLocationChosenErr);

@@ -21,7 +21,7 @@ table 5407706 "BET FN EDI Error Codes  Arch"
         field(2; "Source No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Herkunftsnr.';
+            Caption = 'Source No.';
         }
         field(3; "Source Line No."; Integer)
         {
@@ -36,18 +36,18 @@ table 5407706 "BET FN EDI Error Codes  Arch"
         field(5; "Error Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Line No.';
+            Caption = 'Error Code';
         }
         field(6; "Error Description"; Text[250])
         {
             DataClassification = CustomerContent;
-            Caption = 'Fehlerbeschreibung';
+            Caption = 'Error Description';
             Editable = false;
         }
         field(7; "Version No."; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Number';
+            Caption = 'Version No.';
         }
         field(8; "Field Caption"; Text[250])
         {

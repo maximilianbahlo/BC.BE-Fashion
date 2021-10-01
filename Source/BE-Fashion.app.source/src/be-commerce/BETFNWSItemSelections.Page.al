@@ -185,8 +185,8 @@ page 5407572 "BET FN WS Item Selections"
             action("Verfügbarkeit Variante")
             {
                 ApplicationArea = All;
-                Caption = 'Verfügbarkeit Variante';
-                Tooltip = 'Verfügbarkeit Variante';
+                Caption = 'Item Variant Availability';
+                Tooltip = 'Item Variant Availability';
                 Image = ItemAvailability;
 
                 trigger OnAction()
@@ -206,8 +206,8 @@ page 5407572 "BET FN WS Item Selections"
             action("Starte Freigabe für Webshop")
             {
                 ApplicationArea = All;
-                Caption = 'Starte Freigabe für Webshop';
-                Tooltip = 'Starte Freigabe für Webshop';
+                Caption = 'Start Release for Webshop';
+                Tooltip = 'Start Release for Webshop';
                 Image = Start;
                 Promoted = true;
                 PromotedOnly = true;
@@ -225,8 +225,8 @@ page 5407572 "BET FN WS Item Selections"
             action("Fehlerbericht Variantenfreigabe")
             {
                 ApplicationArea = All;
-                Caption = 'Fehlerbericht Variantenfreigabe';
-                Tooltip = 'Fehlerbericht Variantenfreigabe';
+                Caption = 'Error report Variant Release';
+                Tooltip = 'Error report Variant Release';
                 Image = EntriesList;
                 Promoted = true;
                 RunObject = Page "BET FN Item Event Journal";

@@ -18,17 +18,17 @@ table 5138648 "BET FN Planning Type"
         field(2; Description; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Beschreibung';
+            Caption = 'Description';
         }
         field(5; "Write Planning Entries"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Schreibe Planungsposten';
+            Caption = 'Write Planning Entries';
         }
         field(6; "Layout Template"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Layoutvorlage';
+            Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
         }
         field(7; "Company Plan"; Boolean)
@@ -46,7 +46,7 @@ table 5138648 "BET FN Planning Type"
         field(10; Level1; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 1';
+            Caption = 'Level 1';
             TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
 
             trigger OnValidate()
@@ -62,7 +62,7 @@ table 5138648 "BET FN Planning Type"
         field(11; Level2; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 2';
+            Caption = 'Level 2';
             TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
 
             trigger OnValidate()
@@ -78,7 +78,7 @@ table 5138648 "BET FN Planning Type"
         field(12; Level3; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 3';
+            Caption = 'Level 3';
             TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
 
             trigger OnValidate()
@@ -94,7 +94,7 @@ table 5138648 "BET FN Planning Type"
         field(13; Level4; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 4';
+            Caption = 'Level 4';
             TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
 
             trigger OnValidate()
@@ -110,7 +110,7 @@ table 5138648 "BET FN Planning Type"
         field(14; Level5; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 5';
+            Caption = 'Level 5';
             TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
 
             trigger OnValidate()
@@ -126,7 +126,7 @@ table 5138648 "BET FN Planning Type"
         field(15; Level6; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 6';
+            Caption = 'Level 6';
 
             trigger OnValidate()
             begin
@@ -149,7 +149,7 @@ table 5138648 "BET FN Planning Type"
             DataClassification = CustomerContent;
             Caption = 'Starting Level';
             Description = 'Einstieg bei Öffnen des Belegs';
-            OptionCaption = ' ,Ebene 1,Ebene 2,Ebene 3,Ebene 4,Ebene 5';
+            OptionCaption = ' ,Level 1,Level 2,Level 3,Level 4,Level 5';
             OptionMembers = Level0,Level1,Level2,Level3,Level4,Level5;
 
             trigger OnValidate()
@@ -180,9 +180,9 @@ table 5138648 "BET FN Planning Type"
 
     var
         PlanLevel_GT: Record "BET FN Planning Level";
-        LevelNotAvailableErr: Label 'Ebene %1 steht nicht zur Verfügung.', Comment = '%1';
-        LevelAlreadyInUseErr: Label 'Ebene %1 wird bereits verwendet.', Comment = '%1';
-        InsertLevelErr: Label 'Bitte Ebenen beginnend bei 1 angeben.  ';
+        LevelNotAvailableErr: Label 'Level %1 is not available.', Comment = '%1';
+        LevelAlreadyInUseErr: Label 'Level %1 is already in use.', Comment = '%1';
+        InsertLevelErr: Label 'Please insert levels starting at 1.';
 
     procedure CheckLevel1()
     begin

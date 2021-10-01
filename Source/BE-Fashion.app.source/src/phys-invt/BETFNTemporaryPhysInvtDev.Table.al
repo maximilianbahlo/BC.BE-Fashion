@@ -63,7 +63,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(5; Description; Text[250])
         {
             DataClassification = CustomerContent;
-            Caption = 'Beschreibung';
+            Caption = 'Description';
         }
         field(6; "Purchase Area"; Code[10])
         {
@@ -167,7 +167,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(21; Level; Option)
         {
             DataClassification = CustomerContent;
-            Caption = 'Verdichtungsebene';
+            Caption = 'Compression Level';
             Editable = false;
             OptionCaption = 'Document,Division,Main Waregroup,Item Category,Item,Item Colour,Item Variant';
             OptionMembers = Document,Division,"Main Waregroup","Item Category",Item,"Item Colour","Item Variant";
@@ -233,13 +233,13 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(104; "Item No. Filter"; Text[250])
         {
 
-            Caption = 'Artikelnr. Filter';
+            Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
         }
         field(105; "Item Category Filter"; Text[250])
         {
 
-            Caption = 'Artikelkategorien Filter';
+            Caption = 'Item Category Filter';
             FieldClass = FlowFilter;
         }
         field(106; "Colour Filter"; Text[250])
@@ -256,13 +256,13 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(108; "Sales Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Abverkaufsmenge';
+            Caption = 'Sales Quantity';
             DecimalPlaces = 0 : 5;
         }
         field(109; "Purchase - Sales Amount"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'EK-Umsatz';
+            Caption = 'Purchase - Sales Amount';
         }
         field(110; "Item No.2 Filter"; Text[250])
         {

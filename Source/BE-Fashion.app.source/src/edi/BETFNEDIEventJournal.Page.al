@@ -105,8 +105,8 @@ page 5079499 "BET FN EDI Event Journal"
             action("Öffne zugeh. Belege")
             {
                 ApplicationArea = All;
-                Caption = 'Öffne zugeh. Belege';
-                Tooltip = 'Öffne zugeh. Belege';
+                Caption = 'Open assigned Documents';
+                Tooltip = 'Open assigned Documents';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -121,8 +121,8 @@ page 5079499 "BET FN EDI Event Journal"
             action("Öffne archivierte Belege")
             {
                 ApplicationArea = All;
-                Caption = 'Öffne archivierte Belege';
-                Tooltip = 'Öffne archivierte Belege';
+                Caption = 'Open archived Documents';
+                Tooltip = 'Open archived Documents';
                 Image = OpenWorksheet;
                 Promoted = true;
                 PromotedOnly = true;

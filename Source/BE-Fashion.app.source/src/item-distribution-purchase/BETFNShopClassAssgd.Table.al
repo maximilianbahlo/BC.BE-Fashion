@@ -86,8 +86,8 @@ table 5079314 "BET FN Shop Class Assgd"
         TempItemCat_L: Code[10];
         ConfirmText_L: Text;
         TempText_L: Text;
-        RefillTableQst: Label 'Do You want to refill table %1 befor calculation?', Comment = '%1';
-        RefillTable2Qst: Label 'Do You want to refill table %1 for\ \ %2 \ \ befor calculation?', Comment = '%1, %2';
+        RefillTableQst: Label 'Do You want to refill table %1 before calculation?', Comment = '%1';
+        RefillTable2Qst: Label 'Do You want to refill table %1 for\ \ %2 \ \ before calculation?', Comment = '%1, %2';
         TextLbl: Label '%1: %2', Comment = '%1, %2';
         CalculateLinesTxt: Label 'Calculate lines';
     begin

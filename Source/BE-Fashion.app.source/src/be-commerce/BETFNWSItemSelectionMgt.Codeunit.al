@@ -20,7 +20,7 @@ codeunit 5407546 "BET FN WS Item Selection Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DialogArray_L: array[5] of Text[100];
         SortingNo_L: Integer;
-        BuildWebshopAssignmentsQst: Label 'Do you want to build the Webshop Item Assignments? \ Continue.';
+        BuildWebshopAssignmentsQst: Label 'Do you want to build the Webshop Item Assignments? \Continue.';
         CancelledByUserErr: Label 'Cancelled by user.';
         CalculateWebshopItemAssignmentsLbl: Label 'Calculate Webshop Item Assignments ...';
     begin

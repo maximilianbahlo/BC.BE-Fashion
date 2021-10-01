@@ -99,7 +99,7 @@ page 5407685 "BET FN Scan Check Brick"
                         {
                             Tooltip = 'Specifies the the scan check header document no.';
                             ApplicationArea = All;
-                            Caption = 'Scan-Dokumentnr.';
+                            Caption = 'Scan Document No.';
                             Visible = false;
                         }
                         field(SourceTable_G; SourceTable_G)
@@ -113,7 +113,7 @@ page 5407685 "BET FN Scan Check Brick"
                         {
                             Tooltip = 'Specifies the the scan check header source no.';
                             ApplicationArea = All;
-                            Caption = 'Belegnr.';
+                            Caption = 'Source No.';
                             Importance = Promoted;
                         }
                         field(InfoField1; InfoField_G[1])
@@ -190,21 +190,21 @@ page 5407685 "BET FN Scan Check Brick"
                     {
                         Tooltip = 'Specifies the value of the Creation Date field.';
                         ApplicationArea = All;
-                        Caption = 'Erstellt am';
+                        Caption = 'Creation Date';
                     }
                     field(NoOfDifferenceLines; ScanCheckHeader_GT."No. of Difference Lines")
                     {
                         Tooltip = 'Specifies the value of the No. of Difference Lines field.';
                         ApplicationArea = All;
                         BlankZero = true;
-                        Caption = 'Anzahl Zeilen mit Abweichung';
+                        Caption = 'No. of lines with differences';
                     }
                     field(QuantityRecorded; ScanCheckHeader_GT."Qty. Recorded")
                     {
                         Tooltip = 'Specifies the value of the Qty. Recorded field.';
                         ApplicationArea = All;
                         BlankZero = true;
-                        Caption = 'Gescannte Menge';
+                        Caption = 'Qty. Recorded';
                         Importance = Promoted;
                     }
                     field(QuantityExpected; ScanCheckHeader_GT."Qty. Expected")
@@ -212,7 +212,7 @@ page 5407685 "BET FN Scan Check Brick"
                         Tooltip = 'Specifies the value of the Qty. Expected field.';
                         ApplicationArea = All;
                         BlankZero = true;
-                        Caption = 'Erwartete Menge';
+                        Caption = 'Qty. Expected';
                         Importance = Promoted;
                     }
                     field(QuantityDifference; ScanCheckHeader_GT."Qty. Difference")
@@ -220,7 +220,7 @@ page 5407685 "BET FN Scan Check Brick"
                         Tooltip = 'Specifies the value of the Qty. Difference field.';
                         ApplicationArea = All;
                         BlankZero = true;
-                        Caption = 'Differenzmenge';
+                        Caption = 'Qty. Difference';
                     }
                 }
             }
@@ -376,8 +376,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(FilterItem)
             {
                 ApplicationArea = All;
-                Caption = 'Artikelsummen';
-                Tooltip = 'Artikelsummen';
+                Caption = 'Item sums';
+                Tooltip = 'Item sums';
                 Image = FilterLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -393,8 +393,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(FilterColour)
             {
                 ApplicationArea = All;
-                Caption = 'Farbsummen';
-                Tooltip = 'Farbsummen';
+                Caption = 'Colour sums';
+                Tooltip = 'Colour sums';
                 Image = FilterLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -410,8 +410,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(FilterVariant)
             {
                 ApplicationArea = All;
-                Caption = 'Variantensumme';
-                Tooltip = 'Variantensumme';
+                Caption = 'Item Variant sum';
+                Tooltip = 'Item Variant sum';
                 Image = FilterLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -444,8 +444,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(FilterTree)
             {
                 ApplicationArea = All;
-                Caption = 'Baumansicht';
-                Tooltip = 'Baumansicht';
+                Caption = 'Tree view';
+                Tooltip = 'Tree view';
                 Image = FilterLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -588,8 +588,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(CompleteConfirm)
             {
                 ApplicationArea = All;
-                Caption = 'Komplett bestätigen';
-                Tooltip = 'Komplett bestätigen';
+                Caption = 'Complete Confirmation';
+                Tooltip = 'Complete Confirmation';
                 Image = Confirm;
                 InFooterBar = true;
                 Promoted = true;

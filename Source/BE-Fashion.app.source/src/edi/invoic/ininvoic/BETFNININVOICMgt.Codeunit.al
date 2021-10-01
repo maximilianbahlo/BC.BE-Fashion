@@ -493,7 +493,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     procedure BatchCheckININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CheckLbl: Label 'Prüfe: ';
+        CheckLbl: Label 'Checking: ';
         HideDialog_L: Boolean;
     begin
         // BEDAV OL CZ 14.01.15
@@ -542,8 +542,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ExistingLbl: Label ' existing';
         FieldNotValidErr: Label 'Field %1 is not valid.', Comment = '%1';
         NoSlsrptExistsErr: Label 'No SLSRPT exists for %1 %2.', Comment = '%1 %2';
-        SlsrptMustBeAssignedToVendorErr: Label 'SLSRPT %1 gehört zu Lieferant %2. Der SLSRPT muss aber zu Lieferant %3 gehören.', Comment = '%1 %2 %3';
-        NoReferenceToSlsrptErr: Label 'Bei Kreditor %1 handelt es sich um einen Konsignationslieferanten, jedoch wurde in der INVOIC kein Bezug zu einen SLSRPT mitgeliefert.', Comment = '%1';
+        SlsrptMustBeAssignedToVendorErr: Label 'SLSRPT %1 is assigned to vendor %2. It should be assigned to vendor %3.', Comment = '%1 %2 %3';
+        NoReferenceToSlsrptErr: Label 'Vendor %1 is a consignment vendor, but there is no reference to a SLSRPT in the INVOIC.', Comment = '%1';
     begin
         // BEDAV OL CZ 14.01.15
         // Neue Funktion zur Überprüfung des IN INVOIC Beleges
@@ -896,7 +896,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ValueInFieldNotValidErr: Label 'Value %2 in Field %1 is not valid.', Comment = '%1 %2';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
         NoPositionInDeliveryReceiptErr: Label 'For EAN %1 there is no Position in Delivery Receipt %2.', Comment = '%1 %2';
-        OUTSLSRPTHasNoEANErr: Label 'Im OUT SLSRPT Bericht %1 wurde EAN %2 nicht gemeldet.', Comment = '%1 %2';
+        OUTSLSRPTHasNoEANErr: Label 'EAN %2 is not included in OUT SLSRPT %1.', Comment = '%1 %2';
         WrongValuesErr: Label 'Wrong Values for %1 and %2 %3 %4.', Comment = '%1 %2 %3 %4';
     begin
         // beterna BL 30.07.2018 ...
@@ -1350,7 +1350,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         TempININVOICLine_LTT: Record "BET FN IN INVOIC Line" temporary;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        InInvoicDocumentCouldNotBeProcessedMsg: Label 'IN INVOIC Document %1 could not be processed, because there are error in checking process.', Comment = '%1';
+        InInvoicDocumentCouldNotBeProcessedMsg: Label 'IN INVOIC Document %1 could not be processed, because errors occured in the checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
     begin
         // neue Verarbeitung für IN INVOIC

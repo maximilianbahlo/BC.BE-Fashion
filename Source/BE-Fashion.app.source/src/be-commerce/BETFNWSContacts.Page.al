@@ -231,8 +231,8 @@ page 5407595 "BET FN WS Contacts"
             action("Kontakt öffnen")
             {
                 ApplicationArea = All;
-                Caption = 'Kontakt öffnen';
-                Tooltip = 'Kontakt öffnen';
+                Caption = 'Open Contact';
+                Tooltip = 'Open Contact';
                 Image = ContactPerson;
                 RunObject = Page "Contact Card";
                 RunPageLink = "No." = FIELD("Contact No.");

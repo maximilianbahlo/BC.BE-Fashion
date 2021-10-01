@@ -56,7 +56,7 @@ page 5407550 "BET FN IT Role Center"
                 part(Aufgabewarteschlangenposten; "My Job Queue")
                 {
                     ApplicationArea = All;
-                    Caption = 'Aufgabewarteschlangenposten';
+                    Caption = 'Job Queue Entries';
                 }
             }
         }
@@ -235,8 +235,8 @@ page 5407550 "BET FN IT Role Center"
                 action("ermission Sets")
                 {
                     ApplicationArea = All;
-                    Caption = 'ermission Sets';
-                    Tooltip = 'ermission Sets';
+                    Caption = 'Permission Sets';
+                    Tooltip = 'Permission Sets';
                     RunObject = Page "Permission Sets";
                 }
                 action("Active Sessions")
@@ -430,8 +430,8 @@ page 5407550 "BET FN IT Role Center"
                 action("<Page Control Line Company Setup>")
                 {
                     ApplicationArea = All;
-                    Caption = 'Controll Line Company Setup';
-                    Tooltip = 'Controll Line Company Setup';
+                    Caption = 'Control Line Company Setup';
+                    Tooltip = 'Control Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                 }

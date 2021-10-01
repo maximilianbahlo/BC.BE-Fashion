@@ -218,8 +218,8 @@ page 5079483 "BET FN IN ORDRSP Archive List"
             action("Open Document")
             {
                 ApplicationArea = All;
-                Caption = 'Öffne Beleg';
-                Tooltip = 'Öffne Beleg';
+                Caption = 'Open Document';
+                Tooltip = 'Open Document';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedOnly = true;

@@ -49,7 +49,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         TryCount_L: Integer;
         UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
         ErrorInInterfaceErr: Label 'Error in interface %1:\\%2', Comment = '%1 %2';
-        DeliveryDateCannotBeInThePastErr: Label 'The delivery date %1 can not be in the past.', Comment = '%1';
+        DeliveryDateCannotBeInThePastErr: Label 'The delivery date %1 must not be in the past.', Comment = '%1';
     begin
         SalBufferHeader_PTT.Reset();
         SalBufferHeader_PTT.FindSet();
@@ -929,7 +929,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelUPS_LC: Codeunit "BET FN Shpg Agt Lbl UPS";
         UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
         ErrorInInterfaceErr: Label 'Error in interface %1\%2', Comment = '%1 %2';
-        CancellationOfDpdParcelLabelNotNecessaryErr: Label 'The cancellation of a DPD parcel label is not necessary.\If you do not need a label wrongly created, you can destroy this easy.';
+        CancellationOfDpdParcelLabelNotNecessaryErr: Label 'The cancellation of a DPD parcel label is not necessary.\If you do not need a label that was created mistakenly, you can simply destroy it.';
         InterfaceNotImplementedErr: Label 'Interface %1 not implemented.', Comment = '%1 = Interface Name';
     begin
         SalBufferHeader_PTT.Reset();
@@ -1102,7 +1102,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelDPDCore_LC: Codeunit "BET FN Shpg Agt Lbl DPD Core";
         UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
         ErrorInInterfaceErr: Label 'Error in interface %1:\\%2', Comment = '%1 %2';
-        ParcelTrackingNotAvailableForInterfaceErr: Label 'Sendungsverfolgung ist nicht für Schnittstelle %1 eingebaut.', Comment = '%1';
+        ParcelTrackingNotAvailableForInterfaceErr: Label 'Parcel tracking is not available for interface %1.', Comment = '%1';
     begin
         SalBufferHeader_PTT.Reset();
         SalBufferHeader_PTT.FindSet();
@@ -2996,7 +2996,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     procedure SetAttrib(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NewAttribute_P: Text[250])
     var
-        MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attribute %3', Comment = '%1 %2 %3';
+        MaxAttributesErr: Label 'A maximum of %1 attributes can be stored per node.\\Node %2 \Attribute %3', Comment = '%1 %2 %3';
     begin
         case Buffer_PTT."Attribute Count" of
             0:
@@ -3401,7 +3401,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     var
         SalSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
         UnknownCodeErr: Label 'Unknown code %1 %2 for %3.', Comment = '%1 %2 %3';
-        MaxAllowedPerPackageErr: Label 'For interface %1 maximum %2 %3 allowed per package.', Comment = '%1 %2 %3';
+        MaxAllowedPerPackageErr: Label 'Interface %1 does not allow more than %2 %3 per package.', Comment = '%1 %2 %3';
         NoPackageWeightErr: Label 'No package weight entered.';
     begin
         // Allgemeine Prüfungen unabhängig vom Interface Typ......................
@@ -3595,7 +3595,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     local procedure CheckFieldLen(var SalBufferHeader_PTT: Record "BET FN Shpg Agt Lbl Buf Hdr" temporary; FieldCaption_P: Text; Value_P: Text; MaxLen_P: Integer; ShowError_P: Boolean): Boolean
     var
-        FieldMustNotBeLongerErr: Label 'Feld %1 darf nicht länger als %2 sein für Schnittstelle %3.\\Wert %4', Comment = '%1 %2 %3 %4';
+        FieldMustNotBeLongerErr: Label 'Field %1 must not be longer than %2 characters for interface %3.\\Value %4', Comment = '%1 %2 %3 %4';
     begin
         if ShowError_P and (StrLen(Value_P) > MaxLen_P) then
             Error(FieldMustNotBeLongerErr, FieldCaption_P, MaxLen_P, Format(SalBufferHeader_PTT."Interface Type"), Value_P);
@@ -3605,7 +3605,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     local procedure PrintFile_NavReport(InterfaceType_P: Enum "BET FN Shipping Agent"; FilePath_P: Text; Preview_P: Boolean)
     var
         ShipAgentLabelUPS_LR: Report "BET FN Shpg Agt Lbl UPS";
-        PrintPerNavReportNotAvailableErr: Label 'Print per NAV report not available for %1.', Comment = '%1';
+        PrintPerNavReportNotAvailableErr: Label 'Print via NAV report not available for %1.', Comment = '%1';
     begin
         case InterfaceType_P of
             InterfaceType_P::UPS:
@@ -3626,7 +3626,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         TestPrinter_L: Text;
         Zpl2PdfFilePath_L: Text;
         FileTypeCannotBePrintedErr: Label 'File type %1 cannot be printed.', Comment = '%1';
-        PleaseWaitQst: Label 'Please wait until %1 label are printed.\If you have all label please press "Yes".', Comment = '%1';
+        PleaseWaitQst: Label 'Please wait until %1 labels have been printed.\Once you have all labels, please confirm with "Yes".', Comment = '%1';
     begin
         case LabelFileType_P of
             LabelFileType_P::PDF:
@@ -3662,9 +3662,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         TableCaption_L: Text;
         DocumentNo_L: Text;
         Printer_L: Text;
-        ReprintOfShippingLabelsNotProvidedErr: Label 'The reprint of Shipping Labels for Interface Type %1 is not provided.', Comment = '%1';
+        ReprintOfShippingLabelsNotProvidedErr: Label 'The reprint of shipping labels for interface type %1 is not provided.', Comment = '%1';
         CouldNotFindLinkedShippingLabelErr: Label 'Could not find linked shipping label for %1 %2.', Comment = '%1 %2';
-        UserAbortErr: Label 'User abort.';
+        UserAbortErr: Label 'Canceled by user.';
         PrintShippingLabelQst: Label 'Do you want to print the shipping label for %1 %2?', Comment = '%1 %2';
         OpenShippingLabelQst: Label 'Do you want to open the shipping label for %1 %2?', Comment = '%1 %2';
     begin
@@ -3835,9 +3835,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         TableCaption_L: Text;
         DocumentNo_L: Text;
         Printer_L: Text;
-        ReprintOfShippingLabelsForInterfaceTypeNotProvidedErr: Label 'The reprint of Shipping Labels for Interface Type %1 is not provided.', Comment = '%1';
+        ReprintOfShippingLabelsForInterfaceTypeNotProvidedErr: Label 'The reprint of shipping labels for interface type %1 is not provided.', Comment = '%1';
         CouldNotFindLinkedShippingLabelErr: Label 'Could not find linked shipping label for %1 %2.', Comment = '%1 %2';
-        UserAbortErr: Label 'User abort.';
+        UserAbortErr: Label 'Canceled by user.';
         PrintShippingLabelQst: Label 'Do you want to print the shipping label for %1 %2?', Comment = '%1 %2';
         ViewShippingLabelQst: Label 'Do you want to view the shipping label for %1 %2?', Comment = '%1 %2';
     begin
@@ -4677,7 +4677,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         InStream_L: InStream;
         HttpMethod_L: Option GET,POST;
         URL_L: Text;
-        RequestWasNotPossibleErr: Label 'The request "ZPL to image" was not possible.\\Status %1\\%2', Comment = '%1 %2';
+        RequestWasNotPossibleErr: Label 'The request "ZPL to image" failed.\\Status %1\\%2', Comment = '%1 %2';
     begin
         ShipAgLabelUPS_LC.GetSetup(ShipAgLabelSetup_LT, '', URL_L);
 

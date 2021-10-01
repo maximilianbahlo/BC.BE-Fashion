@@ -178,8 +178,8 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
         SendAsMail_G: Boolean;
         FromLocation_G: Code[20];
         UnitPrice_G: Decimal;
-        ContinueLbl: Label 'Fortsetzung...';
-        Text003Lbl: Label 'Umschichtung Absortierliste';
+        ContinueLbl: Label 'Continued...';
+        Text003Lbl: Label 'Inventory Restacking Sorting List';
 
     procedure SendAsMail(FormLocation: Code[20]; ToLocation: Code[20])
     // var

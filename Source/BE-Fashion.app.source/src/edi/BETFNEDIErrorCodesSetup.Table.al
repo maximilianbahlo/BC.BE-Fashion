@@ -17,13 +17,13 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(10; "EAN not Valid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN ungültig';
+            Caption = 'EAN invalid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(11; "No Internal Participant"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Keine int. Teilnehmernr.';
+            Caption = 'No Internal Participant';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(12; "No EDI Partner"; Code[10])
@@ -53,13 +53,13 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(16; "EAN Not Existing"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'EAN Not Existing';
+            Caption = 'EAN does not exist';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(17; "Order Quantity not Valid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Quantity not Valid';
+            Caption = 'Order Quantity not valid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(18; "No Process EDI Partner"; Code[10])
@@ -83,49 +83,49 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(100; "IN PRICAT No Colours"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Colours';
+            Caption = 'IN PRICAT no Colours';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(101; "IN PRICAT No Vendor Item Descr"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Vendor Item Description';
+            Caption = 'IN PRICAT no Vendor Item Description';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(102; "IN PRICAT No Vendor Item No."; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Vendor Item No.';
+            Caption = 'IN PRICAT no Vendor Item No.';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(103; "IN PRICAT No Colour Conversion"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Colour Conversion';
+            Caption = 'IN PRICAT no Colour Conversion';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(104; "IN PRICAT No Item C Conversion"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Item C Conversion';
+            Caption = 'IN PRICAT no Item C Conversion';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(105; "IN PRICAT No Size Conversion"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Size Conversion';
+            Caption = 'IN PRICAT no Size Conversion';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(106; "IN PRICAT No Season Conversion"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Season Conversion';
+            Caption = 'IN PRICAT no Season Conversion';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(107; "IN PRICAT No Brand Conversion"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Season Conversion';
+            Caption = 'IN PRICAT no Season Conversion';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(108; "IN PRICAT EAN Diff. V. Item No"; Code[10])
@@ -137,19 +137,19 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(109; "IN PRICAT No Purchase Price"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Purchase Price';
+            Caption = 'IN PRICAT no Purchase Price';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(110; "IN PRICAT No Gr. Sales Price"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Gr. Sales Price';
+            Caption = 'IN PRICAT no Gr. Sales Price';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(111; "IN PRICAT No Tariff Number"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Tariff Number';
+            Caption = 'IN PRICAT no Tariff Number';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(112; "IN PRICAT Item Variant Exist."; Code[10])
@@ -161,18 +161,18 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(113; "IN PRICAT No Corr. Price Der."; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN PRICAT No Corr. Price Der.';
+            Caption = 'IN PRICAT no Corr. Price Der.';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(200; "IN ORDRSP Ship. Date not Valid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN ORDRSP Ship. Date not Valid';
+            Caption = 'IN ORDRSP Ship. Date not valid';
         }
         field(201; "IN ORDRSP Currency Not Valid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN ORDRSP Currency Not Valid';
+            Caption = 'IN ORDRSP Currency not valid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN ORDRSP"));
         }
         field(202; "IN ORDRSP Date not valid"; Code[10])
@@ -196,7 +196,7 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(300; "IN DESADV Del. Rcpt. Date nVal"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN DESADV Delivery Receipt Date not Valid';
+            Caption = 'IN DESADV Delivery Receipt Date not valid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN DESADV"));
         }
         field(301; "IN DESADV Existing Whse. Rcpt."; Code[10])
@@ -250,55 +250,55 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(500; "IN INVRPT No Valid ID Receiver"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid ID Receiver';
+            Caption = 'IN INVRPT no valid ID Receiver';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(501; "IN INVRPT No Valid Doc. Type"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Doc. Type';
+            Caption = 'IN INVRPT no valid Doc. Type';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(502; "IN INVRPT No Valid Ph. In. Dat"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Ph. In. Dat';
+            Caption = 'IN INVRPT no valid Ph. In. Dat';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(503; "IN INVRPT No Valid Ph. In. Loc"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Ph. In. Loc';
+            Caption = 'IN INVRPT no valid Ph. In. Loc';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(504; "IN INVRPT No Valid Tr. Se. Loc"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Tr. Se. Loc';
+            Caption = 'IN INVRPT no valid Tr. Se. Loc';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(505; "IN INVRPT No Valid Tr. Re. Loc"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Tr. Re. Loc';
+            Caption = 'IN INVRPT no valid Tr. Re. Loc';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(506; "IN INVRPT No Valid Tr. Date"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Tr. Date';
+            Caption = 'IN INVRPT no valid Tr. Date';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(507; "IN INVRPT No Valid Ph. In. Qty"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Ph. In. Qty';
+            Caption = 'IN INVRPT no valid Ph. In. Qty';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(508; "IN INVRPT No Valid Tr. Qty"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN INVRPT No Valid Tr. Qty';
+            Caption = 'IN INVRPT no valid Tr. Qty';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(600; "IN ORDERS Date Not Valid"; Code[10])
@@ -310,13 +310,13 @@ table 5407704 "BET FN EDI Error Codes Setup"
         field(601; "IN ORDERS ID Receiver NotValid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN ORDERS ID Receiver NotValid';
+            Caption = 'IN ORDERS ID Receiver n. valid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }
         field(602; "IN ORDERS ID Sender Not Valid"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'IN ORDERS ID Sender Not Valid';
+            Caption = 'IN ORDERS ID Sender not valid';
             TableRelation = "BET FN EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }
         field(603; "IN ORDERS GLN Not Valid"; Code[10])
@@ -341,6 +341,6 @@ table 5407704 "BET FN EDI Error Codes Setup"
 
     trigger OnRename()
     begin
-        Error('Verboten.');
+        Error('Not allowed.');
     end;
 }

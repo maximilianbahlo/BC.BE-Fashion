@@ -18,7 +18,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         field(5079201; "BET FN Last Archived Version"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Last archieved version';
+            Caption = 'Last archived version';
             InitValue = true;
         }
         field(5079229; "BET FN Warehouse Receipt No"; Code[20])
@@ -103,12 +103,12 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         field(5079264; "BET FN Value Date Days"; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Valuta Days';
+            Caption = 'Value Date Days';
         }
         field(5079265; "BET FN Value Date Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Valuta Date';
+            Caption = 'Value Date';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {
@@ -384,7 +384,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         field(5407718; "BET FN Agency Country Rgn Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Agentur Länder-/Regionscode';
+            Caption = 'Agency Country Region Code';
         }
         field(5407720; "BET FN Factory Name"; Text[50])
         {

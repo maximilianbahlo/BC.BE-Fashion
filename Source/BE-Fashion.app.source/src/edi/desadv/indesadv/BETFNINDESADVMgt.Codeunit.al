@@ -285,7 +285,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         HasAtLeastOneError_L: Boolean;
         NoLinesFoundErr: Label 'No lines found';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
-        XForDeliveryReceiptNoAlreadyExistingErr: Label '%1 for Delivery Rcpt. No. %2 already existing. Document No.: %3.', Comment = '%1 %2 %3';
+        XForDeliveryReceiptNoAlreadyExistingErr: Label '%1 for Delivery Rcpt. No. %2 already exists. Document No.: %3.', Comment = '%1 %2 %3';
         CheckLinesLbl: Label 'Check Lines: ';
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
     begin
@@ -418,7 +418,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         InternalParticipantNo_L: Code[20];
         Parameter_L: Code[10];
         ErrorText_L: Text;
-        InvalidValueInFieldErr: Label 'Der Wert in Feld %1 ist nicht gültig.', Comment = '%1';
+        InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
         ExistingINORDRSPTxt: Label 'Existing IN ORDRSP Documents. Vendor No. %1, Vendor Order No. %2.', Comment = '%1 %2';
     begin
         // beterna BL 30.07.2018 ...
@@ -609,7 +609,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorInCheckingProcessMsg: Label 'IN DESADV Document %1 could not be processed, because there are error in checking process.', Comment = '%1';
+        ErrorInCheckingProcessMsg: Label 'IN DESADV Document %1 could not be processed, because errors occured in the checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
         WHSReceiptDocumentHasBeenCreatedErr: Label 'For IN DESADV Document %1 Whse. Receipt Document has been created.', Comment = '%1';
     begin
@@ -727,7 +727,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         TempPurchaseHeaderForRelease_LTT: Record "Purchase Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
-        PurchaseOrdersCannotBeCreatedErr: Label 'Purchase Orders can not be created by processing DESADVs.';
+        PurchaseOrdersCannotBeCreatedErr: Label 'Purchase Orders cannot be created by processing DESADVs.';
     begin
         //Prüfung ob EK-Bestellungen vorhanden sind und autmoatisch erstellt werden dürfen....
         EDIPartner_LT.Get(INDESADVHeader_PT."EDI Partner Code");

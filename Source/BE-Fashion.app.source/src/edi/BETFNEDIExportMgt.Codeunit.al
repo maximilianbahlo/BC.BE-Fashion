@@ -621,7 +621,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        NoExportEntryCreatedErr: Label 'No Export Entry created. \ %1', Comment = '%1';
+        NoExportEntryCreatedErr: Label 'No Export Entry created. \%1', Comment = '%1';
         ErrorText_L: Text;
     begin
         //Erstellt Entry für Export Handler ...

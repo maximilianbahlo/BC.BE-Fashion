@@ -214,8 +214,8 @@ page 5407766 "BET FN OUT SLSRPT Entries"
             action("Erstelle EK-Reklamationen für Kunderückgaben")
             {
                 ApplicationArea = All;
-                Caption = 'Erstelle EK-Reklamationen für Kunderückgaben';
-                Tooltip = 'Erstelle EK-Reklamationen für Kunderückgaben';
+                Caption = 'Create Purch. Return Orders for Customer Returns';
+                Tooltip = 'Create Purch. Return Orders for Customer Returns';
                 Image = CreateCreditMemo;
                 Promoted = true;
                 PromotedOnly = true;

@@ -203,7 +203,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         Window_L: Dialog;
         LinesAreAlreadyExistingErr: Label 'Lines are already existing.';
         CalculateInventoryLbl: Label 'Calculate Inventory';
-        PasteCompleteInventoryToTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 to a transfer order? \ Continue.', Comment = '%1';
+        PasteCompleteInventoryToTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 to a transfer order? \Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
         FinishedMsg: Label 'Finished.';
     begin
@@ -266,7 +266,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         NextLineNo_L: Integer;
         LinesExistErr: Label 'There are already lines existing.';
         CalculateInventoryLbl: Label 'Calculate Inventory';
-        PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \ Continue.', Comment = '%1';
+        PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
         FinishedMsg: Label 'Finished.';
         EnterMinOneFilterErr: Label 'Please, give minimum one Filter.';

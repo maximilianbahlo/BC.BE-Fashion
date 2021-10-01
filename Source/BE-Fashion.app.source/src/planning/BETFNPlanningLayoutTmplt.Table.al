@@ -83,7 +83,7 @@ table 5138639 "BET FN Planning Layout Tmplt"
         field(12041; "Plan Gross Sales Pr. Red. %"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Plan VK Abschrift %';
+            Caption = 'Plan Gross Sales Pr. Red. %';
             Description = 'Planwerte';
         }
         field(12050; "Plan Sales Am. Purchase"; Boolean)

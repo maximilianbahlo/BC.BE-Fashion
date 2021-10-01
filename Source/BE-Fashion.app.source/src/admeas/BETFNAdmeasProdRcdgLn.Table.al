@@ -196,7 +196,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(112; "Size 12"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Größe 12';
+            Caption = 'Size 12';
 
             trigger OnValidate()
             begin

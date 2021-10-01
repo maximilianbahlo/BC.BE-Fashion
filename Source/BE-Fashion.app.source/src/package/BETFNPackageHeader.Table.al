@@ -289,7 +289,7 @@ table 5079415 "BET FN Package Header"
         field(5407561; "Package was weighted"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Package was weighted';
+            Caption = 'Package was weighed';
             Description = 'FN WHS';
         }
         field(5407562; "Label Printed"; Boolean)
@@ -615,7 +615,7 @@ table 5079415 "BET FN Package Header"
         CalcWeight_L: Decimal;
         PackageWeight_L: Decimal;
         WeightDifference_L: Decimal;
-        WeightDifferenceErr: Label 'Das gewochene Gewicht (%2) weicht um %1 Prozent vom berechneten Gewicht (%3) ab. Die erlaubte Abweichung beträgt %4.', Comment = '%1, %2, %3, %4';
+        WeightDifferenceErr: Label 'The package weight (%2) differs from the calculated weight (%3) by %1 per cent. The maximum permitted deviation is %4.', Comment = '%1, %2, %3, %4';
     begin
         // Fashion FL 29.03.16...
         BEWarehouseSetup_LT.Get();

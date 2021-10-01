@@ -570,7 +570,7 @@ codeunit 5407541 "BET FN WS Mgt"
     procedure UpdateItemFieldsOnWebshopAssigned(Item_PT: Record Item; ChangedFieldName_P: Text[100])
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-        SetStatusForAllWebshopChannelsQst: Label 'Do you want to set the status %1 for all Webshop Channels? \ Continue.', Comment = '%1';
+        SetStatusForAllWebshopChannelsQst: Label 'Do you want to set the status %1 for all Webshop Channels? \Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
     begin
         case ChangedFieldName_P of

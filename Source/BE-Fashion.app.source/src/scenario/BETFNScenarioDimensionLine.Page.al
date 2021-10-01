@@ -36,7 +36,7 @@ page 5138656 "BET FN Scenario Dimension Line"
                 field(Active; Rec.Active)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Active.';
+                    Tooltip = 'Specifies the Active flag.';
 
                     trigger OnValidate()
                     begin
@@ -89,8 +89,8 @@ page 5138656 "BET FN Scenario Dimension Line"
             action(SelectAllLines)
             {
                 ApplicationArea = All;
-                Caption = 'Alles auswählen';
-                Tooltip = 'Alles auswählen';
+                Caption = 'Select all lines';
+                Tooltip = 'Select all lines';
                 Image = AllLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -105,7 +105,7 @@ page 5138656 "BET FN Scenario Dimension Line"
             {
                 ApplicationArea = All;
                 Caption = 'Select marked lines';
-                Tooltip = 'Melect marked lines';
+                Tooltip = 'Select marked lines';
                 Image = Allocations;
                 Promoted = true;
                 PromotedOnly = true;

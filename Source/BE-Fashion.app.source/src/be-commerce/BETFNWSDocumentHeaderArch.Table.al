@@ -146,7 +146,7 @@ table 5407562 "BET FN WS Document Header Arch"
         field(25; "Ignore Availability from"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ignore Availability durch';
+            Caption = 'Ignore Availability by';
         }
         field(101; "Customer No."; Code[20])
         {
@@ -174,13 +174,13 @@ table 5407562 "BET FN WS Document Header Arch"
         field(201; "Bill to Customer No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Bill to Customer No.';
+            Caption = 'Bill-to Customer No.';
             TableRelation = Customer;
         }
         field(202; "Bill to Contact No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Bill to Contact No.';
+            Caption = 'Bill-to Contact No.';
             TableRelation = Contact."No.";
         }
         field(203; "Bill Country/Region Code"; Code[10])
@@ -220,7 +220,7 @@ table 5407562 "BET FN WS Document Header Arch"
         field(404; "Sub Total"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Zwischensumme';
+            Caption = 'Subtotal';
         }
         field(405; "VAT Amount"; Decimal)
         {
@@ -332,7 +332,7 @@ table 5407562 "BET FN WS Document Header Arch"
         field(425; "registered Customer"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'registrierter Kunde';
+            Caption = 'Registered Customer';
         }
         field(426; "Lines Total to pay"; Decimal)
         {

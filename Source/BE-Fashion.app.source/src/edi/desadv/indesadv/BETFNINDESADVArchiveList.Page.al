@@ -199,8 +199,8 @@ page 5079433 "BET FN IN DESADV Archive List"
             action("Öffne Geb. Wareneingänge")
             {
                 ApplicationArea = All;
-                Caption = 'Öffne Geb. Wareneingänge';
-                Tooltip = 'Öffne Geb. Wareneingänge';
+                Caption = 'Open posted Whse. Receipts';
+                Tooltip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedOnly = true;

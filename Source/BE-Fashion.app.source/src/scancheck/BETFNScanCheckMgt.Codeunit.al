@@ -591,9 +591,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         VarCode_L: Code[10];
         ItemNo_L: Code[20];
         TableID_L: Integer;
-        NoLineFoundErr: Label 'Keine Zeile für Artikel "%1" (Farbe: "%2", Größe: "%3 - %4") gefunden.', Comment = '%1 %2 %3 %4';
+        NoLineFoundErr: Label 'No line found for item "%1" (colour: "%2", size: "%3 - %4").', Comment = '%1 %2 %3 %4';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
-        UnkownBarcodeErr: Label 'Unbekannter Barcode "%1"', Comment = '%1';
+        UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
     begin
         ScanCheckHeader_PT.TestField("Scan Finished", false);
 
@@ -749,7 +749,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure FinishScanCheck(var ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ShowDialog_P: Boolean)
     var
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
-        ScanAlreadyFinishedErr: Label 'Scan wurde bereits abgeschlossen.';
+        ScanAlreadyFinishedErr: Label 'Scan is finished already.';
     begin
         //Abschluss der Scans und Prüfen, ob Genehmigung notwendig
         if ScanCheckHeader_PT."Scan Finished" then begin
@@ -948,7 +948,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";
         LineNo_L: Integer;
-        ProcessLineTxt: Label 'Verarbeite Zeilen';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type");
         ScanCheckSourceTable_LT.TestField("Correction Journal Template");
@@ -1032,7 +1032,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         QtyToAssign_L: Decimal;
         LineNo_L: Integer;
         NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
-        ProcessLineTxt: Label 'Verarbeite Zeilen';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
@@ -1143,7 +1143,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         QtyToAssign_L: Decimal;
         LineNo_L: Integer;
         BarcodeNotFoundErr: Label 'No Barcode found in line %1', Comment = '%1';
-        ProcessLineTxt: Label 'Verarbeite Zeilen';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         PhysInvtRecordingHeader_LT.Get(ScanCheckHeader_PT."Source No.", ScanCheckHeader_PT."Source Subtype");
         ScanCheckLine_LT.Reset();
@@ -1282,7 +1282,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure ExistsScanDocumentPostAbout(DocumentNo_P: Code[20]; ShowError_P: Boolean): Boolean
     var
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
-        DocExistingErr: Label 'Es existiert ein Scan Beleg. Bitte über diese den Beleg buchen.';
+        DocExistingErr: Label 'There is a scan document. Please use it for the posting.';
     begin
         //wenn Zeile existieren, dann sollte über Scannbeleg gebucht werden
         ScanCheckHeader_LT.Reset();

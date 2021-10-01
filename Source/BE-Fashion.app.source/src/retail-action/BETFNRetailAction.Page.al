@@ -407,8 +407,8 @@ page 5079257 "BET FN Retail Action"
                 action("&Freigeben")
                 {
                     ApplicationArea = All;
-                    Caption = '&Freigeben';
-                    Tooltip = '&Freigeben';
+                    Caption = '&Release';
+                    Tooltip = '&Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -423,8 +423,8 @@ page 5079257 "BET FN Retail Action"
                 action("Status &zurücksetzen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Status &zurücksetzen';
-                    Tooltip = 'Status &zurücksetzen';
+                    Caption = 'Reset &Status';
+                    Tooltip = 'Reset &Status';
                     Image = ResetStatus;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -439,8 +439,8 @@ page 5079257 "BET FN Retail Action"
                 action("Abschließen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Abschließen';
-                    Tooltip = 'Abschließen';
+                    Caption = 'Close';
+                    Tooltip = 'Close';
                     Image = Close;
                     Promoted = true;
                     PromotedCategory = Process;

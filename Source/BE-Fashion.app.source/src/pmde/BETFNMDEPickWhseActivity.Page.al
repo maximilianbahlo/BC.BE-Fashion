@@ -240,8 +240,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             action("Paket schließen")
             {
                 ApplicationArea = All;
-                Caption = 'Paket schließen';
-                Tooltip = 'Paket schließen';
+                Caption = 'Close package';
+                Tooltip = 'Close package';
                 Image = Close;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -269,8 +269,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             action(Fehlmenge)
             {
                 ApplicationArea = All;
-                Caption = 'Fehlmenge';
-                Tooltip = 'Fehlmenge';
+                Caption = 'Shortfall';
+                Tooltip = 'Shortfall';
                 Promoted = true;
                 PromotedCategory = Process;
                 Image = UntrackedQuantity;
@@ -325,8 +325,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         DeactivateScan_G: Boolean;
         FromExternal_G: Boolean;
         ValueNotValidMsg: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        MoreThanOneWhseDocMsg: Label 'Pickung Document %1 included more than one Whse. Documents.\Please, start the process with multi picking.', Comment = '%1';
-        PackageCannotBeUsedMsg: Label 'Package assigned to Picking No. %1. This Package cannot be use for current picking.', Comment = '%1';
+        MoreThanOneWhseDocMsg: Label 'Pickung Document %1 contains more than one Whse. Document.\Please start the process with multi picking.', Comment = '%1';
+        PackageCannotBeUsedMsg: Label 'Package assigned to Picking No. %1. This Package cannot be used for current picking.', Comment = '%1';
         PackageNumberExistsMsg: Label 'Package Number exists.';
         PackageNumberExistsAsArchiveMsg: Label 'Package Number exists as archive.';
         LastLine_G: Text;
@@ -764,7 +764,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure CheckAndUpdateClosePage()
     var
-        Text001_L: Label 'Kommissionierung wirklich abschließen, es existieren noch Kommissionierzeilen.';
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
         Selection_L: Integer;

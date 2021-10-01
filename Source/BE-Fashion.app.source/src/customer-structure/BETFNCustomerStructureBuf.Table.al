@@ -178,7 +178,7 @@ table 5407529 "BET FN Customer Structure Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            OptionCaption = 'Warenempfänger,Kunde,Rechnungsempfänger';
+            OptionCaption = 'Consignee,Sell-to Customer,Bill-to Customer';
             OptionMembers = Consignee,"Sell-to Customer","Bill to Customer";
         }
         field(54; "VAT Registration No."; Text[20])

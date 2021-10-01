@@ -193,8 +193,8 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
         SendAsMail_G: Boolean;
         FromLocation_G: Code[20];
         UnitPrice_G: Decimal;
-        ContinueLbl: Label 'Fortsetzung...';
-        Text003Lbl: Label 'Umschichtung Absortierliste';
+        ContinueLbl: Label 'Continued...';
+        Text003Lbl: Label 'Inventory Restacking Sorting List';
 
     procedure SendAsMail(FromLocation_PT: Code[20]; ToLocation: Code[20])
     // var

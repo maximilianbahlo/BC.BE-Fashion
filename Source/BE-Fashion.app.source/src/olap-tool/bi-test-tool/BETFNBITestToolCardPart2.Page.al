@@ -14,13 +14,13 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
         {
             group(Bestand)
             {
-                Caption = 'Bestand';
+                Caption = 'Inventory';
                 fixed(Control5079201)
                 {
                     ShowCaption = false;
                     group(Menge)
                     {
-                        Caption = 'Menge';
+                        Caption = 'Quantity';
                         field("NAV Inventory Quantity"; Rec."NAV Inventory Quantity")
                         {
                             ApplicationArea = All;
@@ -38,7 +38,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group("Wert EP")
                     {
-                        Caption = 'Wert EP';
+                        Caption = 'Cost Amount';
                         field("NAV Inventory Cost Amount"; Rec."NAV Inventory Cost Amount")
                         {
                             ApplicationArea = All;
@@ -56,7 +56,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group("Wert VK")
                     {
-                        Caption = 'Wert VK';
+                        Caption = 'Gross Amount';
                         field("NAV Inventory Gross Amount"; Rec."NAV Inventory Gross Amount")
                         {
                             ApplicationArea = All;
@@ -74,7 +74,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group(Spanne)
                     {
-                        Caption = 'Spanne';
+                        Caption = 'Margin';
                         field("NAV Inventory Margin Sale"; Rec."NAV Inventory Margin Sale")
                         {
                             ApplicationArea = All;
@@ -100,7 +100,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     ShowCaption = false;
                     group(Control5079237)
                     {
-                        Caption = 'Menge';
+                        Caption = 'Quantity';
                         field("NAV Order Quantity"; Rec."NAV Order Quantity")
                         {
                             ApplicationArea = All;
@@ -118,7 +118,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group(Control5079240)
                     {
-                        Caption = 'Wert EP';
+                        Caption = 'Cost Amount';
                         field("NAV Order Cost Amount"; Rec."NAV Order Cost Amount")
                         {
                             ApplicationArea = All;
@@ -136,7 +136,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group(Control5079241)
                     {
-                        Caption = 'Wert VK';
+                        Caption = 'Gross Amount';
                         field("NAV Order Gross Amount"; Rec."NAV Order Gross Amount")
                         {
                             ApplicationArea = All;
@@ -154,7 +154,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group(Control5079242)
                     {
-                        Caption = 'Spanne';
+                        Caption = 'Margin';
                         field("NAV Order Margin Sale"; Rec."NAV Order Margin Sale")
                         {
                             ApplicationArea = All;
@@ -174,13 +174,13 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
             }
             group(Kennzahlen)
             {
-                Caption = 'Kennzahlen';
+                Caption = 'Key Figures';
                 fixed(Control5079206)
                 {
                     ShowCaption = false;
                     group("Summe Rabatt und Abschriften")
                     {
-                        Caption = 'Summe Rabatt und Abschriften';
+                        Caption = 'Sum Discount and Deductions';
                         field("NAV Disc Amt Gross Incl Deduce"; Rec."NAV Disc Amt Gross Incl Deduce")
                         {
                             ApplicationArea = All;
@@ -198,7 +198,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group("Abschriften % zu Verkauf Wert VK")
                     {
-                        Caption = 'Abschriften % zu Verkauf Wert VK';
+                        Caption = 'Deduction % for Sales Amount';
                         field("NAV Deducer Amt Expected Rate"; Rec."NAV Deducer Amt Expected Rate")
                         {
                             ApplicationArea = All;
@@ -216,7 +216,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group("Rabatt % zu Verkauf Wert VK")
                     {
-                        Caption = 'Rabatt % zu Verkauf Wert VK';
+                        Caption = 'Discount % for Sales Amount';
                         field("NAV Disc Amt Gross Rate"; Rec."NAV Disc Amt Gross Rate")
                         {
                             ApplicationArea = All;
@@ -236,7 +236,7 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                     }
                     group(Rohertrag)
                     {
-                        Caption = 'Rohertrag';
+                        Caption = 'Gross Profit';
                         field("NAV Sale Gross Profit"; Rec."NAV Sale Gross Profit")
                         {
                             ApplicationArea = All;

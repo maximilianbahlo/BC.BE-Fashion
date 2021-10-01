@@ -74,8 +74,8 @@ page 5407720 "BET FN MDE SKU Information"
             field(SizeRun; ItemVariant_GT."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Caption = 'Größengang';
-                ToolTip = 'Specifies the size run from the Item.';
+                Caption = 'Size Run';
+                ToolTip = 'Specifies the size run of the Item.';
             }
             field("ItemVariant_GT.Size"; ItemVariant_GT."BET FN Size")
             {
@@ -93,7 +93,7 @@ page 5407720 "BET FN MDE SKU Information"
             {
                 ApplicationArea = All;
                 Caption = 'Inventory';
-                ToolTip = 'Specifies the inventory of SKU';
+                ToolTip = 'Specifies the inventory of the SKU.';
             }
         }
     }

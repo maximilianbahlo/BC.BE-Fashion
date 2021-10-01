@@ -18,7 +18,7 @@ table 5407705 "BET FN EDI Error Codes Assgd"
         field(2; "Source No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Herkunftsnr.';
+            Caption = 'Source No.';
         }
         field(3; "Source Line No."; Integer)
         {
@@ -33,12 +33,12 @@ table 5407705 "BET FN EDI Error Codes Assgd"
         field(5; "Error Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Line No.';
+            Caption = 'Error Code';
         }
         field(6; "Error Description"; Text[250])
         {
             DataClassification = CustomerContent;
-            Caption = 'Fehlerbeschreibung';
+            Caption = 'Error Description';
             Editable = false;
         }
         field(8; "Field Caption"; Text[250])

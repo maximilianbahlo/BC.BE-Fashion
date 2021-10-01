@@ -24,7 +24,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         RegisterFreightDocumentMgt_LC: Codeunit "BET FN Register Frt Doc Mgt";
         RegisterDocumentQst: Label 'Do you want do register the Document?\Continue?';
         CancelledByUserErr: Label 'Canceled by User.';
-        FreightDocumentRegisteredMsg: Label 'Freight Document was registered. Registered Number is\\ %1', Comment = '%1';
+        FreightDocumentRegisteredMsg: Label 'Freight Document was registered. Registered Number is\\%1', Comment = '%1';
     begin
         FreightDocumentHeader_PT.TestField(Status, FreightDocumentHeader_PT.Status::Released);
 
@@ -125,7 +125,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
     local procedure AnswerPostUnPostedDocuments(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
-        BookUnpostedDocumentsQst: Label 'There are exists unposted Documents (Package/Whse.Shipments).\Should they be booked after registration?';
+        BookUnpostedDocumentsQst: Label 'There are unposted Documents (Package/Whse.Shipments).\Should they be posted after registration?';
     begin
         //Sollen nach der Registrierung des Beleges die Pakete/WA's gebucht werden?
         FreightDocumentHeader_PT."Logistic Document are to post" := Confirm(BookUnpostedDocumentsQst, true);
@@ -135,7 +135,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     procedure PrintDocument(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch")
     var
         FreightDocumentList_LR: Report "BET FN Freight Document List";
-        InvalidFunctionCallErr: Label 'Aufruf der Funktion nicht korrekt. \Es wurden keine Filter gesetzt.';
+        InvalidFunctionCallErr: Label 'Procedure called incorrectly. \There are no filters set.';
     begin
         Clear(FreightDocumentList_LR);
         if FreightDocumentHeaderArchive_PT.GetFilters() = '' then
@@ -229,7 +229,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        WrongFunctionCallErr: Label '[intern] falscher Aufruf der Funktion.';
+        WrongFunctionCallErr: Label '[intern] Incorrect function call.';
     begin
         //FreightDocumentLineArchive_PT gefilter auf WA wenn typ Paket, dann N Datensätze, bei Whse Shipment kommt ein DS rein
         if FreightDocumentLineArchive_PT.GetFilters() = '' then

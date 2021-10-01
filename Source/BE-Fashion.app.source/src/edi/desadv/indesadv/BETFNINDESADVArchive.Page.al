@@ -187,7 +187,7 @@ page 5079431 "BET FN IN DESADV Archive"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Information';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
@@ -233,8 +233,8 @@ page 5079431 "BET FN IN DESADV Archive"
             action("Öffne Geb. Wareneingänge")
             {
                 ApplicationArea = All;
-                Caption = 'Öffne Geb. Wareneingänge';
-                Tooltip = 'Öffne Geb. Wareneingänge';
+                Caption = 'Open posted Whse. Receipts';
+                Tooltip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedOnly = true;

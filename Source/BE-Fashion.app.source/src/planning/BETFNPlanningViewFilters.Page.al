@@ -269,7 +269,7 @@ page 5138650 "BET FN Planning View Filters"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the QuickAccessArray_G[7].';
-                    Caption = 'Schnellzugriff Datum';
+                    Caption = 'Quick access date';
                     Enabled = Control_DateFilterEnable_G;
 
                     trigger OnValidate()
@@ -342,8 +342,8 @@ page 5138650 "BET FN Planning View Filters"
     var
         DocNo_L: Code[10];
         Vert_L: Integer;
-        EvaluatePlanningDocumentNoErr: Label 'Error during Evaluate "Planning Document No.".';
-        EvaluatePlanningDocumentLevelErr: Label 'Error while evaluate "Planning Document Level vert.".';
+        EvaluatePlanningDocumentNoErr: Label 'Error while evaluating "Planning Document No.".';
+        EvaluatePlanningDocumentLevelErr: Label 'Error while evaluating "Planning Document Level vert.".';
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then

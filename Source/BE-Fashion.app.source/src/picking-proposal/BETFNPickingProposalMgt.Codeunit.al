@@ -220,7 +220,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PrepaymentAmountLCY_L: Decimal;
         InsertLine_L: Boolean;
         ProcessLine_L: Boolean;
-        LineAlreadyExistsErr: Label 'Line already existing';
+        LineAlreadyExistsErr: Label 'Line already exists';
     begin
         // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
         if SalesLine_PT.FindSet() then
@@ -456,7 +456,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         UpdateIterations_L: Integer;
         CreatingWhseShipmentsLbl: Label 'Creating Whse. Shipments';
         OrderItemLocationLbl: Label 'Order %1, Item %2, Location %3', Comment = '%1 %2 %3';
-        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        StatusMustBePresetErr: Label 'Status must be "Preselection created" or "Allocated".';
         WindowText_L: Text[80];
     begin
         if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
@@ -885,7 +885,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         ExistsSourceNoInPickingProp_L: Boolean;
         CancelledErr: Label 'Cancelled.';
         OrderNoIsEmptyErr: Label 'Order no. is empty.';
-        CalculateValuesLbl: Label 'Calculate Values...';
+        CalculateValuesLbl: Label 'Calculating Values...';
         FilterIsEmptyErr: Label 'Filter %1 is empty.', Comment = '%1';
     begin
         PickingProposalHeader_PT.TestField("No.");
@@ -1046,7 +1046,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Customer_LT: Record Customer;
         DecimalBuffer_L: Decimal;
         PrepaymentAmountLCY_L: Decimal;
-        LineAlreadyExistingErr: Label 'Line already existing';
+        LineAlreadyExistingErr: Label 'Line already exists';
     begin
         PickingProposalPreselDet_LT.Reset();
         PickingProposalPreselDet_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Type", "Source Subtype");
@@ -1143,9 +1143,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Count_L: Integer;
         SalesOrderLbl: Label 'Sales Order  ';
         HorizontalRuleTxt: Label '------------------------';
-        ConsolidationByOrderLbl: Label 'Verdichtung nach Auftrag @1@@@@@@@@@@@@@@@@';
-        ConsolidationByCustomerLbl: Label 'Verdichtung nach Debitor @1@@@@@@@@@@@@@@@@';
-        SortDeliveryValueLbl: Label 'Sortierung Lieferwert @1@@@@@@@@@@@@@@@@';
+        ConsolidationByOrderLbl: Label 'Consolidation by Sales Order @1@@@@@@@@@@@@@@@@';
+        ConsolidationByCustomerLbl: Label 'Consolidation by Customer @1@@@@@@@@@@@@@@@@';
+        SortDeliveryValueLbl: Label 'Sorting delivery value @1@@@@@@@@@@@@@@@@';
     begin
         //Aggregation für Zeilenart Auftrag/Lief.An Code
         PickingProposalPreselDet_LT.Reset();
@@ -1362,7 +1362,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Dialog_L: Dialog;
         Index_L: Integer;
         SalesOrderLbl: Label 'Sales Order  ';
-        PackingByOrderLbl: Label 'Verdichtung nach Auftrag @1@@@@@@@@@@@@@@@@';
+        PackingByOrderLbl: Label 'Consolidation by Sales Order @1@@@@@@@@@@@@@@@@';
     begin
         //Aggregation für Zeilenart Auftrag
         Dialog_L.Open(PackingByOrderLbl);
@@ -1448,7 +1448,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Index_L: Integer;
         Count_L: Integer;
         StartAllocationForLinesQst: Label 'Would you like to start the allocation for %1 lines?', Comment = '%1';
-        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        StatusMustBePresetErr: Label 'Status must be "Preselection created" or "Allocated".';
         AllocationLbl: Label 'Allocation @1@@@@@@@@@@@@@@@@@';
     begin
         if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
@@ -1542,7 +1542,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Index_L: Integer;
         Count_L: Integer;
         DeleteAllocationQst: Label 'Would you like to delete the allocation for %1 lines?', Comment = '%1';
-        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        StatusMustBePresetErr: Label 'Status must be "Preselection created" or "Allocated".';
         ResetAllocationLbl: Label 'Reset allocation @1@@@@@@@@@@@@@@@@@@@@';
     begin
         if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
@@ -1646,7 +1646,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         StartAllocation_L: Boolean;
         AllocablePercent_L: Decimal;
         CreateWhseShipmentsForLinesQst: Label 'Would you like to create the whs. shipments for %1 lines?', Comment = '%1';
-        CreateWhseShipmentsWithPartialQst: Label 'Wollen Sie den WA für Auftrag %1 erstellen obwohl nur Teilmengen zuteilbar sind u. Versandanweisung Komplettlieferung ist?', Comment = '%1';
+        CreateWhseShipmentsWithPartialQst: Label 'Do you want to create the whs. shipment for order %1 even though not all quantities are allocable and the shipping advice calls for complete shipments?', Comment = '%1';
     begin
         PickingProposalPreselection_PT.SetRange("Whs. Shipment created", false);
         PickingProposalPreselection_PT.SetRange(Allocated, true);
@@ -1757,7 +1757,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         SalesLine_LT: Record "Sales Line";
         SalesLines_LF: Page "Sales Lines";
-        WrongLineTypeErr: Label 'Wrong Line Type.';
+        WrongLineTypeErr: Label 'Wrong line type.';
     begin
         PickingProposalPreselection_PT.FindFirst();
         SalesLine_LT.Reset();
@@ -1779,7 +1779,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
         PickingProposalLines_LF: Page "BET FN Picking Proposal Lines";
-        WrongLineTypeErr: Label 'Wrong Line Type.';
+        WrongLineTypeErr: Label 'Wrong line type.';
     begin
         PickingProposalPreselection_PT.FindFirst();
 
@@ -1813,7 +1813,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
         PickingProposalPreselDet_LF: Page "BET FN Pickg Prpsl Presel Dtl";
-        WrongLineTypeErr: Label 'Wrong Line Type.';
+        WrongLineTypeErr: Label 'Wrong line type.';
     begin
         PickingProposalPreselection_PT.FindFirst();
 
@@ -1851,8 +1851,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         WarehouseShipment_LF: Page "Warehouse Shipment";
         NextLineNo_L: Integer;
-        StartedFromOrderTxt: Label 'Direkt von Auftrag %1 gestartet.', Comment = '%1';
-        NoWHSShipmentCreatedErr: Label 'No Whs. Shipment created.';
+        StartedFromOrderTxt: Label 'Started directly from sales order %1.', Comment = '%1';
+        NoWHSShipmentCreatedErr: Label 'No whs. shipment created.';
     begin
         //von Auftragsmaske aufrufen
         if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
@@ -2069,7 +2069,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalItemPresel_LT: Record "BET FN Pickg Prpsl Item Presel";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
-        TakeWhseReceiptInPickingProposalInputQst: Label 'Do you want to take %1 whse. receipt in the picking proposal input?', Comment = '%1';
+        TakeWhseReceiptInPickingProposalInputQst: Label 'Do you want to insert the posted whse. receipt %1 into the picking proposal?', Comment = '%1';
         TransferPostedWhseReceiptLbl: Label 'Transfer posted whs. receipt';
     begin
         if Page.RunModal(0, PostedWhseReceiptHeader_LT) = Action::LookupOK then begin
@@ -2130,7 +2130,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
     var
-        CreatePickingListForSalesOrderQst: Label 'Would you like to create a picking list for sales order %1?', Comment = '%1';
+        CreatePickingListForSalesOrderQst: Label 'Do you want to create a picking list for sales order %1?', Comment = '%1';
     begin
         // Fashion [be-commerce]...
         if AskConfirm_P then

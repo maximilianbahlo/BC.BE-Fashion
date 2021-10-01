@@ -30,7 +30,7 @@ page 5138660 "BET FN Dependency Matrix Tmplt"
             }
             group(Eingaben)
             {
-                Caption = 'Eingaben';
+                Caption = 'Input';
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
@@ -81,7 +81,7 @@ page 5138660 "BET FN Dependency Matrix Tmplt"
             }
             group("Preisänderungen")
             {
-                Caption = 'Preisänderungen';
+                Caption = 'Price Changes';
                 field("CiP Sales Value incl. CiP"; Rec."CiP Sales Value incl. CiP")
                 {
                     ApplicationArea = All;

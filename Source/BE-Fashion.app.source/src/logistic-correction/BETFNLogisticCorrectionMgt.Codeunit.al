@@ -14,7 +14,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         EAN_LT: Record "BET FN EAN";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         NextLineNo_L: Integer;
-        CancellationNotPossibleErr: Label 'Cancelation not possible.';
+        CancellationNotPossibleErr: Label 'Cancellation not possible.';
     begin
         EAN_LT.Get(Barcode_P);
 
@@ -111,7 +111,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         Window_L: Dialog;
         LinesAlreadyExistErr: Label 'There are already lines existing.';
         CalculateInventoryTxt: Label 'Calculate Inventory';
-        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? \ Continue.', Comment = '%1';
+        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Cancelled by User.';
         FinishedTxt: Label 'Finished.';
     begin

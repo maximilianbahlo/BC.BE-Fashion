@@ -179,7 +179,7 @@ page 5407678 "BET FN MDE Free Put Away"
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
         ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        EnterADecimalErr: Label 'Put a decimal number.';
+        EnterADecimalErr: Label 'Enter a decimal number.';
         ChooseLocationErr: Label 'Select Location.';
         ActivateCancelLbl: Label 'Cancel';
 

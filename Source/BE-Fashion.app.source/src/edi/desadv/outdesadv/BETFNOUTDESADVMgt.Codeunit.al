@@ -207,9 +207,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
-        PostedSalesShipmentLinesWithoutEanExistErr: Label 'Es existieren geb. Verkaufslieferzeilen, die keine EAN enthalten.';
-        NoPackageDataErr: Label 'Für den geb. Warenausgang %1 existieren keine Paketinformationen. Laut EDI Partner %2 müssen aber Paketinformationen gesendet werden.', Comment = '%1 %2';
-        SalesShipmentsForMultipleCustomersExistErr: Label 'In den geb. Warenausgang %1 existieren VK-Aufträge an unterschiedliche Debitoren.', Comment = '%1';
+        PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
+        NoPackageDataErr: Label 'There is no package information for posted whse. shipment %1. According to EDI Partner %2, package information is required.', Comment = '%1 %2';
+        SalesShipmentsForMultipleCustomersExistErr: Label 'Posted whse. shipment %1 contains sales orders for different customers.', Comment = '%1';
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -308,7 +308,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
-        PostedSalesLinesWithoutEanExistErr: Label 'Es existieren geb. Verkaufslieferzeilen, die keine EAN enthalten.';
+        PostedSalesLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -385,7 +385,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
-        PostedSalesShipmentLinesWithoutEanExistErr: Label 'Es existieren geb. Verkaufslieferzeilen, die keine EAN enthalten.';
+        PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");

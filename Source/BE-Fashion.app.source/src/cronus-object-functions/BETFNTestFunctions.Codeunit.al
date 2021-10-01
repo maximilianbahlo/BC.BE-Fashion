@@ -31,7 +31,7 @@ codeunit 5407683 "BET FN Test Functions"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         MinQuantity_L: Decimal;
         MaxQuantity_L: Decimal;
-        SetMinMaxValuesForBinContentsQst: Label 'Für die Auswahl an Lagerplatzinhalten Min/Max Bestände festlegen. Fortfahren?';
+        SetMinMaxValuesForBinContentsQst: Label 'Set min/max values for the selected Bin Contents. Continue?';
     begin
         // BEDAV FL 18.03.16...
         CheckTestDatabase();
@@ -83,16 +83,16 @@ codeunit 5407683 "BET FN Test Functions"
         MaxNoOfPostingEntriesPerItemVariant_LT: Record "Integer";
         MaxQtyPerPosting_LT: Record "Integer";
         FilterPageBuilder_L: FilterPageBuilder;
-        EntryTypeLbl: Label 'Erfassung - Postenart';
-        ItemFilterLbl: Label 'Erfassung - Artikelfilter';
-        MaxNumberOfItemVariantsLbl: Label 'Erfassung - Max. Anzahl Artikelvarianten';
-        MaxNumberOfEntriesPerItemVariantLbl: Label 'Erfassung - Max. Anzahl Posten pro Artikelvariante';
-        LocationFilterLbl: Label 'Erfassung - Lagerortfilter';
-        MaxQuantityPerPostLbl: Label 'Erfassung - Max. Bestandsmenge je Buchung';
-        LocationMustExistErr: Label 'Es muss ein Lagerort ausgewählt werden.';
-        MaxNumberOfItemVariantsErr: Label 'Es muss eine max. Anzahl Artikelvarianten ausgewählt werden.';
-        MaxNumberOfEntriesPerItemVariantErr: Label 'Es muss eine max. Anzahl Posten pro Artikelvariante ausgewählt werden.';
-        MaxNumberOfItemsErr: Label 'Es muss eine max. Menge pro Artikelbuchung ausgewählt werden.';
+        EntryTypeLbl: Label 'Recording - Entry Type';
+        ItemFilterLbl: Label 'Recording - Item filter';
+        MaxNumberOfItemVariantsLbl: Label 'Recording - Max. number of Item Variants';
+        MaxNumberOfEntriesPerItemVariantLbl: Label 'Recording - Max. number of Entries per Item Variant';
+        LocationFilterLbl: Label 'Recording - Location filter';
+        MaxQuantityPerPostLbl: Label 'Recording - Max. quantity per posting';
+        LocationMustExistErr: Label 'You must select a location.';
+        MaxNumberOfItemVariantsErr: Label 'You must enter the max. number of Item Variants.';
+        MaxNumberOfEntriesPerItemVariantErr: Label 'You must enter the max. number of Entries per Item Variant.';
+        MaxNumberOfItemsErr: Label 'You must enter the max. quantity per Item posting.';
     begin
         FilterPageBuilder_L.AddTable(EntryTypeLbl, Database::"Item Journal Line");
         FilterPageBuilder_L.ADdField(EntryTypeLbl, ItemJournalLine_LT."Entry Type");
@@ -152,7 +152,7 @@ codeunit 5407683 "BET FN Test Functions"
         a: Integer;
         "Const": Text;
         CountItem_L: Integer;
-        ProcessFinishedMsg: Label 'Verarbeitung abgeschlossen.';
+        ProcessFinishedMsg: Label 'Processing completed.';
         FormatTxt: Label '''<-%1T>''', Comment = '%1';
     begin
         CheckTestDatabase();

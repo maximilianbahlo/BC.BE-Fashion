@@ -10,13 +10,13 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
         Selection_L: Integer;
-        DeleteLinesQst: Label 'There are exists lines.\Continue and Delete Lines?';
+        DeleteLinesQst: Label 'There are existing lines.\Continue and Delete Lines?';
         CancelledByUserErr: Label 'Canceled by User.';
-        ChooseOptionTxt: Label 'Choos an Option.';
+        ChooseOptionTxt: Label 'Choose an option.';
         NoOptionChosenErr: Label 'You have not chosen an option.';
         SourceDocumentsTxt: Label 'Package,Posted Package,Warhouse Shipment,Posted Whse. Shipment';
-        SourceDocumentsAddedTxt: Label 'Source Documents was added.';
-        UndefinedOptionErr: Label 'Undefinierte Option.';
+        SourceDocumentsAddedTxt: Label 'Source Documents were added.';
+        UndefinedOptionErr: Label 'Undefined option.';
     begin
         //Alle Dokumente
         FreightDocumentHeader_PT.TestField("Printed by user", '');
@@ -59,7 +59,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PackageHeader_LT: Record "BET FN Package Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
-        PackagesAddedTxt: Label 'Packages are added.';
+        PackagesAddedTxt: Label 'Adding Packages.';
     begin
         //Pakete
         PackageHeader_LT.Reset();
@@ -85,8 +85,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     local procedure GetPackageDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; PackageHeader_PT: Record "BET FN Package Header"; SingleCall_P: Boolean; var NextLineNo_P: Integer)
     var
-        ShipmentDateFromPackageNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Package are not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
-        DocumentNotAddedErr: Label 'Beleg wurde nicht hinzugefügt.\ Dieser existiert bereits in eine Ladeliste.';
+        ShipmentDateFromPackageNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Package is not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
+        DocumentNotAddedErr: Label 'Document was not added.\It already exists in a packing list.';
     begin
         //Paket
         PackageHeader_PT.TestField("No.");
@@ -130,7 +130,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
-        PostedPackagesAddedTxt: Label 'Posted Packages are added.';
+        PostedPackagesAddedTxt: Label 'Adding Posted Packages.';
     begin
         //geb. Pakete
         PackageHeaderArchive_LT.Reset();
@@ -156,8 +156,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     local procedure GetPostedPackageDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; SingleCall_P: Boolean; var NextLineNo_P: Integer)
     var
-        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Posted Package are not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
-        DocumentNotAddedErr: Label 'Beleg wurde nicht hinzugefügt.\Er existiert bereits in eine Ladeliste.';
+        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Posted Package is not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
+        DocumentNotAddedErr: Label 'Document was not added.\It already exists in a packing list.';
     begin
         //geb. Paket
         PackageHeaderArchive_PT.TestField("No.");
@@ -200,7 +200,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
-        WHSShipmentsAddedTxt: Label 'Warehouse Shipments are added.';
+        WHSShipmentsAddedTxt: Label 'Adding Warehouse Shipments.';
     begin
         //Warenausgänge
         WarehouseShipmentHeader_LT.Reset();
@@ -227,8 +227,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     local procedure GetWarehouseShipmentDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; SingleCall_P: Boolean; var NextLineNo_P: Integer)
     var
-        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Whse. Shipment are not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
-        DocumentNotAddedErr: Label 'Beleg wurde nicht hinzugefügt.\Er existiert bereits in eine Ladeliste.';
+        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Whse. Shipment is not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
+        DocumentNotAddedErr: Label 'Document was not added.\It already exists in a packing list.';
     begin
         //Warenausgang
         WarehouseShipmentHeader_PT.TestField("No.");
@@ -271,7 +271,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
-        PostedWHSShipmentsAddedTxt: Label 'Posted Warehouse Shipments are added.';
+        PostedWHSShipmentsAddedTxt: Label 'Adding Posted Warehouse Shipments.';
     begin
         //geb. Warenausgang
         PostedWhseShipmentHeader_LT.Reset();
@@ -297,8 +297,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     local procedure GetPostedWhseShipmentDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; SingleCall_P: Boolean; var NextLineNo_P: Integer)
     var
-        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from posted Whse. Shipment are not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
-        DocumentNotAddedErr: Label 'Beleg wurde nicht hinzugefügt.\Er existiert bereits in eine Ladeliste.';
+        ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from posted Whse. Shipment is not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
+        DocumentNotAddedErr: Label 'Document was not added.\It already exists in a packing list.';
     begin
         //geb. Warenausgänge
         PostedWhseShipmentHeader_PT.TestField("No.");
@@ -340,8 +340,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     procedure ReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
         ReleaseDocumentQst: Label 'Do you want to release the Documentt %1?\Continue?', Comment = '%1';
-        CancelledByUserErr: Label 'Canceld by User.';
-        NothingToReleaseErr: Label 'Es gibt nichts freizugeben.';
+        CancelledByUserErr: Label 'Canceled by User.';
+        NothingToReleaseErr: Label 'There is nothing to release.';
     begin
         if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Released then begin
             exit;
@@ -367,8 +367,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     procedure UnReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
-        UnreleaseDocumentQst: Label 'Do you want to unrelease the Document %1?\Continue?', Comment = '%1';
-        CancelledByUserErr: Label 'Cancelled by User.';
+        UnreleaseDocumentQst: Label 'Do you want to reopen the Document %1?\Continue?', Comment = '%1';
+        CancelledByUserErr: Label 'Canceled by User.';
     begin
         if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Open then begin
             exit;
@@ -677,8 +677,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         CheckFreightDocumentLine_LT: Record "BET FN Freight Document Line";
         PackageHeader_LT: Record "BET FN Package Header";
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
-        NotEveryPackageAddedToWHSShipmentErr: Label 'Es wurden nicht alle Pakete zu Warenausgang %1 auf eine Ladeliste übernommen\\Ladeliste %2 Pakete \WA %3 Pakete.', Comment = '%1 %2 %3';
-        NotEveryPackageAddedToPostedWHSShipmentErr: Label 'Es wurden nicht alle Pakete zu geb. Warenausgang %1 auf eine Ladeliste übernommen\\Ladeliste %2 Pakete \Geb. WA %3 Pakete.', Comment = '%1 %2 %3';
+        NotEveryPackageAddedToWHSShipmentErr: Label 'Not all packages of warehouse shipment %1 were added to a packing list.\\Packing list: %2 packages \Warehouse shipment: %3 packages.', Comment = '%1 %2 %3';
+        NotEveryPackageAddedToPostedWHSShipmentErr: Label 'Not all packages of posted warehouse shipment %1 were added to a packing list.\\Packing list: %2 packages \Posted warehouse shipment: %3 packages.', Comment = '%1 %2 %3';
     begin
         //Prüfen, das alle vom Typ Pakete oder geb. Pakete enthaltene WA's/ geb. WA's auch alle Pakete in der Liste sind.
         FreightDocumentLine_LT.Reset();
@@ -691,7 +691,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         TempWarehouseShipmentHeader_LTT.Reset();
         TempWarehouseShipmentHeader_LTT.DeleteAll();
         if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
-            Error('Programmierfehler');
+            Error('Programming Error');
 
         FreightDocumentLine_LT.FindSet(false, false);
         repeat
@@ -737,7 +737,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
         TypeCap_L: Text;
-        TypeIsNotAllowedErr: Label 'Die Art %1 ist nicht erlaubt. \Im Beleg existieren Zeilen mit der Art %2.', Comment = '%1 %2';
+        TypeIsNotAllowedErr: Label 'Type %1 is not allowed. \There are lines of type %2 in the document.', Comment = '%1 %2';
     begin
         if not ExistsFreightDocumentLines(FreightDocumentHeader_PT) then
             exit(true);

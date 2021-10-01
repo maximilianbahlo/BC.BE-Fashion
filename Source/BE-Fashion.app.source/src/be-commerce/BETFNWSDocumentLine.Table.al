@@ -67,7 +67,7 @@ table 5407561 "BET FN WS Document Line"
         field(103; "Unit Price"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Einzelpreis';
+            Caption = 'Unit Price';
 
             trigger OnValidate()
             begin

@@ -42,12 +42,12 @@ codeunit 5138641 "BET FN Scenario Mgt"
         Time2_L: Time;
         RandomFactor_L: Decimal;
         DimWithZeroLine_L: Code[20];
-        CreatingInventoryForScenarioLbl: Label 'Erstelle Bestände für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
-        CreatingStatisticsEntriesForScenarioLbl: Label 'Erstelle Statistikposten für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
-        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 besitzt aktive Zeilen mit Prozentanteil = 0.\Trotzdem fortfahren?', Comment = '%1';
-        DeleteStatisticsEntriesQst: Label 'Alle Statistikposten löschen?';
-        DeleteEntriesLbl: Label 'Delete Entries...';
-        CreateStatisticsEntriesForScenarioQst: Label 'Statistikposten für Szenario %1 erstellen?', Comment = '%1';
+        CreatingInventoryForScenarioLbl: Label 'Creating inventory for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
+        CreatingStatisticsEntriesForScenarioLbl: Label 'Creating statistic entries for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
+        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
+        DeleteStatisticsEntriesQst: Label 'Delete all statistic entries?';
+        DeleteEntriesLbl: Label 'Deleting entries...';
+        CreateStatisticsEntriesForScenarioQst: Label 'Create statistic entries for scenario %1?', Comment = '%1';
     begin
         Time1_L := Time();
 
@@ -423,9 +423,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
         OutstAmNet_L: Decimal;
         MonthCount_L: Integer;
         DimWithZeroLine_L: Code[20];
-        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 besitzt aktive Zeilen mit Prozentanteil = 0.\Trotzdem fortfahren?', Comment = '%1';
-        DeleteEntriesLbl: Label 'Delete Entries...';
-        DeleteOrderEntriesAndCreateValuesForScenarioQst: Label 'Alle Orderposten löschen und Werte für Szenario %1 erstellen?', Comment = '%1';
+        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
+        DeleteEntriesLbl: Label 'Deleting entries...';
+        DeleteOrderEntriesAndCreateValuesForScenarioQst: Label 'Delete all order entries and create new values for scenario %1?', Comment = '%1';
     begin
         //### - akt. + 4 Monate zurück + 7 Monate vorwärts = 12 Monate mit 100%
         //### - %-Satz des in Bestellungen befindlichen gesamten Jahres-WE: 40%
@@ -613,8 +613,8 @@ codeunit 5138641 "BET FN Scenario Mgt"
         InputPage_LP: Page "BET FN Planning Input Page";
         NewScenarioCode_L: Code[10];
         EmptyScenarioCodeNotAllowedErr: Label 'Empty scenario code not allowed.';
-        CopyScenarioQst: Label 'Copy scenario %1 to scenario %2 ?', Comment = '%1 %2';
-        CreateCopyFromScenarioQst: Label 'Create copy from scenario %1 ?', Comment = '%1';
+        CopyScenarioQst: Label 'Copy scenario %1 to scenario %2?', Comment = '%1 %2';
+        CreateCopyFromScenarioQst: Label 'Create copy of scenario %1?', Comment = '%1';
         InsertNewScenarioCodeLbl: Label 'Insert new scenario code.';
     begin
         if not Confirm(CreateCopyFromScenarioQst, false, Scenario_P) then

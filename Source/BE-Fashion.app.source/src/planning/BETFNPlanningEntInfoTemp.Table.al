@@ -22,7 +22,7 @@ table 5138653 "BET FN Planning Ent Info Temp"
         field(3; Indentation; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Einrückung';
+            Caption = 'Indentation';
         }
         field(4; Description; Text[250])
         {
@@ -32,42 +32,42 @@ table 5138653 "BET FN Planning Ent Info Temp"
         field(10; Level1; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene1';
+            Caption = 'Level1';
         }
         field(11; Level2; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene2';
+            Caption = 'Level2';
         }
         field(12; Level3; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene3';
+            Caption = 'Level3';
         }
         field(13; Level4; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene4';
+            Caption = 'Level4';
         }
         field(20; "Level 1 Description"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 1 Beschreibung';
+            Caption = 'Level 1 Description';
         }
         field(21; "Level 2 Description"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 2 Beschreibung';
+            Caption = 'Level 2 Description';
         }
         field(22; "Level 3 Description"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 3 Beschreibung';
+            Caption = 'Level 3 Description';
         }
         field(23; "Level 4 Description"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ebene 4 Beschreibung';
+            Caption = 'Level 4 Description';
         }
         field(1000; "Purchase Quantity"; Decimal)
         {

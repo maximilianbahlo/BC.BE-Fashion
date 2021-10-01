@@ -339,7 +339,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         }
         field(5407750; "BET FN Allowance Overship"; Boolean)
         {
-            Caption = 'Überlieferung erlaubt';
+            Caption = 'Allow Overshipping';
             DataClassification = CustomerContent;
         }
     }

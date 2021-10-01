@@ -461,7 +461,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         FromFieldNo_L: Integer;
         ToFieldNo_L: Integer;
         i: Integer;
-        CannotBeSetForTableErr: Label 'It can not be set %1 für Table %2 in %3.', Comment = '%1, %2, %3';
+        CannotBeSetForTableErr: Label '%1 cannot be set for Table %2 in %3.', Comment = '%1, %2, %3';
         BooleanBuffer_L: Boolean;
     begin
         if TableNo_P = 0 then

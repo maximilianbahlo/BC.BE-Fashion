@@ -44,7 +44,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     trigger OnValidate()
                     var
                         FactorHasToBe1Msg: Label 'Factor must be at least 1.';
-                        NegativesNotAllowedMsg: Label 'Negatives not allowed.\ To remove, you must use the return function.';
+                        NegativesNotAllowedMsg: Label 'Negatives not allowed.\To remove, you must use the return function.';
                     begin
                         if Multiplier_G = 0 then begin
                             Message(FactorHasToBe1Msg);
@@ -78,7 +78,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 Caption = 'Information';
                 group("Shipment Informations")
                 {
-                    Caption = 'Shipment Informations';
+                    Caption = 'Shipment Information';
                     field("Whse. Shipment No."; WarehouseShipmentHeader_GT."No.")
                     {
                         ApplicationArea = All;
@@ -90,7 +90,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Shipping Agent Code.';
-                        Caption = 'Shipment Agent';
+                        Caption = 'Shipping Agent';
                         Editable = false;
                     }
                     field("Customer No."; Customer_GT."No.")
@@ -136,7 +136,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 group("Package Informations")
                 {
-                    Caption = 'Package Informations';
+                    Caption = 'Package Information';
                     field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
                     {
                         ApplicationArea = All;
@@ -274,8 +274,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("Paket &löschen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Paket &löschen';
-                    Tooltip = 'Paket &löschen';
+                    Caption = 'De&lete package';
+                    Tooltip = 'De&lete package';
                     Image = Delete;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -393,8 +393,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("Shipemtn &Details")
                 {
                     ApplicationArea = All;
-                    Caption = 'Shipemtn &Details';
-                    Tooltip = 'Shipemtn &Details';
+                    Caption = 'Shipment &Details';
+                    Tooltip = 'Shipment &Details';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -459,7 +459,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         [InDataSet]
         MultiplierEditable_G: Boolean;
         ModeWeight_G: Boolean;
-        ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan at first a Whse. Shipment or Package Header.';
+        ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan a Whse. Shipment or Package Header first.';
         NoPackageSelectedErr: Label 'No package selected';
         WeightExpectedTxt: Label 'Weight expected';
         ChosenPackageManuallyTxt: Label 'Chosen package %1 manually', Comment = '%1';
@@ -1171,7 +1171,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         PackageHeader_LT: Record "BET FN Package Header";
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
-        NoPackageScannedForWhseShipTxt: Label 'There was still no package scanned for Whse. Shipment %1.\ Do you want to continue?', Comment = '%1';
+        NoPackageScannedForWhseShipTxt: Label 'There was still no package scanned for Whse. Shipment %1.\Do you want to continue?', Comment = '%1';
         WhseShipNotFullyScannedTxt: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?', Comment = '%1 %2';
     begin
         UpdateQuantities();

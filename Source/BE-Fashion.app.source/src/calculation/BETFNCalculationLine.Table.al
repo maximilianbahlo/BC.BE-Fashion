@@ -32,7 +32,7 @@ table 5138667 "BET FN Calculation Line"
             trigger OnValidate()
             var
                 CalcLine_LT: Record "BET FN Calculation Line";
-                RowNrAlreadyExistsErr: Label 'The row no. is already exising in line %1.', Comment = '%1';
+                RowNrAlreadyExistsErr: Label 'The row no. already exists in line %1.', Comment = '%1';
             begin
                 if xRec."Row No." <> "Row No." then begin
                     CalcLine_LT.Reset();
@@ -111,7 +111,7 @@ table 5138667 "BET FN Calculation Line"
             DataClassification = CustomerContent;
             Caption = 'Line Type';
             Editable = false;
-            OptionCaption = 'Text ,Ausgangswert,Manueller Betrag,Manuelle %,Zuschlag Betrag,Zuschlag %,Ergebnis Betrag,Ergebnis %';
+            OptionCaption = 'Text,Start Value,Manual Amount,Manual %,Surcharge Amount,Surcharge %,Result Amount,Result %';
             OptionMembers = Text,Ausgangswert,"Manueller Betrag","Manuelle %","Zuschlag Betrag","Zuschlag %","Ergebnis Betrag","Ergebnis %";
         }
         field(21; Uncalculated; Boolean)

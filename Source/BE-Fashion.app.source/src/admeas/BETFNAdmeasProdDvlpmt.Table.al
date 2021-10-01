@@ -145,7 +145,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 AdmScale_LT: Record "BET FN Admeasurement Scale";
                 AdmTempl_LT: Record "BET FN Admeasurement Template";
                 // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
-                AlreadyLinkedErr: Label '%1 %2 ist bereits mit %3 verknüpft.\Bitte legen Sie eine neue %4 an.', Comment = '%1: TableCaption(), %2: "No.", %3: xRec."Admeasurement Scale No.", %4: TableCaption()';
+                AlreadyLinkedErr: Label '%1 %2 is already linked with %3.\Please create a new %4.', Comment = '%1: TableCaption(), %2: "No.", %3: xRec."Admeasurement Scale No.", %4: TableCaption()';
             begin
                 // beterna FD 21.06.17...
                 if ("Admeasurement Scale No." <> xRec."Admeasurement Scale No.") and

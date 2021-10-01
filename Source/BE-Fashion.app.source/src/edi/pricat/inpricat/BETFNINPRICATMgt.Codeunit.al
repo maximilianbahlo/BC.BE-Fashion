@@ -781,7 +781,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         ErrorText_L: Text[250];
-        FieldLengthTooShortErr: Label 'Feldlänge in Kreditorenfarbtabelle zu klein.';
+        FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.';
     begin
         //Neue Funktion zur Erstellung von Konvertierungsdatensätzen

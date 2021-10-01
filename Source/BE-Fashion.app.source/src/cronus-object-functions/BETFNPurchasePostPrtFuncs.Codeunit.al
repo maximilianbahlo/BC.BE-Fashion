@@ -42,7 +42,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
         PurchasePostFunctions_LC: Codeunit "BET FN Functions";
-        FunctionalityNotSupportedErr: Label 'Funktionalität wird nicht unterstützt, da ohne COMMIT gebucht wird.';
+        FunctionalityNotSupportedErr: Label 'Posting without a COMMIT is currently not supported.';
     begin
         // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.

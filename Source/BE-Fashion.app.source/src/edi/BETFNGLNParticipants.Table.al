@@ -35,7 +35,7 @@ table 5407702 "BET FN GLN Participants"
         field(6; "Source No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Souce No.';
+            Caption = 'Source No.';
             TableRelation = if ("Source Type" = CONST(Vendor)) Vendor
             else
             if ("Source Type" = CONST(Customer)) Customer

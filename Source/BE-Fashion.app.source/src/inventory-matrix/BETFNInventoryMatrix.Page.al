@@ -216,7 +216,7 @@ page 5079316 "BET FN Inventory Matrix"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Colour Filter.';
-                        Caption = 'Colourfilter';
+                        Caption = 'Colour Filter';
                         QuickEntry = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -471,7 +471,7 @@ page 5079316 "BET FN Inventory Matrix"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if warehouse shipments will be shown.';
-                        Caption = 'Warenausgänge';
+                        Caption = 'Warehouse Shipment';
                         QuickEntry = false;
 
                         trigger OnValidate()

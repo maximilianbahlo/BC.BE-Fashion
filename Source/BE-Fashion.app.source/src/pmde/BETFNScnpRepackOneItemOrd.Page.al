@@ -311,10 +311,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         NoPackageForWhsShipmentErr: Label 'No packages available for Shipment %1', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
         PackageTypNoExistsErr: Label 'Package type %1 does not exist', Comment = '%1';
-        NoPackageScanErr: Label 'There was still no package scanned for Whse. Shipment %1.\ Do you want to continue?', Comment = '%1';
+        NoPackageScanErr: Label 'There was still no package scanned for Whse. Shipment %1.\Do you want to continue?', Comment = '%1';
         NotCompletlyScannedErr: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?', Comment = '%1 %2';
         NotValiWeightErr: Label 'No valid weight: %1', Comment = '%1';
-        PackagesWithoutWeightErr: Label 'There are %1 packets without weight.\ Back to the scanning mask?', Comment = '%1';
+        PackagesWithoutWeightErr: Label 'There are %1 packets without weight.\Back to the scanning mask?', Comment = '%1';
         FourPlaceHoldersErr: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
         NotReleasedErr: Label 'Shipment %1 is not released.', Comment = '%1';
         QtyTotal_G: Decimal;

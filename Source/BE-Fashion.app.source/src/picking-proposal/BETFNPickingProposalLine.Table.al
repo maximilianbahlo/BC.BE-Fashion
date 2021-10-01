@@ -60,9 +60,9 @@ table 5232715 "BET FN Picking Proposal Line"
                 Diff_L: Decimal;
                 QtyToAllocate_L: Decimal;
                 DecimalBuffer_L: Decimal;
-                ChangeOnlyWithSalesLineErr: Label 'Anderungen nur mit %1 Verkaufszeile möglich.', Comment = '%1';
-                QuantityInsufficientErr: Label 'Zuteilbare Menge nicht ausreichend (Rest = %1).', Comment = '%1';
-                YouCannotAssignMoreErr: Label 'Sie können nicht mehr wie %1 Teile zuteilen.', Comment = '%1';
+                ChangeOnlyWithSalesLineErr: Label 'Change is only possible for %1 Sales Lines.', Comment = '%1';
+                QuantityInsufficientErr: Label 'Quantity to allocate is insufficent (Remaining qty. = %1).', Comment = '%1';
+                YouCannotAssignMoreErr: Label 'You cannot allocate more than %1 pieces.', Comment = '%1';
             begin
                 // BEDAV USC 29.10.14...
                 if not SalesLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then

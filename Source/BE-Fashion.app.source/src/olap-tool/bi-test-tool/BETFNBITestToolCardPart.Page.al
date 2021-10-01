@@ -14,7 +14,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
         {
             group(Sale)
             {
-                Caption = 'Verkauf';
+                Caption = 'Sales';
                 //The GridLayout property is only supported on controls of type Grid
                 //GridLayout = Columns;
                 fixed(Control5079254)
@@ -24,7 +24,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     ShowCaption = false;
                     group("NAV Sale")
                     {
-                        Caption = 'Menge';
+                        Caption = 'Quantity';
                         field("NAV Sale Quantity"; Rec."NAV Sale Quantity")
                         {
                             ApplicationArea = All;
@@ -42,7 +42,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert EP")
                     {
-                        Caption = 'Wert EP';
+                        Caption = 'Sales Cost';
                         field("NAV Sale Cost Amount"; Rec."NAV Sale Cost Amount")
                         {
                             ApplicationArea = All;
@@ -59,7 +59,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert VK")
                     {
-                        Caption = 'Wert VK';
+                        Caption = 'Sales Amount';
                         field("NAV Sale Gross Amount"; Rec."NAV Sale Gross Amount")
                         {
                             ApplicationArea = All;
@@ -76,7 +76,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group(Spanne)
                     {
-                        Caption = 'Spanne';
+                        Caption = 'Margin';
                         field("NAV Sale Margin"; Rec."NAV Sale Margin")
                         {
                             ApplicationArea = All;
@@ -93,7 +93,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group(DVK)
                     {
-                        Caption = 'DVK';
+                        Caption = 'Average';
                         field("NAV Sale Average Gross Price"; Rec."NAV Sale Average Gross Price")
                         {
                             ApplicationArea = All;
@@ -110,7 +110,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group(Rabatt)
                     {
-                        Caption = 'Rabatt';
+                        Caption = 'Discount';
                         field("NAV Sale Disc Amount Gross"; Rec."NAV Sale Disc Amount Gross")
                         {
                             ApplicationArea = All;
@@ -129,13 +129,13 @@ page 5407617 "BET FN BI Test Tool CardPart"
             }
             group(Purchase)
             {
-                Caption = 'Wareneingang';
+                Caption = 'Whse. Receipt';
                 fixed(Control5079211)
                 {
                     ShowCaption = false;
                     group("Menge (inkl. Rückgabe)")
                     {
-                        Caption = 'Menge (inkl. Rückgabe)';
+                        Caption = 'Quantity (incl. Return)';
                         field("NAV Purch Quantity Incl CrMemo"; Rec."NAV Purch Quantity Incl CrMemo")
                         {
                             ApplicationArea = All;
@@ -153,7 +153,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert EP (inkl. Rückgabe)")
                     {
-                        Caption = 'Wert EP (inkl. Rückgabe)';
+                        Caption = 'Purchase Cost (incl. Return)';
                         field("NAV Purch Cost Amt Incl CrMemo"; Rec."NAV Purch Cost Amt Incl CrMemo")
                         {
                             ApplicationArea = All;
@@ -169,7 +169,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert VK (inkl. Rückgabe)")
                     {
-                        Caption = 'Wert VK (inkl. Rückgabe)';
+                        Caption = 'Purchase Amount (incl. Return)';
                         field("NAV Purch Gross Value Incl CrM"; Rec."NAV Purch Gross Value Incl CrM")
                         {
                             ApplicationArea = All;
@@ -185,7 +185,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Spanne (inkl. Rückgabe)")
                     {
-                        Caption = 'Spanne (inkl. Rückgabe)';
+                        Caption = 'Margin (incl. Return)';
                         field("NAV Purch Margin Sale Incl CrM"; Rec."NAV Purch Margin Sale Incl CrM")
                         {
                             ApplicationArea = All;
@@ -201,7 +201,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Menge (inkl. Umlagerung)")
                     {
-                        Caption = 'Menge (inkl. Umlagerung)';
+                        Caption = 'Quantity (incl. Transfer)';
                         field("NAV Purch Quantity Incl Trans"; Rec."NAV Purch Quantity Incl Trans")
                         {
                             ApplicationArea = All;
@@ -217,7 +217,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert EP (inkl. Umlagerung)")
                     {
-                        Caption = 'Wert EP (inkl. Umlagerung)';
+                        Caption = 'Purchase Cost (incl. Transfer)';
                         field("NAV Purch Cost Amt Incl Trans"; Rec."NAV Purch Cost Amt Incl Trans")
                         {
                             ApplicationArea = All;
@@ -233,7 +233,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Wert VK (inkl. Umlagerung)")
                     {
-                        Caption = 'Wert VK (inkl. Umlagerung)';
+                        Caption = 'Purchase Amount (incl. Transfer)';
                         field("NAV Purch Gross Value Incl Tra"; Rec."NAV Purch Gross Value Incl Tra")
                         {
                             ApplicationArea = All;
@@ -249,7 +249,7 @@ page 5407617 "BET FN BI Test Tool CardPart"
                     }
                     group("Spanne (inkl. Umlagerung)")
                     {
-                        Caption = 'Spanne (inkl. Umlagerung)';
+                        Caption = 'Margin (incl. Transfer)';
                         field("NAV Purch Margin Sale Incl Tra"; Rec."NAV Purch Margin Sale Incl Tra")
                         {
                             ApplicationArea = All;

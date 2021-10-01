@@ -104,7 +104,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         ItemJournalLine_LT: Record "Item Journal Line";
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
-        ExistingEntriesErr: Label 'The following Entries for this item existing: %1.', Comment = '%1';
+        ExistingEntriesErr: Label 'The following entries exist for this item: %1.', Comment = '%1';
     begin
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
@@ -326,7 +326,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
-        ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" could not be use in inventory order.', Comment = '%1 %2';
+        ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" cannot be used in inventory order.', Comment = '%1 %2';
     begin
         if PhysInventoryOrderLine_PT."Item No." = '' then
             exit;
@@ -356,7 +356,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
-        CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" could not be used in inventory order.', Comment = '%1 %2';
+        CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" cannot be used in inventory order.', Comment = '%1 %2';
     begin
         if PhysInvtRecordingLine_PT."Item No." = '' then
             exit;
@@ -556,7 +556,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure UpateItemsAssignedConsignment(Vendor_PT: Record Vendor; AksQuestion_P: Boolean)
     var
         Item_LT: Record Item;
-        ChangeRetailConsignmentTypeQst: Label 'For items of actuall vendor change Retail Consignment type. Continue?';
+        ChangeRetailConsignmentTypeQst: Label 'Change Retail Consignment type for items of current Vendor. Continue?';
         QuitErr: Label 'Quit.';
     begin
         Item_LT.Reset();
@@ -720,7 +720,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CalculateEntriesTxt: Label 'Calculate Entries: ';
-        DocTypeInvalidErr: Label 'Doc. Type have to be %1 or %2. Current Value %3.', Comment = '%1 %2 %3';
+        DocTypeInvalidErr: Label 'Doc. Type has to be %1 or %2. Current Value is %3.', Comment = '%1 %2 %3';
     begin
         // Berechnet OUT SLSRPT Posten
 
@@ -908,8 +908,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         GetPurRcptOUTSLSRPTEntry_LQ: Query "BET FN Purch Rcpt OUT SLSRPT";
         QuantityBuffer_L: Integer;
         NextLineNo_L: Integer;
-        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.', Comment = '%1 %2 %3 %4';
-        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?', Comment = '%1 %2 %3';
+        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
+        CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
     begin
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 
@@ -1059,8 +1059,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         GetRetShptOUTSLSRPTEntry_LQ: Query "BET FN Return Rcpt OUT SLSRPT";
         QuantityBuffer_L: Integer;
         NextLineNo_L: Integer;
-        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.', Comment = '%1 %2 %3 %4';
-        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?', Comment = '%1 %2 %3';
+        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
+        CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
     begin
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 

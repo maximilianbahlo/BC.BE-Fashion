@@ -239,11 +239,11 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079264; "BET FN Value Date Days"; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Valuta Days';
+            Caption = 'Value Date Days';
 
             trigger OnValidate()
             var
-                TooManyValutaDaysErr: Label 'To much valuta days.';
+                TooManyValutaDaysErr: Label 'Too many value date days.';
             begin
                 if "BET FN Value Date Days" > 365 then
                     Error(TooManyValutaDaysErr);
@@ -270,7 +270,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079265; "BET FN Value Date Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Valuta Date';
+            Caption = 'Value Date';
 
             trigger OnValidate()
             begin
@@ -773,7 +773,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5407718; "BET FN Agency Country Rgn Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Agentur Länder-/Regionscode';
+            Caption = 'Agency Country Region Code';
         }
         field(5407720; "BET FN Factory Name"; Text[100])
         {

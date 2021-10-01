@@ -1265,7 +1265,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         ValueForXIsYErr: Label 'Value for %1 is %3 in %2.', Comment = '%1 %2 %3';
-        NoValidInputErr: Label 'No valid Input. Can not process this type of message.';
+        NoValidInputErr: Label 'No valid Input. Cannot process this type of message.';
     begin
         EDISetup_LT.Get();
 
@@ -1932,8 +1932,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CheckVendorBlockedChecked(VendorNo_P: Code[20]; var ErrorText_P: Text): Boolean
     var
         Vendor_LT: Record Vendor;
-        ValueMustBeErr: Label 'Der Kreditor %1 - %2 ist %3 = %4. Der Wert muss %3 = %5 oder %3 = %6 sein.', Comment = '%1 %2 %3 %4 %5 %6';
-        VendorNoDoesNotExistErr: Label 'Die Kreditorennr. %1 existiert nicht im System.', Comment = '%1';
+        ValueMustBeErr: Label 'The Vendor %1 - %2 is %3 = %4. The value must be %3 = %5 or %3 = %6.', Comment = '%1 %2 %3 %4 %5 %6';
+        VendorNoDoesNotExistErr: Label 'Vendor No. %1 does not exist.', Comment = '%1';
     begin
         ErrorText_P := '';
 
@@ -2034,7 +2034,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIImportMessage_LC: Codeunit "BET FN EDI Import Message";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ErrorText_L: Text;
-        ErrorDuringImportTxt: Label 'Fehler bei Import. Beschreibung: %1.', Comment = '%1';
+        ErrorDuringImportTxt: Label 'An error occured during the Import. Description: %1.', Comment = '%1';
     begin
         // Importiert eine EDI Nachricht und schreibt notfalls einen Fehler, falls Import nicht funktioniert hat...
         Clear(EDIImportMessage_LC);

@@ -14,7 +14,7 @@ table 5138637 "BET FN Planning Setup"
         field(1; Index; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Zeilennr.';
+            Caption = 'Line no.';
         }
         field(50; "Last Value Entry in FSE"; Integer)
         {
@@ -24,13 +24,13 @@ table 5138637 "BET FN Planning Setup"
         field(60; "SQL User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Benutzer für SQL-Abfragen';
+            Caption = 'User for SQL queries';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(61; "SQL PW"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Passwort für SQL-Abfragen';
+            Caption = 'Password for SQL queries';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(62; "SQL Server"; Text[50])
@@ -53,7 +53,7 @@ table 5138637 "BET FN Planning Setup"
         field(102; "Calc. Start Inventory"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Anfangsbestand berechnen';
+            Caption = 'Calculate Start Inventory';
             Description = 'Hochrechnung Anfangsbestand bei Belegaufbau';
         }
         field(103; "No. Series"; Code[20])
@@ -213,7 +213,7 @@ table 5138637 "BET FN Planning Setup"
         field(122; "Show Fixed Column"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Fixiert-Spalte anzeigen';
+            Caption = 'Show Fixed Column';
             Description = 'BEDAV LINK 120502';
         }
         field(150; "Next Update Fash. Stat. Entr."; Option)
