@@ -32,7 +32,6 @@ steps:
       vstsPackageVersion: '*'
   - task: UniversalPackages@0
     displayName: 'Get BC.Controladdins'
-    enabled: false
     inputs:
       command: 'download'
       downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
