@@ -474,7 +474,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         key("BET FN Key12"; "No.", "Item No.", "Source No.", "Location Code", "Variant Code", "Source Type", "Source Subtype", "Due Date")
         {
         }
-        key(Key13; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Variant Code")
+        key("BET FN Key13"; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Variant Code")
         {
             SumIndexFields = "Qty. to Receive";
         }
