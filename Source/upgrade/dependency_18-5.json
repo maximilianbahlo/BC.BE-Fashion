@@ -251,12 +251,12 @@
         "RunUpgrade": 1
     },
     {
-        "Id":  "b7410277-5d42-4ef0-84a6-d7094455e1aa",
+        "Id":  "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
         "Name":  "BE-Code",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Source\\BE-terna_BE-terna Controladdins_*.app",
+        "AppFile":  "C:\\Source\\BE-terna_BE-Code_*.app",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 0,
