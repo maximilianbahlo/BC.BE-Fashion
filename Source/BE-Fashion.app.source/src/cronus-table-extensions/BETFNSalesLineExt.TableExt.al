@@ -970,10 +970,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key23"; "BET FN EAN Code")
         {
         }
-        // key("BET FN Key24"; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
-        // {
-        //     SumIndexFields = "Outstanding Quantity", "Shipped Not Invoiced", "Quantity Shipped";
-        // }
+        key("BET FN Key24"; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
+        {
+            IncludedFields = "Outstanding Quantity", "Shipped Not Invoiced", "Quantity Shipped";
+        }
         key("BET FN Key25"; "Attached to Line No.", "Line No.")
         {
         }
