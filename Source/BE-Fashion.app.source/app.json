@@ -54,7 +54,7 @@
         "de-DE"
     ],
     "showMyCode": true,
-    "runtime": "7.0",
+    "runtime": "8.0",
     "features": [
         "TranslationFile",
         "NoImplicitWith"
