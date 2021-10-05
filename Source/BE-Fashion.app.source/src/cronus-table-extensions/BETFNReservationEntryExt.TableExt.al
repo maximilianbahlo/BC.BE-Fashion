@@ -40,23 +40,19 @@ tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry
 
     keys
     {
-        // Fashion Keys:  Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date  => CU 5079304
-        //                Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date  => CU 5079303
-        //                Lot No.,Serial No.
-        //                Reservation Status,Item No.,Variant Code,Location Code
-        // 
-        // Fashion Keys:
-        // key(Key10; "Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.", "Reservation Status", "Expected Receipt Date")
-        // {
-        // }
-        // key(Key11; "Item No.", "Variant Code", "Location Code", "Source Type", "Source Subtype", "Reservation Status", "Expected Receipt Date")
-        // {
-        // }
-        // key(Key12; "Lot No.", "Serial No.")
-        // {
-        // }
-        // key(Key13; "Reservation Status", "Item No.", "Variant Code", "Location Code")
-        // {
-        // } 
+
+        key("BET FN FNKey10"; "Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.", "Reservation Status", "Expected Receipt Date")
+        {
+            SqlIndex = "Source Ref. No.", "Reservation Status", "Expected Receipt Date", "Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line";
+        }
+        key("BET FN Key11"; "Item No.", "Variant Code", "Location Code", "Source Type", "Source Subtype", "Reservation Status", "Expected Receipt Date")
+        {
+        }
+        key("BET FN Key12"; "Lot No.", "Serial No.")
+        {
+        }
+        key("BET FN Key13"; "Reservation Status", "Item No.", "Variant Code", "Location Code")
+        {
+        }
     }
 }

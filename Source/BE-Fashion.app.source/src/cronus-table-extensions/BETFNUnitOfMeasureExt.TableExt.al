@@ -30,14 +30,7 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
     }
     keys
     {
-        // Fashion Keys:  EDI Unit of Measure Code
-        //
-        // Fashion Key:
-        // key(Key3; "EDI Unit of Measure Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        key(Key3; "BET FN EDI Unit Of Meas Code")
+        key("BET FN Key4"; "BET FN EDI Unit Of Meas Code")
         {
             MaintainSIFTIndex = false;
         }

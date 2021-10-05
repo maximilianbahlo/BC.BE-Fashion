@@ -113,13 +113,5 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
 
     keys
     {
-        // Fashion Keys:
-        // key(Key12; "Item No.", "Variant Code", "Location Code", "Bin Code")
-        // {
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key14; "Location Code", "Bin Code", "Item No.", "Variant Code", Open)
-        // {
-        // }
     }
 }

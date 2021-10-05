@@ -174,11 +174,5 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
 
     keys
     {
-        // Fashion Key:
-        // key(Key2; "Item No.", "Location Code", "Entry Type", "From Bin Type Code", "Variant Code", "Unit of Measure Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. (Absolute, Base)", "Qty. (Absolute)";
-        // }
     }
 }

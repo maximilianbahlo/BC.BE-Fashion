@@ -977,6 +977,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key25"; "Attached to Line No.", "Line No.")
         {
         }
+        key("BET FN Key26"; "Purchase Order No.", "Purch. Order Line No.")
+        {
+
+        }
     }
 
     var

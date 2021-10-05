@@ -1452,6 +1452,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key33"; "bet fn Order Season", "bet fn Status", "BET FN Main Waregroup", "BET FN Brand")
         {
         }
+        key("BET FN Key34"; "Receipt No.", "Receipt Line No.")
+        {
+        }
 
     }
 

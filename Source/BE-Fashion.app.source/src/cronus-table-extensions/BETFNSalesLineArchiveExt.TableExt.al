@@ -578,23 +578,15 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
     keys
     {
 
-        // Fashion Keys:  Last archieved version,Document Type,Document No.,Type,No.,Size Run,Size,Colour,Location Code,Order Date,Division,Order Type (fix),Agent No.
-        //                Last archieved version,Sell-to Customer No.,Document Type,Type,Order Date,Item Category Code,Location Code,Size,No.,Size Run,Colour  => Auftragseingang
-        //                Last archieved version,Order Date,Agent No.,Order Type (fix),Type,Sell-to Customer No.,Document Type,Division,Location Code,Canceled,Cancel Date,Item Category Code  => Statistic
-        // 
-        // Fashion Keys:
-        // key(Key7; "Last archieved version", "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Location Code", "Order Date", Division, "Order Type (fix)", "Agent No.")
-        // {
-        //     SumIndexFields = Quantity, "Line Amount", "Amount (LCY)";
-        // }
-        // key(Key8; "Last archieved version", "Sell-to Customer No.", "Document Type", Type, "Order Date", "Item Category Code", "Location Code", Size, "No.", "Size Run", Colour)
-        // {
-        //     SumIndexFields = Quantity, "Line Amount", "Amount (LCY)";
-        // }
-        // key(Key9; "Last archieved version", "Order Date", "Agent No.", "Order Type (fix)", Type, "Sell-to Customer No.", "Document Type", Division, "Location Code", Canceled, "Cancel Date", "Item Category Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity, "Line Amount", "Canceled Quantity", "Amount (LCY)";
-        // }
+
+        key("BET FN Key7"; "BET FN Last Archived Version", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Order Date", "BET FN Division", "BET FN Order Type Fix", "BET FN Agent No", "BET FN Cancel Date", "BET FN Canceled")
+        {
+            IncludedFields = "BET FN Amount LCY", "BET FN Canceled Amount LCY", "BET FN Canceled Quantity";
+        }
+        key("BET FN Key8"; "Sell-to Customer No.", "Document Type", Type, "Item Category Code", "Location Code", "No.", "Variant Code")
+        {
+            IncludedFields = Quantity, "Line Amount";
+        }
+
     }
 }
