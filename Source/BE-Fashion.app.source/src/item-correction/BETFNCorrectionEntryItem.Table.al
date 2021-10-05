@@ -26,13 +26,13 @@ table 5079417 "BET FN Correction Entry Item"
             DataClassification = CustomerContent;
             Caption = 'Change Field';
         }
-        field(4; "Old Value"; Code[50])
+        field(4; "Old Value"; Code[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Old Value';
             Description = 'BEDAV USC 30.10.13 Length 50';
         }
-        field(5; "New Value"; Code[50])
+        field(5; "New Value"; Code[100])
         {
             DataClassification = CustomerContent;
             Caption = 'New Value';

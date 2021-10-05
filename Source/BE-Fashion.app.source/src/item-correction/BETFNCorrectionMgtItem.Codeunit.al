@@ -88,7 +88,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // ... FN FL 18.04.16
     end;
 
-    procedure CreateEntryLine(var Item_PT: Record Item; FieldNo_P: Integer; OldValue_P: Code[50]; NewValue_P: Code[50])
+    procedure CreateEntryLine(var Item_PT: Record Item; FieldNo_P: Integer; OldValue_P: Code[100]; NewValue_P: Code[100])
     var
         CorrectionEntry_LT: Record "BET FN Correction Entry Item";
         Field_LT: Record "Field";
