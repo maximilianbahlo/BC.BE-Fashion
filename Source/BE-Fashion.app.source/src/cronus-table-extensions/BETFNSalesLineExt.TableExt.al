@@ -942,7 +942,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key3"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date", "Document Type", Type, "Document No.", "Line No.")
         {
         }
-        key("BET FN Key4"; "Bill-to Customer No.", "Currency Code", "Document Type", "Document No.", "Line No.")
+        key(BETFNKey4; "Bill-to Customer No.", "Currency Code", "Document Type", "Document No.", "Line No.")
         {
             SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
         }
@@ -954,7 +954,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key9"; "Shipment No.", "Shipment Line No.", "Document Type", "Document No.", "Line No.")
         {
         }
-        key("BET FN Key11"; "Sell-to Customer No.", "Shipment No.", "Document Type", "Document No.", "Line No.")
+        key(BETFNKey11; "Sell-to Customer No.", "Shipment No.", "Document Type", "Document No.", "Line No.")
         {
             SumIndexFields = "Outstanding Amount (LCY)";
         }
@@ -970,7 +970,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key23"; "BET FN EAN Code")
         {
         }
-        key("BET FN Key24"; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
+        key(BETFNKey24; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
         {
             IncludedFields = "Outstanding Quantity", "Shipped Not Invoiced", "Quantity Shipped";
         }
