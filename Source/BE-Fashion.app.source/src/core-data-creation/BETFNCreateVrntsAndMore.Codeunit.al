@@ -58,7 +58,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         OneOrMoreFieldsAreEmptyErr: Label 'Item No., Colour, Size Run and Size has to be filled in.';
     begin
         IsHandled_L := false;
-        OnBeforeCreateNewVariant(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, FashNewVariant);
+        OnBeforeCreateNewVariant(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, FashNewVariant, IsHandled_L);
         if IsHandled_L then
             exit;
 
@@ -854,7 +854,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     end;
 
     [IntegrationEvent(true, false)]
-    local procedure OnBeforeCreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; FashNewVariant: Code[10])
+    local procedure OnBeforeCreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; FashNewVariant: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
