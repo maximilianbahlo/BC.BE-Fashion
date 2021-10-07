@@ -208,17 +208,12 @@ tableextension 5407868 "BET FN Phys Invt Ledg Ent Ext" extends "Phys. Inventory 
 
     keys
     {
-        // Fashion Keys:  Item Category Code,Location Code,Posting Date
-        //                Item No.,Phys Invt Counting Period Type,Posting Date
-        // Alte FN-Keys
-        // key(Key5; "Item No.", "Phys Invt Counting Period Type", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key6; "Item Category Code", "Location Code", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
+        key("BET FN Key6"; "BET FN Item Category Code")
+        {
+        }
+        key("BET FN Key7"; "Location Code", "Posting Date")
+        {
+        }
     }
 
 }

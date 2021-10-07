@@ -183,29 +183,16 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
 
     keys
     {
-        // Fashion:  Parent Variant Code added to Primary Key
-        // Fashion Keys:  Type,No.,Variant Code
-        //                Parent Item No.,Parent Colour,Parent Size Run,Parent Size
-        // 
-        // alte FN-Keys:
-        // key(Key1; "BET FN Parent Item No", "BET FN Parent Variant Code", "BET FN Line No")
-        // {
-        //     Clustered = true;
-        // }
-        //  key(Key3; Type, "No.", "Variant Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key4; "Parent Item No.", "Parent Colour", "Parent Size Run", "Parent Size")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        key(Key1; "BET FN Parent Variant Code")
+
+
+        key("BET FN Key3"; Type, "No.", "Variant Code")
         {
         }
-        key(Key2; "BET FN Parent Colour", "BET FN Parent Size Run", "BET FN Parent Size")
+        key("BET FN Key4"; "BET FN Parent Variant Code")
         {
-            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key5"; "BET FN Parent Colour", "BET FN Parent Size Run", "BET FN Parent Size")
+        {
         }
     }
 

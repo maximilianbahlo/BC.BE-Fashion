@@ -377,22 +377,16 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
 
     keys
     {
-        // Fashion Keys: Create OUT DESADV  => EDI
-        //               Bill-to Customer No.,Currency Code,Shipped Not Invoiced => Lieferscheine holen
-        // 
-        // Fashion Keys:
-        // key(Key6; "Bill-to Customer No.", "Currency Code", "Shipped Not Invoiced")
-        // {
-        // }
-        // key(Key7; "Shipped Not Invoiced")
-        // {
-        // }
-        // key(Key8; "Comp. Prov. Document No.")
-        // {
-        // }
-        // key(Key9; "Location Code")
-        // {
-        // }
+
+        key("BET FN Key6"; "Bill-to Customer No.", "Currency Code")
+        {
+        }
+        key("BET FN Key7"; "BET FN Shipped Not Invoiced")
+        {
+        }
+        key("BET FN Key8"; "BET FN Component Prov Doc No")
+        {
+        }
     }
 
     trigger OnBeforeDelete()

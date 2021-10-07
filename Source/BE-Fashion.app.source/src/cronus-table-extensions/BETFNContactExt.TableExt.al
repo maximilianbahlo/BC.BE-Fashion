@@ -57,32 +57,19 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
 
     keys
     {
-        // Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection
-        //                Country/Region Code  => Contact Selection
-        //                First Name  => Contact Selection
-        //                Customer No.  => Contact Selection
-        // 
-        // Alte FN-Keys:
-        // key(Key13; Name, "First Name", City, "Post Code", Address)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key14; "Country/Region Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key15; "First Name")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key16; "Customer No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        key(Key1; "BET FN Customer Number")
+        key("BET FN Key14"; "BET FN Customer Number")
         {
-            MaintainSIFTIndex = false;
         }
+        key("BET FN Key15"; Name, "First Name", City, "Post Code", Address)
+        {
+        }
+        key("BET FN Key16"; "Country/Region Code")
+        {
+        }
+        key("BET FN Key17"; "First Name")
+        {
+        }
+
     }
 
 }

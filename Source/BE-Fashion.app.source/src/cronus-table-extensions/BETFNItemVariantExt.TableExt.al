@@ -188,17 +188,11 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
     }
     keys
     {
-        // Fashion Keys:  Item No.,Size Run,Size,Colour
-        //                Item No.,Colour,Size Run,Sequence Size
-        // 
-        // Alte FN Keys:
-        // key(Key4; "Item No.", "Size Run", Size, Colour)
-        // {
-        // }
-        // key(Key5; "Item No.", Colour, "Size Run", "Sequence Size")
-        // {
-        // }
-        key(Key1; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Sequence", "BET FN Sequence Size")
+
+        key("BET FN Key5"; "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
+        {
+        }
+        key("BET FN Key6"; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Sequence", "BET FN Sequence Size")
         {
         }
     }

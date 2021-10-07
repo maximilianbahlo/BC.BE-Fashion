@@ -15,4 +15,10 @@ tableextension 5407855 "BET FN GL Entry Ext" extends "G/L Entry"
         }
         #endregion [intercompany]
     }
+    keys
+    {
+        key("BET FN Key1"; "BET FN Intercompany Transac No")
+        {
+        }
+    }
 }

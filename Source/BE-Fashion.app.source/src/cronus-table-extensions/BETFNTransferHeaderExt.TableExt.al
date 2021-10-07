@@ -187,21 +187,11 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
 
     keys
     {
-        // Fashion Keys:  Transfer-from Code,Transfer-to Code
-        //                From Replenishment Doc.-No.,Transfer-from Code,Transfer-to Code,Status  => Nachsortierung
-        // 
-        // Fashion Keys:
-        // key(Key2; "Transfer-from Code", "Transfer-to Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key3; "From Replenishment Doc.-No.", "Transfer-from Code", "Transfer-to Code", Status)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }        
-        key(Key3; "BET FN From Rplnsht Doc No")
+        key("BET FN Key2"; "Transfer-from Code", "Transfer-to Code", Status)
         {
-            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key3"; "BET FN From Rplnsht Doc No")
+        {
         }
     }
 }

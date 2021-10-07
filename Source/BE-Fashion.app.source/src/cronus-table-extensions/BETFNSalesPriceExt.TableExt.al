@@ -72,11 +72,5 @@ tableextension 5232701 "BET FN Sales Price Ext" extends "Sales Price"
 
     keys
     {
-        // Fashion Keys:  Price List Code
-        // 
-        // Fashion Key:
-        // key(Key3; "Price List Code")
-        // {
-        // }
     }
 }

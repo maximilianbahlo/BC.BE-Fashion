@@ -337,14 +337,10 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
 
     keys
     {
-        // Fashion Keys:
-        // key(Key11; "Comp. Prov. Document No.")
-        // {
-        // }
-        // key(Key12; "Due Date")
-        // {
-        // }
-        key(Key1; "BET FN Component Prov Doc No")
+        key("BET FN Key11"; "BET FN Component Prov Doc No")
+        {
+        }
+        key("BET FN Key12"; "Due Date")
         {
         }
     }

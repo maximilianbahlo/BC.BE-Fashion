@@ -438,19 +438,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
 
     keys
     {
-        // Fashion Key: Head Establishment,Branch No.
-        // 
-        // Alte FN Keys:
-        // key(Key16; "Head Establishment", "Branch No.")
-        // {
-        // }
-        // key(Key17; "Head Establishment", "Organization Unit No.", "Customer Structure Sorting", "Branch No.")
-        // {
-        // }
-        key(Key1; "BET FN Head Establishment No", "BET FN Branch No")
+
+        key("BET FN Key21"; "BET FN Head Establishment No", "BET FN Branch No")
         {
         }
-        key(Key2; "BET FN Head Establishment No", "BET FN Organization Unit No", "BET FN Customer Struc Sortg", "BET FN Branch No")
+        key("BET FN Key22"; "BET FN Head Establishment No", "BET FN Organization Unit No", "BET FN Customer Struc Sortg", "BET FN Branch No")
         {
         }
     }

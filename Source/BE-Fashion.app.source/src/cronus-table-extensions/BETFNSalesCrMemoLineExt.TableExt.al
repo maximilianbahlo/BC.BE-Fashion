@@ -577,21 +577,11 @@ tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Li
 
     keys
     {
-        // Fashion Keys:  No.,Colour,Size Run,Size,Posting Date
-        // 
-        // Fashion Keys:
-        // key(Key8; "No.", Colour, "Size Run", Size, "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key9; "Document No.", "Location Code")
-        // {
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Amount, "Amount Including VAT";
-        // }
-        key(Key8; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        key("BET FN Key8"; "No.", "Variant Code", "Posting Date")
         {
-            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key10"; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        {
         }
     }
 }

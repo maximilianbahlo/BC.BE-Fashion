@@ -134,11 +134,8 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
 
     keys
     {
-        // alte FN Keys
-        // key(Key3; "Source No.", "Location Code", "Source Type")
-        // {
-        // }
-        key(Key1; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
+
+        key("BET FN Key3"; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
         {
         }
     }

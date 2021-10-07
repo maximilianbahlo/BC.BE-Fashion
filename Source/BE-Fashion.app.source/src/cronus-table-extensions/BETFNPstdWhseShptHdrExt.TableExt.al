@@ -306,17 +306,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
 
     keys
     {
-        // FASHION KEYS:  Destination No.,Destination Type
-        //                Create OUT DESADV  => EDI
-        // 
-        // Alte Fashion Keys:
-        // key(Key4; "Destination No.", "Destination Type")
-        // {
-        // }
-        // key(Key5; "Posting Date")
-        // {
-        // }
-        key(Key1; "BET FN Destination No", "BET FN Destination Type")
+        key("BET FN Key5"; "BET FN Destination No", "BET FN Destination Type")
         {
         }
     }

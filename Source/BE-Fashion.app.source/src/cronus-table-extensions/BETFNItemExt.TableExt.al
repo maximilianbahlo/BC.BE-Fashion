@@ -863,76 +863,31 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
     keys
     {
-        // Fashion Keys: Sorting
-        //               Ident Numbers Type
-        //               Item Category Code
-        //               Ingredient,Item Category Code
-        //               NOS,Replenishment by
-        //               Collection
-        //               To Correct
-        //               Webshop Item  => [be-commerce] (BC)
-        // Alte FN-Keys:
-        // key(Key17; Sorting)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key18; "Ident Numbers Type")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key19; "Item Category Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key20; Ingredient, "Item Category Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key21; NOS, "Replenishment by")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key22; Collection)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key23; "To Correct")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key24; "Webshop Item")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        key(Key1; "BET FN Sorting")
+
+
+        key("BET FN Key19"; "Item Category Code")
         {
-            MaintainSIFTIndex = false;
         }
-        key(Key2; "BET FN Identification Nos Type")
+        key("BET FN Key20"; "BET FN Sorting")
         {
-            MaintainSIFTIndex = false;
         }
-        key(Key3; "BET FN Ingredient")
+        key("BET FN Key21"; "BET FN Identification Nos Type")
         {
-            MaintainSIFTIndex = false;
         }
-        key(Key4; "BET FN NOS", "BET FN Replenishment by")
+        key("BET FN Key22"; "BET FN Ingredient")
         {
-            MaintainSIFTIndex = false;
         }
-        key(Key5; "BET FN Collection")
+        key("BET FN Key23"; "BET FN NOS", "BET FN Replenishment by")
         {
-            MaintainSIFTIndex = false;
         }
-        key(Key6; "BET FN To Correct")
+        key("BET FN Key24"; "BET FN Collection")
         {
-            MaintainSIFTIndex = false;
-            MaintainSQLIndex = false;
         }
-        key(Key7; "BET FN WS Item")
+        key("BET FN Key25"; "BET FN To Correct")
         {
-            MaintainSIFTIndex = false;
+        }
+        key("BET FN Key26"; "BET FN WS Item")
+        {
         }
     }
 

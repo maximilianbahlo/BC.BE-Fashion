@@ -19,5 +19,12 @@ tableextension 5407853 "BET FN General Journal Ln Ext" extends "Gen. Journal Lin
         }
         #endregion [intercompany]
     }
+    keys
+    {
+        key("BET FN Key2"; "BET FN Intercompany Transac No")
+        {
+
+        }
+    }
 
 }

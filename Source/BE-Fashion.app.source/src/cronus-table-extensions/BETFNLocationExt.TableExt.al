@@ -607,35 +607,16 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
     keys
     {
-        // Fashion Keys: Ranking,Sequence
-        //               Sequence
-        //               Ranking,Sequence for distribution
-        //
-        // Alte FN Keys
-        // key(Key4; Ranking, Sequence)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key5; Sequence)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key6; Ranking, "Sequence for distribution")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key7; "Attached to Company")
-        // {
-        // }
-        key(Key1; "BET FN Ranking", "BET FN Sequence")
+
+        key("BET FN Key10"; "BET FN Ranking", "BET FN Sequence")
         {
             MaintainSIFTIndex = false;
         }
-        key(Key2; "BET FN Ranking", "BET FN Sequence For Distrn")
+        key("BET FN Key11"; "BET FN Ranking", "BET FN Sequence For Distrn")
         {
             MaintainSIFTIndex = false;
         }
-        key(Key3; "BET FN Attached to Company")
+        key("BET FN Key12"; "BET FN Attached to Company")
         {
         }
     }

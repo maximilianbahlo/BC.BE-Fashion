@@ -278,14 +278,8 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
 
     keys
     {
-        // Alte FN-Keys:
-        // key(Key4; "Whse. Receipt No.", "Source Type", "Vendor Shipment No.")
-        // {
-        // }
-        // key(Key5; "Posting Date")
-        // {
-        // }
-        key(Key1; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
+
+        key(BET_FN_Key5; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
         {
         }
     }

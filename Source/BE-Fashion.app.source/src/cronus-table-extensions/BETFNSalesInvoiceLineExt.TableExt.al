@@ -561,16 +561,8 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
 
     keys
     {
-        // Fashion Keys:  No.,Variant Code,Bill-to Customer No.,Type
-        // 
-        // Fashion Keys:
-        // key(Key9; "No.", "Variant Code", "Bill-to Customer No.", Type)
-        // {
-        // }
-        // key(Key10; "Document No.", "Location Code")
-        // {
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Amount, "Amount Including VAT";
-        // }  
+        key("BET FN Key9"; "No.", "Variant Code", "Bill-to Customer No.", Type)
+        {
+        }
     }
 }

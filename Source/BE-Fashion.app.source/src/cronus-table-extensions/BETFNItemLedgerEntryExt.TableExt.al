@@ -382,135 +382,19 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
 
     keys
     {
-        // Fashion Keys:  Source Type,Source No.,Entry Type,Item No.,Variant Code,Posting Date,Positive
-        //                Item No.,Variant Code
-        //                Item No.,Open,Positive
-        //                Entry Type,Location Code,Restocking Proposal Done
-        // Alte FN-Keys:
-        //     key(Key1; "Entry No.")
-        // {
-        //     Clustered = true;
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key2; "Item No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Invoiced Quantity", Quantity;
-        // }
-        // key(Key3; "Item No.", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key4; "Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date")
-        // {
-        //     SumIndexFields = Quantity, "Invoiced Quantity";
-        // }
-        // key(Key5; "Source Type", "Source No.", "Item No.", "Variant Code", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key6; "Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity, "Remaining Quantity";
-        // }
-        // key(Key7; "Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date", "Expiration Date", "Lot No.", "Serial No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Quantity, "Remaining Quantity";
-        // }
-        // key(Key8; "Country/Region Code", "Entry Type", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key9; "Document No.", "Document Type", "Document Line No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key10; "Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Global Dimension 1 Code", "Global Dimension 2 Code", "Location Code", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity, "Invoiced Quantity";
-        // }
-        // key(Key11; "Source Type", "Source No.", "Global Dimension 1 Code", "Global Dimension 2 Code", "Item No.", "Variant Code", "Posting Date")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key12; "Order Type", "Order No.", "Order Line No.", "Entry Type", "Prod. Order Comp. Line No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key13; "Item No.", "Applied Entry to Adjust")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key14; "Item No.", Positive, "Location Code", "Variant Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key15; "Entry Type", Nonstock, "Item No.", "Posting Date")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key16; "Item No.", "Location Code", Open, "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Remaining Quantity";
-        // }
-        // key(Key17; "Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key18; "Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key19; "Item No.", Open, "Variant Code", "Location Code", "Item Tracking", "Lot No.", "Serial No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Remaining Quantity";
-        // }
-        // key(Key20; "Lot No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key21; "Serial No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key22; "Source Type", "Source No.", "Entry Type", "Item No.", "Variant Code", "Posting Date", Positive)
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key23; "Item No.", "Variant Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key24; "Item No.", Open, Positive)
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key25; "Entry Type", "Location Code", "Restocking Proposal Done")
-        // {
-        // }
-        // Fashion Keys:  Source Type,Source No.,Entry Type,Item No.,Variant Code,Posting Date,Positive
-        //                Item No.,Variant Code
-        //                Item No.,Open,Positive
-        //                Entry Type,Location Code,Restocking Proposal Done
+
+        key("BET FN Key22"; "Source Type", "Source No.", "Entry Type", "Item No.", "Variant Code", "Posting Date", Positive)
+        {
+            MaintainSqlIndex = false;
+            SumIndexFields = Quantity;
+        }
+        key("BET FN Key23"; "Item No.", "Variant Code")
+        {
+
+        }
+        key("BET FN Key24"; "Item No.", Open, Positive)
+        {
+        }
+
     }
 }

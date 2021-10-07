@@ -583,15 +583,23 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
 
     keys
     {
-        // Fashion Keys:
-        // key(Key7; "No.", Colour, "Size Run", Size, "Posting Date")
-        // {
-        // }
-        // key(Key8; "Bill-to Customer No.", Type, "No.", "Variant Code")
-        // {
-        // }
-        // key(Key9; "Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Complete in Invoice", "Qty. Shipped Not Invoiced", "Authorized for Credit Card")
-        // {
-        // }
+
+        key("BET FN Key7"; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        {
+        }
+        key("BET FN Key8"; "No.", "Variant Code", "Posting Date")
+        {
+        }
+
+        key("BET FN Key9"; "Bill-to Customer No.", Type, "No.", "Variant Code")
+        {
+        }
+        key("BET FN Key10"; "Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Qty. Shipped Not Invoiced", "Authorized for Credit Card")
+        {
+        }
+        key("BET FN Key11"; "BET FN Complete In Invoice")
+        {
+
+        }
     }
 }
