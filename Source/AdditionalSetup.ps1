@@ -24,7 +24,7 @@ az login --allow-no-subscriptions
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
 az extension add --name azure-devops
 
-# Get latest BE-terna Controladdins
+# Get latest BE-terna Controladdins app
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
 Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
 $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
@@ -33,7 +33,7 @@ if($ExistingApp){
    }
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "18.0.*" --path $SourcePath
 
-# Get latest BE-Code
+# Get latest BE-Code app
 # https://dev.azure.com/BE-terna-Development/BC.BE-Code/
 Write-Host "Get latest BE-Code..." -ForegroundColor Magenta
 $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
