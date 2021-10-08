@@ -119,4 +119,4 @@ steps:
     displayName: 'Update Changelog'
     inputs:
       filePath: 'D:\Repos\BC.PSScripts\UpdateWikiChangeLog.ps1'
-      arguments: '-WikiPageUrl $(WikiPageUrl) -RepositoryId $(Build.Repository.ID) -PullRequestId $(System.PullRequest.PullRequestId) -Version $(artifactVersion) -Token $(System.AccessToken)'
+      arguments: '-WikiPageUrl $(WikiPageUrl) -RepositoryId $(Build.Repository.ID) -PullRequestId $(Build.QueuedById) -Version $(artifactVersion) -Token $(System.AccessToken)'
