@@ -115,8 +115,3 @@ steps:
       Contents: |
         BE-terna_BE-terna Controladdins_*.app
         BE-terna_BE-Code_*.app
-  - task: PowerShell@2
-    displayName: 'Update Changelog'
-    inputs:
-      filePath: 'D:\Repos\BC.PSScripts\UpdateWikiChangeLog.ps1'
-      arguments: '-WikiPageUrl $(WikiPageUrl) -RepositoryId $(Build.Repository.ID) -PullRequestId $(Build.QueuedById) -Version $(artifactVersion) -Token $(System.AccessToken)'
