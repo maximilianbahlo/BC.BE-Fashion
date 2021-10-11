@@ -99,7 +99,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
         #region [email]
         addlast(navigation)
         {
-            action(ActionName)
+            action(BETFNEmailDocumentEntries)
             {
                 ApplicationArea = All;
                 Caption = 'Email Document Entries';

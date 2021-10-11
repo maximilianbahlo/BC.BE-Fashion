@@ -213,7 +213,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
         #region [email]
         addlast(navigation)
         {
-            action(ActionName)
+            action(BETFNEmailDocumentEntries)
             {
                 ApplicationArea = All;
                 Caption = 'Email Document Entries';

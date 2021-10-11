@@ -320,6 +320,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 }
                 action("Physical Whse. Receipt")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Expected Whse. Receipts';
                     Image = Calculate;
                     ToolTip = 'Calculate Expected Whse. Receipts.';

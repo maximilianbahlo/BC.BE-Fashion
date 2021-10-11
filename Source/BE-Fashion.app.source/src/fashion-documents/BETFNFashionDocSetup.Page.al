@@ -24,6 +24,7 @@ page 5079272 "BET FN Fashion Documents Setup"
                 {
                     field("Source Table No."; Rec."Source Table No.")
                     {
+                        ApplicationArea = All;
                         ToolTip = 'Specifies the table id where external documents should be attached.';
 
                         trigger OnValidate()
