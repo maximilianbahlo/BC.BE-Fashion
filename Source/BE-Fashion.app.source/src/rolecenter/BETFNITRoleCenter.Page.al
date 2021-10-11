@@ -197,12 +197,12 @@ page 5407550 "BET FN IT Role Center"
                     Tooltip = 'User Setup';
                     RunObject = Page "User Setup";
                 }
-                action("User Personalization")
+                action("User Settings")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalizations';
-                    Tooltip = 'User Personalizations';
-                    RunObject = Page "User Personalization List";
+                    Caption = 'User Settings';
+                    Tooltip = 'User Settings';
+                    RunObject = Page "User Settings List";
                 }
                 action("Warehouse Employee")
                 {
@@ -377,9 +377,9 @@ page 5407550 "BET FN IT Role Center"
                 action(Action5079276)
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalizations';
-                    Tooltip = 'User Personalizations';
-                    RunObject = Page "User Personalization List";
+                    Caption = 'User Settings';
+                    Tooltip = 'User Settings';
+                    RunObject = Page "User Settings List";
                 }
                 action(Action5079275)
                 {

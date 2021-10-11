@@ -345,7 +345,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
             if WarehouseActivityHeader_PT."BET FN Whse Document No" = '' then begin
                 WarehouseShipmentHeader_LT.Get(WarehouseActivityLine_PT."Whse. Document No.");
 
-                WarehouseActivityHeader_PT."BET FN Whse Document Type" := WarehouseActivityLine_PT."Whse. Document Type";
+                WarehouseActivityHeader_PT."BET FN Whse Document Type" := WarehouseActivityLine_PT."Whse. Document Type".AsInteger();
                 WarehouseActivityHeader_PT."BET FN Whse Document No" := WarehouseActivityLine_PT."Whse. Document No.";
                 WarehouseActivityHeader_PT."BET FN Picking Type" := WarehouseShipmentHeader_LT."BET FN Picking Type";
                 HeaderIsChanged_P := true;

@@ -132,12 +132,12 @@ page 5079448 "BET FN Calendar Subpage"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(PeriodFormMgt.FindDate(Which, Rec, ItemPeriodLength));
+        exit(PeriodPageManagement.FindDate(Which, Rec, AnalysisPeriodType));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
     begin
-        exit(PeriodFormMgt.NextDate(Steps, Rec, ItemPeriodLength));
+        exit(PeriodPageManagement.NextDate(Steps, Rec, AnalysisPeriodType));
     end;
 
     trigger OnOpenPage()
@@ -149,8 +149,8 @@ page 5079448 "BET FN Calendar Subpage"
     var
         BaseCalendarChange: Record "Base Calendar Change";
         ModProcLine_GT: Record "BET FN Model Procedure Line";
-        PeriodFormMgt: Codeunit PeriodFormManagement;
-        ItemPeriodLength: Option Day,Week,Month,Quarter,Year,Period;
+        PeriodPageManagement: Codeunit PeriodPageManagement;
+        AnalysisPeriodType: Enum "Analysis Period Type";
         Nonworking: Boolean;
         DescriptionText: Text[50];
         CurrCalendarCode: Code[10];

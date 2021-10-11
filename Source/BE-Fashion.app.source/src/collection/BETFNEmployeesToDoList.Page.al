@@ -18,12 +18,11 @@ page 5079439 "BET FN Employees To Do List"
             group("Tasks Deadline")
             {
                 Caption = 'Tasks Deadline';
-                field("Period Type"; PeriodType_G)
+                field("Period Type"; AnalysisPeriodType)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Period Type.';
                     Caption = 'View by';
-                    OptionCaption = 'Day,Week,Month,Quarter,Year,Accounting Period';
 
                     trigger OnValidate()
                     begin
@@ -630,7 +629,7 @@ page 5079439 "BET FN Employees To Do List"
         PurchPerson_GT: Record "Salesperson/Purchaser";
         MatrixRecord_GT: Record Date;
         MatrixRecords_GT: array[32] of Record Date;
-        PeriodType_G: Option Day,Week,Month,Quarter,Year,"Accounting Period";
+        AnalysisPeriodType: Enum "Analysis Period Type";
         QtyType_G: Option "Net Change","Balance at Date";
         RoundingFactor_G: Option "None","1","1000","1000000";
         TotalNosTasks_G: Decimal;
@@ -682,7 +681,7 @@ page 5079439 "BET FN Employees To Do List"
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
     begin
-        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, 32, false, PeriodType_G, '',
+        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, 32, false, AnalysisPeriodType, '',
           MATRIX_PKFirstRecInCurrSet, MATRIX_CaptionSet, MATRIX_CaptionRange, MATRIX_CurrSetLength, MatrixRecords_GT);
     end;
 

@@ -682,7 +682,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 CreatePutAway.SetCrossDockValues(true);
 
                 if ItemTrackingMgt.GetWhseItemTrkgSetup(PostedWhseRcptLine."Item No.") then
-                    ItemTrackingMgt.InitItemTrkgForTempWkshLine(
+                    ItemTrackingMgt.InitItemTrackingForTempWhseWorksheetLine(
                       WhseWkshLine."Whse. Document Type"::Receipt,
                       PostedWhseRcptLine."No.", PostedWhseRcptLine."Line No.",
                       PostedWhseRcptLine."Source Type", PostedWhseRcptLine."Source Subtype",

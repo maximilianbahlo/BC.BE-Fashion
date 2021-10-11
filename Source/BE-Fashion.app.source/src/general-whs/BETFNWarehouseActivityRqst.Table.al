@@ -11,13 +11,11 @@ table 5407674 "BET FN Warehouse Activity Rqst"
 
     fields
     {
-        field(1; "Activity Type"; Option)
+        field(1; "Activity Type"; Enum "Warehouse Activity Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Activity Type';
             Editable = false;
-            OptionCaption = ' ,Put-away,Pick,Movement,Invt. Put-away,Invt. Pick,Invt. Movement';
-            OptionMembers = " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick","Invt. Movement";
         }
         field(2; "No."; Code[20])
         {

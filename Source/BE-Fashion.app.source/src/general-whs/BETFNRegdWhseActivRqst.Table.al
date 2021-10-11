@@ -11,12 +11,10 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
 
     fields
     {
-        field(1; "Activity Type"; Option)
+        field(1; "Activity Type"; Enum "Warehouse Activity Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Activity Type';
-            OptionCaption = ' ,Put-away,Pick,Movement';
-            OptionMembers = " ","Put-away",Pick,Movement;
         }
         field(2; "No."; Code[20])
         {

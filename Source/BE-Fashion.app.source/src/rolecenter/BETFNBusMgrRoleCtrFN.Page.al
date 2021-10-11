@@ -231,12 +231,12 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                     Tooltip = 'Profiles';
                     RunObject = Page "Profile List";
                 }
-                action("User Personalization")
+                action("User Settings")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalizations';
-                    Tooltip = 'User Personalizations';
-                    RunObject = Page "User Personalization List";
+                    Caption = 'User Settings';
+                    Tooltip = 'User Settings';
+                    RunObject = Page "User Settings List";
                 }
             }
         }

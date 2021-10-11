@@ -37,12 +37,10 @@ table 5407682 "BET FN Picking Carriage Header"
             NotBlank = true;
             TableRelation = Location;
         }
-        field(10; "Warehouse Activity Header Type"; Option)
+        field(10; "Warehouse Activity Header Type"; Enum "Warehouse Activity Type")
         {
             Caption = 'Warehouse Activity Header Type';
             DataClassification = CustomerContent;
-            OptionCaption = ' ,Put-away,Pick,Movement,Invt. Put-away,Invt. Pick,Invt. Movement';
-            OptionMembers = " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick","Invt. Movement";
         }
         field(11; "Warehouse Activity Header No."; Code[20])
         {

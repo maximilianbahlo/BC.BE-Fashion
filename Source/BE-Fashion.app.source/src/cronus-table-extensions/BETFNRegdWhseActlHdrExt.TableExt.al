@@ -42,7 +42,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         }
         field(5232657; "BET FN No Of Whse Activ Rqsts"; Integer)
         {
-
             BlankZero = true;
             CalcFormula = Count("BET FN Regd Whse Activ Rqst" WHERE("Activity Type" = FIELD(Type),
                                                                         "No." = FIELD("No.")));

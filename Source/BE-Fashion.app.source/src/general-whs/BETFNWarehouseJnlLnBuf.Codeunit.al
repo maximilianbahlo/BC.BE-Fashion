@@ -87,7 +87,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         WhseJnlLine."Qty. per Unit of Measure" := PostedWhseShptLine."Qty. per Unit of Measure";
         WhseJnlLine.SetSource(PostedWhseShptLine."Source Type", PostedWhseShptLine."Source Subtype", PostedWhseShptLine."Source No.", PostedWhseShptLine."Source Line No.", 0);
         WhseJnlLine."Source Document" := PostedWhseShptLine."Source Document";
-        WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Shipment, PostedWhseShptLine."No.", PostedWhseShptLine."Line No.");
+        WhseJnlLine.SetWhseDocument(WhseJnlLine."Whse. Document Type"::Shipment, PostedWhseShptLine."No.", PostedWhseShptLine."Line No.");
         GetItemUnitOfMeasure_FN(PostedWhseShptLine."Item No.", PostedWhseShptLine."Unit of Measure Code");
         WhseJnlLine.Cubage := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Cubage;
         WhseJnlLine.Weight := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Weight;

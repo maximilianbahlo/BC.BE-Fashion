@@ -111,16 +111,16 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         if AssemblyLine.Type <> AssemblyLine.Type::" " then
             AssemblyLine.Validate(
               "Quantity per",
-              AssemblyLine.CalcQuantityFromBOM(
-                ProductionBOMLine_PT.Type.AsInteger(), ProductionBOMLine_PT."Quantity per", 1, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+              AssemblyLine.CalcBOMQuantity(
+                ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", 1, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
         AssemblyLine.Validate(
           Quantity,
-          AssemblyLine.CalcQuantityFromBOM(
-            ProductionBOMLine_PT.Type.AsInteger(), ProductionBOMLine_PT."Quantity per", AsmHeader.Quantity, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+          AssemblyLine.CalcBOMQuantity(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader.Quantity, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
         AssemblyLine.Validate(
           "Quantity to Consume",
-          AssemblyLine.CalcQuantityFromBOM(
-            ProductionBOMLine_PT.Type.AsInteger(), ProductionBOMLine_PT."Quantity per", AsmHeader."Quantity to Assemble", AsmHeader."Qty. per Unit of Measure",
+          AssemblyLine.CalcBOMQuantity(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader."Quantity to Assemble", AsmHeader."Qty. per Unit of Measure",
             AssemblyLine."Resource Usage Type"));
         AssemblyLine.ValidateDueDate(AsmHeader, AsmHeader."Starting Date", ShowDueDateBeforeWorkDateMessage);
         DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WorkDate()) and ShowDueDateBeforeWorkDateMessage;

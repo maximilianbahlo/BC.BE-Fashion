@@ -79,12 +79,11 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         SetColumns(SetWanted_G::First);
                     end;
                 }
-                field("Period Type"; PeriodType_G)
+                field("Period Type"; AnalysisPeriodType)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Period Type.';
                     Caption = 'View by';
-                    OptionCaption = 'Day,Week,Month,Quarter,Year,Accounting Period';
 
                     trigger OnValidate()
                     begin
@@ -541,7 +540,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         SetColumns(SetWanted_G::First);
         Rec.SetFilter(Code, BranchFilter_G);
 
-        PeriodType_G := PeriodType_G::Day;
+        AnalysisPeriodType := AnalysisPeriodType::Day;
         SetColumns(SetWanted_G::First);
         Type_G := 0;
         ValueType_G := ValueType_G::Gross;
@@ -555,7 +554,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
     var
         MatrixRecords_GT: array[12] of Record Date;
-        PeriodType_G: Option Day,Week,Month,Quarter,Year,"Accounting Period";
+        AnalysisPeriodType: Enum "Analysis Period Type";
         QtyType_G: Option "Net Change","Balance at Date";
         ValueType_G: Option Gross,Net,Purchase,"Sales Value",Quantity;
         DateFilter_G: Text[30];
@@ -621,7 +620,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
     begin
-        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, PeriodType_G, DateFilter_G, PKFirstRecInCurrSet_G,
+        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, AnalysisPeriodType, DateFilter_G, PKFirstRecInCurrSet_G,
           MatrixColumnCaptions_G, ColumnSet_G, CurrSetLength_G, MatrixRecords_GT);
         SetMatrix();
     end;
