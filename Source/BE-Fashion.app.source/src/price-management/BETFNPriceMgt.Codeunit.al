@@ -676,6 +676,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                         BETFNPriceMgtDetailLine."Reduction Date",
                                         BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
                                         0,
+                                        CustomerPriceGroup."Price Includes VAT",
                                         Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
                                         BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
                                         BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
@@ -718,6 +719,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                             BETFNPriceMgtDetailLine."Reduction Date",
                                             BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
                                             0,
+                                            CustomerPriceGroup."Price Includes VAT",
                                             Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
                                                  BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
                                             BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
@@ -730,7 +732,7 @@ codeunit 5079252 "BET FN Price Mgt"
     local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                StartingDate: Date;
                                                                                                                                                                                                GrSalesPrice: Decimal;
-                                                                                                                                                                                               SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+                                                                                                                                                                                               SuggestedRetailPrice: Decimal; PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
@@ -766,6 +768,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                     CurrencyCode, // CurrencyCode
                                     UOMCode, // Unit of Measure Code
                                     SuggestedRetailPrice, // Suggested Retail Price
+                                    PriceIncludesVAT, // Price Including VAT
                                     BETFNSourceType, // BET FN Source Type
                                     BETFNSourceNo, // BET FN Source No
                                     BETFNSourceLineNo, // BET FN Source Line No

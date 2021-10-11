@@ -11,7 +11,7 @@ codeunit 5079263 "BET FN C7020 Sls Line Price EH"
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [price-calculation] Add additional values from sales line to price calc buffer
-        BETFNSalesPriceCalcFuncs.CopyValuesFromSalesLineToBuffer(PriceCalculationBuffer, SalesLine);
+        BETFNSalesPriceCalcFuncs.CopyValuesFromSalesLineToBuffer(PriceCalculationBuffer, SalesHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", 'OnAfterSetPrice', '', false, false)]

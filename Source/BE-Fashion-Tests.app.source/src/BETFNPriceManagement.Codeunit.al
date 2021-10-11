@@ -681,6 +681,10 @@ codeunit 92022 "BET FN Price Management"
         BETFNPriceMgtLine.SetRange("Document No.", BETFNPriceMgtHeader."No.");
         BETFNPriceMgtLine.FindLast();
         BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", PriceListLine."Unit Price");
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -720,6 +724,10 @@ codeunit 92022 "BET FN Price Management"
         BETFNPriceMgtLine.FindLast();
         BETFNPriceMgtLine.TestField("Curr. Gross Sales Price (LCY)", PriceListLine."Unit Price");
         BETFNPriceMgtLine.TestField("Variant Prices Exist", false);
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -775,6 +783,10 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.TestField("Vendor Item No.", Item."Vendor Item No.");
             BETFNPriceMgtDetailLine.TestField("Vendor No.", Item."Vendor No.");
         until ItemVariant.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -802,7 +814,7 @@ codeunit 92022 "BET FN Price Management"
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
-        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
         BETFNPriceMgtLine.Validate("Perform Reduction", true);
         BETFNPriceMgtLine.Modify(true);
@@ -832,6 +844,10 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.FindFirst();
             Assert.AreNearlyEqual(PriceListLine."Unit Price", BETFNPriceMgtDetailLine."Curr. Gross Sales Price (LCY)", 0.0001, 'Unit Price differs');
         until ItemVariant.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -859,7 +875,7 @@ codeunit 92022 "BET FN Price Management"
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
-        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
 
         // [WHEN] Reduce sales price by 10%
@@ -881,6 +897,10 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.FindFirst();
             Assert.AreNearlyEqual(BETFNPriceMgtDetailLine."Curr. Gross Sales Price (LCY)" * 0.9, BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 0.01, 'New Gross Sales Price differs');
         until ItemVariant.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -909,7 +929,7 @@ codeunit 92022 "BET FN Price Management"
         // [GIVEN] Create new item with variants and new price management document with retail cust. price group
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
-        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
 
         // [WHEN] Reduce sales price by 10%
@@ -932,6 +952,10 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.FindFirst();
             Assert.AreEqual(Round(GetRoundedPrice(ReducedSalesPrice, BETFNPriceMgtDetailLine), 2), Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)", 2), 'New rounded Gross Sales Price differs');
         until ItemVariant.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -960,7 +984,7 @@ codeunit 92022 "BET FN Price Management"
         // [GIVEN] Create new price management and reduce sales price by 10%
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
         CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
-        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
         BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
         BETFNPriceMgtLine.Validate(Value, 10); // 10%
@@ -1003,6 +1027,10 @@ codeunit 92022 "BET FN Price Management"
             PriceListLine.FindFirst();
             PriceListLine.TestField("Starting Date", BETFNPriceMgtDetailLine."Reduction Date");
         until ItemVariant.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     [Test]
@@ -1042,7 +1070,7 @@ codeunit 92022 "BET FN Price Management"
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Asset No.", Item."No.");
         PriceListLine.DeleteAll();
-        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100);
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
 
         AddStockForItem(Item, 100, BETFNPriceMgtHeader."Customer Price Group");
         CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
@@ -1112,6 +1140,10 @@ codeunit 92022 "BET FN Price Management"
                 BETFNStockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
             until ItemLedgerEntry.Next() = 0;
         until BETFNPostedPriceMgtDtlLn.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
     #region handler
@@ -1272,9 +1304,10 @@ codeunit 92022 "BET FN Price Management"
     /// <param name="Item"></param>
     /// <param name="BETFNPriceMgtHeader"></param>
     /// <param name="BaseUnitPrice"></param>
-    local procedure AddItemVariantSalesPricesV16(PriceListHeader: Record "Price List Header"; Item: Record Item; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BaseUnitPrice: Decimal)
+    local procedure AddItemVariantSalesPricesV16(PriceListHeader: Record "Price List Header"; Item: Record Item; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BaseUnitPrice: Decimal; IncrementBy: Decimal)
     var
         ItemVariant: Record "Item Variant";
+        CustomerPriceGroup: Record "Customer Price Group";
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
@@ -1292,6 +1325,8 @@ codeunit 92022 "BET FN Price Management"
             // SalesPrice.Validate("Unit Price", BaseUnitPrice);
             // BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
             // SalesPrice.insert(true);
+
+            CustomerPriceGroup.Get(BETFNPriceMgtHeader."Customer Price Group");
 
             NextLineNo := 0;
             BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
@@ -1313,12 +1348,13 @@ codeunit 92022 "BET FN Price Management"
                                 '', // CurrencyCode -> always LCY
                                 '', // Unit of Measure Code
                                 0,
+                                CustomerPriceGroup."Price Includes VAT",
                                 Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
                                 '', // BET FN Source No
                                 0, // BET FN Source Line No
                                 NullGuid // BET FN Source ID
                                 ); // Suggested Retail Price
-            BaseUnitPrice := BaseUnitPrice + BaseUnitPrice * 0.1;
+            BaseUnitPrice := BaseUnitPrice + IncrementBy;
         until ItemVariant.Next() = 0;
     end;
 

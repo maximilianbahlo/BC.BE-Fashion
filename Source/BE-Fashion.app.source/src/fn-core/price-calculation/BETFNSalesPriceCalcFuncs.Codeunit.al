@@ -156,6 +156,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         Item: Record Item;
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+        VATPostingSetup: Record "VAT Posting Setup";
     begin
         SalesLine."Sell-to Customer No." := CustomerCode;
         SalesLine."Customer Price Group" := CustomerPriceGroupCode;
@@ -179,8 +182,19 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         Item.Get(ItemNo);
         SalesLine."VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
 
-        // über CopyValuesFromSalesLineToBuffer() werden die Felder "VAT Bus. Posting Group" und
-        // "Prices Including Tax" des Price Calculation Buffers entweder aus dem Debitor oder der Debitorenpreissgruppe  gefüllt.
+        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
+            // PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
+            SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
+        end else
+            if SalesLine."Customer Price Group" <> '' then begin
+                CustomerPriceGroup.Get(SalesLine."Customer Price Group");
+                SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
+            end;
+
+        if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
+            SalesLine."VAT %" := VATPostingSetup."VAT %";
+
+        // über CopyValuesFromSalesLineToBuffer() werden die Felder gefüllt, die im Cronus aus dem Sales Header gefüllt werden (hier nicht vorhanden)
     end;
 
     /// <summary>
@@ -528,23 +542,21 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// </summary>
     /// <param name="PriceCalculationBuffer">target price calculation buffer</param>
     /// <param name="SalesLine">source sales line</param>
-    procedure CopyValuesFromSalesLineToBuffer(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesLine: Record "Sales Line")
+    procedure CopyValuesFromSalesLineToBuffer(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
     var
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
+        VATPostingSetup: Record "VAT Posting Setup";
     begin
-        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
-            PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
-            // BC14: SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
-            PriceCalculationBuffer."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
-        end else
-            if SalesLine."Customer Price Group" <> '' then begin
-                CustomerPriceGroup.Get(SalesLine."Customer Price Group");
-                // BC14: SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
-                PriceCalculationBuffer."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
-                PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
-
-            end;
+        if SalesHeader."No." = '' then begin
+            if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
+                PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
+            end else
+                if SalesLine."Customer Price Group" <> '' then begin
+                    CustomerPriceGroup.Get(SalesLine."Customer Price Group");
+                    PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
+                end;
+        end;
     end;
 
     #endregion saleslineprice_eh

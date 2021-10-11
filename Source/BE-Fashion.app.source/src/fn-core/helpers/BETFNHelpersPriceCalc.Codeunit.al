@@ -175,7 +175,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="StartingDate"></param>
     /// <param name="EndingDate"></param>
     /// <param name="LineValue"></param>
-    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal; PriceInclVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     begin
         PriceListLine.Init();
         if LineNo = 0 then
@@ -241,6 +241,8 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
 
         if PriceListLine."Price Type" = PriceListLine."Price Type"::Sale then
             PriceListLine."BET FN Suggested Retail Price" := SuggestedRetailPrice;
+
+        PriceListLine."Price Includes VAT" := PriceInclVAT;
 
         PriceListLine."BET FN Source Type" := BETFNSourceType;
         PriceListLine."BET FN Source No" := BETFNSourceNo;

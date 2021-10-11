@@ -404,7 +404,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
         if PriceListLine.IsEmpty() then begin
             CreateSalesPriceListHeader(PriceListHeader, PurchaseLine);
-            CreateSalesPriceListLine(PriceListHeader, PurchaseLine);
+            CreateSalesPriceListLine(PriceListHeader, PurchaseLine, CustomerPriceGroup."Price Includes VAT");
         end;
 
         // Purchase price
@@ -429,7 +429,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         end;
     end;
 
-    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line"; PriceIncludesVAT: Boolean)
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
@@ -478,6 +478,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     '', // CurrencyCode -> always LCY
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
                                     PurchaseLine."BET FN Gross Sales Price LCY", // Suggested Retail Price
+                                    PriceIncludesVAT, // Price Including VAT
                                     PriceListBETFNSourceType, // BET FN Source Type
                                     PriceListBETFNSourceNo, // BET FN Source No
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No
@@ -672,6 +673,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PurchaseLine."Currency Code", // CurrencyCode
                                     PurchaseLine."Unit of Measure Code", // Unit of Measure Code
                                     0, // Suggested Retail Price
+                                    false, // Price Incl VAT
                                     PriceListBETFNSourceType, // BET FN Source Type
                                     PriceListBETFNSourceNo, // BET FN Source No
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No

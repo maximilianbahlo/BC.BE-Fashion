@@ -576,13 +576,14 @@ table 5079252 "BET FN Price Mgt Line"
     var
         FashionSetup: Record "BET FN Fashion Setup";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
-        FashionSetupRead: Boolean;
+        GotFashionSetup: Boolean;
 
     local procedure GetFashionSetup()
     begin
-        if not FashionSetupRead then
+        if not GotFashionSetup then begin
             FashionSetup.Get();
-        FashionSetupRead := true;
+            GotFashionSetup := true;
+        end;
     end;
 
     local procedure GetHeader()

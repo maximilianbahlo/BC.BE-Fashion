@@ -158,6 +158,47 @@ codeunit 92058 "BET FN Pr Calculation"
     end;
 
     [Test]
+    procedure GetSalesPriceForItemVariantWithVAT()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        CurrentSalesPrice: Decimal;
+        FoundSalesPrice: Decimal;
+    begin
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if GetSalesPrice_FN() finds the current gross sales price of an item variant.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Add variant price
+        // find default price line that has been created for the item
+        FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", '');
+
+        // add sales price = 10 for last item variant
+        CurrentSalesPrice := 10;
+        CreatePriceListLine(PriceListLine2, PriceListLine."Price List Code", PriceListLine."Price Type"::Sale, PriceListLine."Source Type"::"Customer Price Group", '', 'RETAIL', PriceListLine."Asset Type"::Item, Item."No.", ItemVariant.Code, CurrentSalesPrice, PriceListLine.Status::Active);
+
+        // [WHEN] Execute GetSalesPrice_FN()
+        // use fn wrapper function GetSalesPrice_FN() to find sales price
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetSalesPriceV16('', Item."No.", ItemVariant.Code, '', '', '', 'RETAIL', WorkDate());
+
+        // [THEN] Sales price exists and has the same value (10)
+        Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
     procedure GetGrossSalesPriceForLocation()
     var
         Item: Record Item;
@@ -453,6 +494,7 @@ codeunit 92058 "BET FN Pr Calculation"
         '', // Currency Code
         '', // Unit of Measure Code
         10, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
         '', // BET FN Source No
         0, // BET FN Source Line No
@@ -542,6 +584,7 @@ codeunit 92058 "BET FN Pr Calculation"
         '', // Currency Code
         '', // Unit of Measure Code
         20, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
         '', // BET FN Source No
         0, // BET FN Source Line No
@@ -636,6 +679,7 @@ codeunit 92058 "BET FN Pr Calculation"
                                                     '', // Currency Code
                                                     '',
                                                     10,
+                                                    false,
                                                     Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
                                                     '', // BET FN Source No
                                                     0, // BET FN Source Line No

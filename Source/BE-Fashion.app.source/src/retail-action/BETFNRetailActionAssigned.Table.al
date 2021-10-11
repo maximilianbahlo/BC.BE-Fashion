@@ -375,6 +375,7 @@ table 5079257 "BET FN Retail Action Assigned"
                                                     BETFNRetailActionAssigned."Currency Code", // CurrencyCode
                                                     '', // Unit of Measure Code
                                                     BETFNRetailActionAssigned."Unit Price", // Suggested Retail Price
+                                                    true, // Price Including VAT
                                                     Enum::"BET FN Price List Source Type"::"Retail Action", // BET FN Source Type
                                                     BETFNRetailActionAssigned.Action, // BET FN Source No
                                                     0, // BET FN Source Line No

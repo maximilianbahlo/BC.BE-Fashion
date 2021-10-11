@@ -16,7 +16,6 @@ codeunit 92025 "BET FN EDI"
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
-        LibraryRandom: Codeunit "Library - Random";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         isInitialized: Boolean;
 

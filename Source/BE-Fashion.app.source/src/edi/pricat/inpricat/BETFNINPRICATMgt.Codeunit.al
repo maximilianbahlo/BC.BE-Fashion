@@ -1726,6 +1726,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             CurrencyCode, // CurrencyCode
                             UOM, // Unit of Measure Code
                             0, // Suggested Retail Price
+                            false, // Price Including VAT
                             BETFNSourceType, // BET FN Source Type
                             BETFNSourceNo, // BET FN Source No
                             BETFNSourceLineNo, // BET FN Source Line No
@@ -1954,6 +1955,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                                                                                                                                                    SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
         IsHandled: Boolean;
@@ -1987,8 +1989,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                     CurrencyCode, // CurrencyCode
                                     UOMCode, // Unit of Measure Code
                                     SuggestedRetailPrice, // Suggested Retail Price
+                                    CustomerPriceGroup."Price Includes VAT", // Price Including VAT
                                     BETFNSourceType, // BET FN Source Type
-                                        BETFNSourceNo, // BET FN Source No
+                                    BETFNSourceNo, // BET FN Source No
                                     BETFNSourceLineNo, // BET FN Source Line No
                                     BETFNSourceId // BET FN Source ID
                                     ); // Suggested Retail Price

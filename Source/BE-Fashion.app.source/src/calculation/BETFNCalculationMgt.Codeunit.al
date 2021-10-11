@@ -899,10 +899,13 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                                                                                                                                                                                    BETFNSourceLineNo: Integer;
                                                                                                                                                                                                    BETFNSourceId: Guid)
     var
+        CustomerPriceGroup: Record "Customer Price Group";
+        Customer: Record Customer;
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NextLineNo: Integer;
         IsHandled: Boolean;
+        PriceIncludesVAT: Boolean;
+        NextLineNo: Integer;
         Description: Text[250];
     begin
         IsHandled := false;
@@ -910,30 +913,44 @@ codeunit 5138651 "BET FN Calculation Mgt"
         if IsHandled then
             exit;
 
+        case PriceSourceType of
+            PriceSourceType::"Customer Price Group":
+                begin
+                    CustomerPriceGroup.Get(PriceListHeader."Source No.");
+                    PriceIncludesVAT := CustomerPriceGroup."Price Includes VAT";
+                end;
+            PriceSourceType::Customer:
+                begin
+                    Customer.Get(PriceListHeader."Source No.");
+                    PriceIncludesVAT := Customer."Prices Including VAT";
+                end;
+        end;
+
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
-                                    NextLineNo, // LineNo = 0
-                                    PriceListHeader.Code, // PriceListCode
-                                    PriceListHeader."Price Type", // PriceType
-                                    PriceSourceType, // SourceType
-                                    '', // ParentSourceNo
-                                    SourceNo, // SourceNo
-                                    PriceListLine."Amount Type"::Price, // AmountType
-                                    PriceListLine."Asset Type"::Item, // AssetType
-                                    ItemNo, // AssetNo
-                                    VariantCode, // VariantCode
-                                    StartingDate, // StartingDate
-                                    0D, // EndingDate
-                                    GrSalesPrice, // PriceValue
-                                    0, // DiscountValue
-                                    PriceListHeader.Status,
-                                    CurrencyCode, // CurrencyCode
-                                    UOMCode, // Unit of Measure Code
-                                    SuggestedRetailPrice, // Suggested Retail Price
-                                    BETFNSourceType, // BET FN Source Type
-                                    BETFNSourceNo, // BET FN Source No
-                                    BETFNSourceLineNo, // BET FN Source Line No
-                                    BETFNSourceId // BET FN Source ID
-                                    );
+                                NextLineNo, // LineNo = 0
+                                PriceListHeader.Code, // PriceListCode
+                                PriceListHeader."Price Type", // PriceType
+                                PriceSourceType, // SourceType
+                                '', // ParentSourceNo
+                                SourceNo, // SourceNo
+                                PriceListLine."Amount Type"::Price, // AmountType
+                                PriceListLine."Asset Type"::Item, // AssetType
+                                ItemNo, // AssetNo
+                                VariantCode, // VariantCode
+                                StartingDate, // StartingDate
+                                0D, // EndingDate
+                                GrSalesPrice, // PriceValue
+                                0, // DiscountValue
+                                PriceListHeader.Status,
+                                CurrencyCode, // CurrencyCode
+                                UOMCode, // Unit of Measure Code
+                                SuggestedRetailPrice, // Suggested Retail Price
+                                PriceIncludesVAT, // Price Including VAT
+                                BETFNSourceType, // BET FN Source Type
+                                BETFNSourceNo, // BET FN Source No
+                                BETFNSourceLineNo, // BET FN Source Line No
+                                BETFNSourceId // BET FN Source ID
+                                );
     end;
 
     local procedure InsertSalesPriceV15(ItemNo_P: Code[20]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[20];
