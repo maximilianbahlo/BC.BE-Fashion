@@ -53,7 +53,11 @@
     "supportedLocales": [
         "de-DE"
     ],
-    "showMyCode": true,
+    "resourceExposurePolicy": {    
+        "allowDebugging": true,
+        "allowDownloadingSource": false,
+        "includeSourceInSymbolFile": false
+    },
     "runtime": "8.0",
     "features": [
         "TranslationFile",
