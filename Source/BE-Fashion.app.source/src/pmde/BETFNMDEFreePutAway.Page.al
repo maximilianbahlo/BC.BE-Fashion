@@ -88,7 +88,7 @@ page 5407678 "BET FN MDE Free Put Away"
             field(FirstBinText; TempBETFNMDEProcess."First Bin Text")
             {
                 ApplicationArea = All;
-                Caption = 'Bin Suggestion';
+                Caption = 'Bin Proposal';
                 Editable = false;
                 ToolTip = 'Specifies the current Bin. Additional bins are displayed. All associated bins can be displayed via functions.';
             }
