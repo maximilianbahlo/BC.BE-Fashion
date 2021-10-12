@@ -32,7 +32,7 @@
         "AppFile":  "",
         "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source",
 		"NavAppSyncMode": "ForceSync",
-		"CopyDotnetPackages": 1,
+		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 1
     }
 ]

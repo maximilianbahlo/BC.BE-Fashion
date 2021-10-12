@@ -42,10 +42,6 @@ if($ExistingApp){
    }
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.becode-release" --version "*" --path $SourcePath
 
-# Copy dotnetpackages to BE-Fashion
-Write-Host "Copy dotnetpackages to BE-Fashion..." -ForegroundColor Magenta
-. (Join-Path $PSScriptRoot "..\..\..\..\..\links\GetMicrosoftDotNetPackages.ps1") -TargetDirectory "C:\Source\BC.BE-Fashion\Source\BE-Fashion.app.source"
-
 # Publish the current stack
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
 $confirmation = Read-Host
