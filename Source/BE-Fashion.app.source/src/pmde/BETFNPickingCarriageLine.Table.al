@@ -144,19 +144,19 @@ table 5407683 "BET FN Picking Carriage Line"
         PickingCarriageFunctions_GC: Codeunit "BET FN Picking Carriage Funcs";
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
-#if ONPREM
     procedure ValidateColour(Color_P: Integer)
-    var
-        OutStream_L: OutStream;
-        Width_L: Integer;
-        Height_L: Integer;
+    // var
+    //     OutStream_L: OutStream;
+    //     Width_L: Integer;
+    //     Height_L: Integer;
     begin
-        Clear(Picture);
-        Picture.CreateOutStream(OutStream_L);
-        Width_L := 40;
-        Height_L := 25;
-        ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
+        // beterna KWE 12.10.21 disabled ...
+        //     Clear(Picture);
+        //     Picture.CreateOutStream(OutStream_L);
+        //     Width_L := 40;
+        //     Height_L := 25;
+        //     ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
+        // ... beterna KWE 12.10.21 disabled
     end;
-#endif
 }
 

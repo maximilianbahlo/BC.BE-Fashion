@@ -421,19 +421,19 @@ table 5079216 "BET FN Colours Assigned"
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
         RecRefToCheck_GTR: RecordRef;
 
-#if ONPREM
     procedure ValidateColour(Color_P: Integer)
-    var
-        OutStream_L: OutStream;
-        Width_L: Integer;
-        Height_L: Integer;
+    // var
+    //     OutStream_L: OutStream;
+    //     Width_L: Integer;
+    //     Height_L: Integer;
     begin
-        Clear(Picture);
-        Picture.CreateOutStream(OutStream_L);
-        Width_L := 25;
-        Height_L := 25;
-        ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
+        // beterna KWE 12.10.21 disabled ...
+        // Clear(Picture);
+        // Picture.CreateOutStream(OutStream_L);
+        // Width_L := 25;
+        // Height_L := 25;
+        // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
+        // ... beterna KWE 12.10.21 disabled
     end;
-#endif
 }
 

@@ -1914,7 +1914,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         MemoryStream_L: DotNet MemoryStream;
         Convert_L: DotNet Convert;
         Bitmap_L: DotNet Bitmap;
-        FilpType_L: DotNet RotateFlipType;
+        // beterna KWE 12.10.21 disabled ...
+        // FilpType_L: DotNet RotateFlipType;
+        // ... beterna KWE 12.10.21 disabled
         ImageFormat_L: DotNet ImageFormat;
         OutStream_L: OutStream;
         File_L: File;
@@ -1932,7 +1934,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         if Rotate_P then begin
             Bitmap_L := Bitmap_L.Bitmap(MemoryStream_L);
-            Bitmap_L.RotateFlip(FilpType_L.Rotate90FlipNone);
+            // beterna KWE 12.10.21 disabled ...
+            // Bitmap_L.RotateFlip(FilpType_L.Rotate90FlipNone);
+            // ... beterna KWE 12.10.21 disabled
             Bitmap_L.Save(OutStream_L, ImageFormat_L.Gif());
         end else
             MemoryStream_L.WriteTo(OutStream_L);
