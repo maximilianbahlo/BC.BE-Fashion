@@ -803,7 +803,7 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    procedure SetColourFilter(Colour_P: Code[35])
+    procedure SetColourFilter(Colour_P: Code[250])
     begin
         // BEDAV USC 04.11.15 Colour_P Code10=>Code35
         if Colour_P <> '' then begin
@@ -812,7 +812,7 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    procedure SetLocationFilter(Location_P: Code[10])
+    procedure SetLocationFilter(Location_P: Code[250])
     begin
         if Location_P <> '' then begin
             LocationFilter_G := Location_P;
@@ -820,7 +820,7 @@ page 5079316 "BET FN Inventory Matrix"
         end;
     end;
 
-    procedure SetSizeRunFilter(SizeRun_P: Code[10])
+    procedure SetSizeRunFilter(SizeRun_P: Code[250])
     begin
         if SizeRun_P <> '' then begin
             SizeRunFilter_G := SizeRun_P;
