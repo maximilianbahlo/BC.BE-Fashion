@@ -29,24 +29,5 @@ dotnet
         }
         // .. Be-Fashion   
     }
-
-    assembly("System")
-    {
-        Version = '4.0.0.0';
-        Culture = 'neutral';
-        PublicKeyToken = 'b77a5c561934e089';
-
-        type("System.Net.FtpWebRequest"; "FtpWebRequest")
-        {
-        }
-
-        type("System.Net.FtpWebResponse"; "FtpWebResponse")
-        {
-        }
-
-        type("System.Net.FtpStatusCode"; "FtpStatusCode")
-        {
-        }
-    }
 }
 #endif
