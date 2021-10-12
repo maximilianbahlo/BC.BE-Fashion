@@ -6,13 +6,6 @@
 /// </summary>
 dotnet
 {
-    assembly("mscorlib")
-    {
-        type("System.Collections.Generic.List`1"; "List_Of_T")
-        {
-        }
-    }
-
     assembly("System.Drawing")
     {
         Version = '4.0.0.0';
@@ -53,14 +46,6 @@ dotnet
 
         type("System.Net.FtpStatusCode"; "FtpStatusCode")
         {
-        }
-    }
-
-    assembly("Microsoft.Dynamics.Nav.Client.PingPong")
-    {
-        type("Microsoft.Dynamics.Nav.Client.PingPong.PingPongAddIn"; "Microsoft.Dynamics.Nav.Client.PingPong")
-        {
-            IsControlAddIn = true;
         }
     }
 }
