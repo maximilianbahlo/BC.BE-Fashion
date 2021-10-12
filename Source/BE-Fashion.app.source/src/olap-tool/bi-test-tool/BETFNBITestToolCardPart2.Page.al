@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -330,4 +331,4 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
         ErrorGrossProfit_G := Round(Rec."NAV Sale Gross Profit") <> Round(Rec."BI Sale Gross Profit");
     end;
 }
-
+#endif

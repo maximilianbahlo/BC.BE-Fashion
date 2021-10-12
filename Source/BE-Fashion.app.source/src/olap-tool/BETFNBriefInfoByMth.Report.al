@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -592,4 +593,4 @@ report 5407609 "BET FN Brief Info By Mth"
         ListID_G := ListID_P;
     end;
 }
-
+#endif

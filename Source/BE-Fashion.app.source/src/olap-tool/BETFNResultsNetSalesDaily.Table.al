@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -144,4 +145,4 @@ table 5407663 "BET FN Results Net Sales Daily"
     {
     }
 }
-
+#endif

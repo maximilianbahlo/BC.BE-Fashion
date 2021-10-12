@@ -159,11 +159,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     procedure SendInvoiceListEMail(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         Customer_LT: Record Customer;
+        RecRef: RecordRef;
         DocumentMailing_LC: Codeunit "Document-Mailing";
         FileManagement: Codeunit "File Management";
         TempBlob: Codeunit "Temp Blob";
         AttachmentStream: InStream;
-        ServerAttachmentFilePath_L: Text;
+        OutStream: OutStream;
     begin
         // beterna CLI 02.10.19 Lokale Variable Association_LT Rec 5157814 gelöscht
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
@@ -184,10 +185,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
         Customer_LT.TestField("E-Mail");
 
-        ServerAttachmentFilePath_L := SaveReportAsPDF(Report::"BET FN Collective Invoice List", InvoiceListHeader_PT);
-        Clear(DocumentMailing_LC);
-        FileManagement.BLOBImportFromServerFile(TempBlob, ServerAttachmentFilePath_L);
+        TempBlob.CreateOutStream(OutStream);
+        RecRef.GetTable(InvoiceListHeader_PT);
+        Report.SaveAs(Report::"BET FN Collective Invoice List", '', ReportFormat::Pdf, OutStream, RecRef);
+
         TempBlob.CreateInStream(AttachmentStream);
+        Clear(DocumentMailing_LC);
         DocumentMailing_LC.EmailFile(
             AttachmentStream,
             '',
@@ -198,15 +201,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             false,
             0
         );
-    end;
-
-    local procedure SaveReportAsPDF(ReportID: Integer; RecordVariant: Variant) FilePath: Text[250]
-    var
-        FileMgt: Codeunit "File Management";
-    begin
-        FilePath := CopyStr(FileMgt.ServerTempFileName('pdf'), 1, 250);
-
-        Report.SaveAsPdf(ReportID, FilePath, RecordVariant);
     end;
 
     procedure PrintAllDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")

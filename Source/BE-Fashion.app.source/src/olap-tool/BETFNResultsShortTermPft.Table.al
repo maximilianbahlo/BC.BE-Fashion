@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -202,4 +203,4 @@ table 5407619 "BET FN Results Short Term Pft"
     {
     }
 }
-
+#endif

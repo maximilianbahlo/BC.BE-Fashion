@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -84,4 +85,4 @@ table 5407662 "BET FN Parameter Net Sales Dly"
     {
     }
 }
-
+#endif

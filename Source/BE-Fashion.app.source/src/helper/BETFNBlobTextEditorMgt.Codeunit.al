@@ -337,6 +337,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
 
     end;
 
+#if ONPREM
     local procedure DeleteFile(FileName: Text): Boolean
     var
         FileMgt: Codeunit "File Management";
@@ -355,6 +356,7 @@ codeunit 5407543 "BET FN Blob Text Editor Mgt"
         until FileMgt.DeleteClientFile(FileName) or (I = 25);
         exit(not FileMgt.ClientFileExists(FileName));
     end;
+#endif
 
     local procedure HandleHTMLWhitspace(var BigText_P: BigText)
     var

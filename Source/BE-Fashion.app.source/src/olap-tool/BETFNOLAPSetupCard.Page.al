@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -54,4 +55,4 @@ page 5407614 "BET FN OLAP Setup Card"
     {
     }
 }
-
+#endif

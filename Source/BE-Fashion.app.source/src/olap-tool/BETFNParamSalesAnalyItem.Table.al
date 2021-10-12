@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -118,4 +119,4 @@ table 5407612 "BET FN Param Sales Analy Item"
     {
     }
 }
-
+#endif

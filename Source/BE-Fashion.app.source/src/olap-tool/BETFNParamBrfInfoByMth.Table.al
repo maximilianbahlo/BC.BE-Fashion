@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -87,4 +88,4 @@ table 5407610 "BET FN Param Brf Info By Mth"
     {
     }
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -311,4 +312,4 @@ page 5407617 "BET FN BI Test Tool CardPart"
         ErrorPurchMarginInclTrans_G := Round(Rec."NAV Purch Margin Sale Incl Tra") <> Round(Rec."BI Purch Margin Sale Incl Tra");
     end;
 }
-
+#endif

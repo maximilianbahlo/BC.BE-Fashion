@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -607,4 +608,4 @@ report 5407611 "BET FN Sales Analysis Dynamic"
         end;
     end;
 }
-
+#endif

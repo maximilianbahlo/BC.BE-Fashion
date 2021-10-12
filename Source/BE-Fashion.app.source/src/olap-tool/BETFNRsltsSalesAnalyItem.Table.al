@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -188,4 +189,4 @@ table 5407613 "BET FN Rslts Sales Analy Item"
             "Rec ID" := OLAPResultsTop10_LT."Rec ID" + 1;
     end;
 }
-
+#endif

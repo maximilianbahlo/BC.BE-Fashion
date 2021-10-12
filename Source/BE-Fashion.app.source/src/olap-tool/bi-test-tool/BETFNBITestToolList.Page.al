@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -70,4 +71,4 @@ page 5407663 "BET FN BI Test Tool List"
     {
     }
 }
-
+#endif

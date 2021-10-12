@@ -876,11 +876,11 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
     local procedure GetRespValues_Ship(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text; Mode_P: Text): Boolean
     var
         TempSalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L, XmlNode2_L : XmlNode;
         XmlNodeList_L: XmlNodeList;
-        OutStream_L: OutStream;
+        OutStream: OutStream;
         xPath_L: Text;
         xPath2_L: Text;
         Loop_L: Integer;
@@ -891,8 +891,8 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
         if Mode_P = 'Confirm' then begin
             xPath_L := '//ShipmentDigest';
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
-                TempSalHeader_GTT."UPS Shipment Digest".CreateOutStream(OutStream_L);
-                OutStream_L.WriteText(XmlNode_L.AsXmlElement().InnerText());
+                TempSalHeader_GTT."UPS Shipment Digest".CreateOutStream(OutStream);
+                OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
                 TempSalHeader_GTT.Modify();
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ShipmentDigest');
@@ -954,9 +954,10 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                                 TempSalLine_LTT."Label Path" := LabelFileName_P + Format(TempSalLine_LTT."Line No.") + '.' + Format(SalSetup_PT."UPS Label File Type");
                             TempSalLine_LTT.Modify();
 
-                            Clear(Base64_L);
-                            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-                            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+                            Clear(TempBlob);
+                            TempBlob.CreateOutStream(OutStream);
+                            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+                            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
                             if TempSalHeader_GTT."Print Label" then begin
                                 if SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL then
@@ -966,9 +967,10 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                             TempSalLine_GTT."Label Path" :=
                               LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + TempSalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type");
 
-                            Clear(Base64_L);
-                            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-                            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+                            Clear(TempBlob);
+                            TempBlob.CreateOutStream(OutStream);
+                            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+                            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
                             xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
                             if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then
@@ -993,9 +995,10 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                     else
                         TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."UPS Label File Type");
 
-                    Clear(Base64_L);
-                    Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-                    SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+                    Clear(TempBlob);
+                    TempBlob.CreateOutStream(OutStream);
+                    OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+                    SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
                     xPath2_L := '//NegotiatedRateCharges/TotalCharge/MonetaryValue'; // ausgehandelte Gesamt-Kosten speichern (bei Mehrpaket alle Kosten auf das erste Paket speichern)
                     if XmlDocument_P.SelectSingleNode(xPath2_L, XmlNode2_L) then

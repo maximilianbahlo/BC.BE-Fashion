@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -79,4 +80,4 @@ table 5407609 "BET FN OLAP Setup"
     {
     }
 }
-
+#endif

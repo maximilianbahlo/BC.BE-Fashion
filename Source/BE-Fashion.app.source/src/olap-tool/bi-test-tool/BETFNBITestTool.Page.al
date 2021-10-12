@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -242,4 +243,4 @@ page 5407618 "BET FN BI Test Tool"
         OLAPManagement_GC: Codeunit "BET FN OLAP Mgt";
         Apostrophe_G: Char;
 }
-
+#endif

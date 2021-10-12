@@ -272,6 +272,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
             }
         }
+#if ONPREM
         area(reporting)
         {
             group(Reports)
@@ -343,6 +344,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
             }
         }
+#endif
         area(embedding)
         {
             action("Sales Quotes")

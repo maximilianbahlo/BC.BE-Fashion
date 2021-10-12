@@ -383,9 +383,10 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
 
     local procedure GetRespValues_setOrder(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
@@ -408,9 +409,10 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
             TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Cloud Label File Type");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'LabelPDF');

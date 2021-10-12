@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -1406,4 +1407,4 @@ report 5407616 "BET FN Chief Executive Info"
         VendorProfitSuccessFigure_G := 0;
     end;
 }
-
+#endif

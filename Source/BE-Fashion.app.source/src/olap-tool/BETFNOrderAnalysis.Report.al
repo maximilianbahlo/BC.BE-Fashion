@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -609,4 +610,4 @@ report 5407617 "BET FN Order Analysis"
         ListID_G := ListID_P;
     end;
 }
-
+#endif

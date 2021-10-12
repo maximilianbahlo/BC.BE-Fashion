@@ -865,11 +865,12 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     local procedure GetRespValues_CreateShipment(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
         SalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNamespaceManager_L: XmlNamespaceManager;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
-        Base64_L: BigText;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
         ErrorMsg_P := '';
@@ -916,9 +917,10 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
             else
                 TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."FedEx Label File Type");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", SalSetup_PT."FedEx Label File Type" = SalSetup_PT."FedEx Label File Type"::GIF);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", SalSetup_PT."FedEx Label File Type" = SalSetup_PT."FedEx Label File Type"::GIF);
             if TempSalHeader_GTT."Print Label" then
                 SalMgt_LC.PrintFile(SalSetup_PT,
                                     TempSalLine_GTT."Label Path",

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -1521,4 +1522,4 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until Location_LT.Next() = 0;
     end;
 }
-
+#endif

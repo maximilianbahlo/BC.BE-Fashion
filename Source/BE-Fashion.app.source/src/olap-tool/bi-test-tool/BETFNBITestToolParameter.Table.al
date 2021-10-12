@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -132,4 +133,4 @@ table 5407643 "BET FN BI Test Tool Parameter"
             "Request ID" := BITestToolParameter_LT."Request ID" + 1;
     end;
 }
-
+#endif

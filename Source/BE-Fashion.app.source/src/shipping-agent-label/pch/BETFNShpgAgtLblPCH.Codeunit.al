@@ -488,9 +488,10 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
 
     local procedure GetRespValues_GetLabel(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text)
     var
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
         NoLabelCreatedMsg: Label 'No label created for %1. \Return of shipment partner:"%2"', Comment = '%1 %2';
     begin
@@ -500,9 +501,10 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
             TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."PCH Label File Type");
             //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
         end else begin
             xPath_L := '//ItemID[text()="' + TempSalLine_GTT."Package No." + '"]/following-sibling::*[name()="Errors"]';

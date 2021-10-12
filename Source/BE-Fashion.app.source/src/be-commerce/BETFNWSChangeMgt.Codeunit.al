@@ -1421,8 +1421,10 @@ codeunit 5407547 "BET FN WS Change Mgt"
                 HttpClient.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
             end;
 
+#if ONPREM
         if HTTPSetup_GT."Default Windows Auth" then
             HttpClient.UseDefaultNetworkWindowsAuthentication();
+#endif
 
         if HTTPSetup_GT.Timeout > 0 then
             HttpClient.Timeout(HTTPSetup_GT.Timeout);

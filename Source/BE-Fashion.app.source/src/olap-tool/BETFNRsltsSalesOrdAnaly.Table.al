@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -114,4 +115,4 @@ table 5407646 "BET FN Rslts Sales Ord Analy "
     {
     }
 }
-
+#endif

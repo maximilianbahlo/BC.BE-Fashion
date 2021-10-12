@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -103,4 +104,4 @@ table 5407616 "BET FN Parameter Brf Info Dyn"
     {
     }
 }
-
+#endif

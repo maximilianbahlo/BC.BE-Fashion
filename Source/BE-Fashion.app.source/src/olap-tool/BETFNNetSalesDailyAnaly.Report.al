@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -780,4 +781,4 @@ report 5407621 "BET FN Net Sales Daily Analy "
         YearText_R := StrSubstNo('%1 - %2 (%3 - %4)', CYStartDate_L, CYEndDate_L, PYStartDate_L, PYEndDate_L);
     end;
 }
-
+#endif

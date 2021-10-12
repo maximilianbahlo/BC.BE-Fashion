@@ -1906,50 +1906,34 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelUrl_LT.Insert();
     end;
 
-#if ONPREM
-    procedure Base64ToFile(Base64Text_P: BigText; FilePath_P: Text; Rotate_P: Boolean): Boolean
+    procedure Base64ToFile(TempBlob: Codeunit "Temp Blob"; FilePath: Text; Rotate: Boolean): Boolean
     var
-        FileMgt_LC: Codeunit "File Management";
-        Bytes_L: DotNet Array;
-        MemoryStream_L: DotNet MemoryStream;
-        Convert_L: DotNet Convert;
-        Bitmap_L: DotNet Bitmap;
-        // beterna KWE 12.10.21 disabled ...
-        // FilpType_L: DotNet RotateFlipType;
-        // ... beterna KWE 12.10.21 disabled
-        ImageFormat_L: DotNet ImageFormat;
-        OutStream_L: OutStream;
-        File_L: File;
-        TempFileName_L: Text;
+#if ONPREM
+        FileManagement: Codeunit "File Management";
+#endif
+        Image: Codeunit Image;
+        InStream: InStream;
+        OutStream: OutStream;
     begin
-        if Base64Text_P.Length() = 0 then
+        if TempBlob.Length() = 0 then
             exit(false);
 
-        TempFileName_L := GetFileName(TemporaryPath(), 'NAVBASE64', 'TMP', true);
-        File_L.Create(TempFileName_L);
-        File_L.TextMode(false);
-        File_L.CreateOutStream(OutStream_L);
-        Bytes_L := Convert_L.FromBase64String(Base64Text_P);
-        MemoryStream_L := MemoryStream_L.MemoryStream(Bytes_L);
+        TempBlob.CreateInStream(InStream);
+        // beterna KWE 12.10.21 removed until System App update "Image" ...
+        // if Rotate then begin
+        //     Image.FromStream(InStream);
+        //     Image.RotateFlip(Enum::"Rotate Flip Type"::Rotate90FlipNone);
+        //     Image.Save(OutStream);
+        // end;
+        // ... beterna KWE 12.10.21 removed until System App update "Image"
 
-        if Rotate_P then begin
-            Bitmap_L := Bitmap_L.Bitmap(MemoryStream_L);
-            // beterna KWE 12.10.21 disabled ...
-            // Bitmap_L.RotateFlip(FilpType_L.Rotate90FlipNone);
-            // ... beterna KWE 12.10.21 disabled
-            Bitmap_L.Save(OutStream_L, ImageFormat_L.Gif());
-        end else
-            MemoryStream_L.WriteTo(OutStream_L);
-
-        File_L.Close();
-        if GuiAllowed() then begin
-            FileMgt_LC.DownloadHandler(TempFileName_L, '', '', '', FilePath_P);
-            Erase(TempFileName_L);
-        end else
-            Rename(TempFileName_L, FilePath_P);
+#if ONPREM
+        FileManagement.BlobExportToServerFile(TempBlob, FilePath);
+#else
+        DownloadFromStream(InStream, 'Download', '', '', FilePath);
+#endif
         exit(true);
     end;
-#endif
 
     procedure EventJnlStart(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup")
     var
@@ -2851,7 +2835,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Buffer_PTT.Reset();
         Buffer_PTT.FindFirst();
         while Buffer_PTT.FindSet() do begin
+#if ONPREM
             FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+#endif
             TempBlob_LC.CreateOutStream(OutStream_L);
             Count_L := Buffer_PTT.Count();
             repeat
@@ -2911,7 +2897,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if Parameter_P = '' then
             exit;
 
+#if ONPREM
         FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+#endif
 
         TempBlob_LC.CreateOutStream(OutStream_L);
         OutStream_L.WriteText(XmlEncodeSpecialChars(Parameter_P));
@@ -3642,9 +3630,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             LabelFileType_P::ZPL:
                 if Preview_P then begin
                     Zpl2PdfFilePath_L := CopyStr(FilePath_P, 1, StrLen(FilePath_P) - 3) + 'PDF';
+#if ONPREM
                     if not Exists(Zpl2PdfFilePath_L) then
                         if not SaveZplToImage(FilePath_P, 'PDF', Zpl2PdfFilePath_L) then
                             exit;
+#endif
                     HyperLink(Zpl2PdfFilePath_L);
                 end;
             else
@@ -4688,10 +4678,12 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if ImageFileFormat_P = '' then
             ImageFileFormat_P := 'PDF';
 
+#if ONPREM
         File_L.Open(ZplPath_P);
         File_L.CreateInStream(InStream_L);
         RequestText_L.Read(InStream_L);
         File_L.Close();
+#endif
 
         if RequestText_L.TextPos('^POI') > 0 then begin
             RequestText_L.GetSubText(RequestText2_L, 1, RequestText_L.TextPos('^POI') - 1);

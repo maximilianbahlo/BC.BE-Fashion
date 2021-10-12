@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -87,4 +88,4 @@ table 5407618 "BET FN Parameter Short Tm Pft"
     {
     }
 }
-
+#endif

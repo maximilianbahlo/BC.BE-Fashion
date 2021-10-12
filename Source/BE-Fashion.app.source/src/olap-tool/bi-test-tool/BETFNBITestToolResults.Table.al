@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -399,4 +400,4 @@ table 5407644 "BET FN BI Test Tool Results"
     {
     }
 }
-
+#endif

@@ -715,10 +715,11 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     local procedure GetRespValues_storeOrders(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
         TempSalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
         XmlNodeList_L: XmlNodeList;
+        OutStream: OutStream;
         xPath_L: Text;
         Loop_L: Integer;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
@@ -769,9 +770,10 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
             if XmlDocument_P.SelectSingleNode(xPath_L, XmlNode_L) then begin
                 TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Core Label File Type");
 
-                Clear(Base64_L);
-                Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-                SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+                Clear(TempBlob);
+                TempBlob.CreateOutStream(OutStream);
+                OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+                SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'parcellabelsPDF');

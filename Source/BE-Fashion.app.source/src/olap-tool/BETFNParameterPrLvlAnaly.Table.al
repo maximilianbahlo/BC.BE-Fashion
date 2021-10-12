@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -84,4 +85,4 @@ table 5407660 "BET FN Parameter Pr Lvl Analy "
     {
     }
 }
-
+#endif

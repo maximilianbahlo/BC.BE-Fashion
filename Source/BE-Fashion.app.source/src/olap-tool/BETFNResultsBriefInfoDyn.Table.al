@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -256,4 +257,4 @@ table 5407617 "BET FN Results Brief Info Dyn"
     {
     }
 }
-
+#endif

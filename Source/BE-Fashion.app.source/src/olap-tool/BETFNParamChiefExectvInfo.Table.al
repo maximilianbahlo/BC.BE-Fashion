@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -123,4 +124,4 @@ table 5407647 "BET FN Param Chief Exectv Info"
     {
     }
 }
-
+#endif

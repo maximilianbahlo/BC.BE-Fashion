@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -52,4 +53,4 @@ page 5407615 "BET FN OLAP Setup List"
     {
     }
 }
-
+#endif

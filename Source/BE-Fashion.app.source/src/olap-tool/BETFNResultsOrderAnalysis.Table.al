@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -114,4 +115,4 @@ table 5407657 "BET FN Results Order Analysis"
     {
     }
 }
-
+#endif

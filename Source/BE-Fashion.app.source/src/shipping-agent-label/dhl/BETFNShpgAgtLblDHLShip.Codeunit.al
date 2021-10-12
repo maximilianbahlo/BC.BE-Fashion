@@ -828,9 +828,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 
     local procedure GetRespValues_GetLabel(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
@@ -842,9 +843,9 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
             TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Shipping Label File Type");
             //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'labelData');
@@ -859,9 +860,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 
     local procedure GetRespValues_CreateShipmentOrder(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
@@ -886,9 +888,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
               LabelFileName_P + '_' + TempSalLine_GTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."DHL Shipping Label File Type");
             //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path"); wir fragen jetzt auch für DHL Base64 ab
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'labelData');
@@ -901,9 +904,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
             TempSalLine_GTT."Exp. Doc. Path" :=
               LabelFileName_P + '_ExpDoc_' + TempSalLine_GTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."DHL Shipping Label File Type");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Exp. Doc. Path", false);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Exp. Doc. Path", false);
 
         end;
 
@@ -913,9 +917,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 
     local procedure GetRespValues_GetExpDoc(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
+        TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Base64_L: BigText;
         XmlNode_L: XmlNode;
+        OutStream: OutStream;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
@@ -929,9 +934,10 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
             TempSalLine_GTT."Response - Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
             //SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
 
-            Clear(Base64_L);
-            Base64_L.AddText(XmlNode_L.AsXmlElement().InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
+            Clear(TempBlob);
+            TempBlob.CreateOutStream(OutStream);
+            OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
+            SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_GTT."Label Path", false);
 
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'exportDocData');

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -612,4 +613,4 @@ report 5407614 "BET FN Sales Analysis Item Pic"
         ListID_G := ListID_P;
     end;
 }
-
+#endif

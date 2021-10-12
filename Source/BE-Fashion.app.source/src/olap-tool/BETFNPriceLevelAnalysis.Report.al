@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -528,4 +529,4 @@ report 5407619 "BET FN Price Level Analysis"
         ListID_G := ListID_P;
     end;
 }
-
+#endif

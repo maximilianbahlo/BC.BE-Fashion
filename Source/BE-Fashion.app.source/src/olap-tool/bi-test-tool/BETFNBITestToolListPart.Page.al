@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [bi-test-tool]
 /// Modules: 
@@ -535,4 +536,4 @@ page 5407619 "BET FN BI Test Tool ListPart"
         ErrorGrossProfitRate_G := Round(Rec."NAV Sale Rate Cost Amount") <> Round(Rec."BI Sale Rate Cost Amount");
     end;
 }
-
+#endif

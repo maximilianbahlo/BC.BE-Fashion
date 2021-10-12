@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -290,4 +291,4 @@ table 5407611 "BET FN Results Brf Info By Mth"
             "Rec ID" := OLAPResultsAnalysisMonth_LT."Rec ID" + 1;
     end;
 }
-
+#endif

@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -506,4 +507,4 @@ report 5407618 "BET FN Daily Sales Comparison"
         ListID_G := ListID_P;
     end;
 }
-
+#endif

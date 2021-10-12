@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [olap-tool]
 /// Modules: 
@@ -564,4 +565,4 @@ report 5407613 "BET FN Short Term Profit"
         ListID_G := ListID_P;
     end;
 }
-
+#endif
