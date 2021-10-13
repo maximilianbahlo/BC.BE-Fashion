@@ -389,6 +389,7 @@ report 5079335 "BET FN Create Consignment Inv"
     var
         InventEntry_LT: Record "Item Ledger Entry";
         ReservEntry_GT_LT: Record "Reservation Entry";
+        Item_LT: Record Item;
     begin
         InventEntry_LT.Reset();
         InventEntry_LT.SetRange("Item No.", OrdLine_GT_PT."No.");
@@ -399,6 +400,7 @@ report 5079335 "BET FN Create Consignment Inv"
         if InventEntry_LT.Find('-') then
             repeat
                 CreateReturnOrderHeader();
+                Item_LT.get(InventEntry_LT."Item No.");
                 RetOrdLine_GT.Reset();
                 RetOrdLine_GT.SetRange("Document Type", RetOrdLine_GT."Document Type"::"Return Order");
                 RetOrdLine_GT.SetRange("Document No.", RetOrdHead_GT."No.");
@@ -406,7 +408,7 @@ report 5079335 "BET FN Create Consignment Inv"
                 RetOrdLine_GT.SetRange("No.", InventEntry_LT."Item No.");
                 RetOrdLine_GT.SetRange("Location Code", InventEntry_LT."Location Code");
                 RetOrdLine_GT.SetRange("Variant Code", InventEntry_LT."Variant Code");
-                RetOrdLine_GT.SetRange("BET FN Identification Nos Type", InventEntry_LT."BET FN Identification Nos Type");
+                RetOrdLine_GT.SetRange("BET FN Identification Nos Type", Item_lt."BET FN Identification Nos Type");
                 if RetOrdLine_GT.Find('-') then begin
                     RetOrdLine_GT.Validate(Quantity, RetOrdLine_GT.Quantity + InventEntry_LT."Remaining Quantity");
                     RetOrdLine_GT.Modify();

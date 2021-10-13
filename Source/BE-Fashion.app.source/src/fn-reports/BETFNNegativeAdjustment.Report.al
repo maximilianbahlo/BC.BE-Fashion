@@ -34,7 +34,7 @@ report 5079383 "BET FN Negative Adjustment"
             column(Item_Ledger_Entry_Colour; "BET FN Colour")
             {
             }
-            column(Item_Ledger_Entry__Vendor_Item_No__; "BET FN Vendor Item No")
+            column(Item_Ledger_Entry__Vendor_Item_No__; Item_GT."Vendor Item No.")
             {
             }
             column(Item_Ledger_Entry_Season; "BET FN Season")
@@ -115,6 +115,7 @@ report 5079383 "BET FN Negative Adjustment"
                 CalcFields("Cost Amount (Actual)");
                 "Cost Amount (Actual)" := "Cost Amount (Actual)" * (-1);
                 Quantity := Quantity * (-1);
+                Item_GT.Get("Item No.");
             end;
 
             trigger OnPreDataItem()
@@ -150,5 +151,6 @@ report 5079383 "BET FN Negative Adjustment"
         List_of_Negative_Adjmt_CaptionLbl: Label 'List of Negative Adjmt.';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         TotalCaptionLbl: Label 'Total';
+        Item_GT: Record Item;
 }
 

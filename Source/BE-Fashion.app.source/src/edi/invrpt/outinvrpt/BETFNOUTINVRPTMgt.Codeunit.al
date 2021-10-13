@@ -166,6 +166,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         else
             NextEntryNo_L := 1;
 
+        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
+            exit;
+
         EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
@@ -174,18 +177,16 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
         EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."BET FN Vendor Item No";
+        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
         EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ItemLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ItemLedgerEntry_PT."BET FN Colour";
-        EDIExportEntry_LT.Division := ItemLedgerEntry_PT."BET FN Division";
-        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."BET FN Main Waregroup";
+        EDIExportEntry_LT.Division := Item_LT."BET FN Division";
+        EDIExportEntry_LT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
         EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
 
-        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
-            exit;
 
         EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
         EDIExportEntry_LT.Brand := Item_LT."BET FN Brand";
@@ -492,6 +493,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         else
             NextEntryNo_L := 1;
 
+        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
+            exit;
+
         EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.Init();
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
@@ -500,19 +504,15 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
         EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."BET FN Vendor Item No";
+        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
         EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ItemLedgerEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ItemLedgerEntry_PT."BET FN Colour";
-        EDIExportEntry_LT.Division := ItemLedgerEntry_PT."BET FN Division";
-        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."BET FN Main Waregroup";
+        EDIExportEntry_LT.Division := Item_LT."BET FN Division";
+        EDIExportEntry_LT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
         EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
-
-        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
-            exit;
-
         EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
         EDIExportEntry_LT.Brand := Item_LT."BET FN Brand";
         EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);

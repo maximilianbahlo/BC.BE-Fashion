@@ -419,6 +419,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document No.", PurchaseHeader_PT."No.");
         if ConsiInvEntries_LT.Find('-') then
             repeat
+                ItemLedgEntries_LT.LockTable();
                 ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
                 if ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
                     ItemLedgEntries_LT."BET FN Consignment Invoice Qty" :=
@@ -449,6 +450,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ConsiInvEntries_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
         if ConsiInvEntries_LT.Find('-') then
             repeat
+                ItemLedgEntries_LT.LockTable();
                 ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
                 if ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
                     ItemLedgEntries_LT."BET FN Consignment Invoice Qty" :=

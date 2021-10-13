@@ -40,16 +40,18 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         if not ItemLedgerEntry_PT.Positive then begin
             ItemLedgerEntry_PT."BET FN Source Purchaser Code" := OldItemLedgerEntry_PT."BET FN Source Purchaser Code";
             ItemLedgerEntry_PT."BET FN Source Purchase Date" := OldItemLedgerEntry_PT."BET FN Source Purchase Date";
-            ItemLedgerEntry_PT."BET FN Vendor Item No" := OldItemLedgerEntry_PT."BET FN Vendor Item No";
             ItemLedgerEntry_PT."BET FN Season" := OldItemLedgerEntry_PT."BET FN Season";
             ItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
         end else begin
-            if (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Single Ident") and
-              (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Group Ident")
+            //BET FN TK 13.10.21 #15346 Posten Renovierung ...
+            // if (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Single Ident") and
+            //   (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Group Ident")
+            //... #15346  
+            if (ItemLedgerEntry_PT."Serial No." = '') and
+               (ItemLedgerEntry_PT."Lot No." = '')
             then begin
                 OldItemLedgerEntry_PT."BET FN Source Purchaser Code" := ItemLedgerEntry_PT."BET FN Source Purchaser Code";
                 OldItemLedgerEntry_PT."BET FN Source Purchase Date" := ItemLedgerEntry_PT."BET FN Source Purchase Date";
-                OldItemLedgerEntry_PT."BET FN Vendor Item No" := ItemLedgerEntry_PT."BET FN Vendor Item No";
                 OldItemLedgerEntry_PT."BET FN Season" := ItemLedgerEntry_PT."BET FN Season";
                 OldItemLedgerEntry_PT."BET FN Campaign Code" := ItemLedgerEntry_PT."BET FN Campaign Code";
             end;
@@ -210,16 +212,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Size" := ItemLedgerEntry_PT."BET FN Size";
         ValueEntry_PT."BET FN Season" := ItemLedgerEntry_PT."BET FN Season";
         ValueEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
-        ValueEntry_PT."BET FN Brand" := ItemLedgerEntry_PT."BET FN Brand";
-        ValueEntry_PT."BET FN Division" := ItemLedgerEntry_PT."BET FN Division";
-        ValueEntry_PT."BET FN Main Waregroup" := ItemLedgerEntry_PT."BET FN Main Waregroup";
-        ValueEntry_PT."BET FN Agent No" := ItemLedgerEntry_PT."BET FN Agent No";
-
-        ValueEntry_PT."BET FN Season Type" := ItemLedgerEntry_PT."BET FN Season Type";
-        ValueEntry_PT."BET FN Vendor No" := ItemLedgerEntry_PT."BET FN Vendor No";
-        ValueEntry_PT."BET FN Statistic Colour Code" := ItemLedgerEntry_PT."BET FN Statistic Colour Code";
         // BEDAV USC 16.10.15
-        ValueEntry_PT."BET FN Vendor Item No" := ItemLedgerEntry_PT."BET FN Vendor Item No";
 
         ValueEntry_PT."BET FN Campaign No" := ItemLedgerEntry_PT."BET FN Campaign Code";
         ValueEntry_PT."BET FN EAN Code" := ItemLedgerEntry_PT."BET FN EAN Code";
@@ -229,8 +222,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Gross Sales Price LCY" := ItemLedgerEntry_PT."BET FN Gross Sales Price LCY";
         ValueEntry_PT."BET FN Label Price LCY" := ItemLedgerEntry_PT."BET FN Label Price LCY";
 
-        ValueEntry_PT."BET FN Identification Nos Type" := ItemLedgerEntry_PT."BET FN Identification Nos Type";
-        ValueEntry_PT."BET FN Order Type Fix" := ItemLedgerEntry_PT."BET FN Order Type Fix";
         ValueEntry_PT."BET FN Order Type Variable" := ItemLedgerEntry_PT."BET FN Order Type Variable";
 
         ValueEntry_PT."BET FN Purchase Type" := ItemLedgerEntry_PT."BET FN Purchase Type";
@@ -239,17 +230,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
         //ValueEntry_PT."Product Group Code" := ItemLedgerEntry_PT."Product Group Code";  // beterna CLI 09.12.2018
         ValueEntry_PT."Salespers./Purch. Code" := ItemLedgerEntry_PT."BET FN Salesperson Purchr Code";
-        // FN Dimensionen
-        ValueEntry_PT."BET FN FDim1" := ItemLedgerEntry_PT."BET FN FDim1";
-        ValueEntry_PT."BET FN FDim2" := ItemLedgerEntry_PT."BET FN FDim2";
-        ValueEntry_PT."BET FN FDim3" := ItemLedgerEntry_PT."BET FN FDim3";
-        ValueEntry_PT."BET FN FDim4" := ItemLedgerEntry_PT."BET FN FDim4";
-        ValueEntry_PT."BET FN FDim5" := ItemLedgerEntry_PT."BET FN FDim5";
-        ValueEntry_PT."BET FN FDim6" := ItemLedgerEntry_PT."BET FN FDim6";
-        ValueEntry_PT."BET FN FDim7" := ItemLedgerEntry_PT."BET FN FDim7";
-        ValueEntry_PT."BET FN FDim8" := ItemLedgerEntry_PT."BET FN FDim8";
-        ValueEntry_PT."BET FN FDim9" := ItemLedgerEntry_PT."BET FN FDim9";
-        ValueEntry_PT."BET FN FDim10" := ItemLedgerEntry_PT."BET FN FDim10";
         // EDI / [consignment]
         ValueEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
         // [consignment] BEDAV CZ 12.02.16
@@ -263,11 +243,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             ValueEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY"
         else
             ValueEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
-        if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Sale then begin
-            //analog ILE
-            ValueEntry_PT."BET FN Sale Time" := ItemLedgerEntry_PT."BET FN Sale Time";
-            ValueEntry_PT."BET FN Cash Register No" := ItemLedgerEntry_PT."BET FN Cash Register No";
-        end;
         //analog ILE
         ValueEntry_PT."BET FN Serial No" := ItemLedgerEntry_PT."Serial No.";
         ValueEntry_PT."BET FN Lot No" := ItemLedgerEntry_PT."Lot No.";
@@ -278,7 +253,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 ValueEntry_PT."BET FN Equation Location Code" := ItemJournalLine_PT."Location Code";
 
         ValueEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN Valuation Price";
-        ValueEntry_PT."BET FN Contact No" := ItemLedgerEntry_PT."BET FN Contact No";
         ValueEntry_PT."BET FN Is Intercompany Sale" := ItemJournalLine_PT."BET FN Is Intercompany Sale";
         ValueEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting";
         // FN BEDAV 08.02.17
@@ -457,14 +431,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Size" := ItemJournalLine_PT."BET FN Size";
         NewItemLedgEntry_PT."BET FN Season" := ItemJournalLine_PT."BET FN Season";
         NewItemLedgEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
-        NewItemLedgEntry_PT."BET FN Brand" := ItemJournalLine_PT."BET FN Brand";
-        NewItemLedgEntry_PT."BET FN Division" := ItemJournalLine_PT."BET FN Division";
-        NewItemLedgEntry_PT."BET FN Main Waregroup" := ItemJournalLine_PT."BET FN Main Waregroup";
-        NewItemLedgEntry_PT."BET FN Agent No" := ItemJournalLine_PT."BET FN Agent No";
-        NewItemLedgEntry_PT."BET FN Season Type" := ItemJournalLine_PT."BET FN Season Type";
-        NewItemLedgEntry_PT."BET FN Vendor No" := ItemJournalLine_PT."BET FN Vendor No";
-        NewItemLedgEntry_PT."BET FN Vendor Item No" := ItemJournalLine_PT."BET FN Vendor Item No";
-        NewItemLedgEntry_PT."BET FN Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
         // BEDAV USC 16.10.15
         NewItemLedgEntry_PT."BET FN Campaign Code" := ItemJournalLine_PT."BET FN Campaign No";
         NewItemLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
@@ -475,8 +441,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         NewItemLedgEntry_PT."BET FN Gross Sales Price LCY" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
         NewItemLedgEntry_PT."BET FN Label Price LCY" := ItemJournalLine_PT."BET FN Label Price LCY";
-        NewItemLedgEntry_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type";
-        NewItemLedgEntry_PT."BET FN Order Type Fix" := ItemJournalLine_PT."BET FN Order Type Fix";
         NewItemLedgEntry_PT."BET FN Order Type Variable" := ItemJournalLine_PT."BET FN Order Type Variable";
 
         NewItemLedgEntry_PT."BET FN Purchase Type" := ItemJournalLine_PT."BET FN Purchase Type";
@@ -492,35 +456,14 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Source Purchase Date" := ItemJournalLine_PT."Posting Date";
 
         NewItemLedgEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY";
-        if NewItemLedgEntry_PT."Entry Type" = NewItemLedgEntry_PT."Entry Type"::Sale then begin
-            NewItemLedgEntry_PT."BET FN Cash Register No" := ItemJournalLine_PT."BET FN Cash Register No";
-            NewItemLedgEntry_PT."BET FN Sale Time" := ItemJournalLine_PT."BET FN Sale Time";
-        end;
-        NewItemLedgEntry_PT."BET FN FDim1" := ItemJournalLine_PT."BET FN FDim1";
-        NewItemLedgEntry_PT."BET FN FDim2" := ItemJournalLine_PT."BET FN FDim2";
-        NewItemLedgEntry_PT."BET FN FDim3" := ItemJournalLine_PT."BET FN FDim3";
-        NewItemLedgEntry_PT."BET FN FDim4" := ItemJournalLine_PT."BET FN FDim4";
-        NewItemLedgEntry_PT."BET FN FDim5" := ItemJournalLine_PT."BET FN FDim5";
-        NewItemLedgEntry_PT."BET FN FDim6" := ItemJournalLine_PT."BET FN FDim6";
-        NewItemLedgEntry_PT."BET FN FDim7" := ItemJournalLine_PT."BET FN FDim7";
-        NewItemLedgEntry_PT."BET FN FDim8" := ItemJournalLine_PT."BET FN FDim8";
-        NewItemLedgEntry_PT."BET FN FDim9" := ItemJournalLine_PT."BET FN FDim9";
-        NewItemLedgEntry_PT."BET FN FDim10" := ItemJournalLine_PT."BET FN FDim10";
 
         NewItemLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // [consignment] BEDAV CZ 12.02.16
-        // [consignment] BEDAV CZ 26.05.16 ...
-        if NewItemLedgEntry_PT."BET FN Retail Consignment Type" in [NewItemLedgEntry_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)", NewItemLedgEntry_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"] then begin
-            NewItemLedgEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
-            NewItemLedgEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
-        end;
-        // ... [consignment] BEDAV CZ 26.05.16
+        // [consignment] BEDAV CZ 12.02.16        
         // BEDAV SF 10.03.16 ... LDIFF Lieferdifferenzen
         NewItemLedgEntry_PT."BET FN Receipt Correction" := ItemJournalLine_PT."BET FN Receipt Correction";
         NewItemLedgEntry_PT."BET FN Origin Purchase Ord No" := ItemJournalLine_PT."BET FN Origin Purchase Ord No";
         // ... BEDAV SF 10.03.16
         NewItemLedgEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN Valuation Price";
-        NewItemLedgEntry_PT."BET FN Contact No" := ItemJournalLine_PT."BET FN Contact No";
         NewItemLedgEntry_PT."BET FN Physical Inventory" := ItemJournalLine_PT."Phys. Inventory";
         NewItemLedgEntry_PT."BET FN Is Intercompany Sale" := ItemJournalLine_PT."BET FN Is Intercompany Sale";
         NewItemLedgEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting"; //FN BEDAV 08.02.17
@@ -576,9 +519,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         //  NewItemLedgerEntry_PT."Main Waregroup" := "Main Waregroup";
         //  NewItemLedgerEntry_PT."Agent No." := "Agent No.";
         //  NewItemLedgerEntry_PT."Season Type" :=  "Season Type";
-        NewItemLedgerEntry_PT."BET FN Vendor No" := OldItemLedgerEntry_PT."BET FN Vendor No";
-        NewItemLedgerEntry_PT."BET FN Vendor Item No" := OldItemLedgerEntry_PT."BET FN Vendor Item No";
-        NewItemLedgerEntry_PT."BET FN Statistic Colour Code" := OldItemLedgerEntry_PT."BET FN Statistic Colour Code";
         // BEDAV USC 16.10.15
         NewItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
         //  NewItemLedgerEntry_PT."EAN-Code" := "EAN-Code";

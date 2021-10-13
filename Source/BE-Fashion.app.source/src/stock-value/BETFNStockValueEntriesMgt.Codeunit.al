@@ -40,6 +40,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     procedure InitGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         NextEntryNo_L: Integer;
+        Item_LT: Record Item;
     begin
         NextEntryNo_L := 1;
         StockValueEntry_GT.Reset();
@@ -67,7 +68,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         //...BEDAV SF 22.04.15
 
         //beterna MTH 15.02.17...
-        StockValueEntry_GT."Ident Numbers Type" := ItemLedgerEntry_PT."BET FN Identification Nos Type";
+        Item_LT.Get(ItemLedgerEntry_PT."Item No.");
+        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
         //...beterna MTH 15.02.17
@@ -315,6 +317,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     end;
 
     procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer)
+    var
+        Item_LT: Record Item;
     begin
         // VK-Lagerwertposten aus Brutto-Preisabschrift
         StockValueEntry_GT.Init();
@@ -341,7 +345,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Size := ItemLedgerEntry_PT."BET FN Size";
         StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
         StockValueEntry_GT."EAN-Code" := ItemLedgerEntry_PT."BET FN EAN Code";
-        StockValueEntry_GT."Ident Numbers Type" := ItemLedgerEntry_PT."BET FN Identification Nos Type";
+        Item_LT.get(ItemLedgerEntry_PT."Item No.");
+        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
         StockValueEntry_GT.Insert();

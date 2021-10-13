@@ -237,8 +237,7 @@ page 5079220 "BET FN EAN Card"
                     RunObject = Page "BET FN EAN Remaining Quantity";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Variant Code" = FIELD("Variant Code"),
-                                  Open = CONST(true),
-                                  "BET FN Identification Nos Type" = CONST(EAN);
+                                  Open = CONST(true);
                     RunPageView = SORTING("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
                     ShortCutKey = 'Ctrl+F7';
                 }

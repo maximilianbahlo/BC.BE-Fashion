@@ -33,16 +33,6 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
             }
-            field("BET FN Brand"; Rec."BET FN Brand")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Brand.';
-            }
-            field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Main Waregroup.';
-            }
             field("BET FN Item Category Code"; Rec."Item Category Code")
             {
                 ApplicationArea = All;

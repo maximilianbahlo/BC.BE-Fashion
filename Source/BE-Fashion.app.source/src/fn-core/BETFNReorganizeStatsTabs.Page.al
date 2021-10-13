@@ -102,6 +102,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                     DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
                     ItemCategoryVendorTxt: Label 'Item category Vendor';
                     ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
+                    Item_LT: Record Item;
                 begin
                     if not Confirm(StartQst, false) then
                         exit;
@@ -133,12 +134,14 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         repeat
                             i_G := i_G + 1;
                             DialWindow_G.Update(1, Round(i_G / TotalQty_G * 10000, 1));
-                            if ItemCatVendorCreate_G then
-                                if not ItemCatVendor_GT.Get(ItemCatVendor_GT."Item Category Code", ItemLedgerEntry_GT."BET FN Vendor No") then begin
+                            if ItemCatVendorCreate_G then begin
+                                Item_LT.get(ItemLedgerEntry_GT."Item No.");
+                                if not ItemCatVendor_GT.Get(ItemCatVendor_GT."Item Category Code", Item_LT."Vendor No.") then begin
                                     ItemCatVendor_GT."Item Category Code" := ItemLedgerEntry_GT."Item Category Code";
-                                    ItemCatVendor_GT."Vendor No." := ItemLedgerEntry_GT."BET FN Vendor No";
+                                    ItemCatVendor_GT."Vendor No." := Item_LT."Vendor No.";
                                     ItemCatVendor_GT.Insert();
                                 end;
+                            end;
                             // beterna CLI 09.12.2018...
                             //    if ProdGroupCreate_G then begin
                             //      if not ProductGroup_GT.Get(ItemLedgerEntry_GT."Item Category Code",ItemLedgerEntry_GT."Product Group Code") then begin
