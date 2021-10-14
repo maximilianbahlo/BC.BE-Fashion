@@ -158,10 +158,10 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Document Search Fashion")
                 {
                     ApplicationArea = All;
-                    Caption = 'Document Search Fashion';
+                    Caption = 'BE-Fashion Document Search';
                     Image = Item;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Document Search Fashion';
+                    ToolTip = 'BE-Fashion Document Search';
                 }
             }
             group(Administration)
@@ -178,18 +178,18 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Setup';
+                    Caption = 'BE-Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Fashion Setup';
+                    ToolTip = 'BE-Fashion Setup';
                 }
                 action("BE Warehouse Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'BE Warehouse Setup';
+                    Caption = 'BE-Warehouse Setup';
                     Image = Setup;
                     RunObject = Page "BET FN BE Warehouse Setup";
-                    ToolTip = 'BE Warehouse Setup';
+                    ToolTip = 'BE-Warehouse Setup';
                 }
             }
             group(History)
@@ -269,11 +269,10 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Transfer Orders")
             {
-                ApplicationArea = All;
+                ApplicationArea = Location;
                 Caption = 'Transfer Orders';
-                Image = Document;
                 RunObject = Page "Transfer Orders";
-                ToolTip = 'Transfer Orders';
+                ToolTip = 'Move inventory items between company locations. With transfer orders, you ship the outbound transfer from one location and receive the inbound transfer at the other location. This allows you to manage the involved warehouse activities and provides more certainty that inventory quantities are updated correctly.';
             }
             action("Logistic Corrections")
             {
@@ -305,17 +304,25 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Sales Return Orders")
             {
-                ApplicationArea = All;
+                ApplicationArea = Basic, Suite;
                 Caption = 'Sales Return Orders';
+                Image = ReturnOrder;
                 RunObject = Page "Sales Return Order List";
-                ToolTip = 'Sales Return Orders';
+                ToolTip = 'Compensate your customers for incorrect or damaged items that you sent to them and received payment for. Sales return orders enable you to receive items from multiple sales documents with one sales return, automatically create related sales credit memos or other return-related documents, such as a replacement sales order, and support warehouse documents for the item handling. Note: If an erroneous sale has not been paid yet, you can simply cancel the posted sales invoice to automatically revert the financial transaction.';
             }
             action("Purchase Return Orders")
             {
-                ApplicationArea = All;
+                ApplicationArea = Basic, Suite;
                 Caption = 'Purchase Return Orders';
                 RunObject = Page "Purchase Return Order List";
-                ToolTip = 'Purchase Return Orders';
+                ToolTip = 'Create purchase return orders to mirror sales return documents that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. Purchase return orders enable you to ship back items from multiple purchase documents with one purchase return and support warehouse documents for the item handling. Purchase return orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.';
+            }
+            action("Purchase Orders")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Purchase Orders';
+                RunObject = Page "Purchase Order List";
+                ToolTip = 'Create purchase orders to mirror sales documents that vendors send to you. This enables you to record the cost of purchases and to track accounts payable. Posting purchase orders dynamically updates inventory levels so that you can minimize inventory costs and provide better customer service. Purchase orders allow partial receipts, unlike with purchase invoices, and enable drop shipment directly from your vendor to your customer. Purchase orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature.';
             }
         }
         area(sections)

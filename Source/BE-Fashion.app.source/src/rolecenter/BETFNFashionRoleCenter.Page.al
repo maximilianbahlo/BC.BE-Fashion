@@ -153,8 +153,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Setup';
-                    Tooltip = 'Fashion Setup';
+                    Caption = 'BE-Fashion Setup';
+                    Tooltip = 'BE-Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
                 }

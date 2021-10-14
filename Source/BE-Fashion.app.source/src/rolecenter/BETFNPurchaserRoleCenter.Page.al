@@ -168,10 +168,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Setup';
+                    Caption = 'BE-Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Fashion Setup';
+                    ToolTip = 'BE-Fashion Setup';
                 }
             }
             group(History)

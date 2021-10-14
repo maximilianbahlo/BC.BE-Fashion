@@ -130,10 +130,10 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Fashion Setup';
+                    Caption = 'BE-Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'Fashion Setup';
+                    ToolTip = 'BE-Fashion Setup';
                 }
             }
             group(Action5079249)

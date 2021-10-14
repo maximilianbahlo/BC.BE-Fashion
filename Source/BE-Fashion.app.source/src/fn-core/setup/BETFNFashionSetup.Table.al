@@ -53,7 +53,7 @@ table 5079200 "BET FN Fashion Setup"
     // beterna KWE 06.12.2019 - Field 5407853..5407854
     // beterna KWE 09.12.2019 - Field 5407855..5407859
 
-    Caption = 'Fashion Setup';
+    Caption = 'BE-Fashion Setup';
     DataCaptionFields = "Key";
 
     fields

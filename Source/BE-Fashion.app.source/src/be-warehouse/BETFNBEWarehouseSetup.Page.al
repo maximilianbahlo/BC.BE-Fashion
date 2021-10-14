@@ -9,7 +9,7 @@ page 5232650 "BET FN BE Warehouse Setup"
     // beterna THK 06.05.20 - "Item Jnl. Template Name" und "Item Jnl. Batch Name" hinzugefügt
     //                      - "Whse. Cor. J. Template" und "Whse. Cor. J. Batch" hinzugefügt
 
-    Caption = 'BE.Warehouse Setup';
+    Caption = 'BE-Warehouse Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;

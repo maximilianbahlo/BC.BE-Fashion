@@ -32,7 +32,7 @@ page 5079200 "BET FN Fashion Setup"
     // beterna KWE 09.12.2019 - Fields "Allow Trans. Ship. Del. Before", "Allow Trans. Rcpt. Del. Before", "Allow Assembly Del. Before", "Allow Phys. Invt. Mod. Before", "Allow Phys. Invt. Del. Before" added
 
     ApplicationArea = All;
-    Caption = 'Fashion Setup';
+    Caption = 'BE-Fashion Setup';
     DataCaptionFields = "Key";
     DeleteAllowed = false;
     InsertAllowed = false;
