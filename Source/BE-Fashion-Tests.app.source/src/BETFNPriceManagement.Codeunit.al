@@ -638,7 +638,6 @@ codeunit 92022 "BET FN Price Management"
                 BETFNStockValueEntry.TestField(Size, ItemLedgerEntry."BET FN Size");
                 BETFNStockValueEntry.TestField(Colour, ItemLedgerEntry."BET FN Colour");
                 BETFNStockValueEntry.TestField("EAN-Code", ItemLedgerEntry."BET FN EAN Code");
-                BETFNStockValueEntry.TestField("Ident Numbers Type", ItemLedgerEntry."BET FN Identification Nos Type");
                 BETFNStockValueEntry.TestField("Serial No.", ItemLedgerEntry."Serial No.");
                 BETFNStockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
             until ItemLedgerEntry.Next() = 0;
@@ -1135,7 +1134,6 @@ codeunit 92022 "BET FN Price Management"
                 BETFNStockValueEntry.TestField(Size, ItemLedgerEntry."BET FN Size");
                 BETFNStockValueEntry.TestField(Colour, ItemLedgerEntry."BET FN Colour");
                 BETFNStockValueEntry.TestField("EAN-Code", ItemLedgerEntry."BET FN EAN Code");
-                BETFNStockValueEntry.TestField("Ident Numbers Type", ItemLedgerEntry."BET FN Identification Nos Type");
                 BETFNStockValueEntry.TestField("Serial No.", ItemLedgerEntry."Serial No.");
                 BETFNStockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
             until ItemLedgerEntry.Next() = 0;

@@ -337,15 +337,10 @@ codeunit 92005 "BET FN Purchase Documents"
             ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
             ItemLedgerEntry.TESTFIELD("BET FN Size Run", PurchRcptLine."BET FN Size Run");
             ItemLedgerEntry.TESTFIELD("BET FN Size", PurchRcptLine."BET FN Size");
-            ItemLedgerEntry.TESTFIELD("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
             ItemLedgerEntry.TESTFIELD("BET FN Colour", PurchRcptLine."BET FN Colour");
             ItemLedgerEntry.TESTFIELD("BET FN Season", PurchRcptLine."BET FN Season");
             ItemLedgerEntry.TESTFIELD("BET FN Order Season", PurchRcptLine."BET FN Order Season");
-            ItemLedgerEntry.TESTFIELD("BET FN Brand", PurchRcptLine."BET FN Brand");
             ItemLedgerEntry.TESTFIELD("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
-            ItemLedgerEntry.TESTFIELD("BET FN Division", PurchRcptLine."BET FN Division");
-            ItemLedgerEntry.TESTFIELD("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
-            ItemLedgerEntry.TESTFIELD("BET FN Agent No", PurchRcptLine."BET FN Agent No");
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -572,15 +567,10 @@ codeunit 92005 "BET FN Purchase Documents"
             ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
             ItemLedgerEntry.TESTFIELD("BET FN Size Run", PurchRcptLine."BET FN Size Run");
             ItemLedgerEntry.TESTFIELD("BET FN Size", PurchRcptLine."BET FN Size");
-            ItemLedgerEntry.TESTFIELD("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
             ItemLedgerEntry.TESTFIELD("BET FN Colour", PurchRcptLine."BET FN Colour");
             ItemLedgerEntry.TESTFIELD("BET FN Season", PurchRcptLine."BET FN Season");
             ItemLedgerEntry.TESTFIELD("BET FN Order Season", PurchRcptLine."BET FN Order Season");
-            ItemLedgerEntry.TESTFIELD("BET FN Brand", PurchRcptLine."BET FN Brand");
             ItemLedgerEntry.TESTFIELD("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
-            ItemLedgerEntry.TESTFIELD("BET FN Division", PurchRcptLine."BET FN Division");
-            ItemLedgerEntry.TESTFIELD("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
-            ItemLedgerEntry.TESTFIELD("BET FN Agent No", PurchRcptLine."BET FN Agent No");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
             WarehouseEntry.Reset();
@@ -751,15 +741,10 @@ codeunit 92005 "BET FN Purchase Documents"
             ItemLedgerEntry.TestField("Item Category Code", PurchRcptLine."Item Category Code");
             ItemLedgerEntry.TestField("BET FN Size Run", PurchRcptLine."BET FN Size Run");
             ItemLedgerEntry.TestField("BET FN Size", PurchRcptLine."BET FN Size");
-            ItemLedgerEntry.TestField("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
             ItemLedgerEntry.TestField("BET FN Colour", PurchRcptLine."BET FN Colour");
             ItemLedgerEntry.TestField("BET FN Season", PurchRcptLine."BET FN Season");
             ItemLedgerEntry.TestField("BET FN Order Season", PurchRcptLine."BET FN Order Season");
-            ItemLedgerEntry.TestField("BET FN Brand", PurchRcptLine."BET FN Brand");
             ItemLedgerEntry.TestField("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
-            ItemLedgerEntry.TestField("BET FN Division", PurchRcptLine."BET FN Division");
-            ItemLedgerEntry.TestField("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
-            ItemLedgerEntry.TestField("BET FN Agent No", PurchRcptLine."BET FN Agent No");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
             WarehouseEntry.Reset();
