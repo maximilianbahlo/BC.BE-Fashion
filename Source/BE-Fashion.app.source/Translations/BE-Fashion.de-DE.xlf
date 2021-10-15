@@ -178326,14 +178326,12 @@
         <trans-unit id="Page 161601526 - Action 249035215 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Document Search</source>
           <target state="translated">BE-Fashion Belegsuche</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Document Search Fashion - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 249035215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Document Search</source>
           <target state="translated">BE-Fashion Belegsuche</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Document Search Fashion - Property Caption</note>
         </trans-unit>
@@ -281249,12 +281247,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Ledger Entries Ext - Action BET FN CostTracing - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3272639460 - Control 550801012 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
-          <source>Specifies the Brand.</source>
-          <target state="translated">Gibt 'Marke' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Ledger Entries Ext - Control BET FN Brand - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3272639460 - Control 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
           <source>Specifies the Colour.</source>
           <target state="translated">Gibt 'Farbe' an.</target>
@@ -281272,12 +281264,6 @@
           <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Ledger Entries Ext - Control BET FN Item Category Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3272639460 - Control 3507797810 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
-          <source>Specifies the Main Waregroup.</source>
-          <target state="translated">Gibt 'Hauptwarengruppe' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Ledger Entries Ext - Control BET FN Main Waregroup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3272639460 - Control 3685401076 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
           <source>Specifies the Order Season.</source>
@@ -295859,29 +295845,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Tmplt Ext - Field BET FN Physical Inventory - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Agent No.</source>
-          <target state="translated">Vertreternr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Agent No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 550801012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Brand Code</source>
-          <target state="translated">Markencode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Brand - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 3814348548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Campaign Code</source>
           <target state="translated">Aktion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Campaign Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 4238073550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Cash Register No.</source>
-          <target state="translated">Kassennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Cash Register No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 1805367693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Colour Code</source>
@@ -295901,18 +295869,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Consignment Invoice Qty - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1543610910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Contact No.</source>
-          <target state="translated">Kontaktnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Contact No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1454096406 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Divison Code</source>
-          <target state="translated">Abteilungscode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Division - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 618711304 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>EAN Code</source>
           <target state="translated">EAN-Code</target>
@@ -295925,66 +295881,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Equation Location Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 376633152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 1 Code</source>
-          <target state="translated">Fashion-Dimensionscode 1</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim1 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3019200344 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 10 Code</source>
-          <target state="translated">Fashion-Dimensionscode 10</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim10 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1014329769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 2 Code</source>
-          <target state="translated">Fashion-Dimensionscode 2</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1652026386 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 3 Code</source>
-          <target state="translated">Fashion-Dimensionscode 3</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim3 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2289723003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 4 Code</source>
-          <target state="translated">Fashion-Dimensionscode 4</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim4 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2927419620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 5 Code</source>
-          <target state="translated">Fashion-Dimensionscode 5</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim5 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3565116237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 6 Code</source>
-          <target state="translated">Fashion-Dimensionscode 6</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim6 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 4202812854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion imension 7 Code</source>
-          <target state="translated">Fashion-Dimensionscode 7</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim7 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3227298191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 8 Code</source>
-          <target state="translated">Fashion-Dimensionscode 8</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim8 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3864994808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Fashion Dimension 9 Code</source>
-          <target state="translated">Fashion-Dimensionscode 9</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN FDim9 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2365344483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Gen. Prod. Posting Group</source>
           <target state="translated">Produktbuchungsgruppe</target>
@@ -295996,18 +295892,6 @@
           <target state="translated">Brutto-VK (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 951163085 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Ident Numbers Type</source>
-          <target state="translated">Identnummerntyp</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Identification Nos Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 951163085 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Default,Single Ident,Group Ident,EAN</source>
-          <target state="translated">Standard,Einzelident,Gruppenident,EAN</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Identification Nos Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 3471083898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Inventory Posting Group</source>
@@ -296033,29 +295917,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Label Price LCY - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3507797810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Main Waregroup Code</source>
-          <target state="translated">Hauptwarengruppencode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Main Waregroup - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 3685401076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Order Season  Code</source>
           <target state="translated">Auftragssaisoncode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Order Season - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 741103150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Order Type (fix)</source>
-          <target state="translated">Auftragsart (fix)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Order Type Fix - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 741103150 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source> ,Preorder,Immediatly Order,Sample,Special</source>
-          <target state="translated"> ,Vororder,Nachorder,Muster,Posten</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Order Type Fix - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2373913989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Order Type (variable)</source>
@@ -296117,12 +295983,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Retail Consignment Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 3065013263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Saletime</source>
-          <target state="translated">Verkaufszeit</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Sale Time - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 3104840708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Sales Stock Value</source>
           <target state="translated">Lagerwert VK</target>
@@ -296146,18 +296006,6 @@
           <target state="translated">Saisoncode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Season - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1686729666 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Season Type</source>
-          <target state="translated">Saisonkennzeichen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Season Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1686729666 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Complete Year,Summer,Winter</source>
-          <target state="translated">Ganzjahr,Sommer,Winter</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Season Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Size Code</source>
@@ -296195,41 +296043,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Source Supplier Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2707630788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Statistic Colour Code</source>
-          <target state="translated">Statistikfarbcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Statistic Colour Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2860882583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Valuation Price</source>
           <target state="translated">Bewertungspreis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Valuation Price - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 2923307365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>VAT Bus. Posting Gr. (Price)</source>
-          <target state="translated">MwSt.-Geschäftsbuch.-G.(Preis)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN VAT Bus Posting Gr Pr - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 4109771450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>VAT Prod. Posting Group</source>
-          <target state="translated">MwSt.-Produktbuchungsgruppe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN VAT Prod Posting Group - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 722129717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Vendor Item No.</source>
-          <target state="translated">Kred.-Artikelnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Vendor Item No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 692919770 - Field 1226380674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Vendor No.</source>
-          <target state="translated">Kreditorennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Vendor No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1368421720 - Field 383697280 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1067425594">
           <source>Colour tmp.</source>
@@ -313396,6 +313214,162 @@
           <target state="translated">Kurzname (BE.Mobile)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Zone Ext - Field BET FN Short Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 904832675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Accountant</source>
+          <target state="translated">BE-Fashion Buchhaltung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Accountant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 904832675 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Accountant</source>
+          <target state="translated">BE-Fashion Buchhaltung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Accountant - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 3431415522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Business Manager</source>
+          <target state="translated">BE-Fashion Business Manager</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Business Manager - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 3431415522 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Business Manager</source>
+          <target state="translated">BE-Fashion Business Manager</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Business Manager - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 1007428180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Controlling</source>
+          <target state="translated">BE-Fashion Controlling</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Controlling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 1007428180 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Controlling</source>
+          <target state="translated">BE-Fashion Controlling</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Controlling - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 206675837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion EDI</source>
+          <target state="translated">BE-Fashion EDI</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN EDI - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 206675837 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion EDI</source>
+          <target state="translated">BE-Fashion EDI</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN EDI - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Fashion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 1916296465 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Fashion - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 959955578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion IT</source>
+          <target state="translated">BE-Fashion IT</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN IT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 959955578 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion IT</source>
+          <target state="translated">BE-Fashion IT</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN IT - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 1907020495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Logistician</source>
+          <target state="translated">BE-Fashion Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Logistician - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 1907020495 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Logistician</source>
+          <target state="translated">BE-Fashion Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Logistician - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 2269393094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion PDM</source>
+          <target state="translated">BE-Fashion PDM</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN PDM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 2269393094 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion PDM</source>
+          <target state="translated">BE-Fashion PDM</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN PDM - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 3271335062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Purchaser</source>
+          <target state="translated">BE-Fashion Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Purchaser - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 3271335062 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Purchaser</source>
+          <target state="translated">BE-Fashion Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Purchaser - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 420145238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Purchaser</source>
+          <target state="translated">BE-Fashion Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Agent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 420145238 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Sales Agent</source>
+          <target state="translated">BE-Fashion Verkaufsagent</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Agent - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 2165240182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Sales Area Mgt</source>
+          <target state="translated">BE-Fashion Flächenmanagement</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Area Mgt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 2165240182 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Sales Area Mgt</source>
+          <target state="translated">BE-Fashion Flächenmanagement</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Area Mgt - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 3024033377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Store Manager</source>
+          <target state="translated">BE-Fashion Filialleitung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Store Manager - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 3024033377 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Store Manager</source>
+          <target state="translated">BE-Fashion Filialleitung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Store Manager - Property ProfileDescription</note>
+        </trans-unit>
+        <trans-unit id="Profile 3218771257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Webshop</source>
+          <target state="translated">BE-Fashion Webshop</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Webshop - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Profile 3218771257 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Webshop</source>
+          <target state="translated">BE-Fashion Webshop</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Webshop - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Enum 2582391078 - EnumValue 586198576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Age Group</source>
