@@ -665,7 +665,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     case true of
                         // Posten vom Typ Zugang darf es nicht geben, diese müssen über eine EK-Lieferung gebucht werden...
                         ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Item No.", Format(ValueEntry."BET FN Retail Consignment Type"));
 
                     // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
                     // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
@@ -683,7 +683,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     case true of
                         // Es darf KEINE Umlagerungen geben, da es nicht positiven Bestand geben kann, da dieser IMMER ins MINUS verkauft wird...
                         ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+                            Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Item No.", Format(ValueEntry."BET FN Retail Consignment Type"));
 
                     // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
 

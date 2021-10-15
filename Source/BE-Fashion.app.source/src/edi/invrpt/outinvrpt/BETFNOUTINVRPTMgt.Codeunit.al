@@ -273,10 +273,13 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
         // BEDAV CZ 22.02.16 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
         if not CheckIfOutInvrptEntryTransferShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
+            exit;
+        if not Item_LT.Get(ValueEntry_PT."Item No.") then
             exit;
 
         EDIExportEntry_LT.Reset();
@@ -294,18 +297,17 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
         EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
         EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := ValueEntry_PT."BET FN Vendor Item No";
+        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := ValueEntry_PT."BET FN EAN Code";
+        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ValueEntry_PT."BET FN Colour";
-        EDIExportEntry_LT.Division := ValueEntry_PT."BET FN Division";
-        EDIExportEntry_LT."Main Waregroup" := ValueEntry_PT."BET FN Main Waregroup";
+        EDIExportEntry_LT.Division := Item_LT."BET FN Division";
+        EDIExportEntry_LT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
         EDIExportEntry_LT."Item Category Code" := ValueEntry_PT."BET FN Item Category Code";
 
-        if not Item_LT.Get(ValueEntry_PT."Item No.") then
-            exit;
 
         EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
         EDIExportEntry_LT.Brand := Item_LT."BET FN Brand";

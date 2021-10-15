@@ -155,6 +155,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         VendorFilter_LFP: FilterPageBuilder;
         VendorTxt: Label 'Vendor';
         InitializeVendorTxt: Label 'Initialize Vendor %1 - %2: ', Comment = '%1 %2';
+        ValueEntryPerVend_LQ: Query ValueEntryPerVend;
     begin
         Clear(VendorFilter_LFP);
         VendorFilter_LFP.AddTable(VendorTxt, Database::Vendor);
@@ -165,20 +166,16 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             Vendor_LT.SetView(VendorFilter_LFP.GetView(VendorTxt));
             if Vendor_LT.FindSet() then
                 repeat
-                    ValueEntry_LT.Reset();
-                    ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
-                    ValueEntry_LT.SetRange("Posting Date", 0D, WorkDate());
-                    ValueEntry_LT.SetFilter("BET FN Vendor No", VendorNoFilter_P);
-                    Clear(DialogMgt_LC);
-                    if ValueEntry_LT.FindSet() then begin
-                        DialogMgt_LC.OpenDialog(ValueEntry_LT.Count(), StrSubstNo(InitializeVendorTxt, Vendor_LT."No.", Vendor_LT.Name));
-                        repeat
-                            Clear(OUTSLSRPTMgt_LC);
-                            OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromValueEntry(ValueEntry_LT);
-                            DialogMgt_LC.UpdateDialog(50);
-                        until ValueEntry_LT.Next() = 0;
-                        DialogMgt_LC.CloseDialog();
+                    ValueEntryPerVend_LQ.setrange(ItemLedgerEntryType, ValueEntry_LT."Item Ledger Entry Type"::Sale);
+                    ValueEntryPerVend_LQ.SetRange(PostingDate, 0D, WorkDate());
+                    ValueEntryPerVend_LQ.setfilter(Vendor_No_, VendorNoFilter_P);
+                    ValueEntryPerVend_LQ.Open();
+                    while ValueEntryPerVend_LQ.Read() do begin
+                        Clear(OUTSLSRPTMgt_LC);
+                        ValueEntry_LT.get(ValueEntryPerVend_LQ.EntryNo);
+                        OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromValueEntry(ValueEntry_LT);
                     end;
+
                 until Vendor_LT.Next() = 0;
         end;
     end;
@@ -301,11 +298,16 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
         // [consignment] BEDAV CZ 17.02.16 ...
         // Prüfung ob überhaupt ein SLSRPT Posten erstellt werden soll..............
         if not CheckIfOutSlsrptEntryShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
             exit;
+
+        if not Item_LT.Get(ValueEntry_PT."Item No.") then
+            exit;
+
 
         EDIExportEntry_LT.Reset();
         if EDIExportEntry_LT.FindLast() then
@@ -321,19 +323,16 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
         EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
         EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := ValueEntry_PT."BET FN Vendor Item No";
+        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
-        EDIExportEntry_LT.EAN := ValueEntry_PT."BET FN EAN Code";
+        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";
         EDIExportEntry_LT.Colour := ValueEntry_PT."BET FN Colour";
-        EDIExportEntry_LT.Division := ValueEntry_PT."BET FN Division";
-        EDIExportEntry_LT."Main Waregroup" := ValueEntry_PT."BET FN Main Waregroup";
+        EDIExportEntry_LT.Division := Item_LT."BET FN Division";
+        EDIExportEntry_LT."Main Waregroup" := Item_LT."BET FN Main Waregroup";
         EDIExportEntry_LT."Item Category Code" := ValueEntry_PT."BET FN Item Category Code";
-
-        if not Item_LT.Get(ValueEntry_PT."Item No.") then
-            exit;
-
         EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
         EDIExportEntry_LT.Brand := Item_LT."BET FN Brand";
         EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);

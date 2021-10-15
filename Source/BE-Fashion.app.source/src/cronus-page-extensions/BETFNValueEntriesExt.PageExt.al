@@ -39,11 +39,7 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Size.';
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
-            }
+
             field("BET FN Reason Code"; Rec."Reason Code")
             {
                 ApplicationArea = All;
@@ -97,22 +93,6 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item Category Code.';
-            }
-
-            field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Main Waregroup.';
-            }
-            field("BET FN Division"; Rec."BET FN Division")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Division.';
-            }
-            field("BET FN Brand"; Rec."BET FN Brand")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Brand.';
             }
         }
 

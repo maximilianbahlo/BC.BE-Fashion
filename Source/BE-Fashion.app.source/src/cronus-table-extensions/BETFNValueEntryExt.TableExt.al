@@ -25,13 +25,6 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
         }
-        field(5079204; "BET FN Identification Nos Type"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Ident Numbers Type';
-            OptionCaption = 'Default,Single Ident,Group Ident,EAN';
-            OptionMembers = Default,"Single Ident","Group Ident",EAN;
-        }
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -50,75 +43,17 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(5079217; "BET FN Statistic Colour Code"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Statistic Colour Code';
-            TableRelation = "BET FN Statistic Colour";
-        }
-        field(5079220; "BET FN EAN Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
-        }
-        field(5079225; "BET FN Vendor Item No"; Code[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Vendor Item No.';
-        }
-        field(5079226; "BET FN Vendor No"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Vendor No.';
-            TableRelation = Vendor;
-        }
         field(5079230; "BET FN Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
-        field(5079231; "BET FN Sales Zone"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Sales Zone Code';
-            TableRelation = "BET FN Sales Zone";
-        }
         field(5079256; "BET FN Order Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
-        }
-        field(5079257; "BET FN Season Type"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Season Type';
-            Editable = false;
-            OptionCaption = 'Complete Year,Summer,Winter';
-            OptionMembers = "Complete Year",Summer,Winter;
-        }
-        field(5079265; "BET FN Brand"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Brand Code';
-            TableRelation = "BET FN Brand";
-        }
-        field(5079280; "BET FN Division"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Divison Code';
-            Editable = false;
-            TableRelation = "BET FN Division";
-        }
-        field(5079281; "BET FN Main Waregroup"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Main Waregroup Code';
-            Editable = false;
-            TableRelation = "BET FN Main Waregroup";
         }
         field(5079282; "BET FN Campaign No"; Code[20])
         {
@@ -141,94 +76,6 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
             DataClassification = CustomerContent;
             Caption = 'Gross Sales Price (L.';
         }
-        field(5079336; "BET FN Cash Register No"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Cash Register No.';
-        }
-        field(5079351; "BET FN FDim1"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,1,1';
-            Caption = 'Fashion Dimension 1 Code';
-            TableRelation = "BET FN Fashion Dimension 1".Code;
-        }
-        field(5079352; "BET FN FDim2"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,2,1';
-            Caption = 'Fashion Dimension 2 Code';
-            TableRelation = "BET FN Fashion Dimension 2".Code;
-        }
-        field(5079353; "BET FN FDim3"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,3,1';
-            Caption = 'Fashion Dimension 3 Code';
-            TableRelation = "BET FN Fashion Dimension 3".Code;
-        }
-        field(5079354; "BET FN FDim4"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,4,1';
-            Caption = 'Fashion Dimension 4 Code';
-            TableRelation = "BET FN Fashion Dimension 4".Code;
-        }
-        field(5079355; "BET FN FDim5"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,5,1';
-            Caption = 'Fashion Dimension 5 Code';
-            TableRelation = "BET FN Fashion Dimension 5".Code;
-        }
-        field(5079356; "BET FN FDim6"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,6,1';
-            Caption = 'Fashion Dimension 6 Code';
-            TableRelation = "BET FN Fashion Dimension 6".Code;
-        }
-        field(5079357; "BET FN FDim7"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,7,1';
-            Caption = 'Fashion Dimension 7 Code';
-            TableRelation = "BET FN Fashion Dimension 7".Code;
-        }
-        field(5079358; "BET FN FDim8"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,8,1';
-            Caption = 'Fashion Dimension 8 Code';
-            TableRelation = "BET FN Fashion Dimension 8".Code;
-        }
-        field(5079359; "BET FN FDim9"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,9,1';
-            Caption = 'Fashion Dimension 9 Code';
-            TableRelation = "BET FN Fashion Dimension 9".Code;
-        }
-        field(5079360; "BET FN FDim10"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            CaptionClass = '12,10,1';
-            Caption = 'Fashion Dimension 10 Code';
-            TableRelation = "BET FN Fashion Dimension 10".Code;
-        }
-        field(5079361; "BET FN Agent No"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Agent No.';
-            TableRelation = "BET FN Agent";
-        }
-        field(5079363; "BET FN Order Type Fix"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Order Type (fix)';
-            OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
-            OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
-        }
         field(5079365; "BET FN Real Gs Sales Pr LCY"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -238,14 +85,6 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Realized Gross Sales Amount';
-        }
-        field(5079367; "BET FN Order Type Variable"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Order Type (variable)';
-            TableRelation = if ("Item Ledger Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
-            else
-            if ("Item Ledger Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {
@@ -262,21 +101,11 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
             DataClassification = CustomerContent;
             Caption = 'Lot No.';
         }
-        field(5079371; "BET FN Sale Time"; Time)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Saletime';
-        }
         field(5079372; "BET FN Equation Location Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Equation Location Code';
             TableRelation = Location;
-        }
-        field(5079376; "BET FN Salesperson Sale"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Salesperson Sale';
         }
         field(5079382; "BET FN Purchase Type"; Option)
         {

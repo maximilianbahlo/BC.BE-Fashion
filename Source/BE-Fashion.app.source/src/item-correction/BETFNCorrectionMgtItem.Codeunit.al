@@ -645,39 +645,10 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Item No.", "Posting Date");
         ValueEntry_LT.SetRange("Item No.", Item_LT."No.");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-            ValueEntry_LT.ModifyAll("BET FN Vendor Item No", Item_LT."Vendor Item No.");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
-            ValueEntry_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
-            ValueEntry_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Main Waregroup") then
-            ValueEntry_LT.ModifyAll("BET FN Main Waregroup", Item_LT."BET FN Main Waregroup");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Division") then
-            ValueEntry_LT.ModifyAll("BET FN Division", Item_LT."BET FN Division");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim1") then
-            ValueEntry_LT.ModifyAll("BET FN FDim1", Item_LT."BET FN FDim1");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim2") then
-            ValueEntry_LT.ModifyAll("BET FN FDim2", Item_LT."BET FN FDim2");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim3") then
-            ValueEntry_LT.ModifyAll("BET FN FDim3", Item_LT."BET FN FDim3");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim4") then
-            ValueEntry_LT.ModifyAll("BET FN FDim4", Item_LT."BET FN FDim4");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim5") then
-            ValueEntry_LT.ModifyAll("BET FN FDim5", Item_LT."BET FN FDim5");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim6") then
-            ValueEntry_LT.ModifyAll("BET FN FDim6", Item_LT."BET FN FDim6");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim7") then
-            ValueEntry_LT.ModifyAll("BET FN FDim7", Item_LT."BET FN FDim7");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim8") then
-            ValueEntry_LT.ModifyAll("BET FN FDim8", Item_LT."BET FN FDim8");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim9") then
-            ValueEntry_LT.ModifyAll("BET FN FDim9", Item_LT."BET FN FDim9");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim10") then
-            ValueEntry_LT.ModifyAll("BET FN FDim10", Item_LT."BET FN FDim10");
+            ValueEntry_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");        
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
             ValueEntry_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
-            ValueEntry_LT.ModifyAll("BET FN Season Type", Item_LT."BET FN Season Type");
         end;
 
         ReturnShipmLine_LT.Reset();

@@ -21,10 +21,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // beterna SKe 30.04.2019
         // FN-Felder füllen in InsertCapValueEntry().
         ValueEntry_PT."Location Code" := ItemJnlLine_PT."Location Code";
-        if ItemJnlLine_PT."Entry Type" = ItemJnlLine_PT."Entry Type"::Sale then begin
-            ValueEntry_PT."BET FN Sale Time" := ItemJnlLine_PT."BET FN Sale Time";
-            ValueEntry_PT."BET FN Cash Register No" := ItemJnlLine_PT."BET FN Cash Register No";
-        end;
+
         if (ItemJnlLine_PT."Entry Type" = ItemJnlLine_PT."Entry Type"::Transfer) then
             if (ValueEntry_PT."Location Code" <> ItemJnlLine_PT."New Location Code") then
                 ValueEntry_PT."BET FN Equation Location Code" := ItemJnlLine_PT."New Location Code"
@@ -215,17 +212,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // BEDAV USC 16.10.15
 
         ValueEntry_PT."BET FN Campaign No" := ItemLedgerEntry_PT."BET FN Campaign Code";
-        ValueEntry_PT."BET FN EAN Code" := ItemLedgerEntry_PT."BET FN EAN Code";
         ValueEntry_PT."Inventory Posting Group" := ItemLedgerEntry_PT."BET FN Inventory Posting Group";
         ValueEntry_PT."Gen. Prod. Posting Group" := ItemLedgerEntry_PT."BET FN General Prod Post Gr";
 
         ValueEntry_PT."BET FN Gross Sales Price LCY" := ItemLedgerEntry_PT."BET FN Gross Sales Price LCY";
         ValueEntry_PT."BET FN Label Price LCY" := ItemLedgerEntry_PT."BET FN Label Price LCY";
 
-        ValueEntry_PT."BET FN Order Type Variable" := ItemLedgerEntry_PT."BET FN Order Type Variable";
-
         ValueEntry_PT."BET FN Purchase Type" := ItemLedgerEntry_PT."BET FN Purchase Type";
-        ValueEntry_PT."BET FN Sales Zone" := ItemLedgerEntry_PT."BET FN Sales Zone";
 
         ValueEntry_PT."BET FN Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
         //ValueEntry_PT."Product Group Code" := ItemLedgerEntry_PT."Product Group Code";  // beterna CLI 09.12.2018

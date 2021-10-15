@@ -176,7 +176,8 @@ table 5079314 "BET FN Shop Class Assgd"
             ShopClassesAssigned_LT."Shop Class Code" := '';
 
             ValueEntry_LT.Reset();
-            ValueEntry_LT.SetCurrentKey("BET FN Division", "BET FN Item Category Code", "Location Code", "BET FN Season", "BET FN Gross Sales Price LCY", "BET FN Main Waregroup", "BET FN Brand", "Posting Date", "BET FN Sales Zone", "Item Ledger Entry Type");
+            ValueEntry_LT.SetCurrentKey("BET FN Item Category Code", "Location Code",
+            "BET FN Season", "BET FN Gross Sales Price LCY", "Posting Date", "Item Ledger Entry Type");
             ValueEntry_LT.SetRange("BET FN Item Category Code", ShopClassesAssigned_LT."Item Category Code");
             ValueEntry_LT.SetRange("Location Code", ShopClassesAssigned_LT."Location Code");
             ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);

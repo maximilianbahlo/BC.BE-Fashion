@@ -196,15 +196,15 @@ table 5232589 "BET FN Stock Value Entry"
             MaintainSIFTIndex = false;
             SumIndexFields = "Valued Quantity", "Sales Stock Value", "Reduction (Expected)", "Reduction (Actual)";
         }
-        key(Key3; "Item No.", "Location Code", "Variant Code", "Sales Stock Value")
+        key(Key3; "Item No.", "Location Code", "Variant Code")
         {
-            MaintainSIFTIndex = false;
-            SumIndexFields = "Sales Stock Value";
+            IncludedFields = "Reduction (Expected)", "Sales Stock Value", "Reduction (Actual)";
         }
         key(Key4; "Document No.")
         {
             MaintainSIFTIndex = false;
         }
+
     }
 
     fieldgroups

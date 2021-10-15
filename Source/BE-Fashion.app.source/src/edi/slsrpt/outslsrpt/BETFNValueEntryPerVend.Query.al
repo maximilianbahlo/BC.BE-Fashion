@@ -1,0 +1,31 @@
+query 5079202 ValueEntryPerVend
+{
+    Caption = 'ValueEntryPerVend';
+    QueryType = Normal;
+
+    elements
+    {
+        dataitem(ValueEntry; "Value Entry")
+        {
+            column(EntryNo; "Entry No.")
+            {
+            }
+            column(ItemLedgerEntryType; "Item Ledger Entry Type")
+            {
+            }
+            column(PostingDate; "Posting Date")
+            {
+            }
+            dataitem(Item; Item)
+            {
+                DataItemLink = "No." = ValueEntry."Item No.";
+                column(Vendor_No_; "Vendor No.")
+                {
+
+                }
+            }
+        }
+
+
+    }
+}

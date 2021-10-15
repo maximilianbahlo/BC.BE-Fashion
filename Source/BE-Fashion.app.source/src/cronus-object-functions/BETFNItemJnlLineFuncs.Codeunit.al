@@ -161,6 +161,9 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     end;
 
     procedure CopyFromOrigValueEntryToItemJnlLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; ValueEntry_PT: Record "Value Entry")
+    var
+        Item_LT: Record Item;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
         // beterna CLI 03.04.2019
         // FN-Felder füllen
@@ -169,34 +172,34 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."BET FN Size" := ValueEntry_PT."BET FN Size";
         ItemJnlLine_PT."BET FN Season" := ValueEntry_PT."BET FN Season";
         ItemJnlLine_PT."BET FN Order Season" := ValueEntry_PT."BET FN Order Season";
-        ItemJnlLine_PT."BET FN Brand" := ValueEntry_PT."BET FN Brand";
-        ItemJnlLine_PT."BET FN Division" := ValueEntry_PT."BET FN Division";
-        ItemJnlLine_PT."BET FN Main Waregroup" := ValueEntry_PT."BET FN Main Waregroup";
-        ItemJnlLine_PT."BET FN Vendor No" := ValueEntry_PT."BET FN Vendor No";
-        ItemJnlLine_PT."BET FN Vendor Item No" := ValueEntry_PT."BET FN Vendor Item No";
-        ItemJnlLine_PT."BET FN Statistic Colour Code" := ValueEntry_PT."BET FN Statistic Colour Code";
         ItemJnlLine_PT."BET FN Campaign No" := ValueEntry_PT."BET FN Campaign No";
-        ItemJnlLine_PT."BET FN EAN Code" := ValueEntry_PT."BET FN EAN Code";
+        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        ItemJnlLine_PT."BET FN EAN Code" := ItemLedgerEntry_LT."BET FN EAN Code";
         ItemJnlLine_PT."BET FN Gross Sales Price LCY" := ValueEntry_PT."BET FN Gross Sales Price LCY";
         ItemJnlLine_PT."BET FN Label Price LCY" := ValueEntry_PT."BET FN Label Price LCY";
-        ItemJnlLine_PT."BET FN Identification Nos Type" := ValueEntry_PT."BET FN Identification Nos Type";
-        ItemJnlLine_PT."BET FN Order Type Fix" := ValueEntry_PT."BET FN Order Type Fix";
-        ItemJnlLine_PT."BET FN Order Type Variable" := ValueEntry_PT."BET FN Order Type Variable";
+        if Item_LT.get(ItemJnlLine_PT."Item No.") then begin
+            ItemJnlLine_PT."BET FN Brand" := Item_LT."BET FN Brand";
+            ItemJnlLine_PT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";
+            ItemJnlLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+            ItemJnlLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
+            ItemJnlLine_PT."BET FN Division" := Item_LT."BET FN Division";
+            ItemJnlLine_PT."BET FN Main Waregroup" := Item_LT."BET FN Main Waregroup";
+            ItemJnlLine_PT."BET FN FDim1" := Item_LT."BET FN FDim1";
+            ItemJnlLine_PT."BET FN FDim2" := Item_LT."BET FN FDim2";
+            ItemJnlLine_PT."BET FN FDim3" := Item_LT."BET FN FDim3";
+            ItemJnlLine_PT."BET FN FDim4" := Item_LT."BET FN FDim4";
+            ItemJnlLine_PT."BET FN FDim5" := Item_LT."BET FN FDim5";
+            ItemJnlLine_PT."BET FN FDim6" := Item_LT."BET FN FDim6";
+            ItemJnlLine_PT."BET FN FDim7" := Item_LT."BET FN FDim7";
+            ItemJnlLine_PT."BET FN FDim8" := Item_LT."BET FN FDim8";
+            ItemJnlLine_PT."BET FN FDim9" := Item_LT."BET FN FDim9";
+            ItemJnlLine_PT."BET FN FDim10" := Item_LT."BET FN FDim10";
+        end;
+        ItemJnlLine_PT."BET FN Order Type Variable" := ItemLedgerEntry_LT."BET FN Order Type Variable";
         ItemJnlLine_PT."BET FN Purchase Type" := ValueEntry_PT."BET FN Purchase Type";
-        ItemJnlLine_PT."BET FN Sales Zone" := ValueEntry_PT."BET FN Sales Zone";
+        ItemJnlLine_PT."BET FN Sales Zone" := ItemLedgerEntry_LT."BET FN Sales Zone";
         ItemJnlLine_PT."Item Category Code" := ValueEntry_PT."BET FN Item Category Code";
         ItemJnlLine_PT."Salespers./Purch. Code" := ValueEntry_PT."Salespers./Purch. Code";
-        ItemJnlLine_PT."BET FN FDim1" := ValueEntry_PT."BET FN FDim1";
-        ItemJnlLine_PT."BET FN FDim2" := ValueEntry_PT."BET FN FDim2";
-        ItemJnlLine_PT."BET FN FDim3" := ValueEntry_PT."BET FN FDim3";
-        ItemJnlLine_PT."BET FN FDim4" := ValueEntry_PT."BET FN FDim4";
-        ItemJnlLine_PT."BET FN FDim5" := ValueEntry_PT."BET FN FDim5";
-        ItemJnlLine_PT."BET FN FDim6" := ValueEntry_PT."BET FN FDim6";
-        ItemJnlLine_PT."BET FN FDim7" := ValueEntry_PT."BET FN FDim7";
-        ItemJnlLine_PT."BET FN FDim8" := ValueEntry_PT."BET FN FDim8";
-        ItemJnlLine_PT."BET FN FDim9" := ValueEntry_PT."BET FN FDim9";
-        ItemJnlLine_PT."BET FN FDim10" := ValueEntry_PT."BET FN FDim10";
-        ItemJnlLine_PT."BET FN EAN Code" := ValueEntry_PT."BET FN EAN Code";
         ItemJnlLine_PT."BET FN Shipment Posted" := ValueEntry_PT."BET FN Shipment Posted";
 
     end;
