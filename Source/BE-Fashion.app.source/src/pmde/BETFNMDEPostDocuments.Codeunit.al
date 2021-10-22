@@ -54,7 +54,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     exit(false);
             //4. Kommissionierung
             BETFNMDEProcess.Type::Picking:
-                ProcessInputPicking(BETFNMDEProcess);
+                if not ProcessInputPicking(BETFNMDEProcess) then
+                    exit(false);
             //5. Multi Kommissionierung
             BETFNMDEProcess.Type::"Multi Picking":
                 ProcessInputMultiPicking(BETFNMDEProcess);
@@ -64,6 +65,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             else
                 Error(StrSubstNo(TypeInProgressErr, Format(BETFNMDEProcess.Type)));
         end;
+        exit(true);
     end;
 
     /// <summary>
@@ -362,7 +364,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
     local procedure ProcessSourceBinScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var Bin: Record Bin)
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessSourceBinScanFreeTake(TempBETFNMDEProcess, BETFNMDEScannedValue, Bin, IsHandled);
+        if IsHandled then
+            exit;
+
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
 
@@ -373,6 +380,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         CheckBlockValues(TempBETFNMDEProcess, Bin);
         TempBETFNMDEProcess."Scan State" := 2;
         ClearMDEProcessFieldsAfterBinScan(TempBETFNMDEProcess);
+        OnAfterProcessSourceBinScanFreeTake(TempBETFNMDEProcess, BETFNMDEScannedValue, Bin);
     end;
 
     /// <summary>
@@ -384,7 +392,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
     local procedure ProcessEANScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var ItemVariant: Record "Item Variant")
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessEANScanFreeTake(TempBETFNMDEProcess, BETFNMDEScannedValue, ItemVariant, IsHandled);
+        if IsHandled then
+            exit;
+
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::EAN then
             Error(BETFNMDEGeneralMgt.GetScanEANFirstError());
 
@@ -405,6 +418,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             TempBETFNMDEProcess."Scan State" := 1;
         end else
             Error(BETFNMDEGeneralMgt.GetNoVariantForEANError(TempBETFNMDEProcess."Scan Input"));
+        OnAfterProcessEANScanFreeTake(TempBETFNMDEProcess, BETFNMDEScannedValue, ItemVariant);
     end;
 
     /// <summary>
@@ -417,6 +431,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess.Quantity := GetInitQuantity();
         TempBETFNMDEProcess."Ready to Post" := false;
         TempBETFNMDEProcess."Scan Input" := '';
+        OnAfterClearMDEProcessFieldsAfterBinScan(TempBETFNMDEProcess);
     end;
 
     /// <summary>
@@ -513,6 +528,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if TempBETFNMDEProcess."Ready to Post" then begin
             if TempBETFNMDEProcess."Is Cancel" then
                 BETFNMDEGeneralMgt.CheckMDEProcessForCancel(TempBETFNMDEProcess);
+
             RegisterBinMovement(TempBETFNMDEProcess);
             TempBETFNMDEProcess."Is Cancel" := false;
             TempBETFNMDEProcess.Barcode := '';
@@ -524,6 +540,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             ClearItemFields(TempBETFNMDEProcess);
             exit(true);
         end;
+
         exit(false);
     end;
 
@@ -536,7 +553,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
     var
         Bin: Record Bin;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessSourceBinScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue, IsHandled);
+        if IsHandled then
+            exit;
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
             Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
 
@@ -552,6 +573,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         //Sperrkennzeichen prüfen
         CheckBlockValues(TempBETFNMDEProcess, Bin);
+        OnAfterProcessSourceBinScanFreePutAway(Bin, TempBETFNMDEProcess, BETFNMDEScannedValue);
     end;
 
     /// <summary>
@@ -563,7 +585,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         ItemVariant: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessEANScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue, IsHandled);
+        if IsHandled then
+            exit;
         if BETFNMDEScannedValue <> BETFNMDEScannedValue::EAN then
             Error(BETFNMDEGeneralMgt.GetScanEANFirstError());
 
@@ -582,6 +608,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             TempBETFNMDEProcess."Ready to Post" := false;
         end else
             Error(BETFNMDEGeneralMgt.GetNoVariantForEANError(TempBETFNMDEProcess."Scan Input"));
+        OnAfterProcessEANScanFreePutAway(ItemVariant, TempBETFNMDEProcess, BETFNMDEScannedValue);
     end;
 
     /// <summary>
@@ -593,7 +620,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
     var
         Bin: Record Bin;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessTargetBinScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue, IsHandled);
+        if IsHandled then
+            exit;
         if TempBETFNMDEProcess.Barcode = '' then
             Error(BETFNMDEGeneralMgt.GetScanEANFirstError());
 
@@ -605,26 +636,33 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess."Bin Code" := Bin.Code;
         TempBETFNMDEProcess."Bin Scanned Descr." := Bin.Description;
         TempBETFNMDEProcess."Ready to Post" := true;
+
         //Sperrkennzeichen prüfen
         CheckBlockValues(TempBETFNMDEProcess, Bin);
+
         //letzter Schritt, kein Modify notwendig
+        OnAfterProcessTargetBinScanFreePutAway(Bin, TempBETFNMDEProcess, BETFNMDEScannedValue);
     end;
 
     /// <summary>
-    /// 
+    /// Process scan input MDE Pick Whse. Activity Page
     /// </summary>
     /// <param name="BETFNMDEProcess"></param>
-    /// <returns></returns>
+    /// <returns>true, if scanned input was processed, false if not</returns>
     procedure ProcessInputPicking(var BETFNMDEProcess: Record "BET FN MDE Process"): Boolean
     var
         Bin: Record Bin;
         ItemVariant: Record "Item Variant";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorText: Text;
-        MissingQtyErr: Label 'Please insert Quantity.';
-        MissingBinErr: Label 'Please Scan Bin first.';
+        IsHandled: Boolean;
     begin
+        OnBeforeProcessInputPicking(BETFNMDEProcess, IsHandled);
+        if IsHandled then
+            exit;
+
         // Reihenfolge immer
         // 1. Stellplatz
         // 1.1 Leermeldung
@@ -632,34 +670,46 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         if BETFNMDEProcess."Is Stock Out" then begin
             BETFNMDEPickWhseMgt.HandleStockOut(BETFNMDEProcess);
-            exit;
-        end;
-
-        if Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
-            BETFNMDEProcess."Bin Code" := Bin.Code;
-            BETFNMDEProcess.Barcode := '';
-            BETFNMDEProcess.Quantity := GetInitQuantity();
-            BETFNMDEProcess."Ready to Post" := false;
-            BETFNMDEProcess."Scan Input" := '';
-            //Sperrkennzeichen
-            CheckBlockValues(BETFNMDEProcess, Bin);
-            if not BETFNMDEProcess.IsTemporary() then
-                BETFNMDEProcess.Modify();
             exit(true);
         end;
 
-        if BETFNMDEGeneralMgt.GetItemVariantFromItemReferenceBarcode(BETFNMDEProcess."Scan Input", ItemVariant) then begin
-            if BETFNMDEProcess."Bin Code" = '' then
-                Error(MissingBinErr);
-            if BETFNMDEProcess.Quantity = 0 then
-                Error(MissingQtyErr);
-            BETFNMDEProcess.Barcode := BETFNMDEProcess."Scan Input";
-            BETFNMDEProcess."Item No." := ItemVariant."Item No.";
-            BETFNMDEProcess."Variant Code" := ItemVariant.Code;
-            FillFieldsFromItemVariant(BETFNMDEProcess, ItemVariant);
-            if not BETFNMDEPickWhseMgt.CheckBarcodeInWhsActLine(BETFNMDEProcess, true, ErrorText) then
-                Error(ErrorText);
-            BETFNMDEProcess."Ready to Post" := true;
+        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(BETFNMDEProcess."Scan Input");
+
+        case BETFNMDEScannedValue of
+            BETFNMDEScannedValue::Bin:
+                begin
+
+                    Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input");
+                    BETFNMDEProcess."Bin Code" := Bin.Code;
+                    BETFNMDEProcess.Barcode := '';
+                    BETFNMDEProcess.Quantity := GetInitQuantity();
+                    BETFNMDEProcess."Ready to Post" := false;
+                    BETFNMDEProcess."Scan Input" := '';
+
+                    //Sperrkennzeichen
+                    CheckBlockValues(BETFNMDEProcess, Bin);
+                    if not BETFNMDEProcess.IsTemporary() then
+                        BETFNMDEProcess.Modify();
+                    exit(true);
+                end;
+            BETFNMDEScannedValue::EAN:
+                begin
+                    if BETFNMDEGeneralMgt.GetItemVariantFromItemReferenceBarcode(BETFNMDEProcess."Scan Input", ItemVariant) then begin
+                        if BETFNMDEProcess."Bin Code" = '' then
+                            Error(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
+                        if BETFNMDEProcess.Quantity = 0 then
+                            Error(BETFNMDEGeneralMgt.GetMissingQuantityErr());
+                        BETFNMDEProcess.Barcode := BETFNMDEProcess."Scan Input";
+                        BETFNMDEProcess."Item No." := ItemVariant."Item No.";
+                        BETFNMDEProcess."Variant Code" := ItemVariant.Code;
+                        FillFieldsFromItemVariant(BETFNMDEProcess, ItemVariant);
+                        if not BETFNMDEPickWhseMgt.CheckBarcodeInWhsActLine(BETFNMDEProcess, true, ErrorText) then
+                            Error(ErrorText);
+                        BETFNMDEProcess."Ready to Post" := true;
+                    end;
+                end;
+            else
+                Error(BETFNMDEGeneralMgt.GetScanValueNotValid(BETFNMDEProcess."Scan Input"));
         end;
 
         if BETFNMDEProcess."Ready to Post" then begin
@@ -689,6 +739,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
             ClearItemFields(BETFNMDEProcess);
             exit(true);
         end;
+
+        OnAfterProcessInputPicking(Bin, ItemVariant, ErrorText, IsHandled, BETFNMDEProcess);
+        if IsHandled then
+            exit(ErrorText = '');
 
         exit(false);
     end;
@@ -1339,9 +1393,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WarehouseJournalLine.Init();
         WarehouseJournalLine.Validate("Journal Template Name", BETFNBEWarehouseSetup."MDE Whse. J. Template");
         WarehouseJournalLine.Validate("Journal Batch Name", BETFNBEWarehouseSetup."MDE Whse. J. Batch Name");
+        WarehouseJournalLine.Validate("Location Code", Location.Code);
         WarehouseJournalLine.Validate("Item No.", BinContent."Item No.");
         WarehouseJournalLine.Validate("Variant Code", BinContent."Variant Code");
-        WarehouseJournalLine.Validate("Location Code", Location.Code);
+
 
         if FromBin.Code <> '' then begin
             WarehouseJournalLine.Validate("From Zone Code", FromBin."Zone Code");
@@ -1820,6 +1875,72 @@ codeunit 5407671 "BET FN MDE Post Documents"
     local procedure OnProcessInputFreePutAwayOnAfterProcessScanState2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; HasError: Boolean; IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInputPicking(var BETFNMDEProcess: Record "BET FN MDE Process"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessInputPicking(Bin: Record Bin; ItemVariant: Record "Item Variant"; var ErrorText: Text; var IsHandled: Boolean; var BETFNMDEProcess: Record "BET FN MDE Process")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessSourceBinScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var Bin: Record Bin; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessSourceBinScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var Bin: Record Bin)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessEANScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessEANScanFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterClearMDEProcessFieldsAfterBinScan(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessSourceBinScanFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessSourceBinScanFreePutAway(Bin: Record Bin; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessEANScanFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessEANScanFreePutAway(ItemVariant: Record "Item Variant"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessTargetBinScanFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessTargetBinScanFreePutAway(Bin: Record Bin; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value")
+    begin
+    end;
+
     #endregion Events
 }
 

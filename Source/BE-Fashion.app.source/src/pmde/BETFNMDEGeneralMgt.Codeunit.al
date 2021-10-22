@@ -18,7 +18,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     var
         Bin: Record Bin;
         BETFNEAN: Record "BET FN EAN";
-        ItemCrossReference: Record "Item Cross Reference";
         ItemReference: Record "Item Reference";
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
@@ -90,16 +89,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
         end;
 
 
-        ItemCrossReference.Reset();
-        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-        ItemCrossReference.SetRange("Cross-Reference No.", Value);
-        if ItemCrossReference.Count() = 1 then
-            exit(Enum::"BET FN MDE Scanned Value"::EAN);  //wie EAN behandeln
-
         ItemReference.Reset();
         ItemReference.SetCurrentKey("Reference Type", "Reference No.");
-        ItemReference.SetRange("Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
         ItemReference.SetRange("Reference No.", Value);
         if ItemReference.Count() = 1 then
             exit(Enum::"BET FN MDE Scanned Value"::EAN);  //wie EAN behandeln
@@ -200,7 +192,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure GetBarcodeFromItemVariant(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Cross Reference")
     var
         BETFNEAN: Record "BET FN EAN";
-        ItemCrossReference: Record "Item Cross Reference";
+        ItemReference: Record "Item Reference";
     begin
         BETFNEAN.Reset();
         BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
@@ -211,13 +203,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
             BarcodeType := BarcodeType::EAN;
             exit;
         end else begin
-            ItemCrossReference.Reset();
-            ItemCrossReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Cross-Reference Type", "Cross-Reference No.", "Discontinue Bar Code");
-            ItemCrossReference.SetRange("Item No.", ItemVariant."Item No.");
-            ItemCrossReference.SetRange("Variant Code", ItemVariant.Code);
-            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-            if ItemCrossReference.FindLast() then begin
-                Barcode := ItemCrossReference."Cross-Reference No.";
+            ItemReference.Reset();
+            ItemReference.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.");
+            ItemReference.SetRange("Item No.", ItemVariant."Item No.");
+            ItemReference.SetRange("Variant Code", ItemVariant.Code);
+            ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+            if ItemReference.FindLast() then begin
+                Barcode := ItemReference."Reference No.";
                 BarcodeType := BarcodeType::"Barcode Cross Reference";
                 exit;
             end;
@@ -234,7 +226,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="ItemVariant"></param>
     /// <param name="Barcode"></param>
     /// <param name="BarcodeType"></param>
-    procedure GetBarcodeFromItemVariant2(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Item Reference")
+    procedure GetBarcodeFromItemVariant2(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Enum "BET FN Barcode Type")
     var
         ItemReference: Record "Item Reference";
         BETFNEAN: Record "BET FN EAN";
@@ -263,7 +255,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         //wenn nichts gefunden wird dann Typ und Barcode zurücksetrzten
         Clear(Barcode);
-        BarcodeType := BarcodeType::" ";
+        BarcodeType := BarcodeType::None;
     end;
 
     /// <summary>
@@ -307,7 +299,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         exit(true);
     end;
 
-    #region GetLabelsAndMessages
+    #region Labels & Messages
 
     /// <summary>
     /// Returns error message text for a non valid barcode.
@@ -676,7 +668,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         Clear(DocsCounter);
         Clear(EnoughDocs);
 
-        WarehouseActivityHeader.SetRange("Assigned User ID", UserId());
+        WarehouseActivityHeader.SetRange("Assigned User ID", UserId);
         CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
 
         exit(true);
