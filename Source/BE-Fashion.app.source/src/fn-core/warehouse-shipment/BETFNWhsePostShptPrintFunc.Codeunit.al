@@ -9,7 +9,7 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
     begin
     end;
 
-    procedure WhsePostShipmentPrint_FN(WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
+    procedure WhsePostShipmentPrint_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
         WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
