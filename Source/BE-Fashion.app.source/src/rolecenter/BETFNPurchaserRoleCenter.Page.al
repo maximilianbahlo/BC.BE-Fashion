@@ -54,20 +54,29 @@ page 5232602 "BET FN Purchaser Role Center"
                 action(Vendor)
                 {
                     ApplicationArea = All;
-                    Caption = 'Vendor';
+                    Caption = 'New Vendor';
                     Image = Vendor;
                     RunObject = Page "Vendor Card";
                     RunPageMode = Create;
-                    ToolTip = 'Vendor';
+                    ToolTip = 'Specifies a new Vendor.';
                 }
                 action("Purchase Order")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Order';
+                    Caption = 'New Purchase Order';
                     Image = Document;
                     RunObject = Page "Purchase Order";
                     RunPageMode = Create;
-                    ToolTip = 'Purchase Order';
+                    ToolTip = 'Specifies a new Purchase Order.';
+                }
+                action("New Item")
+                {
+                    ApplicationArea = All;
+                    Caption = 'New Item';
+                    Image = NewItem;
+                    RunObject = Page "Item Card";
+                    RunPageMode = Create;
+                    ToolTip = 'Specifies a New Item.';
                 }
             }
             group(Tasks)
