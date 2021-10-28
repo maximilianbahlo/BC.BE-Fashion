@@ -1320,6 +1320,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         DateTime1_L: DateTime;
         DateTime2_L: DateTime;
         First_L: Boolean;
+        ErrorText_L: Text;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
     begin
@@ -1354,7 +1355,15 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 First_L := true;
             end;
 
-            if PhysInventoryItemLocation_LQ.ItemLedgerEntryQuantity <> 0 then
+            if (PhysInventoryItemLocation_LQ.ItemLedgerEntryQuantity <> 0)
+                and (PhysInventoryOrderHeader_PT.GetSamePhysInvtOrderLine(
+                    PhysInventoryItemLocation_LQ.ItemNo,
+                    PhysInventoryItemLocation_LQ.VariantCode,
+                    PhysInventoryItemLocation_LQ.LocationCode,
+                    '', //without bin code
+                    ErrorText_L,
+                    PhysInventoryOrderLine_LT) = 0)
+            then
                 CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT, PhysInventoryItemLocation_LQ, NextLineNo_L);
 
             if GuiAllowed() then
