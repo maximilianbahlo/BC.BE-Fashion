@@ -2194,6 +2194,8 @@ report 5079320 "BET FN Purchase Order Fashion"
 
             LogInteractionEnable := LogInteraction;
 
+            PrintMatrix_G := true;
+
             //beterna LS 22.06.2018
             if ShowInternalInfo then
                 PrintMatrix_G := false;
@@ -2295,7 +2297,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         TotalAmount: Decimal;
         TotalInvoiceDiscountAmount: Decimal;
         // PurchaserLbl: Label 'Purchaser';
-        Total2Lbl: Label 'Total %1', Comment = '%1';
+        Total2Lbl: Label 'Total';
         CopyLbl: Label 'COPY';
         OrderLbl: Label 'Order %1', Comment = '%1';
         PageLbl: Label 'Page %1 of %2', Comment = '%1 %2';
