@@ -11,27 +11,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             FreezeColumn = Description;
         }
 
-        modify("No.")
-        {
-            trigger OnAssistEdit()
-            // var
-            //     ItemSearch_LP: Page "Item Search";
-            begin
-                // BEDAV USC 24.07.14..
-                // if Type <> Type::Item then
-                //     exit;
-
-                // ItemSearch_LP.LookupMode(true);
-                // if ItemSearch_LP.RunModal() = Action::LookupOK then
-                //     Validate("No.", ItemSearch_LP.GetSelectedItemNo());
-                // CurrPage.Update(true);
-
-                // ShowShortcutDimCode(ShortcutDimCode);
-                // NoOnAfterValidate();
-                // ..BEDAV USC 24.07.14
-            end;
-        }
-
         addafter("No.")
         {
             field("BET FN No 2"; Rec."BET FN No 2")
@@ -51,7 +30,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 CrossReferenceNoOnAfterValidat();
             end;
         }
-
         addafter("Variant Code")
         {
             field("BET FN Colour"; Rec."BET FN Colour")

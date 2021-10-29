@@ -957,5 +957,20 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if not BETFNOrderType."Check Availability" then
             IsHandled := true;
     end;
+
+    procedure GetDescriptionFromItem(var SalesLine: record "Sales Line")
+    var
+        Item_LT: Record Item;
+
+    begin
+        if (SalesLine.Description = '') and
+        (SalesLine."Variant Code" <> '') and
+        (SalesLine."No." <> '') and
+        (SalesLine.Type = SalesLine.type::Item) and
+        (SalesLine.Description = '') then begin
+            Item_LT.Get(SalesLine."No.");
+            SalesLine.Description := Item_LT.Description;
+        end;
+    end;
 }
 

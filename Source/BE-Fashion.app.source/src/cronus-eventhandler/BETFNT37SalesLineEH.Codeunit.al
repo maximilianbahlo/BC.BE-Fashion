@@ -339,5 +339,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         // BETFNSalesLineFunctions.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
         BETFNSalesLineFunctions.HideCronusAvailabilityNotification(SalesLine, IsHandled);
     end;
+    //OnAfterUpdateItemReference
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterUpdateItemReference', '', false, false)]
+    local procedure OnAfterUpdateItemReference_FN(var SalesLine: Record "Sales Line")
+    var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        BETFNSalesLineFunctions.GetDescriptionFromItem(SalesLine);
+    end;
+
 }
 
