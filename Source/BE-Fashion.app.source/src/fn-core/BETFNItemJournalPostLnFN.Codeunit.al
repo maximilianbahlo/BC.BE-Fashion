@@ -162,7 +162,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
                 WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";
 
             WhseJournalLine_LT."Reference No." := ItemJnlLine_PT."Document No.";
-            WhseJournalLine_LT."Source Code" := ItemJnlLine_PT."BET FN Warehouse Source Code";
 
             WhseJournalLine_LT."BET FN EAN" := ItemJnlLine_PT."BET FN EAN Code";
             WhseJournalLine_LT."BET FN Vendor Item No" := ItemJnlLine_PT."BET FN Vendor Item No";
@@ -371,7 +370,6 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
             WhseJournalLine_LT."Source Document" := ItemJnlLine_PT."BET FN Warehouse Source Doc"
         else
             WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";
-        WhseJournalLine_LT."Source Code" := ItemJnlLine_PT."BET FN Warehouse Source Code";
         WhseJournalLine_LT."BET FN Item Ledger Entry No" := ItemLedgerEntry_LT."Entry No.";
         WhseJournalLine_LT."Reference No." := ItemLedgerEntry_LT."Document No.";
 

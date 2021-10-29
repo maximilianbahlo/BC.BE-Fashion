@@ -646,13 +646,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'Source Document';
             Editable = false;
         }
-        field(5232656; "BET FN Warehouse Source Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source Code';
-            Editable = false;
-            TableRelation = "Source Code";
-        }
         field(5232657; "BET FN Zone Code"; Code[10])
         {
             DataClassification = CustomerContent;

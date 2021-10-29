@@ -138,8 +138,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                 ItemJnlLine_LT."BET FN Warehouse Source Doc" := ItemJnlLine_LT."BET FN Warehouse Source Doc"::"S. Return Order";
         end;
 
-        ItemJnlLine_LT."BET FN Warehouse Source Code" := TransLine3."Sell-to Customer No.";
-
         ItemJnlLine_LT.Description := TransLine3.Description;
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
