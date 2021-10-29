@@ -108,8 +108,6 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
             PurchaseHeader_PT."Document Type"::"Return Order":
                 ItemJournalLine_LT."BET FN Warehouse Source Doc" := ItemJournalLine_LT."BET FN Warehouse Source Doc"::"P. Return Order";
         end;
-        ItemJournalLine_LT."BET FN Warehouse Source Code" := PurchRcptLine_PT."Buy-from Vendor No.";
-
 
         Clear(ItemJnlPostLine_LC);
         ItemJnlPostLine_LC.Run(ItemJournalLine_LT);

@@ -399,7 +399,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 SalesLine_PT."Document Type"::"Return Order":
                     ItemJnlLine_PT."BET FN Warehouse Source Doc" := ItemJnlLine_PT."BET FN Warehouse Source Doc"::"S. Return Order";
             end;
-            ItemJnlLine_PT."BET FN Warehouse Source Code" := SalesLine_PT."Sell-to Customer No.";
         end;
     end;
 

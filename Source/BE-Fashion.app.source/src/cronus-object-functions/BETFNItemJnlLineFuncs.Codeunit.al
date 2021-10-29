@@ -27,7 +27,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         // beterna CLI 12.10.2018
         // FN-Felder füllen in CopyFromSalesLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := SalesLine_PT."VAT Prod. Posting Group";
-        ItemJournalLine_PT."BET FN Warehouse Source Code" := SalesLine_PT."Sell-to Customer No.";
         // FN WHS
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
@@ -114,7 +113,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                 PurchLine_PT."Document Type"::"Return Order":
                     ItemJournalLine_PT."BET FN Warehouse Source Doc" := ItemJournalLine_PT."BET FN Warehouse Source Doc"::"P. Return Order";
             end;
-            ItemJournalLine_PT."BET FN Warehouse Source Code" := PurchLine_PT."Buy-from Vendor No.";
         end;
         // beterna KWE 05.08.2019
         // Übernommen aus TAB83
