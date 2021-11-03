@@ -42,7 +42,6 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Description.';
-                    Visible = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
