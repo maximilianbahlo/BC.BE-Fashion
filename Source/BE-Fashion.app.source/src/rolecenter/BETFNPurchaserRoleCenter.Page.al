@@ -313,6 +313,13 @@ page 5232602 "BET FN Purchaser Role Center"
                 RunObject = Page "BET FN Model List";
                 ToolTip = 'Models';
             }
+            action("Items")
+            {
+                ApplicationArea = All;
+                Caption = 'Items';
+                RunObject = Page "Item List";
+                ToolTip = 'Items';
+            }
             action("Ingredients")
             {
                 ApplicationArea = All;
