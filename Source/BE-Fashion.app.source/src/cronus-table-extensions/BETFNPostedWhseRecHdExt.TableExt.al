@@ -45,7 +45,7 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
-            TableRelation = Vendor;
+            TableRelation = "Shipping Agent";
         }
         field(5079294; "BET FN Currency Code"; Code[10])
         {
