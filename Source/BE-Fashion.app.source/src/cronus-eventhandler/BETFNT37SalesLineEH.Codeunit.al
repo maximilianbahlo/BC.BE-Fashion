@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 37 "Sales Line".
-/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [be-commerce] [consignment] [price-calculation]
+/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [consignment] [price-calculation]
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
@@ -90,7 +90,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
-        WebshopAvailabilityMgt_LC: Codeunit "BET FN WS Availability Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -111,9 +110,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
             // [freight-costs] Prüfung Frachtkostenmenge (Menge in Rechnung ändern).
             WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsChange(Rec, xRec);
-
-            // [be-commerce] Check if webshop availability needs to be updated.
-            WebshopAvailabilityMgt_LC.UpdateWebshopAvailability(Rec);
         end;
     end;
 

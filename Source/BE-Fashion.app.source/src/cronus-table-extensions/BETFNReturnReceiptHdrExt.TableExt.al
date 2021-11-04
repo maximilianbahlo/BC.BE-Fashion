@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt Header"
 {
-    // [be-commerce],[edi],[intercompany],[commission]
+    // [edi],[intercompany],[commission]
     // 
     // BEDAV SF 18.02.16 new field 5407541
     // BEDAV SF 19.02.16 new field 5079235
@@ -266,7 +266,10 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         field(5407702; "BET FN Source Type"; Integer)

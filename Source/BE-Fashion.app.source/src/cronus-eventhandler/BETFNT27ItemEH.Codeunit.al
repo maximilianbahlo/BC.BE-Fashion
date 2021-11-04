@@ -1,19 +1,9 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 27 "Item".
-/// Modules: [cronus-object-functions] [be-commerce] [item-correction]
+/// Modules: [cronus-object-functions] [item-correction]
 /// </summary>
 codeunit 5407812 "BET FN T27ItemEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure OnBeforeModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
-    var
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
-    begin
-        // [be-commerce] Ping modified item to webshop.
-        if RunTrigger and (not Rec.IsTemporary()) then
-            WebshopMgt_LC.CallUpdateItemFromItem(Rec, xRec, '');
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Net Weight', false, false)]
     local procedure OnAfterValidateNetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var

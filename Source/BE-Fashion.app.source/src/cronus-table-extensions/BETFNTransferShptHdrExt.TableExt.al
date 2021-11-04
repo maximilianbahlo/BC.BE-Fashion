@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment Header"
 {
-    // [be-commerce] (neue Felder 5407541..5407543)
+    // neue Felder 5407541..5407543
     // Fashion WHS
     // 
     // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 22 "Item Jnl.-Post Line".
-/// Modules: [cronus-object-functions] [stock-value] [edi] [replenishment] [be-commerce] [advice] [LDIFF] [in-season-controlling]
+/// Modules: [cronus-object-functions] [stock-value] [edi] [replenishment] [advice] [LDIFF] [in-season-controlling]
 /// </summary>
 codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 {
@@ -30,7 +30,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     begin
         // [stock-value] VK Lagerwertposten errichten
@@ -41,9 +40,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 
         // [replenishment] NOS Abverkaufsposten zum Nachsortieren errichten
         ReplenishmentMgt_LC.InsertSalesQtyToReplenish(true, ItemLedgerEntry, ReplenishmentLineDummy_LT);
-
-        // [be-commerce] Webshop Verfügbarkeitsänderung
-        WebshopMgt_LC.SetUpdateStock(ItemLedgerEntry, ItemJournalLine);
 
         // [advice] [LDIFF] Lieferdifferenzen errichten
         AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);

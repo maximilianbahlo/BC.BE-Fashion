@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Header"
 {
-    // [be-commerce],[edi],[intercompany],KBS,[commission]
+    // [edi],[intercompany],KBS,[commission]
     // 
     // BEDAV LT 27.04.15 Field 5079493
     // BEDAV SF 18.02.16 new field 5407541
@@ -283,7 +283,10 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])

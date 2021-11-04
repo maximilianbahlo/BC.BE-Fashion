@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt Header"
 {
-    // [be-commerce] (neue Felder 5407541..5407543)
     // Fashion WHS
     // 
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018

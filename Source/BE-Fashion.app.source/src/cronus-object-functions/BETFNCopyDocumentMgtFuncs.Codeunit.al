@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 {
-    // [be-commerce],[intercompany],[commission]
+    // [intercompany],[commission]
     // 
     // BEDAV SF 20.03.15 CopyTransferDocument_FN, InsertTransferLines_FN
     // BEDAV SF 17.04.15 BC
@@ -33,22 +33,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. InitSalesLineFields
         SalesLine_PT."Prepmt. Amt. Incl. VAT" := 0;
-    end;
-
-    procedure FillReturnedSalesOrderNoFromSalesInvLine(var FromSalesLine_PT: Record "Sales Line"; var FromSalesInvLine_PT: Record "Sales Invoice Line")
-    begin
-        // beterna CLI 18.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
-        // Fashion BEDAV BC SF 17.04.15
-        FromSalesLine_PT."BET FN Returned Sales Order No" := FromSalesInvLine_PT."Order No.";
-        FromSalesLine_PT."BET FN Retd Sales Ord Ln No" := FromSalesInvLine_PT."Order Line No.";
-    end;
-
-    procedure FillReturnedSalesOrderNoFromSalesShptLine(var FromSalesLine: Record "Sales Line"; var FromSalesShptLine: Record "Sales Shipment Line")
-    begin
-        // beterna CLI 18.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
-        // [be-commerce] SF 17.04.15
-        FromSalesLine."BET FN Returned Sales Order No" := FromSalesShptLine."Order No.";
-        FromSalesLine."BET FN Retd Sales Ord Ln No" := FromSalesShptLine."Order Line No.";
     end;
 
     procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
@@ -156,11 +140,11 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
             then begin
-                if not RecalculateLines then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
-                end;
+            if not RecalculateLines then begin
+                Clear(CommissionMgt_LC);
+                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
             end;
+        end;
     end;
 
     procedure CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")

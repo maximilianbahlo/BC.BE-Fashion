@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Archive"
 {
-    // [be-commerce],[edi],[intercompany],FK,KBS
+    // [edi],[intercompany],FK,KBS
     // 
     // BEDAV USC 06.03.14 - fehlende Fashion-Felder angelegt
     // BEDAV USC 30.07.14 -  neue Felder 5079490..5079492
@@ -285,7 +285,10 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         field(5407699; "BET FN Need Freight Cost Check"; Boolean)

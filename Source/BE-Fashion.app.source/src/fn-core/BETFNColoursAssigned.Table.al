@@ -4,8 +4,7 @@
 /// </summary>
 table 5079216 "BET FN Colours Assigned"
 {
-    // [be-commerce],NOS
-    // // TODO [be-commerce]
+    // NOS
     // 
     // BEDAV USC 13.05.14 Colour Text => Colour Description
     // BEDAV CLI 12.08.15 Prüfung Fashion Setup "Kreditor Farben als zugeordnete Farben benutzen" deaktiviert -> Prüfung erfolgt auf Kreditoren Kennzeichen "Einheitliche Kreditorenfarbtabelle"
@@ -284,17 +283,24 @@ table 5079216 "BET FN Colours Assigned"
             DataClassification = CustomerContent;
             Caption = 'Webshop Colour';
             Description = '[be-commerce]';
-            TableRelation = "BET FN WS Colour";
+            //TableRelation = "BET FN WS Colour";
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
+
         }
         field(5407542; "Webshop Colour Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Table Translation".Text WHERE("Table ID" = CONST(5407569),
-                                                                 Code = FIELD("Webshop Colour"),
-                                                                 "Line Type" = CONST("Table ID")));
+            //CalcFormula = Lookup("BET FN Table Translation".Text WHERE("Table ID" = CONST(5407569),
+            //                                                     Code = FIELD("Webshop Colour"),
+            //                                                     "Line Type" = CONST("Table ID")));
             Caption = 'Webshop Colour Description';
             Description = '[be-commerce]';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
     }
 
@@ -317,7 +323,6 @@ table 5079216 "BET FN Colours Assigned"
     var
         SeasonColour_LT: Record "BET FN Season Colour";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-        WebshopTextMgt_LC: Codeunit "BET FN WS Text Mgt";
     begin
         RecRefToCheck_GTR.GetTable(Rec);
         FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
@@ -326,7 +331,6 @@ table 5079216 "BET FN Colours Assigned"
         SeasonColour_LT.SetRange(SeasonColour_LT."Item No.", "Item No.");
         SeasonColour_LT.SetRange(SeasonColour_LT."Colour Code", "Colour Code");
         SeasonColour_LT.DeleteAll();
-        WebshopTextMgt_LC.DeleteWebshopDescriptions(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '');  // [be-commerce]
 
         // beterna DAN 17.11.17 Kreditorfarben
         VendorColoursAssigned_LT.Reset();

@@ -11,6 +11,9 @@ tableextension 5079200 "BET FN Language Ext" extends Language
         {
             DataClassification = CustomerContent;
             Caption = 'Webshop Description Language';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion
     }

@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 {
-    // [be-commerce],[consignment],[nos],WHS
+    // [consignment],[nos],WHS
     // 
     // Fashion USC 04.09.14 Vorgabe DIM vom Lagerort holen
     //                      neue Funktionen CreateNewDim_FN, CreateTransitDim_FN, ShowNewDimensions_FN, ShowTransitDimensions_FN
@@ -12,7 +12,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     // BEDAV FL 29.09.14 Neuer Brutto VK-Preis / Transit Brutto VK-Preis füllen
     // BEDAV LT 30.10.14 Validate Item No. 2 --> GetSingleFashionAttributes_FN
     // BEDAV LT 06.01.15 GetVariant_FN -->CalcGrossSalesPrices_FN
-    // Fashion [be-commerce] USC 08.04.15 neue Felder 5407541..5407545
+    // USC 08.04.15 neue Felder 5407541..5407545
     // BEDAV CZ 22.04.15 Geschätsbuchungsgruppe aus dem Kopf
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV HW 30.10.15 +Fkt ShowReclasDimensions_FN

@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment Line"
 {
-    // Fashion [be-commerce] (neue Felder 5407541..5407545)
+    // Fashion neue Felder 5407541..5407545
     // Fashion [consignment]
     // Fashion WHS
     // 

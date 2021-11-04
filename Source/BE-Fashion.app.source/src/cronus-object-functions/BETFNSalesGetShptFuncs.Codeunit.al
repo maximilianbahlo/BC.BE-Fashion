@@ -117,8 +117,9 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesHeader_PT."Invoice Discount Value" := SalesShipmentHeader_PT."BET FN Invoice Discount Value";
         SalesHeader_PT."BET FN Order Season" := SalesShipmentHeader_PT."BET FN Order Season";
         SalesHeader_PT."BET FN Order Type Variable" := SalesShipmentHeader_PT."BET FN Order Type Variable";
-        SalesHeader_PT."BET FN WS Channel Code" := SalesShipmentHeader_PT."BET FN WS Channel Code"; //BEDAV SF 18.02.16
         SalesHeader_PT."BET FN Freight Cost From Shop" := SalesShipmentHeader_PT."BET FN Freight Cost From Shop";
+
+        OnFillSalesHeaderInvFieldsFromSaleShpHeader_FNBeforeModifySalesHeader(SalesHeader_PT, SalesShipmentHeader_PT);
 
         SalesHeader_PT.Validate("Document Date");
         SalesHeader_PT.Modify();
@@ -158,7 +159,8 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                     SalesHeader_PTT.SetRange("BET FN Order Type Variable", SalesShipmentHeader_PT."BET FN Order Type Variable");
                     SalesHeader_PTT.SetRange("Currency Code", SalesShipmentHeader_PT."Currency Code");
                     SalesHeader_PTT.SetRange("BET FN Freight Cost From Shop", SalesShipmentHeader_PT."BET FN Freight Cost From Shop");
-                    SalesHeader_PTT.SetRange("BET FN WS Channel Code", SalesShipmentHeader_PT."BET FN WS Channel Code"); //BEDAV SF 18.02.16
+
+                    OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNFilterSalesHeader(SalesHeader_PTT, SalesShipmentHeader_PT);
 
                     if not SalesHeader_PTT.FindFirst() then
                         exit(false);
@@ -209,14 +211,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                         TransferLine_L := false;
                     end;
 
-                    if (SalesShipmentHeader_PT."BET FN WS Channel Code" <> '') and (SalesHeader_PT."BET FN WS Channel Code" <> '') then
-                        if SalesShipmentHeader_PT."BET FN WS Channel Code" <> SalesHeader_PT."BET FN WS Channel Code" then begin
-                            Message(
-                              XOrYDifferentErr,
-                              SalesHeader_PT.FieldCaption("BET FN WS Channel Code"),
-                              SalesHeader_PT.TableCaption());
-                            TransferLine_L := false;
-                        end;
+                    OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNAfterChecks(SalesHeader_PT, SalesShipmentHeader_PT, TransferLine_L);
 
                     exit(TransferLine_L);
 
@@ -275,6 +270,21 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                 DialogMgt_LC.CloseDialog();
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillSalesHeaderInvFieldsFromSaleShpHeader_FNBeforeModifySalesHeader(var SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNFilterSalesHeader(var SalesHeader_PTT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNAfterChecks(SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header"; var TransferLine_P: Boolean)
+    begin
     end;
 }
 

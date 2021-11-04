@@ -5,7 +5,7 @@
 tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment Header"
 {
 
-    // [be-commerce],[edi],FK,[intercompany],KBS
+    // [edi],FK,[intercompany],KBS
     // 
     // BEDAV LT 27.04.15 Field 5079493
     // BEDAV SF 18.02.16 new field 5407541
@@ -342,7 +342,10 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         field(5407701; "BET FN Freight Cost From Shop"; Boolean)

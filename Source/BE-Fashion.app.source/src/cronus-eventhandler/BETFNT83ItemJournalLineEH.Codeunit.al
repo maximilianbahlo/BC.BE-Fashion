@@ -44,13 +44,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     local procedure OnValidateItemNoOnAfterGetItem_FN(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
-        BETFNWSMgt: Codeunit "BET FN WS Mgt";
     begin
         // [cronus-object-functions] Fill FN fields on item journal line from item.
         ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItem(ItemJournalLine, Item);
-
-        // [be-commerce]
-        BETFNWSMgt.SetWebshopItemFlagOnItemJnlLine(ItemJournalLine, Item);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeValidateEvent', 'Item No.', false, false)]

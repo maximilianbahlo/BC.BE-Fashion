@@ -2,6 +2,7 @@
 /// [helper]
 /// Modules: 
 /// </summary>
+/// // TODO: Anpassung für Gutschriftssuche
 codeunit 5407520 "BET FN Document Search Mgt."
 {
 
@@ -2661,6 +2662,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
             until PostedWhseShptLine_LT.Next() = 0;
 
+        // TODO: Muss angepasst werden
+        /*
         //Reklamationen
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::"Return Order");
@@ -2777,7 +2780,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                         until PostedWhseReceiptLine_LT.Next() = 0;
                 end;
             until SalesLine_LT.Next() = 0;
-
+        
         //geb. Reklamationen
         ReturnReceiptLine_LT.Reset();
         ReturnReceiptLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
@@ -2816,7 +2819,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
 
             until ReturnReceiptLine_LT.Next() = 0;
-
+        
         //Gutschriften
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::"Credit Memo");
@@ -2894,7 +2897,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
 
             until SalesCrMemoLine_LT.Next() = 0;
-
+        */
         //if not POSTED BY WAREHOUSE SHIPMENT
         if not Found_L then begin
             //Shipment
@@ -3376,70 +3379,72 @@ codeunit 5407520 "BET FN Document Search Mgt."
                         exit(false);
                 end;
 
-            DocumentSearch_PT."Document Type"::"Cr. Memo", DocumentSearch_PT."Document Type"::"Sales Return Order":
-                if SalesHeader2_LT.Get(DocumentSearch_PT."Source Subtype", DocumentSearch_PT."Source No.") then begin
-                    SalesLine_LT.Reset();
-                    SalesLine_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
-                    SalesLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
-                    SalesLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if SalesLine_LT.Find('-') then
-                        repeat
-                            if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesLine_LT."BET FN Returned Sales Order No") and
-                               not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
-                                SalesHeaderTemp_PT.Insert();
-                            end;
-                        until SalesLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end else
+        // TODO: Muss angepasst werden
+        /*
+        DocumentSearch_PT."Document Type"::"Cr. Memo", DocumentSearch_PT."Document Type"::"Sales Return Order":
+            if SalesHeader2_LT.Get(DocumentSearch_PT."Source Subtype", DocumentSearch_PT."Source No.") then begin
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
+                SalesLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
+                SalesLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if SalesLine_LT.Find('-') then
+                    repeat
+                        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesLine_LT."BET FN Returned Sales Order No") and
+                           not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
+                            SalesHeaderTemp_PT.Insert();
+                        end;
+                    until SalesLine_LT.Next() = 0
+                else
                     exit(false);
+            end else
+                exit(false);
 
-            DocumentSearch_PT."Document Type"::"Posted Cr. Memo":
-                begin
+        DocumentSearch_PT."Document Type"::"Posted Cr. Memo":
+            begin
 
-                    SalesCrMemoLine_LT.Reset();
-                    SalesCrMemoLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
-                    SalesCrMemoLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if SalesCrMemoLine_LT.Find('-') then
-                        repeat
-                            if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesCrMemoLine_LT."BET FN Returned Sales Order No") and
-                               not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
-                                SalesHeaderTemp_PT.Insert();
-                            end;
-                        until SalesCrMemoLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end;
+                SalesCrMemoLine_LT.Reset();
+                SalesCrMemoLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
+                SalesCrMemoLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if SalesCrMemoLine_LT.Find('-') then
+                    repeat
+                        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesCrMemoLine_LT."BET FN Returned Sales Order No") and
+                           not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
+                            SalesHeaderTemp_PT.Insert();
+                        end;
+                    until SalesCrMemoLine_LT.Next() = 0
+                else
+                    exit(false);
+            end;
 
-            DocumentSearch_PT."Document Type"::"Posted Sales Return Order":
-                begin
+        DocumentSearch_PT."Document Type"::"Posted Sales Return Order":
+            begin
 
-                    ReturnReceiptLine_LT.Reset();
-                    ReturnReceiptLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
-                    ReturnReceiptLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if ReturnReceiptLine_LT.Find('-') then
-                        repeat
-                            if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, ReturnReceiptLine_LT."BET FN Returned Sales Order No") and
-                               not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
-                                SalesHeaderTemp_PT.Insert();
-                            end;
-                        until ReturnReceiptLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end;
-
+                ReturnReceiptLine_LT.Reset();
+                ReturnReceiptLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
+                ReturnReceiptLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if ReturnReceiptLine_LT.Find('-') then
+                    repeat
+                        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, ReturnReceiptLine_LT."BET FN Returned Sales Order No") and
+                           not SalesHeaderTemp_PT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeader_LT);
+                            SalesHeaderTemp_PT.Insert();
+                        end;
+                    until ReturnReceiptLine_LT.Next() = 0
+                else
+                    exit(false);
+            end;
+        */
         end;
 
         exit(not SalesHeaderTemp_PT.IsEmpty());
@@ -3575,86 +3580,88 @@ codeunit 5407520 "BET FN Document Search Mgt."
                         exit(false);
                 end;
 
-            DocumentSearch_PT."Document Type"::"Cr. Memo", DocumentSearch_PT."Document Type"::"Sales Return Order":
-                begin
+        // TODO: Muss angepasst werden
+        /*
+        DocumentSearch_PT."Document Type"::"Cr. Memo", DocumentSearch_PT."Document Type"::"Sales Return Order":
+            begin
 
-                    SalesLine_LT.Reset();
-                    SalesLine_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
-                    SalesLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
-                    SalesLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if SalesLine_LT.Find('-') then
-                        repeat
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
-                            SalesHeaderArchive_LT.SetRange("No.", SalesLine_LT."BET FN Returned Sales Order No");
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                            if SalesHeaderArchive_LT.FindFirst() and
-                               not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
-                                SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
-                                SalesHeaderTemp_PT.Insert();
-                            end;
-                        until SalesLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end;
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
+                SalesLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
+                SalesLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if SalesLine_LT.Find('-') then
+                    repeat
+                        SalesHeaderArchive_LT.Reset();
+                        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
+                        SalesHeaderArchive_LT.SetRange("No.", SalesLine_LT."BET FN Returned Sales Order No");
+                        SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
+                        if SalesHeaderArchive_LT.FindFirst() and
+                           not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
+                            SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
+                            SalesHeaderTemp_PT.Insert();
+                        end;
+                    until SalesLine_LT.Next() = 0
+                else
+                    exit(false);
+            end;
 
-            DocumentSearch_PT."Document Type"::"Posted Cr. Memo":
-                begin
+        DocumentSearch_PT."Document Type"::"Posted Cr. Memo":
+            begin
 
-                    SalesCrMemoLine_LT.Reset();
-                    SalesCrMemoLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
-                    SalesCrMemoLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if SalesCrMemoLine_LT.Find('-') then
-                        repeat
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
-                            SalesHeaderArchive_LT.SetRange("No.", SalesCrMemoLine_LT."BET FN Returned Sales Order No");
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                            if SalesHeaderArchive_LT.FindFirst() and
-                               not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
-                                SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
-                                SalesHeaderTemp_PT.Insert();
-                            end;
+                SalesCrMemoLine_LT.Reset();
+                SalesCrMemoLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
+                SalesCrMemoLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if SalesCrMemoLine_LT.Find('-') then
+                    repeat
+                        SalesHeaderArchive_LT.Reset();
+                        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
+                        SalesHeaderArchive_LT.SetRange("No.", SalesCrMemoLine_LT."BET FN Returned Sales Order No");
+                        SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
+                        if SalesHeaderArchive_LT.FindFirst() and
+                           not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
+                            SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
+                            SalesHeaderTemp_PT.Insert();
+                        end;
 
-                        until SalesCrMemoLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end;
+                    until SalesCrMemoLine_LT.Next() = 0
+                else
+                    exit(false);
+            end;
 
-            DocumentSearch_PT."Document Type"::"Posted Sales Return Order":
-                begin
+        DocumentSearch_PT."Document Type"::"Posted Sales Return Order":
+            begin
 
-                    ReturnReceiptLine_LT.Reset();
-                    ReturnReceiptLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
-                    ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
-                    ReturnReceiptLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
-                    if ReturnReceiptLine_LT.Find('-') then
-                        repeat
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
-                            SalesHeaderArchive_LT.SetRange("No.", ReturnReceiptLine_LT."BET FN Returned Sales Order No");
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
-                            if SalesHeaderArchive_LT.FindFirst() and
-                               not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
-                            then begin
-                                SalesHeaderTemp_PT.Init();
-                                SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
-                                SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
-                                SalesHeaderTemp_PT.Insert();
-                            end;
-                        until ReturnReceiptLine_LT.Next() = 0
-                    else
-                        exit(false);
-                end;
-
+                ReturnReceiptLine_LT.Reset();
+                ReturnReceiptLine_LT.SetRange("Document No.", DocumentSearch_PT."Source No.");
+                ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
+                ReturnReceiptLine_LT.SetFilter("BET FN Returned Sales Order No", '<>%1', '');
+                if ReturnReceiptLine_LT.Find('-') then
+                    repeat
+                        SalesHeaderArchive_LT.Reset();
+                        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
+                        SalesHeaderArchive_LT.SetRange("No.", ReturnReceiptLine_LT."BET FN Returned Sales Order No");
+                        SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true);
+                        if SalesHeaderArchive_LT.FindFirst() and
+                           not SalesHeaderTemp_PT.Get(SalesHeaderArchive_LT."Document Type", SalesHeaderArchive_LT."No.")
+                        then begin
+                            SalesHeaderTemp_PT.Init();
+                            SalesHeaderTemp_PT.TransferFields(SalesHeaderArchive_LT);
+                            SalesHeaderTemp_PT."BET FN Deleted Manually" := true; //KZ Archiv
+                            SalesHeaderTemp_PT.Insert();
+                        end;
+                    until ReturnReceiptLine_LT.Next() = 0
+                else
+                    exit(false);
+            end;
+        */
         end;
 
         exit(not SalesHeaderTemp_PT.IsEmpty());

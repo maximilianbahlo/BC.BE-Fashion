@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 {
-    Access = Internal;
-
     trigger OnRun()
     var
         InterfaceModeUnknownErr: Label 'Interface "General": Mode %1 unknown.', Comment = '%1';

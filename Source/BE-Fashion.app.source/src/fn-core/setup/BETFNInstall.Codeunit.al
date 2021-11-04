@@ -47,7 +47,6 @@ codeunit 5079258 "BET FN Install"
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         BETFNShippingAgtLblSetup: Record "BET FN Shipping Agt Lbl Setup";
-        BETFNWSSetup: Record "BET FN WS Setup";
         Company: Record Company;
     begin
 
@@ -58,11 +57,6 @@ codeunit 5079258 "BET FN Install"
                 BETFNBECodeSetup.ChangeCompany(Company.Name);
                 if not BETFNBECodeSetup.Get() then
                     BETFNBECodeSetup.Insert();
-
-                // [be-commerce]
-                BETFNWSSetup.ChangeCompany(Company.Name);
-                if not BETFNWSSetup.Get() then
-                    BETFNWSSetup.Insert();
 
                 // [be-warehouse]
                 BETFNBEWarehouseSetup.ChangeCompany(Company.Name);

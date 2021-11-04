@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 80 "Sales-Post".
-/// Modules: [customer-block] [edi] [be-commerce] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany]
+/// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany]
 /// </summary>
 codeunit 5407797 "BET FN C80SalesPostEH"
 {
@@ -24,13 +24,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
         TransferCustomerMgt_LC: Codeunit "BET FN Transfer Customer Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin
         // [edi] EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
         EDIExportMgt_LC.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
-
-        // [be-commerce] Webshopbelege (Historie) nach Sales Post erstellen.
-        WebshopMgt_LC.CreateHistoricalDocuments(SalesHeader, SalesInvHdrNo, RetRcpHdrNo, SalesCrMemoHdrNo);
 
         // [cronus-object-functions] "Shipped Not Invoiced" auf Verkaufslieferung setzen.
         SalesPostFunctions_LC.SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo, SalesInvHdrNo);

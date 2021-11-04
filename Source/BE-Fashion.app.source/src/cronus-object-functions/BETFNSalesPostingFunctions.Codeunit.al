@@ -334,7 +334,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesHeader_LT."Sell-to County" := ReturnRecHeader_PT."Sell-to County";
         SalesHeader_LT."Sell-to Country/Region Code" := ReturnRecHeader_PT."Sell-to Country/Region Code";
         SalesHeader_LT."External Document No." := ReturnRecHeader_PT."External Document No.";
-        SalesHeader_LT."BET FN WS Channel Code" := ReturnRecHeader_PT."BET FN WS Channel Code";
+
+        OnCreateSalesCrMemo_FNBeforeModifySalesHeader(SalesHeader_LT, ReturnRecHeader_PT);
+
         SalesHeader_LT.Modify();
 
         ReturnRecLine_LT.Reset();
@@ -594,5 +596,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesCrMemo_FNBeforeModifySalesHeader(var SalesHeader_PT: Record "Sales Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header")
+    begin
+    end;
 }
 

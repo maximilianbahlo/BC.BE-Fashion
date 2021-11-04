@@ -31,24 +31,6 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
         CopyDocumentMgtFunctions_LC.ClearPurchLineFashionFields_FN(ToPurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnBeforeCopySalesInvLinesToBuffer', '', false, false)]
-    local procedure OnBeforeCopySalesInvLinesToBuffer_FN(var FromSalesLine: Record "Sales Line"; var FromSalesInvLine: Record "Sales Invoice Line")
-    var
-        CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
-    begin
-        // [cronus-object-functions] Fill "Returned Sales Order No.".
-        CopyDocumentMgtFunctions_LC.FillReturnedSalesOrderNoFromSalesInvLine(FromSalesLine, FromSalesInvLine);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnBeforeCopySalesShptLinesToBuffer', '', false, false)]
-    local procedure OnBeforeCopySalesShptLinesToBuffer_FN(var FromSalesLine: Record "Sales Line"; var FromSalesShptLine: Record "Sales Shipment Line"; var ToSalesHeader: Record "Sales Header")
-    var
-        CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
-    begin
-        // [cronus-object-functions] Fill "Returned Sales Order No.".
-        CopyDocumentMgtFunctions_LC.FillReturnedSalesOrderNoFromSalesShptLine(FromSalesLine, FromSalesShptLine);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterUpdateSalesLine', '', false, false)]
     local procedure OnAfterUpdateSalesLine_FN(var ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; var FromSalesHeader: Record "Sales Header"; var FromSalesLine: Record "Sales Line"; var CopyThisLine: Boolean; RecalculateAmount: Boolean; FromSalesDocType: Option; var CopyPostedDeferral: Boolean)
     var

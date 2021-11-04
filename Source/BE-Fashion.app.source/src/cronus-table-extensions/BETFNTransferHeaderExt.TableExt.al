@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
 {
-    // [be-commerce] (neue Felder 5407541..5407543)
     // Fashion NOS (Feld 5079250 umbenannt)
     // Fashion WHS
     // 

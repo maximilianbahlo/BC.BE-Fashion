@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: [be-commerce] [sales-bonus] [intercompany] [consignment]
+/// Modules: [sales-bonus] [intercompany] [consignment]
 /// </summary>
 tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line"
 {
@@ -769,6 +769,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Webshop Item';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
     }

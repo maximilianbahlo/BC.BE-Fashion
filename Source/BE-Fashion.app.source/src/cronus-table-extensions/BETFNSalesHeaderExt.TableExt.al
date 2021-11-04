@@ -5,7 +5,7 @@
 tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 {
 
-    // [be-commerce], EDI, FK, [intercompany], KBS, [commission], WHS
+    // EDI, FK, [intercompany], KBS, [commission], WHS
     // 
     // BEDAV SF 17.04.15 PostMarkedDocuments (Für Rechnung und Gutschriften im Stapel)
     // BEDAV SF 22.04.15 new fkt. ErrorIfSalesLinesExist + Anp. Validate "Order Type (variable)"
@@ -698,7 +698,10 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])

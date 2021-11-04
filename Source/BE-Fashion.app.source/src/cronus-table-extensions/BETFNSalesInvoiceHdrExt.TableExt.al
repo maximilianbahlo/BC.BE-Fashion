@@ -5,7 +5,7 @@
 tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Header"
 {
 
-    // [be-commerce],[edi],FK,[intercompany],KBS
+    // [edi],FK,[intercompany],KBS
     // 
     // BEDAV LT 27.04.15 Field 5079493
     // BEDAV SF 18.02.16 new field 5407541
@@ -287,7 +287,11 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
-            TableRelation = "BET FN WS Channel".Code;
+            //TableRelation = "BET FN WS Channel".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
+
         }
         #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])

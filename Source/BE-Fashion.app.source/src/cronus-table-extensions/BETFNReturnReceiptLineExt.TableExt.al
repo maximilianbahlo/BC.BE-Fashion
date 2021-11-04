@@ -5,7 +5,7 @@
 tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt Line"
 {
 
-    // [be-commerce],[intercompany],[consignment],[commission]
+    // [intercompany],[consignment],[commission]
     // 
     // BEDAV LT 30.10.14 Provisionen von geb. Rücksendung übernehmen
     // BEDAV SF 28.03.15 new fields 5079415..5079416
@@ -514,11 +514,17 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(5407542; "BET FN Retd Sales Ord Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order Line No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         #region [consignment]

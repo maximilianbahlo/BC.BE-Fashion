@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232673 "BET FN Transfer Receipt Ln Ext" extends "Transfer Receipt Line"
 {
-    // Fashion [be-commerce] (neue Felder 5407541..5407545)
+    // Fashion neue Felder 5407541..5407545
     // Fashion [consignment]
     // Fashion WHS
     // 

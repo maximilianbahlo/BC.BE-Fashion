@@ -5,7 +5,7 @@
 tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Line"
 {
 
-    // [be-commerce], [intercompany], KBS, [consignment], [commission]
+    // [intercompany], KBS, [consignment], [commission]
     // 
     // BEDAV THK 12.06.14 Ergänzung Felder realisierter Brutto-VK und Rabatt
     // BEDAV SF 28.03.15 new fields 5079415..5079416
@@ -524,11 +524,17 @@ tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Li
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(5407542; "BET FN Retd Sales Ord Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order Line No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         #region [consigment]

@@ -5,7 +5,6 @@
 tableextension 5407866 "BET FN Location Ext" extends Location
 {
 
-    // Fashion [be-commerce] (BC)
     // Fashion NOS - Feld 5079377 Name, Caption und CalcFormula geändert
     // Fashion WHS - Multipicking 2 Step Felder 5232695ff
     // 

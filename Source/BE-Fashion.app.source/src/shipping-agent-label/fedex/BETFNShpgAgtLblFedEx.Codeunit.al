@@ -159,6 +159,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         Currency_L: Code[10];
         Amount_L: Decimal;
         AmountText_L: Text[20];
+        IsHandled_L: Boolean;
     begin
         ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'soapenv:Envelope');
         ShipAgLabelMgt_LC.SetAttrib(TempBuffer_PTT, 'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
@@ -245,10 +246,16 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'AccountNumber', Format(SalSetup_PT."FedEx Account Number"));
         ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'Contact');
         if Contact_LT."No." <> '' then begin
-            if (Contact_LT.Type = Contact_LT.Type::Person) or (Contact_LT.Type = Contact_LT.Type::"BET FN BE-Commerce") then
-                ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'PersonName', Contact_LT.Name)
-            else
-                ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'CompanyName', Contact_LT.Name);
+            IsHandled_L := false;
+            OnCreateRequest_CreateShipmentBeforeContactHandling(TempBuffer_PTT, Contact_LT, IsHandled_L);
+
+            if not IsHandled_L then begin
+                if Contact_LT.Type = Contact_LT.Type::Person then
+                    ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'PersonName', Contact_LT.Name)
+                else
+                    ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'CompanyName', Contact_LT.Name);
+            end;
+
             ShipAgLabelMgt_LC.EndNode(TempBuffer_PTT, 'Contact');
             ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'Address');
             ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'CountryCode', Contact_LT."Country/Region Code");
@@ -1199,5 +1206,10 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     end;
 
     #endregion
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateRequest_CreateShipmentBeforeContactHandling(var TempBuffer_PTT: record "BET FN Shpg Agt Lbl XML Buf"; Contact_PT: Record Contact; var IsHandled_P: Boolean)
+    begin
+    end;
 }
 

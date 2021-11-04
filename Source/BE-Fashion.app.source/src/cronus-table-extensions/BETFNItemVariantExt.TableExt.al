@@ -5,7 +5,7 @@
 tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 {
 
-    // [be-commerce],WHS
+    // WHS
     // 
     // BEDAV USC 13.05.14 Colour Text => Colour Description
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
@@ -13,7 +13,6 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
     // BEDAV SF 16.02.16 Modelvariante in Stückliste prüfen
     // BEDAV USC 01.06.16 LookUpPageID auf NAV-Standard-Page 5401 geändert
     // BEDAV USC 01.06.16 Colour Description Text 30 => Text 50
-    // beterna OST 12.01.18 Umbau [be-commerce] auf Events
     // beterna TK 30.04.18 #1126 Filter korrigiert
     // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
     // beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen in COD5138731 "Item Variant Functions" ausgelagert, Funktionsaufrufe angepasst:

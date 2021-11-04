@@ -1,6 +1,6 @@
 /// <summary>
 /// [depreciated-objects]
-/// Modules: [be-commerce]
+/// Modules:
 /// </summary>
 codeunit 5079440 "BET FN Item Journal Post Ln FN"
 {
@@ -171,8 +171,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
             WhseJournalLine_LT."BET FN Item Category Code" := ItemJnlLine_PT."Item Category Code";
             WhseJournalLine_LT."BET FN Item No 2" := ItemJnlLine_PT."BET FN Item No 2";
 
-            // [be-commerce]
-            WhseJournalLine_LT."BET FN WS item" := ItemJnlLine_PT."BET FN WS item";
+            OnBeforeFillWhseJnlLineBuffer(WhseJournalLine_LT, ItemJnlLine_PT);
 
             FillWhseJnlLineBuffer(WhseJournalLine_LT, TempWhseJournalLine_GTT);
         end;
@@ -405,5 +404,9 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     local procedure OnBeforePostWhseJnlLineBuffer(var ItemJournalLine_PT: Record "Item Journal Line"; WarehouseJournalLine_PTT: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillWhseJnlLineBuffer(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+    end;
+}

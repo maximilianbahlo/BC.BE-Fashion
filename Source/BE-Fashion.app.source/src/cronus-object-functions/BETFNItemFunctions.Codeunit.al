@@ -738,23 +738,6 @@ codeunit 5079410 "BET FN Item Functions"
         // ... beterna SFI 08.06.18
     end;
 
-    procedure OnAfterValidateWebshopItem_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
-        WebshopItemSelectionMgt_LC: Codeunit "BET FN WS Item Selection Mgt";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Webshop Item - OnValidate().
-        // Fashion [be-commerce]...
-        Clear(WebshopMgt_LC);
-        WebshopMgt_LC.UpdateItemFieldsOnWebshopAssigned(Item_PT, Item_PT.FieldCaption(Item_PT."BET FN WS Item"));
-
-        Clear(WebshopItemSelectionMgt_LC);
-        WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_PT, CurrFieldNo_P <> 0);
-
-        // ...Fashion [be-commerce]
-    end;
-
     procedure OnAfterValidateRetailConsigmentType_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";

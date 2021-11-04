@@ -1,22 +1,10 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5401 "Item Variant".
-/// Modules: [cronus-object-functions] [be-commerce] [nos]
+/// Modules: [cronus-object-functions] [nos]
 /// </summary>
 codeunit 5407824 "BET FN T5401ItemVariantEH"
 {
-
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
-
-    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterModifyEvent', '', false, false)]
-    local procedure OnAfterModifyEvent_FN(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
-    var
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
-    begin
-        if RunTrigger then
-            // [be-commerce] Create Webshop Change Queue Entry for modified item variant.
-            WebshopMgt_LC.WebshopCallUpdateItemVariant(Rec, xRec);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var

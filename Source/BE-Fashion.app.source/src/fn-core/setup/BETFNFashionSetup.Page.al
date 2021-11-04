@@ -819,17 +819,6 @@ page 5079200 "BET FN Fashion Setup"
             }
             group("Delete Old Data")
             {
-                Caption = 'Delete Old Data';
-                field("Delete Formular WebshopJournal"; Rec."Delete Formular WebshopJournal")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the old data in the webshop journal should be deleted.';
-                }
-                field("Delete Formular WebshopChange"; Rec."Delete Formular WebshopChange")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the old data in the Webshop Change Queue should be deleted.';
-                }
                 field("Delete Printjobs"; Rec."Delete Printjobs")
                 {
                     ApplicationArea = All;

@@ -5,7 +5,7 @@
 tableextension 5407857 "BET FN Item Ext" extends Item
 {
 
-    // [be-commerce], EDI, [fashion-documents], KBS, [consignment], NOS, PDM, [adv-text]
+    // EDI, [fashion-documents], KBS, [consignment], NOS, PDM, [adv-text]
     // 
     // BEDAV USC 08.01.14 Feld 5079377: Name and ENU Caption changed
     // BEDAV DAN 15.04.14 Anpassung für [fashion-documents]
@@ -22,8 +22,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
     // BEDAV DAN 06.12.16 Anpassung Löschen [fashion-documents] beim Löschen des Artikels
     // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
     // beterna USC 25.04.2017 (#900)
-    // beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole
-    // beterna OST 12.01.18 Umbau [be-commerce] auf Events
+    // beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole    
     // beterna SFI 08.06.18 new field 5138679 No Check Unit Cost necessary Ticket 1118
     // beterna ROP 14.06.18 #1141, Anp. ItemSizesInText_FN
     // beterna MTH 25.07.18 KBS Erweiterung TableRelation "Production BOM No." WHERE(Model No.=FIELD(No.))
@@ -828,11 +827,15 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Webshop Item';
-
+            /*
             trigger OnValidate()
             begin
                 OnAfterValidateWebshopItem(Rec, xRec, CurrFieldNo);
             end;
+            */
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         #region [consignment]
@@ -1069,13 +1072,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Rec, xRec, CurrFieldNo);
-    end;
-
-    local procedure OnAfterValidateWebshopItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
-    var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-    begin
-        ItemFunctions_LC.OnAfterValidateWebshopItem_FN(Rec, xRec, CurrFieldNo);
     end;
 
     local procedure OnAfterValidateRetailConsigmentType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)

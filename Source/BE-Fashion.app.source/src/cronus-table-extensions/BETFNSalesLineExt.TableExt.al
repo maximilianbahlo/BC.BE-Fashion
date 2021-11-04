@@ -6,7 +6,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 {
 
     // 
-    // [be-commerce],FK,[intercompany],KBS,[consignment],[commission],TB
+    // FK,[intercompany],KBS,[consignment],[commission],TB
     // 
     // BEDAV USC 05.12.14 TableData Ship-to Address=rm
     // BEDAV LT 30.10.14 Preis von letzter Rechnung: Zeilenrabatt mit holen u. diesen nicht durch Kopfrabatt überschreiben
@@ -493,7 +493,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 SalesLineSave_LT: Record "Sales Line";
-                WebshopMgt_LC: Codeunit "BET FN WS Mgt";
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 DecimalBuffer_L: Decimal;
                 InvalidDataErr: Label 'Invalid %1.', Comment = '%1';
@@ -514,10 +513,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                         "BET FN Canceled" := true;
                         "BET FN Canceled Amount LCY" := SalesLineFunctions_LC.CalcCanceledAmountLCY_FN(SalesLineSave_LT);
                     end;
-                    // [be-commerce]...
-                    Clear(WebshopMgt_LC);
-                    WebshopMgt_LC.InsertHistoricalSalesHeaderCancel(Rec);
-                    // ...[be-commerce]
                 end else
                     Error(InvalidDataErr, FieldCaption("BET FN Canceled Quantity"));
             end;
@@ -870,11 +865,17 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(5407542; "BET FN Retd Sales Ord Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order Line No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         #endregion [be-commerce]
         #region [consignment]

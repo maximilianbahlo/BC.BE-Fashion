@@ -661,12 +661,18 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Delete Formular WebshopJournal';
             Description = 'BEDAV SF 15.03.16';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(121; "Delete Formular WebshopChange"; DateFormula)
         {
             DataClassification = CustomerContent;
             Caption = 'Delete Formular WebshopChange';
             Description = 'BEDAV SF 15.03.16';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to BE-Commerce';
+            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(122; "Delete Printjobs"; DateFormula)
         {
