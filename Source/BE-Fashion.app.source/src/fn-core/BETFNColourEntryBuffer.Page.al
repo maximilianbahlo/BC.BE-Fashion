@@ -15,7 +15,7 @@ page 5232544 "BET FN Colour Entry Buffer"
     Caption = 'Colour Entry Buffer';
     DeleteAllowed = false;
     ModifyAllowed = false;
-    PageType = ListPart;
+    PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Colour Entry Buffer";
     SourceTableTemporary = true;
@@ -149,6 +149,12 @@ page 5232544 "BET FN Colour Entry Buffer"
     {
     }
 
+    var
+        PurchaseLine_GT: Record "Purchase Line";
+        VendorColourVisible_G: Boolean;
+        ItemNo_G: Code[20];
+        OrderNo_G: Code[20];
+
     trigger OnAfterGetRecord()
     var
         PictureMgt_LC: Codeunit "BET FN Picture Mgt";
@@ -159,12 +165,6 @@ page 5232544 "BET FN Colour Entry Buffer"
         RecRef_LRR.SetTable(Rec);
         SetVisibility(Rec); // BEDAV THK 30.12.15
     end;
-
-    var
-        PurchaseLine_GT: Record "Purchase Line";
-        VendorColourVisible_G: Boolean;
-        ItemNo_G: Code[20];
-        OrderNo_G: Code[20];
 
     procedure SetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin

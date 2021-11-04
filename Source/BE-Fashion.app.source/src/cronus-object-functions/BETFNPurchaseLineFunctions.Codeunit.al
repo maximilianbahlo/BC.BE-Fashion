@@ -222,6 +222,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                             PurchaseLineCopy_LT.Validate("BET FN Lot Quantity Base", LotDetailLine_LT.Quantity);
                             PurchaseLineCopy_LT.Validate(Quantity, LotDetailLine_LT.Quantity);
                             PurchLine_PT := PurchaseLineCopy_LT;
+                            PurchLine_PT.Modify();
                             FirstLineUpdate_L := false
                         end else begin
                             LineNo_L += 10;
