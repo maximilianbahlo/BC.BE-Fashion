@@ -82,12 +82,6 @@ page 5232607 "BET FN Store Manager Activs"
                     ApplicationArea = All;
                     DrillDownPageID = "BET FN Posted Price Mgt Lt";
                 }
-                field("Item Restacking"; Rec."Item Restacking")
-                {
-                    Tooltip = 'Specifies the value of the Item Restacking field.';
-                    ApplicationArea = All;
-                    DrillDownPageID = "BET FN Item Restg To Loc Sub";
-                }
             }
             cuegroup("Label Print Jobs")
             {

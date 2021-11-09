@@ -86,16 +86,6 @@ page 5232729 "BET FN Sales Area Mgt Activs"
                     DrillDownPageID = "BET FN Posted Price Mgt Lt";
                 }
             }
-            cuegroup(Restacking)
-            {
-                Caption = 'Restacking';
-                field("Item Restacking"; Rec."Item Restacking")
-                {
-                    Tooltip = 'Specifies the value of the Item Restacking field.';
-                    ApplicationArea = All;
-                    DrillDownPageID = "BET FN Item Restg List";
-                }
-            }
             cuegroup("Transfers and Orders")
             {
                 Caption = 'Transfers and Orders';

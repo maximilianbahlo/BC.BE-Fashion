@@ -94,13 +94,6 @@ table 5079234 "BET FN Store Mgt Cue"
             FieldClass = FlowField;
             BlankZero = true;
         }
-        field(59; "Item Restacking"; Integer)
-        {
-            CalcFormula = Count("BET FN Item Restg To Loc"  WHERE("Location Code" = FIELD("Location Filter")));
-            Caption = 'Item Restacking';
-            Editable = false;
-            FieldClass = FlowField;
-        }
         field(60; "Label Print Jobs - Open"; Integer)
         {
             CalcFormula = Count("BET FN Label Print Job Header" where(Status = const(Open)));

@@ -34,13 +34,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(59; "Item Restacking"; Integer)
-        {
-            CalcFormula = Count("BET FN Item Restg Header");
-            Caption = 'Item Restacking';
-            Editable = false;
-            FieldClass = FlowField;
-        }
         field(62; "Purchase Orders All"; Integer)
         {
             CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order)));
