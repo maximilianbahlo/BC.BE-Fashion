@@ -336,7 +336,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Offer items or services to a customer.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
             action(NewSalesInvoice)
             {
@@ -349,7 +349,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Create a sales invoice for the customer.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
             action(NewSalesOrder)
             {
@@ -362,7 +362,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Create a sales order for the customer.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
             action(NewSalesCreditMemo)
             {
@@ -375,7 +375,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
             action(NewSalesReturnOrder)
             {
@@ -388,7 +388,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales return order for items or services.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
             action(NewReminder)
             {
@@ -401,7 +401,7 @@ page 5407526 "BET FN Customer Search"
                 RunPageMode = Create;
                 ToolTip = 'Create a new reminder for the customer.';
                 Promoted = true;
-                PromotedCategory = New;
+                PromotedCategory = Process;
             }
         }
     }
