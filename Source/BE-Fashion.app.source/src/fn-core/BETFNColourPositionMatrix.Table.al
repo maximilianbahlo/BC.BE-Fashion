@@ -142,92 +142,44 @@ table 5138672 "BET FN Colour Position Matrix"
         Error(RenameNotAllowedErr);
     end;
 
-
-    procedure ErrichteFarbmatrix(ItemCode_P: Code[10])
+    /// <summary>
+    /// Creates the colour matrix.
+    /// </summary>
+    /// <param name="ItemCode"></param>
+    procedure CreateColourMatrix(ItemCode: Code[10])
     var
-        ColourPosMx_LT: Record "BET FN Colour Position Matrix";
-        Item2: Record Item;
-        ColAssi_LT: Record "BET FN Colours Assigned";
-        ColourPos_LT: Record "BET FN Colour Position";
-        i: Integer;
-        LineNo_L: Integer;
-        PosCode_L: array[10] of Code[10];
-        PosDescr_L: array[10] of Text[25];
+        Item: Record Item;
+        BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNColourPosition: Record "BET FN Colour Position";
+        I: Integer;
+        LineNo: Integer;
+        PosCode: array[10] of Code[10];
+        PosDescr: array[10] of Text[25];
     begin
-        Item2.Get(ItemCode_P);
-        ColourPosMx_LT.Reset();
-        ColourPosMx_LT.SetRange("Item No.", ItemCode_P);
-        ColourPosMx_LT.DeleteAll(true);
+        Item.Get(ItemCode);
+        BETFNColourPositionMatrix.Reset();
+        BETFNColourPositionMatrix.SetRange("Item No.", ItemCode);
+        BETFNColourPositionMatrix.DeleteAll(true);
 
-        LineNo_L := 0;
-        ColourPos_LT.Reset();
-        ColourPos_LT.SetRange(ColourPos_LT."Item No.", Item2."No.");
-
-        // 1. Code-Zeile (A,B,C,...)
-        if ColourPos_LT.Find('-') then begin
-            Clear(PosCode_L);
-            i := 0;
-            repeat
-                i := i + 1;
-                PosCode_L[i] := ColourPos_LT."Colour Position";
-                PosDescr_L[i] := CopyStr(ColourPos_LT.Description, 1, 29);
-            until (i > 10) or (ColourPos_LT.Next() = 0);
-            ColourPosMx_LT.Init();
-            ColourPosMx_LT."Item No." := Item2."No.";
-            ColourPosMx_LT.Colour := '';
-            LineNo_L := LineNo_L + 10000;
-            ColourPosMx_LT."Line No." := LineNo_L;
-            ColourPosMx_LT.Text := '';
-            ColourPosMx_LT."Line Type" := ColourPosMx_LT."Line Type"::Code;
-            ColourPosMx_LT."1." := PosCode_L[1];
-            ColourPosMx_LT."2." := PosCode_L[2];
-            ColourPosMx_LT."3." := PosCode_L[3];
-            ColourPosMx_LT."4." := PosCode_L[4];
-            ColourPosMx_LT."5." := PosCode_L[5];
-            ColourPosMx_LT."6." := PosCode_L[6];
-            ColourPosMx_LT."7." := PosCode_L[7];
-            ColourPosMx_LT."8." := PosCode_L[8];
-            ColourPosMx_LT."9." := PosCode_L[9];
-            ColourPosMx_LT."10." := PosCode_L[10];
-            ColourPosMx_LT.Insert();
-
-            // 2. Code-Beschreibung
-            ColourPosMx_LT.Init();
-            ColourPosMx_LT."Item No." := Item2."No.";
-            ColourPosMx_LT.Colour := '';
-            LineNo_L := LineNo_L + 10000;
-            ColourPosMx_LT."Line No." := LineNo_L;
-            ColourPosMx_LT.Text := '';
-            ColourPosMx_LT."Line Type" := ColourPosMx_LT."Line Type"::Position;
-            ColourPosMx_LT."1." := PosDescr_L[1];
-            ColourPosMx_LT."2." := PosDescr_L[2];
-            ColourPosMx_LT."3." := PosDescr_L[3];
-            ColourPosMx_LT."4." := PosDescr_L[4];
-            ColourPosMx_LT."5." := PosDescr_L[5];
-            ColourPosMx_LT."6." := PosDescr_L[6];
-            ColourPosMx_LT."7." := PosDescr_L[7];
-            ColourPosMx_LT."8." := PosDescr_L[8];
-            ColourPosMx_LT."9." := PosDescr_L[9];
-            ColourPosMx_LT."10." := PosDescr_L[10];
-            ColourPosMx_LT.Insert();
-
-        end;
+        LineNo := 0;
+        BETFNColourPosition.Reset();
+        BETFNColourPosition.SetRange(BETFNColourPosition."Item No.", Item."No.");
 
         // 3. Farbzeilen
-        ColAssi_LT.Reset();
-        ColAssi_LT.SetRange(ColAssi_LT."Item No.", Item2."No.");
-        if ColAssi_LT.Find('-') then begin
+        BETFNColoursAssigned.Reset();
+        BETFNColoursAssigned.SetRange(BETFNColoursAssigned."Item No.", Item."No.");
+        if BETFNColoursAssigned.Find('-') then
             repeat
-                ColourPosMx_LT.Init();
-                ColourPosMx_LT."Item No." := Item2."No.";
-                ColourPosMx_LT.Colour := ColAssi_LT."Colour Code";
-                LineNo_L := LineNo_L + 10000;
-                ColourPosMx_LT."Line No." := LineNo_L;
-                ColourPosMx_LT.Text := ColAssi_LT."Colour Description";
-                ColourPosMx_LT."Line Type" := ColourPosMx_LT."Line Type"::Colour;
-                ColourPosMx_LT.Insert();
-            until ColAssi_LT.Next() = 0;
-        end;
+                BETFNColourPositionMatrix.Init();
+                BETFNColourPositionMatrix."Item No." := Item."No.";
+                BETFNColourPositionMatrix.Colour := BETFNColoursAssigned."Colour Code";
+                LineNo := LineNo + 10000;
+                BETFNColourPositionMatrix."Line No." := LineNo;
+                BETFNColourPositionMatrix.Text := BETFNColoursAssigned."Colour Description";
+                BETFNColourPositionMatrix."Line Type" := BETFNColourPositionMatrix."Line Type"::Colour;
+                BETFNColourPositionMatrix.Insert();
+            until BETFNColoursAssigned.Next() = 0;
     end;
 }
 

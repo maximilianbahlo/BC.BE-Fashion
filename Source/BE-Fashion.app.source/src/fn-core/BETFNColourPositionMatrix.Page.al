@@ -19,6 +19,7 @@ page 5138680 "BET FN Colour Position Matrix"
     Caption = 'Colour Position Matrix';
     PageType = List;
     SourceTable = "BET FN Colour Position Matrix";
+    SourceTableView = Where("Line Type" = filter(<> Code & <> Position));
 
     layout
     {
@@ -58,6 +59,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable1_G;
                     Style = Strong;
                     StyleExpr = Emphasize1_G;
+                    CaptionClass = ColourPosDescArray[1];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -77,6 +79,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable2_G;
                     Style = Strong;
                     StyleExpr = Emphasize2_G;
+                    CaptionClass = ColourPosDescArray[2];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -96,6 +99,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable3_G;
                     Style = Strong;
                     StyleExpr = Emphasize3_G;
+                    CaptionClass = ColourPosDescArray[3];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -115,6 +119,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable4_G;
                     Style = Strong;
                     StyleExpr = Emphasize4_G;
+                    CaptionClass = ColourPosDescArray[4];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -134,6 +139,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable5_G;
                     Style = Strong;
                     StyleExpr = Emphasize5_G;
+                    CaptionClass = ColourPosDescArray[5];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -153,6 +159,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable6_G;
                     Style = Strong;
                     StyleExpr = Emphasize6_G;
+                    CaptionClass = ColourPosDescArray[6];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -172,6 +179,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable7_G;
                     Style = Strong;
                     StyleExpr = Emphasize7_G;
+                    CaptionClass = ColourPosDescArray[7];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -191,6 +199,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable8_G;
                     Style = Strong;
                     StyleExpr = Emphasize8_G;
+                    CaptionClass = ColourPosDescArray[8];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -210,6 +219,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable9_G;
                     Style = Strong;
                     StyleExpr = Emphasize9_G;
+                    CaptionClass = ColourPosDescArray[9];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -229,6 +239,7 @@ page 5138680 "BET FN Colour Position Matrix"
                     Editable = Editable10_G;
                     Style = Strong;
                     StyleExpr = Emphasize10_G;
+                    CaptionClass = ColourPosDescArray[10];
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -302,7 +313,7 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnAction()
                     begin
-                        Rec.ErrichteFarbmatrix(Rec."Item No.");
+                        Rec.CreateColourMatrix(Rec."Item No.");
                     end;
                 }
             }
@@ -313,6 +324,7 @@ page 5138680 "BET FN Colour Position Matrix"
     begin
         // if IsServiceTier then
         SetFieldProperties();
+        GetColourPositionDescription();
     end;
 
     trigger OnInit()
@@ -379,6 +391,7 @@ page 5138680 "BET FN Colour Position Matrix"
         Emphasize9_G: Boolean;
         [InDataSet]
         Emphasize10_G: Boolean;
+        ColourPosDescArray: array[10] of Text[25];
 
     procedure GetMaterial(PosCode_P: Code[10]; OldColour_P: Text[35]) ColourText_L: Text[30]
     var
@@ -530,6 +543,37 @@ page 5138680 "BET FN Colour Position Matrix"
             Editable9_G := true;
             Editable10_G := true;
         end;
+    end;
+
+    /// <summary>
+    /// Copies Colour Position Description to global Array "ColourPosDescArray".
+    /// </summary>
+    local procedure GetColourPositionDescription()
+    var
+        BETFNColourPosition: Record "BET FN Colour Position";
+        I: Integer;
+    begin
+        InitColourPosDescArray();
+        I := 0;
+
+        BETFNColourPosition.Reset();
+        BETFNColourPosition.SetRange("Item No.", Rec."Item No.");
+        if BETFNColourPosition.FindSet(false, false) then
+            repeat
+                I += 1;
+                ColourPosDescArray[I] := BETFNColourPosition.Description;
+            until (BETFNColourPosition.Next = 0) or (I >= 10);
+    end;
+
+    /// <summary>
+    /// Initializes the global ColourPosDescArray.
+    /// </summary>
+    local procedure InitColourPosDescArray()
+    var
+        I: Integer;
+    begin
+        for I := 1 to 10 do
+            ColourPosDescArray[I] := Format(I);
     end;
 }
 
