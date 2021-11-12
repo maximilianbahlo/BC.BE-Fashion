@@ -22,10 +22,13 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnAfterValidateEvent', 'Qty. to Ship', false, false)]
     local procedure OnAfterValidateQtytoShip(var Rec: Record "Warehouse Shipment Line"; var xRec: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
     var
-        WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
+        BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
+
     begin
         // [cronus-object-functions] Calculate "Amount Qty. to Ship".
-        WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
+        BETFNWarehouseShptLnFuncs.UpdateAmountsToShip_FN(Rec);
+        BETFNWarehouseShptLnFuncs.CheckQtyToShipEqualsPackageQty(Rec, xRec, CurrFieldNo);
+
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnBeforeValidateEvent', 'Qty. to Ship (Base)', false, false)]

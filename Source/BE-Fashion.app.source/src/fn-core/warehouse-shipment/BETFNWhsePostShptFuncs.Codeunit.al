@@ -66,49 +66,65 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <param name="WhseShpmtLine_PT"></param>
     procedure PreparePosting_FN(var WhseShpmtLine_PT: Record "Warehouse Shipment Line")
     var
-        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
-        WhsShipLine_LT: Record "Warehouse Shipment Line";
-        PackageLine_LT: Record "BET FN Package Line";
-        WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        BETFNPackageLine: Record "BET FN Package Line";
+        Location: Record Location;
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        IsHandled: Boolean;
         PostWhseFromPackage_L: Boolean;
+        ValidateQtyToShip: Boolean;
     begin
         // - "Zu liefern" mit 0 o. Paketmenge initialisieren
         // - Frachtkosten berechnen
-        WhseShpmtHeader_LT.Get(WhseShpmtLine_PT."No.");
-        WhseShpmtHeader_LT.Validate("Posting Date", WorkDate());
-        WhseShpmtHeader_LT.Modify();
+        WarehouseShipmentHeader.Get(WhseShpmtLine_PT."No.");
+        WarehouseShipmentHeader.Validate("Posting Date", WorkDate());
+        WarehouseShipmentHeader.Modify();
 
-        PostWhseFromPackage_L := PackageLine_LT.PackageLinesExistingForWhseDoc(WhseShpmtHeader_LT."No.");
+        Location.Get(WarehouseShipmentHeader."Location Code");
+
+        PostWhseFromPackage_L := BETFNPackageLine.PackageLinesExistingForWhseDoc(WarehouseShipmentHeader."No.");
 
         if PostWhseFromPackage_L then begin
+            OnPreparePostingFNOnBeforeSetQtyToShipFromPackageToWhseShip(WarehouseShipmentLine, Location, IsHandled);
+            if IsHandled then
+                exit;
+
+
             // "Zu liefern" auf 0 setzen
-            WhsShipLine_LT.Reset();
-            WhsShipLine_LT.SetRange("No.", WhseShpmtLine_PT."No.");
-            WhsShipLine_LT.FindSet(true, false);
+            WarehouseShipmentLine.Reset();
+            WarehouseShipmentLine.SetRange("No.", WhseShpmtLine_PT."No.");
+            WarehouseShipmentLine.FindSet(true, false);
             repeat
-                WhsShipLine_LT.Validate("Qty. to Ship", 0);
-                WhsShipLine_LT.Modify();
-            until WhsShipLine_LT.Next() = 0;
+                CheckPackageQuantityIsQtyPicked(WarehouseShipmentLine, Location, ValidateQtyToShip);
+                if ValidateQtyToShip then begin
+                    WarehouseShipmentLine.Validate("Qty. to Ship", 0);
+                    WarehouseShipmentLine.Modify();
+                end;
+            until WarehouseShipmentLine.Next() = 0;
 
             // "Zu liefern" aus Paketzeilen holen
             // wenn im Projekt die Anforderung besteht, gewisse Pakete nicht in die zu liefern Mengen zu übernehmen, dann ist die Schleife anzupassen, so dass über die Paketköpfe gelaufen wird
-            WhsShipLine_LT.Reset();
-            WhsShipLine_LT.SetRange("No.", WhseShpmtLine_PT."No.");
-            WhsShipLine_LT.FindSet(true, false);
+            WarehouseShipmentLine.Reset();
+            WarehouseShipmentLine.SetRange("No.", WhseShpmtLine_PT."No.");
+            WarehouseShipmentLine.FindSet(true, false);
             repeat
-                PackageLine_LT.Reset();
-                PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
-                PackageLine_LT.SetRange("Shipment No.", WhsShipLine_LT."No.");
-                PackageLine_LT.SetRange("Shipment Line No.", WhsShipLine_LT."Line No.");
-                PackageLine_LT.CalcSums(Quantity);
-                WhsShipLine_LT.Validate("Qty. to Ship", PackageLine_LT.Quantity);
-                WhsShipLine_LT.Modify();
-            until WhsShipLine_LT.Next() = 0;
+
+                if ValidateQtyToShip then begin
+                    BETFNPackageLine.Reset();
+                    BETFNPackageLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+                    BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentLine."No.");
+                    BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
+                    BETFNPackageLine.CalcSums(Quantity);
+                    WarehouseShipmentLine.Validate("Qty. to Ship", BETFNPackageLine.Quantity);
+                    WarehouseShipmentLine.Modify();
+                end;
+            until WarehouseShipmentLine.Next() = 0;
         end;
 
         // [freight-costs] Frachkosten berechnen
-        Clear(WhseFreightCostMgt_LC);
-        WhseFreightCostMgt_LC.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WhseShpmtHeader_LT."No."); // BEDAV SF 01.03.16
+        Clear(BETFNWarehouseFrtCstMgt);
+        BETFNWarehouseFrtCstMgt.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No."); // BEDAV SF 01.03.16
     end;
 
     /// <summary>
@@ -224,6 +240,45 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
                                                     EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
     end;
 
+    /// <summary>
+    /// Check Package quantity equals picked quantity
+    /// </summary>
+    /// <param name="WarehouseShipmentLine"></param>
+    local procedure CheckPackageQuantityIsQtyPicked(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; Location: Record Location; var ValidateQtyToShip: Boolean)
+    var
+        BETFNPackageLine: Record "BET FN Package Line";
+        IsHandled: Boolean;
+        PackageQtyErr: Label 'Quantity in Package Lines must equal %1 in Warehouse Shipment "%2", Line No. "%3"', Comment = '%1 Fieldcaption Qty. Picked, %2 is whse. shipment no, %3 is Line no.';
+    begin
+        OnBeforeCheckPackageQuantityIsQtyToShip(WarehouseShipmentLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if WarehouseShipmentLine."Location Code" = '' then
+            exit;
+
+        ValidateQtyToShip := not Location."Require Pick";
+
+        if not Location."Require Pick" then
+            exit;
+
+        WarehouseShipmentLine.TestField("Location Code", Location.Code);
+
+        BETFNPackageLine.Reset();
+        BETFNPackageLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+        BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentLine."No.");
+        BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
+        BETFNPackageLine.CalcSums(Quantity);
+
+        If BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. Picked" then
+            error(PackageQtyErr, WarehouseShipmentLine.FieldCaption("Qty. Picked")
+                               , WarehouseShipmentLine."No."
+                               , WarehouseShipmentLine."Line No.");
+
+
+        OnAfterCheckPackageQuantityIsQtyToShip(WarehouseShipmentLine);
+    end;
+
     procedure FillFNFieldsInPostedWhseShptLine(var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line"; WhseShptLine_PT: Record "Warehouse Shipment Line")
     begin
         // beterna SKe 12.05.2020
@@ -332,6 +387,21 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             // Nachgelagerte Lagerplatzpostenbuchung
             BETFNWarehouseJnlLnBuf.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPreparePostingFNOnBeforeSetQtyToShipFromPackageToWhseShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Location: Record Location; IsHandled: Boolean)
+    begin
     end;
 }
 

@@ -218,5 +218,42 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WhseShipmentCreatePick.GetResultMessage();
         Clear(WhseShipmentCreatePick);
     end;
+
+    procedure CheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
+    var
+        BETFNPackageLine: Record "BET FN Package Line";
+        IsHandled: Boolean;
+        PackageQtyErr: Label 'Qty. to ship must equal the quantity in assigned Package Lines';
+    begin
+        OnBeforeCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        if CurrFieldNo = 0 then
+            exit;
+
+        if WarehouseShipmentLine."Qty. to Ship" = xWarehouseShipmentLine."Qty. to Ship" then
+            exit;
+
+        BETFNPackageLine.Reset();
+        BETFNPackageLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+        BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentLine."No.");
+        BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
+        BETFNPackageLine.CalcSums(Quantity);
+        if BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. to Ship" then
+            error(PackageQtyErr);
+
+        OnAfterCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
+    begin
+    end;
 }
 
