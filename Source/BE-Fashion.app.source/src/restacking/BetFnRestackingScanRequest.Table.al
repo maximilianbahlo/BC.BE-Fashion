@@ -1,0 +1,170 @@
+/// <summary>
+/// [restacking]
+/// </summary>
+table 5594115 "BET FN Restacking Scan Request"
+{
+    Caption = 'Restacking Scan Request';
+    DrillDownPageId = "BET FN Restacking Scan Reqs.";
+    LookupPageId = "BET FN Restacking Scan Reqs.";
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            NotBlank = true;
+            TableRelation = "BET FN Restacking Header";
+            ValidateTableRelation = false;
+        }
+        field(2; "From Location Code"; Code[10])
+        {
+            Caption = 'From Location Code';
+            NotBlank = true;
+            TableRelation = Location;
+        }
+        field(5; "To Location Code"; Code[10])
+        {
+            Caption = 'To Location Code';
+            NotBlank = true;
+            TableRelation = Location;
+        }
+        field(6; "Request Created User"; Code[50])
+        {
+            Caption = 'Request Created User';
+            TableRelation = User;
+        }
+        field(7; "Request Created Date"; Date)
+        {
+            Caption = 'Request Created Date';
+        }
+        field(8; "Request Created Time"; Time)
+        {
+            Caption = 'Request Created Time';
+        }
+        field(10; "Scan started"; Boolean)
+        {
+            Caption = 'Scan started';
+
+            trigger OnValidate()
+            begin
+                if "Scan started" then begin
+                    "Scan started from User" := UserId();
+                    "Scan started Date" := WorkDate();
+                    "Scan started Time" := Time;
+                end else begin
+                    "Scan started from User" := '';
+                    "Scan started Date" := 0D;
+                    "Scan started Time" := 0T;
+                end;
+            end;
+        }
+        field(11; "Scan started from User"; Code[50])
+        {
+            Caption = 'Scan started from User';
+            TableRelation = User;
+        }
+        field(12; "Scan started Date"; Date)
+        {
+            Caption = 'Scan started Date';
+        }
+        field(13; "Scan started Time"; Time)
+        {
+            Caption = 'Scan started Time';
+        }
+        field(14; "Scan finished"; Boolean)
+        {
+            Caption = 'Scan finished';
+
+            trigger OnValidate()
+            begin
+                if "Scan finished" then begin
+                    "Scan finished from User" := UserId();
+                    "Scan finished Date" := WorkDate();
+                    "Scan finished Time" := Time;
+                end else begin
+                    "Scan finished from User" := '';
+                    "Scan finished Date" := 0D;
+                    "Scan finished Time" := 0T;
+                end;
+            end;
+        }
+        field(15; "Scan finished from User"; Code[50])
+        {
+            Caption = 'Scan finished from User';
+            TableRelation = User;
+        }
+        field(16; "Scan finished Date"; Date)
+        {
+            Caption = 'Scan finished Date';
+        }
+        field(17; "Scan finished Time"; Time)
+        {
+            Caption = 'Scan finished Time';
+        }
+        field(18; "Requestlist Printed"; Boolean)
+        {
+            Caption = 'Requestlist Printed';
+        }
+        field(19; "Document finished"; Boolean)
+        {
+            Caption = 'Document Finished';
+        }
+        field(20; "Automatic Doc. finished"; Boolean)
+        {
+            Caption = 'Automatic Document finished';
+        }
+        field(40; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            TableRelation = "No. Series";
+        }
+        field(50; "Sub Document No."; Code[20])
+        {
+            Caption = 'Sub Document No.';
+        }
+        field(100; "From Location Name"; Text[100])
+        {
+            CalcFormula = lookup (Location.Name where(Code = field("From Location Code")));
+            Caption = 'From Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+            NotBlank = true;
+            TableRelation = Location;
+        }
+        field(110; "To Location Name"; Text[100])
+        {
+            CalcFormula = lookup (Location.Name where(Code = field("To Location Code")));
+            Caption = 'To Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+            NotBlank = true;
+            TableRelation = Location;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "From Location Code", "To Location Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "From Location Code", "To Location Code")
+        {
+        }
+        key(Key3; "Sub Document No.")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    begin
+        TestField("Document No.");
+        TestField("From Location Code");
+        TestField("To Location Code");
+    end;
+}
+

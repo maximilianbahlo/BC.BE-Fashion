@@ -45,6 +45,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);
 
         // [in-season-controlling] In-Season Artikelverfolgung
+        InSeasonControllingMgt_LC.UpdateStatisticTables(ItemLedgerEntry); // beterna FD 29.10.2021
         InSeasonControllingMgt_LC.InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);
     end;
 

@@ -35,6 +35,91 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         CalcNoOfBranches_G: Boolean;
         CalledFromPriceManagement_G: Boolean;
 
+    procedure UpdateStatisticTables(var ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    var
+        LastReceiptDate_LT: Record "BET FN Last Receipt Date";
+        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
+        Location_LT: Record Location;
+        Location2_LT: Record Location;
+        CreateFirstLastReceipt_L: Boolean;
+    begin
+        // beterna FD 28.10.2021
+        if ItemLedgerEntry_PT.IsTemporary then
+            exit;
+
+        if ItemLedgerEntry_PT.Quantity <> 0 then begin
+            Location_LT.Get(ItemLedgerEntry_PT."Location Code");
+            if Location_LT."BET FN Shop"
+                or Location_LT."BET FN Main Warehouse"
+            then begin
+                if ItemLedgerEntry_PT.Quantity > 0 then begin
+                    CreateFirstLastReceipt_L := false;
+                    case ItemLedgerEntry_PT."Entry Type" of
+                        ItemLedgerEntry_PT."Entry Type"::Purchase:
+                            begin
+                                CreateFirstLastReceipt_L := true;
+                            end;
+                        ItemLedgerEntry_PT."Entry Type"::Transfer:
+                            begin
+                                if Location_LT."BET FN Main Warehouse" then begin
+                                    Location2_LT.Get(ItemLedgerEntry_PT."BET FN Equation Location Code");
+                                    CreateFirstLastReceipt_L := Location2_LT."BET FN Advice Location"
+                                end else
+                                    CreateFirstLastReceipt_L := true;
+                            end;
+                        else
+                            CreateFirstLastReceipt_L := false;
+                    end;
+
+                    if CreateFirstLastReceipt_L then begin
+                        //Erstes WE-Datum
+                        FirstReceiptDate_LT.LockTable;
+                        if not FirstReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
+                            FirstReceiptDate_LT.Init;
+                            FirstReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+                            FirstReceiptDate_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+                            FirstReceiptDate_LT."Colour Code" := ItemLedgerEntry_PT."BET FN Colour";
+                            FirstReceiptDate_LT."First Receipt Date" := ItemLedgerEntry_PT."Posting Date";
+                            FirstReceiptDate_LT."Swimming Goods Whse." := Location_LT."BET FN Advice Location";
+                            FirstReceiptDate_LT.Insert;
+                        end;
+
+                        if FirstReceiptDate_LT."First Receipt Date" = ItemLedgerEntry_PT."Posting Date" then begin
+                            FirstReceiptDate_LT.Quantity += ItemLedgerEntry_PT.Quantity;
+                            FirstReceiptDate_LT.Modify;
+                        end;
+
+                        //Letztes WE-Datum
+                        LastReceiptDate_LT.LockTable;
+                        if not LastReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
+                            LastReceiptDate_LT.Init;
+                            LastReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+                            LastReceiptDate_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+                            LastReceiptDate_LT."Colour Code" := ItemLedgerEntry_PT."BET FN Colour";
+                            LastReceiptDate_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+                            LastReceiptDate_LT."Origin Purch. Order No." := ItemLedgerEntry_PT."BET FN Origin Purchase Ord No";
+                            LastReceiptDate_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+                            LastReceiptDate_LT."Last Receipt Date" := ItemLedgerEntry_PT."Posting Date";
+                            LastReceiptDate_LT."Last Receipt Quantity" := ItemLedgerEntry_PT.Quantity;
+                            LastReceiptDate_LT.Insert;
+                        end else begin
+                            if LastReceiptDate_LT."Last Receipt Date" <> ItemLedgerEntry_PT."Posting Date" then begin
+                                LastReceiptDate_LT."Last Receipt Date" := ItemLedgerEntry_PT."Posting Date";
+                                LastReceiptDate_LT."Origin Purch. Order No." := ItemLedgerEntry_PT."BET FN Origin Purchase Ord No";
+                                LastReceiptDate_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+                                LastReceiptDate_LT."Last Receipt Quantity" := ItemLedgerEntry_PT.Quantity;
+                                LastReceiptDate_LT.Modify;
+                            end else begin
+                                LastReceiptDate_LT."Last Receipt Quantity" += ItemLedgerEntry_PT.Quantity;
+                                LastReceiptDate_LT.Modify;
+                            end;
+                        end;
+                    end;
+                end;
+            end;
+        end;
+    end;
+
     procedure InsertInSeasonFromItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry")
     var
         InSeasonItemTracking_LT: Record "BET FN In Season Item Trkg";

@@ -65,5 +65,24 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         WarehouseActivityHeader_PT."BET FN Created Time" := Time();
         WarehouseActivityHeader_PT."BET FN Created By User" := UserId();
     end;
+
+    procedure GetLocationFilterFromWhseEmployee_FN(User_P: Code[50]) LocaFilters_RP: Text
+    var
+        WarehouseEmployee_LT: Record "Warehouse Employee";
+    begin
+        // beterna FD 28.10.2021
+        WarehouseEmployee_LT.Reset;
+        WarehouseEmployee_LT.SetRange("User ID", User_P);
+        if WarehouseEmployee_LT.Find('-') then begin
+            repeat
+                if LocaFilters_RP = '' then
+                    LocaFilters_RP := WarehouseEmployee_LT."Location Code"
+                else
+                    LocaFilters_RP += '|' + WarehouseEmployee_LT."Location Code";
+            until WarehouseEmployee_LT.Next = 0;
+        end;
+
+        exit(LocaFilters_RP);
+    end;
 }
 

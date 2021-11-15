@@ -425,9 +425,9 @@ page 5232620 "BET FN Fashion Role Center"
         }
         area(sections)
         {
-            group("Master Datas Items")
+            group("Master Data Items")
             {
-                Caption = 'Master Datas Items';
+                Caption = 'Master Data Items';
                 Image = SNInfo;
                 action(Models)
                 {
@@ -486,9 +486,9 @@ page 5232620 "BET FN Fashion Role Center"
                     RunObject = Page "Stockkeeping Unit List";
                 }
             }
-            group("Master Datas Goods")
+            group("Master Data Goods")
             {
-                Caption = 'Master Datas Goods';
+                Caption = 'Master Data Goods';
                 Image = SNInfo;
                 action(Division)
                 {
@@ -589,9 +589,9 @@ page 5232620 "BET FN Fashion Role Center"
                     RunObject = Page "BET FN Fashion Dimensions";
                 }
             }
-            group("Master Datas Other")
+            group("Master Data Other")
             {
-                Caption = 'Master Datas Other';
+                Caption = 'Master Data Other';
                 Image = SNInfo;
                 action(Seasons)
                 {
@@ -1503,6 +1503,20 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Item Distributions';
                     Tooltip = 'Item Distributions';
                     RunObject = Page "BET FN Item Distribution List";
+                }
+                action("Restacking List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Restackings';
+                    Tooltip = 'Restackings';
+                    RunObject = Page "BET FN Restacking List";
+                }
+                action("Pull Back List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Pull Backs';
+                    Tooltip = 'Pull Backs';
+                    RunObject = Page "BET FN Pull Back List";
                 }
                 action("NOS Proposal List")
                 {

@@ -1106,20 +1106,6 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         #endregion [scancheck]
-        #region [restacking]
-        field(5581070; "Restacking Nos."; code[20])
-        {
-            Caption = 'Restacking Nos.';
-            DataClassification = CustomerContent;
-            TableRelation = "No. Series";
-        }
-        field(5581071; "Restacking Scan Nos."; code[20])
-        {
-            Caption = 'Restacking Scan Nos.';
-            DataClassification = CustomerContent;
-            TableRelation = "No. Series";
-        }
-        #endregion [restacking]
         #region [core-data-creation]
         field(5407862; "Item Creation Purchase Price"; Enum "BET FN Item Creation Pr Lt Typ")
         {
@@ -1139,6 +1125,33 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
         }
         #endregion [price-management]
+        #region [restacking and pullback]
+        field(5594100; "Pull Back Nos."; Code[20])
+        {
+            Caption = 'Pullback Nos.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+        }
+        field(5594101; "Restacking Nos."; Code[20])
+        {
+            Caption = 'Restacking Nos.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+        }
+        field(5594102; "Rest. default Max. Qty. To-Loc"; Decimal)
+        {
+            Caption = 'Restacking Default Max. Qty. To-Loc';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0:5;
+            MinValue = 0;
+        }
+        field(5594103; "Restacking Scan Nos."; Code[20])
+        {
+            Caption = 'Restacking Scan Nos.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+        }
+        #endregion [restacking and pullback]
     }
 
     keys

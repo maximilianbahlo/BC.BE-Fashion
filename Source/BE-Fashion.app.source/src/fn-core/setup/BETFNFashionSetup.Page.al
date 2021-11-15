@@ -379,6 +379,30 @@ page 5079200 "BET FN Fashion Setup"
                     }
                 }
             }
+            group(Retail)
+            {
+                Caption = 'Retail';
+                field(PullBackNos; Rec."Pull Back Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Pullback Nos.';
+                }
+                field(RestackingNos; Rec."Restacking Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Restacking Nos.';
+                }
+                field(RestackingScanNos; Rec."Restacking Scan Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Restacking Scan Nos.';
+                }
+                field(RestDefaultMaxQtyToLoc; Rec."Rest. default Max. Qty. To-Loc")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Restacking Default Max. Qty. To-Loc.';
+                }
+            }
             group(Masterdata)
             {
                 Caption = 'Masterdata';

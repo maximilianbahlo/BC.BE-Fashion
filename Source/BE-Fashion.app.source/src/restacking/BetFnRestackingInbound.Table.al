@@ -1,0 +1,322 @@
+/// <summary>
+/// [restacking]
+/// </summary>
+table 5594117 "BET FN Restacking Inbound"
+{
+    Caption = 'Restacking inbound Quantity';
+    DrillDownPageId = "BET FN Restacking Inbound";
+    LookupPageId = "BET FN Restacking Inbound";
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            TableRelation = "BET FN Restacking Header";
+        }
+        field(2; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+            NotBlank = true;
+        }
+        field(10; "From-Location Code"; Code[10])
+        {
+            Caption = 'From Location Code';
+            NotBlank = true;
+            TableRelation = Location.Code;
+        }
+        field(15; "To-Location Code"; Code[10])
+        {
+            Caption = 'To Location Code';
+            NotBlank = true;
+            TableRelation = Location.Code;
+        }
+        field(20; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item."No.";
+        }
+        field(21; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+
+            trigger OnLookup()
+            var
+                Item_LT: Record Item;
+            begin
+                if "Item No." <> '' then
+                    Item_LT.Get("Item No.");
+
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                    Validate("Item No. 2", Item_LT."No. 2");
+            end;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                NoNotUnique_Err: Label 'No. 2 is not unique!';
+            begin
+                if "Item No. 2" <> '' then begin
+                    Item_LT.Reset();
+                    Item_LT.SetCurrentKey("No. 2");
+                    Item_LT.SetRange("No. 2", "Item No. 2");
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        Validate("Item No.", Item_LT."No.")
+                    else
+                        Error(NoNotUnique_Err);
+                end;
+            end;
+        }
+        field(22; "Item Description"; Text[100])
+        {
+            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            Caption = 'Item Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(31; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+        }
+        field(32; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+        }
+        field(33; "Colour Description"; Text[100])
+        {
+            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
+            Caption = 'Colour Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(40; Quantity; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Quantity';
+            DecimalPlaces = 0:2;
+
+            trigger OnValidate()
+            begin
+                if Quantity > "Quantity (calc.)" then
+                    Error(MustNotBeGreater_Err, FieldCaption(Quantity), "Quantity (calc.)");
+            end;
+        }
+        field(41; "Quantity (calc.)"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Quantity (calc.)';
+            DecimalPlaces = 0:2;
+        }
+        field(52; "From-Location Name"; Text[100])
+        {
+            CalcFormula = lookup (Location.Name where(Code = field("From-Location Code")));
+            Caption = 'From-Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(53; "From-Location Address"; Text[100])
+        {
+            CalcFormula = lookup (Location.Address where(Code = field("From-Location Code")));
+            Caption = 'From-Location Address';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(54; "From-Location City"; Text[100])
+        {
+            CalcFormula = lookup (Location.City where(Code = field("From-Location Code")));
+            Caption = 'From-Location City';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(62; "To-Location Name"; Text[100])
+        {
+            CalcFormula = lookup (Location.Name where(Code = field("To-Location Code")));
+            Caption = 'To-Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(63; "To-Location Address"; Text[100])
+        {
+            CalcFormula = lookup (Location.Address where(Code = field("To-Location Code")));
+            Caption = 'To-Location Address';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(64; "To-Location City"; Text[100])
+        {
+            CalcFormula = lookup (Location.City where(Code = field("To-Location Code")));
+            Caption = 'To-Location City';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(100; Comment; Text[250])
+        {
+            Caption = 'Comment';
+        }
+        field(101; "Add. To-Location Code"; Code[10])
+        {
+            Caption = 'Additional To-Location Code';
+            TableRelation = "BET FN Restacking To-Loc."."To-Location Code" where("Document No." = field("Document No."));
+
+            trigger OnValidate()
+            var
+                RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
+            begin
+                TestField("Document No.");
+                TestField("Item No.");
+                TestField(Colour);
+                if "Add. To-Location Code" = "To-Location Code" then
+                    "Add. To-Location Code" := '';
+                if "Add. To-Location Code" <> '' then begin
+                    TestField("To Ignore", false);
+                    if "Add. To-Location Code" = "From-Location Code" then
+                        Error(InboundLocation_Err);
+                    RestackingInboundQuantity_LT.SetCurrentKey("From-Location Code", "Item No.", Colour);
+                    RestackingInboundQuantity_LT.SetRange("Document No."      , "Document No.");
+                    RestackingInboundQuantity_LT.SetRange("From-Location Code", "From-Location Code");
+                    RestackingInboundQuantity_LT.SetRange("To-Location Code"  , "Add. To-Location Code");
+                    RestackingInboundQuantity_LT.SetRange("Item No."          , "Item No.");
+                    RestackingInboundQuantity_LT.SetRange(Colour              , Colour);
+                    if not RestackingInboundQuantity_LT.IsEmpty then
+                        Error(InboundLocationExists_Err, "Add. To-Location Code", "Item No.", Colour, "From-Location Code");
+                end;
+            end;
+        }
+        field(102; "Split Line No."; Integer)
+        {
+            Caption = 'Splitted from Line No.';
+        }
+        field(103; "Split Qty. for No. of Location"; Integer)
+        {
+            CalcFormula = count ("BET FN Restacking Inbound" where("Document No." = field("Document No."),
+                                                                   "Split Line No." = field("Split Line No."),
+                                                                   "To Ignore" = const(false)));
+            Caption = 'Split Qty. for No. of Location';
+            FieldClass = FlowField;
+        }
+        field(109; "Modified manually"; Boolean)
+        {
+            Caption = 'Modified manually';
+            Editable = false;
+        }
+        field(110; "To Ignore"; Boolean)
+        {
+            Caption = 'To Ignore';
+
+            trigger OnValidate()
+            var
+                DiffSplitCount_L: Integer;
+            begin
+                if not "To Ignore" then begin
+                    case true of
+                        "To Ignore" = xRec."To Ignore": DiffSplitCount_L := 0;
+                        "To Ignore" and (xRec."To Ignore" = false): DiffSplitCount_L := -1;
+                        ("To Ignore" = false) and xRec."To Ignore": DiffSplitCount_L := 1;
+                    end;
+                    Validate(Quantity, GetSplitQty(DiffSplitCount_L));
+                end else begin
+                    Validate(Quantity, 0);
+                    "Add. To-Location Code" := '';
+                end;
+                UpdateRelatedLines();
+                CalcFields("Split Qty. for No. of Location");
+            end;
+        }
+        field(111; "Item Category"; Code[20])
+        {
+            CalcFormula = lookup (Item."Item Category Code" where("No." = field("Item No.")));
+            Caption = 'Item Category';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "Line No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "From-Location Code", "Item No.", Colour)
+        {
+            SumIndexFields = Quantity;
+        }
+        key(Key3; "To-Location Code", "Item No.", Colour)
+        {
+            SumIndexFields = Quantity;
+        }
+        key(Key4; "Split Line No.")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        DeleteNotAllowed_Err: Label 'You can not delete %1 %2 because %3 is present.', Comment = '%1 = Rec.TableCaption; %2 = Rec.GetPosition; %3 = RestackingScanRequest_LT.TableCaption';
+    begin
+        RestackingScanRequest_LT.SetRange("Document No."      , "Document No.");
+        RestackingScanRequest_LT.SetRange("From Location Code", "From-Location Code");
+        RestackingScanRequest_LT.SetRange("To Location Code"  , "To-Location Code");
+        if not RestackingScanRequest_LT.IsEmpty then
+            Error(DeleteNotAllowed_Err, TableCaption, GetPosition(), RestackingScanRequest_LT.TableCaption);
+
+        Validate("To Ignore", true); // für Update der Splitmengen
+    end;
+
+    trigger OnInsert()
+    begin
+        TestField("Document No.");
+        TestField("Line No.");
+    end;
+
+    var
+        InboundLocation_Err: Label 'A inbound location must not simultaneously be a outbound location.';
+        InboundLocationExists_Err: Label 'The inbound location %1 already exists for item %2 colour %3 and the outbound location %4.', Comment = '%1 = Rec."Add. To-Location Code"; %2 = Rec."Item No."; %3 = Rec.Colour; %4 = Rec."From-Location Code"';
+        MustNotBeGreater_Err: Label '%1 must not be greater than %2.', Comment = '%1 = Rec.FieldCaption(Quantity); %2 = Rec."Quantity (calc.)"';
+
+    procedure GetSplitQty(DiffSplitCount_P: Integer) Return: Decimal
+    begin
+        if "To Ignore" then
+            exit(0);
+        if "Split Line No." = 0 then
+            "Split Line No." := "Line No.";
+        CalcFields("Split Qty. for No. of Location");
+        if ("Split Qty. for No. of Location" + DiffSplitCount_P) > 0 then begin
+            Return := Round("Quantity (calc.)" / ("Split Qty. for No. of Location" + DiffSplitCount_P), 1, '=');
+            if Return = 0 then
+                Return := 1;
+        end else
+            Return := "Quantity (calc.)";
+    end;
+
+    procedure UpdateRelatedLines()
+    var
+        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
+        DiffSplitCount_L: Integer;
+    begin
+        RestackingInboundQuantity_LT.Reset();
+        RestackingInboundQuantity_LT.SetRange("Document No."  , "Document No.");
+        RestackingInboundQuantity_LT.SetRange("Split Line No.", "Split Line No.");
+        RestackingInboundQuantity_LT.SetRange("To Ignore", false);
+        RestackingInboundQuantity_LT.SetFilter("Line No.", '<>%1', "Line No.");
+        if RestackingInboundQuantity_LT.FindSet(true) then
+            repeat
+                case true of
+                    "To Ignore" = xRec."To Ignore"            : DiffSplitCount_L := 0;
+                    "To Ignore" and (xRec."To Ignore" = false): DiffSplitCount_L := -1;
+                    ("To Ignore" = false) and xRec."To Ignore": DiffSplitCount_L := 1;
+                end;
+                RestackingInboundQuantity_LT.Validate(Quantity, RestackingInboundQuantity_LT.GetSplitQty(DiffSplitCount_L));
+                RestackingInboundQuantity_LT.Modify();
+            until RestackingInboundQuantity_LT.Next() = 0;
+    end;
+}
+

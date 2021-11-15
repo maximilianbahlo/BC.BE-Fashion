@@ -1,0 +1,28 @@
+/// <summary>
+/// [pullback]
+/// </summary>
+report 5594100 "BET FN Pull Back Get Item Col."
+{
+    Caption = 'Pull Back Get Item Colour';
+    ProcessingOnly = true;
+
+    dataset
+    {
+        dataitem("BET FN Colours Assigned"; "BET FN Colours Assigned")
+        {
+            RequestFilterFields = "Item No.", "Colour Code";
+
+            trigger OnAfterGetRecord()
+            begin
+                CurrReport.break();
+            end;
+        }
+    }
+
+    procedure GetItemColourFilter(var ColoursAssigned_PT: Record "BET FN Colours Assigned")
+    begin
+        Clear(ColoursAssigned_PT);
+        ColoursAssigned_PT.CopyFilters("BET FN Colours Assigned");
+    end;
+}
+

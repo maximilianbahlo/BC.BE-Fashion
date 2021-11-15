@@ -1,0 +1,369 @@
+/// <summary>
+/// [pullback]
+/// </summary>
+page 5594109 "BET FN Scan Pull B. and Rest."
+{
+    Caption = 'Scan Page Pull Back and Restacking Request';
+    UsageCategory = Tasks;
+    ApplicationArea = All;
+
+    layout
+    {
+        area(content)
+        {
+            group(Scan)
+            {
+                Caption = 'Scan';
+                field(SourceDocumentType_G2; SourceDocumentType_G)
+                {
+                    OptionCaption = ' ,Pull Back Document,Restacking Document,Price Labeling';
+                    Caption = 'Source Document Type';
+                    Editable = false;
+                    Enabled = false;
+                    Style = StrongAccent;
+                    StyleExpr = true;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Source Document Type.';
+                }
+                field(ActionType_G2; ActionType_G)
+                {
+                    OptionCaption = ' ,Scan Transfer Document,Finish Document';
+                    Caption = 'Action Type';
+                    Editable = false;
+                    Enabled = false;
+                    Style = Favorable;
+                    StyleExpr = true;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Action Type.';
+                }
+                field(ForLocation; FromLocation_GT.Code)
+                {
+                    Caption = 'From Location';
+                    Editable = fromLocationEditable_G;
+                    Enabled = fromLocationEditable_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location.';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Location_LT: Record Location;
+                    begin
+                        Location_LT.Reset();
+                        Location_LT.FilterGroup(2);
+                        Location_LT.SetRange("BET FN Shop", true);
+                        Location_LT.SetRange("BET FN Active", true);
+                        Location_LT.FilterGroup(0);
+                        if Page.RunModal(0, Location_LT) = Action::LookupOK then
+                            FromLocation_GT := Location_LT;
+                    end;
+                }
+                field(FromLocation_GTName; FromLocation_GT.Name)
+                {
+                    Caption = 'From Location Name';
+                    Editable = IsEditable_G;
+                    Enabled = IsEditable_G;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Name.';
+                }
+                field(SourceDocumentNo_G2; SourceDocumentNo_G)
+                {
+                    Caption = 'Scan field Vendor Shipment No.';
+                    Importance = Promoted;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Scan field Vendor Shipment No..';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
+                        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+                    begin
+                        case SourceDocumentType_G of
+                            SourceDocumentType_G::"Pull Back Document":
+                                begin
+                                    PullBackScanRequest_LT.Reset();
+                                    PullBackScanRequest_LT.SetRange("From Location Code", FromLocation_GT.Code);
+                                    if Page.RunModal(0, PullBackScanRequest_LT) = Action::LookupOK then begin
+                                        SourceDocumentNo_G := PullBackScanRequest_LT."Document No.";
+                                        ValidateSourcDocumentNo();
+                                    end;
+                                end;
+
+                            SourceDocumentType_G::"Restacking Document":
+                                begin
+                                    RestackingScanRequest_LT.Reset();
+                                    RestackingScanRequest_LT.SetRange("From Location Code", FromLocation_GT.Code);
+                                    if Page.RunModal(0, RestackingScanRequest_LT) = Action::LookupOK then begin
+                                        SourceDocumentNo_G := RestackingScanRequest_LT."Sub Document No.";
+                                        ValidateSourcDocumentNo();
+                                    end;
+                                end;
+
+                        // SourceDocumentType_G::"Price Labeling":
+                        //     begin
+                        //         // nicht implementiert
+                        //     end;
+                        end;
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        ValidateSourcDocumentNo();
+                    end;
+                }
+            }
+            group(PullBackDocument)
+            {
+                Caption = 'Pull Back Document';
+                Visible = PullBackVis_G;
+                field(PullBackScanRequest_GTDocumentNo; PullBackScanRequest_GT."Document No.")
+                {
+                    Caption = 'Document No.';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Document No..';
+                }
+                field(PullBackScanRequest_GTFromLocationCode; PullBackScanRequest_GT."From Location Code")
+                {
+                    Caption = 'From Location Code';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Code.';
+                }
+                field(FromLocation_GTName2; FromLocation_GT.Name)
+                {
+                    Caption = 'From Location Name';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Name.';
+                }
+                field(PullBackScanRequest_GTToLocationCode; PullBackScanRequest_GT."To Location Code")
+                {
+                    Caption = 'To Location Code';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Location Code.';
+                }
+                field(ToLocation_GTName; ToLocation_GT.Name)
+                {
+                    Caption = 'To Location Name';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Location Name.';
+                }
+                field(PullBackScanRequest_GTRequestCreatedDate; PullBackScanRequest_GT."Request Created Date")
+                {
+                    Caption = 'Request Created Date';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Request Created Date.';
+                }
+            }
+            group(Restacking)
+            {
+                Caption = 'Restacking';
+                Visible = RestackVis_G;
+                field(RestackingScanRequest_GTDocumentNo; RestackingScanRequest_GT."Document No.")
+                {
+                    Caption = 'Document No.';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Document No..';
+                }
+                field(RestackingScanRequest_GTFromLocationCode; RestackingScanRequest_GT."From Location Code")
+                {
+                    Caption = 'From Location Code';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Code.';
+                }
+                field(FromLocationName; FromLocation_GT.Name)
+                {
+                    Caption = 'From Location Name';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Name.';
+                }
+                field(RestackingScanRequest_GTToLocationCode; RestackingScanRequest_GT."To Location Code")
+                {
+                    Caption = 'To Location Code';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Location Code.';
+                }
+                field(ToLocation_GTName2; ToLocation_GT.Name)
+                {
+                    Caption = 'To Location Name';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Location Name.';
+                }
+                field(RestackingScanRequest_GTRequestCreatedDate; RestackingScanRequest_GT."Request Created Date")
+                {
+                    Caption = 'Request Created Date';
+                    Editable = false;
+                    Enabled = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Request Created Date.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+        }
+        area(reporting)
+        {
+        }
+        area(processing)
+        {
+            group(Functions)
+            {
+                Caption = 'F&unctions';
+                Image = "Action";
+                action(StartTransferScan2)
+                {
+                    Caption = 'Start Transfer Scan';
+                    Ellipsis = true;
+                    Image = NewReceipt;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ApplicationArea = All;
+                    ToolTip = 'Start Transfer Scan.';
+
+                    trigger OnAction()
+                    begin
+                        StartTransferScan();
+                    end;
+                }
+                action(FinishDocument)
+                {
+                    Caption = 'Finish Document';
+                    Image = Calculate;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ApplicationArea = All;
+                    ToolTip = 'Finish Document.';
+
+                    trigger OnAction()
+                    begin
+                        FinishScan();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnInit()
+    begin
+        SetIsEditable();
+    end;
+
+    trigger OnOpenPage()
+    var
+        WMSManagement_LC: Codeunit "WMS Management";
+        NoUniqueBranchAssignment_Err: Label 'No unique branch assignment.';
+    begin
+        FromLocation_GT.Reset();
+        FromLocation_GT.SetFilter(Code, WMSManagement_LC.GetDefaultLocation());
+        if not (FromLocation_GT.FindFirst() and (FromLocation_GT.Next() = 0)) then
+            Error(NoUniqueBranchAssignment_Err);
+
+        SetIsEditable();
+    end;
+
+    var
+        FromLocation_GT: Record Location;
+        ToLocation_GT: Record Location;
+        PullBackScanRequest_GT: Record "BET FN Pull Back Scan Request";
+        RestackingScanRequest_GT: Record "BET FN Restacking Scan Request";
+        ActionType_G: Option ,"Create Transfer","Finish Document";
+        SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+        SourceDocumentNo_G: Code[35];
+        IsEditable_G: Boolean;
+        FromLocationEditable_G: Boolean;
+        PullBackVis_G: Boolean;
+        RestackVis_G: Boolean;
+
+    procedure SetActionType(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; ActionType_P: Option ,"Create Transfer","Finish Document")
+    begin
+        ActionType_G := ActionType_P;
+        SourceDocumentType_G := SourceDocumentType_P;
+
+        PullBackVis_G := SourceDocumentType_G = SourceDocumentType_G::"Pull Back Document";
+        RestackVis_G := SourceDocumentType_G = SourceDocumentType_G::"Restacking Document";
+    end;
+
+    procedure SetIsEditable()
+    begin
+        FromLocationEditable_G := FromLocation_GT.Code = '';
+    end;
+
+    procedure StartAction()
+    begin
+        case ActionType_G of
+            ActionType_G::"Create Transfer":
+                StartTransferScan();
+            ActionType_G::"Finish Document":
+                FinishScan();
+        end;
+    end;
+
+    procedure StartTransferScan()
+    var
+        TransferHeader_LT: Record "Transfer Header";
+        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+    begin
+        PullBackMgt_LC.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader_LT, true);
+        Commit();
+
+        if TransferHeader_LT."No." <> '' then
+            Page.Run(Page::"Transfer Order", TransferHeader_LT);         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+
+        CurrPage.Close();
+    end;
+
+    procedure FinishScan()
+    var
+        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+    begin
+        PullBackMgt_LC.FinishPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, true, true);
+        CurrPage.Close();
+    end;
+
+    procedure ValidateSourcDocumentNo()
+    var
+        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+    begin
+        SetIsEditable();
+
+        PullBackMgt_LC.FindSourcePullBackOrRestackingDocument(SourceDocumentType_G,
+                                                              SourceDocumentNo_G,
+                                                              FromLocation_GT.Code,
+                                                              ToLocation_GT.Code,
+                                                              PullBackScanRequest_GT,
+                                                              RestackingScanRequest_GT,
+                                                              true);
+
+        if not ToLocation_GT.Get(ToLocation_GT.Code) then
+            Clear(ToLocation_GT);
+
+        StartAction();
+    end;
+}
+

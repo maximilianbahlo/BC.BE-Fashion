@@ -1,0 +1,203 @@
+/// <summary>
+/// [restacking]
+/// </summary>
+page 5594123 "BET FN Restacking Inbound Sub"
+{
+    Caption = 'Restacking Inbound Quantity';
+    InsertAllowed = false;
+    PageType = ListPart;
+    SourceTable = "BET FN Restacking Inbound";
+    SourceTableView = sorting("From-Location Code", "Item No.", Colour, "To-Location Code");
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field(ItemNo; Rec."Item No.")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Item No..';
+                }
+                field(ItemNo2; Rec."Item No. 2")
+                {
+                    Editable = false;
+                    Visible = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Item No. 2.';
+                }
+                field(ItemDescription; Rec."Item Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Item Description.';
+                }
+                field(ItemCategory; Rec."Item Category")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Item Category.';
+                }
+                field(Colour; Rec.Colour)
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Colour Code.';
+                }
+                field(ColourDescription; Rec."Colour Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Colour Description.';
+                }
+                field(FromLocationCode; Rec."From-Location Code")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From Location Code.';
+                }
+                field(FromLocationName; Rec."From-Location Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From-Location Name.';
+                }
+                field(FromLocationAddress; Rec."From-Location Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From-Location Address.';
+                }
+                field(FromLocationCity; Rec."From-Location City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the From-Location City.';
+                }
+                field(ToLocationCode; Rec."To-Location Code")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Location Code.';
+                }
+                field(ToLocationName; Rec."To-Location Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To-Location Name.';
+                }
+                field(ToLocationAddress; Rec."To-Location Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To-Location Address.';
+                }
+                field(ToLocationCity; Rec."To-Location City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To-Location City.';
+                }
+                field(QuantityCalc; Rec."Quantity (calc.)")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Quantity (calc.).';
+                }
+                field(Quantity; Rec.Quantity)
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Quantity.';
+                }
+                field(ToIgnore; Rec."To Ignore")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the To Ignore.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+                }
+                field(SplitQtyForNoOfLocation; Rec."Split Qty. for No. of Location")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Split Qty. for No. of Location.';
+                }
+                field(Comment; Rec.Comment)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Comment.';
+                }
+                field(AddToLocationCode; Rec."Add. To-Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Additional To-Location Code.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(SplitQuantity)
+            {
+                Caption = 'Split Quantity';
+                Image = Splitlines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ApplicationArea = All;
+                ToolTip = 'Split Quantity.';
+
+                trigger OnAction()
+                var
+                    RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
+                begin
+                    RestackingMgt_LC.SplitInboundQty(Rec);
+                    CurrPage.Update();
+                end;
+            }
+            action(ChangeToLocation)
+            {
+                Caption = 'Change To-Location';
+                Image = UpdateShipment;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ApplicationArea = All;
+                ToolTip = 'Change To-Location.';
+
+                trigger OnAction()
+                var
+                    RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
+                begin
+                    RestackingMgt_LC.ChangeInboundLocation(Rec);
+                    CurrPage.Update();
+                end;
+            }
+        }
+    }
+
+    trigger OnModifyRecord(): Boolean
+    begin
+        Rec."Modified manually" := true;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        ShowDim();
+    end;
+
+    var
+        DimCaption_G: array[10] of Text[100];
+        DimCapDescr_G: array[10] of Text[100];
+
+    local procedure ShowDim()
+    var
+        FashionDefDim_LT: Record "BET FN Fashion Default Dim";
+    begin
+        FashionDefDim_LT.FashDimCaptions(DimCaption_G);
+        FashionDefDim_LT.FashDimCapDescr(DimCapDescr_G);
+    end;
+}
+

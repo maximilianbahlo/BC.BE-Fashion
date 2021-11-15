@@ -596,11 +596,16 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         }
         field(5232707; "BET FN Area Name"; Text[50])
         {
-
             CalcFormula = Lookup(Area.Text WHERE(Code = FIELD("BET FN Area")));
             Caption = 'Area Name';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(5594100; "BET FN Location Group Filter"; Code[10])
+        {
+            Caption = 'Location Group Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Location Group";
         }
     }
 

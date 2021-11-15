@@ -1,0 +1,890 @@
+/// <summary>
+/// [pullback]
+/// </summary>
+codeunit 5594100 "BET FN Pull Back Mgt."
+{
+    trigger OnRun()
+    begin
+    end;
+
+    procedure GetItems(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
+        Item_LT: Record Item;
+        ColourAssigned_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
+        PullBackGetItem_LR: Report "BET FN Pull Back Get Item";
+        Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
+        CanceledByUser_Err: Label 'Canceled by User!';
+        GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
+        InsertFilter_Err: Label 'Please insert a filter!';
+        GetItems_Lbl: Label 'Get Items...\';
+        Canceled_Err: Label 'Canceled.';
+    begin
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
+            Error(StatusNotOpenOrPrepared_Err);
+
+        PullBackItemColour_LT.CheckHeaderStatus(PullBackHeader_PT); // div. Prüfungen
+
+        if not Confirm(GetItemColoursForDoc_Qst, true) then
+            exit;
+
+        PullBackItemColour_LT.Reset();
+        PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackItemColour_LT.IsEmpty then begin
+            if not Confirm(DeleteExistingValues_Qst) then
+                Error(CanceledByUser_Err);
+            PullBackItemColour_LT.DeleteAll(true);
+            Commit();
+        end;
+
+        PullBackGetItem_LR.SetTableView(Item_LT);
+        PullBackGetItem_LR.RunModal();
+
+        if not PullBackGetItem_LR.GetItemFilter(Item_LT) then
+            Error(Canceled_Err);
+
+        if Item_LT.GetFilters = '' then
+            Error(InsertFilter_Err);
+
+        Dialog_LC.OpenDialog(Item_LT.Count, GetItems_Lbl);
+        if Item_LT.FindSet() then
+            repeat
+                Dialog_LC.UpdateDialog(0);
+                ColourAssigned_LT.Reset();
+                ColourAssigned_LT.SetRange("Item No.", Item_LT."No.");
+                if Item_LT.GetFilter("BET FN Colour Filter") <> '' then
+                    ColourAssigned_LT.SetFilter("Colour Code", Item_LT.GetFilter("BET FN Colour Filter"));
+                if ColourAssigned_LT.FindSet() then
+                    repeat
+                        ItemVariant_LT.Reset();
+                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                        ItemVariant_LT.SetRange("Item No.", ColourAssigned_LT."Item No.");
+                        ItemVariant_LT.SetRange("BET FN Colour", ColourAssigned_LT."Colour Code");
+                        if not ItemVariant_LT.IsEmpty then begin
+                            PullBackItemColour_LT.Init();
+                            PullBackItemColour_LT."Document No." := PullBackHeader_PT."No.";
+                            PullBackItemColour_LT.Validate("Item No."   , ColourAssigned_LT."Item No.");
+                            PullBackItemColour_LT.Validate("Colour Code", ColourAssigned_LT."Colour Code");
+                            PullBackItemColour_LT.Insert(true);
+                        end;
+                    until ColourAssigned_LT.Next() = 0;
+            until Item_LT.Next() = 0;
+
+        Dialog_LC.CloseDialog();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+        PullBackHeader_PT."Item Colour Filtertext" :=
+            CopyStr(Item_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Item Colour Filtertext"));
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure GetItemColours(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
+        PullBackGetItemColour_LR: Report "BET FN Pull Back Get Item Col.";
+        Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
+        CanceledByUser_Err: Label 'Canceled by User!';
+        GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
+        InsertFilter_Err: Label 'Please insert a filter!';
+        GetItemColours_Lbl: Label 'Get Item Colours';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+    begin
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
+            Error(StatusNotOpenOrPrepared_Err);
+
+        if not Confirm(GetItemColoursForDoc_Qst, true) then
+            exit;
+
+        Clear(PullBackGetItemColour_LR);
+        Clear(ColoursAssigned_LT);
+
+        PullBackGetItemColour_LR.SetTableView(ColoursAssigned_LT);
+        PullBackGetItemColour_LR.RunModal();
+        PullBackGetItemColour_LR.GetItemColourFilter(ColoursAssigned_LT);
+        if ColoursAssigned_LT.GetFilters = '' then
+            Error(InsertFilter_Err);
+
+        PullBackItemColour_LT.Reset();
+        PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackItemColour_LT.IsEmpty then begin
+            if not Confirm(DeleteExistingValues_Qst) then
+                Error(CanceledByUser_Err);
+            PullBackItemColour_LT.DeleteAll(true);
+        end;
+
+        ColoursAssigned_LT.Find('-');
+        Dialog_LC.OpenDialog(ColoursAssigned_LT.Count, GetItemColours_Lbl);
+        repeat
+            Dialog_LC.UpdateDialog(0);
+            ItemVariant_LT.Reset();
+            ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+            ItemVariant_LT.SetRange("Item No.", ColoursAssigned_LT."Item No.");
+            ItemVariant_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
+            if not ItemVariant_LT.IsEmpty then begin
+                PullBackItemColour_LT.Init();
+                PullBackItemColour_LT."Document No." := PullBackHeader_PT."No.";
+                PullBackItemColour_LT.Validate("Item No.", ColoursAssigned_LT."Item No.");
+                PullBackItemColour_LT.Validate("Colour Code", ColoursAssigned_LT."Colour Code");
+                PullBackItemColour_LT.Insert(true);
+            end;
+        until ColoursAssigned_LT.Next() = 0;
+        Dialog_LC.CloseDialog();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+        PullBackHeader_PT."Item Colour Filtertext" := CopyStr(ColoursAssigned_LT.GetFilters, 1,
+                                                                                                                    MaxStrLen(PullBackHeader_PT."Item Colour Filtertext"));
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure GetLocations(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        TempAllFilters_LT: Record Location temporary;
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        GetFilters_LR: Report "BET FN Pull Back Get Locations";
+        LocationGroupLocations_LQ: Query "BET FN Location Group Locas";
+        DeleteExistingValues_Qst: Label 'Locations are assigned. Would you like to delete the existing values?';
+        CanceledByUser_Err: Label 'Canceled from User!';
+        GetLocationsForDoc_Qst: Label 'Would you like to get locations for the document?';
+        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
+        GetLocations_Lbl: Label 'Get Locations...';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        Dialog_L: Dialog;
+        DoIt_L: Boolean;
+    begin
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
+            Error(StatusNotOpenOrPrepared_Err);
+
+        if not Confirm(GetLocationsForDoc_Qst, true) then
+            exit;
+
+        TempAllFilters_LT.SetRange("BET FN Active", true);
+        TempAllFilters_LT.SetRange("BET FN Shop", true);
+        TempAllFilters_LT.SetRange("BET FN Posting not allowed", false);
+        TempAllFilters_LT.SetRange("Use As In-Transit", false);
+        GetFilters_LR.SetTableView(TempAllFilters_LT);
+        GetFilters_LR.RunModal();
+        GetFilters_LR.GetLocationFilter(TempAllFilters_LT);
+        if TempAllFilters_LT.GetFilters = '' then
+            Error(InsertLocationFilter_Err);
+
+        PullBackFromLocation_LT.Reset();
+        PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackFromLocation_LT.IsEmpty then begin
+            if not Confirm(DeleteExistingValues_Qst) then
+                Error(CanceledByUser_Err);
+            PullBackFromLocation_LT.DeleteAll(true);
+        end;
+
+        if TempAllFilters_LT.GetFilter("BET FN Location Group Filter") <> '' then
+            LocationGroupLocations_LQ.SetFilter(LocationGroup_Filter, TempAllFilters_LT.GetFilter("BET FN Location Group Filter"));
+        if TempAllFilters_LT.GetFilter(Code) <> '' then
+            LocationGroupLocations_LQ.SetFilter(LocationCode_Filter, TempAllFilters_LT.GetFilter(Code));
+        if TempAllFilters_LT.GetFilter("Country/Region Code") <> '' then
+            LocationGroupLocations_LQ.SetFilter(Country_Filter, TempAllFilters_LT.GetFilter("Country/Region Code"));
+        if TempAllFilters_LT.GetFilter("BET FN Active") <> '' then
+            LocationGroupLocations_LQ.SetFilter(Active_Filter, TempAllFilters_LT.GetFilter("BET FN Active"));
+        if TempAllFilters_LT.GetFilter("BET FN Active") <> '' then
+            LocationGroupLocations_LQ.SetFilter(Active_Filter, TempAllFilters_LT.GetFilter("BET FN Active"));
+        if TempAllFilters_LT.GetFilter("BET FN Shop") <> '' then
+            LocationGroupLocations_LQ.SetFilter(Shop_Filter, TempAllFilters_LT.GetFilter("BET FN Shop"));
+        if TempAllFilters_LT.GetFilter("BET FN Location Price Group") <> '' then
+            LocationGroupLocations_LQ.SetFilter(LocationPriceGroup_Filter, TempAllFilters_LT.GetFilter("BET FN Location Price Group"));
+
+        Dialog_L.Open(GetLocations_Lbl);
+        LocationGroupLocations_LQ.Open();
+        while LocationGroupLocations_LQ.Read() do begin
+            DoIt_L := TempAllFilters_LT.GetFilter("BET FN Location Group Filter") = '';
+            if not DoIt_L then
+                DoIt_L := LocationGroupLocations_LQ.Group_Count > 0;
+            if DoIt_L then begin
+                Dialog_L.Update(1, '');
+                PullBackFromLocation_LT.Init();
+                PullBackFromLocation_LT."Document No." := PullBackHeader_PT."No.";
+                PullBackFromLocation_LT.Validate("From Location Code", LocationGroupLocations_LQ.Code);
+                PullBackFromLocation_LT.Insert(true);
+            end;
+        end;
+        Dialog_L.Close();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+        PullBackHeader_PT."Location Filtertext" :=
+            CopyStr(TempAllFilters_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
+        PullBackHeader_PT."Locationgroup Filter" := TempAllFilters_LT.GetFilter("BET FN Location Group Filter");
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure GetFromLocations(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        LocationGroup_LT: Record "BET FN Location Group";
+        Location_LT: Record Location;
+        PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
+        Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        DeleteExistingValues_Qst: Label 'Locations are assigned. Would you like to delete the existing values?';
+        CanceledByUser_Err: Label 'Canceled by User!';
+        GetLocationsForDoc_Qst: Label 'Would you like to get locations for the document?';
+        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
+        GetLocations_Lbl: Label 'Get Locations';
+        LocationGroupFilter_L: Text;
+        LocationFilter_L: Text[1024];
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+    begin
+        if not Confirm(GetLocationsForDoc_Qst, true) then
+            exit;
+
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared])
+        then
+            Error(StatusNotOpenOrPrepared_Err);
+
+        Clear(PullBackGetLocations_LR);
+        Clear(Location_LT);
+        Location_LT.SetRange("BET FN Active", true);
+        Location_LT.SetRange("BET FN Posting not allowed", false);
+        Location_LT.SetRange("BET FN Shop", true);
+
+        PullBackGetLocations_LR.SetTableView(Location_LT);
+        PullBackGetLocations_LR.RunModal();
+        PullBackGetLocations_LR.GetLocationFilter(Location_LT);
+        PullBackGetLocations_LR.GetLocationGroupFilter(LocationGroupFilter_L);
+
+        PullBackFromLocation_LT.Reset();
+        PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackFromLocation_LT.IsEmpty then begin
+            if not Confirm(DeleteExistingValues_Qst) then
+                Error(CanceledByUser_Err);
+            PullBackFromLocation_LT.DeleteAll(true);
+        end;
+
+        if (Location_LT.GetFilters = '') and (LocationGroupFilter_L = '') then
+            Error(InsertLocationFilter_Err);
+
+        if LocationGroupFilter_L <> '' then begin
+            LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroupFilter_L, '');
+            Location_LT.SetFilter(Code, LocationFilter_L);
+        end;
+
+        Location_LT.Find('-');
+        Dialog_LC.OpenDialog(Location_LT.Count, GetLocations_Lbl);
+        repeat
+            Dialog_LC.UpdateDialog(0);
+            PullBackFromLocation_LT.Init();
+            PullBackFromLocation_LT."Document No." := PullBackHeader_PT."No.";
+            PullBackFromLocation_LT.Validate("From Location Code", Location_LT.Code);
+            PullBackFromLocation_LT.Insert(true);
+        until Location_LT.Next() = 0;
+        Dialog_LC.CloseDialog();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+        PullBackHeader_PT."Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
+        PullBackHeader_PT."Locationgroup Filter" := LocationGroupFilter_L;
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure CalculateSKUperLocation(var PullBackHeader_PT: Record "BET FN Pull Back Header"; OnlyLinesWithInventory_P: Boolean)
+    var
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
+        ItemVariant_LT: Record "Item Variant";
+        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        Location_LT: Record Location;
+        Company_LT: Record Company;
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        CalcSKUPerLocation_Qst: Label 'Would you like to calculate the SKU per location?';
+        CalcSKUPerLocation_Lbl: Label 'Calculate SKU per Location';
+        StatusNotOPenOrPrepared_Err: Label 'Status not prepared or SKU per Location calculated!';
+        InvQty_L: Decimal;
+        NextLineNo_L: Integer;
+        OneFieldMustBeFilled_Err: Label 'One of the following fields can´t be empty: %1, %2', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 = PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
+        Further_L: Boolean;
+    begin
+        if not Confirm(CalcSKUPerLocation_Qst, true) then
+            exit;
+
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Prepared, PullBackHeader_PT.Status::"SKU per Location calculated"])
+        then
+            Error(StatusNotOPenOrPrepared_Err);
+
+        if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
+            Error(OneFieldMustBeFilled_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
+                                            PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
+
+        PullBackSKUperLocation_LT.Reset();
+        PullBackSKUperLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackSKUperLocation_LT.IsEmpty then
+            PullBackSKUperLocation_LT.DeleteAll(true);
+
+        NextLineNo_L := 0;
+
+        PullBackItemColour_LT.Reset();
+        PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        PullBackItemColour_LT.Find('-');
+        DialogMgt_LC.OpenDialog(PullBackItemColour_LT.Count, CalcSKUPerLocation_Lbl);
+        repeat
+            DialogMgt_LC.UpdateDialog(0);
+
+            PullBackFromLocation_LT.Reset();
+            PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+            PullBackFromLocation_LT.Find('-');
+            repeat
+                Clear(InvQty_L);
+                Clear(PullBackSKUperLocation_LT);
+
+
+                Location_LT.Get(PullBackFromLocation_LT."From Location Code");
+                if Location_LT."BET FN Attached to Company" <> '' then
+                    Company_LT.Get(Location_LT."BET FN Attached to Company")
+                else
+                    Company_LT.Get(CompanyName);
+                Company_LT.SetRecFilter();
+
+                // Eine Zeile für alle Größen.....
+                if PullBackHeader_PT."All Sizes" then begin
+                    InvQty_L := GetInventoryQtyForMoreCompanies(Company_LT,
+                                                                    PullBackFromLocation_LT."From Location Code",
+                                                                    PullBackItemColour_LT."Item No.",
+                                                                    '',    //Artikelvariante
+                                                                    '',    //ItemVariant_LT."Size Run",
+                                                                    '',    //ItemVariant_LT.Size,
+                                                                    PullBackItemColour_LT."Colour Code",
+                                                                    WorkDate());
+                    if OnlyLinesWithInventory_P then
+                        Further_L := InvQty_L > 0
+                    else
+                        Further_L := true;
+
+                    // Zeile anlegen.......
+                    if Further_L then begin
+                        NextLineNo_L := NextLineNo_L + 10000;
+
+                        PullBackSKUperLocation_LT.Init();
+                        PullBackSKUperLocation_LT."Document No." := PullBackHeader_PT."No.";
+                        PullBackSKUperLocation_LT."Line No." := NextLineNo_L;
+                        PullBackSKUperLocation_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
+                        PullBackSKUperLocation_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT,
+                                                                                                                                    PullBackFromLocation_LT."From Location Code"));
+                        PullBackSKUperLocation_LT.Validate("Item No.", PullBackItemColour_LT."Item No.");
+                        PullBackSKUperLocation_LT.Validate(Colour, PullBackItemColour_LT."Colour Code");
+
+                        PullBackSKUperLocation_LT."Inventory Quantity" := InvQty_L;
+                        PullBackSKUperLocation_LT.Insert();
+                    end;
+
+                end else begin
+                    // Eine Zeile für JEDE Größe......
+                    ItemVariant_LT.Reset();
+                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
+                    ItemVariant_LT.SetRange("Item No.", PullBackItemColour_LT."Item No.");
+                    ItemVariant_LT.SetRange("BET FN Colour", PullBackItemColour_LT."Colour Code");
+                    if ItemVariant_LT.Find('-') then
+                        repeat
+                            InvQty_L := GetInventoryQtyForMoreCompanies(Company_LT,
+                                                                        PullBackFromLocation_LT."From Location Code",
+                                                                        ItemVariant_LT."Item No.",
+                                                                        '',    //Artikelvariante
+                                                                        ItemVariant_LT."BET FN Size Run",
+                                                                        ItemVariant_LT."BET FN Size",
+                                                                        ItemVariant_LT."BET FN Colour",
+                                                                        WorkDate());
+
+                            if OnlyLinesWithInventory_P then
+                                Further_L := InvQty_L > 0
+                            else
+                                Further_L := true;
+
+                            if Further_L then begin
+                                NextLineNo_L := NextLineNo_L + 10000;
+
+                                PullBackSKUperLocation_LT.Init();
+                                PullBackSKUperLocation_LT."Document No." := PullBackHeader_PT."No.";
+                                PullBackSKUperLocation_LT."Line No." := NextLineNo_L;
+                                PullBackSKUperLocation_LT.Validate("Item No.", ItemVariant_LT."Item No.");
+                                PullBackSKUperLocation_LT.Validate("Variant Code", ItemVariant_LT.Code);
+                                PullBackSKUperLocation_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
+                                PullBackSKUperLocation_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT,
+                                                                                                                                            PullBackFromLocation_LT."From Location Code"));
+                                PullBackSKUperLocation_LT."Inventory Quantity" := InvQty_L;
+                                PullBackSKUperLocation_LT.Insert();
+                            end;
+                        until ItemVariant_LT.Next() = 0;
+                end;
+            until PullBackFromLocation_LT.Next() = 0;
+        until PullBackItemColour_LT.Next() = 0;
+        DialogMgt_LC.CloseDialog();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
+        PullBackHeader_PT."Update SKU per Location Date" := WorkDate();
+        PullBackHeader_PT."Update SKU per Location Time" := Time;
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure ReleaseForScan(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
+        CreteScanRequests_Lbl: Label 'Create Scan Requests';
+    begin
+        if not Confirm(ReleaseDocForScan_Qst, true) then
+            exit;
+
+        PullBackHeader_PT.TestField(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
+
+        PullBackScanRequest_LT.Reset();
+        PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        if not PullBackScanRequest_LT.IsEmpty then
+            PullBackScanRequest_LT.DeleteAll(true);
+
+
+        PullBackFromLocation_LT.Reset();
+        PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+        PullBackFromLocation_LT.Find('-');
+        DialogMgt_LC.OpenDialog(PullBackFromLocation_LT.Count, CreteScanRequests_Lbl);
+        repeat
+            DialogMgt_LC.UpdateDialog(0);
+
+            PullBackSKUperLocation_LT.Reset();
+            PullBackSKUperLocation_LT.SetRange("Document No.", PullBackFromLocation_LT."Document No.");
+            PullBackSKUperLocation_LT.SetRange("From Location Code", PullBackFromLocation_LT."From Location Code");
+            if not PullBackSKUperLocation_LT.IsEmpty then begin
+                Clear(PullBackScanRequest_LT);
+                PullBackScanRequest_LT.Init();
+                PullBackScanRequest_LT."Document No." := PullBackHeader_PT."No.";
+                PullBackScanRequest_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
+                PullBackScanRequest_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT, PullBackFromLocation_LT."From Location Code"));
+                PullBackScanRequest_LT.Insert(true);
+            end;
+        until PullBackFromLocation_LT.Next() = 0;
+        DialogMgt_LC.CloseDialog();
+
+        PullBackHeader_PT.Get(PullBackHeader_PT."No.");
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Scan);
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure FinishDocument(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        FinishDoc_Qst: Label 'Would you like to finish the document?';
+    begin
+        if not Confirm(FinishDoc_Qst, true) then
+            exit;
+
+        PullBackHeader_PT.TestField(Status, PullBackHeader_PT.Status::Scan);
+
+        PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Finished);
+        PullBackHeader_PT.Modify();
+    end;
+
+    procedure GetToLocation(PullBackHeader_PT: Record "BET FN Pull Back Header"; FromLocation_P: Code[10]): Code[10]
+    begin
+        PullBackHeader_PT.TestField("Pull Back to Location");
+        if PullBackHeader_PT."Pull Back to Location" <> '' then
+            exit(PullBackHeader_PT."Pull Back to Location");
+        // end else begin
+        //     //!!Location_LT.GET(FromLocation_P);
+        //     //!!Location_LT.TESTFIELD("Allocated Blocked Location");
+        //     //!!EXIT(Location_LT."Allocated Blocked Location");
+        // end;
+    end;
+
+    procedure ResetStatus(var PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
+        DeleteExistingValues_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
+        CanceledByUser_Err: Label 'Canceled by User!';
+        ResetStatus_Qst: Label 'Would you like to reset the status?';
+        ActionNotAllowed_Err: Label 'Action not allowed, documents printed!';
+    begin
+        if not Confirm(ResetStatus_Qst, true) then
+            exit;
+
+        case PullBackHeader_PT.Status of
+            PullBackHeader_PT.Status::Prepared: begin
+                PullBackItemColour_LT.Reset();
+                PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                PullBackItemColour_LT.DeleteAll(true);
+
+                PullBackFromLocation_LT.Reset();
+                PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                PullBackFromLocation_LT.DeleteAll(true);
+
+                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Open);
+                PullBackHeader_PT.Modify();
+            end;
+
+            PullBackHeader_PT.Status::"SKU per Location calculated": begin
+                PullBackSKUperLocation_LT.Reset();
+                PullBackSKUperLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                PullBackSKUperLocation_LT.DeleteAll();
+
+                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+                PullBackHeader_PT.Modify();
+            end;
+
+            PullBackHeader_PT.Status::Scan: begin
+                if not Confirm(DeleteExistingValues_Qst) then
+                    Error(CanceledByUser_Err);
+
+
+                PullBackScanRequest_LT.Reset();
+                PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                PullBackScanRequest_LT.SetRange("Requestlist Printed", true);
+                if not PullBackScanRequest_LT.IsEmpty then
+                    Error(ActionNotAllowed_Err);
+
+                PullBackScanRequest_LT.SetRange("Requestlist Printed");
+                PullBackScanRequest_LT.DeleteAll(true);
+
+                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
+                PullBackHeader_PT.Modify();
+            end;
+
+            PullBackHeader_PT.Status::Finished: begin
+                PullBackScanRequest_LT.Reset();
+                PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                PullBackScanRequest_LT.ModifyAll("Document Finished", false);
+
+                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Scan);
+                PullBackHeader_PT.Modify();
+            end;
+        end;
+    end;
+
+    procedure StatistikCalcInvQty(var PullBackScanRequest_PT: Record "BET FN Pull Back Scan Request")
+    var
+        PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        Location_LT: Record Location;
+        Company_LT: Record Company;
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        DecimalBuffer_L: Decimal;
+        CalcInventory_Lbl: Label 'Calculate Inventory';
+    begin
+        PullBackScanRequest_PT.Reset();
+        if PullBackScanRequest_PT.Find('-') then begin
+            DialogMgt_LC.OpenDialog(PullBackScanRequest_PT.Count, CalcInventory_Lbl);
+            repeat
+                DialogMgt_LC.UpdateDialog(1);
+                PullBackSKUPerLocation_LT.Reset();
+                PullBackSKUPerLocation_LT.SetCurrentKey("Document No.", "From Location Code");
+                PullBackSKUPerLocation_LT.SetRange("Document No.", PullBackScanRequest_PT."Document No.");
+                PullBackSKUPerLocation_LT.SetRange("From Location Code", PullBackScanRequest_PT."From Location Code");
+                if PullBackSKUPerLocation_LT.Find('-') then
+                    repeat
+
+                        Location_LT.Get(PullBackSKUPerLocation_LT."From Location Code");
+                        Company_LT.Get(Location_LT."BET FN Attached To Company");
+
+                        DecimalBuffer_L := GetInventoryQtyForMoreCompanies(Company_LT,
+                                                                           PullBackSKUPerLocation_LT."From Location Code",
+                                                                           PullBackSKUPerLocation_LT."Item No.",
+                                                                           '',   //Variant Code
+                                                                           PullBackSKUPerLocation_LT."Size Run",
+                                                                           PullBackSKUPerLocation_LT.Size,
+                                                                           PullBackSKUPerLocation_LT.Colour,
+                                                                           WorkDate());
+                        PullBackScanRequest_PT."Inventory Quantity" := PullBackScanRequest_PT."Inventory Quantity" + DecimalBuffer_L;
+                    until PullBackSKUPerLocation_LT.Next() = 0;
+                PullBackScanRequest_PT.Modify();
+            until PullBackScanRequest_PT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    procedure CalcFinishedPercent(PullBackHeader_PT: Record "BET FN Pull Back Header"): Decimal
+    begin
+        PullBackHeader_PT.CalcFields("No. of From Locations", "No. of Loc. Scan finished");
+
+        if PullBackHeader_PT."No. of From Locations" > 0 then
+            exit(PullBackHeader_PT."No. of Loc. Scan finished" / PullBackHeader_PT."No. of From Locations" * 10000);
+    end;
+
+    procedure GetInventoryQtyForMoreCompanies(var Company_PT: Record Company; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; ColourCode_P: Code[10]; Date_P: Date): Decimal
+    var
+        Value_L: Decimal;
+    begin
+        Value_L := 0;
+        if Company_PT.FindSet() then
+            repeat
+                Value_L += GetInventoryQty(Company_PT.Name,
+                                           LocationFilter_P,
+                                           ItemNo_P,
+                                           VariantCode_P,
+                                           SizeRun_P,
+                                           Size_P,
+                                           ColourCode_P,
+                                           Date_P);
+            until Company_PT.Next() = 0;
+
+        exit(Value_L);
+    end;
+
+    procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[10]; Date_P: Date) Quantity_RP: Decimal
+    var
+        InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
+    begin
+        InventoryPerLocation_LQ.SetFilter(Location_Code_QF, LocationFilter_P);
+        InventoryPerLocation_LQ.SetRange(Item_No_QF, ItemNo_P);
+        if Date_P <> 0D then
+            InventoryPerLocation_LQ.SetFilter(Date_Filter, '..%1', Date_P);
+        if VariantCode_P <> '' then
+            InventoryPerLocation_LQ.SetRange(Variant_Code_QF, VariantCode_P)
+        else begin
+            InventoryPerLocation_LQ.SetFilter(Size_Run_QF, SizeRun_P);
+            InventoryPerLocation_LQ.SetFilter(Size_QF, Size_P);
+            InventoryPerLocation_LQ.SetFilter(Colour_QF, Colour_P);
+        end;
+
+        InventoryPerLocation_LQ.Open();
+        while InventoryPerLocation_LQ.Read() do
+            Quantity_RP += InventoryPerLocation_LQ.InventoryQty_Sum;
+
+        InventoryPerLocation_LQ.Close();
+    end;
+
+    procedure FindSourcePullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; var ToLocationCode_P: Code[10]; var PullBackScanRequest_PT: Record "BET FN Pull Back Scan Request"; var RestackingScanRequest_PT: Record "BET FN Restacking Scan Request"; ShowError_P: Boolean)
+    var
+        DocNoNotFound_Err: Label 'Document No. not found.';
+    begin
+        Clear(PullBackScanRequest_PT);
+
+        case SourceDocumentType_P of
+            SourceDocumentType_P::"Pull Back Document":
+                if PullBackScanRequest_PT.Get(SourceDocumentNo_P, FromLocationCode_P) then
+                    ToLocationCode_P := PullBackScanRequest_PT."To Location Code"
+                else
+                    Clear(PullBackScanRequest_PT);
+            SourceDocumentType_P::"Restacking Document":
+                begin
+                    RestackingScanRequest_PT.Reset();
+                    RestackingScanRequest_PT.SetCurrentKey("Sub Document No.");
+                    RestackingScanRequest_PT.SetRange("Sub Document No.", SourceDocumentNo_P);
+                    RestackingScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
+                    if not RestackingScanRequest_PT.FindFirst() then
+                        Clear(RestackingScanRequest_PT);
+
+                    ToLocationCode_P := RestackingScanRequest_PT."To Location Code"
+                end;
+            // SourceDocumentType_P::"Price Labeling":
+            //     begin
+            //         //nicht implementiert
+            //     end;
+        end;
+
+        // Prüfen ob es auch tatsächlich schon einen Beleg gibt........
+        if ShowError_P then
+            if (PullBackScanRequest_PT."Document No." = '') and (RestackingScanRequest_PT."Document No." = '') then
+                Error(DocNoNotFound_Err);
+    end;
+
+    procedure CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var TargetTransferHeader_PT: Record "Transfer Header"; AskQuestion_P: Boolean)
+    var
+        TransferHeader_LT: Record "Transfer Header";
+        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
+        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        PullBackHeader_LT: Record "BET FN Pull Back Header";
+        DocTypeNotDefined_Err: Label 'Document Type not defined.';
+        OpenNewTransferDoc_Qst: Label 'There exists a Transfer Order / Posted Transfer Order. Open a new Transfer Document. Continue?';
+        StartTransferForDoc_Qst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
+        SourceType_L: Integer;
+    begin
+        if AskQuestion_P then
+            if not Confirm(StrSubstNo(StartTransferForDoc_Qst, SourceDocumentNo_P), true) then
+                exit;
+
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, PullBackScanRequest_LT, RestackingScanRequest_LT, true);
+
+        // Prüfen ob es auch tatsächlich noch keinen Beleg gibt........
+        if CheckIfDocumentIsExisting(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
+            if not Confirm(OpenNewTransferDoc_Qst, false) then
+                exit;
+
+        case SourceDocumentType_P of
+            SourceDocumentType_P::"Pull Back Document":
+                begin
+                    SourceType_L := Database::"BET FN Pull Back Scan Request";
+                    FromLocationCode_P := PullBackScanRequest_LT."From Location Code";
+                    ToLocationCode_P := PullBackScanRequest_LT."To Location Code";
+                end;
+
+            SourceDocumentType_P::"Restacking Document":
+                begin
+                    SourceType_L := Database::"BET FN Restacking Scan Request";
+                    FromLocationCode_P := RestackingScanRequest_LT."From Location Code";
+                    ToLocationCode_P := RestackingScanRequest_LT."To Location Code";
+                end;
+            else
+                SourceType_L := 0;
+        end;
+
+        // Umlagerungskopf anlegen......................
+        TransferHeader_LT.Reset();
+        TransferHeader_LT.Init();
+        TransferHeader_LT."No." := '';
+        TransferHeader_LT.Insert(true);
+        TransferHeader_LT.Validate("Transfer-from Code", FromLocationCode_P);
+        TransferHeader_LT.Validate("Transfer-to Code", ToLocationCode_P);
+        TransferHeader_LT."BET FN Source Type" := SourceType_L;
+        TransferHeader_LT."BET FN Source Subtype" := 0;
+        TransferHeader_LT."BET FN Source No" := SourceDocumentNo_P;
+        TransferHeader_LT.Modify();
+
+        // Kennzeichen "Scannen" begonnen auf den Beleg / Belegzeile setzen.................
+        case SourceDocumentType_P of
+            SourceDocumentType_P::"Pull Back Document":
+                begin
+                    PullBackScanRequest_LT.Validate("Scan Started", true);
+                    PullBackScanRequest_LT.Modify();
+
+                    PullBackHeader_LT.Get(PullBackScanRequest_LT."Document No.");
+                    TransferHeader_LT.Validate("BET FN Return Reason Code", PullBackHeader_LT."Return Reason Code");
+                    TransferHeader_LT.Modify();
+                end;
+
+            SourceDocumentType_P::"Restacking Document":
+                begin
+                    RestackingScanRequest_LT.Validate("Scan started", true);
+                    RestackingScanRequest_LT.Modify();
+                end;
+            else
+                Error(DocTypeNotDefined_Err);
+        end;
+
+        TargetTransferHeader_PT := TransferHeader_LT;
+    end;
+
+    procedure CheckIfDocumentIsExisting(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]): Boolean
+    var
+        TransferHeader_LT: Record "Transfer Header";
+        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
+        SourceType_L: Integer;
+    begin
+        case SourceDocumentType_P of
+            SourceDocumentType_P::"Pull Back Document" : SourceType_L := Database::"BET FN Pull Back Scan Request";
+            SourceDocumentType_P::"Restacking Document": SourceType_L := Database::"BET FN Restacking Scan Request";
+            //!!SourceDocumentType_P::"Price Labeling"      : //nicht implementiert
+        else
+            SourceType_L := 0;
+        end;
+
+        // Prüfen ob es einen UA Beleg gibt.............
+        TransferHeader_LT.Reset();
+        //!!TransferHeader_LT.SETCURRENTKEY("Source Document No.","Source Type","Transfer-from Code","Transfer-to Code");
+        TransferHeader_LT.SetRange("BET FN Source Type", SourceType_L);
+        TransferHeader_LT.SetRange("BET FN Source Subtype", 0);
+        TransferHeader_LT.SetRange("BET FN Source No", SourceDocumentNo_P);
+        TransferHeader_LT.SetRange("Transfer-from Code", FromLocationCode_P);
+        TransferHeader_LT.SetRange("Transfer-to Code", ToLocationCode_P);
+        if not TransferHeader_LT.IsEmpty then
+            exit(true);
+
+        // Prüfen ob es einen geb. UAA Beleg gibt.............
+        TransferShipmentHeader_LT.Reset();
+        //!!TransferShipmentHeader_LT.SETCURRENTKEY("Source Document No.","Source Type","Transfer-from Code","Transfer-to Code");
+        TransferShipmentHeader_LT.SetRange("BET FN Source Type", SourceType_L);
+        TransferShipmentHeader_LT.SetRange("BET FN Source Subtype", 0);
+        TransferShipmentHeader_LT.SetRange("BET FN Source No", SourceDocumentNo_P);
+        TransferShipmentHeader_LT.SetRange("Transfer-from Code", FromLocationCode_P);
+        TransferShipmentHeader_LT.SetRange("Transfer-to Code", ToLocationCode_P);
+        if not TransferShipmentHeader_LT.IsEmpty then
+            exit(true);
+
+        exit(false);
+    end;
+
+    procedure FinishPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; AskQuestion_P: Boolean; ShowMessage_P: Boolean)
+    var
+        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
+        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        DocTypeNotDefined_Err: Label 'Document Type not defined.';
+        FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
+        CloseScanRequests_Qst: Label 'There is no Transfer Order / Posted Transfer Order. Close the Scan request. Continue?';
+        ScanRequestCompleted_Lbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
+    begin
+        if AskQuestion_P then
+            if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo_P), true) then
+                exit;
+
+        //Beleg holen..............
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, PullBackScanRequest_LT, RestackingScanRequest_LT, true);
+
+        // Prüfen ob es auch tatsächlich schon einen Beleg gibt........
+        if SourceDocumentType_P <> SourceDocumentType_P::"Price Labeling" then
+            if not CheckIfDocumentIsExisting(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
+                if not Confirm(CloseScanRequests_Qst, false) then
+                    exit;
+
+        // Kennzeichen auf Beleg / Belegzeile setzen.......
+        case SourceDocumentType_P of
+            SourceDocumentType_P::"Pull Back Document":
+                begin
+                    if not PullBackScanRequest_LT."Scan Started" then
+                        PullBackScanRequest_LT.Validate("Scan Started", true);
+
+                    PullBackScanRequest_LT.Validate("Scan Finished", true);
+                    PullBackScanRequest_LT.Modify();
+                end;
+
+            SourceDocumentType_P::"Restacking Document":
+                begin
+                    if not RestackingScanRequest_LT."Scan started" then
+                        RestackingScanRequest_LT.Validate("Scan started", true);
+
+                    RestackingScanRequest_LT.Validate("Scan finished", true);
+                    RestackingScanRequest_LT.Modify();
+                end;
+            // SourceDocumentType_P::"Price Labeling":
+            //     begin
+            //         // nicht implementiert
+            //     end;
+        else
+            Error(DocTypeNotDefined_Err);
+        end;
+
+        if ShowMessage_P then
+            Message(ScanRequestCompleted_Lbl, SourceDocumentNo_P);
+    end;
+
+    procedure CheckPullBackTransferScan(var TransferHeader_PT: Record "Transfer Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; IsCancel_P: Boolean)
+    var
+        BETFNPullBackHeader_LT: Record "BET FN Pull Back Header";
+        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        ItemVariant_LT: Record "Item Variant";
+        ItemNotRequestedForPullBack_Err: Label 'Item %1 colour %2 is not requested for pull back.', Comment = '%1 = ItemVariant_LT."Item No."; %2 = ItemVariant_LT."BET FN Colour"';
+    begin
+        if (TransferHeader_PT."BET FN Source Type" <> Database::"BET FN Pull Back Scan Request")
+            or IsCancel_P
+        then
+            exit;
+
+        BETFNPullBackHeader_LT.LockTable();
+        BETFNPullBackHeader_LT.Get(TransferHeader_PT."BET FN Source No");
+        if not BETFNPullBackHeader_LT."Scan allow only this Items" then
+            exit;
+
+        ItemVariant_LT.Get(ItemNo_P, VariantCode_P);
+
+        PullBackSKUperLocation_LT.Reset();
+        PullBackSKUperLocation_LT.SetRange("Document No.", BETFNPullBackHeader_LT."No.");
+        PullBackSKUperLocation_LT.SetRange("From Location Code", TransferHeader_PT."Transfer-from Code");
+        PullBackSKUperLocation_LT.SetRange("Item No.", ItemNo_P);
+        PullBackSKUperLocation_LT.SetRange(Colour, ItemVariant_LT."BET FN Colour");
+        if PullBackSKUperLocation_LT.IsEmpty then
+            Error(ItemNotRequestedForPullBack_Err, ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour");
+    end;
+}
+

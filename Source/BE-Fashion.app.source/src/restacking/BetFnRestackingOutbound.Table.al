@@ -1,0 +1,374 @@
+/// <summary>
+/// [restacking]
+/// </summary>
+table 5594114 "BET FN Restacking Outbound"
+{
+    Caption = 'Restacking outbound Quantity';
+    DrillDownPageId = "BET FN Restacking Outbound";
+    LookupPageId = "BET FN Restacking Outbound";
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            Editable = false;
+            NotBlank = true;
+            TableRelation = "BET FN Restacking Header";
+            ValidateTableRelation = false;
+        }
+        field(2; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+            Editable = false;
+            NotBlank = true;
+        }
+        field(10; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            Editable = false;
+            TableRelation = Item;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+            begin
+                if "Item No." <> '' then begin
+                    Item_LT.Get("Item No.");
+                    "Item No. 2" := Item_LT."No. 2";
+                    "Vendor No." := Item_LT."Vendor No.";
+                end else begin
+                    "Item No. 2" := '';
+                    "Vendor No." := '';
+                end;
+            end;
+        }
+        field(12; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            Editable = false;
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+        }
+        field(14; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            Editable = false;
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+        }
+        field(15; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            Editable = false;
+
+            trigger OnLookup()
+            var
+                Item_LT: Record Item;
+            begin
+                if "Item No." <> '' then
+                    Item_LT.Get("Item No.");
+
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                    Validate("Item No. 2", Item_LT."No. 2");
+            end;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                NoNotUnique_Err: Label 'No. 2 is not unique!';
+            begin
+                if "Item No. 2" <> '' then begin
+                    Item_LT.Reset();
+                    Item_LT.SetCurrentKey("No. 2");
+                    Item_LT.SetRange("No. 2", "Item No. 2");
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        Validate("Item No.", Item_LT."No.")
+                    else
+                        Error(NoNotUnique_Err);
+                end;
+            end;
+        }
+        field(16; "From-Location Code"; Code[10])
+        {
+            Caption = 'From-Location Code';
+            Editable = false;
+            TableRelation = Location;
+        }
+        field(20; "Outbound Qty. (calc.)"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Qty. to distribute (calc.)';
+            DecimalPlaces = 0:2;
+        }
+        field(50; "Colour Description"; Text[100])
+        {
+            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
+            Caption = 'Colour Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(51; "Item Description"; Text[100])
+        {
+            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            Caption = 'Item Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(52; "From-Location Name"; Text[100])
+        {
+            CalcFormula = lookup (Location.Name where(Code = field("From-Location Code")));
+            Caption = 'From-Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(53; "From-Location Address"; Text[100])
+        {
+            CalcFormula = lookup (Location.Address where(Code = field("From-Location Code")));
+            Caption = 'From-Location Address';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(54; "From-Location City"; Text[100])
+        {
+            CalcFormula = lookup (Location.City where(Code = field("From-Location Code")));
+            Caption = 'From-Location City';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(100; Inventory; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Inventory';
+            DecimalPlaces = 0:2;
+            Editable = false;
+        }
+        field(102; "Sales Rate Colour From-Loc."; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Sales Rate Colour From-Loc.';
+            DecimalPlaces = 2:2;
+            Editable = false;
+        }
+        field(103; "First Receipt Date"; Date)
+        {
+            Caption = 'First Receipt Date';
+            Editable = false;
+        }
+        field(104; "Qty. Central Whse."; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Qty. Central Whse.';
+            DecimalPlaces = 0:5;
+            Editable = false;
+        }
+        field(105; "No. of Weeks First Reeipt"; Integer)
+        {
+            BlankZero = true;
+            Caption = 'No. of Weeks First Reeipt';
+            Editable = false;
+        }
+        field(108; "Qty. in Transfer"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Qty. in Transfer (out)';
+            DecimalPlaces = 0:2;
+            Editable = false;
+        }
+        field(109; "Modified manually"; Boolean)
+        {
+            Caption = 'Modified manually';
+            Editable = false;
+        }
+        field(110; "To Ignore"; Boolean)
+        {
+            Caption = 'To Ignore';
+        }
+        field(201; "Gross Sales Price"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Gross Sales Price';
+            DecimalPlaces = 2:2;
+        }
+        field(202; "Direct Unit Cost"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Direct Unit Cost';
+            DecimalPlaces = 2:2;
+        }
+        field(203; "Sales Margin"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Sales Margin';
+            DecimalPlaces = 2:2;
+        }
+        field(209; "Cust. Price Group"; Code[10])
+        {
+            Caption = 'Customer Price Group';
+            TableRelation = "Customer Price Group".Code;
+        }
+        field(300; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+            ValidateTableRelation = true;
+        }
+        field(301; "From-Company"; Text[30])
+        {
+            Caption = 'From-Company';
+            TableRelation = Company.Name;
+        }
+        field(302; "Outbound Qty."; Decimal)
+        {
+            BlankZero = true;
+            CalcFormula = sum ("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
+                                                                          "From-Location Code" = field("From-Location Code"),
+                                                                          "To Ignore" = const(false),
+                                                                          "Item No." = field("Item No."),
+                                                                          Colour = field(Colour)));
+            Caption = 'Outbound Qty.';
+            DecimalPlaces = 0:2;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(304; "Sorting of Sequence"; Integer)
+        {
+            BlankZero = true;
+            Caption = 'Sorting of Sequence';
+        }
+        field(305; "Qty. to distribute"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Qty. to distribute';
+            DecimalPlaces = 0:2;
+            MinValue = 0;
+
+            trigger OnValidate()
+            begin
+                if "Qty. to distribute" > "Outbound Qty. (calc.)" then
+                    Error(MustNotBeGreater_Err, FieldCaption("Qty. to distribute"), "Outbound Qty. (calc.)");
+                "To distribute" := "Qty. to distribute" > 0;
+            end;
+        }
+        field(306; "To distribute"; Boolean)
+        {
+            Caption = 'To distribute';
+
+            trigger OnValidate()
+            var
+                FromLocation_LT: Record "BET FN Restacking From-Loc.";
+                RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
+            begin
+                if "To distribute" <> xRec."To distribute" then
+                    if "To distribute" then begin
+                        TestField("Document No.");
+                        TestField("From-Location Code");
+                        FromLocation_LT.Get("Document No.", "From-Location Code");
+                        "Qty. to distribute" := RestackingMgt_LC.GetOutboundQty(FromLocation_LT, Rec);
+                    end else
+                        "Qty. to distribute" := 0;
+            end;
+        }
+        field(307; "First To-Location"; Code[10])
+        {
+            CalcFormula = lookup ("BET FN Restacking Inbound"."To-Location Code" where("Document No." = field("Document No."),
+                                                                                       "From-Location Code" = field("From-Location Code"),
+                                                                                       "Item No." = field("Item No."),
+                                                                                       Colour = field(Colour)));
+            Caption = 'First To-Location';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(308; "No. of To-Locations"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = count ("BET FN Restacking Inbound" where("Document No." = field("Document No."),
+                                                                   "From-Location Code" = field("From-Location Code"),
+                                                                   Colour = field(Colour),
+                                                                   "Item No." = field("Item No.")));
+            Caption = 'No. of To-Locations';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(309; "Sales Margin %"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Sales Margin Percentage';
+            DecimalPlaces = 2:2;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "Line No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Sorting of Sequence")
+        {
+        }
+        key(Key3; Inventory)
+        {
+        }
+        key(Key4; "From-Location Code")
+        {
+            SumIndexFields = "Qty. to distribute", "Outbound Qty. (calc.)", Inventory;
+        }
+        key(Key5; "Document No.", "Sales Rate Colour From-Loc.")
+        {
+            MaintainSIFTIndex = false;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    begin
+        TestField("Document No.");
+        TestField("Line No.");
+    end;
+
+    var
+        MustNotBeGreater_Err: Label '%1 must not be greater than %2.', Comment = '%1 = Rec.FieldCaption("Qty. to distribute"), %2 = Rec."Outbound Qty. (calc.)"';
+
+    procedure ShowSizeRunCard()
+    var
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
+    begin
+        SizeRunsTotal_LT.Get("Size Run");
+        SizeRunsTotal_LT.SetRecFilter();
+        Page.Run(Page::"BET FN Size Run Card", SizeRunsTotal_LT);
+    end;
+
+    procedure CheckMaxDistrQty(DistrQty_P: Decimal; xDistrQty_P: Decimal)
+    var
+        FromLocation_LT: Record "BET FN Restacking From-Loc.";
+        DistrQty_L: Decimal;
+        QtyMustNotBeGreater_Err: Label 'The qty. must not be greater than %1.\Max. qty. for loacation %4 is %2.\%3 are already distributed.', Comment = '%1 = MaxForThisLine_L; %2 = FromLocation_LT."Max. outbound Qty."; %3 = FromLocation_LT."Outbound Qty."; %4 = "From-Location Code"';
+        Difference_L: Decimal;
+        MaxForThisLine_L: Decimal;
+    begin
+        if DistrQty_P = 0 then
+            exit;
+        if DistrQty_P = xDistrQty_P then
+            exit;
+        TestField("Document No.");
+        TestField("From-Location Code");
+        FromLocation_LT.Get("Document No.", "From-Location Code");
+        if FromLocation_LT."Max. outbound Qty." > 0 then begin
+            FromLocation_LT.CalcFields("Outbound Qty.");
+            DistrQty_L := DistrQty_P;
+            Difference_L := DistrQty_P - xDistrQty_P;
+            if (FromLocation_LT."Outbound Qty." + Difference_L) > FromLocation_LT."Max. outbound Qty." then
+                DistrQty_L := FromLocation_LT."Max. outbound Qty." - FromLocation_LT."Outbound Qty." - xDistrQty_P;
+            if DistrQty_L < DistrQty_P then begin
+                MaxForThisLine_L := FromLocation_LT."Max. outbound Qty." - FromLocation_LT."Outbound Qty." + xDistrQty_P;
+                if MaxForThisLine_L < 0 then
+                    MaxForThisLine_L := 0;
+                Error(QtyMustNotBeGreater_Err, MaxForThisLine_L, FromLocation_LT."Max. outbound Qty.", FromLocation_LT."Outbound Qty.", "From-Location Code");
+            end;
+        end;
+    end;
+}
+

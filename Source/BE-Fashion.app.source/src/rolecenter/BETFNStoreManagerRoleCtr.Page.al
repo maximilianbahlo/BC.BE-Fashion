@@ -20,6 +20,10 @@ page 5232600 "BET FN Store Manager Role Ctr"
             {
                 ApplicationArea = All;
             }
+            part("BET FN Store Act. Requests"; "BET FN Store Act. Requests")
+            {
+                ApplicationArea = All;
+            }
             part("My Vendors"; "My Vendors")
             {
                 ApplicationArea = All;
@@ -184,6 +188,20 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'Price Management Locations';
                 RunObject = Page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
+            }
+            action(RestackingRequests)
+            {
+                ApplicationArea = All;
+                Caption = 'Restacking Requests';
+                RunObject = Page "BET FN Restacking Scan Reqs.";
+                ToolTip = 'Restacking Requests.';
+            }
+            action(PullBackRequests)
+            {
+                ApplicationArea = All;
+                Caption = 'Pull Back Requests';
+                RunObject = Page "BET FN Pull Back Scan Req.s";
+                ToolTip = 'Pull Back Requests.';
             }
             action("Label Print Jobs")
             {

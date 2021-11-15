@@ -161,6 +161,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     var
         TransferLine_LT: Record "Transfer Line";
         IdentCard_LT: Record "BET FN Identification Card";
+        BETFNPullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
@@ -177,6 +178,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             Error(NoMasterDataFoundErr, Barcode_P);
         //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
+
+        BETFNPullBackMgt_LC.CheckPullBackTransferScan(TransferHeader_PT, ItemNo_L, VariantCode_L, IsCancel_P); // beterna MM FD 29.10.2021
 
         TransferLine_LT.Reset();
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");

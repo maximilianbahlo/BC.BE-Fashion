@@ -1,0 +1,464 @@
+/// <summary>
+/// [pullback]
+/// </summary>
+report 5594102 "BET FN Pull Back Scan Request"
+{
+    Caption = 'Pull Back Scan Request';
+    DefaultLayout = RDLC;
+    PreviewMode = PrintLayout;
+    RDLCLayout = 'layout/BETFNPullBackScanRequest.rdlc';
+
+    dataset
+    {
+        dataitem("Pull Back Scan Request"; "BET FN Pull Back Scan Request")
+        {
+            RequestFilterFields = "Document No.", "From Location Code";
+            dataitem(CopyLoop; "Integer")
+            {
+                DataItemTableView = sorting(Number);
+                column(Head_CompanyToUse; CompanyToUse_G)
+                {
+                }
+                column(Head_WorkDate; Format(WorkDate()))
+                {
+                }
+                column(Head_PrintTime; Format(Time))
+                {
+                }
+                column(Head_UserID; UserId)
+                {
+                }
+                column(Head_CopyText; CopyText_G)
+                {
+                }
+                column(Head_BarcodePullBackNo; BarcodePullBackNo_G)
+                {
+                }
+                column(Head_PullBackNo; "Pull Back Scan Request"."Document No.")
+                {
+                }
+                column(Head_ReturnReasonCode; PullBackHeader_GT."Return Reason Code")
+                {
+                }
+                column(Head_ReturnReasonDescr; PullBackHeader_GT."Return Reason Description")
+                {
+                }
+                column(Head_DocumentNo; TempPullBackSKUperLocation_GTT."Document No.")
+                {
+                }
+                column(Head_CopyNo; Number)
+                {
+                }
+                column(Head_StartDate; Format(PullBackHeader_GT.Startdate))
+                {
+                }
+                column(Head_EndDate; Format(PullBackHeader_GT.Enddate))
+                {
+                }
+                column(Head_FromLocationCode; TempPullBackSKUperLocation_GTT."From Location Code" + ' ' + TempPullBackSKUperLocation_GTT."From Location Name")
+                {
+                }
+                column(Head_ToLocationCode; TempPullBackSKUperLocation_GTT."To Location Code" + ' ' + TempPullBackSKUperLocation_GTT."To Location Name")
+                {
+                }
+                column(Head_DocDescription; PullBackHeader_GT.Description)
+                {
+                }
+                column(Head_TextAllSizes; TextAllSizes_G)
+                {
+                }
+                column(Head_SKUCalcAtDate; SKUCalcAtDate_G)
+                {
+                }
+                column(Report_Caption; PullBackDoc_Lbl)
+                {
+                }
+                column(ItemCat_Caption; ItemCategory_Lbl)
+                {
+                }
+                column(ItemNo_Caption; ItemNo2_Lbl)
+                {
+                }
+                column(Colour_Caption; Colour_Lbl)
+                {
+                }
+                column(Descr_Caption; Description_Lbl)
+                {
+                }
+                column(CalcQty_Caption; CalcQty_Lbl)
+                {
+                }
+                column(Comment_Caption; Comment_Lbl)
+                {
+                }
+                column(FinishedBy_Caption; FinishedFromLetters_Lbl)
+                {
+                }
+                column(FinishedDate_Caption; FinishedFromSignature_Lbl)
+                {
+                }
+                column(FinishedTime_Caption; FinishedAtDate_Lbl)
+                {
+                }
+                column(DocNo_Caption; DocNo_Lbl)
+                {
+                }
+                column(StartDate_Caption; StartDate_Lbl)
+                {
+                }
+                column(EndDate_Caption; EndDate_Lbl)
+                {
+                }
+                column(FromLoc_Caption; FromLocation_Lbl)
+                {
+                }
+                column(ToLoc_Caption; ToLocation_Lbl)
+                {
+                }
+                column(Company_Caption; Company_Lbl)
+                {
+                }
+                column(PrintDate_Caption; PrintDate_Lbl)
+                {
+                }
+                column(PrintTime_Caption; PrintTime_Lbl)
+                {
+                }
+                column(PrintUser_Caption; PrintUser_Lbl)
+                {
+                }
+                column(Size_Caption; Size_Lbl)
+                {
+                }
+                column(Page_Caption; Page_Lbl)
+                {
+                }
+                column(TotalQty_Caption; TotalQty_Lbl)
+                {
+                }
+                column(Of_Caption; Of_Lbl)
+                {
+                }
+                column(Head_DoNotPost; DoNotPost_G)
+                {
+                }
+                column(BarcodeBlob; TempTenantMedia_GTT.Content)
+                {
+                }
+                dataitem("Comment Line"; "Comment Line")
+                {
+                    DataItemLink = "No." = field("Document No.");
+                    DataItemLinkReference = "Pull Back Scan Request";
+                    // DataItemTableView = sorting("Table Name", "No.", "Line No.") where("Table Name" = const("17"));
+                    column(Com_IsComment; true)
+                    {
+                    }
+                    column(Com_Comment; "Comment Line".Comment)
+                    {
+                    }
+
+                    trigger OnPreDataItem()
+                    begin
+                        ChangeCompany(CompanyToUse_G);
+                    end;
+                }
+                dataitem(PullBackLocationItemColour; "Integer")
+                {
+                    DataItemLinkReference = "Pull Back Scan Request";
+                    DataItemTableView = sorting(Number);
+                    column(Line_IsLine; true)
+                    {
+                    }
+                    column(Line_LineNo; TempPullBackSKUperLocation_GTT."Line No.")
+                    {
+                    }
+                    column(Line_ItemCatCode; ItemCategory_GT.Code)
+                    {
+                    }
+                    column(Line_ItemNo2; TempPullBackSKUperLocation_GTT."Item No.")
+                    {
+                    }
+                    column(Line_Colour; TempPullBackSKUperLocation_GTT.Colour)
+                    {
+                    }
+                    column(Line_ColourText; ColoursAssigned_GT."Colour Description")
+                    {
+                    }
+                    column(Line_Description; LineDescription_G)
+                    {
+                    }
+                    column(Line_InvQuantity; TempPullBackSKUperLocation_GTT."Inventory Quantity")
+                    {
+                    }
+                    column(Line_SumQuantity; SumQuantity_G)
+                    {
+                    }
+                    dataitem(PrintSizes; "BET FN Pull Back SKU per Loc.")
+                    {
+                        DataItemTableView = sorting("Document No.", "Item No.", Colour, "Size Run", "Size Sequence");
+                        column(Size_IsSize; true)
+                        {
+                        }
+                        column(Size_Size; Size)
+                        {
+                        }
+                        column(Size_InvQty; "Inventory Quantity")
+                        {
+                        }
+
+                        trigger OnAfterGetRecord()
+                        begin
+                            if not FirstSize_G then
+                                SumQuantity_G := 0;
+                            FirstSize_G := false;
+                        end;
+
+                        trigger OnPreDataItem()
+                        begin
+                            if not PrintSizes_G then
+                                CurrReport.break();
+
+                            Reset();
+                            ChangeCompany(CompanyToUse_G);
+                            SetCurrentKey("Document No.", "Item No.", Colour, "Size Run", "Size Sequence");
+                            SetRange("Document No.", TempPullBackSKUperLocation_GTT."Document No.");
+                            SetRange("From Location Code", TempPullBackSKUperLocation_GTT."From Location Code");
+                            SetRange("Item No.", TempPullBackSKUperLocation_GTT."Item No.");
+                            SetRange("Size Run", TempPullBackSKUperLocation_GTT."Size Run");
+                            SetRange(Colour, TempPullBackSKUperLocation_GTT.Colour);
+
+                            FirstSize_G := true;
+                        end;
+                    }
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        if Number = 1 then
+                            TempPullBackSKUperLocation_GTT.FindSet()
+                        else
+                            TempPullBackSKUperLocation_GTT.Next();
+
+                        Item_GT.Get(TempPullBackSKUperLocation_GTT."Item No.");
+                        ItemCategory_GT.Get(Item_GT."Item Category Code");
+                        ColoursAssigned_GT.Get(TempPullBackSKUperLocation_GTT."Item No.", TempPullBackSKUperLocation_GTT.Colour);
+
+                        SumQuantity_G := TempPullBackSKUperLocation_GTT."Inventory Quantity";
+
+                        TempPullBackSKUperLocation_GTT.CalcFields("From Location Name", "To Location Name");
+
+                        LineDescription_G := '';
+                        if Item_GT."BET FN FDim10" <> '' then
+                            LineDescription_G := Item_GT."BET FN FDim10"; //+ ' ' + Item_GT."FDim Description 10";
+
+                        if LineDescription_G = '' then
+                            LineDescription_G := Item_GT.Description;
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        TempPullBackSKUperLocation_GTT.Reset();
+                        TempPullBackSKUperLocation_GTT.SetRange("Document No.", "Pull Back Scan Request"."Document No.");
+                        SetRange(Number, 1, TempPullBackSKUperLocation_GTT.Count);
+                    end;
+                }
+
+                trigger OnAfterGetRecord()
+                begin
+                    if Number > 1 then
+                        CopyText_G := Copy_Lbl;
+
+                    TempPullBackSKUperLocation_GTT.CalcFields("From Location Name", "To Location Name");
+                end;
+
+                trigger OnPreDataItem()
+                begin
+                    NoOfLoops_G := Abs(NoOfCopies_G) + 1;
+                    CopyText_G := '';
+                    SetRange(Number, 1, NoOfLoops_G);
+                end;
+            }
+
+            trigger OnAfterGetRecord()
+            var
+                Location_LT: Record Location;
+                PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+                CreateBarcode_LC: Codeunit "BET FN Create Vrnts And More";
+                BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
+            begin
+                Location_LT.ChangeCompany(CompanyToUse_G);
+                Location_LT.Get("From Location Code");
+
+                TempPullBackSKUperLocation_GTT.Reset();
+                TempPullBackSKUperLocation_GTT.DeleteAll();
+                NextLineNo_G := 0;
+
+                PullBackHeader_GT.ChangeCompany(CompanyToUse_G);
+                PullBackHeader_GT.Get("Document No.");
+                if not CurrReport.Preview and not "Requestlist Printed" then begin
+                    "Requestlist Printed" := true;
+                    Modify();
+                end;
+
+                if PullBackHeader_GT."Return Reason Code" <> '' then
+                    DoNotPost_G := DoNotPostInBC_Lbl
+                else
+                    DoNotPost_G := '';
+
+                PullBackHeader_GT.CalcFields("Return Reason Description");
+
+                BarcodePullBackNo_G := CreateBarcode_LC.Code39("Document No.");
+                if PullBackHeader_GT."All Sizes" then
+                    TextAllSizes_G := ReturnAllSizesOfItemColour_Txt
+                else
+                    TextAllSizes_G := OnlyPrintedSizes_Txt;
+                PrintSizes_G := not PullBackHeader_GT."All Sizes";
+                SKUCalcAtDate_G := StrSubstNo(DateOfCalc_Txt, Format(PullBackHeader_GT."Update SKU per Location Date"));
+
+                // Puffer füllen
+                PullBackSKUPerLocation_LT.ChangeCompany(CompanyToUse_G);
+                PullBackSKUPerLocation_LT.SetCurrentKey("Document No.", "Item No.", Colour, "Size Run", "Size Sequence");
+                PullBackSKUPerLocation_LT.SetRange("Document No.", "Document No.");
+                PullBackSKUPerLocation_LT.SetRange("From Location Code", "From Location Code");
+                if PullBackSKUPerLocation_LT.FindSet() then
+                    repeat
+                        //Verdichtung nach Artikelfarbe
+                        TempPullBackSKUperLocation_GTT.Reset();
+                        TempPullBackSKUperLocation_GTT.SetCurrentKey("Document No.", "Item No.", Colour, "Size Run", "Size Sequence", "From Location Code", "To Location Code");
+                        TempPullBackSKUperLocation_GTT.SetRange("Document No.", PullBackSKUPerLocation_LT."Document No.");
+                        TempPullBackSKUperLocation_GTT.SetRange("From Location Code", PullBackSKUPerLocation_LT."From Location Code");
+                        TempPullBackSKUperLocation_GTT.SetRange("Item No.", PullBackSKUPerLocation_LT."Item No.");
+                        TempPullBackSKUperLocation_GTT.SetRange(Colour, PullBackSKUPerLocation_LT.Colour);
+                        TempPullBackSKUperLocation_GTT.SetRange("Size Run", PullBackSKUPerLocation_LT."Size Run");
+                        if not TempPullBackSKUperLocation_GTT.FindFirst() then begin
+                            NextLineNo_G += 10000;
+                            TempPullBackSKUperLocation_GTT.Init();
+                            TempPullBackSKUperLocation_GTT."From Location Code" := PullBackSKUPerLocation_LT."From Location Code";
+                            TempPullBackSKUperLocation_GTT."To Location Code" := PullBackSKUPerLocation_LT."To Location Code";
+                            TempPullBackSKUperLocation_GTT."Document No." := PullBackSKUPerLocation_LT."Document No.";
+                            TempPullBackSKUperLocation_GTT."Line No." := NextLineNo_G;
+                            TempPullBackSKUperLocation_GTT."Item No." := PullBackSKUPerLocation_LT."Item No.";
+                            TempPullBackSKUperLocation_GTT."Item No. 2" := PullBackSKUPerLocation_LT."Item No. 2";
+                            TempPullBackSKUperLocation_GTT.Colour := PullBackSKUPerLocation_LT.Colour;
+                            TempPullBackSKUperLocation_GTT."Size Run" := PullBackSKUPerLocation_LT."Size Run";
+                            TempPullBackSKUperLocation_GTT.Insert();
+                        end;
+                        TempPullBackSKUperLocation_GTT."Inventory Quantity" += PullBackSKUPerLocation_LT."Inventory Quantity";
+                        TempPullBackSKUperLocation_GTT.Modify();
+                    until PullBackSKUPerLocation_LT.Next() = 0;
+
+                Clear(TempBlob_GC);
+                Clear(BarcodeManagement_LC);
+                TempTenantMedia_GTT.Reset();
+                TempTenantMedia_GTT.DeleteAll();
+                BarcodeManagement_LC.EncodeCode128("Document No.", false, 3, TempBlob_GC);
+                if TempBlob_GC.HasValue() then begin
+                    TempBlob_GC.CreateInStream(InStream_L);
+                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
+            end;
+
+            trigger OnPreDataItem()
+            begin
+                ChangeCompany(CompanyToUse_G);
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+            area(content)
+            {
+                group(Optionen)
+                {
+                    Caption = 'Options';
+                    field(NoOfCopies_G2; NoOfCopies_G)
+                    {
+                        BlankZero = true;
+                        Caption = 'No. of Copies';
+                        MinValue = 0;
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the No. of Copies.';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+        RetReason_lbl = 'Return Reason';
+    }
+
+    trigger OnInitReport()
+    begin
+        CompanyToUse_G := CompanyName;
+    end;
+
+    trigger OnPreReport()
+    begin
+        Company_GT.Get();
+        Company_GT.CalcFields(Picture);
+    end;
+
+    var
+        PullBackHeader_GT: Record "BET FN Pull Back Header";
+        TempPullBackSKUperLocation_GTT: Record "BET FN Pull Back SKU per Loc." temporary;
+        Company_GT: Record "Company Information";
+        Item_GT: Record Item;
+        ItemCategory_GT: Record "Item Category";
+        ColoursAssigned_GT: Record "BET FN Colours Assigned";
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
+        Copy_Lbl: Label 'COPY';
+        ReturnAllSizesOfItemColour_Txt: Label 'Return ALL sizes of the item colour!';
+        OnlyPrintedSizes_Txt: Label 'Only printed sizes!';
+        DateOfCalc_Txt: Label '(Date of calculation %1)', Comment = '%1 = PullBackHeader_GT."Update SKU per Location Date"';
+        SumQuantity_G: Decimal;
+        BarcodePullBackNo_G: Code[80];
+        CompanyToUse_G: Text;
+        TextAllSizes_G: Text;
+        SKUCalcAtDate_G: Text;
+        CopyText_G: Text;
+        DoNotPost_G: Text;
+        LineDescription_G: Text;
+        ItemCategory_Lbl: Label 'Item Category';
+        ItemNo2_Lbl: Label 'Item No. 2';
+        Colour_Lbl: Label 'Colour';
+        Description_Lbl: Label 'Description';
+        CalcQty_Lbl: Label 'Calculated Quantity';
+        Comment_Lbl: Label 'Comment';
+        FinishedFromLetters_Lbl: Label 'Finished from (letters): ______________________________';
+        FinishedFromSignature_Lbl: Label 'Finished from (signature):  ____________________';
+        FinishedAtDate_Lbl: Label 'Finished at: ____________________';
+        PullBackDoc_Lbl: Label 'Pull Back Document';
+        DocNo_Lbl: Label 'Document No.';
+        StartDate_Lbl: Label 'Start Date:';
+        EndDate_Lbl: Label 'End Date:';
+        FromLocation_Lbl: Label 'From Location:';
+        ToLocation_Lbl: Label 'To Location:';
+        Company_Lbl: Label 'Company';
+        PrintDate_Lbl: Label 'Print Date';
+        PrintTime_Lbl: Label 'Print Time';
+        PrintUser_Lbl: Label 'Print User';
+        Size_Lbl: Label 'Size';
+        Page_Lbl: Label 'Page';
+        TotalQty_Lbl: Label 'Total Quantity:';
+        Of_Lbl: Label 'of';
+        DoNotPostInBC_Lbl: Label 'DO NOT POST IN BUSINESS CENTRAL!';
+        NextLineNo_G: Integer;
+        NoOfCopies_G: Integer;
+        NoOfLoops_G: Integer;
+        PrintSizes_G: Boolean;
+        FirstSize_G: Boolean;
+}
+
