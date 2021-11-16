@@ -1023,7 +1023,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // IC Inbox verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInCompanyInformation(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, ICInboxTransaction."Document Type"::"Posted Return Shipment/Receipt", PostedDocumentNo) then
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt", PostedDocumentNo) then
             Error('IC Inbox aus EK-Reklamation nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -1057,7 +1057,7 @@ codeunit 92009 "BET FN Intercompany"
         until ReturnShipmentLine.Next() = 0;
 
         // [THEN] Handled IC Inbox Transaktion muss existieren.
-        FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, HandledICInboxTrans."Document Type"::"Posted Return Shipment/Receipt", PostedDocumentNo)
+        FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, HandledICInboxTrans."Document Type"::"BET FN Posted Return Shpt/Rcpt", PostedDocumentNo)
     end;
 
     #region handler

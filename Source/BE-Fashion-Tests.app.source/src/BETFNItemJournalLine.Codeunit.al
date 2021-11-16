@@ -67,7 +67,7 @@ codeunit 92030 "BET FN Item Journal Line"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create item with variant
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -104,7 +104,7 @@ codeunit 92030 "BET FN Item Journal Line"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
@@ -145,7 +145,7 @@ codeunit 92030 "BET FN Item Journal Line"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 

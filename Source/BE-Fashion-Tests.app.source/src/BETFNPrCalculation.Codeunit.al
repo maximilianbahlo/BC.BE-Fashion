@@ -95,7 +95,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Item.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -132,7 +132,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Item.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -173,7 +173,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Item.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -216,7 +216,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create item.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -261,7 +261,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create Item.
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -294,7 +294,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
         PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor));
 
         // [GIVEN] Create Item.
@@ -723,7 +723,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create item
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -767,7 +767,7 @@ codeunit 92058 "BET FN Pr Calculation"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
         BETFNHelpersSetup.EnableSalesPricePerShipmentDate();
 
         // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
@@ -828,7 +828,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
-        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BE-Fashion");
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create sales return order.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
@@ -1017,7 +1017,7 @@ codeunit 92058 "BET FN Pr Calculation"
         SetAllowEditingActivePrice(Enum::"Price Type"::Sale);
 
         // FN Preisfindung aktivieren
-        // LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BE-Fashion");
+        // LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Nummernserien
         FillPriceListNos();

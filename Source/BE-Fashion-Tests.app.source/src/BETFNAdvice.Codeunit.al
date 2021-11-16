@@ -193,7 +193,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Posted Source Document", PostedWhseReceiptLine."Posted Source Document"::"Posted Advice");
+            PostedWhseReceiptLine.TestField("Posted Source Document", PostedWhseReceiptLine."Posted Source Document"::"BET FN Posted Advice");
         until PostedWhseReceiptLine.Next() = 0;
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein ToDo
@@ -338,7 +338,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::Advice);
+            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::"BET FN Advice");
 
             // Transfer - Neg Adj.
             ItemLedgerEntry.Reset();
@@ -503,7 +503,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::Advice);
+            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::"BET FN Advice");
 
             // [THEN] Transfer - Negative Adjustment must be posted
             ItemLedgerEntry.Reset();
