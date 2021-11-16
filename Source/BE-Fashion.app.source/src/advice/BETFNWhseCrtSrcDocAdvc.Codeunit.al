@@ -39,7 +39,7 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
         WhseReceiptLine."Source Subtype" := 0;
         WhseReceiptLine."Source No." := AdviceLine."Document No.";
         WhseReceiptLine."Source Line No." := AdviceLine."Line No.";
-        WhseReceiptLine."Source Document" := WhseReceiptLine."Source Document"::Advice;
+        WhseReceiptLine."Source Document" := WhseReceiptLine."Source Document"::"BET FN Advice";
         WhseReceiptLine."Location Code" := AdviceLine."Location Code";
         WhseReceiptLine.Validate(WhseReceiptLine."Item No.", AdviceLine."Item No.");
         WhseReceiptLine.Validate(WhseReceiptLine."Variant Code", AdviceLine."Variant Code");

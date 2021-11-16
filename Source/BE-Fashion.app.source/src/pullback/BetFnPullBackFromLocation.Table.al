@@ -10,11 +10,13 @@ table 5594102 "BET FN Pull Back From Location"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "From Location Code"; Code[10])
         {
             Caption = 'From Location Code';
+            DataClassification = CustomerContent;
             TableRelation = Location;
 
             trigger OnValidate()
@@ -37,14 +39,17 @@ table 5594102 "BET FN Pull Back From Location"
         field(10; Name; Text[100])
         {
             Caption = 'Name';
+            DataClassification = CustomerContent;
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
+            DataClassification = CustomerContent;
         }
         field(12; City; Text[30])
         {
             Caption = 'City';
+            DataClassification = CustomerContent;
         }
     }
 

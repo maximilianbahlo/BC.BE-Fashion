@@ -12,6 +12,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             Editable = false;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
@@ -20,12 +21,14 @@ table 5594114 "BET FN Restacking Outbound"
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            DataClassification = CustomerContent;
             Editable = false;
             NotBlank = true;
         }
         field(10; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Item;
 
@@ -46,18 +49,21 @@ table 5594114 "BET FN Restacking Outbound"
         field(12; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(14; Colour; Code[35])
         {
             Caption = 'Colour Code';
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            DataClassification = CustomerContent;
             Editable = false;
 
             trigger OnLookup()
@@ -90,6 +96,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(16; "From-Location Code"; Code[10])
         {
             Caption = 'From-Location Code';
+            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Location;
         }
@@ -97,6 +104,7 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Qty. to distribute (calc.)';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
         }
         field(50; "Colour Description"; Text[100])
@@ -139,6 +147,7 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Inventory';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             Editable = false;
         }
@@ -146,18 +155,21 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sales Rate Colour From-Loc.';
+            DataClassification = CustomerContent;
             DecimalPlaces = 2:2;
             Editable = false;
         }
         field(103; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(104; "Qty. Central Whse."; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. Central Whse.';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:5;
             Editable = false;
         }
@@ -165,56 +177,66 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'No. of Weeks First Reeipt';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(108; "Qty. in Transfer"; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. in Transfer (out)';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             Editable = false;
         }
         field(109; "Modified manually"; Boolean)
         {
             Caption = 'Modified manually';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(110; "To Ignore"; Boolean)
         {
             Caption = 'To Ignore';
+            DataClassification = CustomerContent;
         }
         field(201; "Gross Sales Price"; Decimal)
         {
             BlankZero = true;
             Caption = 'Gross Sales Price';
+            DataClassification = CustomerContent;
             DecimalPlaces = 2:2;
         }
         field(202; "Direct Unit Cost"; Decimal)
         {
             BlankZero = true;
             Caption = 'Direct Unit Cost';
+            DataClassification = CustomerContent;
             DecimalPlaces = 2:2;
         }
         field(203; "Sales Margin"; Decimal)
         {
             BlankZero = true;
             Caption = 'Sales Margin';
+            DataClassification = CustomerContent;
             DecimalPlaces = 2:2;
         }
         field(209; "Cust. Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
+            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group".Code;
         }
         field(300; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
+            DataClassification = CustomerContent;
             TableRelation = Vendor;
             ValidateTableRelation = true;
         }
         field(301; "From-Company"; Text[30])
         {
             Caption = 'From-Company';
+            DataClassification = CustomerContent;
             TableRelation = Company.Name;
         }
         field(302; "Outbound Qty."; Decimal)
@@ -234,11 +256,13 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sorting of Sequence';
+            DataClassification = CustomerContent;
         }
         field(305; "Qty. to distribute"; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. to distribute';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
 
@@ -252,6 +276,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(306; "To distribute"; Boolean)
         {
             Caption = 'To distribute';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -293,6 +318,7 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sales Margin Percentage';
+            DataClassification = CustomerContent;
             DecimalPlaces = 2:2;
         }
     }

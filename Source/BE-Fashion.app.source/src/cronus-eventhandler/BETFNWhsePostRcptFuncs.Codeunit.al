@@ -71,8 +71,8 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     /// <param name="WarehouseReceiptLine_PT"></param>
     procedure BETFNFillFNFieldsInPostedWhseRcptLine(var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
-        if WarehouseReceiptLine_PT."Source Document" = WarehouseReceiptLine_PT."Source Document"::Advice then
-            PostedWhseReceiptLine_PT."Posted Source Document" := PostedWhseReceiptLine_PT."Posted Source Document"::"Posted Advice";
+        if WarehouseReceiptLine_PT."Source Document" = WarehouseReceiptLine_PT."Source Document"::"BET FN Advice" then
+            PostedWhseReceiptLine_PT."Posted Source Document" := PostedWhseReceiptLine_PT."Posted Source Document"::"BET FN Posted Advice";
 
         PostedWhseReceiptLine_PT."BET FN Amount" := WarehouseReceiptLine_PT."BET FN Amount Quantity To Rc";
         PostedWhseReceiptLine_PT."BET FN Amount LCY" := WarehouseReceiptLine_PT."BET FN Amount LCY Qty To Rc";

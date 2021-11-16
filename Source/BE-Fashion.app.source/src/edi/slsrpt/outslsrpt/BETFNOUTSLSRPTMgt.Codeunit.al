@@ -155,7 +155,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         VendorFilter_LFP: FilterPageBuilder;
         VendorTxt: Label 'Vendor';
         InitializeVendorTxt: Label 'Initialize Vendor %1 - %2: ', Comment = '%1 %2';
-        ValueEntryPerVend_LQ: Query ValueEntryPerVend;
+        ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
     begin
         Clear(VendorFilter_LFP);
         VendorFilter_LFP.AddTable(VendorTxt, Database::Vendor);

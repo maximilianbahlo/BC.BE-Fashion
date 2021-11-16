@@ -274,7 +274,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             WhseRequest_LT."Source Type" := Database::"BET FN Advice Line";
             WhseRequest_LT."Source Subtype" := 0;
             WhseRequest_LT."Source No." := AdviceHeader_PT."No.";
-            WhseRequest_LT."Source Document" := WhseRequest_LT."Source Document"::Advice;
+            WhseRequest_LT."Source Document" := WhseRequest_LT."Source Document"::"BET FN Advice";
             WhseRequest_LT."Shipment Method Code" := '';
             WhseRequest_LT."Document Status" := WhseRequest_LT."Document Status"::Released;
             WhseRequest_LT."Location Code" := AdviceHeader_PT."Target Location Code";

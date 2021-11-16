@@ -12,33 +12,39 @@ table 5594117 "BET FN Restacking Inbound"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Restacking Header";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            DataClassification = CustomerContent;
             NotBlank = true;
         }
         field(10; "From-Location Code"; Code[10])
         {
             Caption = 'From Location Code';
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Location.Code;
         }
         field(15; "To-Location Code"; Code[10])
         {
             Caption = 'To Location Code';
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Location.Code;
         }
         field(20; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            DataClassification = CustomerContent;
             TableRelation = Item."No.";
         }
         field(21; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var
@@ -77,11 +83,13 @@ table 5594117 "BET FN Restacking Inbound"
         field(31; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(32; Colour; Code[35])
         {
             Caption = 'Colour Code';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(33; "Colour Description"; Text[100])
@@ -96,6 +104,7 @@ table 5594117 "BET FN Restacking Inbound"
         {
             BlankZero = true;
             Caption = 'Quantity';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
 
             trigger OnValidate()
@@ -108,6 +117,7 @@ table 5594117 "BET FN Restacking Inbound"
         {
             BlankZero = true;
             Caption = 'Quantity (calc.)';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
         }
         field(52; "From-Location Name"; Text[100])
@@ -155,10 +165,12 @@ table 5594117 "BET FN Restacking Inbound"
         field(100; Comment; Text[250])
         {
             Caption = 'Comment';
+            DataClassification = CustomerContent;
         }
         field(101; "Add. To-Location Code"; Code[10])
         {
             Caption = 'Additional To-Location Code';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Restacking To-Loc."."To-Location Code" where("Document No." = field("Document No."));
 
             trigger OnValidate()
@@ -188,6 +200,7 @@ table 5594117 "BET FN Restacking Inbound"
         field(102; "Split Line No."; Integer)
         {
             Caption = 'Splitted from Line No.';
+            DataClassification = CustomerContent;
         }
         field(103; "Split Qty. for No. of Location"; Integer)
         {
@@ -200,11 +213,13 @@ table 5594117 "BET FN Restacking Inbound"
         field(109; "Modified manually"; Boolean)
         {
             Caption = 'Modified manually';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(110; "To Ignore"; Boolean)
         {
             Caption = 'To Ignore';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var

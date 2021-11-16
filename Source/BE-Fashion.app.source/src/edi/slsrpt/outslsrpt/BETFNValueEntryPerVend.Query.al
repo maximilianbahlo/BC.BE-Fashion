@@ -1,4 +1,4 @@
-query 5079202 ValueEntryPerVend
+query 5079202 "BET FN ValueEntryPerVend"
 {
     Caption = 'ValueEntryPerVend';
     QueryType = Normal;

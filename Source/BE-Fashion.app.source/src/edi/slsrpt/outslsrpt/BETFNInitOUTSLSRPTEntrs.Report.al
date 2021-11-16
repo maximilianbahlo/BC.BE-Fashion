@@ -22,7 +22,7 @@ report 5079440 "BET FN Init OUT SLSRPT Entrs"
                 ValueEntry_LT: Record "Value Entry";
                 OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
                 DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-                ValueEntryPerVend_LQ: Query ValueEntryPerVend;
+                ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
             begin
                 ValueEntryPerVend_LQ.setrange(ItemLedgerEntryType, ValueEntry_LT."Item Ledger Entry Type"::Sale);
                 ValueEntryPerVend_LQ.SetRange(PostingDate, 0D, WorkDate());

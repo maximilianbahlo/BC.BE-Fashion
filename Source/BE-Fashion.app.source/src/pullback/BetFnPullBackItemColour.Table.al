@@ -10,11 +10,13 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -31,12 +33,14 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(3; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var

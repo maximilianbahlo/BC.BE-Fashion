@@ -64,7 +64,7 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                                 ServiceHeader.Get(Rec."Source Subtype", Rec."Source No.");
                                 Page.Run(Page::"Service Order", ServiceHeader);
                             end;
-                        Rec."Source Document"::Advice:
+                        Rec."Source Document"::"BET FN Advice":
                             begin
                                 AdviceHeader_LT.Get(Rec."Source No.");
                                 Page.Run(Page::"BET FN Advice", AdviceHeader_LT);

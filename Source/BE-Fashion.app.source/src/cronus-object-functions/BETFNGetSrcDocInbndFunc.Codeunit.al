@@ -71,7 +71,7 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
         SourceDocSelection_LP.GetResult(WhseRqst_LT);
 
         WhseRqst_LT.FindFirst();
-        if WhseRqst_LT."Source Document" = WhseRqst_LT."Source Document"::Advice then begin
+        if WhseRqst_LT."Source Document" = WhseRqst_LT."Source Document"::"BET FN Advice" then begin
             // [advice] warehouse request from advice
             GetSourceAdvices_LR.UseRequestPage(false);
             GetSourceAdvices_LR.SetOneCreatedReceiptHeader(WhseReceiptHeader_PT);

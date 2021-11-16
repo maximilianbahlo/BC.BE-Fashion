@@ -10,15 +10,18 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            DataClassification = CustomerContent;
         }
         field(10; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -38,6 +41,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(11; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
+            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -61,6 +65,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(12; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -71,6 +76,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(13; Size; Code[10])
         {
             Caption = 'Size';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
@@ -81,6 +87,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(14; Colour; Code[35])
         {
             Caption = 'Colour Code';
+            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -91,6 +98,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var
@@ -122,22 +130,26 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(16; "From Location Code"; Code[10])
         {
             Caption = 'From Location Code';
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(17; "To Location Code"; Code[10])
         {
             Caption = 'To Location Code';
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(18; "Inventory Quantity"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inventory Quantity';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
         }
         field(19; "Size Sequence"; Integer)
         {
             Caption = 'Size Sequence';
+            DataClassification = CustomerContent;
         }
         field(20; "From Location Name"; Text[100])
         {

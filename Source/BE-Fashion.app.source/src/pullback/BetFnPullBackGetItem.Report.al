@@ -30,11 +30,13 @@ report 5594101 "BET FN Pull Back Get Item"
             {
                 field(AllowItemsWithNOS_G2; AllowItemsWithNOS_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Allow Items with NOS';
                     ToolTip = 'Specifies the Allow Items with NOS.';
                 }
                 field(AllowItemsWithKeepInStock_G2; AllowItemsWithKeepInStock_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Allow Item Colours with Keep In Stock Qty.';
                     ToolTip = 'Specifies the Allow Item Colours with Keep In Stock Qty..';
                 }

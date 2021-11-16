@@ -33,7 +33,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsPurchRcpt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"Posted Shipment/Receipt") and
+        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Shipment/Receipt") and
           (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
           (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
     end;
@@ -48,7 +48,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsRetRcpt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"Posted Return Shipment/Receipt") and
+        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
           (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Sales Document") and
           (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
     end;
@@ -56,7 +56,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInboxTransIsRetShpmt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"Posted Return Shipment/Receipt") and
+        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
           (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
           (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
     end;
@@ -571,7 +571,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
         ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
         ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"Posted Shipment/Receipt"; // statt "Document Type"
+        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"; // statt "Document Type"
         ICOutboxTransaction_LT."Document No." := SalesShpmtHeader_PT."No.";
         ICOutboxTransaction_LT."Posting Date" := SalesShpmtHeader_PT."Posting Date";
         ICOutboxTransaction_LT."Document Date" := SalesShpmtHeader_PT."Document Date";
@@ -1091,7 +1091,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
         ICOutboxTransaction_LT."IC Partner Code" := Vendor_LT."IC Partner Code";
         ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Purchase Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"Posted Return Shipment/Receipt"; // statt "Document Type"
+        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type"
         ICOutboxTransaction_LT."Document No." := ReturnShpmtHeader_PT."No.";
         ICOutboxTransaction_LT."Posting Date" := ReturnShpmtHeader_PT."Posting Date";
         ICOutboxTransaction_LT."Document Date" := ReturnShpmtHeader_PT."Document Date";
@@ -1226,7 +1226,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
         ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
         ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"Posted Return Shipment/Receipt"; // statt "Document Type" - eigene FN-Typen
+        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type" - eigene FN-Typen
         ICOutboxTransaction_LT."Document No." := ReturnRcptHeader_PT."No.";
         ICOutboxTransaction_LT."Posting Date" := ReturnRcptHeader_PT."Posting Date";
         ICOutboxTransaction_LT."Document Date" := ReturnRcptHeader_PT."Document Date";
@@ -1681,7 +1681,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 ICInboxTransaction_LT.SetRange("IC Partner Code", CompanyInformation_LT."IC Partner Code");
                 ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
-                ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::"Posted Shipment/Receipt"); // statt "Document Type"
+                ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
                 ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
                 ICInboxTransaction_LT.SetRange("Document No.", TempSalesShipmentHeader_LTT."No.");
 

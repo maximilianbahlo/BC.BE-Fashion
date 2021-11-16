@@ -12,6 +12,7 @@ table 5594118 "BET FN Restacking To-Loc."
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
@@ -19,6 +20,7 @@ table 5594118 "BET FN Restacking To-Loc."
         field(2; "To-Location Code"; Code[10])
         {
             Caption = 'To-Location Code';
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Location.Code where("BET FN Attached to Company" = filter(<>''));
 
@@ -58,18 +60,22 @@ table 5594118 "BET FN Restacking To-Loc."
         field(10; Name; Text[100])
         {
             Caption = 'Name';
+            DataClassification = CustomerContent;
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
+            DataClassification = CustomerContent;
         }
         field(12; City; Text[100])
         {
             Caption = 'City';
+            DataClassification = CustomerContent;
         }
         field(209; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
+            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group".Code;
         }
         field(300; "Attached to Company"; Text[30])
@@ -84,6 +90,7 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Max. inbound Qty.';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
             
@@ -96,6 +103,7 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Max. Qty. per Colour';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
         }
@@ -103,6 +111,7 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Min. inbound Qty.';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
 

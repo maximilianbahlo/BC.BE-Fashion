@@ -225,7 +225,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         // BE-Fashion
         // statt:
         // TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"Business Central (Version 16.0)");
-        TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"BE-Fashion");
+        TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"BET FN BE-Fashion");
         // ... BE-Fashion
         TempPriceCalculationSetup.Method := TempPriceCalculationSetup.Method::"Lowest Price";
         TempPriceCalculationSetup.Enabled := not IsDisabled();

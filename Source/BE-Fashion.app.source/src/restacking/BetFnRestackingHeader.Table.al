@@ -12,6 +12,7 @@ table 5594111 "BET FN Restacking Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -28,29 +29,35 @@ table 5594111 "BET FN Restacking Header"
         field(2; "Created Date"; Date)
         {
             Caption = 'Created Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(5; Description; Text[30])
         {
             Caption = 'Description';
+            DataClassification = CustomerContent;
         }
         field(8; "Item Colour Filtertext"; Text[250])
         {
             Caption = 'Item Colour Filtertext';
+            DataClassification = CustomerContent;
         }
         field(9; "From-Location Filtertext"; Text[250])
         {
             Caption = 'From-Location Filtertext';
+            DataClassification = CustomerContent;
         }
         field(10; "No. of From Locations"; Integer)
         {
@@ -71,10 +78,12 @@ table 5594111 "BET FN Restacking Header"
         field(12; "From-Locationgroup Filter"; Code[10])
         {
             Caption = 'From-Locationgroup Filter';
+            DataClassification = CustomerContent;
         }
         field(14; Status; Option)
         {
             Caption = 'Status';
+            DataClassification = CustomerContent;
             OptionMembers = Open,Prepared,"Outbound Qty. calc.","Inbound Qty. calc.",Released,Finished;
 
             trigger OnValidate()
@@ -132,24 +141,29 @@ table 5594111 "BET FN Restacking Header"
         field(15; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
+            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(16; "Update outbound Qty. Date"; Date)
         {
             Caption = 'Update outbound Qty. Date';
+            DataClassification = CustomerContent;
         }
         field(17; "Update outbound Qty. Time"; Time)
         {
             Caption = 'Update outbound Qty. Time';
+            DataClassification = CustomerContent;
         }
         field(18; "Central Warehouse"; Code[10])
         {
             Caption = 'Central Warehouse';
+            DataClassification = CustomerContent;
             TableRelation = Location.Code;
         }
         field(19; "Starting Date Sales Rate"; Date)
         {
             Caption = 'Starting Date Sales Rate';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -159,6 +173,7 @@ table 5594111 "BET FN Restacking Header"
         field(20; "Ending Date Sales Rate"; Date)
         {
             Caption = 'Ending Date Sales Rate';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -168,11 +183,13 @@ table 5594111 "BET FN Restacking Header"
         field(21; "Update inbound Qty. Date"; Date)
         {
             Caption = 'Update inbound Qty. Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(22; "Update inbound Qty. Time"; Time)
         {
             Caption = 'Update inbound Qty. Time';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(23; "No. of Loc. Scan not started"; Integer)
@@ -226,15 +243,18 @@ table 5594111 "BET FN Restacking Header"
         field(200; "Purchaser Code"; Code[10])
         {
             Caption = 'Purchaser Code';
+            DataClassification = CustomerContent;
             TableRelation = "Salesperson/Purchaser";
         }
         field(300; "Keep in Stock Qty. Date"; Date)
         {
             Caption = 'Keep in Stock Qty. Date';
+            DataClassification = CustomerContent;
         }
         field(301; "To-Location Filtertext"; Text[250])
         {
             Caption = 'To-Location Filtertext';
+            DataClassification = CustomerContent;
         }
         field(302; "No. of To-Locations"; Integer)
         {
@@ -247,15 +267,18 @@ table 5594111 "BET FN Restacking Header"
         field(303; "To-Locationgroup Filter"; Code[10])
         {
             Caption = 'To-Locationgroup Filter';
+            DataClassification = CustomerContent;
         }
         field(304; "Receipt before Date"; Date)
         {
             Caption = 'Receipt before Date';
+            DataClassification = CustomerContent;
         }
         field(305; "Minimum Sales Rate lower then"; Decimal)
         {
             BlankZero = true;
             Caption = 'Minimum Sales Rate lower then';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MaxValue = 1;
             MinValue = 0;
@@ -263,12 +286,14 @@ table 5594111 "BET FN Restacking Header"
         field(306; "Item Colour Inv. lower then"; Decimal)
         {
             Caption = 'Item Colour Inv. lower then';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
         }
         field(307; "Item Colour Inv. greater then"; Decimal)
         {
             Caption = 'Item Colour Inv. greater then';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MinValue = 0;
         }
@@ -276,6 +301,7 @@ table 5594111 "BET FN Restacking Header"
         {
             BlankZero = true;
             Caption = 'Mini. Sales Rate greater then';
+            DataClassification = CustomerContent;
             DecimalPlaces = 0:2;
             MaxValue = 1;
             MinValue = 0;
@@ -283,41 +309,49 @@ table 5594111 "BET FN Restacking Header"
         field(400; "Update inbound by user"; Code[50])
         {
             Caption = 'Update inbound by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(401; "Update outbound by user"; Code[50])
         {
             Caption = 'Update outbound by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(402; "Released Date"; Date)
         {
             Caption = 'Released Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(403; "Released Time"; Time)
         {
             Caption = 'Released Time';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(404; "Released by user"; Code[50])
         {
             Caption = 'Released by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(405; "Finished Date"; Date)
         {
             Caption = 'Finished Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(406; "Finished Time"; Time)
         {
             Caption = 'Finished Time';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(407; "Finished by user"; Code[50])
         {
             Caption = 'Finished by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(500; "No. of Loc. To Scan"; Integer)
@@ -432,16 +466,15 @@ table 5594111 "BET FN Restacking Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         FashionSetup_LT.Get();
-        with RestackingHeader_LT do begin
-            RestackingHeader_LT := Rec;
-            FashionSetup_LT.TestField("Restacking Nos.");
-            if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", "No. Series")
-            then begin
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := RestackingHeader_LT;
-                exit(true);
-            end;
+        RestackingHeader_LT := Rec;
+        FashionSetup_LT.TestField("Restacking Nos.");
+        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
+        then begin
+            NoSeriesMgt_LC.SetSeries(RestackingHeader_LT."No.");
+            Rec := RestackingHeader_LT;
+            exit(true);
         end;
+
     end;
 
     procedure CheckIfLinesExists(RestackingHeader_PT: Record "BET FN Restacking Header"; ThrowError_P: Boolean): Boolean

@@ -92,7 +92,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         ValidatePurchOrderNo(WarehouseReceiptHeader_PT, WarehouseRequest_LT, PurchOrder_P);
 
         if WarehouseRequest_LT."Source No." <> '' then begin
-            if WarehouseRequest_LT."Source Document" = WarehouseRequest_LT."Source Document"::Advice then begin
+            if WarehouseRequest_LT."Source Document" = WarehouseRequest_LT."Source Document"::"BET FN Advice" then begin
                 // warehouse request from advice
                 GetSourceAdvices_LR.UseRequestPage(false);
                 GetSourceAdvices_LR.SetOneCreatedReceiptHeader(WarehouseReceiptHeader_PT);

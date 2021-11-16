@@ -166,7 +166,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_LT);
 
                 Quantity_L := WarehouseReceiptLine_LT."Qty. Outstanding";
-                if (WarehouseReceiptLine_LT."Source Document" in [WarehouseReceiptLine_LT."Source Document"::"Purchase Order", WarehouseReceiptLine_LT."Source Document"::Advice]) then begin
+                if (WarehouseReceiptLine_LT."Source Document" in [WarehouseReceiptLine_LT."Source Document"::"Purchase Order", WarehouseReceiptLine_LT."Source Document"::"BET FN Advice"]) then begin
                     PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, WarehouseReceiptLine_LT."BET FN Order No", WarehouseReceiptLine_LT."BET FN Order Line No");
                     UnitPrice_L := PurchaseLine_LT."BET FN Gross Sales Price LCY";
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
@@ -265,7 +265,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_LT);
 
                 Quantity_L := PostedWhseReceiptLine_LT.Quantity;
-                if (PostedWhseReceiptLine_LT."Source Document" in [PostedWhseReceiptLine_LT."Source Document"::"Purchase Order", PostedWhseReceiptLine_LT."Source Document"::"Advice"]) then begin
+                if (PostedWhseReceiptLine_LT."Source Document" in [PostedWhseReceiptLine_LT."Source Document"::"Purchase Order", PostedWhseReceiptLine_LT."Source Document"::"BET FN Advice"]) then begin
                     PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, PostedWhseReceiptLine_LT."BET FN Order No", PostedWhseReceiptLine_LT."BET FN Order Line No");
                     UnitPrice_L := PurchaseLine_LT."BET FN Gross Sales Price LCY";
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";

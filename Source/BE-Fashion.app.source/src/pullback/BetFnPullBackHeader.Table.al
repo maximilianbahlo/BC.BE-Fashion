@@ -12,6 +12,7 @@ table 5594100 "BET FN Pull Back Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -28,25 +29,30 @@ table 5594100 "BET FN Pull Back Header"
         field(2; "Created Date"; Date)
         {
             Caption = 'Created Date';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
+            DataClassification = CustomerContent;
             Editable = false;
         }
         field(5; Description; Text[30])
         {
             Caption = 'Description';
+            DataClassification = CustomerContent;
         }
         field(6; "Pull Back to Location"; Code[10])
         {
             Caption = 'Pull Back to Location';
+            DataClassification = CustomerContent;
             TableRelation = Location;
 
             trigger OnValidate()
@@ -60,6 +66,7 @@ table 5594100 "BET FN Pull Back Header"
         field(7; "Pull Back to all. Block. Loc."; Boolean)
         {
             Caption = 'Pull Back to all. Block. Loc.';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -70,10 +77,12 @@ table 5594100 "BET FN Pull Back Header"
         field(8; "Item Colour Filtertext"; Text[250])
         {
             Caption = 'Item Colour Filtertext';
+            DataClassification = CustomerContent;
         }
         field(9; "Location Filtertext"; Text[250])
         {
             Caption = 'Location Filtertext';
+            DataClassification = CustomerContent;
         }
         field(10; "No. of From Locations"; Integer)
         {
@@ -94,15 +103,18 @@ table 5594100 "BET FN Pull Back Header"
         field(12; "Locationgroup Filter"; Code[10])
         {
             Caption = 'Locationgroup Filter';
+            DataClassification = CustomerContent;
         }
         field(13; "Scan allow only this Items"; Boolean)
         {
             Caption = 'Scan allow only this Items';
+            DataClassification = CustomerContent;
             InitValue = true;
         }
         field(14; Status; Option)
         {
             Caption = 'Status';
+            DataClassification = CustomerContent;
             OptionMembers = Open,Prepared,"SKU per Location calculated",Scan,Finished;
 
             trigger OnValidate()
@@ -119,15 +131,18 @@ table 5594100 "BET FN Pull Back Header"
         field(15; "No. Series"; Code[10])
         {
             Caption = 'No. Series';
+            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(16; "Update SKU per Location Date"; Date)
         {
             Caption = 'Update SKU per Location Date';
+            DataClassification = CustomerContent;
         }
         field(17; "Update SKU per Location Time"; Time)
         {
             Caption = 'Update SKU per Location Time';
+            DataClassification = CustomerContent;
         }
         field(18; "No. of Loc. Scan not started"; Integer)
         {
@@ -180,6 +195,7 @@ table 5594100 "BET FN Pull Back Header"
         field(22; "All Sizes"; Boolean)
         {
             Caption = 'All Sizes send back';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -189,6 +205,7 @@ table 5594100 "BET FN Pull Back Header"
         field(23; Startdate; Date)
         {
             Caption = 'Start date';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -198,6 +215,7 @@ table 5594100 "BET FN Pull Back Header"
         field(24; Enddate; Date)
         {
             Caption = 'End date';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -207,6 +225,7 @@ table 5594100 "BET FN Pull Back Header"
         field(25; "Return Reason Code"; Code[10])
         {
             Caption = 'Return Reason Code';
+            DataClassification = CustomerContent;
             TableRelation = "Return Reason";
 
             trigger OnValidate()
@@ -231,6 +250,7 @@ table 5594100 "BET FN Pull Back Header"
         field(200; "Purchaser Code"; Code[10])
         {
             Caption = 'Purchaser Code';
+            DataClassification = CustomerContent;
             TableRelation = "Salesperson/Purchaser";
         }
         field(201; "Total Inventory"; Decimal)
@@ -316,16 +336,15 @@ table 5594100 "BET FN Pull Back Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         FashionSetup_LT.Get();
-        with PullBackHeader_LT do begin
-            PullBackHeader_LT := Rec;
-            FashionSetup_LT.TestField("Pull Back Nos.");
-            if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", "No. Series")
-            then begin
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := PullBackHeader_LT;
-                exit(true);
-            end;
+        PullBackHeader_LT := Rec;
+        FashionSetup_LT.TestField("Pull Back Nos.");
+        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", PullBackHeader_LT."No. Series")
+        then begin
+            NoSeriesMgt_LC.SetSeries(PullBackHeader_LT."No.");
+            Rec := PullBackHeader_LT;
+            exit(true);
         end;
+
     end;
 
     procedure CheckPullBackLocation(PullBackHeader_PT: Record "BET FN Pull Back Header")
