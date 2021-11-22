@@ -340,6 +340,13 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
+            part("BET FN Value Added Serv. FB"; "BET FN Value Added Serv. FB")
+            {
+                ApplicationArea = All;
+                Provider = WhseShptLines;
+                SubPageLink = "Source Table" = const(7321),
+                              "Source SystemId" = field(SystemId);
+            }
         }
     }
 

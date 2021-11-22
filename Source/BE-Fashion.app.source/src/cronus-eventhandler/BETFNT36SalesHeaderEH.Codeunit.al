@@ -1,12 +1,22 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 36 "Sales Header".
-/// Modules: [cronus-object-functions] [commission] [intercompany] [transfer-customer] [customer-block]
+/// Modules: [cronus-object-functions] [commission] [intercompany] [transfer-customer] [customer-block] [value-added-services]
 /// </summary>
 codeunit 5407803 "BET FN T36SalesHeaderEH"
 {
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertEvent', '', false, false)]
+    local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
+    var
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [value-added-services]
+            BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
+    end;
+    
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
@@ -22,6 +32,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Set "commission calculation header" status to closed.
@@ -30,6 +41,9 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
             // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
             ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
+
+            // [value-added-services]
+            BETFNValueAddedServMgt_LC.TraceSalesHeaderOnDelete(Rec);
         end;
     end;
 
@@ -283,6 +297,15 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     begin
         // [commission] Clear single instance buffer before RecreateSalesLines().
         DocCommissionLineBuffer_LC.ClearBuffer();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Sell-to Customer No.', false, false)]
+    local procedure OnAfterValidateSellToCustomerNo_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        // [value-added-services]
+        BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
     end;
 }
 

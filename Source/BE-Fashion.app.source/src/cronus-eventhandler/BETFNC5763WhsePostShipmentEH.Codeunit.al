@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5763 "Whse.-Post Shipment".
-/// Modules: [warehouse-shipment] [fashion-documents] 
+/// Modules: [warehouse-shipment] [fashion-documents] [value-added-services]
 /// </summary>
 codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
 {
@@ -44,9 +44,13 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     local procedure OnCreatePostedShptLineOnBeforePostedWhseShptLineInsert_FN(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; WhseShptLine: Record "Warehouse Shipment Line")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // [warehouse-shipment] Fill FN fields.
         BETFNWhsePostShptFuncs.FillFNFieldsInPostedWhseShptLine(PostedWhseShptLine, WhseShptLine);
+
+        // [value-added-services]
+        BETFNValueAddedServMgt_LC.VASWhseShptLine2PostedWhseShptLine(WhseShptLine, PostedWhseShptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnAfterCreateWhseJnlLine', '', false, false)]
@@ -63,6 +67,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // [cronus-object-functions] FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
         BETFNWhsePostShptFuncs.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
@@ -74,6 +79,9 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
             PostedWhseShipmentHeader.SystemId,
             false
         );
+
+        // [value-added-services]
+        BETFNValueAddedServMgt_LC.VASWhseShptHeader2PostedWhseShptHeader(WarehouseShipmentHeader, PostedWhseShipmentHeader);
     end;
 }
 

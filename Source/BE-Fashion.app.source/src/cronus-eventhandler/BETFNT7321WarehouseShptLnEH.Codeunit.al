@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7321 "Warehouse Shipment Line".
-/// Modules: [cronus-object-functions] [prepayment] [pmde]
+/// Modules: [cronus-object-functions] [prepayment] [pmde] [value-added-services]
 /// </summary>
 codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
 {
@@ -9,6 +9,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
     var
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if RunTrigger and (not Rec.IsTemporary) then begin
             // [cronus-object-functions] Delete package lines.
@@ -16,6 +17,9 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
 
             // [prepayment]
             PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipmentForLine(Rec);
+
+            // [value-added-services]
+            BETFNValueAddedServMgt_LC.TraceWhseShptLineOnDelete(Rec); // beterna FD 02.11.20211
         end;
     end;
 

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5750 "Whse.-Create Source Document".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [value-added-services]
 /// </summary>
 codeunit 5407901 "BET FN C5750WhseCreateSrcDocEH"
 {
@@ -74,6 +74,15 @@ codeunit 5407901 "BET FN C5750WhseCreateSrcDocEH"
     begin
         // [cronus-object-functions] Fill FN fields from Sales Line.
         WhseRcptLineFunctions_LC.FillFNFieldsInTransLine2Receipt(WhseReceiptLine, TransferLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnAfterCreateShptLineFromSalesLine', '', false, false)]
+    local procedure OnAfterCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    var
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        // [value-added-services]
+        BETFNValueAddedServMgt_LC.VASSalesLine2WhseShptLine(SalesLine, WarehouseShipmentLine);
     end;
 }
 

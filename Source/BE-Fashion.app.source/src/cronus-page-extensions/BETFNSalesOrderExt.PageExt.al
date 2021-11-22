@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [value-added-services]
 /// </summary>
 pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 {
@@ -455,6 +455,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
             }
+            part("BET FN Value Added Serv. FB"; "BET FN Value Added Serv. FB")
+            {
+                ApplicationArea = All;
+                Provider = SalesLines;
+                SubPageLink = "Source Table" = const(37),
+                              "Source SystemId" = field(SystemId);
+            }
         }
     }
 
@@ -492,6 +499,23 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                     // ...[fashion-documents]
+                end;
+            }
+            action("BET FN Value Added Services")
+            {
+                ApplicationArea = All;
+                Caption = 'Value Added Services';
+                ToolTip = 'Value Added Services';
+                Image = ServiceAccessories;
+
+                trigger OnAction()
+                var
+                    ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // [value-added-services]
+                    RecRef_LRR.GetTable(Rec);
+                    ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, false);
                 end;
             }
         }

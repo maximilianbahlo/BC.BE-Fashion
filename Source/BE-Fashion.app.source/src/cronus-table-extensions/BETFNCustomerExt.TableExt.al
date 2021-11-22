@@ -434,6 +434,14 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             FieldClass = FlowField;
         }
         #endregion [customer-block]
+        #region [value-added-service]
+        field(5594070; "BET FN Value Added ServGr. Cod"; Code[20])
+        {
+            Caption = 'Value Added Service Group Code';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Value Added Serv. Group";
+        }
+        #endregion [value-added-service]
     }
 
     keys

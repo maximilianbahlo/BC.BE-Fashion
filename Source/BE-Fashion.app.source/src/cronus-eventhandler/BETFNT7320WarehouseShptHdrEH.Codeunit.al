@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7320 "Warehouse Shipment Header".
-/// Modules: [cronus-object-functions] [customer-block] [prepayment] [pmde]
+/// Modules: [cronus-object-functions] [customer-block] [prepayment] [pmde] [value-added-services]
 /// </summary>
 codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 {
@@ -64,6 +64,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if RunTrigger and (not Rec.IsTemporary) then begin
             // [prepayment]
@@ -75,6 +76,9 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 
             // [pmde] Delete warehouse activity headers.
             WhseShpmtHeaderFunctions_LC.DeleteWarehouseActivityHeaders(Rec);
+
+            // [value-added-services]
+            BETFNValueAddedServMgt_LC.TraceWhseShptHeaderOnDelete(Rec);
         end;
     end;
 

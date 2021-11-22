@@ -187,6 +187,11 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a single Warehouse Shipment is used per Sales Order.';
                 }
+                field(BETFNValueAddedServGrCod; Rec."BET FN Value Added ServGr. Cod")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value Added Service Group Code.';
+                }
             }
             group("BET FN EDI")
             {
@@ -239,6 +244,23 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 RunPageLink = "Source No." = FIELD("No.");
                 RunPageView = SORTING(Type, "Source No.", Code)
                                   WHERE(Type = CONST(Customer));
+            }
+            action("BET FN Value Added Services")
+            {
+                ApplicationArea = All;
+                Caption = 'Value Added Services';
+                ToolTip = 'Value Added Services';
+                Image = ServiceAccessories;
+
+                trigger OnAction()
+                var
+                    ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // beterna FD 02.11.2021
+                    RecRef_LRR.GetTable(Rec);
+                    ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, true);
+                end;
             }
         }
         addlast("&Customer")

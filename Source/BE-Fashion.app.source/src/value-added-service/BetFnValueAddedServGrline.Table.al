@@ -1,0 +1,76 @@
+/// <summary>
+/// [value-added-services]
+/// Modules: 
+/// </summary>
+table 5594073 "BET FN Value Added Serv.GrLine"
+{
+    // version FN,VAS
+
+    // beterna FD 02.11.2021  - #16223 Value Added Services
+
+    Caption = 'Value Added Service Group Line';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "VAS Group Code"; Code[20])
+        {
+            Caption = 'VAS Group Code';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Value Added Serv. Group";
+        }
+        field(2; "Value Added Service Code"; Code[20])
+        {
+            Caption = 'Value Added Service Code';
+            DataClassification = CustomerContent;
+            NotBlank = true;
+            TableRelation = "BET FN Value Added Service";
+
+            trigger OnValidate()
+            var
+                ValueAddedService_LT: Record "BET FN Value Added Service";
+            begin
+                if ValueAddedService_LT.Get("Value Added Service Code") then
+                    Sequence := ValueAddedService_LT.Sequence;
+            end;
+        }
+        field(3; "VAS Description"; Text[100])
+        {
+            CalcFormula = lookup("BET FN Value Added Service".Description where(Code = field("Value Added Service Code")));
+            Caption = 'VAS Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(4; "VAS Applies-To"; Option)
+        {
+            CalcFormula = lookup("BET FN Value Added Service"."Applies-To" where(Code = field("Value Added Service Code")));
+            Caption = 'VAS Applies-to';
+            Editable = false;
+            FieldClass = FlowField;
+            OptionCaption = 'Document,Position';
+            OptionMembers = Document,Position;
+        }
+        field(5; Sequence; Integer)
+        {
+            Caption = 'Sequence';
+            DataClassification = CustomerContent;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "VAS Group Code", "Value Added Service Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; Sequence)
+        {
+            MaintainSIFTIndex = false;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

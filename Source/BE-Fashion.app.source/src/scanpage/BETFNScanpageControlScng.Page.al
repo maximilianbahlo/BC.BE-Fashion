@@ -1,6 +1,6 @@
 /// <summary>
 /// [scanpage]
-/// Modules: 
+/// Modules: [value-added-services]
 /// </summary>
 page 5407509 "BET FN Scanpage Control Scng"
 {
@@ -316,6 +316,10 @@ page 5407509 "BET FN Scanpage Control Scng"
             {
                 ApplicationArea = All;
                 Visible = ShowCustShipComments_G;
+            }
+            part(ValueAddedServicesPage; "BET FN Value Added Serv. FB")
+            {
+                ApplicationArea = All;
             }
         }
     }
@@ -1107,6 +1111,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();
                     UpdateQuantities();
+                    GetValueAddedServices(0);  // [value-added-services]
                     Hint_G := StrSubstNo(ChosenPackageManuallyTxt, PackageHeader_GT."No.");
                     ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
                     ClearValues(2);
@@ -1123,6 +1128,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();
                     UpdateQuantities();
+                    GetValueAddedServices(0);  // [value-added-services]
                     ClearValues(1);
                     Hint_G := StrSubstNo(WhseShipScannedTxt, WarehouseShipmentHeader_GT."No.");
                 end else
@@ -1181,6 +1187,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
                     EAN_GT := EAN_LT;
                     GeneralScanMgt_LC.ScannEANToPackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
+                    GetValueAddedServices(0);  // [value-added-services]
                     Hint_G := StrSubstNo(QtyOfItemScannedTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
@@ -1512,6 +1519,39 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         if PackageHeader_GT."Shipping Unit" <> '' then
             ShippingUnit_LT.Get(PackageHeader_GT."Shipping Unit");
+    end;
+
+    // [value-added-services]
+    local procedure GetValueAddedServices(Type_P: Option Document,Item)
+    var
+        ValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+    begin
+        case Type_P of
+            Type_P::Document:
+                begin
+                    ValueAddedServicesAssigned_LT.Reset();
+                    ValueAddedServicesAssigned_LT.FilterGroup(4);
+                    ValueAddedServicesAssigned_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
+                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId", WarehouseShipmentHeader_GT.SystemId);
+                    ValueAddedServicesAssigned_LT.FilterGroup(0);
+                end;
+            Type_P::Item:
+                begin
+                    WarehouseShipmentLine_LT.Reset();
+                    WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+                    WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
+                    if WarehouseShipmentLine_LT.FindFirst then;
+
+                    ValueAddedServicesAssigned_LT.Reset();
+                    ValueAddedServicesAssigned_LT.FilterGroup(4);
+                    ValueAddedServicesAssigned_LT.SetRange("Source Table", Database::"Warehouse Shipment Line");
+                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId",WarehouseShipmentLine_LT.SystemId);
+                    ValueAddedServicesAssigned_LT.FilterGroup(0);
+                end;
+        end;
+
+        CurrPage.ValueAddedServicesPage.Page.SetVASFilters(ValueAddedServicesAssigned_LT);
     end;
 }
 

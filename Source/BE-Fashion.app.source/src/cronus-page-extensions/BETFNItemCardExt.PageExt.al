@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [value-added-services]
 /// </summary>
 pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 {
@@ -977,6 +977,26 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Category4;
+            }
+        }
+        addafter(Identifiers)
+        {
+            action(ValueAddedServices)
+            {
+                ApplicationArea = All;
+                Caption = 'Value Added Services';
+                ToolTip = 'Value Added Services';
+                Image = ServiceAccessories;
+
+                trigger OnAction()
+                var
+                    ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // [value-added-services]
+                    RecRef_LRR.GetTable(Rec);
+                    ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, true);
+                end;
             }
         }
     }

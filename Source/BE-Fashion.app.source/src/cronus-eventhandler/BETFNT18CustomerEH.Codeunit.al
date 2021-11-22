@@ -26,6 +26,15 @@ codeunit 5407802 "BET FN T18CustomerEH"
         CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReasonOnCustomer(Rec, xRec, CurrFieldNo);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterValidateEvent', 'BET FN Value Added ServGr. Cod', false, false)]
+    local procedure OnAfterValidateValueAddedServiceGroup_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    var
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        // beterna FD 02.11.2021
+        BETFNValueAddedServMgt_LC.CustomerOnAfterValidateValueAddedServiceGroup(Rec, xRec, CurrFieldNo);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::Customer, 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var

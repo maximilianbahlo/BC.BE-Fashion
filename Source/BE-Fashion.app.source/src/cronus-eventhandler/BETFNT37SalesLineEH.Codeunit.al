@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 37 "Sales Line".
-/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [consignment] [price-calculation]
+/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [consignment] [price-calculation] [value-added-services]
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
@@ -24,6 +24,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
@@ -32,6 +33,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
                 // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TraceSalesLineOnInsert(Rec);
+
+                // [value-added-services] insert
+                BETFNValueAddedServMgt_LC.TraceSalesLineOnInsert(Rec);
             end;
     end;
 
@@ -65,6 +69,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
         LotMgt_LC: Codeunit "BET FN Lot Mgt";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Delete sales commission lines for sales line.
@@ -82,6 +87,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
             // [adv-text] Adv Text Mgt delete.
             FashionExtendedTextMgt_LC.TraceSalesLineOnDelete(Rec);
+
+            // [value-added-services] delete
+            BETFNValueAddedServMgt_LC.TraceSalesLineOnDelete(Rec);
         end;
     end;
 
@@ -165,6 +173,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // [cronus-object-functions]  Get() item variant, size run, size or colour if only one of them exists for the item.
         SalesLineFunctions_LC.CallGetSingleFashionAttributesForItemNo(Rec, CurrFieldNo);
@@ -178,6 +187,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
             // [adv-text] Adv Text Mgt.
             FashionExtendedTextMgt_LC.TraceSalesLineValidates(Rec, xRec, Rec.FieldNo("No."));
+
+            // [value-added-services] validate
+            BETFNValueAddedServMgt_LC.TraceSalesLineValidates(Rec, xRec, Rec.FieldNo("No."));
         end;
     end;
 

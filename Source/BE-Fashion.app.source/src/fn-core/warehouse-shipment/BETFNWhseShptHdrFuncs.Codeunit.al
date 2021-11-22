@@ -40,6 +40,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         SalesHeader_LT: Record "Sales Header";
         PaymentMethod_LT: Record "Payment Method";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // beterna CLI 30.07.19
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
@@ -80,6 +81,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             PaymentMethod_LT.Get(SalesHeader_LT."Payment Method Code");
             WhseShpmtHeader_PT."BET FN Charge Forward" := PaymentMethod_LT."BET FN Is COD";
         end;
+
+        BETFNValueAddedServMgt_LC.VASSalesHeader2WhseShptHeader(SalesHeader_LT, WhseShpmtHeader_PT); // beterna FD 02.11.2021
         // ...BEDAV FL 24.03.16
     end;
 
