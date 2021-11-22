@@ -320,12 +320,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     Company_LT.FindSet();
                     repeat
                         if Company_LT.Name <> "BET FN Attached To Company" then begin
-                            ItemLedgerEntry_LT.ChangeCompany(Company_LT.Name);
-                            ItemLedgerEntry_LT.Reset();
-                            ItemLedgerEntry_LT.SetCurrentKey("Entry Type", "Location Code");
-                            ItemLedgerEntry_LT.SetRange("Location Code", Code);
-                            if not ItemLedgerEntry_LT.IsEmpty() then
-                                Error(LocationCannotBeAssignedToCompanyErr, Code, "BET FN Attached To Company", Company_LT.Name);
+                            if ItemLedgerEntry_LT.ChangeCompany(Company_LT.Name) then begin
+                                ItemLedgerEntry_LT.Reset();
+                                ItemLedgerEntry_LT.SetCurrentKey("Entry Type", "Location Code");
+                                ItemLedgerEntry_LT.SetRange("Location Code", Code);
+                                if not ItemLedgerEntry_LT.IsEmpty() then
+                                    Error(LocationCannotBeAssignedToCompanyErr, Code, "BET FN Attached To Company", Company_LT.Name);
+                            end;
                         end;
                     until Company_LT.Next() = 0;
                 end;

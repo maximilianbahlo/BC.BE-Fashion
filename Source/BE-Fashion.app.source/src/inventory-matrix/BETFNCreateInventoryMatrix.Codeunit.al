@@ -367,31 +367,50 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                         InventoryMatrixFilter_PT,
                                         CheckCompanyInLocationFilter_L) then begin
                     ValueEntry_LT.Reset();
-                    ValueEntry_LT.ChangeCompany(Company_LT.Name);
-                    ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code");
-                    ValueEntry_LT.SetRange("Item No.", ItemNo_P);
+                    if ValueEntry_LT.ChangeCompany(Company_LT.Name) then begin
+                        ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code");
+                        ValueEntry_LT.SetRange("Item No.", ItemNo_P);
 
-                    if LocationCode_P = '' then begin          // wg. Zahlen für Gesamtunternehmen
-                        ValueEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
-                    end else
-                        ValueEntry_LT.SetRange("Location Code", LocationCode_P);
+                        if LocationCode_P = '' then begin          // wg. Zahlen für Gesamtunternehmen
+                            ValueEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+                        end else
+                            ValueEntry_LT.SetRange("Location Code", LocationCode_P);
 
-                    ValueEntry_LT.SetFilter("BET FN Colour", Colour_P);
-                    ValueEntry_LT.SetFilter("BET FN Size Run", SizeRun_P);
+                        ValueEntry_LT.SetFilter("BET FN Colour", Colour_P);
+                        ValueEntry_LT.SetFilter("BET FN Size Run", SizeRun_P);
 
-                    if Datefilter_P <> 0D then
-                        ValueEntry_LT.SetFilter("Posting Date", '..%1', Datefilter_P);
+                        if Datefilter_P <> 0D then
+                            ValueEntry_LT.SetFilter("Posting Date", '..%1', Datefilter_P);
 
-                    for i_L := 1 to ArrayLen(Sizes_P) do begin
-                        if Sizes_P[i_L] <> '' then begin
-                            if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
-                                ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
-                            else
-                                ValueEntry_LT.SetRange("BET FN Size", Sizes_P[i_L]);
-                            if not ValueEntry_LT.IsEmpty() then begin
+                        for i_L := 1 to ArrayLen(Sizes_P) do begin
+                            if Sizes_P[i_L] <> '' then begin
+                                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
+                                    ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
+                                else
+                                    ValueEntry_LT.SetRange("BET FN Size", Sizes_P[i_L]);
+                                if not ValueEntry_LT.IsEmpty() then begin
+                                    ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+
+                                    FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
+                                    if ValueEntry_LT."Item Ledger Entry Quantity" <> 0 then begin
+                                        if Format(FieldRef_L.Value()) = '' then
+                                            OldFieldValue_L := 0
+                                        else
+                                            Evaluate(OldFieldValue_L, Format(FieldRef_L.Value()));
+                                        FieldRef_L.Value(Format(OldFieldValue_L + ValueEntry_LT."Item Ledger Entry Quantity"));
+                                        QtyBuffer_L := QtyBuffer_L + ValueEntry_LT."Item Ledger Entry Quantity";
+                                    end;
+                                end;
+                            end;
+                        end;
+
+                        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                            ItemVariant_LT.Reset();
+                            ItemVariant_LT.SetCurrentKey("Item No.");
+                            ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
+                            if ItemVariant_LT.IsEmpty() then begin
                                 ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-
-                                FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
+                                FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1"));
                                 if ValueEntry_LT."Item Ledger Entry Quantity" <> 0 then begin
                                     if Format(FieldRef_L.Value()) = '' then
                                         OldFieldValue_L := 0
@@ -400,24 +419,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                     FieldRef_L.Value(Format(OldFieldValue_L + ValueEntry_LT."Item Ledger Entry Quantity"));
                                     QtyBuffer_L := QtyBuffer_L + ValueEntry_LT."Item Ledger Entry Quantity";
                                 end;
-                            end;
-                        end;
-                    end;
-
-                    if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
-                        ItemVariant_LT.Reset();
-                        ItemVariant_LT.SetCurrentKey("Item No.");
-                        ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
-                        if ItemVariant_LT.IsEmpty() then begin
-                            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                            FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1"));
-                            if ValueEntry_LT."Item Ledger Entry Quantity" <> 0 then begin
-                                if Format(FieldRef_L.Value()) = '' then
-                                    OldFieldValue_L := 0
-                                else
-                                    Evaluate(OldFieldValue_L, Format(FieldRef_L.Value()));
-                                FieldRef_L.Value(Format(OldFieldValue_L + ValueEntry_LT."Item Ledger Entry Quantity"));
-                                QtyBuffer_L := QtyBuffer_L + ValueEntry_LT."Item Ledger Entry Quantity";
                             end;
                         end;
                     end;
