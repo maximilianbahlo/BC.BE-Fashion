@@ -1558,22 +1558,22 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             exit(true);
 
         if Company_P <> '' then
-            ItemLedgerEntry_LT.ChangeCompany(Company_P);
+            if ItemLedgerEntry_LT.ChangeCompany(Company_P) then begin
+                ItemLedgerEntry_LT.Reset();
+                ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open);
+                ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
+                ItemLedgerEntry_LT.SetRange(Open, true);
+                ItemLedgerEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
 
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open);
-        ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
-        ItemLedgerEntry_LT.SetRange(Open, true);
-        ItemLedgerEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+                if Colour_P <> '' then
+                    ItemLedgerEntry_LT.SetRange("BET FN Colour", Colour_P);
+                if SizeRun_P <> '' then
+                    ItemLedgerEntry_LT.SetRange("BET FN Size Run", SizeRun_P);
+                if LocationCode_P <> '' then
+                    ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
 
-        if Colour_P <> '' then
-            ItemLedgerEntry_LT.SetRange("BET FN Colour", Colour_P);
-        if SizeRun_P <> '' then
-            ItemLedgerEntry_LT.SetRange("BET FN Size Run", SizeRun_P);
-        if LocationCode_P <> '' then
-            ItemLedgerEntry_LT.SetRange("Location Code", LocationCode_P);
-
-        exit(not ItemLedgerEntry_LT.IsEmpty());
+                exit(not ItemLedgerEntry_LT.IsEmpty());
+            end;
         // ... BEDAV EB BSF 09.07.2015
     end;
 
