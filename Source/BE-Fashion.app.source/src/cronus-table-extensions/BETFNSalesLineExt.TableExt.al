@@ -907,6 +907,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Source Line No.';
             DataClassification = CustomerContent;
         }
+        #region [return-registration]
+        field(5407710; "BET FN Registered Quantity"; Decimal)
+        {
+            Caption = 'Registered Quantity';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+        }
+        #endregion [return-registration]
         #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {

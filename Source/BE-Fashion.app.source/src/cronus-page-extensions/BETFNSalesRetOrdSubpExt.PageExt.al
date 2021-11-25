@@ -95,6 +95,14 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
         addafter(Quantity)
         {
+            field("BET FN Registered Quantity"; Rec."BET FN Registered Quantity")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies how many units were registered for return.';
+                BlankZero = true;
+                Editable = false;
+            }
+
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;

@@ -687,5 +687,36 @@ codeunit 5079400 "BET FN Sales Header Functions"
             else
                 DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
     end;
+
+    /// <summary>
+    /// Registers a return order and moves any Quantities to "Registered Quantity"
+    /// </summary>
+    /// <param name="SalesHeader">The return order to be registered.</param>
+    /// <param name="WithConfirmation">True will ask for confirmation. False otherwise.</param>
+    procedure RegisterReturnOrder(var SalesHeader: Record "Sales Header"; WithConfirmation: Boolean)
+    var
+        SalesLine: Record "Sales Line";
+        RegisterQst: Label 'Do you want to register the return order?';
+    begin
+        if SalesHeader."BET FN Return Registered" then
+            exit;
+
+        if WithConfirmation and GuiAllowed() then
+            if not Confirm(RegisterQst, false) then
+                exit;
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true, false) then
+            repeat
+                SalesLine."BET FN Registered Quantity" := SalesLine.Quantity;
+                SalesLine.Validate(Quantity, 0);
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+
+        SalesHeader."BET FN Return Registered" := true;
+        SalesHeader.Modify();
+    end;
 }
 

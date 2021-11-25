@@ -98043,6 +98043,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method PostMarkedDocuments_FN - NamedType WrongDocumentTypeForPostingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 1704316767 - NamedType 1035661073" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to register the return order?</source>
+          <target state="translated">Wollen sie die Retoure anmelden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method RegisterReturnOrder - NamedType RegisterQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2688940657 - NamedType 3435808130" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to Change the return reason on the sales lines %1?\Continue.</source>
           <target state="translated">Wollen Sie für die %1 Zeilen einen Reklamationsgrund eintragen?\Fortfahren!</target>
@@ -273531,6 +273537,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3427774304 - Control 31560748 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
+          <source>Specifies how many units were registered for return.</source>
+          <target state="translated">Gibt an, wie viele Einheiten zur Rücksendung angemeldet wurden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Control BET FN Registered Quantity - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 73301075 - Action 3376284734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Print</source>
           <target state="translated">Drucken</target>
@@ -273621,6 +273633,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Control BET FN Prices Including VAT - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 73301075 - Control 1770406319 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+          <source>Specifies if a retrieval of the return was arranged.</source>
+          <target state="translated">Gibt an, ob eine Rückholung veranlasst wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Control BET FN Retrieval Arranged - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 73301075 - Control 2446292849 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+          <source>Specifies if the return was refused.</source>
+          <target state="translated">Gibt an, ob die Annahme verweigert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Control BET FN Return Refused - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 73301075 - Control 2761688915 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+          <source>Specifies if the return order was registered.</source>
+          <target state="translated">Gibt an, ob die Retoure angemeldet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Control BET FN Return Registered - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 73301075 - Control 899270867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+          <source>Specifies the type of the return order.</source>
+          <target state="translated">Gibt die Art der Retoure an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Control BET FN Return Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 73301075 - Control 1160487899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Specifies the Shipment Method Code.</source>
           <target state="translated">Gibt 'Lieferbedingungscode' an.</target>
@@ -273644,6 +273680,18 @@
           <target state="translated">&amp;Gutschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Cred&amp;it Memos - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Action 337843674 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Register the return order. If there are quantities, they are moved to registered quantities.</source>
+          <target state="translated">Meldet die Retoure an. Falls Mengen angegeben sind, werden diese in angemeldete Mengen umgewandelt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Register Return Order - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Action 337843674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Register return order</source>
+          <target state="translated">Retoure anmelden</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Register Return Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Action 3376284734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Print</source>
@@ -273686,6 +273734,30 @@
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNExtDocsNew - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Control 899270867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies the type of the return order.</source>
+          <target state="translated">Gibt die Art der Retoure an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Return Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Control 1770406319 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies if a retrieval of the return was arranged.</source>
+          <target state="translated">Gibt an, ob eine Rückholung veranlasst wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Retrieval Arranged - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Control 2446292849 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies if the return was refused.</source>
+          <target state="translated">Gibt an, ob die Annahme verweigert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Return Refused - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Control 2761688915 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies if the return order was registered.</source>
+          <target state="translated">Gibt an, ob die Retoure angemeldet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Return Registered - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Control 245480921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Fast Entry</source>
@@ -290247,6 +290319,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Priority - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 1770406319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Retrieval arranged</source>
+          <target state="translated">Rückholung veranlasst</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Retrieval Arranged - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 2446292849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Return refused</source>
+          <target state="translated">Annahme verweigert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Return Refused - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 2761688915 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Registered</source>
+          <target state="translated">Angemeldet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Return Registered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 899270867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Return Type</source>
+          <target state="translated">Reklamationstyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Return Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1187800807 - Field 899270867 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Return,Complaint</source>
+          <target state="translated">Rücksendung,Reklamation</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Return Type - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1187800807 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
           <source>Shipment Method Description</source>
           <target state="translated">Lieferbedingung Beschreibung</target>
@@ -290672,6 +290774,36 @@
           <target state="translated">Priorität</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Priority - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 1770406319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Retrieval arranged</source>
+          <target state="translated">Rückholung veranlasst</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Retrieval Arranged - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 2446292849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Return refused</source>
+          <target state="translated">Annahme verweigert</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Return Refused - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 2761688915 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Registered</source>
+          <target state="translated">Angemeldet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Return Registered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 899270867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Return Type</source>
+          <target state="translated">Reklamationstyp</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Return Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 899270867 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Return,Complaint</source>
+          <target state="translated">Rücksendung,Reklamation</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Return Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Shipment Method Description</source>
@@ -292071,6 +292203,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 744369554 - Field 31560748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
+          <source>Registered Quantity</source>
+          <target state="translated">Menge angemeldet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Registered Quantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 626673873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Retail Consigment Type</source>
           <target state="translated">Retail-Konsignationsart</target>
@@ -292664,6 +292802,12 @@
           <target state="translated">Realisierter Brutto-VK (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1565348768 - Field 31560748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Registered Quantity</source>
+          <target state="translated">Menge angemeldet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Registered Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 626673873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Retail Consigment Type</source>

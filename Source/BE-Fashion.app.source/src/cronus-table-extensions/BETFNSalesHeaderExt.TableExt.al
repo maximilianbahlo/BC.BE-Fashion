@@ -771,6 +771,30 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             FieldClass = FlowField;
         }
         #endregion [customer-block]
+        #region [return-registration]
+        field(5407710; "BET FN Return Type"; Option)
+        {
+            Caption = 'Return Type';
+            DataClassification = CustomerContent;
+            OptionMembers = Return,Complaint;
+            OptionCaption = 'Return,Complaint';
+        }
+        field(5407711; "BET FN Return Registered"; Boolean)
+        {
+            Caption = 'Registered';
+            DataClassification = CustomerContent;
+        }
+        field(5407712; "BET FN Return Refused"; Boolean)
+        {
+            Caption = 'Return refused';
+            DataClassification = CustomerContent;
+        }
+        field(5407713; "BET FN Retrieval Arranged"; Boolean)
+        {
+            Caption = 'Retrieval arranged';
+            DataClassification = CustomerContent;
+        }
+        #endregion [return-registration]
         #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {

@@ -6,6 +6,33 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 {
     layout
     {
+        addbefore("Sell-to Customer No.")
+        {
+            field("BET FN Return Type"; Rec."BET FN Return Type")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the type of the return order.';
+            }
+        }
+        addbefore(Status)
+        {
+            field("BET FN Return Registered"; Rec."BET FN Return Registered")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies if the return order was registered.';
+                Editable = false;
+            }
+            field("BET FN Return Refused"; Rec."BET FN Return Refused")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies if the return was refused.';
+            }
+            field("BET FN Retrieval Arranged"; Rec."BET FN Retrieval Arranged")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies if a retrieval of the return was arranged.';
+            }
+        }
         addafter(Status)
         {
             group("BET FN Fast Entry")
@@ -249,6 +276,24 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 begin
                     Clear(AvailabilityCalcMgt_LC);
                     AvailabilityCalcMgt_LC.ShowSalesCrMemoFromReturnOrder(Rec."No.");
+                end;
+            }
+        }
+
+        addafter(GetPostedDocumentLinesToReverse)
+        {
+            action("BET FN Register Return Order")
+            {
+                ApplicationArea = All;
+                Caption = 'Register return order';
+                ToolTip = 'Register the return order. If there are quantities, they are moved to registered quantities.';
+                Image = Register;
+
+                trigger OnAction()
+                var
+                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                begin
+                    BETFNSalesHeaderFunctions.RegisterReturnOrder(Rec, true);
                 end;
             }
         }

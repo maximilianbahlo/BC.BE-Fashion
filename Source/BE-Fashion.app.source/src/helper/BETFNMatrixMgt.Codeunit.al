@@ -5520,7 +5520,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 );
 
                 // Menge eintragen
-                QuantityBuffer_L := TempSalesLine_LTT.Quantity;
+                if SalesHeader_PT."BET FN Return Registered" then
+                    QuantityBuffer_L := TempSalesLine_LTT."BET FN Registered Quantity"
+                else
+                    QuantityBuffer_L := TempSalesLine_LTT.Quantity;
 
                 PrintMatrixContainer_PT.Get(PrintMatrixContainer_PT."Entry No.");
                 if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then

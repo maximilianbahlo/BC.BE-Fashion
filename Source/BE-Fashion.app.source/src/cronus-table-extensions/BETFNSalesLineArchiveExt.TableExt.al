@@ -565,6 +565,14 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
         #endregion [consignment]
+        #region [return-registration]
+        field(5407710; "BET FN Registered Quantity"; Decimal)
+        {
+            Caption = 'Registered Quantity';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+        }
+        #endregion [return-registration]
         #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {

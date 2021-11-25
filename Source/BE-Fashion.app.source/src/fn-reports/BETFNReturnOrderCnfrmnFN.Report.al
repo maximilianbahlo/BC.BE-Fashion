@@ -282,8 +282,9 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     column(No_TempSalesLine; ReportNo_G)
                     {
                     }
-                    column(Qty_TempSalesLine; "Sales Line".Quantity)
+                    column(Qty_TempSalesLine; SalesLineQuantity)
                     {
+                        DecimalPlaces = 0 : 5;
                     }
                     column(UOM_TempSalesLine; "Sales Line"."Unit of Measure")
                     {
@@ -539,6 +540,10 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
 
                         ReportNo_G := GetReportNo("Sales Line"."No."); //BEDAV SF 28.03.15
 
+                        if "Sales Header"."BET FN Return Registered" then
+                            SalesLineQuantity := "Sales Line"."BET FN Registered Quantity"
+                        else
+                            SalesLineQuantity := "Sales Line".Quantity;
                     end;
 
                     trigger OnPostDataItem()
@@ -1716,6 +1721,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         CurrencyCode_G: Code[10];
         TotalLineAmount_G: Decimal;
         TotalInvDiscAmount_G: Decimal;
+        SalesLineQuantity: Decimal;
         [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
