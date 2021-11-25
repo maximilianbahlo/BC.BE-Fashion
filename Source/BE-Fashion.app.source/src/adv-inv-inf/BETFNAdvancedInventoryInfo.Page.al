@@ -533,6 +533,7 @@ page 5232691 "BET FN Advanced Inventory Info"
                 Tooltip = 'Search';
                 Image = View;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'F7';
@@ -550,7 +551,7 @@ page 5232691 "BET FN Advanced Inventory Info"
                 Image = "Order";
                 Promoted = true;
                 PromotedOnly = true;
-                PromotedCategory = Category4;
+                PromotedCategory = Process;
                 PromotedIsBig = true;
 
                 trigger OnAction()

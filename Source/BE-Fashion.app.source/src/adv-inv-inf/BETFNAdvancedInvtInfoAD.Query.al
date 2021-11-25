@@ -19,6 +19,9 @@ query 5407635 "BET FN Advanced Invt Info AD"
             filter(Location_Code_Filter; "Location Code")
             {
             }
+            Filter(Target_Location_Code_Filter; "Target Location Code")
+            {
+            }
             filter(ItemNo_Filter; "Item No.")
             {
             }
@@ -50,6 +53,9 @@ query 5407635 "BET FN Advanced Invt Info AD"
             {
             }
             column(Location_Code; "Location Code")
+            {
+            }
+            column(Target_Location_Code; "Target Location Code")
             {
             }
             column(Expected_Receipt_Date; "Expected Receipt Date")

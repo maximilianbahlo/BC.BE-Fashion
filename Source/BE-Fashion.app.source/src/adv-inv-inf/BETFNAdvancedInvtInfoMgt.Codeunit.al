@@ -250,7 +250,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     begin
         Clear(AdvancedInvInformationAD_LQ);
         if LocationFilter_P <> '' then
-            AdvancedInvInformationAD_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
+            AdvancedInvInformationAD_LQ.SetFilter(Target_Location_Code_Filter, LocationFilter_P);
         AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, ItemNo_P);
         AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, Colour_P);
         AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, SizeRun_P);
@@ -398,8 +398,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                                    CheckIfAssemblyOutputQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfAssemblyConsumptionQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfTransferShipmentQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfTransferReceiptQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run"))
-
+                                   CheckIfTransferReceiptQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
+                                   OR CheckIfAdviceQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
+                                   )
                                    then begin
 
                                     //### Bestandszeile
@@ -577,7 +578,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         Clear(Quantity_R);
 
         if Location_P <> '' then
-            AdvancedInvInformationAD_LQ.SetRange(Location_Code_Filter, Location_P);
+            AdvancedInvInformationAD_LQ.SetRange(Target_Location_Code_Filter, Location_P);
 
         if DocumentNo_P <> '' then
             AdvancedInvInformationAD_LQ.SetRange(Document_No_Filter, DocumentNo_P);
@@ -708,6 +709,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     begin
         LineCreated_L := false;
         Location_LT.Reset();
+        Location_LT.SetRange("BET FN Advice Location", false);
         if LocationFilter_G <> '' then
             Location_LT.SetFilter(Code, LocationFilter_G);
         if Location_LT.FindSet() then begin
@@ -922,7 +924,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                                       TempAdvancedInventoryInformation_GTT."Item No.",
                                       TempAdvancedInventoryInformation_GTT.Colour,
                                       TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationAD_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
+            AdvancedInvInformationAD_LQ.SetFilter(Target_Location_Code_Filter, LocationFilter_P);
             AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
             AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
             AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
@@ -945,7 +947,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
                     AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
                     AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAD_LQ.Location_Code;
+                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAD_LQ.Target_Location_Code;
                     AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAD_LQ.Document_No;
                     AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
                     AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(AdviceTxt,
