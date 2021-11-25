@@ -165,6 +165,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     begin
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
+        LogisticCorrectionLine_LT.SetFilter("Item No.", '<>%', '');
         if LogisticCorrectionLine_LT.FindSet() then
             repeat
                 if not TempItem_LTT.Get(LogisticCorrectionLine_LT."Item No.") then begin
