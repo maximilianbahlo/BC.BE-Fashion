@@ -2,7 +2,7 @@
     {
         "Id":  "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
         "Name":  "System Application",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -14,7 +14,7 @@
     {
         "Id":  "437dbf0e-84ff-417a-965d-ed2bb9650972",
         "Name":  "Base Application",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -26,7 +26,7 @@
     {
         "Id":  "c1335042-3002-4257-bf8a-75c898ccb1b8",
         "Name":  "Application",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -74,7 +74,7 @@
     {
         "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
         "Name":  "Any",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -84,7 +84,7 @@
     {
         "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
         "Name":  "Library Assert",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -94,7 +94,7 @@
     {
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
         "Name":  "Test Runner",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -104,7 +104,7 @@
     {
         "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
         "Name":  "System Application Test Library",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -115,7 +115,7 @@
     {
         "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
         "Name":  "Library Variable Storage",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -126,7 +126,7 @@
     {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
         "Name":  "Tests-TestLibraries",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -137,7 +137,7 @@
     {
         "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
         "Name":  "BE-Fashion Tests",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -149,7 +149,7 @@
     {
         "Id": "16319982-4995-4fb1-8fb2-2b1e13773e3b",
         "Name": "AMC Banking 365 Fundamentals",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -159,7 +159,7 @@
     {
         "Id": "c512d720-63b9-4b26-b062-a0c09b4ed322",
         "Name": "Company Hub",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -169,7 +169,7 @@
     {
         "Id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
         "Name": "ELSTER VAT Localization for Germany",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -179,7 +179,7 @@
     {
         "Id": "2a89f298-7ffd-44a5-a7ce-e08dac98abce",
         "Name": "Essential Business Headlines",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -189,7 +189,7 @@
     {
         "Id": "3d5b2137-efeb-4014-8489-41d37f8fd4c3",
         "Name": "Late Payment Prediction",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -199,7 +199,7 @@
     {
         "Id": "d09fa965-9a2a-424d-b704-69f3b54ed0ce",
         "Name": "PayPal Payments Standard",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -209,7 +209,7 @@
     {
         "Id": "c526b3e9-b8ca-4683-81ba-fcd5f6b1472a",
         "Name": "Sales and Inventory Forecast",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -219,7 +219,7 @@
     {
         "Id": "8c972578-fe72-4aa5-ae51-cc5575fef2ea",
         "Name": "Send To Email Printer",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -229,7 +229,7 @@
     {
         "Id": "bae453ed-0fd8-4416-afdc-4b09db6c12c3",
         "Name": "WorldPay Payments Standard",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -239,7 +239,7 @@
     {
         "Id": "10cb69d9-bc8a-4d27-970a-9e110e9db2a5",
         "Name": "_Exclude_APIV2_",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -249,7 +249,7 @@
     {
         "Id": "8b3609cf-3947-44c3-9f20-ce6edc6da33f",
         "Name": "_Exclude_ClientAddIns_",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -259,7 +259,7 @@
     {
         "Id": "8afe7b40-8c87-4beb-ada0-451d1761bf95",
         "Name": "_Exclude_APIV1_",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -269,7 +269,7 @@
     {
         "Id": "75f1590f-55c5-4501-ae63-bada5534e852",
         "Name": "Performance Toolkit",
-        "Version": "19.0.29894.30693",
+        "Version": "19.1.31886.32186",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -279,7 +279,7 @@
     {
         "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
         "Name":  "Email - Outlook REST API",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -290,7 +290,7 @@
     {
         "Id":  "08d69832-9231-429e-be2c-8bab2c96905b",
         "Name":  "Email - Current User Connector",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -301,7 +301,7 @@
     {
         "Id":  "68e13fa3-217a-4be0-9141-99e5bf0ca818",
         "Name":  "Email - SMTP Connector",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -312,7 +312,7 @@
     {
         "Id":  "8aceb66c8-472e-437c-81d3-27e6c07d0f14",
         "Name":  "Email - Microsoft 365 Connector",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -323,7 +323,7 @@
     {
         "Id":  "66562109-c5eb-437e-bb8b-f4809337714e",
         "Name":  "OnPrem Permissions (DACH)",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -334,7 +334,7 @@
     {
         "Id":  "3d5b2137-efeb-4014-8489-41d37f8fd4c3",
         "Name":  "Late Payment Prediction",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -345,7 +345,7 @@
     {
         "Id":  "79b1a79a-2f66-4736-bc1b-8abb3537eb51",
         "Name":  "Simplified Bank Statement Import",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -356,7 +356,7 @@
     {
         "Id":  "8ac0f4d5-2f64-438c-8441-3cabccd78edc",
         "Name":  "OnPrem Permissions",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -367,7 +367,7 @@
     {
         "Id":  "2654d7e7-9afd-4947-9e02-6bb8f3e0cd04",
         "Name":  "Universal Print Integration (Preview)",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -378,7 +378,7 @@
     {
         "Id":  "10cb69d9-bc8a-4d27-970a-9e110e9db2a5",
         "Name":  "_Exclude_APIV2_",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -389,7 +389,7 @@
     {
         "Id":  "40860557-a18d-42ad-aecb-22b7dd80dc80",
         "Name":  "Permissions Mock",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -400,7 +400,7 @@
     {
         "Id":  "7961e9dc-a8e5-49b1-839b-3a78803a4cb8",
         "Name":  "Troubleshoot FA Ledger Entries",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
@@ -411,11 +411,22 @@
     {
         "Id":  "7819d79d-feea-4f09-bbed-5bbaca4bf323",
         "Name":  "Data Archive",
-        "Version":  "19.0.29894.30693",
+        "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
         "AppFile":  "C:\\Applications\\DataArchive\\app\\Microsoft_Data Archive.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "a53a4bb0-aa53-8ff8-77d6-fe3388db0eb8",
+        "Name":  "Recommended Apps",
+        "Version":  "19.1.31886.32186",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications\\recommendedapps\\source\\Microsoft_Recommended Apps.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     }
