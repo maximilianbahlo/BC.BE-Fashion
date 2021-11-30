@@ -284,50 +284,64 @@ page 5079242 "BET FN Item Category Tree List"
         Search_G: Text;
         SearchActive_G: Boolean;
 
+    /// <summary>
+    /// Creates Waregroup Tree
+    /// </summary>
     local procedure BuiltTree()
     var
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        ItemCategory_LT: Record "Item Category";
-        Sort_L: Code[20];
-        JumpToCode_L: Code[20];
+        ItemCategory: Record "Item Category";
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Sort: Code[20];
+        JumpToCode: Code[20];
     begin
         if not Rec.IsEmpty() then
             Rec.DeleteAll();
 
-        Division_LT.Reset();
-        Division_LT.FindSet();
+        BETFNFashionSetup.Get();
+
+        BETFNDivision.Reset();
+        BETFNDivision.FindSet();
         repeat
-            InsertNode(Division_LT.Code, Division_LT.Description, '', 0, Sort_L);
-            MainWaregroup_LT.Reset();
-            MainWaregroup_LT.SetCurrentKey(Division);
-            MainWaregroup_LT.SetRange(Division, Division_LT.Code);
-            if MainWaregroup_LT.FindSet() then
+            InsertNode(BETFNDivision.Code, BETFNDivision.Description, '', 0, Sort);
+            BETFNMainWaregroup.Reset();
+            BETFNMainWaregroup.SetCurrentKey(Division);
+            BETFNMainWaregroup.SetRange(Division, BETFNDivision.Code);
+            if (BETFNMainWaregroup.FindSet()) or
+               (not BETFNFashionSetup."Main Waregroups used")
+            then
                 repeat
-                    InsertNode(MainWaregroup_LT.Code, MainWaregroup_LT.Description, Division_LT.Code, 1, Sort_L);
-                    ItemCategory_LT.Reset();
-                    ItemCategory_LT.SetCurrentKey("BET FN Division", "BET FN Main Waregroup");
-                    ItemCategory_LT.SetRange("BET FN Division", MainWaregroup_LT.Division);
-                    ItemCategory_LT.SetRange("BET FN Main Waregroup", MainWaregroup_LT.Code);
-                    if ItemCategory_LT.FindSet() then
+                    if BETFNFashionSetup."Main Waregroups used" then
+                        InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, BETFNDivision.Code, 1, Sort);
+
+                    ItemCategory.Reset();
+                    ItemCategory.SetCurrentKey("BET FN Division", "BET FN Main Waregroup");
+                    if BETFNFashionSetup."Main Waregroups used" then begin
+                        ItemCategory.SetRange("BET FN Division", BETFNMainWaregroup.Division);
+                        ItemCategory.SetRange("BET FN Main Waregroup", BETFNMainWaregroup.Code);
+                    end else
+                        ItemCategory.SetRange("BET FN Division", BETFNDivision.Code);
+
+                    if ItemCategory.FindSet() then
                         repeat
-                            InsertNode(ItemCategory_LT.Code, ItemCategory_LT.Description, MainWaregroup_LT.Code, 2, Sort_L);
-                        until ItemCategory_LT.Next() = 0;
-                until MainWaregroup_LT.Next() = 0;
-        until Division_LT.Next() = 0;
+                            InsertNode(ItemCategory.Code, ItemCategory.Description, BETFNMainWaregroup.Code, 2, Sort);
+                        until ItemCategory.Next() = 0;
+                until BETFNMainWaregroup.Next() = 0;
+        until BETFNDivision.Next() = 0;
 
         if CalledFromCode_G <> '' then begin
             Rec.Reset();
             Rec.SetRange(Indentation, CalledFromIndent_G);
             Rec.SetRange("Parent Category", CalledFromCode_G);
             if Rec.FindFirst() then
-                JumpToCode_L := Rec.Code;
+                JumpToCode := Rec.Code;
         end;
 
         Rec.Reset();
         Rec.SetCurrentKey("Presentation Order");
-        if JumpToCode_L <> '' then
-            Rec.Get(JumpToCode_L)
+        if JumpToCode <> '' then
+            Rec.Get(JumpToCode)
         else
             if Rec.FindFirst() then;
     end;
