@@ -20537,7 +20537,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1403332158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pullback Nos.</source>
-          <target state="translated">Rückzug Nummernserie</target>
+          <target state="translated">Rückzugsnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Pull Back Nos. - Property Caption</note>
         </trans-unit>
@@ -20603,7 +20603,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1997421751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Restacking Nos.</source>
-          <target state="translated">Artikelumschichtungsnummern</target>
+          <target state="translated">Umschichtungsnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Restacking Nos. - Property Caption</note>
         </trans-unit>
@@ -135323,7 +135323,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1997421751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number-series for Restacking.</source>
-          <target state="translated">Gibt die Artikelumschichtungsnummern an.</target>
+          <target state="translated">Gibt die Umschichtungsnummer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Restacking Nos. - Property ToolTip</note>
         </trans-unit>
@@ -135503,19 +135503,19 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 3958843921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retail</source>
-          <target state="needs-l10n">Empfohlener VK-Preis</target>
+          <target state="needs-l10n">Retail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Retail - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2737491760 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Pullback Nos.</source>
-          <target state="translated">Gibt 'Rückzug Nummernserie' an.</target>
+          <target state="translated">Gibt 'Rückzugsnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control PullBackNos - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 901381973 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Restacking Nos.</source>
-          <target state="translated">Gibt 'Umschichtung Nummernserie' an.</target>
+          <target state="translated">Gibt 'Umschichtungsnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control RestackingNos - Property ToolTip</note>
         </trans-unit>
