@@ -151,11 +151,13 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -196,10 +198,15 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         Rec.FilterGroup(2);
         Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT SLSRPT");
         Rec.FilterGroup(0);
+
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN OUT SLSRPT Entry List");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN OUT SLSRPT Entry List");
     end;
 
     procedure SetTempRecord(var OUTSLSRPTEntry_PT: Record "BET FN EDI Export Entry")
@@ -227,4 +234,8 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
         OUTSLSRPTEntry_PT.Copy(Rec, true);
         CurrPage.SetSelectionFilter(OUTSLSRPTEntry_PT);
     end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }

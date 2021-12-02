@@ -88,6 +88,7 @@ page 5079316 "BET FN Inventory Matrix"
                         Tooltip = 'Specifies the Division Filter.';
                         Caption = 'Division Filter';
                         QuickEntry = false;
+                        Visible = DivisionVisible;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -114,6 +115,7 @@ page 5079316 "BET FN Inventory Matrix"
                         Tooltip = 'Specifies the Main Waregroup Filter.';
                         Caption = 'Main Waregroup Filter';
                         QuickEntry = false;
+                        Visible = MainWaregroupVisible;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -698,7 +700,12 @@ page 5079316 "BET FN Inventory Matrix"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
+
         SetItemNoFilter(Rec.GetFilter("Item No. Filter"));
 
         if Rec.GetFilter("Colour Filter") <> '' then
@@ -786,6 +793,8 @@ page 5079316 "BET FN Inventory Matrix"
         ShowWhsShipment_G: Boolean;
         DateFilterWhsShipment_G: Text[30];
         Barcode_G: Code[20];
+        MainWaregroupVisible: Boolean;
+        DivisionVisible: Boolean;
 
     procedure StartCalcualtion()
     begin

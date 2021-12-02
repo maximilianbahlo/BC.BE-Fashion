@@ -21,11 +21,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division.';
+                Visible = DivisionVisible;
             }
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
+                Visible = MainWaregroupVisible;
             }
         }
         addlast(Item)
@@ -1003,9 +1005,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
     trigger OnOpenPage()
     var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Card");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Card");
     end;
 
     trigger OnAfterGetRecord()
@@ -1017,6 +1022,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        DivisionVisible: Boolean;
         FDim1Editable_G: Boolean;
         FDim2Editable_G: Boolean;
         FDim3Editable_G: Boolean;
@@ -1027,6 +1033,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         FDim8Editable_G: Boolean;
         FDim9Editable_G: Boolean;
         FDim10Editable_G: Boolean;
+        MainWaregroupVisible: Boolean;
 
     procedure BETFNShowDim()
     var

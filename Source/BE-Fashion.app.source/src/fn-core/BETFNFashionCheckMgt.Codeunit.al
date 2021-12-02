@@ -1499,6 +1499,42 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(TableCaption_P <> '');
     end;
 
+    /// <summary>
+    /// Returns field visibility of division field, depending on Fashion Setup.
+    /// </summary>
+    /// <param name="PageID">Page ID of the page, which calls this function</param>
+    /// <returns>true, if "Division used" is set in Fashion Setup, false if not.</returns>
+    procedure GetDivisionFieldVisibility(PageID: Integer): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetDivisionFieldVisibility(PageID, IsHandled);
+        if IsHandled then
+            exit;
+
+        BETFNFashionSetup.Get();
+        exit(BETFNFashionSetup."Division used");
+    end;
+
+    /// <summary>
+    /// Returns field visibility of main waregroup field, depending on Fashion Setup.
+    /// </summary>
+    /// <param name="PageID">Page ID of the page, which calls this function</param>
+    /// <returns>true, if "Main Waregroup used" is set in Fashion Setup, false if not.</returns>
+    procedure GetMainWaregroupFieldVisibility(PageID: Integer): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetMainWaregroupFieldVisibility(PageID, IsHandled);
+        if IsHandled then
+            exit;
+
+        BETFNFashionSetup.Get();
+        exit(BETFNFashionSetup."Main Waregroups used");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFashionChecks(ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
@@ -1506,6 +1542,16 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFashionChecks(ItemJournalLine: Record "Item Journal Line"; BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDivisionFieldVisibility(PageID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetMainWaregroupFieldVisibility(PageID: Integer; var IsHandled: Boolean)
     begin
     end;
 }

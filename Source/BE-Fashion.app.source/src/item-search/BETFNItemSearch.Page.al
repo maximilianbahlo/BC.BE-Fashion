@@ -79,6 +79,7 @@ page 5407520 "BET FN Item Search"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Main Waregroup Filter.';
                         Caption = 'Main Waregroup Filter';
+                        Visible = MainWaregroupVisible;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -346,12 +347,13 @@ page 5407520 "BET FN Item Search"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Code.';
-                    Visible = false;
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup Code"; Rec."Main Waregroup Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Code.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -579,6 +581,8 @@ page 5407520 "BET FN Item Search"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         Rec.Reset();
         Rec.DeleteAll();
@@ -587,6 +591,9 @@ page 5407520 "BET FN Item Search"
         MaxNoOfEntries_G := 50;
         ParaTallSmall_G := '@';
         SearchOption_G := 2;
+
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item Search");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search");
     end;
 
     var
@@ -601,6 +608,8 @@ page 5407520 "BET FN Item Search"
         NoOfItems_G: Integer;
         ItemSearchLbl: Label 'Item Search';
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 
     local procedure CopyFiltersFromPage()
     begin

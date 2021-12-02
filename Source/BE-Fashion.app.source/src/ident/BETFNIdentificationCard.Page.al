@@ -121,11 +121,13 @@ page 5079438 "BET FN Identification Card"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -287,7 +289,17 @@ page 5079438 "BET FN Identification Card"
         ShowDim();
     end;
 
+    trigger OnOpenPage()
     var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Identification Card");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Identification Card");
+    end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
 
     procedure ShowDim()

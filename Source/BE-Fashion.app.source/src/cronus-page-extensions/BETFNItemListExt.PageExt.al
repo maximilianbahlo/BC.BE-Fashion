@@ -80,11 +80,13 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division Description.';
+                Visible = DivisionVisible;
             }
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
+                Visible = MainWaregroupVisible;
             }
             field("BET FN Main Waregroup Desc"; Rec."BET FN Main Waregroup Desc")
             {
@@ -405,4 +407,15 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item List");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item List");
+    end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }

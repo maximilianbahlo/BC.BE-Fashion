@@ -95,6 +95,7 @@ page 5232537 "BET FN Availability List"
                     Tooltip = 'Specifies the Main Waregroup.';
                     Style = Attention;
                     StyleExpr = "Main WaregroupAttention";
+                    Visible = MainWareGroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."Main Waregroup Description")
                 {
@@ -480,8 +481,11 @@ page 5232537 "BET FN Availability List"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         SetupMatrixForm();
+        MainWareGroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Availability List");
     end;
 
     var
@@ -604,6 +608,7 @@ page 5232537 "BET FN Availability List"
         "Field 20Attention": Boolean;
         [InDataSet]
         "Field 20Emphasize": Boolean;
+        MainWareGroupVisible: Boolean;
 
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[20] of Code[30]; AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
     var

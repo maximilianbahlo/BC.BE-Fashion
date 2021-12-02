@@ -111,11 +111,13 @@ page 5407772 "BET FN OUT INVRPT Entries"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -181,9 +183,18 @@ page 5407772 "BET FN OUT INVRPT Entries"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         Rec.FilterGroup(2);
         Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT INVRPT");
         Rec.FilterGroup(0);
+
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN OUT INVRPT Entries");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN OUT INVRPT Entries");
     end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }

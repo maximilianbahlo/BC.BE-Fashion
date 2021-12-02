@@ -82,21 +82,25 @@ page 5138689 "BET FN Model List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division Description.';
+                    Visible = DivisionVisible;
                 }
                 field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup Description.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -1571,11 +1575,15 @@ page 5138689 "BET FN Model List"
     trigger OnOpenPage()
     var
         ItemReferenceMgt: Codeunit "Item Reference Management";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
 
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model List");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model List");
     end;
 
     procedure GetSelectionFilter(): Code[80]
@@ -1864,5 +1872,9 @@ page 5138689 "BET FN Model List"
             BOMVisible_G := true;
         end;
     end;
+
+    var
+        MainWaregroupVisible: Boolean;
+        DivisionVisible: Boolean;
 }
 

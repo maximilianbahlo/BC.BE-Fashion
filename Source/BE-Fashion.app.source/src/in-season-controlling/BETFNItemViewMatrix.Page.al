@@ -370,6 +370,7 @@ page 5232687 "BET FN Item View Matrix"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -934,10 +935,13 @@ page 5232687 "BET FN Item View Matrix"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         InitPageParameters();   // beterna FD 04.09.18
         UpdateColumnsVisible();
         ShowWeekNosAndMonthCaption();
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item View Matrix");
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -1002,6 +1006,7 @@ page 5232687 "BET FN Item View Matrix"
         GrossSalesProfitCumulative_G: Boolean;
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
+        MainWaregroupVisible: Boolean;
 
     local procedure CallMatrixCreation()
     begin

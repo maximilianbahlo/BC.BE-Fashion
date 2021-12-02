@@ -12,11 +12,13 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Main Waregroup.';
+                Visible = MainWaregroupVisible;
             }
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Division.';
+                Visible = DivisionVisible;
             }
             field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
             {
@@ -139,4 +141,16 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Categories");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Categories");
+    end;
+
+    var
+        MainWaregroupVisible: Boolean;
+        DivisionVisible: Boolean;
 }

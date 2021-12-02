@@ -85,6 +85,7 @@ page 5138671 "BET FN Model Card"
             group(Waregroups)
             {
                 Caption = 'Waregroups';
+                Visible = DivisionVisible;
                 group(Division)
                 {
                     Caption = 'Division';
@@ -103,6 +104,7 @@ page 5138671 "BET FN Model Card"
                 group("Main Waregroup")
                 {
                     Caption = 'Main Waregroup';
+                    Visible = MainWaregroupVisible;
                     field(Control5079230; Rec."BET FN Main Waregroup")
                     {
                         ApplicationArea = All;
@@ -2104,16 +2106,21 @@ page 5138671 "BET FN Model Card"
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
+        MainWaregroupVisible: Boolean;
+        DivisionVisible: Boolean;
         SalesPriceListsText: Text;
 
     trigger OnOpenPage()
     var
         ItemReferenceMgt: Codeunit "Item Reference Management";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
 
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;
 
     procedure EnablePlanningControls()

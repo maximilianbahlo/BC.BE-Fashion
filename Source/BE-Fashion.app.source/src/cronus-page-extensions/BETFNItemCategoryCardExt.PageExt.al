@@ -25,11 +25,13 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("BET FN Manage Colours"; Rec."BET FN Manage Colours")
                 {
@@ -218,4 +220,16 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
             }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Category Card");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Category Card");
+    end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }

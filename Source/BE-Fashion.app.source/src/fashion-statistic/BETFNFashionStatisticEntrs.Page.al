@@ -56,11 +56,13 @@ page 5138632 "BET FN Fashion Statistic Entrs"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Division.';
+                    Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Main Waregroup.';
+                    Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -211,5 +213,17 @@ page 5138632 "BET FN Fashion Statistic Entrs"
             }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Fashion Statistic Entrs");
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Fashion Statistic Entrs");
+    end;
+
+    var
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }
 
