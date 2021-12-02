@@ -68,19 +68,21 @@ codeunit 5079410 "BET FN Item Functions"
             until ItemVariant_LT.Next() = 0;
     end;
 
-    procedure CopyDefaultValuesFromItemCategory(var Item_PT: Record Item; var xItem_PT: Record Item)
+    procedure CopyDefaultValuesFromItemCategory(var Item: Record Item; var xItem: Record Item)
     var
-        ItemCategory_LT: Record "Item Category";
+        ItemCategory: Record "Item Category";
     begin
         // aus T27 ausgelagert
-        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code")
-          or (xItem_PT."Item Category Code" = '')
+        if (Item."Item Category Code" <> xItem."Item Category Code")
+          or (xItem."Item Category Code" = '')
         then
-            if ItemCategory_LT.Get(Item_PT."Item Category Code") then begin
-                if Item_PT."Tax Group Code" = '' then
-                    Item_PT.Validate("Tax Group Code", ItemCategory_LT."BET FN Def Tax Group Code");
-                Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
+            if ItemCategory.Get(Item."Item Category Code") then begin
+                if Item."Tax Group Code" = '' then
+                    Item.Validate("Tax Group Code", ItemCategory."BET FN Def Tax Group Code");
+                Item.Validate("Costing Method", ItemCategory."BET FN Def Costing Method");
             end;
+
+        OnAfterCopyDefaultValuesFromItemCategory(ItemCategory, Item, xItem);
     end;
 
     procedure CreateEANCards_FN(Item_PT: Record Item)
@@ -748,83 +750,84 @@ codeunit 5079410 "BET FN Item Functions"
         ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);  // BEDAV CZ 12.02.16
     end;
 
-    procedure OnAfterValidateItemCategoryCode_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure OnAfterValidateItemCategoryCode_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemCategory_LT: Record "Item Category";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        DefaultDimensionCategory_LT: Record "Default Dimension";
-        DefaultDimensionItem_LT: Record "Default Dimension";
-        UnitOfMeasure_LT: Record "Item Unit of Measure";
-        GLSetup_LT: Record "General Ledger Setup";
-        ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
-        CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
+        ItemCategory: Record "Item Category";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        DefaultDimensionCategory: Record "Default Dimension";
+        DefaultDimensionItem: Record "Default Dimension";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Item Category Code - OnValidate().
-        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code")
-            or (xItem_PT."Item Category Code" = '') then
-            if ItemCategory_LT.Get(Item_PT."Item Category Code") then begin
+        if (Item."Item Category Code" <> xItem."Item Category Code")
+            or (xItem."Item Category Code" = '') then
+            if ItemCategory.Get(Item."Item Category Code") then begin
+                CopyDefaultValuesFromItemCategory(Item, xItem);
 
-                FashionSetup_LT.Get();
-                if (FashionSetup_LT."Item Numbering" = FashionSetup_LT."Item Numbering"::"Item Category") and (Item_PT."No. Series" <> '') then
-                    Item_PT.TestField(Item_PT."No. Series", ItemCategory_LT."BET FN Def No Series");
+                BETFNFashionSetup.Get();
+                if (BETFNFashionSetup."Item Numbering" = BETFNFashionSetup."Item Numbering"::"Item Category") and (Item."No. Series" <> '') then
+                    Item.TestField(Item."No. Series", ItemCategory."BET FN Def No Series");
                 // [consignment] BEDAV CZ 12.02.16 ...
-                ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);
+                BETFNConsignmentMgt.ChangePostingGroupsForItemConsignment(Item, true);
                 // ...[consignment] BEDAV CZ 12.02.16
-                Item_PT.Validate(Item_PT."BET FN Identification Nos Type", ItemCategory_LT."BET FN Def Ident No Type");
-                FashionSetup_LT.Get();
-                if FashionSetup_LT."Division used" then
-                    ItemCategory_LT.TestField("BET FN Division");
-                if FashionSetup_LT."Main Waregroups used" then
-                    ItemCategory_LT.TestField("BET FN Main Waregroup");
-                Item_PT."BET FN Division" := ItemCategory_LT."BET FN Division";
-                Item_PT."BET FN Main Waregroup" := ItemCategory_LT."BET FN Main Waregroup";
-                if Item_PT."VAT Bus. Posting Gr. (Price)" = '' then begin
-                    ItemCategory_LT.TestField("BET FN Def VAT Bus Post Gr Pr");
-                    Item_PT.Validate(Item_PT."VAT Bus. Posting Gr. (Price)", ItemCategory_LT."BET FN Def VAT Bus Post Gr Pr");
+                Item.Validate(Item."BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Division used" then
+                    ItemCategory.TestField("BET FN Division");
+                if BETFNFashionSetup."Main Waregroups used" then
+                    ItemCategory.TestField("BET FN Main Waregroup");
+                Item."BET FN Division" := ItemCategory."BET FN Division";
+                Item."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
+                if Item."VAT Bus. Posting Gr. (Price)" = '' then begin
+                    ItemCategory.TestField("BET FN Def VAT Bus Post Gr Pr");
+                    Item.Validate(Item."VAT Bus. Posting Gr. (Price)", ItemCategory."BET FN Def VAT Bus Post Gr Pr");
                 end;
             end;
 
-        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code") and (Item_PT."Item Category Code" <> '') then begin
-            DefaultDimensionCategory_LT.SetRange("Table ID", Database::"Item Category");
-            DefaultDimensionCategory_LT.SetRange("No.", Item_PT."Item Category Code");
-            if DefaultDimensionCategory_LT.Find('-') then
+        if (Item."Item Category Code" <> xItem."Item Category Code") and (Item."Item Category Code" <> '') then begin
+            DefaultDimensionCategory.SetRange("Table ID", Database::"Item Category");
+            DefaultDimensionCategory.SetRange("No.", Item."Item Category Code");
+            if DefaultDimensionCategory.Find('-') then
                 repeat
-                    DefaultDimensionItem_LT.Init();
-                    DefaultDimensionItem_LT."Table ID" := Database::Item;
-                    DefaultDimensionItem_LT."No." := Item_PT."No.";
-                    DefaultDimensionItem_LT."Dimension Code" := DefaultDimensionCategory_LT."Dimension Code";
-                    DefaultDimensionItem_LT."Dimension Value Code" := DefaultDimensionCategory_LT."Dimension Value Code";
-                    DefaultDimensionItem_LT."Value Posting" := DefaultDimensionCategory_LT."Value Posting";
-                    if DefaultDimensionItem_LT.Insert() then begin
+                    DefaultDimensionItem.Init();
+                    DefaultDimensionItem."Table ID" := Database::Item;
+                    DefaultDimensionItem."No." := Item."No.";
+                    DefaultDimensionItem."Dimension Code" := DefaultDimensionCategory."Dimension Code";
+                    DefaultDimensionItem."Dimension Value Code" := DefaultDimensionCategory."Dimension Value Code";
+                    DefaultDimensionItem."Value Posting" := DefaultDimensionCategory."Value Posting";
+                    if DefaultDimensionItem.Insert() then begin
                         // beterna USC 25.04.2017 (#900)...
-                        GLSetup_LT.Get();
-                        if GLSetup_LT."Global Dimension 1 Code" = DefaultDimensionItem_LT."Dimension Code" then
-                            Item_PT."Global Dimension 1 Code" := DefaultDimensionItem_LT."Dimension Value Code";
-                        if GLSetup_LT."Global Dimension 2 Code" = DefaultDimensionItem_LT."Dimension Code" then
-                            Item_PT."Global Dimension 2 Code" := DefaultDimensionItem_LT."Dimension Value Code";
+                        GeneralLedgerSetup.Get();
+                        if GeneralLedgerSetup."Global Dimension 1 Code" = DefaultDimensionItem."Dimension Code" then
+                            Item."Global Dimension 1 Code" := DefaultDimensionItem."Dimension Value Code";
+                        if GeneralLedgerSetup."Global Dimension 2 Code" = DefaultDimensionItem."Dimension Code" then
+                            Item."Global Dimension 2 Code" := DefaultDimensionItem."Dimension Value Code";
                     end;
                 // ...beterna USC 25.04.2017
-                until DefaultDimensionCategory_LT.Next() = 0;
+                until DefaultDimensionCategory.Next() = 0;
         end;
-        if Item_PT."Base Unit of Measure" = '' then
-            if ItemCategory_LT.Get(Item_PT."Item Category Code") then
-                if ItemCategory_LT."BET FN Base Unit Of Measure" <> '' then begin
-                    if not UnitOfMeasure_LT.Get(Item_PT."No.", ItemCategory_LT."BET FN Base Unit Of Measure") then begin
-                        UnitOfMeasure_LT.Init();
-                        UnitOfMeasure_LT."Item No." := Item_PT."No.";
-                        UnitOfMeasure_LT.Code := ItemCategory_LT."BET FN Base Unit Of Measure";
-                        UnitOfMeasure_LT."Qty. per Unit of Measure" := ItemCategory_LT."BET FN Quantity Per Ut Of Meas";
-                        UnitOfMeasure_LT.Insert();
+        if Item."Base Unit of Measure" = '' then
+            if ItemCategory.Get(Item."Item Category Code") then
+                if ItemCategory."BET FN Base Unit Of Measure" <> '' then begin
+                    if not ItemUnitOfMeasure.Get(Item."No.", ItemCategory."BET FN Base Unit Of Measure") then begin
+                        ItemUnitOfMeasure.Init();
+                        ItemUnitOfMeasure."Item No." := Item."No.";
+                        ItemUnitOfMeasure.Code := ItemCategory."BET FN Base Unit Of Measure";
+                        ItemUnitOfMeasure."Qty. per Unit of Measure" := ItemCategory."BET FN Quantity Per Ut Of Meas";
+                        ItemUnitOfMeasure.Insert();
                     end;
-                    Item_PT.Validate(Item_PT."Base Unit of Measure", UnitOfMeasure_LT.Code);
+                    Item.Validate(Item."Base Unit of Measure", ItemUnitOfMeasure.Code);
                 end;
         // Correction
-        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code") and (xItem_PT."Item Category Code" <> '')
+        if (Item."Item Category Code" <> xItem."Item Category Code") and (xItem."Item Category Code" <> '')
         then begin
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."Item Category Code"), xItem_PT."Item Category Code", Item_PT."Item Category Code");
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."BET FN Main Waregroup"), xItem_PT."BET FN Main Waregroup", Item_PT."BET FN Main Waregroup");
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."BET FN Division"), xItem_PT."BET FN Division", Item_PT."BET FN Division");
+            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."Item Category Code"), xItem."Item Category Code", Item."Item Category Code");
+            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Main Waregroup"), xItem."BET FN Main Waregroup", Item."BET FN Main Waregroup");
+            BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Division"), xItem."BET FN Division", Item."BET FN Division");
         end;
 
     end;
@@ -859,6 +862,11 @@ codeunit 5079410 "BET FN Item Functions"
                 Item_PT."BET FN Providing Unit Of Meas" := Item_PT."Base Unit of Measure";
             // ...beterna MTH 11.09.18
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyDefaultValuesFromItemCategory(ItemCategory_LT: Record "Item Category"; var Item_PT: Record Item; var xItem_PT: Record Item)
+    begin
     end;
 }
 

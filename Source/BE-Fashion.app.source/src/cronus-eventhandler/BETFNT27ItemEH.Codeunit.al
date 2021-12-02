@@ -22,15 +22,6 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.UpdateWeights(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Item Category Code', false, false)]
-    local procedure OnAfterValidateItemCategory(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
-    var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-    begin
-        // [cronus-object-functions] Copy default values from item category.
-        ItemFunctions_LC.CopyDefaultValuesFromItemCategory(Rec, xRec);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'No. 2', false, false)]
     local procedure OnAfterValidateNo2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
