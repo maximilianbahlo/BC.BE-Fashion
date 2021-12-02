@@ -146,7 +146,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
             exit;
 
         FillSalesLine(SalesLine, CustomerCode, ItemNo, ItemVariant.Code, UOM, ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", ItemVariant."BET FN Colour", CurrencyCode, SeasonCode, CustomerPriceGroupCode, PriceDate);
-        UpdateUnitPrice(SalesLine);
+        FillSalesHeader(SalesLine, SalesHeader);
+        UpdateUnitPrice(SalesLine, SalesHeader);
     end;
 
     /// <summary>
@@ -183,7 +184,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine."VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
 
         if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
-            // PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
+            // SalesHeader."Prices Including Tax" := Customer."Prices Including VAT";
             SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
         end else
             if SalesLine."Customer Price Group" <> '' then begin
@@ -198,13 +199,30 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     end;
 
     /// <summary>
+    /// Set "Prices Including VAT"-flag on sales header if necessary
+    /// </summary>
+    /// <param name="SalesLine">dummy sales line that is passed to price calculation</param>
+    /// <param name="SalesHeader">dummy sales header that is passed to price calculation</param>
+    local procedure FillSalesHeader(SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
+    var
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+    begin
+        if (SalesLine."Sell-to Customer No." <> '') and Customer.Get(SalesLine."Sell-to Customer No.") then begin
+            SalesHeader."Prices Including VAT" := Customer."Prices Including VAT";
+        end else
+            if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.get(SalesLine."Customer Price Group") then begin
+                SalesHeader."Prices Including VAT" := CustomerPriceGroup."Price Includes VAT";
+            end;
+    end;
+
+    /// <summary>
     /// Trigger price calculation on sales line.
     /// </summary>
     /// <param name="SalesLine">target sales line</param>
-    local procedure UpdateUnitPrice(var SalesLine: Record "Sales Line")
+    local procedure UpdateUnitPrice(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         PriceCalculation: Interface "Price Calculation";
-        SalesHeader: Record "Sales Header";
     begin
         SalesLine.GetPriceCalculationHandler(Enum::"Price Type"::Sale, SalesHeader, PriceCalculation);
         SalesLine.ApplyPrice(0, PriceCalculation);
@@ -534,28 +552,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                     SalesLine_PT."Customer Price Group", '', SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
                     SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
             InHandled_P := true;
-        end;
-    end;
-
-    /// <summary>
-    /// Add additional values from sales line to price calc buffer.
-    /// </summary>
-    /// <param name="PriceCalculationBuffer">target price calculation buffer</param>
-    /// <param name="SalesLine">source sales line</param>
-    procedure CopyValuesFromSalesLineToBuffer(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
-    var
-        Customer: Record Customer;
-        CustomerPriceGroup: Record "Customer Price Group";
-        VATPostingSetup: Record "VAT Posting Setup";
-    begin
-        if SalesHeader."No." = '' then begin
-            if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
-                PriceCalculationBuffer."Prices Including Tax" := Customer."Prices Including VAT";
-            end else
-                if SalesLine."Customer Price Group" <> '' then begin
-                    CustomerPriceGroup.Get(SalesLine."Customer Price Group");
-                    PriceCalculationBuffer."Prices Including Tax" := CustomerPriceGroup."Price Includes VAT";
-                end;
         end;
     end;
 

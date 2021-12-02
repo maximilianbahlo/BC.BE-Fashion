@@ -5,15 +5,6 @@
 codeunit 5079263 "BET FN C7020 Sls Line Price EH"
 {
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", 'OnAfterFillBuffer', '', false, false)]
-    local procedure OnAfterFillBufferBETFN(var PriceCalculationBuffer: Record "Price Calculation Buffer"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
-    var
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
-    begin
-        // [price-calculation] Add additional values from sales line to price calc buffer
-        BETFNSalesPriceCalcFuncs.CopyValuesFromSalesLineToBuffer(PriceCalculationBuffer, SalesHeader, SalesLine);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", 'OnAfterSetPrice', '', false, false)]
     local procedure OnAfterFillBestLine_FN(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
     var
