@@ -71,7 +71,7 @@ stages:
                    -DeveloperServicesPort $(DeveloperServicesPort)
                    -DatabasePort $(DatabasePort)
                    -SqlImage $(SqlImage)
-                   -artifactBasePath "c:\bcartifacts.cache"
+                   -artifactBasePath "D:\bcartifacts.cache"
                    -IsPipeline
                    -GitRepository $(Build.SourcesDirectory)
                    -BCMemoryLimit $(BCMemoryLimit)
