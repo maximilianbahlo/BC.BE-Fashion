@@ -983,7 +983,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter(Identifiers)
         {
-            action(ValueAddedServices)
+            action(BETFNValueAddedServices)
             {
                 ApplicationArea = All;
                 Caption = 'Value Added Services';

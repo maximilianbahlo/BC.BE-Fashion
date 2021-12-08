@@ -11,12 +11,11 @@ codeunit 5232579 "BET FN Job Queue Functions"
 
     procedure CalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; VAR NewRunDateTime: DateTime; VAR IsHandled: Boolean)
     var
-        JobQueueDispatcher: Codeunit "Job Queue Dispatcher";  // ---> LÖSCHEN!!!
         NewRunDate: Date;
     begin
         // beterna CLI 31.03.2020 #1348
         // copied from Codeunit 448 "Job Queue Dispatcher" Procedure "CalcNextRunTimeForRecurringJob" 
-        if JobQueueEntry.IsNextRunDateFormulaSet() then begin
+        if (Format(JobQueueEntry."Next Run Date Formula") <> '') then begin
             NewRunDate := CalcDate(JobQueueEntry."Next Run Date Formula", DT2Date(StartingDateTime));
             // exit(CreateDateTime(NewRunDate, JobQueueEntry."Starting Time"));
             NewRunDateTime := CreateDateTime(NewRunDate, JobQueueEntry."Starting Time");
@@ -28,7 +27,7 @@ codeunit 5232579 "BET FN Job Queue Functions"
             //           NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
             //         else begin
             if (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."BET FN No of Sec betw Runs" > 0) then begin
-                NewRunDateTime := JobQueueDispatcher.AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
+                NewRunDateTime := AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
                 NewRunDateTime += (JobQueueEntry."BET FN No of Sec betw Runs" * 1000);
             end else begin
                 // ...beterna CLI 30.03.2020
@@ -41,6 +40,23 @@ codeunit 5232579 "BET FN Job Queue Functions"
             NewRunDateTime := CalcRunTimeForRecurringJob(JobQueueEntry, NewRunDateTime);
             IsHandled := true;
         end;
+    end;
+
+    /// <summary>
+    /// Adds minutes to a DateTime.
+    /// 
+    /// Taken from codeunit 448 "Job Queue Dispatcher".
+    /// </summary>
+    /// <param name="SourceDateTime">The original DateTime.</param>
+    /// <param name="NoOfMinutes">The amount of minutes to add.</param>
+    /// <returns>The resulting DateTime.</returns>
+    local procedure AddMinutesToDateTime(SourceDateTime: DateTime; NoOfMinutes: Integer) NewDateTime: DateTime
+    var
+        MillisecondsToAdd: BigInteger;
+    begin
+        MillisecondsToAdd := NoOfMinutes;
+        MillisecondsToAdd := MillisecondsToAdd * 60000;
+        NewDateTime := SourceDateTime + MillisecondsToAdd;
     end;
 
     local procedure CalcRunTimeForRecurringJob(var JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime): DateTime

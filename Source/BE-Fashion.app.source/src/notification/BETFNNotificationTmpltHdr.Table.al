@@ -70,14 +70,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         MailWasSentAutomaticallyTxt: Label 'This mail was sent automatically.<br>The legal details are under %1.', Comment = '%1';
 
     procedure GetThisUrl(RecRef_P: RecordRef; PageNo_P: Integer): Text
-    var
-        ActiveSession_LT: Record "Active Session";
-        ServerInstance_LT: Record "Server Instance";
     begin
-        ActiveSession_LT.Get(ServiceInstanceId(), SessionId());
-        ServerInstance_LT.Get(ServiceInstanceId());
-        exit('dynamicsnav://' + ActiveSession_LT."Server Computer Name" + ':' + Format(ServerInstance_LT."Server Port") + '/' + ActiveSession_LT."Server Instance Name" + '/' +
-             CompanyName() + '/runpage?page=' + Format(PageNo_P) + '&bookmark=' + Format(RecRef_P.RecordId(), 0, 10) + '&mode=view');
+        exit(GetUrl(ClientType::Current, RecRef_P.CurrentCompany(), ObjectType::Page, PageNo_P, RecRef_P));
     end;
 
     procedure SendNOT(NotificationCode_P: Code[20]; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
