@@ -47,8 +47,8 @@ codeunit 5407700 "BET FN EDI Process Mgt"
             Database::"BET FN EDI File Browser":
                 ProcessImportMessageType(SourceNo_G, SourceLineEntryNo_G);
             else begin
-                Error(InputParameterSourceTypeNotDefinedErr, SourceType_G);
-            end;
+                    Error(InputParameterSourceTypeNotDefinedErr, SourceType_G);
+                end;
         end;
     end;
 
@@ -234,34 +234,37 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         end;
     end;
 
-    procedure ProcessImportMessageType(MessageType_P: Text[6]; FieldNo_P: Integer)
+    /// <summary>
+    /// Startet den Import eines Nachrichtentypes
+    /// </summary>
+    /// <param name="MessageType"></param>
+    /// <param name="FieldNo"></param>
+    procedure ProcessImportMessageType(MessageType: Text[6]; FieldNo: Integer)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
     begin
-        //Startet den Import eines Nachrichtentypes....
+        BETFNEDISetup.Get();
 
-        EDISetup_LT.Get();
-
-        case MessageType_P of
-            EDISetup_LT."PRICAT Message Name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."PRICAT Message Name");
-            EDISetup_LT."ORDRSP Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."ORDRSP Message name");
-            EDISetup_LT."DESADV Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."DESADV Message name");
-            EDISetup_LT."SLSRPT Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."SLSRPT Message name");
-            EDISetup_LT."INVRPT Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."INVRPT Message name");
-            EDISetup_LT."INVOIC Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."INVOIC Message name");
-            EDISetup_LT."ORDERS Message name":
-                EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."ORDERS Message name"); //BEDAV BL 07.04.2016
-                                                                                  // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
+        case MessageType of
+            BETFNEDISetup."PRICAT Message Name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."PRICAT Message Name");
+            BETFNEDISetup."ORDRSP Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."ORDRSP Message name");
+            BETFNEDISetup."DESADV Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."DESADV Message name");
+            BETFNEDISetup."SLSRPT Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."SLSRPT Message name");
+            BETFNEDISetup."INVRPT Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."INVRPT Message name");
+            BETFNEDISetup."INVOIC Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."INVOIC Message name");
+            BETFNEDISetup."ORDERS Message name":
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."ORDERS Message name"); //BEDAV BL 07.04.2016
+                                                                                                 // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
             else begin
-                EDIMgt_LC.StartImportEdiFiles('');
-            end;
+                    BETFNEDIFileBrowserMgt.StartImportEdiFiles('');
+                end;
         end;
     end;
 

@@ -103,7 +103,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Import Path");
+                // #todo entfaellt vmtl CheckPath("EDI Import Path");
             end;
         }
         field(71; "EDI Import Archive Path"; Text[250])
@@ -114,7 +114,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Import Archive Path");
+                // #todo entfaellt vmtl CheckPath("EDI Import Archive Path");
             end;
         }
         field(72; "EDI Export Path"; Text[250])
@@ -125,7 +125,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Export Path");
+                // #todo entfaellt vmtl CheckPath("EDI Export Path");
             end;
         }
         field(73; "EDI Export Archive Path"; Text[250])
@@ -136,7 +136,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Export Archive Path");
+                // #todo entfaellt vmtl CheckPath("EDI Export Archive Path");
             end;
         }
         field(74; "Days Tolerance Delivery"; Integer)
@@ -503,7 +503,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Test Import Path");
+                // #todo entfaellt vmtl CheckPath("EDI Test Import Path");
             end;
         }
         field(164; "EDI Test Import Archive Path"; Text[250])
@@ -514,7 +514,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Test Import Archive Path");
+                // #todo entfaellt vmtl CheckPath("EDI Test Import Archive Path");
             end;
         }
         field(165; "EDI Test Export Path"; Text[250])
@@ -525,7 +525,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Test Export Path");
+                // #todo entfaellt vmtl CheckPath("EDI Test Export Path");
             end;
         }
         field(166; "EDI Test Export Archive Path"; Text[250])
@@ -536,7 +536,7 @@ table 5079440 "BET FN EDI Setup"
 
             trigger OnValidate()
             begin
-                CheckPath("EDI Test Export Archive Path");
+                // #todo entfaellt vmtl CheckPath("EDI Test Export Archive Path");
             end;
         }
         field(167; "Use UTF-8 Files"; Boolean)
@@ -693,12 +693,12 @@ table 5079440 "BET FN EDI Setup"
     {
     }
 
-    procedure CheckPath(var Path_P: Text[250])
-    begin
-        if Path_P <> '' then
-            if CopyStr(Path_P, StrLen(Path_P), 1) <> '\' then
-                Path_P := CopyStr(Path_P + '\', 1, 250);
-    end;
+    // procedure // #todo entfaellt vmtl CheckPath(var Path_P: Text[250])
+    // begin
+    //     if Path_P <> '' then
+    //         if CopyStr(Path_P, StrLen(Path_P), 1) <> '\' then
+    //             Path_P := CopyStr(Path_P + '\', 1, 250);
+    // end;
 
     procedure CalcDateArchiv_EDIErrorCodes(): Date
     begin

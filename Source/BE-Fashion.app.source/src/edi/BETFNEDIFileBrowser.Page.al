@@ -50,18 +50,20 @@ page 5079441 "BET FN EDI File Browser"
                 field("For Current Company"; Rec."For Current Company")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the For Current Company.';
+                    Tooltip = 'Specifies whether the file is intended for the current company.';
                 }
             }
         }
         area(factboxes)
         {
+#if ONPREM
             part(DragDrop; "BET FN EDI DragDrop Area")
             {
                 ApplicationArea = All;
                 Visible = true;
                 UpdatePropagation = Both;
             }
+#endif
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
@@ -82,12 +84,11 @@ page 5079441 "BET FN EDI File Browser"
             group("F&unctions")
             {
                 Caption = 'F&unctions';
-#if ONPREM
                 action("Read from &EDI Import Path")
                 {
                     ApplicationArea = All;
-                    Caption = 'Read from &EDI Import Path';
-                    Tooltip = 'Read from &EDI Import Path';
+                    Caption = 'Read EDI Import Path';
+                    Tooltip = 'Read EDI Import Path';
                     Image = ImportExport;
                     Promoted = true;
                     PromotedOnly = true;
@@ -95,13 +96,12 @@ page 5079441 "BET FN EDI File Browser"
 
                     trigger OnAction()
                     var
-                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                        BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
                     begin
                         Rec.Reset();
-                        BETFNEDIMgt.UpdateFileBrowser(Rec);
+                        BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
                     end;
                 }
-#endif
                 action("Import files")
                 {
                     ApplicationArea = All;
@@ -113,13 +113,11 @@ page 5079441 "BET FN EDI File Browser"
 
                     trigger OnAction()
                     var
-                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                        BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
                     begin
                         CurrPage.SetSelectionFilter(Rec);
-                        BETFNEDIMgt.InitFileImportFromBrowser(Rec);
-#if ONPREM
-                        BETFNEDIMgt.UpdateFileBrowser(Rec);
-#endif
+                        BETFNEDIFileBrowserMgt.InitFileImportFromBrowser(Rec);
+                        BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
                         Rec.Reset();
                     end;
                 }
@@ -129,12 +127,12 @@ page 5079441 "BET FN EDI File Browser"
 
     trigger OnOpenPage()
     var
-        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
     begin
+        BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
 #if ONPREM
-        BETFNEDIMgt.UpdateFileBrowser(Rec);
-#endif
         CurrPage.DragDrop.Page.SetRecord(Rec);
+#endif
     end;
 
 }

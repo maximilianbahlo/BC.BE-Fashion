@@ -657,7 +657,7 @@ page 5079489 "BET FN IN INVOIC"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("Import Date"; Rec."Import Date")
                 {

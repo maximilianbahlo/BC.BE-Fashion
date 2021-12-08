@@ -246,7 +246,7 @@ page 5232661 "BET FN OUT RECADV"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
                 end;
             }
         }

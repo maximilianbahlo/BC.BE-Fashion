@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [activities]
 /// Modules: 
@@ -132,4 +131,3 @@ page 5232617 "BET FN EDI Whole Sale Activs"
         end;
     end;
 }
-#endif

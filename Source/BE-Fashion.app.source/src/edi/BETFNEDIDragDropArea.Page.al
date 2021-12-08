@@ -1,3 +1,4 @@
+#if ONPREM
 /// <summary>
 /// [edi]
 /// Defines a drag and drop area for importing EDI files.
@@ -53,12 +54,10 @@ page 5079471 "BET FN EDI DragDrop Area"
 
     local procedure UpdateEDIFileBrowser()
     var
-        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
     begin
         TempBETFNEDIFileBrowser2.Reset();
-#if ONPREM
-        BETFNEDIMgt.UpdateFileBrowser(TempBETFNEDIFileBrowser2);
-#endif
+        BETFNEDIFileBrowserMgt.UpdateFileBrowser(TempBETFNEDIFileBrowser2);
         CurrPage.Update(false);
     end;
 
@@ -66,3 +65,4 @@ page 5079471 "BET FN EDI DragDrop Area"
         BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
         TempBETFNEDIFileBrowser2: Record "BET FN EDI File Browser" temporary;
 }
+#endif

@@ -103,9 +103,9 @@ page 5079440 "BET FN EDI Setup"
                     Tooltip = 'Specifies the Cancel Reason for not available quantity.';
                 }
             }
-            group("File Paths")
+            group("Directory Paths")
             {
-                Caption = 'File Paths';
+                Caption = 'Directory Paths';
                 field("Storage Provider"; Rec."Storage Provider")
                 {
                     ApplicationArea = All;

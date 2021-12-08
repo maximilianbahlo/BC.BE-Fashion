@@ -343,7 +343,7 @@ page 5079472 "BET FN IN INVRPT"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {

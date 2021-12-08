@@ -218,7 +218,7 @@ page 5079481 "BET FN IN ORDRSP Archive"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {

@@ -27,6 +27,7 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
         Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc URL Storage";
     }
 
+#if ONPREM
     /// <summary>
     /// Store files on local network share.
     /// </summary>
@@ -35,4 +36,5 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
         Caption = 'Local Network Share';
         Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc LAN Storage";
     }
+#endif
 }

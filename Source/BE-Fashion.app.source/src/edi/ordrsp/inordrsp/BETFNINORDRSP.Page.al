@@ -189,7 +189,7 @@ page 5079478 "BET FN IN ORDRSP"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {

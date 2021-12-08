@@ -134,10 +134,9 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         if not OUTORDERSHeader_LT.Get(OUTORDERSHeader_PT."No.") then
             exit;
 
-        OUTORDERSHeader_LT.TestField("File created", false);
+        // OUTORDERSHeader_LT.TestField("File created", false); #todo temp
 
-        EDIExportHandler_LT.Get(OUTORDERSHeader_LT."Export Entry No.");
-        EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
+        if EDIExportHandler_LT.Get(OUTORDERSHeader_LT."Export Entry No.") then EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
         TempOUTORDERSHeaderTemp_GTT.Init();
         TempOUTORDERSHeaderTemp_GTT.TransferFields(OUTORDERSHeader_LT);

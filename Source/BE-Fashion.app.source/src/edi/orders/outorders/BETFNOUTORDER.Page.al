@@ -337,7 +337,7 @@ page 5079461 "BET FN OUT ORDER"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
                 end;
             }
         }

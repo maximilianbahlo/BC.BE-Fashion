@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [activities]
 /// Modules: 
@@ -143,4 +142,3 @@ page 5232616 "BET FN EDI Retail Activities"
         end;
     end;
 }
-#endif

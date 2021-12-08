@@ -160,7 +160,7 @@ page 5079493 "BET FN IN DESADV"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {

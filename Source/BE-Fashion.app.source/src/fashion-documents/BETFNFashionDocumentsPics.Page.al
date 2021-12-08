@@ -177,7 +177,11 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnAfterGetCurrRecord()
     begin
+#if ONPREM
         StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::URL) or (Rec."Storage Type" = Rec."Storage Type"::"Local Network Share");
+#else
+        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::URL);
+#endif
     end;
 
     trigger OnInit()

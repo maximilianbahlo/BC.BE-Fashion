@@ -1,4 +1,3 @@
-#if ONPREM
 /// <summary>
 /// [rolecenter]
 /// Modules: 
@@ -616,4 +615,3 @@ page 5232615 "BET FN EDI Role Center"
         }
     }
 }
-#endif

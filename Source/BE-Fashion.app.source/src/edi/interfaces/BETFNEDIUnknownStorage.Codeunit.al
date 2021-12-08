@@ -13,19 +13,34 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
     var
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
 
-    procedure DownloadFile(FilePath: Text[250]): Boolean;
+    #region wrapper
+    procedure DownloadFile(FullFileName: Text[2048]): Boolean;
     begin
         ShowMessage();
         exit(false);
     end;
 
-    procedure FileExists(FilePath: Text[250]): Boolean;
+    procedure FileExists(FullFileName: Text[2048]): Boolean;
     begin
         ShowMessage();
         exit(false);
     end;
 
-    procedure ReadDirectory(Path: Text[250]): List of [Text];
+    procedure DirectoryExists(Path: Text[2048]): Boolean;
+    begin
+        ShowMessage();
+        exit(false);
+    end;
+
+    procedure ReadDirectory(Path: Text[2048]): Record "Name/Value Buffer";
+    var
+        NameValueBuffer: Record "Name/Value Buffer";
+    begin
+        ShowMessage();
+        exit(NameValueBuffer);
+    end;
+
+    procedure ReadFile(FullFileName: Text[2048]): List of [Text];
     var
         List: List of [Text];
     begin
@@ -33,19 +48,55 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         exit(List);
     end;
 
-    procedure ReadFile(FilePath: Text[250]): List of [Text];
-    var
-        List: List of [Text];
-    begin
-        ShowMessage();
-        exit(List);
-    end;
-
-    procedure WriteFile(FileContent: List of [Text]; FileName: Text[250]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
+    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
     begin
         ShowMessage();
         exit(false);
     end;
+
+    procedure GetFileName(FullFileName: Text[2048]): Text[255]
+    begin
+        ShowMessage();
+        exit('');
+    end;
+
+    procedure ReadImportDirectory(): Record "Name/Value Buffer"
+    var
+        NameValueBuffer: Record "Name/Value Buffer";
+    begin
+        exit(NameValueBuffer);
+    end;
+
+    #endregion wrapper
+
+    #region functional 
+    procedure CheckFilePaths(): Boolean
+    begin
+        ShowMessage();
+        exit(false);
+    end;
+
+    procedure DownloadImportFile(FullFileName: Text[2048])
+    begin
+        ShowMessage();
+    end;
+
+    procedure DownloadExportFile(FilePath: Text[2048])
+    begin
+        ShowMessage();
+    end;
+
+    procedure DownloadExportFile(FullFileName: Text[2048]; ILNReceiver: Code[13])
+    begin
+        ShowMessage();
+    end;
+
+    procedure ArchiveFile(var FullFileName: Text[2048])
+    begin
+        ShowMessage();
+    end;
+
+    #endregion functional 
 
     local procedure ShowMessage()
     var

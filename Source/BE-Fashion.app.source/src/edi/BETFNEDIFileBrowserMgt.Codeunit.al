@@ -1,0 +1,220 @@
+codeunit 5079285 "BET FN EDI File Browser Mgt"
+{
+    var
+        HideDialog: Boolean;
+
+    local procedure SetHideDialog(HideDialogParam: Boolean)
+    begin
+        HideDialog := HideDialogParam;
+    end;
+
+    procedure UpdateFileBrowser(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        NameValueBuffer: Record "Name/Value Buffer";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        FileManagement: Codeunit "File Management";
+        NextEntryNo: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        PathNotExistingErr: Label '%1 %2 does not exist. Please change the path in EDI Setup.', Comment = '%1: FieldCaption(), %2: "EDI Test Import Path"';
+        ImportPath: Text;
+    begin
+        // #todo -> tabelle temp?
+        BETFNEDIMgt.GetHandler(BETFNEDIStorage);
+        NameValueBuffer := BETFNEDIStorage.ReadImportDirectory();
+
+        BETFNEDIFileBrowser.Reset();
+        BETFNEDIFileBrowser.DeleteAll();
+
+        NextEntryNo := 1;
+        NameValueBuffer.Reset();
+        if NameValueBuffer.Find('-') then begin
+            repeat
+                BETFNEDIFileBrowser.Init();
+                NextEntryNo := NextEntryNo + 1;
+                BETFNEDIFileBrowser."Entry No." := NextEntryNo;
+                GetFileInformations(NameValueBuffer.Name, BETFNEDIFileBrowser);
+                BETFNEDIFileBrowser.Insert();
+            until NameValueBuffer.Next() = 0;
+        end;
+    end;
+
+    procedure InitFileImportFromBrowser(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
+    var
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        TempBETFNEDIFileBrowser: Record "BET FN EDI File Browser" temporary;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ErrorText: Text;
+        UnknownMessageNameTxt: Label 'Unknown Message Name';
+        ImportFilesTxt: Label 'Import Files: ';
+        IDReceiverDoesNotMatchCompanyGLNErr: Label 'File %1 can not be imported for Company %2. ID Receiver %3 does not match to Company GLN %4.', Comment = '%1 %2 %3 %4';
+    begin
+        BETFNEDISetup.Get();
+
+        BETFNEDIFileBrowser.SetCurrentKey(Priority);        // BEDAV CZ 15.03.16
+        if BETFNEDIFileBrowser.FindSet(true, false) then begin
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(BETFNEDIFileBrowser.Count(), ImportFilesTxt);
+            repeat
+                BETFNDialogMgt.UpdateDialog(0);
+                GetFileInformations(BETFNEDIFileBrowser."File Name", TempBETFNEDIFileBrowser);
+                Clear(BETFNEDIMgt);
+                SetHideDialog(true);
+                if BETFNEDIFileBrowser."For Current Company" then begin
+                    case TempBETFNEDIFileBrowser."Message Name" of
+                        BETFNEDISetup."ORDERS Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."ORDERS Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."SLSRPT Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."SLSRPT Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."INVRPT Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."INVRPT Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."PRICAT Message Name":
+                            ImportSingleEDIFile(BETFNEDISetup."PRICAT Message Name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."ORDRSP Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."ORDRSP Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."DESADV Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."DESADV Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."INVOIC Message name":
+                            ImportSingleEDIFile(BETFNEDISetup."INVOIC Message name", BETFNEDIFileBrowser."File Name");
+                        BETFNEDISetup."REMADV Message Name":
+                            ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."File Name");
+                        else begin
+                                BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."File Name", true, UnknownMessageNameTxt, 0);
+                            end;
+                    end;
+                end else begin
+
+                    // Fashion CZ 23.05.16 ...
+                    ErrorText := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, BETFNEDIFileBrowser."File Name", CompanyName(), BETFNEDIFileBrowser."ID Receiver", BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));
+                    if not GuiAllowed() then begin
+                        BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                        BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."File Name", true, ErrorText, 0);
+                    end else begin
+                        Error(ErrorText);
+                    end;
+                    // ... Fashion CZ 23.05.16
+
+                end;
+            until BETFNEDIFileBrowser.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+    procedure GetFileInformations(FullFileName: Text[250]; var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        FileManagement: Codeunit "File Management";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        Line: Text[1024];
+        StringBuffer: Text[250];
+        ErrorText: Text;
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField(Separator);
+
+        BETFNEDIMgt.GetHandler(BETFNEDIStorage);
+        ImportFileList := BETFNEDIStorage.ReadFile(FullFileName);
+
+        if ImportFileList.Count() > 0 then begin
+            Line := ImportFileList.Get(1);
+            BETFNEDIMgt.RemoveBOM(Line);
+
+            BETFNEDIFileBrowser."File Name" := FullFileName;
+            BETFNEDIFileBrowser."Record Key" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+            if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
+                BETFNEDIFileBrowser."Message Name" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+
+                if BETFNEDIFileBrowser."Message Name" in
+                  [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
+                then begin
+                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                end;
+
+                BETFNEDIFileBrowser."ID Receiver" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."ID Sender" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+
+                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
+
+            end else
+                BETFNEDIFileBrowser."Record Key" := '';
+
+            // BEDAV CZ 15.03.16 ...
+            case BETFNEDIFileBrowser."Message Name" of
+                BETFNEDISetup."PRICAT Message Name":
+                    BETFNEDIFileBrowser.Priority := 0;
+                BETFNEDISetup."ORDRSP Message name":
+                    BETFNEDIFileBrowser.Priority := 1;
+                BETFNEDISetup."DESADV Message name":
+                    BETFNEDIFileBrowser.Priority := 2;
+                BETFNEDISetup."INVOIC Message name":
+                    BETFNEDIFileBrowser.Priority := 3;
+                BETFNEDISetup."ORDERS Message name":
+                    BETFNEDIFileBrowser.Priority := 4;
+                BETFNEDISetup."SLSRPT Message name":
+                    BETFNEDIFileBrowser.Priority := 5;
+                BETFNEDISetup."INVRPT Message name":
+                    BETFNEDIFileBrowser.Priority := 6;
+                else
+                    BETFNEDIFileBrowser.Priority := 10;
+            end;
+            // ... BEDAV CZ 15.03.16
+        end;
+    end;
+
+    procedure StartImportEdiFiles(FilterText: Text)
+    var
+        TempBETFNEDIFileBrowser: Record "BET FN EDI File Browser" temporary;
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+    begin
+        //Importiert EDI Nachrichten auf Basis des EDI File Browsers...
+        // !! if FilterText_P = '' then
+        // !!   exit;
+
+        Clear(BETFNEDIMgt);
+        TempBETFNEDIFileBrowser.Reset();
+        TempBETFNEDIFileBrowser.DeleteAll();
+
+        UpdateFileBrowser(TempBETFNEDIFileBrowser);
+        TempBETFNEDIFileBrowser.SetFilter("Message Name", FilterText);
+        InitFileImportFromBrowser(TempBETFNEDIFileBrowser);
+    end;
+
+    local procedure ImportSingleEDIFile(MessageType: Text; FullFileName: Text) // #todo -> fullfilename
+    var
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        BETFNEDIEventJournal2: Record "BET FN EDI Event Journal";
+        BETFNEDIImportMessage: Codeunit "BET FN EDI Import Message";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        ErrorText: Text;
+        ErrorDuringImportTxt: Label 'An error occured during the Import. Description: %1.', Comment = '%1';
+    begin
+        // Importiert eine EDI Nachricht und schreibt notfalls einen Fehler, falls Import nicht funktioniert hat...
+        Clear(BETFNEDIImportMessage);
+        BETFNEDIImportMessage.SetInEdiSourceType(MessageType);
+        BETFNEDIImportMessage.SetFileName(FullFileName);
+        BETFNEDIImportMessage.SetHideDialog(HideDialog);
+        Commit();
+        if not BETFNEDIImportMessage.Run() then begin
+
+            ErrorText := StrSubstNo(ErrorDuringImportTxt, GetLastErrorText());
+
+            BETFNEDIEventJournal2.Reset();
+            BETFNEDIEventJournal2.SetRange("File Name", FullFileName);
+            BETFNEDIEventJournal2.SetRange("Error Text", ErrorText);
+            BETFNEDIEventJournal2.SetRange("Event Type", BETFNEDIEventJournal2."Event Type"::Import);
+            BETFNEDIEventJournal2.SetRange(Finished, false);
+            if BETFNEDIEventJournal2.IsEmpty() then begin
+                Clear(BETFNEDIMgt);
+                BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FullFileName, true, ErrorText, BETFNEDIMgt.GetEdiMessageType(MessageType));
+            end;
+        end;
+    end;
+}

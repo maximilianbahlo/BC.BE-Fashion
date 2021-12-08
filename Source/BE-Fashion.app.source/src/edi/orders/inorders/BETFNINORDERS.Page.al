@@ -393,7 +393,7 @@ page 5079458 "BET FN IN ORDERS"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {

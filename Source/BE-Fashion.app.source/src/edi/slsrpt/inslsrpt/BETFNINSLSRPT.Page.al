@@ -236,7 +236,7 @@ page 5079467 "BET FN IN SLSRPT"
             }
             group("Datei Informationen")
             {
-                Caption = 'Datei Informationen';
+                Caption = 'File Properties';
                 Editable = false;
                 field("Import Date"; Rec."Import Date")
                 {

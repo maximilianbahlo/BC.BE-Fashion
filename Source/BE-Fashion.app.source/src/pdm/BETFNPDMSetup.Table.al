@@ -54,9 +54,9 @@ table 5138661 "BET FN PDM Setup"
 
             trigger OnValidate()
             var
-                EDISetup_LT: Record "BET FN EDI Setup";
+            // EDISetup_LT: Record "BET FN EDI Setup";
             begin
-                EDISetup_LT.CheckPath("Photo Path");
+                // EDISetup_LT.CheckPath("Photo Path");
             end;
         }
         field(12; "Use Style Card"; Boolean)
