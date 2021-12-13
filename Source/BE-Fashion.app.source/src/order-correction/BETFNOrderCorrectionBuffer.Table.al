@@ -125,42 +125,42 @@ table 5079254 "BET FN Order Correction Buffer"
             OptionCaption = 'Source No.,Source No - Item Variant';
             OptionMembers = "Source No.","Source No - Item Variant";
         }
-        field(20; "Source No. Address"; Text[50])
+        field(20; "Source No. Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. Address';
         }
-        field(21; "Source No. Address 2"; Text[50])
+        field(21; "Source No. Address 2"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. Address 2';
         }
-        field(22; "Source No. Address 3"; Text[50])
+        field(22; "Source No. Address 3"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. Address 3';
         }
-        field(23; "Source No. Address 4"; Text[50])
+        field(23; "Source No. Address 4"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 4';
         }
-        field(24; "Source No. Address 5"; Text[50])
+        field(24; "Source No. Address 5"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 5';
         }
-        field(25; "Source No. Address 6"; Text[50])
+        field(25; "Source No. Address 6"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 6';
         }
-        field(26; "Source No. Address 7"; Text[50])
+        field(26; "Source No. Address 7"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 7';
         }
-        field(27; "Source No. Address 8"; Text[50])
+        field(27; "Source No. Address 8"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.Address 8';

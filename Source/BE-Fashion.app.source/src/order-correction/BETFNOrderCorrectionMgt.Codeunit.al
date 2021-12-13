@@ -178,7 +178,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         Customer_LT: Record Customer;
         Location_LT: Record Location;
         FormatAddress_LC: Codeunit "Format Address";
-        Addr_L: array[8] of Text[50];
+        Addr_L: array[8] of Text[100];
     begin
         CorrectionDocInfoBuffer_PT.Reset();
         CorrectionDocInfoBuffer_PT.SetRange("Document Table No.", DocumentTableNo_P);
