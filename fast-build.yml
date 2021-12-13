@@ -105,13 +105,25 @@ steps:
       targetPath: '$(Build.ArtifactStagingDirectory)'
       publishLocation: 'pipeline'
   - task: UniversalPackages@0
-    condition: ne(variables['ArtifactSelect'], 'NextMajor')
+    displayName: 'Publish UniversalPackage'
+    condition: eq(variables['AppTarget'], 'OnPrem')
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
       feedsToUsePublish: 'internal'
       vstsFeedPublish: '65e25f07-c0d1-475a-95de-e3ca7ad41788'
       vstsFeedPackagePublish: 'bc.be-fashion'
+      versionOption: 'custom'
+      versionPublish: '$(PackageVersion).$(Build.BuildId)'
+  - task: UniversalPackages@0
+    displayName: 'Publish UniversalPackage'
+    condition: eq(variables['AppTarget'], 'Cloud')
+    inputs:
+      command: 'publish'
+      publishDirectory: '$(Build.ArtifactStagingDirectory)'
+      feedsToUsePublish: 'internal'
+      vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
+      vstsFeedPackagePublish: 'bc.be-fashion-cloud'
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
