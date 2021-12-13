@@ -74,7 +74,11 @@ steps:
         # update target
         $appJSON.target = "$(AppTarget)"
         # update preprocessorSymbols
-        $appJSON.preprocessorSymbols = $(PreprocessorSymbols).split(",").Trim()
+        if($(PreprocessorSymbols)){
+          $appJSON.preprocessorSymbols = $($(PreprocessorSymbols)).split(",").Trim()
+        } else {
+          $appJSON.preprocessorSymbols = @()
+        }
         $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
         
         # Update BE-Fashion Tests app.json
