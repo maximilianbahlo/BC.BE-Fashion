@@ -73,6 +73,8 @@ steps:
         $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
         # update target
         $appJSON.target = "$(AppTarget)"
+        # update preprocessorSymbols
+        $appJSON.preprocessorSymbols = $(PreprocessorSymbols).split(",").Trim()
         $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
         
         # Update BE-Fashion Tests app.json
