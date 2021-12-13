@@ -559,7 +559,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
-    procedure CreateDIMOfLocation(SalesLine_PT: Record "Sales Line")
+    procedure CreateDIMOfLocation(var SalesLine_PT: Record "Sales Line")
     var
         DimMgt_LC: Codeunit DimensionManagement;
     begin
