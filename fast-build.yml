@@ -74,7 +74,7 @@ steps:
         # update target
         $appJSON.target = "$(AppTarget)"
         # update preprocessorSymbols
-        [string]$preprocessorString = $(PreprocessorSymbols)
+        [string]$preprocessorString = "$(PreprocessorSymbols)"
         if($preprocessorString){
           $appJSON.preprocessorSymbols = $preprocessorString.split(",").Trim()
         } else {
