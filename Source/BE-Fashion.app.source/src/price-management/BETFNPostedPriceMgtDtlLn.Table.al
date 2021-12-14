@@ -232,6 +232,12 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
             DataClassification = CustomerContent;
             Caption = 'Reduction Amount';
         }
+        field(67; "Customer Price Group"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Customer Price Group';
+            TableRelation = "Customer Price Group";
+        }
         field(70; "Source Document No."; Code[20])
         {
             DataClassification = CustomerContent;
@@ -241,12 +247,6 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Line No.';
-        }
-        field(72; "Customer Price Group"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Customer Price Group';
-            TableRelation = "Customer Price Group";
         }
     }
 
