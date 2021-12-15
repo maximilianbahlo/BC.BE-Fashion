@@ -243,10 +243,12 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                                                                  LocationCode: Code[10];
                                                                  PriceDate: Date): Decimal
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        CustomerPriceGroup: Record "Customer Price Group";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
-        CustomerPriceGroup: Record "Customer Price Group";
         SalesLine: Record "Sales Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         if not (SalesLineType in [SalesLineType::Item]) then
@@ -274,8 +276,12 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                     if not Location.Get(LocationCode) then
                         Clear(Location);
 
-                    if not CustomerPriceGroup.Get(Location."BET FN Location Price Group") then
-                        Clear(CustomerPriceGroup);
+                    if not CustomerPriceGroup.Get(Location."BET FN Location Price Group") then begin
+                        // fallback to fashion setup
+                        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                        if not (CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group")) then
+                            Clear(CustomerPriceGroup);
+                    end;
 
                     // Es dürfen nur Preisgruppen mit der Währung "leer" verwendet werden, wegen der Brutto VK-Preis (MW) Ermittlung in EK-Beleg
                     CustomerPriceGroup.TestField("BET FN Currency Code", '');

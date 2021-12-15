@@ -154,17 +154,15 @@ codeunit 92030 "BET FN Item Journal Line"
 
         // [WHEN] Post negative adjustment
         LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", Location.Code, '', 1);
-        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Sale");
         ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
         ItemJournalLine.Modify();
-        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
 
         FindFirstActiveSalesPriceForItem(PriceListLine, '', PriceListLine."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", '');
 
         // [THEN] Unit price must be set as unit amount in item jnl line
-        // #todo
-        // Assert.AreEqual(ItemJournalLine."BET FN Gross Sales Price LCY", PriceListLine."BET FN Origin Price Incl VAT", 'sales price differs');
-        // Assert.AreEqual(ItemJournalLine."BET FN Real Gs Sales Pr LCY", PriceListLine."BET FN Origin Price Incl VAT", 'sales price differs');
+        Assert.AreEqual(ItemJournalLine."BET FN Gross Sales Price LCY", PriceListLine."Unit Price", 'sales price differs');
+        Assert.AreEqual(ItemJournalLine."BET FN Real Gs Sales Pr LCY", PriceListLine."Unit Price", 'sales price differs');
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();

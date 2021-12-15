@@ -707,27 +707,5 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    /// <summary>
-    /// Calculate Calc Gross Sales Price (LCY), Realized Gross Sales Price (L. using the retail customer price group
-    /// </summary>
-    /// <param name="ItemJournalLine"></param>
-    procedure FillGrossSalesPriceWithRetailCustPriceGroup(var ItemJournalLine: Record "Item Journal Line")
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
-        CurrentRetailSalesPrice: Decimal;
-    begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        if BETFNFashionSetup."Retail Price Group" <> '' then begin
-            CurrentRetailSalesPrice := BETFNSalesPriceCalcFuncs.GetSalesPriceV16('', ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', '', BETFNFashionSetup."Retail Price Group", ItemJournalLine."Posting Date");
-            if CurrentRetailSalesPrice > 0 then begin
-                // #todo konzeptionelles todo: bei validierung der item jnl felder wird zusätzlich noch GetGrossSalesPriceForLocation_FN ausgeführt, welches auch den "BET FN Gross Sales Price LCY" validiert.
-                ItemJournalLine.Validate(ItemJournalLine."BET FN Gross Sales Price LCY", CurrentRetailSalesPrice);
-                ItemJournalLine.Validate(ItemJournalLine."BET FN Real Gs Sales Pr LCY", CurrentRetailSalesPrice);
-            end;
-        end;
-    end;
-
 }
 

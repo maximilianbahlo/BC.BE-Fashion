@@ -204,15 +204,5 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         BETFNItemJnlLineFuncs.CalcUnitAmountForPositiveAdjustment(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterGetUnitAmount', '', false, false)]
-    local procedure OnAfterGetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line")
-    var
-        BETFNItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
-    begin
-        // [price-calculation] Calc Gross Sales Price (LCY), Realized Gross Sales Price (L.
-        BETFNItemJnlLineFuncs.FillGrossSalesPriceWithRetailCustPriceGroup(ItemJournalLine);
-    end;
-
-
 }
 

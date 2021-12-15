@@ -65,7 +65,8 @@ codeunit 92001 "BET FN Library - Inventory"
         // Purchase Price
         Item.Validate("Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
         Item."Last Direct Cost" := Item."Unit Cost";
-
+        // Item.Validate("Price Includes VAT", true);
+        Item."Price Includes VAT" := true;
         Item.Modify(true);
 
         // Sales Price
