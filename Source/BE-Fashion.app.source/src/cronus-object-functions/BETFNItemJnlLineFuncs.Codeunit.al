@@ -707,5 +707,18 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    procedure UseVendorCurrency(var PriceCalculationBuffer: Record "Price Calculation Buffer"; ItemJournalLine: Record "Item Journal Line")
+    var
+        Vendor: Record Vendor;
+        Item: Record Item;
+    begin
+        Item.Get(PriceCalculationBuffer."Asset No.");
+        if Item."Vendor No." <> '' then begin
+            Vendor.Get(Item."Vendor No.");
+            if Vendor."Currency Code" <> '' then
+                PriceCalculationBuffer.Validate("Currency Code", Vendor."Currency Code");
+        end;
+    end;
+
 }
 
