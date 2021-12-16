@@ -238,5 +238,25 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 end;
             }
         }
+        addafter(Statistics)
+        {
+            action("BET FN Extended Statistics")
+            {
+                Caption = 'Extended Statistics';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                ApplicationArea = All;
+                ToolTip = 'Extended Statistics.';
+
+                trigger OnAction()
+                var
+                    ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
+                begin
+                    ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
+                    ExtendedDocumentStatistic_LP.Run;
+                end;
+            }
+        }
     }
 }

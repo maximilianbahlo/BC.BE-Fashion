@@ -109,6 +109,26 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 end;
             }
         }
+        addafter(Statistics)
+        {
+            action("BET FN Extended Statistics")
+            {
+                Caption = 'Extended Statistics';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                ToolTip = 'Extended Statistics.';
+                ApplicationArea = All;
+
+                trigger OnAction()
+                var
+                    ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
+                begin
+                    ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
+                    ExtendedDocumentStatistic_LP.Run;
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
