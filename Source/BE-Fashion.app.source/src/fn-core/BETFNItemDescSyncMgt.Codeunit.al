@@ -1,7 +1,7 @@
 /// <summary>
 /// [item-desc-sync] Sync item description to item variant description.
 /// </summary>
-codeunit 5079268 "BET FN Item Desc Sync Mgt"
+codeunit 5079270 "BET FN Item Desc Sync Mgt"
 {
 
     var

@@ -12,7 +12,6 @@ codeunit 92028 "BET FN Item Desc Sync"
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryRandom: Codeunit "Library - Random";
         isInitialized: Boolean;
 
@@ -35,7 +34,7 @@ codeunit 92028 "BET FN Item Desc Sync"
         // [WHEN] add new variant
         BETFNLibraryInventory.CreateItemVariantFN(ItemVariant2, Item."No.", ItemVariant."BET FN Colour", ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
 
-        // [THEN] description must be copiede to new item variant description
+        // [THEN] description must be copied to new item variant description
         Assert.AreEqual(Item.Description, ItemVariant2.Description, 'Description differs');
         Assert.AreEqual(Item."Description 2", ItemVariant2."Description 2", 'Description 2 differs');
     end;
@@ -108,7 +107,7 @@ codeunit 92028 "BET FN Item Desc Sync"
         // [THEN] description must be synced to item variant description
         ItemVariant.Get(Item."No.", '1');
         Assert.AreEqual(OriginDescription, ItemVariant.Description, 'Description differs');
-        Assert.AreEqual(OriginDescription2, ItemVariant."Description 2", 'Description differs');
+        Assert.AreEqual(OriginDescription2, ItemVariant."Description 2", 'Description 2 differs');
 
         ItemVariant.SetFilter("Code", '<>1');
         ItemVariant.FindSet();
@@ -142,7 +141,7 @@ codeunit 92028 "BET FN Item Desc Sync"
         ItemVariant.Validate("Description 2", copystr(LibraryRandom.RandText(MAXSTRLEN(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
         ItemVariant.Modify();
 
-        // [THEN] Two Correction Entry Item mus exist
+        // [THEN] Two Correction Entry Item must exist
         Assert.AreEqual(NoOfCorrectionEntriesOrigin + 2, BETFNCorrectionEntryItem.Count(), 'Description differs');
 
         BETFNCorrectionEntryItem.SetRange("Item No.", Item."No.");

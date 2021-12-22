@@ -9,10 +9,7 @@ codeunit 92029 "BET FN Item Correction"
 
     var
         Assert: Codeunit Assert;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        LibraryInventory: Codeunit "Library - Inventory";
         LibraryRandom: Codeunit "Library - Random";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
