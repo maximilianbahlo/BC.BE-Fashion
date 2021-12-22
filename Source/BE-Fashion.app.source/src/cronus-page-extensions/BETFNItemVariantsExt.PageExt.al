@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [item-desc-sync]
 /// </summary>
 pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 {
@@ -64,6 +64,23 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 ApplicationArea = All;
             }
         }
+        addafter(Description)
+        {
+            field("BET FN Manual Description"; Rec."BET FN Manual Description")
+            {
+                Tooltip = 'Specifies whether the description was changed manually and was not synced from the item.';
+                ApplicationArea = All;
+            }
+        }
+        addafter("Description 2")
+        {
+            field("BET FN Manual Description 2"; Rec."BET FN Manual Description 2")
+            {
+                Tooltip = 'Specifies whether the description was changed manually and was not synced from the item.';
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
     }
     actions
     {
@@ -81,6 +98,77 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 RunObject = report "BET FN Add Seq To Item Vrnt";
             }
 
+        }
+        addlast(Processing)
+        {
+            #region [item-desc-sync]
+            group(Description)
+            {
+                Caption = 'Description';
+                action(CopyDesc1)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Update Description (Selection)';
+                    ToolTip = 'Copy the item description to the item variant description for all marked records.';
+
+                    trigger OnAction()
+                    var
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+                        ItemVariant: Record "Item Variant";
+                    begin
+                        CurrPage.SetSelectionFilter(ItemVariant);
+                        BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo(Description));
+                    end;
+                }
+                action(CopyDesc2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Update Description 2 (Selection)';
+                    ToolTip = 'Copy the item description to the item variant description for all marked records.';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+                        ItemVariant: Record "Item Variant";
+                    begin
+                        CurrPage.SetSelectionFilter(ItemVariant);
+                        BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo("Description 2"));
+                    end;
+                }
+                action(ResetDesc1)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Man. Desc. (Selection)';
+                    ToolTip = 'Reset the manual description flag for all marked records.';
+
+                    trigger OnAction()
+                    var
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+                        ItemVariant: Record "Item Variant";
+                    begin
+                        CurrPage.SetSelectionFilter(ItemVariant);
+                        BETFNItemDescSyncMgt.ResetManualDescription(ItemVariant);
+                    end;
+                }
+                action(ResetDesc2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Man. Desc. 2 (Selection)';
+                    ToolTip = 'Reset the manual description flag for all marked records.';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+                        ItemVariant: Record "Item Variant";
+                    begin
+                        CurrPage.SetSelectionFilter(ItemVariant);
+                        BETFNItemDescSyncMgt.ResetManualDescription2(ItemVariant);
+                    end;
+                }
+            }
+            #endregion [item-desc-sync]
         }
     }
     views

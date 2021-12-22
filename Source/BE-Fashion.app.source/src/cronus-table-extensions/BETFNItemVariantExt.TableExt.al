@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [item-desc-sync]
 /// </summary>
 tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
 {
@@ -184,6 +184,18 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
+        #region [item-desc-sync]
+        field(5079209; "BET FN Manual Description"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Manual Description';
+        }
+        field(5079210; "BET FN Manual Description 2"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Manual Description 2';
+        }
+        #endregion [item-desc-sync]
     }
     keys
     {

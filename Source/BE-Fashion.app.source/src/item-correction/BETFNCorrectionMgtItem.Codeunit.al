@@ -26,6 +26,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                   TableData "Return Receipt Line" = rm,
                   TableData "Posted Whse. Shipment Line" = rm;
 
+    var
+        UpdateTxt: Label 'Update %1', Comment = '%1';
+
     trigger OnRun()
     begin
         // FN FL 18.04.16...
@@ -93,7 +96,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         CorrectionEntry_LT: Record "BET FN Correction Entry Item";
         Field_LT: Record "Field";
         EntryNo_L: Integer;
-        UpdateTxt: Label 'Update %1', Comment = '%1';
     begin
         CorrectionEntry_LT.Reset();
         if CorrectionEntry_LT.FindLast() then
@@ -120,9 +122,46 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         Item_PT."BET FN To Correct" := true;
     end;
 
+    procedure CreateEntryLine(var ItemVariant: Record "Item Variant"; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100])
+    var
+        BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item";
+        Item: Record Item;
+        FieldTable: Record "Field";
+        EntryNo: Integer;
+    begin
+        BETFNCorrectionEntryItem.Reset();
+        if BETFNCorrectionEntryItem.FindLast() then
+            EntryNo := BETFNCorrectionEntryItem."Entry No." + 1
+        else
+            EntryNo := 1;
+
+        BETFNCorrectionEntryItem.Init();
+        BETFNCorrectionEntryItem."Entry No." := EntryNo;
+        BETFNCorrectionEntryItem."Item No." := ItemVariant."Item No.";
+        BETFNCorrectionEntryItem."Variant Code" := ItemVariant.Code;
+        BETFNCorrectionEntryItem."Change Field" := FieldNo;
+        BETFNCorrectionEntryItem."Old Value" := OldValue;
+        BETFNCorrectionEntryItem."New Value" := NewValue;
+        BETFNCorrectionEntryItem."Change From User" := UserId();
+        BETFNCorrectionEntryItem."Change Date" := WorkDate();
+        BETFNCorrectionEntryItem."Change Time" := Time();
+
+        BETFNCorrectionEntryItem.Reset();
+        if FieldTable.Get(Database::"Item Variant", FieldNo) then
+            BETFNCorrectionEntryItem.Description := StrSubstNo(UpdateTxt, FieldTable.FieldName);
+
+        BETFNCorrectionEntryItem.Insert(true);
+
+        Item.LockTable();
+        Item.Get(ItemVariant."Item No.");
+        Item."BET FN To Correct" := true;
+        Item.Modify();
+    end;
+
     procedure StartCorrection(CorrectionEntry_PT: Record "BET FN Correction Entry Item"): Boolean
     var
         Item_LT: Record Item;
+        ItemVariant: Record "Item Variant";
         IdentCard_LT: Record "BET FN Identification Card";
         BrandsAssigned_LT: Record "BET FN Brands Assigned";
         ItemCatVendor_LT: Record "BET FN Item Category Vendor";
@@ -160,6 +199,9 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         Item_LT.Reset();
         Item_LT.LockTable();
         if not Item_LT.Get(CorrectionEntry_PT."Item No.") then
+            exit(false);
+
+        if (CorrectionEntry_PT."Variant Code" <> '') and (not ItemVariant.Get(CorrectionEntry_PT."Item No.", CorrectionEntry_PT."Variant Code")) then
             exit(false);
 
         Item_LT."BET FN To Correct" := false;
@@ -232,8 +274,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         PurchLine_LT.SetCurrentKey("No.");
         PurchLine_LT.SetRange("No.", Item_LT."No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Description) then
-            PurchLine_LT.ModifyAll(Description, Item_LT.Description);
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
             PurchLine_LT.ModifyAll("Vendor Item No.", Item_LT."Vendor Item No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
@@ -268,6 +308,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             PurchLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
             PurchLine_LT.ModifyAll("BET FN Season Type", Item_LT."BET FN Season Type");
         end;
+
+        // Item Variant Description
+        PurchLine_LT.SetRange("Variant Code", ItemVariant.Code);
+        if CorrectionEntry_PT."Change Field" = ItemVariant.FieldNo(Description) then
+            PurchLine_LT.ModifyAll(Description, ItemVariant.Description);
+        if CorrectionEntry_PT."Change Field" = ItemVariant.FieldNo("Description 2") then
+            PurchLine_LT.ModifyAll("Description 2", ItemVariant."Description 2");
 
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetCurrentKey("Item No.");
@@ -646,7 +693,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ValueEntry_LT.SetCurrentKey("Item No.", "Posting Date");
         ValueEntry_LT.SetRange("Item No.", Item_LT."No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
-            ValueEntry_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");        
+            ValueEntry_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
             ValueEntry_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
         end;
@@ -795,8 +842,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         IdentCard_LT.Reset();
         IdentCard_LT.SetCurrentKey("Item No.");
         IdentCard_LT.SetRange("Item No.", Item_LT."No.");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Description) then
-            IdentCard_LT.ModifyAll(Description, Item_LT.Description);
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
             IdentCard_LT.ModifyAll("Vendor No.", Item_LT."Vendor No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
@@ -828,6 +873,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then
             IdentCard_LT.ModifyAll(Season, Item_LT."BET FN Season");
         //...beterna MTH 15.02.17
+
+        // Item Variant Description
+        IdentCard_LT.SetRange("Variant Code", ItemVariant.Code);
+        if CorrectionEntry_PT."Change Field" = ItemVariant.FieldNo(Description) then
+            IdentCard_LT.ModifyAll(Description, ItemVariant.Description);
+        if CorrectionEntry_PT."Change Field" = ItemVariant.FieldNo("Description 2") then
+            IdentCard_LT.ModifyAll(Description, ItemVariant."Description 2");
 
         RequisitionLine_LT.Reset();
         RequisitionLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
@@ -988,18 +1040,16 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // end;
     end;
 
-    procedure CreateCorrectionEntryLineForDescription(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure CreateCorrectionEntryLineForDescription(var ItemVariant: Record "Item Variant"; var xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
     begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Description - OnValidate().
+        if ItemVariant.Description <> xItemVariant.Description then
+            CreateEntryLine(ItemVariant, ItemVariant.FieldNo(Description), xItemVariant.Description, ItemVariant.Description)
+    end;
 
-        // Fashion Correction..
-        if CurrFieldNo_P <> 0 then
-            if Item_PT.Description <> xItem_PT.Description then
-                CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description)
-            else
-                if (Item_PT.Description <> xItem_PT.Description) and (xItem_PT.Description <> '') then
-                    CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
+    procedure CreateCorrectionEntryLineForDescription2(var ItemVariant: Record "Item Variant"; var xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
+    begin
+        if ItemVariant."Description 2" <> xItemVariant."Description 2" then
+            CreateEntryLine(ItemVariant, ItemVariant.FieldNo("Description 2"), xItemVariant."Description 2", ItemVariant."Description 2")
     end;
 
     procedure CreateCorrectionEntryLineForVendorItemNo(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)

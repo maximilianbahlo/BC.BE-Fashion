@@ -38,6 +38,14 @@ table 5079417 "BET FN Correction Entry Item"
             Caption = 'New Value';
             Description = 'BEDAV USC 30.10.13 Length 50';
         }
+        #region [item-desc-sync]
+        field(6; "Variant Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant Code';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+        }
+        #endregion [item-desc-sync]
         field(50; "Item Description"; Text[100])
         {
 

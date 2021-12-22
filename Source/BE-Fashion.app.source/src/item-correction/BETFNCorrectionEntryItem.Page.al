@@ -1,6 +1,6 @@
 /// <summary>
 /// [item-correction]
-/// Modules: 
+/// Modules: [item-desc-sync]
 /// </summary>
 page 5232556 "BET FN Correction Entry Item"
 {
@@ -28,6 +28,13 @@ page 5232556 "BET FN Correction Entry Item"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
+                #region [item-desc-sync]
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
+                }
+                #endregion [item-desc-sync]
                 field("Change Field"; Rec."Change Field")
                 {
                     ApplicationArea = All;

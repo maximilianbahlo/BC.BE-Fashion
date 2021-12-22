@@ -97,7 +97,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         FashNewVariant := format(Sequence);
 
         Variant_LT.Init();
-        Variant_LT."Item No." := ItemNo_P;
+        Variant_LT.Validate("Item No.", ItemNo_P);
         Variant_LT.Validate(Code, FashNewVariant);
         Variant_LT."BET FN Colour" := ColourCode_P;
         Variant_LT."BET FN Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";   //beterna MTH 15.02.17

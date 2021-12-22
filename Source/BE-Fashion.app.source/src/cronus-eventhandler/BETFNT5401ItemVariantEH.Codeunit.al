@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5401 "Item Variant".
-/// Modules: [cronus-object-functions] [nos]
+/// Modules: [cronus-object-functions] [nos] [item-desc-sync] [item-correction]
 /// </summary>
 codeunit 5407824 "BET FN T5401ItemVariantEH"
 {
@@ -58,6 +58,32 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
         if RunTrigger then
             // Rename not allowed
             ItemVariantFunctions_LC.RenameIsNotAllowed(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterValidateEvent', 'Description', false, false)]
+    local procedure OnAfterValidateEventDescription(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
+    var
+        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+    begin
+        // [item-desc-sync] check if description is manual description.
+        BETFNItemDescSyncMgt.SetManualDescriptionFlag(Rec, xRec, CurrFieldNo);
+
+        // [item-correction] Create item correction entry for modified description.
+        BETFNCorrectionMgtItem.CreateCorrectionEntryLineForDescription(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterValidateEvent', 'Description 2', false, false)]
+    local procedure OnAfterValidateEventDescription2(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
+    var
+        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+        BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+    begin
+        // [item-desc-sync] check if description is manual description.
+        BETFNItemDescSyncMgt.SetManualDescription2Flag(Rec, xRec, CurrFieldNo);
+
+        // [item-correction] Create item correction entry for modified description.
+        BETFNCorrectionMgtItem.CreateCorrectionEntryLineForDescription2(Rec, xRec, CurrFieldNo);
     end;
 }
 

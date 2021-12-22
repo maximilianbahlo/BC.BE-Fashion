@@ -34,10 +34,19 @@ codeunit 5407812 "BET FN T27ItemEH"
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Description', false, false)]
     local procedure OnAfterValidateDescription(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
-        CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
+        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
-        // [item-correction] Create item correction entry for modified description.
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForDescription(Rec, xRec, CurrFieldNo);
+        // [item-desc-sync]
+        BETFNItemDescSyncMgt.CopyDescriptionToItemVariant(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Description 2', false, false)]
+    local procedure OnAfterValidateDescription2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
+    begin
+        // [item-desc-sync]
+        BETFNItemDescSyncMgt.CopyDescription2ToItemVariant(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
