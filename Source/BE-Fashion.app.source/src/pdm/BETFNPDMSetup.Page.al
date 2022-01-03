@@ -36,6 +36,7 @@ page 5138670 "BET FN PDM Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Use Style Card.';
+                    Visible = false;
                 }
                 field("Default Item Procedure"; Rec."Default Item Procedure")
                 {
