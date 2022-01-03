@@ -680,7 +680,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         //Bestellungen freigeben
         TempPurchHeaderToRelease_LTT.Reset();
-        if TempPurchHeaderToRelease_LTT.Find('-') then
+        if TempPurchHeaderToRelease_LTT.FindSet() then
             repeat
                 PurchHeader_LT.Reset();
                 PurchHeader_LT.Get(TempPurchHeaderToRelease_LTT."Document Type", TempPurchHeaderToRelease_LTT."No.");
@@ -690,7 +690,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         //Umlagerungsaufträge freigeben
         TempTransferHeaderToRelease_LTT.Reset();
-        if TempTransferHeaderToRelease_LTT.Find('-') then
+        if TempTransferHeaderToRelease_LTT.FindSet() then
             repeat
                 TransferHeader_LT.Reset();
                 TransferHeader_LT.Get(TempTransferHeaderToRelease_LTT."No.");
