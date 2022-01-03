@@ -399,9 +399,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
                 // ...beterna CLI 20.05.2020
                 InventoryPerLocation_LQ.Open();
-                InventoryPerLocation_LQ.Read();
+                if InventoryPerLocation_LQ.Read() then
+                    OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
 
-                OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
                 OrderProposalLine_PTT.Insert();
             end;
             SalesLineOrdProp_LQ.Close();
