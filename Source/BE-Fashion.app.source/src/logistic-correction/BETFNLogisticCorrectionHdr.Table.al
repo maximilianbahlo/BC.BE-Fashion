@@ -76,6 +76,11 @@ table 5407653 "BET FN Logistic Correction Hdr"
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
+
+            trigger OnValidate()
+            begin
+                UpdateLines(FieldCaption("Entry Type"), false);
+            end;
         }
         field(7; "Document Date"; Date)
         {
@@ -292,6 +297,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
                     LogisticCorrectionLine_LT.ModifyAll("Location Code", "Location Code");
                 FieldCaption("Reason Code"):
                     LogisticCorrectionLine_LT.ModifyAll("Reason Code", "Reason Code");
+                FieldCaption("Entry Type"):
+                    LogisticCorrectionLine_LT.ModifyAll("Entry Type", "Entry Type");
             end;
         end;
     end;
