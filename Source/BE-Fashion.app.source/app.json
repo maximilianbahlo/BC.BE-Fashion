@@ -27,7 +27,8 @@
     "screenshots": [],
     "platform": "19.0.0.0",
     "application": "19.1.0.0",
-    "idRanges": [{
+    "idRanges": [
+        {
             "from": 5079200,
             "to": 5079499
         },
@@ -53,7 +54,7 @@
         },
         {
             "from": 5594062,
-            "to": 5594900
+            "to": 5594890
         }
     ],
     "target": "OnPrem",
@@ -61,7 +62,7 @@
     "supportedLocales": [
         "de-DE"
     ],
-    "resourceExposurePolicy": {    
+    "resourceExposurePolicy": {
         "allowDebugging": true,
         "allowDownloadingSource": false,
         "includeSourceInSymbolFile": false
@@ -71,5 +72,7 @@
         "TranslationFile",
         "NoImplicitWith"
     ],
-    "preprocessorSymbols": ["ONPREM"]
+    "preprocessorSymbols": [
+        "ONPREM"
+    ]
 }
