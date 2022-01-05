@@ -116741,7 +116741,7 @@
         </trans-unit>
         <trans-unit id="Page 891665973 - Control 3612750962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Filter Date Until field.</source>
-          <target state="translated">Gibt das Filterdatum an.</target>
+          <target state="translated">Gibt an, bis wann das Datum gefiltert wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Filter Date Until - Property ToolTip</note>
         </trans-unit>
@@ -265996,7 +265996,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN &amp;External Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 4151687765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
-          <source>View or set up Combine Documents intervals for the Customer</source>
+          <source>View or set up Combine Documents intervals for the Customer.</source>
           <target state="translated">Zeigt Sammelbeleg Planungen für den Debitoren an oder richtet diese ein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Combine Documents Planning - Property ToolTip</note>
@@ -266374,7 +266374,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN &amp;External Procedures - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3347424824 - Action 4151687765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
-          <source>View or set up Combine Documents intervals for the Customer</source>
+          <source>View or set up Combine Documents intervals for the Customer.</source>
           <target state="translated">Zeigt Sammelbeleg Planungen für den Debitoren an oder richtet diese ein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Combine Documents Planning - Property ToolTip</note>

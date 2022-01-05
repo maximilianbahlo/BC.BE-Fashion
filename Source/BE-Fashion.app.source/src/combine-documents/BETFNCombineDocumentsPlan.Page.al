@@ -4,8 +4,6 @@
 /// </summary>
 page 5079275 "BET FN Combine Documents Plan."
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Combine Documents Planning';
     PageType = Card;
