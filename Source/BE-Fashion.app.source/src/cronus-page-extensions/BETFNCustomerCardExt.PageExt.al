@@ -117,6 +117,14 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Tooltip = 'Specifies the Package List.';
             }
         }
+        addafter("Combine Shipments")
+        {
+            field("BET FN Next Combine Doc. Date"; Rec."BET FN Next Combine Doc. Date")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the next execution time for the Combine Documents function.';
+            }
+        }
         addafter(Statistics)
         {
             group("BET FN BeFashion")
@@ -291,6 +299,16 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Tooltip = 'Customer Structure List';
                 Image = Hierarchy;
                 RunObject = Page "BET FN Customer Structure List";
+            }
+            action("BET FN Combine Documents Planning")
+            {
+                ApplicationArea = All;
+                Caption = 'Combine Documents Planning';
+                ToolTip = 'View or set up Combine Documents intervals for the Customer.';
+                Image = BlanketOrder;
+                RunObject = Page "BET FN Combine Doc. Plan. List";
+                RunPageLink = "Customer No." = field("No.");
+                RunPageMode = View;
             }
         }
         addlast(History)

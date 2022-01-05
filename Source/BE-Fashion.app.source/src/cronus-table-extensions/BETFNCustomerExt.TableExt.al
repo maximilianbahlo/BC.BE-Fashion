@@ -410,6 +410,15 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
         }
+        #region [combine-documents]
+        field(5079470; "BET FN Next Combine Doc. Date"; Date)
+        {
+            Caption = 'Next Combine Documents Date';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = min("BET FN Combine Documents Plan."."Next Execution Date" where("Customer No." = field("No.")));
+        }
+        #endregion [combine-documents]
         #region [edi]
         field(5407700; "BET FN EDI Partner Code"; Code[10])
         {

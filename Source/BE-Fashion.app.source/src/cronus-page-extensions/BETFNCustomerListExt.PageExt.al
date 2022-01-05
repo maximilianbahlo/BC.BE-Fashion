@@ -212,6 +212,16 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
+            action("BET FN Combine Documents Planning")
+            {
+                ApplicationArea = All;
+                Caption = 'Combine Documents Planning';
+                ToolTip = 'View or set up Combine Documents intervals for the Customer.';
+                Image = BlanketOrder;
+                RunObject = Page "BET FN Combine Doc. Plan. List";
+                RunPageLink = "Customer No." = field("No.");
+                RunPageMode = View;
+            }
         }
         addafter(Service)
         {
