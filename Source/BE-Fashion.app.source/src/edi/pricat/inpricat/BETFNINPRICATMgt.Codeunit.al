@@ -467,7 +467,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         CheckEanItemVariantExists(INPRICATLine_PT);
 
         //Startdatum für Preise definieren
-        if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Starting Date Availability")) then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Starting Date Availability");
+        if DateBuffer_L <> 0D then
             INPRICATLine_PT."Starting Date Price (int.)" := DateBuffer_L;
 
         //Überprüfen des EK-Preises
@@ -536,16 +537,20 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         // Ursprungsland befüllen ... (wird eins zu eins aus der PRICAT übernommen)
         INPRICATLine_PT."Country of Origin Code (int.)" := INPRICATLine_PT."Origin Country Code";
 
-        if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."First Possible Order Date")) then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."First Possible Order Date");
+        if DateBuffer_L <> 0D then
             INPRICATLine_PT."First Poss. Order Date (int.)" := DateBuffer_L;
 
-        if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Last Possible Order Date")) then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Last Possible Order Date");
+        if DateBuffer_L <> 0D then
             INPRICATLine_PT."Last Poss. Order Date (int.)" := DateBuffer_L;
 
-        if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Earliest Delivery Date")) then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Earliest Delivery Date");
+        if DateBuffer_L <> 0D then
             INPRICATLine_PT."Earliest Delivery Date (int.)" := DateBuffer_L;
 
-        if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Latest Delivery Date")) then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Latest Delivery Date");
+        if DateBuffer_L <> 0D then
             INPRICATLine_PT."Latest Delivery Date (int.)" := DateBuffer_L;
 
         INPRICATLine_PT.Modify();

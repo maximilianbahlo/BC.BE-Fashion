@@ -340,9 +340,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("ID Receiver"));
         end;
 
-        if (StrLen(INSLSPRTHeader_PT."Document Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Document Date"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Document Date");
+        if StrLen(INSLSPRTHeader_PT."Document Date") = 8 then
             INSLSPRTHeader_PT."Document Date (internal)" := DateBuffer_L
         else begin
             INSLSPRTHeader_PT."Has Error" := true;
@@ -351,9 +350,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Document Date"));
         end;
 
-        if (StrLen(INSLSPRTHeader_PT."Sales Period Beginning") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period Beginning"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period Beginning");
+        if StrLen(INSLSPRTHeader_PT."Sales Period Beginning") = 8 then
             INSLSPRTHeader_PT."Sales Period Beginning (int.)" := DateBuffer_L
         else begin
             INSLSPRTHeader_PT."Has Error" := true;
@@ -362,9 +360,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Sales Period Beginning"));
         end;
 
-        if (StrLen(INSLSPRTHeader_PT."Sales Period End") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period End"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period End");
+        if StrLen(INSLSPRTHeader_PT."Sales Period End") = 8 then
             INSLSPRTHeader_PT."Sales Period End (internal)" := DateBuffer_L
         else begin
             INSLSPRTHeader_PT."Has Error" := true;
@@ -445,9 +442,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             exit(false);
         end;
 
-        if (StrLen(INSLSRPTLine_PT."Sales Period Beginning") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period Beginning"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period Beginning");
+        if StrLen(INSLSRPTLine_PT."Sales Period Beginning") = 8 then
             INSLSRPTLine_PT."Sales Period Beginning (int.)" := DateBuffer_L
         else begin
             INSLSRPTLine_PT."Has Error" := true;
@@ -456,9 +452,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Sales Period Beginning"));
         end;
 
-        if (StrLen(INSLSRPTLine_PT."Sales Period End") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period End"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period End");
+        if StrLen(INSLSRPTLine_PT."Sales Period End") = 8 then
             INSLSRPTLine_PT."Sales Period End (internal)" := DateBuffer_L
         else begin
             INSLSRPTLine_PT."Has Error" := true;

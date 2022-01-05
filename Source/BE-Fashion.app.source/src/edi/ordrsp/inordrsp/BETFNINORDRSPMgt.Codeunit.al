@@ -279,9 +279,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             end;
 
             // Prüfung ob Datum Bestellbestätigung korrekt befüllt ist
-            if (StrLen(INORDRSPLine_LT."Order Response Date") = 8) and
-               Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INORDRSPLine_LT."Order Response Date"))
-            then
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDRSPLine_LT."Order Response Date");
+            if StrLen(INORDRSPLine_LT."Order Response Date") = 8 then
                 INORDRSPHeader_PT."Order Response Date (internal)" := DateBuffer_L
             else begin
                 INORDRSPHeader_PT."Has Error" := true;
@@ -465,9 +464,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLine_PT."Location Code" := InternalParticipantNo_L;
 
         //"Lieferdatum von" berechnen....
-        if (not Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date from"))) or
-           (DateBuffer_L = 0D)
-        then begin
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date from");
+        if DateBuffer_L = 0D then begin
             INORDRSPLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."IN ORDRSP Ship. Date not Valid", StrSubstNo(NotValidErr, INORDRSPLine_PT.FieldCaption("Shipment Date from")), INORDRSPLine_PT.FieldCaption("Shipment Date from"));
@@ -477,9 +475,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         //"Lieferdatum bis" berechnen....
         if INORDRSPLine_PT."Shipment Date to" <> '' then begin
-            if (not Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date to"))) or
-               (DateBuffer_L = 0D)
-            then begin
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date to");
+            if DateBuffer_L = 0D then begin
                 INORDRSPLine_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN ORDRSP Ship. Date not Valid", StrSubstNo(NotValidErr, INORDRSPLine_PT.FieldCaption("Shipment Date to")), INORDRSPLine_PT.FieldCaption("Shipment Date to"));

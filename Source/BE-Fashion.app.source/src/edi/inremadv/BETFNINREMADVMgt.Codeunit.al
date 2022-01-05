@@ -187,9 +187,8 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
     begin
         // Prüfung Kopfdaten
-        if (StrLen(INREMADVHeader_PT."Payment Advice Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INREMADVHeader_PT."Payment Advice Date"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INREMADVHeader_PT."Payment Advice Date");
+        if StrLen(INREMADVHeader_PT."Payment Advice Date") = 8 then
             INREMADVHeader_PT."Payment Advice Date (internal)" := DateBuffer_L
         else begin
             INREMADVHeader_PT."Has Error" := true;
@@ -259,9 +258,8 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         if INREMADVLine_LT.Find('-') then begin
             repeat
                 if INREMADVLine_LT."REMADV Valuta Date" <> '' then begin
-                    if (StrLen(INREMADVLine_LT."REMADV Valuta Date") = 8) and
-                       Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INREMADVLine_LT."REMADV Valuta Date"))
-                    then
+                    DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INREMADVLine_LT."REMADV Valuta Date");
+                    if StrLen(INREMADVLine_LT."REMADV Valuta Date") = 8 then
                         INREMADVLine_LT."REMADV Valuta Date (internal)" := DateBuffer_L
                     else begin
                         INREMADVLine_LT."Has Error" := true;

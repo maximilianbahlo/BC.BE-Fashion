@@ -314,9 +314,16 @@ codeunit 5079459 "BET FN EDI Mgt"
             EDIErrorCodesAssigned_LT.DeleteAll(true);
     end;
 
-    procedure ConvertEDIDate(EDIDateString_P: Text[8]): Text[8]
+    procedure ConvertEDIDate(EDIDateString: Text[8]): Date
+    var
+        Day, Month, Year : Integer;
     begin
-        exit(CopyStr(EDIDateString_P, 7) + CopyStr(EDIDateString_P, 5, 2) + CopyStr(EDIDateString_P, 1, 4));
+        if EDIDateString = '' then
+            exit;
+
+        if Evaluate(Year, CopyStr(EDIDateString, 1, 4)) and Evaluate(Month, CopyStr(EDIDateString, 5, 2))
+        and Evaluate(Day, CopyStr(EDIDateString, 7, 2)) then
+            exit(DMY2Date(Day, Month, Year));
     end;
 
     procedure ConvertEDIPrice(EDIPriceString_P: Text[17]): Text[18]

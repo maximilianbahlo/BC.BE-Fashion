@@ -344,7 +344,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             end;
 
             //Prüfung Lieferscheindatum
-            if Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INDESADVLine_LT."Delivery Receipt Date")) and (DateBuffer_L <> 0D) then
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INDESADVLine_LT."Delivery Receipt Date");
+            if DateBuffer_L <> 0D then
                 INDESADVHeader_PT."Delivery Receipt Date (int.)" := DateBuffer_L
             else begin
                 INDESADVHeader_PT."Has Error" := true;

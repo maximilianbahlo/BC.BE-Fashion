@@ -601,9 +601,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen, ob Rechnungsdatum befüllt werden kann
-        if (StrLen(ININVOICHeader_PT."Invoice Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Invoice Date"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Invoice Date");
+        if StrLen(ININVOICHeader_PT."Invoice Date") = 8 then
             ININVOICHeader_PT."Invoice Date (internal)" := DateBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -613,9 +612,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         // Prüfen, ob Valutadatum richtig gefüllt werden kann
         if ININVOICHeader_PT."Valuta Date" <> '' then begin
-            if (StrLen(ININVOICHeader_PT."Valuta Date") = 8) and
-               Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Valuta Date"))
-            then
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Valuta Date");
+            if StrLen(ININVOICHeader_PT."Valuta Date") = 8 then
                 ININVOICHeader_PT."Valuta Date (internal)" := DateBuffer_L
             else begin
                 ININVOICHeader_PT."Has Error" := true;

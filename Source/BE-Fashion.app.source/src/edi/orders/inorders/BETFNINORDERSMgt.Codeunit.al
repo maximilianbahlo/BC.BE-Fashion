@@ -362,9 +362,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //### KOPF ORDER ###
         //Bestelldatum - Format prüfen
-        if (StrLen(INORDERSHeader_PT."Order Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."Order Date"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."Order Date");
+        if StrLen(INORDERSHeader_PT."Order Date") = 8 then
             INORDERSHeader_PT."Order Date (internal)" := DateBuffer_L
         else begin
             INORDERSHeader_PT."Has Error" := true;
@@ -373,9 +372,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //Lieferdatum von - Format prüfen
-        if (StrLen(INORDERSHeader_PT."First Delivery Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."First Delivery Date"))
-        then
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."First Delivery Date");
+        if StrLen(INORDERSHeader_PT."First Delivery Date") = 8 then
             INORDERSHeader_PT."First Delivery Date (internal)" := DateBuffer_L
         else begin
             INORDERSHeader_PT."Has Error" := true;

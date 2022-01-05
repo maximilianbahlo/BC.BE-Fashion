@@ -304,9 +304,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         EDIErrorCodesSetup_LT.Get();
 
-        if (StrLen(ININVRPTHeader_PT."Document Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Document Date"))
-        then begin
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Document Date");
+        if StrLen(ININVRPTHeader_PT."Document Date") = 8 then begin
             ININVRPTHeader_PT."Document Date (internal)" := DateBuffer_L;
         end else begin
             ININVRPTHeader_PT."Has Error" := true;
@@ -318,9 +317,9 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         if ININVRPTHeader_PT."Inventory Report Date" = '' then begin
             ININVRPTHeader_PT."Inventory Report Date" := ININVRPTHeader_PT."Document Date";
         end;
-        if (StrLen(ININVRPTHeader_PT."Inventory Report Date") = 8) and
-           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Inventory Report Date"))
-        then
+
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Inventory Report Date");
+        if StrLen(ININVRPTHeader_PT."Inventory Report Date") = 8 then
             ININVRPTHeader_PT."Inventory Report Date (int.)" := DateBuffer_L
         else begin
             ININVRPTHeader_PT."Has Error" := true;
@@ -332,9 +331,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         CheckININVRPTGLN(ININVRPTHeader_PT);
 
         if ININVRPTHeader_PT."Process Transfer" then begin
-            if (StrLen(ININVRPTHeader_PT."Transfer Date") = 8) and
-               Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Transfer Date"))
-            then
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(ININVRPTHeader_PT."Transfer Date");
+            if StrLen(ININVRPTHeader_PT."Transfer Date") = 8 then
                 ININVRPTHeader_PT."Transfer Date (internal)" := DateBuffer_L
             else begin
                 ININVRPTHeader_PT."Has Error" := true;
