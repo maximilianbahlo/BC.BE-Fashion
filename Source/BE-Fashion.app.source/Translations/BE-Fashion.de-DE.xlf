@@ -8919,6 +8919,174 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Webshop Colour Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 891665973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Combine Documents Planning</source>
+          <target state="translated">Sammelbeleg Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Method 1740325350 - NamedType 1171043270" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown Interval.</source>
+          <target state="translated">Unbekanntes Intervall.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Method CalcDates - NamedType UnknownIntervalErr</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 850325678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Automatic Document Posting</source>
+          <target state="translated">Automatische Belegbuchung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Automatic Document Posting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2203255141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Until</source>
+          <target state="translated">Berechnung bis</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Calculation Until - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 1171137197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Name</source>
+          <target state="translated">Debitorenname</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Customer Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 4190130733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <target state="translated">Debitorennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Type</source>
+          <target state="translated">Belegart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2363328873 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipments,Return Receipts</source>
+          <target state="translated">Rechnung,Gutschrift</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Document Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 1229851943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter Date On</source>
+          <target state="translated">Filtere Datum auf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Filter Date On - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 1229851943 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date,Order Date</source>
+          <target state="translated">Buchungsdatum,Auftragsdatum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Filter Date On - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3612750962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter Date Until</source>
+          <target state="translated">Filtere Datum bis</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Filter Date Until - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3612750962 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Execution date,End of last month,End of last week</source>
+          <target state="translated">Ausführungsdatum,Ende des letzten Monats,Ende der letzten Woche</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Filter Date Until - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2850047899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Friday</source>
+          <target state="translated">Freitag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Friday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2809088769 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Interval</source>
+          <target state="translated">Intervall</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Interval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2809088769 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Daily,Weekly,Decade,Monthly</source>
+          <target state="translated">Täglich,Wöchentlich,Dekade,Monatlich</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Interval - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 901728404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Execution</source>
+          <target state="translated">Letzte Ausführung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Last Execution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <target state="translated">Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3612571044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monday</source>
+          <target state="translated">Montag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Monday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 786148526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monthly Interval</source>
+          <target state="translated">Monatliches Intervall</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Monthly Interval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 786148526 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>First day,Last day,Specific day,Mid and end of month</source>
+          <target state="translated">Monatserster,Monatsletzter,Spezieller Tag,Mitte und Ende des Monats</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Monthly Interval - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3741068827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next Execution Date</source>
+          <target state="translated">Nächstes Ausführungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Next Execution Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 3693365919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saturday</source>
+          <target state="translated">Samstag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Saturday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 661460768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specific Day</source>
+          <target state="translated">Spezieller Tag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Specific Day - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 661460768 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.</source>
+          <target state="translated">1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Specific Day - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2643887984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sunday</source>
+          <target state="translated">Sonntag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Sunday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2259593336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Thursday</source>
+          <target state="translated">Donnerstag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Thursday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 4237472533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tuesday</source>
+          <target state="translated">Dienstag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Tuesday - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 891665973 - Field 2039729766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wednesday</source>
+          <target state="translated">Mittwoch</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Combine Documents Plan. - Field Wednesday - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 297995914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Commission</source>
           <target state="translated">Provision</target>
@@ -116414,6 +116582,318 @@
           <target state="translated">Artikelbilder anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours Assgd Pic Part - Action OpenFashionDocumentsForItemAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Combine Documents Planning List</source>
+          <target state="translated">Sammelbeleg Planungsübersicht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 850325678 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the resulting document will be posted automatically, without a visual check.</source>
+          <target state="translated">Gibt an, ob der entstehende Beleg automatisch ohne Sichtprüfung gebucht werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Automatic Document Posting - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 1171137197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Customer Name field.</source>
+          <target state="translated">Gibt den Namen des Debitoren an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Customer Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 4190130733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Customer No. field.</source>
+          <target state="translated">Gibt die Nummer des Debitoren an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies what type of documents will be combined.</source>
+          <target state="translated">Gibt an, welche Art von Sammelbeleg erstellt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2850047899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Fridays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege freitags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Friday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2809088769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Interval field.</source>
+          <target state="translated">Gibt das Intervall an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Interval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 3348684952 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Last Execution field.</source>
+          <target state="translated">Gibt Datum und Zeit der letzten Ausführung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Last Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 3612571044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Modays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege montags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Monday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 786148526 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Monthly Interval field.</source>
+          <target state="translated">Gibt das monatliche Intervall an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Monthly Interval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 3741068827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Next Execution Date field.</source>
+          <target state="translated">Gibt das nächste Ausführungsdatum an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 3693365919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Saturdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege samstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Saturday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 661460768 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Specific Day field.</source>
+          <target state="translated">Gibt einen speziellen Tag für die Ausführung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Specific Day - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2643887984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Sundays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege sonntags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Sunday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2259593336 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Thursdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege donnerstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Thursday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 4237472533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Tuesdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege dienstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Tuesday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Control 2039729766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Wednesdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege mittwochs erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Control Wednesday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>F&amp;unctions</source>
+          <target state="translated">F&amp;unktionen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Action F&amp;unctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Action 3962337149 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Increase the Next Execution Date by one iteration.</source>
+          <target state="translated">Erhöht das Nächste Ausführungsdatum auf das darauf folgende planmäßige Datum.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Action &amp;Increase Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Action 3962337149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Increase Next Execution Date</source>
+          <target state="translated">Nächstes Ausführungsdatum erhöhen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Action &amp;Increase Next Execution Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Action 1778292046 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset the Next Execution Date to the closest date calculated for the current workdate.</source>
+          <target state="translated">Setzt das Nächste Ausführungsdatum zurück auf das planmäßige Datum ausgehend vom Arbeitsdatum.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Action &amp;Reset Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2821074077 - Action 1778292046 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Reset Next Execution Date</source>
+          <target state="translated">Nächstes Ausführungsdatum zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Doc. Plan. List - Action &amp;Reset Next Execution Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Combine Documents Planning</source>
+          <target state="translated">Sammelbeleg Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 241539594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Creation</source>
+          <target state="translated">Belegerstellung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Document Creation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2203255141 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the maximum date of the documents to be combined.</source>
+          <target state="translated">Gibt das späteste Datum der Belege für die Sammelbelegerstellung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Calculation Until - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 1229851943 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the field that will be used to filter the date on.</source>
+          <target state="translated">Gibt an, auf welchem Feld das Datum gefiltert wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Filter Date On - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 3612750962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Filter Date Until field.</source>
+          <target state="translated">Gibt das Filterdatum an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Filter Date Until - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 1052306687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Execution Interval</source>
+          <target state="translated">Ausführungsintervall</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Execution Interval - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 739346273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Weekly Execution</source>
+          <target state="translated">Wöchentliche Ausführung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2850047899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Fridays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege freitags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Friday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 3612571044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Modays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege montags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Monday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 3693365919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Saturdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege samstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Saturday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2643887984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Sundays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege sonntags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Sunday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2259593336 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Thursdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege donnerstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Thursday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 4237472533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Tuesdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege dienstags erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Tuesday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2039729766 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Combine Documents task will be executed on Wednesdays.</source>
+          <target state="translated">Gibt an, ob Sammelbelege mittwochs erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Wednesday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2809088769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Interval field.</source>
+          <target state="translated">Gibt das Intervall an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Interval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 786148526 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Monthly Interval field.</source>
+          <target state="translated">Gibt das monatliche Intervall an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Monthly Interval - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 3741068827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Next Execution Date field.</source>
+          <target state="translated">Gibt das Nächste Ausführungsdatum an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 661460768 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Specific Day field.</source>
+          <target state="translated">Gibt einen speziellen Tag für die Ausführung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Specific Day - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 850325678 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the resulting document will be posted automatically, without a visual check.</source>
+          <target state="translated">Gibt an, ob der entstehende Beleg automatisch ohne Sichtprüfung gebucht werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Automatic Document Posting - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 1171137197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Customer Name field.</source>
+          <target state="translated">Gibt den Namen des Debitoren an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Customer Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 4190130733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Customer No. field.</source>
+          <target state="translated">Gibt die Nummer des Debitoren an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies what type of documents will be combined.</source>
+          <target state="translated">Gibt an, welche Art von Sammelbeleg erstellt wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 4201773078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>History</source>
+          <target state="translated">Historie</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control History - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Control 3348684952 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Last Execution field.</source>
+          <target state="translated">Gibt Datum und Zeit der letzten Ausführung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Control Last Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>F&amp;unctions</source>
+          <target state="translated">F&amp;unktionen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Action F&amp;unctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Action 3962337149 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Increase the Next Execution Date by one iteration.</source>
+          <target state="translated">Erhöht das Nächste Ausführungsdatum auf das darauf folgende planmäßige Datum.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Action &amp;Increase Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Action 3962337149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Increase Next Execution Date</source>
+          <target state="translated">Nächstes Ausführungsdatum &amp;erhöhen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Action &amp;Increase Next Execution Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Action 1778292046 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset the Next Execution Date to the closest date calculated for the current workdate.</source>
+          <target state="translated">Setzt das Nächste Ausführungsdatum zurück auf das planmäßige Datum ausgehend vom Arbeitsdatum.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Action &amp;Reset Next Execution Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 891665973 - Action 1778292046 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Reset Next Execution Date</source>
+          <target state="translated">Nächstes Ausführungsdatum zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Combine Documents Plan. - Action &amp;Reset Next Execution Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4238757961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Commission Calculation Lines</source>
@@ -265515,6 +265995,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN &amp;External Documents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Action 4151687765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>View or set up Combine Documents intervals for the Customer</source>
+          <target state="translated">Zeigt Sammelbeleg Planungen für den Debitoren an oder richtet diese ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Combine Documents Planning - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Action 4151687765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Combine Documents Planning</source>
+          <target state="translated">Sammelbeleg Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Action BET FN Combine Documents Planning - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Action 4265956724 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>Customer Structure List</source>
           <target state="translated">Debitorenstrukturliste</target>
@@ -265731,6 +266223,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Package List - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Control 711130417 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the next execution time for the Combine Documents function.</source>
+          <target state="translated">Gibt das nächste Ausführungsdatum für Sammelbelege an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Next Combine Doc. Date - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>BE-Fashion</source>
           <target state="translated">BE-Fashion</target>
@@ -265874,6 +266372,18 @@
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN &amp;External Procedures - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3347424824 - Action 4151687765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
+          <source>View or set up Combine Documents intervals for the Customer</source>
+          <target state="translated">Zeigt Sammelbeleg Planungen für den Debitoren an oder richtet diese ein.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Combine Documents Planning - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3347424824 - Action 4151687765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
+          <source>Combine Documents Planning</source>
+          <target state="translated">Sammelbeleg Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer List Ext - Action BET FN Combine Documents Planning - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3347424824 - Action 4265956724 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
           <source>Customer Structure List</source>
@@ -281024,6 +281534,12 @@
           <target state="translated">Organisationseinheit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Is Organization Unit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1428850034 - Field 711130417 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Next Combine Documents Date</source>
+          <target state="translated">Nächstes Sammelbeleg Datum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Next Combine Doc. Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 782108067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Nos.of Branches</source>
