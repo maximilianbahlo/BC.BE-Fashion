@@ -5,6 +5,7 @@
 page 5079275 "BET FN Combine Documents Plan."
 {
     AutoSplitKey = true;
+    UsageCategory = None;
     Caption = 'Combine Documents Planning';
     PageType = Card;
     SourceTable = "BET FN Combine Documents Plan.";
