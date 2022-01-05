@@ -2,7 +2,7 @@
 /// [combine-documents]
 /// Modules: 
 /// </summary>
-codeunit 5079270 "BET FN Combine Documents Mgt."
+codeunit 5079283 "BET FN Combine Documents Mgt."
 {
     trigger OnRun()
     begin
