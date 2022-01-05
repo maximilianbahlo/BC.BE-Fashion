@@ -207,18 +207,21 @@ table 5079390 "BET FN Receipt Book"
                                 PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, "Source Document No.");
                                 "Vendor/Customer" := "Vendor/Customer"::Vendor;
                                 "Vendor/Customer No." := PurchHeader_LT."Buy-from Vendor No.";
+                                "Location Code" := PurchHeader_LT."Location Code";
                             end;
                         "Source Document"::Advice:
                             begin
                                 AdviceHeader_LT.Get("Source Document No.");
                                 "Vendor/Customer" := "Vendor/Customer"::Vendor;
                                 "Vendor/Customer No." := AdviceHeader_LT."Buy-from Vendor No.";
+                                "Location Code" := AdviceHeader_LT."Target Location Code";
                             end;
                         "Source Document"::"Sales Return Order":
                             begin
                                 SalesHeader_LT.Get(SalesHeader_LT."Document Type"::"Return Order", "Source Document No.");
                                 "Vendor/Customer" := "Vendor/Customer"::Customer;
                                 "Vendor/Customer No." := SalesHeader_LT."Sell-to Customer No.";
+                                "Location Code" := SalesHeader_LT."Location Code";
                             end;
                     end;
             end;

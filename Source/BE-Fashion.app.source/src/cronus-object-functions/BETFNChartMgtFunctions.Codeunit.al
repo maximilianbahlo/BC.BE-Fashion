@@ -26,6 +26,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         SalesByBrandDescriptionTxt: Label 'This chart shows sales trends by brands in the selected period.';
         BoxesByTransportMethodDescriptionTxt: Label 'This chart shows expected no. of boxes by transport method in the selected period.';
         CubageByTransportMethodDescriptionTxt: Label 'This chart shows the expected cubage by transport method in the selected period.';
+        PicksPerPeriodDescriptionTxt_Lbl: Label 'This chart shows the count of picks in the selected period.';
+        AvgPicksPerPeriodDescriptionTxt_Lbl: Label 'This chart shows the average count of picks in the selected period.';
     begin
         // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
@@ -54,6 +56,16 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
                     ChartDescription_P := CubageByTransportMethodDescriptionTxt;
                     IsHandled_P := true;
                 end;
+            Codeunit::"BET FN Pick Per Day Chart Mgt.":
+                begin
+                    ChartDescription_P := PicksPerPeriodDescriptionTxt_Lbl;
+                    IsHandled_P := TRUE;
+                end;
+            Codeunit::"BET FN Avg. Pick Chart Mgt.":
+                begin
+                    ChartDescription_P := AvgPicksPerPeriodDescriptionTxt_Lbl;
+                    IsHandled_P := TRUE;
+                end;
         end;
     end;
 
@@ -64,6 +76,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         SalesByBrandChartMgt_LC: Codeunit "BET FN Sales By Brand Cht Mgt";
         AdvicedBoxesChartMgt_LC: Codeunit "BET FN Adviced Boxes Chart Mgt";
         AdvicedVolumeChartMgt_LC: Codeunit "BET FN Adviced Cubage Cht Mgt";
+        BETFNPickPerDayChartMgt_LC: Codeunit "BET FN Pick Per Day Chart Mgt.";
+        BETFNAvgPickChartMgt_LC: Codeunit "BET FN Avg. Pick Chart Mgt.";
     begin
         // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
@@ -92,6 +106,16 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
                     AdvicedVolumeChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
                     IsHandled_P := true;
                 end;
+            Codeunit::"BET FN Pick Per Day Chart Mgt.":
+                begin
+                    BETFNPickPerDayChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+                    IsHandled_P := true;
+                end;
+            Codeunit::"BET FN Avg. Pick Chart Mgt.":
+                begin
+                    BETFNAvgPickChartMgt_LC.DrillDown(BusinessChartBuffer_PT);
+                    IsHandled_P := true;
+                end;
         end;
     end;
 
@@ -102,6 +126,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         SalesByBrandNameTxt: Label 'Sales Trends by Brands';
         BoxesByTransportMethodNameTxt: Label 'No. of boxes by transport method';
         CubageByTransportMethodNameTxt: Label 'Cubage by transport method';
+        PicksPerPeriodNameTxt_Lbl: Label 'Picks by Period';
+        AvgPicksPerPeriodNameTxt_Lbl: Label 'Avg. Picks by Period';
     begin
         // beterna CLI 20.05.19
         // analog COD1315
@@ -110,6 +136,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         InsertChartDefinition_FN(Codeunit::"BET FN Sales By Brand Cht Mgt", SalesByBrandNameTxt);
         InsertChartDefinition_FN(Codeunit::"BET FN Adviced Boxes Chart Mgt", BoxesByTransportMethodNameTxt);
         InsertChartDefinition_FN(Codeunit::"BET FN Adviced Cubage Cht Mgt", CubageByTransportMethodNameTxt);
+        InsertChartDefinition_FN(Codeunit::"BET FN Pick Per Day Chart Mgt.", PicksPerPeriodNameTxt_Lbl);
+        InsertChartDefinition_FN(Codeunit::"BET FN Avg. Pick Chart Mgt.", AvgPicksPerPeriodNameTxt_Lbl);
     end;
 
     procedure SetPeriodLength_FN(ChartDefinition_PT: Record "Chart Definition"; PeriodLength_P: Option; var IsHandled_P: Boolean)
@@ -133,6 +161,16 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
                     UserChartPeriodSetup_LT.SetPeriodLength(PeriodLength_P);
                     IsHandled_P := true;
                 end;
+            Codeunit::"BET FN Pick Per Day Chart Mgt.":
+                begin
+                    UserChartPeriodSetup_LT.SetPeriodLength(UserChartPeriodSetup_LT."Period Length"::Day);
+                    IsHandled_P := true;
+                end;
+            Codeunit::"BET FN Avg. Pick Chart Mgt.":
+                begin
+                    UserChartPeriodSetup_LT.SetPeriodLength(UserChartPeriodSetup_LT."Period Length"::Week);
+                    IsHandled_P := true;
+                end;
         end;
     end;
 
@@ -144,6 +182,8 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         SalesByBrandChartMgt_LC: Codeunit "BET FN Sales By Brand Cht Mgt";
         AdvicedBoxesChartMgt_LC: Codeunit "BET FN Adviced Boxes Chart Mgt";
         AdvicedVolumeChartMgt_LC: Codeunit "BET FN Adviced Cubage Cht Mgt";
+        PickingPerDayChartMgt_LC: Codeunit "BET FN Pick Per Day Chart Mgt.";
+        AvgPickingChartMgt_LC: Codeunit "BET FN Avg. Pick Chart Mgt.";
     begin
         // beterna CLI 20.05.19
         case ChartDefinition_PT."Code Unit ID" of
@@ -180,6 +220,20 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
                     UpdateLastUsedChart_FN(ChartDefinition_PT);
                     IsHandled_P := true;
                 end;
+            Codeunit::"BET FN Pick Per Day Chart Mgt.":
+                begin
+                    UserChartPeriodSetup_LT.SetPeriod(Period_P);
+                    PickingPerDayChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+                    UpdateLastUsedChart_FN(ChartDefinition_PT);
+                    IsHandled_P := true;
+                end;
+            Codeunit::"BET FN Avg. Pick Chart Mgt.":
+                begin
+                    UserChartPeriodSetup_LT.SetPeriod(Period_P);
+                    AvgPickingChartMgt_LC.UpdateChart(BusinessChartBuffer_PT);
+                    UpdateLastUsedChart_FN(ChartDefinition_PT);
+                    IsHandled_P := true;
+                end;
         end;
     end;
 
@@ -187,10 +241,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     begin
         // beterna CLI 20.05.19
         if ChartDefinition_PT."Code Unit ID" in
-          [Codeunit::"BET FN Sales By Brand Cht Mgt",
-           Codeunit::"BET FN Adviced Boxes Chart Mgt",
-           Codeunit::"BET FN Adviced Cubage Cht Mgt"
-           ]
+            [Codeunit::"BET FN Sales By Brand Cht Mgt",
+             Codeunit::"BET FN Adviced Boxes Chart Mgt",
+             Codeunit::"BET FN Adviced Cubage Cht Mgt",
+             Codeunit::"BET FN Pick Per Day Chart Mgt.",
+             Codeunit::"BET FN Avg. Pick Chart Mgt."
+            ]
         then begin
             UpdateNextPrevious_P := true;
             IsHandled_P := true;
@@ -205,7 +261,9 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         case ChartDefinition_PT."Code Unit ID" of
             Codeunit::"BET FN Sales By Brand Cht Mgt",
             Codeunit::"BET FN Adviced Boxes Chart Mgt",
-            Codeunit::"BET FN Adviced Cubage Cht Mgt":
+            Codeunit::"BET FN Adviced Cubage Cht Mgt",
+            Codeunit::"BET FN Pick Per Day Chart Mgt.",
+            Codeunit::"BET FN Avg. Pick Chart Mgt.":
                 begin
                     StatusText_P := StrSubstNo(MediumStatusTxt, ChartDefinition_PT."Chart Name", BusinessChartBuffer_PT."Period Length");
                     IsHandled_P := true;
@@ -241,6 +299,41 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
             LastUsedChart_LT.Validate(LastUsedChart_LT."Code Unit ID", ChartDefinition_PT."Code Unit ID");
             LastUsedChart_LT.Validate(LastUsedChart_LT."Chart Name", ChartDefinition_PT."Chart Name");
             LastUsedChart_LT.Insert();
+        end;
+    end;
+
+    procedure GetJsonTokenFromJsonObjectPoint(JsonObject_P: JsonObject; var MeasureName_P: Text[249]; var XValueString_P: Text[249]; var YValue_P: Decimal)
+    var
+        JsonTokenMeasureName_L: JsonToken;
+        JsonTokenXValueString_L: JsonToken;
+        JsonTokenYValue_L: JsonToken;
+        YValueString_L: Text;
+        YValue_L: Decimal;
+    begin
+        if JsonObject_P.get('Measures', JsonTokenMeasureName_L) then begin
+            MeasureName_P := Format(JsonTokenMeasureName_L);
+            DeleteChars(MeasureName_P);
+        end;
+        
+        if JsonObject_P.get('XValueString', JsonTokenXValueString_L) then begin
+            XValueString_P := Format(JsonTokenXValueString_L);
+            DeleteChars(XValueString_P);
+        end;
+        
+        if JsonObject_P.Get('YValues',JsonTokenYValue_L) then begin
+            YValueString_L := Format(JsonTokenYValue_L);
+            DeleteChars(YValueString_L);
+            if Evaluate(YValue_L,YValueString_L) then
+                YValue_P := YValue_L;
+        end;
+    end;
+
+    procedure DeleteChars(var String_P: Text)
+    begin
+        if String_P <> '' then begin
+            String_P := delchr(String_P, '=', '"');
+            String_P := delchr(String_P, '=', '[');
+            String_P := delchr(String_P, '=', ']');
         end;
     end;
 }

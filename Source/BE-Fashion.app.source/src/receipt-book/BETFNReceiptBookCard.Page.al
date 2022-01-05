@@ -65,6 +65,11 @@ page 5079393 "BET FN Receipt Book Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
+                field(LocationCode; Rec."Location Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
+                }
                 field("Units Of Measure"; Rec."Units Of Measure")
                 {
                     ApplicationArea = All;

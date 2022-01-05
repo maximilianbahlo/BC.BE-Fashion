@@ -7,7 +7,8 @@ page 5407507 "BET FN Scanpage"
     ApplicationArea = All;
     Caption = 'Scanpage';
     Editable = false;
-    PageType = Worksheet;
+    // PageType = Worksheet;
+    PageType = Card;
     PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
     SourceTable = "Company Information";
     UsageCategory = Tasks;
@@ -92,6 +93,7 @@ page 5407507 "BET FN Scanpage"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Picture.';
                         Editable = false;
+                        ShowCaption = false;
                     }
                 }
             }

@@ -84,6 +84,12 @@ table 5079416 "BET FN Package Line"
             Caption = 'Sequence Size';
             Editable = false;
         }
+        field(12; "Location Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Location Code';
+            TableRelation = Location;
+        }
         field(50; Quantity; Decimal)
         {
             DataClassification = CustomerContent;
@@ -174,6 +180,10 @@ table 5079416 "BET FN Package Line"
         key(Key3; "Shipment No.", "Shipment Line No.")
         {
             MaintainSIFTIndex = false;
+            SumIndexFields = Quantity;
+        }
+        key(Key4; "Location Code", "Create at Date")
+        {
             SumIndexFields = Quantity;
         }
     }

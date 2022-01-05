@@ -238,6 +238,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Source Line No." := WhsShipLine_PT."Source Line No.";
         PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
         PackageLine_LT."Manual Packageline" := IsManualPackage_G;
+        PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
 
         PackageLine_LT.Modify();
     end;
