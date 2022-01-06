@@ -793,6 +793,22 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Editable = false;
             FieldClass = FlowField;
         }
+        field(5138682; "BET FN Price Classification"; Code[10])
+        {
+            CalcFormula = lookup("Item Category"."BET FN Price Class Code" WHERE(Code = field("Item Category Code")));
+            Caption = 'Price Classification';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138683; "BET FN Price Class. Text"; Text[30])
+        {
+            CalcFormula = lookup("BET FN Price Classification".Description where(code = field("BET FN Price Classification")));
+            Caption = 'Price Classification Text';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+
+
         #endregion FN PDM
         field(5138678; "BET FN Preview Picture"; BLOB)
         {

@@ -168,10 +168,25 @@ page 5138671 "BET FN Model Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Target Group.';
                 }
+                field("Label Type"; Rec."BET FN Label Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Label Type.';
+                }
                 field("Price Level"; Rec."BET FN Price Level")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Level.';
+                }
+                field("BET FN Price Classification"; Rec."BET FN Price Classification")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Classification.';
+                }
+                field("BET FN Price Class. Text"; Rec."BET FN Price Class. Text")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Classification Description.';
                 }
                 field("Set Item"; Rec."BET FN Set Item")
                 {

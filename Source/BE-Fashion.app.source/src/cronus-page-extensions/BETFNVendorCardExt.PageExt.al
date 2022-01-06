@@ -6,7 +6,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 {
     layout
     {
-        addafter(Control16)
+        addafter(Blocked)
         {
             field("BET FN Def Condition"; Rec."BET FN Def Condition")
             {
