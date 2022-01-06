@@ -18,7 +18,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\Base App\\Source\\Microsoft_Base Application.app",
+        "AppFile":  "C:\\Applications\\BaseApp\\Source\\Microsoft_Base Application.app",
         "SourceDir": "",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
@@ -69,7 +69,8 @@
         "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
-		"UseDevEndpoint": 1
+		"UseDevEndpoint": 1,
+        "RunUpgrade": 1
     },
     {
         "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
@@ -79,7 +80,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
@@ -89,7 +91,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
@@ -99,7 +102,8 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "C:\\Applications\\TestFramework\\TestRunner\\Microsoft_Test Runner.app",
-		"NavAppSyncMode": "Add"
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
@@ -142,7 +146,7 @@
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
         "AppFile":  "",
-		"SourceDir": "C:\\Source\\BE-Fashion-Tests.app.source",
+		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source",
 		"NavAppSyncMode": "Add",
 		"UseDevEndpoint": 1
     },
@@ -154,7 +158,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\AMCBanking365Fundamentals\\Source\\Microsoft_AMC Banking 365 Fundamentals.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "c512d720-63b9-4b26-b062-a0c09b4ed322",
@@ -164,7 +169,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\CompanyHub\\Source\\Microsoft_Company Hub.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
@@ -174,7 +180,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\Elster\\Source\\Microsoft_ELSTER VAT Localization for Germany.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "2a89f298-7ffd-44a5-a7ce-e08dac98abce",
@@ -184,7 +191,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\EssentialBusinessHeadlines\\Source\\Microsoft_Essential Business Headlines.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "3d5b2137-efeb-4014-8489-41d37f8fd4c3",
@@ -194,7 +202,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\LatePaymentPredictor\\Source\\Microsoft_Late Payment Prediction.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "d09fa965-9a2a-424d-b704-69f3b54ed0ce",
@@ -204,7 +213,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\PayPalPaymentsStandard\\Source\\Microsoft_PayPal Payments Standard.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "c526b3e9-b8ca-4683-81ba-fcd5f6b1472a",
@@ -214,7 +224,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\SalesAndInventoryForecast\\Source\\Microsoft_Sales and Inventory Forecast.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "8c972578-fe72-4aa5-ae51-cc5575fef2ea",
@@ -224,7 +235,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\SendToEmailPrinter\\Source\\Microsoft_Send To Email Printer.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "bae453ed-0fd8-4416-afdc-4b09db6c12c3",
@@ -234,7 +246,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
         "AppFile": "C:\\Applications\\WorldPayPaymentsStandard\\Source\\Microsoft_WorldPay Payments Standard.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "10cb69d9-bc8a-4d27-970a-9e110e9db2a5",
@@ -244,7 +257,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Global",
         "AppFile": "C:\\Applications\\APIV2\\Source\\Microsoft__Exclude_APIV2_.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },   
     {
         "Id": "8b3609cf-3947-44c3-9f20-ce6edc6da33f",
@@ -254,7 +268,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Global",
         "AppFile": "C:\\Applications\\ClientAddIns\\Source\\Microsoft__Exclude_ClientAddIns_.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "8afe7b40-8c87-4beb-ada0-451d1761bf95",
@@ -264,7 +279,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Global",
         "AppFile": "C:\\Applications\\APIV1\\Source\\Microsoft__Exclude_APIV1_.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id": "75f1590f-55c5-4501-ae63-bada5534e852",
@@ -274,7 +290,8 @@
         "ExtensionType": "ModernDev",
         "Scope": "Global",
         "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Performance Toolkit.app",
-        "NavAppSyncMode": "Add"
+        "NavAppSyncMode": "Add",
+        "RunUpgrade": 1
     },
     {
         "Id":  "e6328152-bb29-4664-9dae-3bc7eaae1fd8",
@@ -366,12 +383,12 @@
     },
     {
         "Id":  "2654d7e7-9afd-4947-9e02-6bb8f3e0cd04",
-        "Name":  "Universal Print Integration (Preview)",
+        "Name":  "Universal Print Integration",
         "Version":  "19.1.31886.32186",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
-        "AppFile":  "C:\\Applications\\MicrosoftUniversalPrint\\Source\\Microsoft_Universal Print Integration (Preview).app",
+        "AppFile":  "C:\\Applications\\MicrosoftUniversalPrint\\Source\\Microsoft_Universal Print Integration.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
