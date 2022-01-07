@@ -70,6 +70,17 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             }
         }
 
+        addafter("Order Date")
+        {
+            field("BET FN Shipment Date"; rec."Shipment Date")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Last Shipment Date.';
+                Editable = true;
+            }
+
+        }
+
         modify("Package Tracking No.")
         {
             trigger OnAssistEdit()
