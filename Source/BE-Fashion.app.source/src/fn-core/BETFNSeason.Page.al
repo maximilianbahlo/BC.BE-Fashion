@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: 
+/// Modules:  [inventory-valuation]
 /// </summary>
 page 5079230 "BET FN Season"
 {
@@ -55,7 +55,17 @@ page 5079230 "BET FN Season"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reduction %.';
+                    Description = 'obsolete';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Redesign - replaced by field Aging Sequence';
                 }
+                #region [inventory-valuation]
+                field(AgingSequence; Rec."Aging Sequence")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Aging Sequence.';
+                }
+                #endregion [inventory-valuation]
             }
         }
         area(factboxes)

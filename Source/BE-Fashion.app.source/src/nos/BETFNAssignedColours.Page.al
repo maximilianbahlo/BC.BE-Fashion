@@ -1,6 +1,6 @@
 /// <summary>
 /// [nos]
-/// Modules: 
+/// Modules:  [inventory-valuation]
 /// </summary>
 page 5079216 "BET FN Assigned Colours"
 {
@@ -133,6 +133,19 @@ page 5079216 "BET FN Assigned Colours"
                                   "Colour Code" = FIELD("Colour Code");
                     RunPageView = SORTING("Item No.", "Colour Code", "Vendor No.", "Vendor Colour Code");
                 }
+                #region [inventory-valuation]
+                action(InventoryValuation)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Inventory Valuation';
+                    ToolTip = 'Inventory Valuation';
+                    Image = ValueLedger;
+                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunPageLink = "Reference Type" = const("Item Colour"),
+                                  "Source No. 1" = field("Item No."),
+                                  "Source No. 2" = field("Colour Code");
+                }
+                #endregion [inventory-valuation]
             }
             action("&External Documents")
             {

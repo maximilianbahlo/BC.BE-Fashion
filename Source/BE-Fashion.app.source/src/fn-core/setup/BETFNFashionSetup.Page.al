@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck] [restacking] [price-management] [core-data-creation]
+/// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation]
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
 {
@@ -107,6 +107,27 @@ page 5079200 "BET FN Fashion Setup"
                     Tooltip = 'Specifies if the calculation in Physical Inventory Documents uses the Be-Fashion-query.';
                 }
             }
+            #region [inventory-valuation]
+            group(InventoryValuation)
+            {
+                Caption = 'Inventory Valuation';
+                field(InventoryValuationNos; Rec."Inventory Valuation Nos.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Inventory Valuation Nos.';
+                }
+                field(RevaluationJournalTemplate; Rec."Revaluation Journal Template")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Revaluation Journal Template.';
+                }
+                field(GenBusPostingGroupReval; Rec."Gen. Bus. Posting Group Reval.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Gen. Bus. Posting Group Reval.';
+                }
+            }
+            #endregion [inventory-valuation]
             group(Posting)
             {
                 Caption = 'Posting';

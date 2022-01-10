@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: 
+/// Modules:  [inventory-valuation]
 /// </summary>
 page 5079282 "BET FN Main Waregroup"
 {
@@ -90,6 +90,23 @@ page 5079282 "BET FN Main Waregroup"
                         ItemCategoryTreeList_LP.Run();
                     end;
                 }
+                #region [inventory-valuation]
+                action(InventoryValuation)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Inventory Valuation';
+                    ToolTip = 'Inventory Valuation';
+                    Image = ValueLedger;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunPageLink = "Reference Type" = const("Main Waregroup"),
+                                "Source No. 1" = field(Code),
+                                "Source No. 2" = const('');
+                }
+                #endregion [inventory-valuation]
             }
         }
     }

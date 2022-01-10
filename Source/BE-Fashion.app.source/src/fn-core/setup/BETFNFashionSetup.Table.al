@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck] [restacking] [price-management] [core-data-creation]
+/// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation]
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
 {
@@ -1125,6 +1125,26 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
         }
         #endregion [price-management]
+        #region [inventory-valuation]
+        field(5594080; "Inventory Valuation Nos."; Code[20])
+        {
+            Caption = 'Inventory Valuation Nos.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+        }
+        field(5594081; "Revaluation Journal Template"; Code[10])
+        {
+            Caption = 'Revaluation Journal Template';
+            DataClassification = CustomerContent;
+            TableRelation = "Item Journal Template";
+        }
+        field(5594082; "Gen. Bus. Posting Group Reval."; Code[20])
+        {
+            Caption = 'Gen. Bus. Posting Group Reval.';
+            DataClassification = CustomerContent;
+            TableRelation = "Gen. Business Posting Group";
+        }
+        #endregion [inventory-valuation]
         #region [restacking and pullback]
         field(5594100; "Pull Back Nos."; Code[20])
         {

@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: 
+/// Modules: [inventory-valuation]
 /// </summary>
 table 5079230 "BET FN Season"
 {
@@ -49,6 +49,9 @@ table 5079230 "BET FN Season"
             DecimalPlaces = 1 : 1;
             MaxValue = 100;
             MinValue = 0;
+            Description = 'beterna FD 03.12.2021 obsolete';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Redesign - replaced by field Aging Sequence';
         }
         field(9; "Season Type"; Option)
         {
@@ -57,6 +60,14 @@ table 5079230 "BET FN Season"
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
         }
+        #region [inventory-valuation]
+        field(10; "Aging Sequence"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Aging Sequence';
+            MinValue = 0;
+        }
+        #endregion [inventory-valuation]
     }
 
     keys

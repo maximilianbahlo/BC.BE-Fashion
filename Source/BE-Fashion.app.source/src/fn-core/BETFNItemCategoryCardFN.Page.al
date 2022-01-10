@@ -248,6 +248,21 @@ page 5079410 "BET FN Item Category Card FN"
                     PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                 }
+                action(InventoryValuation)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Inventory Valuation';
+                    ToolTip = 'Inventory Valuation';
+                    Image = ValueLedger;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunPageLink = "Reference Type" = const("Item Category"),
+                                  "Source No. 1" = field(Code),
+                                  "Source No. 2" = const('');
+                }
                 separator(Action1117300020)
                 {
                 }

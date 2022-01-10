@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: [value-added-services]
+/// Modules: [value-added-services] [inventory-valuation]
 /// </summary>
 pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 {
@@ -748,6 +748,19 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
+            #region [inventory-valuation]
+            action(InventoryValuation)
+            {
+                ApplicationArea = All;
+                Caption = 'Inventory Valuation';
+                Image = ValueLedger;
+                ToolTip = 'Inventory Valuation';
+                RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                RunPageLink = "Reference Type" = const(Item),
+                                  "Source No. 1" = field("No."),
+                                  "Source No. 2" = const('');
+            }
+            #endregion [inventory-valuation]
             group("BET FN Montage")
             {
                 Caption = 'Montage';
