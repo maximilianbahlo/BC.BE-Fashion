@@ -408,7 +408,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     end;
 
-    procedure SetCampaignStatus(var Campaign_PT: Record Campaign; Status_P: Option Open,Release,Finished)
+    procedure SetCampaignStatus(var Campaign_PT: Record Campaign; Status_P: Option Open,Release,Finished; Action_P: Option Release,Reopen)
     var
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
@@ -417,43 +417,41 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         DocumentIsFinishedErr: Label 'The document is finished.';
         DocumentIsNotReleasedErr: Label 'The document isn''t released.';
     begin
-        if Campaign_PT."BET FN Status" = Campaign_PT."BET FN Status"::Finished then
-            Error(DocumentIsFinishedErr);
+        if Action_P = Action_P::Release then begin
+            case Status_P of
+                Status_P::Open:
+                    begin
+                        RetailActionAssigned_LT.Reset();
+                        RetailActionAssigned_LT.SetCurrentKey(Action);
+                        RetailActionAssigned_LT.SetRange(Action, Campaign_PT."No.");
+                        if RetailActionAssigned_LT.IsEmpty() then
+                            Error(NothingToReleaseErr);
 
-        RetailActionAssigned_LT.Reset();
-        RetailActionAssigned_LT.SetCurrentKey(Action);
-        RetailActionAssigned_LT.SetRange(Action, Campaign_PT."No.");
-        if RetailActionAssigned_LT.IsEmpty() then
-            Error(NothingToReleaseErr);
+                        RetailActionAssigned_LT.SetFilter("Campaign Unit Price", '=%1', 0);
+                        if RetailActionAssigned_LT.FindFirst() then
+                            Error(ItemHasNoCampaignSalesPriceErr, RetailActionAssigned_LT."Item No.");
 
-        if Status_P = Status_P::Release then begin
-            RetailActionAssigned_LT.SetFilter("Campaign Unit Price", '=%1', 0);
-            if RetailActionAssigned_LT.FindFirst() then
-                Error(ItemHasNoCampaignSalesPriceErr, RetailActionAssigned_LT."Item No.");
-        end;
+                        Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Released;
+                    end;
+                Status_P::Release:
+                    begin
+                        Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Finished;
 
-        case Status_P of
-            Status_P::Open:
-                begin
-                    if Campaign_PT."BET FN Status" = Campaign_PT."BET FN Status"::Open then
-                        exit;
+                    end;
+                Status_P::Finished:
+                    exit;
+
+            end;
+        end else begin
+            case Status_P of
+                Status_P::Open:
+                    exit;
+                Status_P::Release:
                     Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Open;
-                end;
-            Status_P::Release:
-                begin
-                    if Campaign_PT."BET FN Status" = Campaign_PT."BET FN Status"::Released then
-                        exit;
 
+                Status_P::Finished:
                     Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Released;
-                end;
-            Status_P::Finished:
-                begin
-                    if Campaign_PT."BET FN Status" <> Campaign_PT."BET FN Status"::Released then
-                        Error(DocumentIsNotReleasedErr);
-                    Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Finished;
-                end;
-            else
-                exit;
+            end;
         end;
 
         Campaign_PT.Modify();

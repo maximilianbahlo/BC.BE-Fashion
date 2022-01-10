@@ -104,15 +104,5 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         Clear(RetailActionMgt_GC);
         RetailActionMgt_GC.TestStatusOpen_RA(Rec);
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", 'OnBeforeModifyEvent', '', false, false)]
-    local procedure OnBeforeModifyRetailAction(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; RunTrigger: Boolean)
-    begin
-        if Rec.IsTemporary() then
-            exit;
-
-        Clear(RetailActionMgt_GC);
-        RetailActionMgt_GC.TestStatusOpen_RA(Rec);
-    end;
 }
 

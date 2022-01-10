@@ -1083,6 +1083,13 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Sanctions';
                     RunObject = Page "BET FN Sanction List";
                 }
+                action("Retail Action")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Retail Action';
+                    Tooltip = 'Retail Action';
+                    RunObject = Page "BET FN Retail Action List";
+                }
             }
             group("Posted Purchase Documents")
             {

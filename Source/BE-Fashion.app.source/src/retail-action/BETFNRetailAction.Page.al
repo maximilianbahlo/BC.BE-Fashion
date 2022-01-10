@@ -364,23 +364,6 @@ page 5079257 "BET FN Retail Action"
             group(Functions)
             {
                 Caption = 'F&unctions';
-                action("&Activate Sales Prices")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Activate Sales Prices';
-                    Tooltip = '&Activate Sales Prices';
-                    Image = ActivateDiscounts;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    var
-                        RetailAction_LT: Record "BET FN Retail Action Assigned";
-                    begin
-                        RetailAction_LT.FashionCreateSalesPriceLines(Rec);
-                    end;
-                }
                 action("&Get Items")
                 {
                     ApplicationArea = All;
@@ -404,6 +387,23 @@ page 5079257 "BET FN Retail Action"
                         end;
                     end;
                 }
+                action("&Activate Sales Prices")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Activate Sales Prices';
+                    Tooltip = '&Activate Sales Prices';
+                    Image = ActivateDiscounts;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        RetailAction_LT: Record "BET FN Retail Action Assigned";
+                    begin
+                        RetailAction_LT.FashionCreateSalesPriceLines(Rec);
+                    end;
+                }
                 action("&Freigeben")
                 {
                     ApplicationArea = All;
@@ -417,7 +417,7 @@ page 5079257 "BET FN Retail Action"
                     begin
                         // beterna FD 05.09.18
                         Clear(RetailActionMgt_GC);
-                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status"::Released);
+                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 0);
                     end;
                 }
                 action("Status &zurücksetzen")
@@ -433,23 +433,7 @@ page 5079257 "BET FN Retail Action"
                     begin
                         // beterna FD 05.09.18
                         Clear(RetailActionMgt_GC);
-                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status"::Open);
-                    end;
-                }
-                action("Abschließen")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Close';
-                    Tooltip = 'Close';
-                    Image = Close;
-                    Promoted = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    begin
-                        // beterna FD 05.09.18
-                        Clear(RetailActionMgt_GC);
-                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status"::Finished);
+                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
                     end;
                 }
             }

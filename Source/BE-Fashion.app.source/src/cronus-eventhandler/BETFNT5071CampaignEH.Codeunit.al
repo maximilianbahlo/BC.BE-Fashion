@@ -79,14 +79,5 @@ codeunit 5407848 "BET FN T5071CampaignEH"
             RetailActionMgt_LC.DeleteRetailActionFromCampaign(Rec);
         end;
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::Campaign, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure OnBeforeModifyCampaign_FN(var Rec: Record Campaign; var xRec: Record Campaign; RunTrigger: Boolean)
-    var
-        RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
-    begin
-        // [retail-action]
-        RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-    end;
 }
 
