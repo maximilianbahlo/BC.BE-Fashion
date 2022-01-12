@@ -14,6 +14,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // CopyItemDescriptionToItemVariant
         if not UpgradeTagMgt.HasUpgradeTag(GetSyncItemVariantDescriptionTag()) then
             CopyItemDescriptionToItemVariant();
+
+        // Sequence Size in Item Variants
+        if not UpgradeTagMgt.HasUpgradeTag(GetVariantSequenceSizeTag()) then
+            UpdateVariantSequenceSize();
     end;
 
     #region MoveBrandPictures
@@ -75,7 +79,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                     Item.Get(ItemVariant."Item No.");
 
                 ItemVariant.Description := Item.Description;
-                ItemVariant."Description 2" := ItemVariant."Description 2";
+                ItemVariant."Description 2" := Item."Description 2";
                 ItemVariant.Modify();
             until ItemVariant.Next() = 0;
         end;
@@ -90,12 +94,45 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion SyncItemVariantDescription
 
+    #region VariantSequenceSize
+
+    /// <summary>
+    /// Update Sequence Size in Item Variants. #15565
+    /// </summary>
+    procedure UpdateVariantSequenceSize()
+    var
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        ItemVariant: Record "Item Variant";
+    begin
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
+        if ItemVariant.FindSet(true, false) then begin
+            repeat
+                if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
+                    BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
+
+                ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
+                ItemVariant.Modify();
+            until ItemVariant.Next() = 0;
+        end;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetVariantSequenceSizeTag(): Text
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-15565-VariantSequenceSize-20220111');
+    end;
+
+    #endregion VariantSequenceSize
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
     begin
         PerCompanyUpgradeTags.Add(GetMoveBrandPicturesUpgradeTag());
         PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
+        PerCompanyUpgradeTags.Add(GetVariantSequenceSizeTag());
     end;
 
 
