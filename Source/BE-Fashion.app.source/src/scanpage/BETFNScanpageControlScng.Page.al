@@ -629,7 +629,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 Tooltip = 'Value Added Services';
-                Image = SelectItemSubstitution;
+                Image = ServiceAccessories;
                 
                 trigger OnAction()
                 begin

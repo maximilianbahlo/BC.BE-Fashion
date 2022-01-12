@@ -63,7 +63,7 @@ pageextension 5407865 "BET FN Pstd Whse Shpt Subp Ext" extends "Posted Whse. Shi
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 Tooltip = 'Value Added Services';
-                Image = SelectItemSubstitution;
+                Image = ServiceAccessories;
                 RunObject = Page "BET FN Value Added Serv Ass Lt";
                 RunPageLink = "Source Table" = const(7323),
                               "Source SystemId" = field(SystemId);

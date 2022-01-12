@@ -324,7 +324,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 Tooltip = 'Value Added Services';
-                Image = SelectItemSubstitution;
+                Image = ServiceAccessories;
                 RunObject = Page "BET FN Value Added Serv Ass Lt";
                 RunPageLink = "Source Table" = const(37),
                               "Source SystemId" = field(SystemId);

@@ -190,7 +190,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 Tooltip = 'Value Added Services';
-                Image = SelectItemSubstitution;
+                Image = ServiceAccessories;
                 RunObject = Page "BET FN Value Added Serv Ass Lt";
                 RunPageLink = "Source Table" = const(7321),
                             "Source SystemId" = field(SystemId);
