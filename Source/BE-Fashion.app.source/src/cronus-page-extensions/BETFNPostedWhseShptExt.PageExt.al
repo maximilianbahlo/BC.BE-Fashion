@@ -209,13 +209,6 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
             }
-            part("BET FN Value Added Serv. FB"; "BET FN Value Added Serv. FB")
-            {
-                ApplicationArea = All;
-                Provider = WhseShptLines;
-                SubPageLink = "Source Table" = const(7323),
-                              "Source SystemId" = field(SystemId);
-            }
         }
     }
 

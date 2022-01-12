@@ -317,10 +317,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                 ApplicationArea = All;
                 Visible = ShowCustShipComments_G;
             }
-            part(ValueAddedServicesPage; "BET FN Value Added Serv. FB")
-            {
-                ApplicationArea = All;
-            }
         }
     }
 
@@ -624,6 +620,21 @@ page 5407509 "BET FN Scanpage Control Scng"
                         ScanformStatisticDetails_LF.RunModal();
                     end;
                 }
+            }
+        }
+        area(Navigation)
+        {
+            action("BET FN Value Added Service")
+            {
+                ApplicationArea = All;
+                Caption = 'Value Added Services';
+                Tooltip = 'Value Added Services';
+                Image = SelectItemSubstitution;
+                
+                trigger OnAction()
+                begin
+                    GetValueAddedServices(0);
+                end;
             }
         }
     }
@@ -1111,7 +1122,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();
                     UpdateQuantities();
-                    GetValueAddedServices(0);  // [value-added-services]
                     Hint_G := StrSubstNo(ChosenPackageManuallyTxt, PackageHeader_GT."No.");
                     ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
                     ClearValues(2);
@@ -1128,7 +1138,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();
                     UpdateQuantities();
-                    GetValueAddedServices(0);  // [value-added-services]
                     ClearValues(1);
                     Hint_G := StrSubstNo(WhseShipScannedTxt, WarehouseShipmentHeader_GT."No.");
                 end else
@@ -1187,7 +1196,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                     end;
                     EAN_GT := EAN_LT;
                     GeneralScanMgt_LC.ScannEANToPackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
-                    GetValueAddedServices(0);  // [value-added-services]
                     Hint_G := StrSubstNo(QtyOfItemScannedTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
@@ -1526,6 +1534,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     var
         ValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        BETFNValueAddedServAssLt_LP: Page "BET FN Value Added Serv Ass Lt";
     begin
         case Type_P of
             Type_P::Document:
@@ -1551,7 +1560,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 end;
         end;
 
-        CurrPage.ValueAddedServicesPage.Page.SetVASFilters(ValueAddedServicesAssigned_LT);
+        BETFNValueAddedServAssLt_LP.SetTableView(ValueAddedServicesAssigned_LT);
+        BETFNValueAddedServAssLt_LP.Run();
     end;
 }
 

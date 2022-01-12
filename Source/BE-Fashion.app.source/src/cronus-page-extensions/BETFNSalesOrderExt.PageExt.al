@@ -455,13 +455,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
             }
-            part("BET FN Value Added Serv. FB"; "BET FN Value Added Serv. FB")
-            {
-                ApplicationArea = All;
-                Provider = SalesLines;
-                SubPageLink = "Source Table" = const(37),
-                              "Source SystemId" = field(SystemId);
-            }
         }
     }
 

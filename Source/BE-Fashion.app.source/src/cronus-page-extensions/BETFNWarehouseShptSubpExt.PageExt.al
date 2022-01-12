@@ -185,6 +185,16 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                     BinContentFunctions_LC.ShowBinContentsForZone_FN(Rec."Location Code", Rec."Item No.", Rec."Variant Code");
                 end;
             }
+            action("BET FN Value Added Service")
+            {
+                ApplicationArea = All;
+                Caption = 'Value Added Services';
+                Tooltip = 'Value Added Services';
+                Image = SelectItemSubstitution;
+                RunObject = Page "BET FN Value Added Serv Ass Lt";
+                RunPageLink = "Source Table" = const(7321),
+                            "Source SystemId" = field(SystemId);
+            }
         }
     }
 }

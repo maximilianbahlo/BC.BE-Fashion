@@ -17,9 +17,13 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(var WhseShptHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // [cronus-object-functions] Fill FN fields from whse request.
         GetSourceDocumentsMgt_LC.FillFNFieldsFromWhseRequest(WarehouseRequest, WhseShptHeader);
+
+        // [value-added-services]
+        BETFNValueAddedServMgt_LC.VASSalesHeader2WhseShptHeader(SalesHeader, WhseShptHeader); // beterna FD 02.11.2021
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateRcptHeader', '', false, false)]
@@ -66,5 +70,4 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         // [advice]
         AdviceMgt.SetCreateAdviceFlag(WarehouseReceiptHeader);
     end;
-
 }
