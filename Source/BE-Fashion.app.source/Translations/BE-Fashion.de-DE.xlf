@@ -134145,6 +134145,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Receipt Book List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1370702619 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Action</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Retail Action - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1370702619 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Action</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Retail Action - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4178348180 - Action 2949837891 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanctions</source>
           <target state="translated">Mängellisten</target>
@@ -228153,18 +228165,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action &amp;Get Items - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 3709288497 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Close</source>
-          <target state="translated">Abschließen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Abschließen - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 3709288497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Close</source>
-          <target state="translated">Abschließen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Abschließen - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3115175750 - Action 3867469756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reset &amp;Status</source>
           <target state="translated">Status &amp;zurücksetzen</target>
@@ -236732,6 +236732,18 @@
           <target state="translated">Negative nicht erlaubt.\Zum Entfernen müssen Sie die Retourefkt. nutzen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Multiplier_N - Method OnValidate - NamedType NegativesNotAllowedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Action BET FN Value Added Service - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Action 3185597223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Action BET FN Value Added Service - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Action 1603851298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>&amp;Shipment</source>
@@ -245769,6 +245781,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Type Of Send Documents - Control Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1270892565 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv Ass Lt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1270892565 - Control 3228943941 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Value Added Service Code.</source>
+          <target state="translated">Gibt 'Mehrwertdienstcode' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv Ass Lt - Control Value Added Service Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1270892565 - Control 360546598 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAS Description.</source>
+          <target state="translated">Gibt 'VAS Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv Ass Lt - Control VAS Description - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3612216965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value Added Services Assigned</source>
           <target state="translated">Zugeordnete Mehrwertdienste</target>
@@ -245834,24 +245864,6 @@
           <target state="translated">Hole Dienste aus Gruppe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv. Ass. - Action ValueAddedServicesFromGroup - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 4168450052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Value Added Services</source>
-          <target state="translated">Mehrwertdienste</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv. FB - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 4168450052 - Control 3228943941 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Value Added Service Code.</source>
-          <target state="translated">Gibt 'Mehrwertdienstcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv. FB - Control Value Added Service Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 4168450052 - Control 360546598 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the VAS Description.</source>
-          <target state="translated">Gibt 'Mehrwertdienstbeschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Value Added Serv. FB - Control VAS Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2937222885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value Added Service Groups</source>
@@ -274563,6 +274575,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Whse Shpt Lns Ext - Control BET FN Size Run - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3850204925 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1422173160">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Whse Shpt Subp Ext - Action BET FN Value Added Service - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3850204925 - Action 3185597223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1422173160">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Whse Shpt Subp Ext - Action BET FN Value Added Service - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3850204925 - Control 1805367693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1422173160">
           <source>Specifies the Colour.</source>
           <target state="translated">Gibt 'Farbe' an.</target>
@@ -278607,6 +278631,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Select Item Substitution - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3572049477 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Value Added Service - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3572049477 - Action 3185597223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Subpage Ext - Action BET FN Value Added Service - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3572049477 - Control 1392017436 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2026081320">
           <source>Specifies the No. 2.</source>
           <target state="translated">Gibt 'Nummer 2' an.</target>
@@ -279338,6 +279374,12 @@
           <target state="translated">Gibt 'Letzte Tracking ID' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Last Tracking ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1948985826 - Control 4095007657 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+          <source>Specifies the Last Shipment Date.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Control BET FN Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Control 214146170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Item</source>
@@ -282614,6 +282656,18 @@
           <target state="translated">&amp;Lagerplatzinhaltsübersicht Kommissionierzone</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Shpt Subp Ext - Action BET FN &amp;Bin Content List Picking Zone - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2613215888 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4284303991">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Shpt Subp Ext - Action BET FN Value Added Service - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2613215888 - Action 3185597223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4284303991">
+          <source>Value Added Services</source>
+          <target state="translated">Mehrwertdienste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Shpt Subp Ext - Action BET FN Value Added Service - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2613215888 - Control 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4284303991">
           <source>Specifies the Item No. 2.</source>
