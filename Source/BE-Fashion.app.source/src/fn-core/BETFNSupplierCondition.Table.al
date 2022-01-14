@@ -117,7 +117,7 @@ table 5079255 "BET FN Supplier Condition"
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = '2. Reduce %';
+            Caption = '4. Reduce %';
             DecimalPlaces = 1 : 2;
 
             trigger OnValidate()
@@ -129,7 +129,7 @@ table 5079255 "BET FN Supplier Condition"
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = '3. Reduce %';
+            Caption = '5. Reduce %';
             DecimalPlaces = 1 : 2;
 
             trigger OnValidate()
