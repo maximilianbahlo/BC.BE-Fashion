@@ -393,7 +393,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     procedure OnAfterValidatePromisedDeliveryDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    var
+        Ishandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
         // beterna KWE 20.08.2019
         // validate "Shipmend Date" with "Promised Delivery Date"
         // Übernommen aus TAB36 "Sales Header" Promised Delivery Date - OnValidate().
@@ -717,6 +723,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         SalesHeader."BET FN Return Registered" := true;
         SalesHeader.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
