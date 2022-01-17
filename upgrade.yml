@@ -80,10 +80,6 @@ stages:
         arguments: '-DependencyJSON $(DependencyJSON)'
         errorActionPreference: 'continue'
         ignoreLASTEXITCODE: true
-    - task: PowerShell@2
-      displayName: 'Unpublish System.app'      
-      inputs:
-        filePath: '$(BaseFolder)\$(SourceProjectName)\links\upgrade\Unpublish-SystemApp.ps1'
     - task: DeleteFiles@1
       displayName: 'Delete existing backup'
       inputs:
