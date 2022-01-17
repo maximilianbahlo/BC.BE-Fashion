@@ -9,6 +9,8 @@ pool:
     agent.name -equals $(AgentName)
 
 steps:
+  - checkout: git://BC.PSScripts/BC.PSScripts
+    displayName: Checkout FastBuild.ps1
   - task: DeleteFiles@1
     displayName: 'Delete Source Directory'
     inputs:
@@ -97,7 +99,7 @@ steps:
   - task: PowerShell@2
     displayName: 'Call FastBuild.ps1'
     inputs:
-      filePath: 'D:\Repos\BC.PSScripts\FastBuild\FastBuild.ps1'
+      filePath: '$(Build.Repository.LocalPath)\BC.PSScripts\FastBuild\FastBuild.ps1'
       arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
