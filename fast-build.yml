@@ -9,6 +9,7 @@ pool:
     agent.name -equals $(AgentName)
 
 steps:
+  - checkout: self
   - checkout: git://BC.PSScripts/BC.PSScripts
     displayName: Checkout FastBuild.ps1
   - task: DeleteFiles@1
@@ -19,7 +20,7 @@ steps:
   - task: CopyFiles@2
     displayName: 'Copy sources to container'
     inputs:
-      SourceFolder: '$(Build.SourcesDirectory)'
+      SourceFolder: '$(Build.SourcesDirectory)\$(Build.Repository.Name)\'
       Contents: '**'
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
