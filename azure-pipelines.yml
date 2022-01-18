@@ -127,7 +127,6 @@ steps:
         $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
   - task: PowerShell@2
     displayName: 'Publish dependency-test'
-    condition: eq(variables['Build.Reason'], 'Manual')
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
       arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test.json"'
