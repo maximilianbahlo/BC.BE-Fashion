@@ -44,17 +44,6 @@
         "RunUpgrade": 1
     },
     {
-        "Id":  "",
-        "Name":  "Permissions Mock",
-        "Version":  "19.2.32968.33504",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\permissions mock\\Microsoft_Permissions Mock.app",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
         "Name":  "Tests-TestLibraries",
         "Version":  "19.2.32968.33504",
