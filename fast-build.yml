@@ -7,6 +7,7 @@ pool:
   name: BC.BE-Fashion
   demands:
     agent.name -equals $(AgentName)
+    Agent.ComputerName -equals $(AgentComputerName)
 
 steps:
   - checkout: self
