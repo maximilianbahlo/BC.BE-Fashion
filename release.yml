@@ -3,7 +3,7 @@
 pool:
   name: BC.BE-Fashion
   demands:
-    Agent.ComputerName -equals BETLPZSRV01
+    Agent.ComputerName -equals $(AgentComputerName)
 
 variables:
 - name: devtoolkitdir
