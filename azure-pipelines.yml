@@ -13,13 +13,6 @@ steps:
     displayName: Checkout current repo
   - checkout: git://BC.DevToolkit/BC.DevToolkit
     displayName: Checkout BC.DevToolkit
-  - task: PowerShell@2
-    displayName: 'Compose down project'
-    inputs:
-      filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
-      arguments: '-BaseFolder $(Agent.BuildDirectory)'
-      errorActionPreference: 'continue'
-      ignoreLASTEXITCODE: true
   - task: DeleteFiles@1
     displayName: 'Remove project'
     inputs:
@@ -128,7 +121,7 @@ steps:
   - task: PowerShell@2
     displayName: 'Publish dependency-test'
     inputs:
-      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
+      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1 -SkipUninstall'
       arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test.json"'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
@@ -136,7 +129,7 @@ steps:
     displayName: 'Publish dependency-build'
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
-      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json"'
+      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json" -SkipUninstall'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
   - task: PowerShell@2
@@ -153,3 +146,10 @@ steps:
       testResultsFiles: '*.xml'
       searchFolder: '$(Agent.BuildDirectory)\TestResults\'
       testRunTitle: 'BE-Fashion Tests'
+  - task: PowerShell@2
+    displayName: 'Compose down project'
+    inputs:
+      filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+      arguments: '-BaseFolder $(Agent.BuildDirectory)'
+      errorActionPreference: 'continue'
+      ignoreLASTEXITCODE: true
