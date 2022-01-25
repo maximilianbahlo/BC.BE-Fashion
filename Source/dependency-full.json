@@ -5,7 +5,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
-        "Mode": "ForceSync",
+        "NavAppSyncMode": "ForceSync",
         "SymbolsOnly": 1
     },
     {
@@ -14,6 +14,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\System Application\\Source\\Microsoft_System Application.app"      
     },    
     {
@@ -22,6 +23,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\BaseApp\\Source\\Microsoft_Base Application.app"       
     },    
     {
@@ -30,6 +32,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Application\\Source\\Microsoft_Application.app"  
     },
     {
@@ -37,7 +40,8 @@
         "Name":  "Any",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app"		       
     },
     {
@@ -45,7 +49,8 @@
         "Name":  "Library Assert",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app"		       
     },
     {
@@ -53,7 +58,8 @@
         "Name":  "Test Runner",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestRunner\\Microsoft_Test Runner.app"		       
     },
     {
@@ -61,7 +67,8 @@
         "Name":  "System Application Test Library",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app"		       
     },
     {
@@ -69,7 +76,8 @@
         "Name":  "Library Variable Storage",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app"		       
     },
     {
@@ -77,7 +85,8 @@
         "Name":  "Tests-TestLibraries",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app"		       
     },
     {
@@ -85,7 +94,8 @@
         "Name":  "BE-Fashion Tests",        
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
 		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source"
     },
     {
@@ -94,6 +104,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\AMCBanking365Fundamentals\\Source\\Microsoft_AMC Banking 365 Fundamentals.app"        
     },
     {
@@ -102,6 +113,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\CompanyHub\\Source\\Microsoft_Company Hub.app"       
     },
     {
@@ -110,6 +122,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\Elster\\Source\\Microsoft_ELSTER VAT Localization for Germany.app"               
     },
     {
@@ -118,6 +131,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\EssentialBusinessHeadlines\\Source\\Microsoft_Essential Business Headlines.app"               
     },
     {
@@ -126,6 +140,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\LatePaymentPredictor\\Source\\Microsoft_Late Payment Prediction.app"               
     },
     {
@@ -134,6 +149,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\PayPalPaymentsStandard\\Source\\Microsoft_PayPal Payments Standard.app"               
     },
     {
@@ -142,6 +158,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\SalesAndInventoryForecast\\Source\\Microsoft_Sales and Inventory Forecast.app"               
     },
     {
@@ -150,6 +167,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\SendToEmailPrinter\\Source\\Microsoft_Send To Email Printer.app"               
     },
     {
@@ -158,6 +176,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\WorldPayPaymentsStandard\\Source\\Microsoft_WorldPay Payments Standard.app"               
     },
     {
@@ -166,6 +185,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\APIV2\\Source\\Microsoft__Exclude_APIV2_.app"               
     },   
     {
@@ -174,6 +194,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\ClientAddIns\\Source\\Microsoft__Exclude_ClientAddIns_.app"               
     },
     {
@@ -182,6 +203,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\APIV1\\Source\\Microsoft__Exclude_APIV1_.app"               
     },
     {
@@ -190,6 +212,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Performance Toolkit.app"               
     },
     {
@@ -198,6 +221,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Email - Outlook REST API\\Source\\Microsoft_Email - Outlook REST API.app"		       
     },
     {
@@ -206,6 +230,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Email - Current User Connector\\Source\\Microsoft_Email - Current User Connector.app"		       
     },
     {
@@ -214,6 +239,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Email - SMTP Connector\\Source\\Microsoft_Email - SMTP Connector.app",
 		"NavAppSyncMode": "Add"
     },
@@ -223,6 +249,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Email - Microsoft 365 Connector\\Source\\Microsoft_Email - Microsoft 365 Connector.app"		       
     },
     {
@@ -231,6 +258,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Onprem Permissions DACH\\Source\\Microsoft_OnPrem Permissions DACH.app"		       
     },
     {
@@ -239,6 +267,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\LatePaymentPredictor\\Source\\Microsoft_Late Payment Prediction.app"		       
     },
     {
@@ -247,6 +276,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\SimplifiedBankStatementImport\\Source\\Microsoft_Simplified Bank Statement Import.app"		       
     },
     {
@@ -255,6 +285,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\Onprem Permissions\\Source\\Microsoft_OnPrem Permissions.app"		       
     },
     {
@@ -263,6 +294,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\MicrosoftUniversalPrint\\Source\\Microsoft_Universal Print Integration.app"		       
     },
     {
@@ -271,6 +303,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\APIV2\\Source\\Microsoft__Exclude_APIV2_.app"		       
     },
     {
@@ -279,6 +312,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\testframework\\TestLibraries\\permissions mock\\Microsoft_Permissions Mock.app"		       
     },
     {
@@ -287,6 +321,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\DataCorrectionFA\\Source\\Microsoft_Troubleshoot FA Ledger Entries.app"		       
     },
     {
@@ -295,6 +330,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\DataArchive\\app\\Microsoft_Data Archive.app"		       
     },
     {
@@ -303,6 +339,7 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\recommendedapps\\source\\Microsoft_Recommended Apps.app"		       
     },
     {
@@ -311,6 +348,7 @@
 		"Publisher":  "Microsoft",
 		"ExtensionType":  "ModernDev",
 		"Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
 		"AppFile":  "C:\\Applications\\testframework\\TestLibraries\\permissions mock\\Microsoft_Permissions Mock.app"
     },
     {
@@ -318,6 +356,8 @@
         "Name":  "Any",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app"
     },
     {
@@ -325,6 +365,8 @@
         "Name":  "Library Assert",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app"
     },
     {
@@ -332,6 +374,8 @@
         "Name":  "Test Runner",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestRunner\\Microsoft_Test Runner.app"
     },
     {
@@ -339,6 +383,8 @@
         "Name":  "System Application Test Library",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app"
     },
     {
@@ -346,6 +392,8 @@
         "Name":  "Library Variable Storage",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app"
     },
     {
@@ -353,6 +401,8 @@
         "Name":  "Tests-TestLibraries",        
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app"
     },
     {
@@ -360,6 +410,8 @@
         "Name":  "BE-Code",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Source\\BE-terna_BE-Code_*.app"
     },
     {
@@ -367,6 +419,8 @@
         "Name":  "BE-terna Controladdins",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "NavAppSyncMode": "ForceSync",
         "AppFile":  "C:\\Source\\BE-terna_BE-terna Controladdins_*.app"     
     },
     {
@@ -374,6 +428,7 @@
         "Name":  "BE-Fashion",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
+        "NavAppSyncMode": "ForceSync",
         "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source"      
     },
     {
@@ -381,6 +436,7 @@
         "Name":  "BE-Fashion Tests",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
+        "NavAppSyncMode": "ForceSync",
 		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source"
     }
 ]
