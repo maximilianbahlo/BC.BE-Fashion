@@ -802,6 +802,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_PT."BET FN Agent No" := PurchHeader_PT."BET FN Agent No";
         PurchLine_PT."BET FN Status" := PurchHeader_PT.Status;
         PurchLine_PT."BET FN Component Providing D" := PurchHeader_PT."BET FN Component Providing D";   // beterna MTH 25.07.18
+
+        OnAfterInitHeaderDefaults_FN(PurchLine_PT, PurchHeader_PT);
     end;
 
     procedure CheckItemNo(var PurchLine_PT: Record "Purchase Line"; var xPurchLine_PT: Record "Purchase Line"; CurrentFieldNo_P: Integer)
@@ -1276,6 +1278,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitHeaderDefaults_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
     end;
 
