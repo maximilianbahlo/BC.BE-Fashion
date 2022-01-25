@@ -95,6 +95,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 PurchaseLine_PT."BET FN Season Type" := Season_LT."Season Type";
         end;
 
+        OnAfterInitRecord_FN(PurchaseLine_PT, PurchHeader_PT);
     end;
 
     procedure CheckItemExists_FN(PurchaseLine_PT: Record "Purchase Line"): Boolean
@@ -1271,6 +1272,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end else
             IsHandled := false;
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
+    begin
     end;
 
 }
