@@ -590,17 +590,31 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TempPurchHeaderToRelease_LTT: Record "Purchase Header" temporary;
         TransferHeader_LT: Record "Transfer Header";
         TempTransferHeaderToRelease_LTT: Record "Transfer Header" temporary;
+        SalesHeader: Record "Sales Header";
+        TempSalesHeaderToRelease: Record "Sales Header" temporary;
         ItemLedgerEntryDummy_LT: Record "Item Ledger Entry";
         ReleasePurchOrder_LC: Codeunit "Release Purchase Document";
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        StrMenuResult: Integer;
         LocationIsDirectShipment_L: Boolean;
         CreateDocumentsQst: Label 'Would you like to create the documents?';
         CreateDocumentsLbl: Label 'Create Documents';
+        CreateDocumentsChoiceQst: Label 'Please choose the type of documents you would like to create.';
+        CreateDocumentOptionLbl: Label '&Transfer Header,&Sales Order';
     begin
-        if AskConfirm_P then
-            if not Confirm(CreateDocumentsQst) then
-                exit;
+        if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"From Location" then
+            if AskConfirm_P then begin
+                StrMenuResult := StrMenu(CreateDocumentOptionLbl, 1, CreateDocumentsChoiceQst);
+                if StrMenuResult = 0 then
+                    exit;
+            end else
+                StrMenuResult := 1
+        else
+            if AskConfirm_P then
+                if not Confirm(CreateDocumentsQst) then
+                    exit;
 
         ReplenishmentHeader_PT.TestField("Documents Created", false);
 
@@ -648,15 +662,31 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                         end;
                     ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
                         begin
-                            //Umlagerungsaufträge
-
-                            CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
-                            if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
-                                TempTransferHeaderToRelease_LTT.Init();
-                                TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
-                                TempTransferHeaderToRelease_LTT.Insert();
+                            case StrMenuResult of
+                                1:
+                                    begin
+                                        //Umlagerungsaufträge
+                                        CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
+                                        if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
+                                            TempTransferHeaderToRelease_LTT.Init();
+                                            TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
+                                            TempTransferHeaderToRelease_LTT.Insert();
+                                        end;
+                                        CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                                    end;
+                                2:
+                                    begin
+                                        //Aufträge mit Umlagerungsdebitor
+                                        CreateSalesHeaderTransferCustomer(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
+                                        if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
+                                            TempSalesHeaderToRelease.Init();
+                                            TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
+                                            TempSalesHeaderToRelease."No." := SalesHeader."No.";
+                                            TempSalesHeaderToRelease.Insert();
+                                        end;
+                                        CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
+                                    end;
                             end;
-                            CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
                         end;
                 end;
 
@@ -697,6 +727,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 Clear(ReleaseTransferDocument_LC);
                 ReleaseTransferDocument_LC.Run(TransferHeader_LT);
             until TempTransferHeaderToRelease_LTT.Next() = 0;
+
+        //Aufträge freigeben
+        TempSalesHeaderToRelease.Reset();
+        if TempSalesHeaderToRelease.FindSet(false, false) then
+            repeat
+                SalesHeader.Reset();
+                SalesHeader.Get(TempSalesHeaderToRelease."Document Type", TempSalesHeaderToRelease."No.");
+                Clear(ReleaseSalesDocument);
+                ReleaseSalesDocument.PerformManualRelease(SalesHeader);
+            until TempSalesHeaderToRelease.Next() = 0;
 
         if ReplenishmentHeader_PT."Delete after Processing" then begin
             ReplenishmentLine_LT.Reset();
@@ -846,6 +886,104 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TransferLine_LT.Validate("Qty. to Ship", OrderProposalLine_PT.Quantity);
         TransferLine_LT."BET FN From Rplnsht Doc No" := OrderProposalLine_PT."Document No.";
         TransferLine_LT.Modify();
+    end;
+
+    /// <summary>
+    /// Find or create a Sales Header with a Transfer Customer for a Replenishment Line.
+    /// </summary>
+    /// <param name="BETFNReplenishmentLine">Record "BET FN Replenishment Line".</param>
+    /// <param name="BETFNReplenishmentHeader">Record "BET FN Replenishment Header".</param>
+    /// <param name="Customer">The Transfer Customer.</param>
+    /// <param name="SalesHeader">The found or created Sales Header is returned.</param>
+    procedure CreateSalesHeaderTransferCustomer(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var SalesHeader: Record "Sales Header")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Customer: Record "Customer";
+        NoTransferCustomerErr: Label 'There is no Transfer Customer for location %1.', Comment = '%1: location code';
+        MultipleTransferCustomersErr: Label 'There are multiple Transfer Customers for location %1.', Comment = '%1: location code';
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.TestField("Sales Reorder Order Type");
+
+        Customer.Reset();
+        Customer.SetRange("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+        if not Customer.Find('-') then
+            Error(NoTransferCustomerErr, BETFNReplenishmentLine."Location Code");
+
+        if not (Customer.Next() = 0) then
+            Error(MultipleTransferCustomersErr, BETFNReplenishmentLine."Location Code");
+
+        SalesHeader.Reset();
+        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesHeader.SetRange("BET FN Source Type", Database::"BET FN Replenishment Header");
+        SalesHeader.SetRange("BET FN Source No", BETFNReplenishmentHeader."No.");
+        SalesHeader.SetRange("Sell-to Customer No.", Customer."No.");
+        SalesHeader.SetRange("Location Code", BETFNReplenishmentLine."Replenishment from Location");
+
+        if SalesHeader.FindFirst() then
+            exit;
+
+        SalesHeader.Init();
+        SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+        SalesHeader."No." := '';
+        SalesHeader.Insert(true);
+
+        SalesHeader.SetHideValidationDialog(true);
+
+        SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
+        SalesHeader.Validate("Location Code", BETFNReplenishmentLine."Replenishment from Location");
+        SalesHeader.Validate("Order Date", WorkDate());
+        SalesHeader.Validate("Shipment Date", WorkDate());
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNFashionSetup."Sales Reorder Order Type");
+        SalesHeader.Validate("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+
+        SalesHeader."BET FN Source Type" := Database::"BET FN Replenishment Header";
+        SalesHeader."BET FN Source No" := BETFNReplenishmentHeader."No.";
+
+        SalesHeader.Modify();
+    end;
+
+    /// <summary>
+    /// Create a Sales Line for a given Sales Header and Replenishment Line.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="BETFNReplenishmentLine">Record "BET FN Replenishment Line".</param>
+    procedure CreateSalesLine(SalesHeader: Record "Sales Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line")
+    var
+        SalesLine: Record "Sales Line";
+        NextLine: Integer;
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetRange("No.", BETFNReplenishmentLine."Item No.");
+        SalesLine.SetRange("Variant Code", BETFNReplenishmentLine."Variant Code");
+        if not SalesLine.FindFirst() then begin
+            SalesLine.Reset();
+            SalesLine.LockTable();
+            SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+            SalesLine.SetRange("Document No.", SalesHeader."No.");
+            if SalesLine.FindLast() then
+                NextLine := SalesLine."Line No." + 10000
+            else
+                NextLine := 10000;
+
+            SalesLine.SetHideValidationDialog(true);
+
+            SalesLine.Init();
+            SalesLine."Document Type" := SalesHeader."Document Type";
+            SalesLine."Document No." := SalesHeader."No.";
+            SalesLine."Line No." := NextLine;
+            SalesLine.Insert(true);
+
+            SalesLine.Validate(Type, SalesLine.Type::Item);
+            SalesLine.Validate("No.", BETFNReplenishmentLine."Item No.");
+            SalesLine.Validate("Variant Code", BETFNReplenishmentLine."Variant Code");
+        end;
+
+        SalesLine.Validate(Quantity, SalesLine.Quantity + BETFNReplenishmentLine.Quantity);
+        SalesLine.Modify();
     end;
 
     procedure CheckStartEndDate(StartingDate_P: Date; EndingDate_P: Date)

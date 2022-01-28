@@ -239,6 +239,16 @@ page 5079363 "BET FN Replenishment"
                     RunPageLink = "BET FN Source Type" = CONST(5079396),
                                   "BET FN Source No" = FIELD("No.");
                 }
+                action("Sales Orders")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Orders';
+                    Tooltip = 'Sales Orders';
+                    Image = Document;
+                    RunObject = Page "Sales Order List";
+                    RunPageLink = "BET FN Source Type" = const(5079396),
+                                  "BET FN Source No" = field("No.");
+                }
             }
         }
         area(processing)
