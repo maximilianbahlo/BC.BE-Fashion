@@ -1155,8 +1155,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         // replaces t39 purchase line UpdateDirectUnitCost()
+        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
+            exit;
         IsHandled := true;
 
         if (CallingFieldNo <> 0) and (PurchaseLine."Prod. Order No." <> '') then
