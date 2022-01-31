@@ -42,7 +42,6 @@ codeunit 5079276 "BET FN Brand Management"
         DownloadFromStream(ZipInStream, 'Download zip file', '', '', ZipFileName);
     end;
 
-#if ONPREM
     /// <summary>
     /// Uploads an image to the brand table.
     /// </summary>
@@ -52,18 +51,12 @@ codeunit 5079276 "BET FN Brand Management"
         FileName: Text;
         ClientFileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
+        FileInStream: InStream;
     begin
-        ClientFileName := '';
-        FileName := FileManagement.UploadFile(SelectPictureTxt, ClientFileName);
-        if FileName = '' then
-            exit;
+        if not UploadIntoStream(SelectPictureTxt, '', '', ClientFileName, FileInStream) then
+            exit; // user cancelled upload
 
-        BETFNBrand.LockTable();
-        Clear(BETFNBrand.Picture2);
-        BETFNBrand.Picture2.ImportFile(FileName, ClientFileName);
+        BETFNBrand.Picture2.ImportStream(FileInStream, ClientFileName);
         BETFNBrand.Modify(true);
-
-        if FileManagement.DeleteServerFile(FileName) then;
     end;
-#endif
 }
