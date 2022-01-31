@@ -42,15 +42,6 @@ table 5232722 "BET FN Fashion Document"
                     Error(StorageTypeEmptyErr);
                 if Rec."Storage Type" = Rec."Storage Type"::"Database" then
                     Error(StorageTypeErr);
-
-#if ONPREM
-                if Rec."Storage Type" = Rec."Storage Type"::"Local Network Share" then begin
-                    if (xRec."Storage Pointer" <> Rec."Storage Pointer") and (Rec."Storage Pointer" <> '') then begin
-                        if not FileManagement.IsValidFileName(Rec."Storage Pointer") then
-                            Error(FileNameErr);
-                    end;
-                end;
-#endif
             end;
         }
         field(6; "File Name"; Text[150])

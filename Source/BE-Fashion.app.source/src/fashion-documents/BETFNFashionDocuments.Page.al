@@ -321,10 +321,6 @@ page 5138707 "BET FN Fashion Documents"
     local procedure SetStoragePointEditable()
     begin
         case Rec."Storage Type" of
-#if ONPREM
-            Rec."Storage Type"::URL, Rec."Storage Type"::"Local Network Share":
-                StoragePointerVisible := true;
-#endif
             Rec."Storage Type"::Database:
                 StoragePointerVisible := false;
             else

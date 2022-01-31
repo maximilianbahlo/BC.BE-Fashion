@@ -59,41 +59,11 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.';
                 }
-                field("Basic Auth"; Rec."Basic Auth")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies if basic authorization is used for the http request.';
-                }
-                field("HTTP Request User"; Rec."HTTP Request User")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
-                }
-#if ONPREM
-                field("HTTP Request Password"; Rec."HTTP Request Password")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the user that is called for the http request (BasicAuth).';
-                    ExtendedDatatype = Masked;
-                }
-                field("Default Windows Auth"; Rec."Default Windows Auth")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the HttpClient credentials to use the default network credentials for Windows authentication.';
-                }
-#endif
                 field(Timeout; Rec.Timeout)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the duration in milliseconds to wait before the request times out.';
                 }
-#if ONPREM
-                field("Local Network Share Base Path"; Rec."Local Network Share Base Path")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the path to the local network share. This directory will be used to store the attached files.';
-                }
-#endif
             }
         }
         area(factboxes)

@@ -31,19 +31,6 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
     begin
         Client.Clear();
 
-#if ONPREM
-        if BETFNFashionDocTypAssgd."Basic Auth" then
-            if (BETFNFashionDocTypAssgd."HTTP Request User" <> '') and (BETFNFashionDocTypAssgd."HTTP Request Password" <> '') then begin
-                TempBlob.CreateInStream(InStream);
-                TempBlob.CreateOutStream(OutStream);
-                OutStream.WriteText(StrSubstNo(Format1Lbl, BETFNFashionDocTypAssgd."HTTP Request User", BETFNFashionDocTypAssgd."HTTP Request Password"));
-                Client.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
-            end;
-
-        if BETFNFashionDocTypAssgd."Default Windows Auth" then
-            Client.UseDefaultNetworkWindowsAuthentication();
-#endif
-
         if BETFNFashionDocTypAssgd.Timeout > 0 then
             Client.Timeout(BETFNFashionDocTypAssgd.Timeout);
 
