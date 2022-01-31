@@ -40,7 +40,7 @@ $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dyna
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.becode-release" --version "*" --path $SourcePath
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.becode-release" --version "19.*" --path $SourcePath
 
 # Publish the current stack
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
