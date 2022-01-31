@@ -8,28 +8,6 @@ pageextension 5079268 "BET FN Concurrent Ssn List Ext" extends "Concurrent Sessi
     {
         addlast(Group)
         {
-#if ONPREM
-            field(SessionIdText; SessionIdText_G)
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Session ID.';
-                Caption = 'Session ID';
-                Editable = false;
-            }
-#endif
-#if ONPREM
-            field(IsSQLTracing; IsSQLTracing_G)
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the SQL Tracing.';
-                Caption = 'SQL Tracing';
-
-                trigger OnValidate()
-                begin
-                    Debugger.EnableSqlTrace(Rec."Session ID", IsSQLTracing_G);
-                end;
-            }
-#endif
             field("BET FN Login Datetime"; Rec."Login Datetime")
             {
                 ApplicationArea = All;
@@ -75,41 +53,4 @@ pageextension 5079268 "BET FN Concurrent Ssn List Ext" extends "Concurrent Sessi
             }
         }
     }
-
-#if ONPREM
-    trigger OnAfterGetRecord()
-    begin
-        IsSQLTracing_G := Debugger.EnableSqlTrace(Rec."Session ID");
-
-        // If this is the empty row, clear the Session ID and Client Type
-        if Rec."Session ID" = 0 then begin
-            SessionIdText_G := '';
-            ClientTypeText_G := '';
-        end else begin
-            SessionIdText_G := Format(Rec."Session ID");
-            ClientTypeText_G := Format(Rec."Client Type");
-        end;
-    end;
-#endif
-
-#if ONPREM
-    trigger OnOpenPage()
-    begin
-        Rec.FilterGroup(2);
-        //SetFilter("Server Instance ID",'=%1',SERVICEINSTANCEID);
-        //SetFilter("Session ID",'<>%1',SESSIONID);
-        Rec.FilterGroup(0);
-
-        FullSQLTracingStarted_G := Debugger.EnableSqlTrace(0);
-    end;
-#endif
-
-#if ONPREM
-    var
-        [InDataSet]
-        FullSQLTracingStarted_G: Boolean;
-        IsSQLTracing_G: Boolean;
-        SessionIdText_G: Text;
-        ClientTypeText_G: Text;
-#endif
 }
