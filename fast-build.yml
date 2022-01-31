@@ -101,7 +101,7 @@ steps:
     displayName: 'Call FastBuild.ps1'
     inputs:
       filePath: '$(Build.Repository.LocalPath)\BC.PSScripts\FastBuild\FastBuild.ps1'
-      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
+      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON $(DependencyJSON) -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     inputs:
