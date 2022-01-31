@@ -32,7 +32,7 @@ steps:
       feedsToUse: 'internal'
       vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
       vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
-      vstsPackageVersion: '*'
+      vstsPackageVersion: '$(BECodeVersion)'
   - task: UniversalPackages@0
     displayName: 'Get BC.Controladdins'
     inputs:
