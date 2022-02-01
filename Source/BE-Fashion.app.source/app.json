@@ -57,7 +57,7 @@
             "to": 5594870
         }
     ],
-    "target": "OnPrem",
+    "target": "Cloud",
     "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
     "supportedLocales": [
         "de-DE"
@@ -73,6 +73,5 @@
         "NoImplicitWith"
     ],
     "preprocessorSymbols": [
-        "ONPREM"
-    ]
+     ]
 }
