@@ -47,24 +47,24 @@ report 5232728 "BET FN Shpg Agt Lbl UPS"
         OutStream_L: OutStream;
         UPSShipmentLabelFileNotFoundErr: Label 'UPS Shipment Label File not found.\\%1', Comment = '%1';
     begin
-#if ONPREM
-        if Exists(ImagePath_P) then begin
-            ImageFile_L.Open(ImagePath_P);
-            ImageFile_L.CreateInStream(InStream_L);
+        // #if ONPREM
+        //         if Exists(ImagePath_P) then begin
+        //             ImageFile_L.Open(ImagePath_P);
+        //             ImageFile_L.CreateInStream(InStream_L);
 
-            TempBlob.Reset();
-            TempBlob.DeleteAll();
-            TempBlob.Init();
-            // TempBlob."Primary Key" := 1;
-            // TempBlob.Blob.CreateOutStream(OutStream_L);
-            TempBlob.Content.CreateOutStream(OutStream_L);
-            CopyStream(OutStream_L, InStream_L);
-            TempBlob.Insert();
+        //             TempBlob.Reset();
+        //             TempBlob.DeleteAll();
+        //             TempBlob.Init();
+        //             // TempBlob."Primary Key" := 1;
+        //             // TempBlob.Blob.CreateOutStream(OutStream_L);
+        //             TempBlob.Content.CreateOutStream(OutStream_L);
+        //             CopyStream(OutStream_L, InStream_L);
+        //             TempBlob.Insert();
 
-            ImageFile_L.Close();
-        end else
-            Error(UPSShipmentLabelFileNotFoundErr, ImagePath_P);
-#endif
+        //             ImageFile_L.Close();
+        //         end else
+        //             Error(UPSShipmentLabelFileNotFoundErr, ImagePath_P);
+        // #endif
     end;
 }
 

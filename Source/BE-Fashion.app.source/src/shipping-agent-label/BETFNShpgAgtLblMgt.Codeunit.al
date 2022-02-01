@@ -1906,9 +1906,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     procedure Base64ToFile(TempBlob: Codeunit "Temp Blob"; FilePath: Text; Rotate: Boolean): Boolean
     var
-#if ONPREM
-        FileManagement: Codeunit "File Management";
-#endif
         Image: Codeunit Image;
         InStream: InStream;
         OutStream: OutStream;
@@ -1924,12 +1921,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         //     Image.Save(OutStream);
         // end;
         // ... beterna KWE 12.10.21 removed until System App update "Image"
-
-#if ONPREM
-        FileManagement.BlobExportToServerFile(TempBlob, FilePath);
-#else
         DownloadFromStream(InStream, 'Download', '', '', FilePath);
-#endif
         exit(true);
     end;
 
@@ -2833,9 +2825,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Buffer_PTT.Reset();
         Buffer_PTT.FindFirst();
         while Buffer_PTT.FindSet() do begin
-#if ONPREM
-            FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
-#endif
+            // #if ONPREM
+            //             FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+            // #endif
             TempBlob_LC.CreateOutStream(OutStream_L);
             Count_L := Buffer_PTT.Count();
             repeat
@@ -2895,9 +2887,9 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if Parameter_P = '' then
             exit;
 
-#if ONPREM
-        FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
-#endif
+        // #if ONPREM
+        //         FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+        // #endif
 
         TempBlob_LC.CreateOutStream(OutStream_L);
         OutStream_L.WriteText(XmlEncodeSpecialChars(Parameter_P));
@@ -3628,11 +3620,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             LabelFileType_P::ZPL:
                 if Preview_P then begin
                     Zpl2PdfFilePath_L := CopyStr(FilePath_P, 1, StrLen(FilePath_P) - 3) + 'PDF';
-#if ONPREM
-                    if not Exists(Zpl2PdfFilePath_L) then
-                        if not SaveZplToImage(FilePath_P, 'PDF', Zpl2PdfFilePath_L) then
-                            exit;
-#endif
+                    // #if ONPREM
+                    //                     if not Exists(Zpl2PdfFilePath_L) then
+                    //                         if not SaveZplToImage(FilePath_P, 'PDF', Zpl2PdfFilePath_L) then
+                    //                             exit;
+                    // #endif
                     HyperLink(Zpl2PdfFilePath_L);
                 end;
             else
@@ -4676,12 +4668,12 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         if ImageFileFormat_P = '' then
             ImageFileFormat_P := 'PDF';
 
-#if ONPREM
-        File_L.Open(ZplPath_P);
-        File_L.CreateInStream(InStream_L);
-        RequestText_L.Read(InStream_L);
-        File_L.Close();
-#endif
+        // #if ONPREM
+        //         File_L.Open(ZplPath_P);
+        //         File_L.CreateInStream(InStream_L);
+        //         RequestText_L.Read(InStream_L);
+        //         File_L.Close();
+        // #endif
 
         if RequestText_L.TextPos('^POI') > 0 then begin
             RequestText_L.GetSubText(RequestText2_L, 1, RequestText_L.TextPos('^POI') - 1);
