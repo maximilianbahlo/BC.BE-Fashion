@@ -55,7 +55,7 @@ codeunit 5079276 "BET FN Brand Management"
     begin
         if not UploadIntoStream(SelectPictureTxt, '', '', ClientFileName, FileInStream) then
             exit; // user cancelled upload
-
+        Clear(BETFNBrand.Picture2);
         BETFNBrand.Picture2.ImportStream(FileInStream, ClientFileName);
         BETFNBrand.Modify(true);
     end;
