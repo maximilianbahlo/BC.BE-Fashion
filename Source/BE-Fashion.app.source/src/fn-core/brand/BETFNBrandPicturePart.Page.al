@@ -29,7 +29,6 @@ page 5232614 "BET FN Brand Picture Part"
     {
         area(Processing)
         {
-#if ONPREM
             action("Upload Picture")
             {
                 ApplicationArea = All;
@@ -46,8 +45,6 @@ page 5232614 "BET FN Brand Picture Part"
                     CurrPage.Update();
                 end;
             }
-#endif
-#if ONPREM
             action("Download Picture")
             {
                 ApplicationArea = All;
@@ -61,7 +58,6 @@ page 5232614 "BET FN Brand Picture Part"
                     BETFNBrandManagement.DownloadBrandPictures(Rec);
                 end;
             }
-#endif
         }
     }
 

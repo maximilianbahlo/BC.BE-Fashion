@@ -56,14 +56,12 @@ page 5079441 "BET FN EDI File Browser"
         }
         area(factboxes)
         {
-#if ONPREM
             part(DragDrop; "BET FN EDI DragDrop Area")
             {
                 ApplicationArea = All;
                 Visible = true;
                 UpdatePropagation = Both;
             }
-#endif
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
@@ -130,9 +128,7 @@ page 5079441 "BET FN EDI File Browser"
         BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
     begin
         BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
-#if ONPREM
         CurrPage.DragDrop.Page.SetRecord(Rec);
-#endif
     end;
 
 }

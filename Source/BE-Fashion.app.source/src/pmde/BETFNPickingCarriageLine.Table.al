@@ -56,9 +56,7 @@ table 5407683 "BET FN Picking Carriage Line"
 
             trigger OnValidate()
             begin
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
@@ -71,9 +69,7 @@ table 5407683 "BET FN Picking Carriage Line"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(22; "RGB Value (Green)"; Integer)
@@ -84,9 +80,7 @@ table 5407683 "BET FN Picking Carriage Line"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(23; "RGB Value (Blue)"; Integer)
@@ -97,9 +91,7 @@ table 5407683 "BET FN Picking Carriage Line"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(35; Picture; BLOB)

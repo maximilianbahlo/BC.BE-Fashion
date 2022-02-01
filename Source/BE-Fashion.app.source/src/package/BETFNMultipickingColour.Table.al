@@ -37,9 +37,7 @@ table 5407676 "BET FN Multipicking Colour"
 
             trigger OnValidate()
             begin
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
@@ -52,9 +50,7 @@ table 5407676 "BET FN Multipicking Colour"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(5138672; "RGB Value (Green)"; Integer)

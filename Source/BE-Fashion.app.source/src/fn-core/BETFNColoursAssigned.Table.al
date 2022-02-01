@@ -225,9 +225,7 @@ table 5079216 "BET FN Colours Assigned"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(52; "RGB Value (Green)"; Integer)
@@ -239,9 +237,7 @@ table 5079216 "BET FN Colours Assigned"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(53; "RGB Value (Blue)"; Integer)
@@ -253,9 +249,7 @@ table 5079216 "BET FN Colours Assigned"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
             end;
         }
         field(54; "Picture (Media)"; MediaSet)
@@ -271,9 +265,7 @@ table 5079216 "BET FN Colours Assigned"
 
             trigger OnValidate()
             begin
-#if ONPREM
                 ValidateColour("RGB Value");
-#endif
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;

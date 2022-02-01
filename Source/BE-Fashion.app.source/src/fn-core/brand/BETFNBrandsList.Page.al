@@ -69,7 +69,6 @@ page 5079226 "BET FN Brands List"
     {
         area(processing)
         {
-#if ONPREM
             action("Upload Picture")
             {
                 ApplicationArea = All;
@@ -86,8 +85,6 @@ page 5079226 "BET FN Brands List"
                     CurrPage.Update();
                 end;
             }
-#endif
-#if ONPREM
             action("Download Picture")
             {
                 ApplicationArea = All;
@@ -101,7 +98,6 @@ page 5079226 "BET FN Brands List"
                     BETFNBrandManagement.DownloadBrandPictures(Rec);
                 end;
             }
-#endif
         }
         area(navigation)
         {
