@@ -43,9 +43,9 @@ steps:
                 -DeveloperServicesPort $(DeveloperServicesPort)
                 -DatabasePort $(DatabasePort)
                 -SqlImage $(SqlImage)
-                -artifactBasePath "D:\bcartifacts.cache"
+                -artifactBasePath $(artifactBasePath)
                 -IsPipeline
-                -GitRepository $(Build.SourcesDirectory)
+                -GitRepository $(GitRepository)
                 -BCMemoryLimit $(BCMemoryLimit)
                 -SQLMemoryLimit $(SQLMemoryLimit)
                 -PW $(PW)
