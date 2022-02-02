@@ -36,7 +36,6 @@ codeunit 5079258 "BET FN Install"
 
     local procedure InsertSetups()
     var
-        BETFNBECodeSetup: Record "BET FN BE-Code Setup";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
@@ -53,11 +52,6 @@ codeunit 5079258 "BET FN Install"
         Company.Reset();
         if Company.FindSet() then begin
             repeat
-                // [be-code]
-                BETFNBECodeSetup.ChangeCompany(Company.Name);
-                if not BETFNBECodeSetup.Get() then
-                    BETFNBECodeSetup.Insert();
-
                 // [be-warehouse]
                 BETFNBEWarehouseSetup.ChangeCompany(Company.Name);
                 if not BETFNBEWarehouseSetup.Get() then
