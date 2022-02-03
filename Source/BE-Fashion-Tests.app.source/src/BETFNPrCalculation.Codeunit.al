@@ -315,9 +315,143 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    [Test]
+    procedure GetPurchasePriceWithSurchargesForAllVendor()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+        FoundPurchasePrice: Decimal;
+    begin
+        // SKe 03.02.2022
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if surcharges will be added to the purchase price. Do not speficy a specific vendor.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor));
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Add variant price 10
+        CreatePriceListLine(PriceListLine2, PriceListHeader.Code, PriceListHeader."Price Type", PriceListLine."Source Type"::"All Vendors", '', '', PriceListLine."Asset Type"::Item, Item."No.", ItemVariant.Code, 10, PriceListLine.Status::Active);
+
+        // [GIVEN] Add 10% surcharge
+        AddSurcharge(Item."Vendor No.", ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", 10);
+
+        // [WHEN] Execute GetPurchasePrice_FN()
+        // use fn wrapper function GetPurchasePrice_FN() to find purchase price
+        FoundPurchasePrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Item."Vendor No.", Item."No.", ItemVariant.Code, '', WorkDate(), Item."Base Unit of Measure", '');
+
+        // [THEN] Purchase price must be 11 (10 + 10%)
+        Assert.AreEqual(10 + 10 * 0.1, FoundPurchasePrice, 'surcharge not added');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure GetPurchasePriceWithSurcharges()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
+        Vendor: Record Vendor;
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+        FoundPurchasePrice: Decimal;
+    begin
+        // SKe 03.02.2022
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] Check if surcharges will be added to the purchase price.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Purchase, Enum::"Price Source Group"::Vendor));
+
+        // [GIVEN] Create Item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+
+        // [GIVEN] Add variant price 10
+        CreatePriceListLine(PriceListLine2, PriceListHeader.Code, PriceListHeader."Price Type", PriceListLine."Source Type"::"All Vendors", '', '', PriceListLine."Asset Type"::Item, Item."No.", ItemVariant.Code, 10, PriceListLine.Status::Active);
+
+        // [GIVEN] Add 10% surcharge
+        AddSurcharge(Vendor."No.", ItemVariant."BET FN Size Run", ItemVariant."BET FN Size", 10);
+
+        // [WHEN] Execute GetPurchasePrice_FN()
+        // use fn wrapper function GetPurchasePrice_FN() to find purchase price
+        FoundPurchasePrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Vendor."No.", Item."No.", ItemVariant.Code, '', WorkDate(), Item."Base Unit of Measure", '');
+
+        // [THEN] Purchase price must be 11 (10 + 10%)
+        Assert.AreEqual(10 + 10 * 0.1, FoundPurchasePrice, 'surcharge not added');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure CheckTotalDiscountForPurchaseOrderV16()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        Discount: Decimal;
+    begin
+        // beterna SKe 03.03.2022
+        // [FEATURE] [Purchase]
+        // [SCENARIO] Create purchase order, add total discount, update unit prices and check if discount ist kept.
+        // related test: CheckWholeDiscountForSalesReturnOrderV16
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [WHEN] Create purchase order
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+
+        // [GIVEN] Add 10% total discount on purchase header.
+        Discount := 10.0;
+        PurchaseHeader.Validate("BET FN Total Discount Pctg", Discount);
+        PurchaseHeader.MODIFY(TRUE);
+
+        // [WHEN] Call UpdateDirectUnitCost() to trigger "Line Discount %"-modification.
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
+        REPEAT
+            PurchaseLine.UpdateDirectUnitCost(0);
+            PurchaseLine.Modify(true);
+        UNTIL PurchaseLine.Next() = 0;
+
+        // [THEN] Purchase lines still have 10% line discount.
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
+        REPEAT
+            PurchaseLine.TestField("Line Discount %", Discount);
+        UNTIL PurchaseLine.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
     #endregion purchase price calculation
 
-    #region helper
+    #region Pricelist
 
     [Test]
     procedure CreatePriceListHeader()
@@ -825,6 +959,7 @@ codeunit 92058 "BET FN Pr Calculation"
         // beterna SKe 19.07.2021
         // [FEATURE] [Return]
         // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount ist kept.
+        // related test: CheckTotalDiscountForPurchaseOrderV16
 
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -834,7 +969,7 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
-        // [GIVEN] Add 10% whole discount.
+        // [GIVEN] Add 10% whole discount on sales header.
         Discount := 10.0;
         SalesHeader.Validate("BET FN Whole Discount Pctg", Discount);
         SalesHeader.MODIFY(TRUE);
@@ -950,6 +1085,18 @@ codeunit 92058 "BET FN Pr Calculation"
         end;
         PriceListLine.Status := Status;
         PriceListLine.Insert(true);
+    end;
+
+    local procedure AddSurcharge(VendorNo: Code[20]; SizeRunCode: Code[10]; SizeCode: Code[10]; OversizeChargePrct: Decimal)
+    var
+        BETFNVendorOversizes: Record "BET FN Vendor Oversizes";
+    begin
+        BETFNVendorOversizes.Init();
+        BETFNVendorOversizes."Vendor No." := VendorNo;
+        BETFNVendorOversizes."Size Run" := SizeRunCode;
+        BETFNVendorOversizes.Size := SizeCode;
+        BETFNVendorOversizes."Oversize Charge %" := OversizeChargePrct;
+        BETFNVendorOversizes.Insert();
     end;
 
     #endregion helper

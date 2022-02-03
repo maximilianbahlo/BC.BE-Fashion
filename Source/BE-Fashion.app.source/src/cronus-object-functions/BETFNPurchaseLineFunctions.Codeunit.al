@@ -157,6 +157,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Gross Sales Profit Pctg" := Round((PurchaseLine_PT."BET FN Gross Sales Price LCY" - PurchaseLine_PT."Unit Cost (LCY)") / PurchaseLine_PT."BET FN Gross Sales Price LCY" * 100, 0.1);
     end;
 
+    [Obsolete('Replaced by V16 Price Calculation.', '17.0')]
     procedure VendorOversizeSurcharge_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         VendorOversize_LT: Record "BET FN Vendor Oversizes";
@@ -1150,16 +1151,14 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    procedure UpdateDirectUnitCost_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
+    [Obsolete('Replaced by V16 Price Calculation.', '17.0')]
+    procedure UpdateDirectUnitCostV15_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         // replaces t39 purchase line UpdateDirectUnitCost()
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            exit;
         IsHandled := true;
 
         if (CallingFieldNo <> 0) and (PurchaseLine."Prod. Order No." <> '') then
@@ -1183,7 +1182,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
                 PurchaseLine.Validate(PurchaseLine."Direct Unit Cost");
             end;
-
     end;
 
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)

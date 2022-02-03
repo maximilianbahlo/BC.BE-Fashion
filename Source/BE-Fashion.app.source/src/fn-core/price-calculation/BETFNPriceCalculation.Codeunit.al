@@ -39,6 +39,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         FoundPrice: Boolean;
         // BE-Fashion ..
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
     // .. BE-Fashion 
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Discount) then
@@ -50,6 +51,9 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         // BE-Fashion ..
         // Set "whole discount" from header as line discount.
         if BETFNSalesPriceCalcFuncs.SetWholeDiscountOnSalesLineV16(TempPriceListLine, CurrLineWithPrice) then
+            exit;
+
+        if BETFNPurchPriceCalcFuncs.SetTotalDiscountOnPurchaseLineV16(TempPriceListLine, CurrLineWithPrice) then
             exit;
         // .. BE-Fashion 
 
@@ -69,6 +73,10 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         AmountType: Enum "Price Amount Type";
         FoundLines: Boolean;
         FoundPrice: Boolean;
+        // BE-Fashion ..
+        FoundSurcharge: Boolean;
+        BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
+    // .. BE-Fashion
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Price) then
             exit;
@@ -80,6 +88,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             FoundPrice := CalcBestAmount(AmountType::Price, PriceCalculationBufferMgt, TempPriceListLine);
         if not FoundPrice then
             PriceCalculationBufferMgt.FillBestLine(AmountType::Price, TempPriceListLine);
+        // BE-Fashion ..
+        FoundSurcharge := BETFNPurchPriceCalcFuncs.VendorOversizeSurchargeV16(TempPriceListLine, CurrLineWithPrice);
+        if FoundSurcharge then
+            FoundPrice := true;
+        // .. BE-Fashion
         if CurrLineWithPrice.IsPriceUpdateNeeded(AmountType::Price, FoundLines, CalledByFieldNo) then
             CurrLineWithPrice.SetPrice(AmountType::Price, TempPriceListLine);
         CurrLineWithPrice.Update(AmountType::Price);

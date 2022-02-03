@@ -448,6 +448,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
             SalesHeader := Header;
             if (SalesHeader."BET FN Whole Discount Pctg" <> 0) and (SalesLine."BET FN Price From Sales Inv No" = '') then begin
                 SalesLine."Line Discount %" := SalesHeader."BET FN Whole Discount Pctg";
+                Line := SalesLine;
+                CurrLineWithPrice.SetLine(Enum::"Price Type"::Sale, Line);
                 exit(true);
             end;
         end;

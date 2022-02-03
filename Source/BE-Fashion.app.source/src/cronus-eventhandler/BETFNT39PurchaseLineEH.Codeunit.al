@@ -372,11 +372,11 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnUpdateDirectUnitCostOnBeforeFindPrice', '', false, false)]
     local procedure OnUpdateDirectUnitCostOnBeforeFindPrice_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
     begin
         if not PurchaseLine.IsTemporary() then
-            // [cronus-object-functions] Replaces t39 purchase line UpdateDirectUnitCost().
-            PurchaseLineFunctions_LC.UpdateDirectUnitCost_FN(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled)
+            // [cronus-object-functions] Skip price calculation if qty is updated from matrix
+            BETFNPurchPriceCalcFuncs.SkipPurchPriceCalculation(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateQtyToReceiveOnAfterCheck', '', false, false)]
