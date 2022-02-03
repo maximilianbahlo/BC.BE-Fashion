@@ -366,7 +366,8 @@ table 5232722 "BET FN Fashion Document"
     var
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then
+        if (Rec."Storage Type" in [Rec."Storage Type"::URL, Rec."Storage Type"::"Azure Blob Storage"]) and
+            (xRec."Storage Pointer" <> Rec."Storage Pointer") and (Rec."Storage Pointer" <> '') then
             BETFNFashionDocumentMgt.CreateThumbnail(Rec);
     end;
 

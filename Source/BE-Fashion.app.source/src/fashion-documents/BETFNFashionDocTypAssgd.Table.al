@@ -42,6 +42,18 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
+
+            trigger OnValidate()
+            var
+                BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+                RecRef: RecordRef;
+            begin
+                if Rec."Storage Type" = Rec."Storage Type"::"Azure Blob Storage" then
+                    if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
+                        RecRef.Open(Rec."Source Table");
+                        Rec."Storage Directory" := LowerCase(RecRef.Caption());
+                    end;
+            end;
         }
         field(5; "Attachment Type Description"; Text[50])
         {
@@ -70,6 +82,27 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Timeout';
             MinValue = 0;
+        }
+        field(14; "Shared Key"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shared Key';
+            ExtendedDatatype = Masked;
+        }
+        field(15; "Storage Account"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Account';
+        }
+        field(16; "Storage Container"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Container';
+        }
+        field(17; "Storage Directory"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Directory';
         }
     }
 

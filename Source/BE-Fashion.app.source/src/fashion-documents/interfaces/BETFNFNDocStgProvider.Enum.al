@@ -26,4 +26,13 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
         Caption = 'URL';
         Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc URL Storage";
     }
+
+    /// <summary>
+    /// Store files in Azure Blob Storage.
+    /// </summary>
+    value(2; "Azure Blob Storage")
+    {
+        Caption = 'Azure Blob Storage';
+        Implementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Az Blob Storage";
+    }
 }
