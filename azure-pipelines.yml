@@ -134,6 +134,13 @@ steps:
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
   - task: PowerShell@2
+    displayName: 'Publish dependency-test'
+    inputs:
+      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
+      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test.json" -SkipUninstall'
+      errorActionPreference: 'continue'
+      ignoreLASTEXITCODE: true
+  - task: PowerShell@2
     displayName: 'Publish dependency-build'
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
