@@ -102,6 +102,12 @@ page 5079440 "BET FN EDI Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Cancel Reason for not available quantity.';
                 }
+                field("Days Tolerance Delivery"; Rec."Days Tolerance Delivery")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Tolerance Days for Delivery.';
+                    Visible = false;
+                }
             }
             group("Directory Paths")
             {
@@ -111,58 +117,72 @@ page 5079440 "BET FN EDI Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Storage Provider.';
                 }
-                group(Produktiv)
+                group("ABS Live System")
                 {
-                    Caption = 'Live System';
-                    field("EDI Import Path"; Rec."EDI Import Path")
+                    Caption = 'Azure Blob Storage Live System';
+                    field("ABS Shared Key Import"; Rec."ABS Shared Key Import")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the import path for EDI-documents.';
+                        Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                     }
-                    field("EDI Import Archive Path"; Rec."EDI Import Archive Path")
+                    field("ABS StgAcc. Import"; Rec."ABS StgAcc. Import")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the path where imported EDI-documents will be archived.';
+                        Tooltip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
                     }
-                    field("EDI Export Path"; Rec."EDI Export Path")
+                    field("ABS StgCnt. Import"; Rec."ABS StgCnt. Import")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the export path for EDI-documents.';
+                        Tooltip = 'Specifies the azure blob storage container on which EDI-files to be processed are made available.';
                     }
-                    field("EDI Export Archive Path"; Rec."EDI Export Archive Path")
+                    field("ABS StgCnt. Import Archive"; Rec."ABS StgCnt. Import Archive")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the path where exported EDI-documents will be archived.';
+                        Tooltip = 'Specifies the azure blob storage container where processed EDI-files will be archived.';
                     }
-                    field("Days Tolerance Delivery"; Rec."Days Tolerance Delivery")
+                    field("ABS StgCnt. Export"; Rec."ABS StgCnt. Export")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Tolerance Days for Delivery.';
-                        Visible = false;
+                        Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be provided.';
+                    }
+                    field("ABS StgCnt. Export Archive"; Rec."ABS StgCnt. Export Archive")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be archived.';
                     }
                 }
-                group(Test)
+                group("Test System")
                 {
-                    Caption = 'Test System';
-                    field("EDI Test Import Path"; Rec."EDI Test Import Path")
+                    Caption = 'Azure Blob Storage Test System';
+                    field("ABS Shared Key Import Test"; Rec."ABS Shared Key Import Test")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the import path for EDI-documents.';
+                        Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                     }
-                    field("EDI Test Import Archive Path"; Rec."EDI Test Import Archive Path")
+                    field("ABS StgAcc. Import Test"; Rec."ABS StgAcc. Import Test")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the path where imported EDI-documents will be archived.';
+                        Tooltip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
                     }
-                    field("EDI Test Export Path"; Rec."EDI Test Export Path")
+                    field("ABS StgCnt. Import Test"; Rec."ABS StgCnt. Import Test")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the path where exported EDI-documents will be archived.';
+                        Tooltip = 'Specifies the azure blob storage container on which EDI-files to be processed are made available.';
                     }
-                    field("EDI Test Export Archive Path"; Rec."EDI Test Export Archive Path")
+                    field("ABS StgCnt. Imp. Archive Test"; Rec."ABS StgCnt. Imp. Archive Test")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Tolerance Days for Delivery.';
+                        Tooltip = 'Specifies the azure blob storage container where processed EDI-files will be archived.';
+                    }
+                    field("ABS StgCnt. Export Test"; Rec."ABS StgCnt. Export Test")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be provided.';
+                    }
+                    field("ABS StgCnt. Export Archive Test"; Rec."ABS StgCnt. Export Archive")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be archived.';
                     }
                 }
             }
@@ -733,19 +753,19 @@ page 5079440 "BET FN EDI Setup"
                     // ...BEDAV FL 09.02.17
                 end;
             }
-            action(CheckFilePaths)
+            action(CheckConnection)
             {
                 ApplicationArea = All;
-                Caption = 'Check file paths';
-                ToolTip = 'Check file paths.';
+                Caption = 'Check Storage Connection';
+                ToolTip = 'Check Storage Connection.';
                 Image = AboutNav;
 
                 trigger OnAction()
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-                    FilePathsValidMsg: Label 'EDI file paths are valid.';
+                    FilePathsValidMsg: Label 'Successful.';
                 begin
-                    if BETFNEDIMgt.CheckFilePaths() then
+                    if BETFNEDIMgt.CheckStorageConnection() then
                         Message(FilePathsValidMsg);
                 end;
             }

@@ -95,50 +95,72 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'IN INVRPT-Nos.';
             TableRelation = "No. Series";
         }
-        field(70; "EDI Import Path"; Text[250])
+        #region ABS productive
+        field(40; "ABS Shared Key Import"; Text[100])
         {
             DataClassification = CustomerContent;
-            Caption = 'EDI Import Path';
-            Description = 'BTE';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Import Path");
-            end;
+            Caption = 'ABS Shared Key Import';
+            ExtendedDatatype = Masked;
         }
-        field(71; "EDI Import Archive Path"; Text[250])
+        field(41; "ABS StgAcc. Import"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'EDI Import Archive Path';
-            Description = 'BTE';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Import Archive Path");
-            end;
+            Caption = 'ABS Account Import';
         }
-        field(72; "EDI Export Path"; Text[250])
+        field(42; "ABS StgCnt. Import"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'EDI Export Path';
-            Description = 'BTE';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Export Path");
-            end;
+            Caption = 'ABS Storage Container Import';
         }
-        field(73; "EDI Export Archive Path"; Text[250])
+        field(43; "ABS StgCnt. Import Archive"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'EDI Export Archive Path';
-            Description = 'BTE';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Export Archive Path");
-            end;
+            Caption = 'ABS Storage Container Import Archive';
         }
+        field(44; "ABS StgCnt. Export"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Export';
+        }
+        field(45; "ABS StgCnt. Export Archive"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Export Archive';
+        }
+        #endregion
+        #region ABS test
+        field(46; "ABS Shared Key Import Test"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Shared Key Import Test';
+            ExtendedDatatype = Masked;
+        }
+        field(47; "ABS StgAcc. Import Test"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Account Import Test';
+        }
+        field(48; "ABS StgCnt. Import Test"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Import Test';
+        }
+        field(49; "ABS StgCnt. Imp. Archive Test"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Import Archive Test';
+        }
+        field(50; "ABS StgCnt. Export Test"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Export Test';
+        }
+        field(51; "ABS StgCnt. Exp. Archive Test"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Storage Container Export Archive Test';
+        }
+        #endregion
         field(74; "Days Tolerance Delivery"; Integer)
         {
             DataClassification = CustomerContent;
@@ -494,50 +516,6 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'Process IN REMADV';
             Description = 'BEDAV CZ 10.02.16';
-        }
-        field(163; "EDI Test Import Path"; Text[250])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Test Import Path';
-            Description = 'BEDAV CZ 10.02.16';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Test Import Path");
-            end;
-        }
-        field(164; "EDI Test Import Archive Path"; Text[250])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Test Import Archive Path';
-            Description = 'BEDAV CZ 10.02.16';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Test Import Archive Path");
-            end;
-        }
-        field(165; "EDI Test Export Path"; Text[250])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Test Export Path';
-            Description = 'BEDAV CZ 10.02.16';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Test Export Path");
-            end;
-        }
-        field(166; "EDI Test Export Archive Path"; Text[250])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'EDI Test Export Archive Path';
-            Description = 'BEDAV CZ 10.02.16';
-
-            trigger OnValidate()
-            begin
-                // #todo entfaellt vmtl CheckPath("EDI Test Export Archive Path");
-            end;
         }
         field(167; "Use UTF-8 Files"; Boolean)
         {

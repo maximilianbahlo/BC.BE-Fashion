@@ -186,12 +186,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         end;
     end;
 
-    procedure CheckFilePaths(): Boolean
+    procedure CheckStorageConnection(): Boolean
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
         GetHandler(BETFNEDIStorage);
-        exit(BETFNEDIStorage.CheckFilePaths());
+        exit(BETFNEDIStorage.CheckStorageConnection());
     end;
 
     procedure CheckProcess(var ErrorText_P: Text; TableID_P: Integer): Boolean
@@ -910,35 +910,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         UnitOfMeasure_LT.Get(UnitOfMeasureCode_P);
         UnitOfMeasure_LT.TestField("BET FN EDI Unit Of Meas Code");
         exit(UnitOfMeasure_LT."BET FN EDI Unit Of Meas Code");
-    end;
-
-    procedure GetFileName(MessageName_P: Text[6]; ILNReceiver_P: Code[13]; DocumentNo_P: Code[20]): Text[250]
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        GLN_LT: Record "BET FN GLN";
-        ExportPath_L: Text;
-    begin
-        // #todo
-        EDISetup_LT.Get();
-
-        ExportPath_L := EDISetup_LT."EDI Export Path";
-
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Test Database" then begin
-            EDISetup_LT.TestField("EDI Test Export Path");
-            ExportPath_L := EDISetup_LT."EDI Test Export Path";
-        end else begin
-            EDISetup_LT.TestField("EDI Export Path");
-            if ILNReceiver_P <> '' then begin
-                if GLN_LT.Get(ILNReceiver_P) then
-                    if GLN_LT."Alternative Export Path" <> '' then
-                        ExportPath_L := GLN_LT."Alternative Export Path";
-            end;
-        end;
-
-        exit(ExportPath_L + MessageName_P + DocumentNo_P + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') +
-          PadStringfromLeft(DelChr(Format(Time()), '=', '.,:/ '), '0', 6));
     end;
 
     /// <summary>

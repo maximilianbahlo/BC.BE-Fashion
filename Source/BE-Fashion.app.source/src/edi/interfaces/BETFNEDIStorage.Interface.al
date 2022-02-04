@@ -58,10 +58,10 @@ interface "BET FN EDI Storage"
     procedure GetFileName(FullFileName: Text[2048]): Text[255]
 
     /// <summary>
-    /// Checks if EDI import/export file paths are set up correctly.
+    /// Checks if connection to the file storage is succesfull.
     /// </summary>
-    /// <returns>true when every file path is valid.</returns>
-    procedure CheckFilePaths(): Boolean
+    /// <returns>true when connection works.</returns>
+    procedure CheckStorageConnection(): Boolean
 
     /// <summary>
     /// Downloads the specified import file.

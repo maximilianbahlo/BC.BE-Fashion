@@ -70,7 +70,7 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
     #endregion wrapper
 
     #region functional 
-    procedure CheckFilePaths(): Boolean
+    procedure CheckStorageConnection(): Boolean
     begin
         ShowMessage();
         exit(false);
