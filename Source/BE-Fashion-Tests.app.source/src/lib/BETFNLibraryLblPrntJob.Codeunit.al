@@ -29,10 +29,7 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
     begin
         // beterna THK 23.04.20
         CreateLabelType(BETFNLabelType);
-        Printer := GetFirstPrinter();
-
-        if Printer = '' then
-            Printer := CopyStr(LibraryRandom.RandText(MaxStrLen(Printer)), 1, MaxStrLen(Printer));
+        Printer := CopyStr(LibraryRandom.RandText(MaxStrLen(Printer)), 1, MaxStrLen(Printer));
 
         BETFNLabelPrintJobHeader.Init();
         BETFNLabelPrintJobHeader."No." := '';
@@ -96,21 +93,6 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
         BETFNLabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNLabelType.Description)), 1, 30);
         BETFNLabelType.Process := BETFNLabelType.Process::"Self printing";
         BETFNLabelType.Insert();
-    end;
-
-    /// <summary>
-    /// Find First Printer on the System
-    /// </summary>
-    /// <returns></returns>
-    procedure GetFirstPrinter(): Text[250]
-    var
-        Printer: Record Printer;
-    begin
-        Printer.Reset();
-        if Printer.FindFirst() then
-            exit(Printer.ID)
-        else
-            exit('');
     end;
 }
 
