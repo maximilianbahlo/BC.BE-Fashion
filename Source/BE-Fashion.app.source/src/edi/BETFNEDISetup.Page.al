@@ -167,7 +167,7 @@ page 5079440 "BET FN EDI Setup"
                     field("ABS StgCnt. Import Test"; Rec."ABS StgCnt. Import Test")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the azure blob storage container on which EDI-files to be processed are made available.';
+                        Tooltip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
                     }
                     field("ABS StgCnt. Imp. Archive Test"; Rec."ABS StgCnt. Imp. Archive Test")
                     {
@@ -179,7 +179,7 @@ page 5079440 "BET FN EDI Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be provided.';
                     }
-                    field("ABS StgCnt. Export Archive Test"; Rec."ABS StgCnt. Export Archive")
+                    field("ABS StgCnt. Exp. Archive Test"; Rec."ABS StgCnt. Exp. Archive Test")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be archived.';

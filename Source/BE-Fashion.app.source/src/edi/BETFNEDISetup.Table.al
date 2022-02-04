@@ -105,7 +105,7 @@ table 5079440 "BET FN EDI Setup"
         field(41; "ABS StgAcc. Import"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'ABS Account Import';
+            Caption = 'ABS Storage Account Import';
         }
         field(42; "ABS StgCnt. Import"; Text[50])
         {
@@ -138,7 +138,7 @@ table 5079440 "BET FN EDI Setup"
         field(47; "ABS StgAcc. Import Test"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'ABS Account Import Test';
+            Caption = 'ABS Storage Account Import Test';
         }
         field(48; "ABS StgCnt. Import Test"; Text[50])
         {
