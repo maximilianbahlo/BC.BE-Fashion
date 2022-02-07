@@ -675,7 +675,7 @@ page 5079457 "BET FN Availability Editing"
                     Image = ChangeToLines;
                     Promoted = true;
                     PromotedCategory = Process;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin

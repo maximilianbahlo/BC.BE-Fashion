@@ -895,7 +895,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
                     Visible = FnBtnVisible;
 
                     trigger OnAction()

@@ -14,7 +14,7 @@ pageextension 5407692 "BET FN Blank SalesOrd Subp Ext" extends "Blanket Sales Or
                 Caption = 'Matri&x Input';
                 Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

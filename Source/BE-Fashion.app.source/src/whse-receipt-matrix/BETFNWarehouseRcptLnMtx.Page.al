@@ -257,7 +257,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin

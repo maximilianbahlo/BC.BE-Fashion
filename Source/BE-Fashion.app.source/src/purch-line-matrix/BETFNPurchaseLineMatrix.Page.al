@@ -918,7 +918,7 @@ page 5079330 "BET FN Purchase Line Matrix"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     var

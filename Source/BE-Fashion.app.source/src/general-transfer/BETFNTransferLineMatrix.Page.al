@@ -812,7 +812,7 @@ page 5079368 "BET FN Transfer Line Matrix"
                     Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin

@@ -60,7 +60,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
                 Caption = 'Matri&x Input';
                 Tooltip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

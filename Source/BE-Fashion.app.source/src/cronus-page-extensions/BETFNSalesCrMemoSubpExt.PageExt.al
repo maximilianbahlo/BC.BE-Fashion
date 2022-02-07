@@ -55,7 +55,7 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
                 Caption = 'Matri&x Input';
                 Tooltip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

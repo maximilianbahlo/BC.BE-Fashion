@@ -216,7 +216,7 @@ page 5079253 "BET FN Price Mgt Subpage"
                 Caption = 'Price Management Matrix';
                 Tooltip = 'Price Management Matrix';
                 Image = ShowMatrix;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

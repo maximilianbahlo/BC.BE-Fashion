@@ -790,7 +790,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin

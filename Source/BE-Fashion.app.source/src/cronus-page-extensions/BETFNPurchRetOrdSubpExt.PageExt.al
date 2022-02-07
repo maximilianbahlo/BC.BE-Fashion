@@ -44,7 +44,7 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

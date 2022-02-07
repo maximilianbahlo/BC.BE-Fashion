@@ -128,7 +128,7 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
                     Caption = 'Enter Matrix';
                     Tooltip = 'Enter Matrix';
                     Image = CalculateLines;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     var

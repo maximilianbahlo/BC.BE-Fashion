@@ -14,7 +14,7 @@ pageextension 5407691 "BET FN Blank PurchOrd Subp Ext" extends "Blanket Purchase
                 Caption = 'Matri&x Input';
                 Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

@@ -1002,7 +1002,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    ShortCutKey = 'Alt+F7';
+                    ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin

@@ -389,7 +389,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Caption = 'Matrix';
                 Tooltip = 'Matrix';
                 Image = ShowMatrix;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
 
 
                 trigger OnAction()
@@ -532,7 +532,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Tooltip = 'Open the purchase line matrix.';
                 Ellipsis = true;
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+F7';
+                ShortCutKey = 'Alt+M';
                 Promoted = true;
                 PromotedIsBig = true;
 
