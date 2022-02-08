@@ -947,24 +947,6 @@ page 5079200 "BET FN Fashion Setup"
                     RunObject = Page "BET FN Reorganize Stats Tabs";
                 }
             }
-            group("Upgrade")
-            {
-                Caption = 'Upgrade';
-                action("Move Brand Pictures")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Move Brand Pictures';
-                    Tooltip = 'Move Brand Pictures';
-                    Image = Process;
-
-                    trigger OnAction()
-                    var
-                        BETFNUpgradeMgt: Codeunit "BET FN Upgrade Mgt";
-                    begin
-                        BETFNUpgradeMgt.MoveBrandPictures();
-                    end;
-                }
-            }
         }
         area(navigation)
         {
