@@ -1161,6 +1161,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             if not IsHandled then begin
                 SalesHeader_PT."BET FN Agent No" := SourceSalesHeader_LT."BET FN Agent No";
             end;
+            OnCreateSalesHeaderfromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT);
             SalesHeader_PT.Modify();
             NextLineNo_G := 10000;
 
@@ -1589,6 +1590,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetConditionsfromSourceBlockOrderLine(var SalesLine: Record "Sales Line"; var BlockOrderLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesHeaderfromSourceSalesHeader(var SalesHeader: Record "Sales Header"; var SourceSalesHeader: Record "Sales Header")
     begin
     end;
 }
