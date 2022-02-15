@@ -43,9 +43,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         ErrorResponse: Text[250];
         WriteStatus: Boolean;
         RecRef_LTR: RecordRef;
-        FileDate_L: Date;
-        FileTime_L: Time;
         FileName_L: Text;
+        FullFileName: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
@@ -69,7 +68,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTORDRSPHeader_GTT);
                     LastFieldNo_L := TempOUTORDRSPHeader_GTT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
                         ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin   // beterna DAN 05.09.17
@@ -97,11 +96,17 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                         DialogMgt_LC.CloseDialog();
                 end;
 
+                FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeader_GTT."Message Name", TempOUTORDRSPHeader_GTT."No.");
+                BETFNEDIStorage := EDISetup_LT."Storage Provider";
+                WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDRSPHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
+                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP", StartTime);
+
+                OUTORDRSPHeader_LT.LockTable();
                 OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeader_GTT."No.");
                 OUTORDRSPHeader_LT."File created" := true;
-                OUTORDRSPHeader_LT."File Creation Date" := FileDate_L;
-                OUTORDRSPHeader_LT."File Creation Time" := FileTime_L;
-                OUTORDRSPHeader_LT."File Name" := FileName_L;
+                OUTORDRSPHeader_LT."File Creation Date" := Today();
+                OUTORDRSPHeader_LT."File Creation Time" := System.Time();
+                OUTORDRSPHeader_LT."File Name" := FullFileName;
                 OUTORDRSPHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                 OUTORDRSPHeader_LT.Modify();
 
@@ -113,11 +118,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
             until TempOUTORDRSPHeader_GTT.Next() = 0;
-
-        FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeader_GTT."Message Name", TempOUTORDRSPHeader_GTT."No.");
-        BETFNEDIStorage := EDISetup_LT."Storage Provider";
-        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDRSPHeader_GTT."ID Receiver", ErrorResponse);
-        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP", StartTime);
     end;
 
     procedure AddORDRSPToGlobalTempRec(OUTORDRSPHeader_PT: Record "BET FN OUT ORDRSP Header")

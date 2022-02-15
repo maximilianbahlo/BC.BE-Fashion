@@ -51,7 +51,7 @@ table 5079450 "BET FN IN PRICAT Header"
             DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

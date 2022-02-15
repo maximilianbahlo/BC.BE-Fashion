@@ -487,6 +487,9 @@ page 5079421 "BET FN OUT INVOIC"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

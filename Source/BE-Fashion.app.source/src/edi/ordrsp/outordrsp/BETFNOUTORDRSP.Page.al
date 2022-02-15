@@ -160,6 +160,9 @@ page 5079486 "BET FN OUT ORDRSP"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

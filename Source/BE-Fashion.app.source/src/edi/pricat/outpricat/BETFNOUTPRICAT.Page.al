@@ -162,6 +162,9 @@ page 5079453 "BET FN OUT PRICAT"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

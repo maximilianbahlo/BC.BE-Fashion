@@ -13,7 +13,7 @@ table 5079442 "BET FN EDI File Browser"
             DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
-        field(2; "File Name"; Text[200])
+        field(2; "File Name"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';
@@ -48,6 +48,11 @@ table 5079442 "BET FN EDI File Browser"
             DataClassification = CustomerContent;
             Caption = 'For Current Company';
         }
+        field(9; "Full File Name"; Text[2048])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Full File Name';
+        }
     }
 
     keys
@@ -56,7 +61,7 @@ table 5079442 "BET FN EDI File Browser"
         {
             Clustered = true;
         }
-        key(Key2; "File Name")
+        key(Key2; "Full File Name")
         {
         }
         key(Key3; "Message Name")

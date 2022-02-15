@@ -66,7 +66,7 @@ table 5079465 "BET FN IN INVRPT Header"
             DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

@@ -242,6 +242,9 @@ page 5079475 "BET FN OUT INVRPT"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

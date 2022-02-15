@@ -40,9 +40,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecRef_LTR: RecordRef;
-        FileDate_L: Date;
-        FileTime_L: Time;
         FileName_L: Text;
+        FullFileName: Text;
         Line_L: Text;
         ConstSeparator_L: Text;
         LastFieldNo_L: Integer;
@@ -71,7 +70,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
                         ExportFileList.Add(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
@@ -119,11 +118,17 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     ExportFileList.Add(Line_L);
 
+                FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."No.");
+                BETFNEDIStorage := EDISetup_LT."Storage Provider";
+                WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
+                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC", StartTime);
+
+                OUTINVOICHeader_LT.LockTable();
                 OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                 OUTINVOICHeader_LT."File created" := true;
-                OUTINVOICHeader_LT."File Creation Date" := FileDate_L;
-                OUTINVOICHeader_LT."File Creation Time" := FileTime_L;
-                OUTINVOICHeader_LT."File Name" := FileName_L;
+                OUTINVOICHeader_LT."File Creation Date" := Today;
+                OUTINVOICHeader_LT."File Creation Time" := System.Time();
+                OUTINVOICHeader_LT."File Name" := FullFileName;
                 OUTINVOICHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                 OUTINVOICHeader_LT.Modify();
 
@@ -135,11 +140,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
             until TempOUTINVOICHeader_GTT.Next() = 0;
-
-        FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."No.");
-        BETFNEDIStorage := EDISetup_LT."Storage Provider";
-        WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse);
-        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FileName_L, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC", StartTime);
     end;
 
     procedure AddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header")

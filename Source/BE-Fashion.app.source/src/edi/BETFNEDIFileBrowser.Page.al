@@ -27,6 +27,11 @@ page 5079441 "BET FN EDI File Browser"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the File Name.';
                 }
+                field("Full File Name"; Rec."Full File Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Full File Name.';
+                }
                 field("Record Key"; Rec."Record Key")
                 {
                     ApplicationArea = All;
@@ -98,6 +103,7 @@ page 5079441 "BET FN EDI File Browser"
                     begin
                         Rec.Reset();
                         BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Import files")
@@ -117,6 +123,23 @@ page 5079441 "BET FN EDI File Browser"
                         BETFNEDIFileBrowserMgt.InitFileImportFromBrowser(Rec);
                         BETFNEDIFileBrowserMgt.UpdateFileBrowser(Rec);
                         Rec.Reset();
+                    end;
+                }
+                action("Archive file")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archive file';
+                    Tooltip = 'Archive file';
+                    Image = Archive;
+
+                    trigger OnAction()
+                    var
+                        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+                        BETFNEDIStorage: Interface "BET FN EDI Storage";
+                    begin
+                        BETFNEDIMgt.GetHandler(BETFNEDIStorage);
+                        BETFNEDIStorage.ArchiveFile(Rec."Full File Name");
+                        CurrPage.Update(false);
                     end;
                 }
             }

@@ -241,6 +241,9 @@ page 5232661 "BET FN OUT RECADV"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

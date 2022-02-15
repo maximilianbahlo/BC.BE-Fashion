@@ -26,10 +26,10 @@ page 5407752 "BET FN GLN List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of GLN Participants.';
                 }
-                field("Alternative Export Path"; Rec."Alternative Export Path")
+                field("Alt. Export Az Strg. Container"; Rec."Alt. Export Az Strg. Container")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Alternative Export Path.';
+                    Tooltip = 'Specifies if an alternative azure blob storage container should be used for this GLN.';
                     Visible = false;
                 }
             }

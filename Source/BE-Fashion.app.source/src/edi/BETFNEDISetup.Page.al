@@ -13,7 +13,7 @@ page 5079440 "BET FN EDI Setup"
     // beterna BL 16.03.2017 - Register "Löschen Archivierter Daten" IN ORDERS ergänzts
 
     ApplicationArea = All;
-    Caption = 'EDI Setup';
+    Caption = 'BE-Fashion EDI Setup';
     PageType = Card;
     SourceTable = "BET FN EDI Setup";
     UsageCategory = Administration;
@@ -82,11 +82,6 @@ page 5079440 "BET FN EDI Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies which price list is used when a sales price is created from an IN PRICAT-document.';
                 }
-                field("Use UTF-8 Files"; Rec."Use UTF-8 Files")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if UTF-8 Files are used.';
-                }
                 field("Def. Return Reason Code"; Rec."Def. Return Reason Code")
                 {
                     ApplicationArea = All;
@@ -120,12 +115,12 @@ page 5079440 "BET FN EDI Setup"
                 group("ABS Live System")
                 {
                     Caption = 'Azure Blob Storage Live System';
-                    field("ABS Shared Key Import"; Rec."ABS Shared Key Import")
+                    field("ABS Shared Key"; Rec."ABS Shared Key")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                     }
-                    field("ABS StgAcc. Import"; Rec."ABS StgAcc. Import")
+                    field("ABS StgAcc."; Rec."ABS StgAcc.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
@@ -154,12 +149,12 @@ page 5079440 "BET FN EDI Setup"
                 group("Test System")
                 {
                     Caption = 'Azure Blob Storage Test System';
-                    field("ABS Shared Key Import Test"; Rec."ABS Shared Key Import Test")
+                    field("ABS Shared Key Test"; Rec."ABS Shared Key Test")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
                     }
-                    field("ABS StgAcc. Import Test"; Rec."ABS StgAcc. Import Test")
+                    field("ABS StgAcc. Test"; Rec."ABS StgAcc. Test")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
@@ -183,6 +178,30 @@ page 5079440 "BET FN EDI Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be archived.';
+                    }
+                }
+                group("ABS Encoding")
+                {
+                    Caption = 'File Encoding';
+                    field("Import File Encoding"; Rec."Import File Encoding")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the encoding of the import file';
+                    }
+                    field("Export File Encoding"; Rec."Export File Encoding")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the encoding of the export file.';
+                    }
+                    field("Export File Line Break"; Rec."Export File Line Break")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies which line break type (windows-style/unix-style) is used in the export file.';
+                    }
+                    field("Export File Add BOM"; Rec."Export File Add BOM")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if a byte order mark is added to the export file. This requires utf8-encoding';
                     }
                 }
             }
@@ -502,9 +521,9 @@ page 5079440 "BET FN EDI Setup"
                     Tooltip = 'Specifies if incoming ORDER-Documents will be processed.';
                 }
             }
-            group("Delete Archiv Data")
+            group("Delete Archive Data")
             {
-                Caption = 'Delete Archiv Data';
+                Caption = 'Delete Archive Data';
                 group("EDI Error Codes")
                 {
                     Caption = 'EDI Error Codes';

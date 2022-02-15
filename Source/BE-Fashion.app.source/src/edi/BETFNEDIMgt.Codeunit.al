@@ -32,23 +32,24 @@ codeunit 5079459 "BET FN EDI Mgt"
         SkipError_G: Boolean;
         SkipGetStamp_G: Boolean;
 
-    procedure AddBOM(var Line_P: Text)
+    /// <summary>
+    /// Add a BOM at the beginning of utf8 files.
+    /// </summary>
+    /// <param name="Line"></param>
+    procedure AddBOM(var Line: Text)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        CharBuffer_L: Char;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        CharBuffer: Char;
     begin
-        // BEDAV CZ 10.02.16
-        //BOM am Begin von UTF-8 Files hinzufuegen
-
-        EDISetup_LT.Get();
-        if not EDISetup_LT."Use UTF-8 Files" then
+        BETFNEDISetup.Get();
+        if BETFNEDISetup."Export File Encoding" <> BETFNEDISetup."Export File Encoding"::"UTF-8" then
             exit;
 
-        if Line_P[1] = 65279 then
+        if Line[1] = 65279 then
             exit;
 
-        CharBuffer_L := 65279;
-        Line_P := Format(CharBuffer_L) + Line_P;
+        CharBuffer := 65279;
+        Line := Format(CharBuffer) + Line;
     end;
 
     procedure Ansi2Ascii(_String: Text[250]): Text[250]
@@ -536,7 +537,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT.Modify();
     end;
 
-    procedure CreateEventJournalEntry2(var EDIEventJournal: Record "BET FN EDI Event Journal"; FileName: Text[250]; Error: Boolean; ErrorText: Text; DocumentType: Integer; StartTime: Time)
+    procedure CreateEventJournalEntry2(var EDIEventJournal: Record "BET FN EDI Event Journal"; FullFileName: Text[2048]; Error: Boolean; ErrorText: Text; DocumentType: Integer; StartTime: Time)
     begin
         EDIEventJournal.Init();
         EDIEventJournal."Event No." := '';
@@ -546,8 +547,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal."Start Time" := StartTime;
 
         // BEDAV USC 03.07.15 aus Huber
-        if FileName <> '' then
-            EDIEventJournal."File Name" := FileName;
+        if FullFileName <> '' then
+            EDIEventJournal."File Name" := FullFileName;
 
         EDIEventJournal."Has Error" := Error;
         EDIEventJournal."Error Text" := CopyStr(ErrorText, 1, MaxStrLen(EDIEventJournal."Error Text"));
@@ -788,7 +789,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(PurchaseRetShptLineFound_RP);
     end;
 
-    procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[250]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Integer)
+    procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[2048]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Integer)
     begin
         // BEDAV USC 03.07.15 aus Huber
         if FileName_P <> '' then
@@ -920,7 +921,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// <returns>The name of the file.</returns>
     procedure GetFileName(MessageName: Text[6]; DocumentNo: Code[20]): Text[250]
     begin
-        // # todo prüfen ob schöner möglich
         exit(MessageName + DocumentNo + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>') + DelChr(Format(Time()), '=', '.,:/ ') + '.csv');
     end;
 
@@ -1262,7 +1262,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// <returns>current timestamp</returns>
     procedure GetTimeStamp(): Text
     begin
-        // #todo create better timestamp -> Codeunit Type Helper
         exit(Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>') + Format(Time(), 0, '<Hours24><Minutes,2><Seconds,2>') + '_');
     end;
 

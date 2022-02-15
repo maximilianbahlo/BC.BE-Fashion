@@ -82,7 +82,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
             DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

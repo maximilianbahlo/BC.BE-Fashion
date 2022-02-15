@@ -32,12 +32,9 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         exit(false);
     end;
 
-    procedure ReadDirectory(Path: Text[2048]): Record "Name/Value Buffer";
-    var
-        NameValueBuffer: Record "Name/Value Buffer";
+    procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary);
     begin
         ShowMessage();
-        exit(NameValueBuffer);
     end;
 
     procedure ReadFile(FullFileName: Text[2048]): List of [Text];
@@ -48,7 +45,7 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         exit(List);
     end;
 
-    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
+    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean;
     begin
         ShowMessage();
         exit(false);
@@ -60,11 +57,8 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         exit('');
     end;
 
-    procedure ReadImportDirectory(): Record "Name/Value Buffer"
-    var
-        NameValueBuffer: Record "Name/Value Buffer";
+    procedure ReadImportDirectory(var NameValueBuffer: Record "Name/Value Buffer" temporary)
     begin
-        exit(NameValueBuffer);
     end;
 
     #endregion wrapper

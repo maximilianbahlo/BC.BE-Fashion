@@ -25,10 +25,10 @@ table 5407701 "BET FN GLN"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(325; "Alternative Export Path"; Text[250])
+        field(325; "Alt. Export Az Strg. Container"; Text[250])
         {
             DataClassification = CustomerContent;
-            Caption = 'Alternative Export Path';
+            Caption = 'Alternative Export Az Storage Container';
         }
     }
 

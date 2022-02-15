@@ -30,8 +30,8 @@ interface "BET FN EDI Storage"
     /// Lists the contents of a directory.
     /// </summary>
     /// <param name="Path">The path to the directory.</param>
-    /// <returns>The contents of the directory.</returns>
-    procedure ReadDirectory(Path: Text[2048]): Record "Name/Value Buffer";
+    /// <param name="NameValueBuffer">all files in the directory</param>
+    procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary)
 
     /// <summary>
     /// Reads a file from a specified path.
@@ -47,8 +47,9 @@ interface "BET FN EDI Storage"
     /// <param name="FileName">The path to the file.</param>
     /// <param name="IDReceiver">The ID of the EDI receiver.</param>
     /// <param name="ErrorResponse">The error codes.</param>
+    /// <param name="FullFileName">The full file name.</param>
     /// <returns>true if file write was successful, false otherwise.</returns>
-    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]): Boolean;
+    procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean;
 
     /// <summary>
     /// Returns the extracted file name of a full file name (full path)
@@ -91,7 +92,7 @@ interface "BET FN EDI Storage"
     /// <summary>
     /// Reads the import directory.
     /// </summary>
-    /// <returns>all files in the directory</returns>
-    procedure ReadImportDirectory(): Record "Name/Value Buffer"
+    /// <param name="NameValueBuffer">all files in the directory</param>
+    procedure ReadImportDirectory(var NameValueBuffer: Record "Name/Value Buffer" temporary)
 
 }

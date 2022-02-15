@@ -96,13 +96,13 @@ table 5079440 "BET FN EDI Setup"
             TableRelation = "No. Series";
         }
         #region ABS productive
-        field(40; "ABS Shared Key Import"; Text[100])
+        field(40; "ABS Shared Key"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import';
             ExtendedDatatype = Masked;
         }
-        field(41; "ABS StgAcc. Import"; Text[50])
+        field(41; "ABS StgAcc."; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Account Import';
@@ -129,13 +129,13 @@ table 5079440 "BET FN EDI Setup"
         }
         #endregion
         #region ABS test
-        field(46; "ABS Shared Key Import Test"; Text[100])
+        field(46; "ABS Shared Key Test"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import Test';
             ExtendedDatatype = Masked;
         }
-        field(47; "ABS StgAcc. Import Test"; Text[50])
+        field(47; "ABS StgAcc. Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Account Import Test';
@@ -517,12 +517,6 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Process IN REMADV';
             Description = 'BEDAV CZ 10.02.16';
         }
-        field(167; "Use UTF-8 Files"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Add/Remove BOM Mandatory';
-            Description = 'BEDAV CZ 11.02.16';
-        }
         field(168; "Create Master Data"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -657,6 +651,42 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Sales Price List Type';
             DataClassification = CustomerContent;
         }
+        field(312; "Import File Encoding"; Option)
+        {
+            OptionCaption = 'MS-DOS,UTF-8,UTF-16,WINDOWS';
+            OptionMembers = "MS-DOS","UTF-8","UTF-16",WINDOWS;
+            Caption = 'Import File Encoding';
+            InitValue = "UTF-8";
+            DataClassification = ToBeClassified;
+        }
+        field(313; "Export File Encoding"; Option)
+        {
+            OptionCaption = 'MS-DOS,UTF-8,UTF-16,WINDOWS';
+            OptionMembers = "MS-DOS","UTF-8","UTF-16",WINDOWS;
+            Caption = 'Export File Encoding';
+            InitValue = "UTF-8";
+            DataClassification = CustomerContent;
+        }
+        field(314; "Export File Line Break"; Option)
+        {
+            Caption = 'Line Break in Export File';
+            OptionMembers = "Windows","Unix";
+            OptionCaption = 'Windows (CR LF),Unix/Linux/Android (LF)';
+            InitValue = "Windows";
+            DataClassification = CustomerContent;
+        }
+        field(315; "Export File Add BOM"; Boolean)
+        {
+            Caption = 'Add BOM to Export File';
+            InitValue = true;
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                if "Export File Add BOM" then
+                    Rec.TestField("Export File Encoding", Rec."Export File Encoding"::"UTF-8");
+            end;
+        }
     }
 
     keys
@@ -670,13 +700,6 @@ table 5079440 "BET FN EDI Setup"
     fieldgroups
     {
     }
-
-    // procedure // #todo entfaellt vmtl CheckPath(var Path_P: Text[250])
-    // begin
-    //     if Path_P <> '' then
-    //         if CopyStr(Path_P, StrLen(Path_P), 1) <> '\' then
-    //             Path_P := CopyStr(Path_P + '\', 1, 250);
-    // end;
 
     procedure CalcDateArchiv_EDIErrorCodes(): Date
     begin

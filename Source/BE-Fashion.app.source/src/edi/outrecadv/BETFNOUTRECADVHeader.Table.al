@@ -74,7 +74,7 @@ table 5232662 "BET FN OUT RECADV Header"
             DataClassification = CustomerContent;
             Caption = 'File Creation Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

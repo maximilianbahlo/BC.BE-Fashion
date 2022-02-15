@@ -56,7 +56,7 @@ table 5079462 "BET FN OUT SLSRPT Header"
             DataClassification = CustomerContent;
             Caption = 'File Creation Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

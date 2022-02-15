@@ -78,7 +78,7 @@ table 5079454 "BET FN OUT PRICAT Header"
             DataClassification = CustomerContent;
             Caption = 'File Creation Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

@@ -72,7 +72,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
             DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

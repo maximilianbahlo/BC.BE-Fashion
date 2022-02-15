@@ -12,7 +12,7 @@ table 5079487 "BET FN EDI Event Journal"
 
     fields
     {
-        field(1; "File Name"; Text[250])
+        field(1; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';

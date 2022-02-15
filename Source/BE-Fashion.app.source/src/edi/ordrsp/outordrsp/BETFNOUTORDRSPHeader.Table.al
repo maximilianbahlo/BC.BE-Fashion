@@ -56,7 +56,7 @@ table 5079473 "BET FN OUT ORDRSP Header"
             DataClassification = CustomerContent;
             Caption = 'File Creation Date';
         }
-        field(13; "File Name"; Text[250])
+        field(13; "File Name"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';
