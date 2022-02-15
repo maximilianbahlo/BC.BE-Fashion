@@ -1412,10 +1412,18 @@ page 5079313 "BET FN Sales Line Matrix 2"
             until TempInteger_LTT.Next() = 0;
     end;
 
+
     procedure IsWithoutAvailability(): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";
+        IsHandled: Boolean;
+        ShowAvailability_L: Boolean;
     begin
+        IsHandled := false;
+        OnShowAvailabilityInMatrix(ShowAvailability_L, IsHandled);
+        if IsHandled then
+            exit(ShowAvailability_L);
+
         exit(IsCompleteDocument_G or (not OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader_GT."BET FN Order Type Variable") or not
           OrderType_LT."Check Availability"));
     end;
@@ -1986,5 +1994,12 @@ page 5079313 "BET FN Sales Line Matrix 2"
         end else
             exit('');
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowAvailabilityInMatrix(var ShowAvailability_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+
 }
 
