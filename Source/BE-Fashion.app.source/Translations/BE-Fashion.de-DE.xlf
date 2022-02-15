@@ -15885,6 +15885,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI File Browser - Field For Current Company - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2623762323 - Field 1325133614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full File Name</source>
+          <target state="translated">Voller Dateiname</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI File Browser - Field Full File Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2623762323 - Field 1126504560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ID Receiver</source>
           <target state="translated">Empfänger ID</target>
@@ -16827,6 +16833,78 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 995071034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Shared Key Import</source>
+          <target state="translated">ABS Shared Key Import</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS Shared Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1439038044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Shared Key Import Test</source>
+          <target state="translated">ABS Shared Key Import Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS Shared Key Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 327477481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Account Import</source>
+          <target state="translated">ABS Storage Account Import</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgAcc. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 3857819251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Account Import Test</source>
+          <target state="translated">ABS Storage Account Import Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgAcc. Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2160226828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Export Archive Test</source>
+          <target state="translated">ABS Storage Container Export Archiv Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Exp. Archive Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2094884389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Export</source>
+          <target state="translated">ABS Storage Container Export</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Export - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 4217330707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Export Archive</source>
+          <target state="translated">ABS Storage Container Export Archiv</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Export Archive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1935918791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Export Test</source>
+          <target state="translated">ABS Storage Container Export Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Export Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2307936211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Import Archive Test</source>
+          <target state="translated">ABS Storage Container Import Archiv Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Imp. Archive Test - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2300924630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Import</source>
+          <target state="translated">ABS Storage Container Import</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Import - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 2287133300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Import Archive</source>
+          <target state="translated">ABS Storage Container Import Archiv</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Import Archive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1224846736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Storage Container Import Test</source>
+          <target state="translated">ABS Storage Container Import Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS StgCnt. Import Test - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2298774692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel Reason Not Avail. Qty.</source>
           <target state="translated">Stornogrund für nicht verfügbare Mengen</target>
@@ -16947,23 +17025,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Discount Charge Sign - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 1298727757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Export Archive Path</source>
-          <target state="translated">EDI Export Archivpfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Export Archive Path - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2988888992 - Field 686099740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI SLSRPT Export Nos.</source>
           <target state="translated">EDI Export Nummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Export Nos. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 1894169147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Export Path</source>
-          <target state="translated">EDI Exportpfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Export Path - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3423865285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI external address</source>
@@ -16971,47 +17037,41 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI external address - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 1587174502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Import Archive Path</source>
-          <target state="translated">EDI Import Archivpfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Import Archive Path - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 3900787972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Import Path</source>
-          <target state="translated">EDI Import Pfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Import Path - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 468935063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Test Export Archive Path</source>
-          <target state="translated">EDI Test Export Archivpfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Test Export Archive Path - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 3585801289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Test Export Path</source>
-          <target state="translated">EDI Test Export Pfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Test Export Path - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 2118959440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Test Import Archive Path</source>
-          <target state="translated">EDI Test Import Archivpfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Test Import Archive Path - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 3659469234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Test Import Path</source>
-          <target state="translated">EDI Test Import Pfad</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field EDI Test Import Path - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1887763340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Event Nos.</source>
           <target state="translated">Vorgangsnummernserie</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Event Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 4169041429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add BOM to Export File</source>
+          <target state="translated">BOM zu Exportdatei hinzufügen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Export File Add BOM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1916367875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export File Encoding</source>
+          <target state="translated">Export Dateikodierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Export File Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1916367875 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MS-DOS,UTF-8,UTF-16,WINDOWS</source>
+          <target state="translated">MS-DOS,UTF-8,UTF-16,WINDOWS</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Export File Encoding - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1219151197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line Break in Export File</source>
+          <target state="translated">Zeilenumbruch in Exportdateien</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Export File Line Break - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 1219151197 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Windows (CR LF),Unix/Linux/Android (LF)</source>
+          <target state="translated">Windows (CR LF),Unix/Linux/Android (LF)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Export File Line Break - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1856478615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Partner Exp. Nos.</source>
@@ -17030,6 +17090,18 @@
           <target state="translated">Fracht Artikel Zu-/Abschlag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Freight Item Charge - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 908082356 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import File Encoding</source>
+          <target state="translated">Import Dateikodierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Import File Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 908082356 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MS-DOS,UTF-8,UTF-16,WINDOWS</source>
+          <target state="translated">MS-DOS,UTF-8,UTF-16,WINDOWS</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Import File Encoding - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 9660905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN DESADV-Nos.</source>
@@ -17444,12 +17516,6 @@
           <target state="translated">OUT EDI Belege zusammenfassen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Summarize OUT Documents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2988888992 - Field 3017168088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Add/Remove BOM Mandatory</source>
-          <target state="translated">Füge hinzu/Entferne BOM in Dateien</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Use UTF-8 Files - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3200665099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Windows Version Import Client</source>
@@ -21837,11 +21903,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN GLN - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4126805386 - Field 3275279562 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Alternative Export Path</source>
-          <target state="translated">Alternativer Exportpfad</target>
+        <trans-unit id="Table 4126805386 - Field 3285499861 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Alternative Export Az Storage Container</source>
+          <target state="translated">Alternativer Export Az Storage Container</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN GLN - Field Alternative Export Path - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN GLN - Field Alt. Export Az Strg. Container - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4126805386 - Field 389645823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>GLN</source>
@@ -88647,6 +88713,48 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Document Search Mgt. - Method InsertSalesHeader - NamedType ArchivedOrderLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 3436982418" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import</source>
+          <target state="translated">Import</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CheckDefaultAzContainersAccessable - NamedType ImportCntLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 2508113952" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import Archive</source>
+          <target state="translated">Importarchiv</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CheckDefaultAzContainersAccessable - NamedType ImportArchiveCntLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 438965057" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export</source>
+          <target state="translated">Export</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CheckDefaultAzContainersAccessable - NamedType ExportCntLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 578564344 - NamedType 1687821319" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export Archive</source>
+          <target state="translated">Exportarchiv</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CheckDefaultAzContainersAccessable - NamedType ExportArchiveCntLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 1516888481 - NamedType 1366899464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 not successfull. %2</source>
+          <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container, %2: error message</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CreateConnectionErrorNotification - NamedType ContainerNotFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 568954888 - NamedType 442673395" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 successfull.</source>
+          <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CreateConnectionSuccesfullNotification - NamedType ContainerFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3571816070 - Method 1710796605 - NamedType 4175056913" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The file content is empty.</source>
+          <target state="translated">Der Dateiinhalt ist leer.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method WriteFile - NamedType FileContentEmptyErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 285050515 - Method 426803682 - NamedType 2791914778" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to cancel %1 Export Entries?</source>
           <target state="translated">Wollen Sie die %1 Export-Posten wirklich stornieren?</target>
@@ -122043,6 +122151,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI File Browser - Control For Current Company - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2623762323 - Control 1325133614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Full File Name.</source>
+          <target state="translated">Gibt den vollständigen Dateinamen an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI File Browser - Control Full File Name - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2623762323 - Control 1126504560 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Receiver ID.</source>
           <target state="translated">Gibt die ID des Empfängers an.</target>
@@ -122072,6 +122186,18 @@
           <target state="translated">F&amp;unktion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI File Browser - Action F&amp;unctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2623762323 - Action 2363552288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive file</source>
+          <target state="translated">Datei archivieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI File Browser - Action Archive file - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2623762323 - Action 2363552288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Archive file</source>
+          <target state="translated">Datei archivieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI File Browser - Action Archive file - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2623762323 - Action 2487780884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import files</source>
@@ -124660,16 +124786,17 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Season Conversion - Control Vendor Season - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Setup</source>
-          <target state="translated">EDI Einrichtung</target>
+          <source>BE-Fashion EDI Setup</source>
+          <target state="translated">BE-Fashion EDI Einrichtung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 851094042 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Archiv Data</source>
-          <target state="translated">Löschen Archivierter Daten</target>
+        <trans-unit id="Page 2988888992 - Control 895510437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Archive Data</source>
+          <target state="translated">Archivdatenlöschen</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Delete Archiv Data - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Delete Archive Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 758804666 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Error Codes</source>
@@ -124893,41 +125020,77 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Directory Paths - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3197546496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Live System</source>
-          <target state="translated">Produktivumgebung</target>
+        <trans-unit id="Page 2988888992 - Control 560290045 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Encoding</source>
+          <target state="translated">Dateikodierung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Produktiv - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Encoding - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 757721022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of Tolerance Days for Delivery.</source>
-          <target state="translated">Gibt die Anzahl der Toleranztage für die Lieferung an.</target>
+        <trans-unit id="Page 2988888992 - Control 4169041429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if a byte order mark is added to the export file. This requires utf8-encoding</source>
+          <target state="translated">Gibt an, ob der Exportdatei eine Byte-Order-Markierung hinzugefügt wird. Dies erfordert eine utf8-Kodierung.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Days Tolerance Delivery - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Export File Add BOM - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 1298727757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the path where exported EDI-documents will be archived.</source>
-          <target state="translated">Gibt den Pfad an, in dem exportierte EDI-Belege archiviert werden.</target>
+        <trans-unit id="Page 2988888992 - Control 1916367875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the encoding of the export file.</source>
+          <target state="translated">Gibt die Kodierung der Exportdatei an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Export Archive Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Export File Encoding - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 1894169147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the export path for EDI-documents.</source>
-          <target state="translated">Gibt den Exportpfad für EDI-Belege an.</target>
+        <trans-unit id="Page 2988888992 - Control 1219151197 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which line break type (windows-style/unix-style) is used in the export file.</source>
+          <target state="translated">Gibt an, welcher Zeilenumbruchtyp (Windows-Stil/Unix-Stil) in der Exportdatei verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Export Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Export File Line Break - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 1587174502 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the path where imported EDI-documents will be archived.</source>
-          <target state="translated">Gibt den Pfad an, in dem importierte EDI-Belege archiviert werden sollen.</target>
+        <trans-unit id="Page 2988888992 - Control 908082356 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the encoding of the import file</source>
+          <target state="translated">Gibt die Kodierung der Importdatei an</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Import Archive Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Import File Encoding - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3900787972 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the import path for EDI-documents.</source>
-          <target state="translated">Gibt den Importpfad für EDI-Belege an.</target>
+        <trans-unit id="Page 2988888992 - Control 1018323437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Blob Storage Live System</source>
+          <target state="translated">Azure Blob Storage Produktivsystem</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Import Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Live System - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 995071034 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
+          <target state="translated">Gibt den gemeinsamen Azure Blob Storage-Schlüssel für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 327477481 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage account on which EDI-files to be processed are made available.</source>
+          <target state="translated">Gibt das Azure Blob Storage-Konto an, auf dem zu verarbeitende EDI-Dateien bereitgestellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgAcc. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2094884389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where exported EDI-files will be provided.</source>
+          <target state="translated">Gibt den Azure-BLOB-Speichercontainer an, in dem exportierte EDI-Dateien bereitgestellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 4217330707 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where exported EDI-files will be archived.</source>
+          <target state="translated">Gibt den Azure Blob Storage-Container an, in dem exportierte EDI-Dateien archiviert werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export Archive - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2300924630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container on which EDI-files to be processed are made available.</source>
+          <target state="translated">Gibt den Azure Blob Storage Container an, auf dem zu verarbeitende EDI-Dateien bereitgestellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2287133300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where processed EDI-files will be archived.</source>
+          <target state="translated">Gibt den Azure Blob Storage-Container an, in dem verarbeitete EDI-Dateien archiviert werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import Archive - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 745197316 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Storage Provider.</source>
@@ -124935,35 +125098,47 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Storage Provider - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3732224266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Test System</source>
-          <target state="translated">Testumgebung</target>
+        <trans-unit id="Page 2988888992 - Control 3355916533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Blob Storage Test System</source>
+          <target state="translated">Azure Blob Storage Testsystem</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Test - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Test System - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 468935063 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of Tolerance Days for Delivery.</source>
-          <target state="translated">Gibt die Anzahl der Toleranztage für die Lieferung an.</target>
+        <trans-unit id="Page 2988888992 - Control 1439038044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
+          <target state="translated">Gibt den gemeinsamen Azure Blob Storage-Schlüssel für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Test Export Archive Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3585801289 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the path where exported EDI-documents will be archived.</source>
-          <target state="translated">Gibt den Pfad an, in dem exportierte EDI-Belege archiviert werden.</target>
+        <trans-unit id="Page 2988888992 - Control 3857819251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage account on which EDI-files to be processed are made available.</source>
+          <target state="translated">Gibt das Azure Blob Storage-Konto an, auf dem zu verarbeitende EDI-Dateien bereitgestellt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Test Export Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgAcc. Test - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 2118959440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the path where imported EDI-documents will be archived.</source>
-          <target state="translated">Gibt den Pfad an, in dem importierte EDI-Belege archiviert werden sollen.</target>
+        <trans-unit id="Page 2988888992 - Control 2160226828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where exported EDI-files will be archived.</source>
+          <target state="translated">Gibt den Azure Blob Storage-Container an, in dem exportierte EDI-Dateien archiviert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Test Import Archive Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Exp. Archive Test - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3659469234 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the import path for EDI-documents.</source>
-          <target state="translated">Gibt den Importpfad für EDI-Belege an.</target>
+        <trans-unit id="Page 2988888992 - Control 1935918791 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where exported EDI-files will be provided.</source>
+          <target state="translated">Gibt den Azure-BLOB-Speichercontainer an, in dem exportierte EDI-Dateien bereitgestellt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control EDI Test Import Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export Test - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2307936211 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage container where processed EDI-files will be archived.</source>
+          <target state="translated">Gibt den Azure Blob Storage-Container an, in dem verarbeitete EDI-Dateien archiviert werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Imp. Archive Test - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 1224846736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage account on which EDI-files to be processed are made available.</source>
+          <target state="translated">Gibt das Azure Blob Storage-Konto an, auf dem zu verarbeitende EDI-Dateien bereitgestellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import Test - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
@@ -124982,6 +125157,12 @@
           <target state="translated">Gibt an, ob Stammdaten aus EDI-Belegen erstellt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Create Master Data - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 757721022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of Tolerance Days for Delivery.</source>
+          <target state="translated">Gibt die Anzahl der Toleranztage für die Lieferung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Days Tolerance Delivery - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1841202044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the default Order Type that is used for Purchase Differences.</source>
@@ -125054,12 +125235,6 @@
           <target state="translated">Gibt den Separator in CSV-Datei an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Separator - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2988888992 - Control 3017168088 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if UTF-8 Files are used.</source>
-          <target state="translated">Gibt an, ob UTF-8 Dateien verwendet werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Use UTF-8 Files - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2659672548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Immediately Export</source>
@@ -125445,23 +125620,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Process IN SLSRPT - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Action 1368371962 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Check file paths.</source>
-          <target state="translated">Überprüft die Dateipfade.</target>
+        <trans-unit id="Page 2988888992 - Action 2056288796 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Storage Connection.</source>
+          <target state="translated">Storage-Verbindung überprüfen.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckFilePaths - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckConnection - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Action 1368371962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Check file paths</source>
-          <target state="translated">Dateipfade überprüfen</target>
+        <trans-unit id="Page 2988888992 - Action 2056288796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Storage Connection</source>
+          <target state="translated">Storage-Verbindung überprüfen</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckFilePaths - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckConnection - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2988888992 - Action 1368371962 - Method 1377591017 - NamedType 3995970369" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI file paths are valid.</source>
-          <target state="translated">EDI Dateipfade sind gültig.</target>
+        <trans-unit id="Page 2988888992 - Action 2056288796 - Method 1377591017 - NamedType 3995970369" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Successful.</source>
+          <target state="translated">Erfolgreich.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckFilePaths - Method OnAction - NamedType FilePathsValidMsg</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action CheckConnection - Method OnAction - NamedType FilePathsValidMsg</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Action 3576049933 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete History Data</source>
@@ -132429,24 +132604,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Reorganize statistic tables - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3778302012 - Action 587499452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Upgrade</source>
-          <target state="translated">Upgrade</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Upgrade - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3778302012 - Action 1424025615 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Move Brand Pictures</source>
-          <target state="translated">Move Brand Pictures</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Move Brand Pictures - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3778302012 - Action 1424025615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Move Brand Pictures</source>
-          <target state="translated">Move Brand Pictures</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Move Brand Pictures - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3721632649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Statistic Entries</source>
           <target state="translated">Fashion Statistikposten</target>
@@ -134889,11 +135046,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GLN List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 4217860264 - Control 3275279562 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 4217860264 - Control 3285499861 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Alternative Export Path.</source>
-          <target state="translated">Gibt 'Alternativer Exportpfad' an.</target>
+          <target state="translated">Gibt den alternativen Exportpfad an.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GLN List - Control Alternative Export Path - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GLN List - Control Alt. Export Az Strg. Container - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4217860264 - Control 389645823 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the GLN.</source>
@@ -293118,7 +293275,6 @@
         <trans-unit id="Profile 420145238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Sales Agent</source>
           <target state="translated">BE-Fashion Verkaufsagent</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Agent - Property Caption</note>
         </trans-unit>
@@ -293295,6 +293451,12 @@
           <target state="translated">Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN DragDrop Area - EnumValue Fashion Documents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 114545517 - EnumValue 3101111892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Blob Storage</source>
+          <target state="translated">Azure Blob Storage</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN EDI Storage Provider - EnumValue BET FN Azure Blob Storage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1996147502 - EnumValue 3500612037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Azure Blob Storage</source>
