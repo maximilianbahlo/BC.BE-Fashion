@@ -1089,6 +1089,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
     end;
 
     trigger OnOpenPage()
+    var
+        IsHandled: Boolean;
     begin
         if IsCompleteDocument_G then
             MatrixMgt_GC.CreateMatrixCompleteDocument(Rec, Database::"Sales Line", SalesLine_GT."Document Type",
@@ -1101,7 +1103,10 @@ page 5079313 "BET FN Sales Line Matrix 2"
         SetupMatrixForm();
         DisplaySizes();
 
-        SuspendAvailCheck_G := IsWithoutAvailability();
+        IsHandled := false;
+        OnBeforeSetSuspendAvailabilityCheck(SalesHeader_GT, SuspendAvailCheck_G, IsHandled);
+        if not IsHandled then
+            SuspendAvailCheck_G := IsWithoutAvailability();
     end;
 
     var
@@ -1417,12 +1422,12 @@ page 5079313 "BET FN Sales Line Matrix 2"
     var
         OrderType_LT: Record "BET FN Order Type";
         IsHandled: Boolean;
-        ShowAvailability_L: Boolean;
+        NotShowAvailability_L: Boolean;
     begin
         IsHandled := false;
-        OnShowAvailabilityInMatrix(ShowAvailability_L, IsHandled);
+        OnShowAvailabilityInMatrix(NotShowAvailability_L, IsHandled);
         if IsHandled then
-            exit(ShowAvailability_L);
+            exit(NotShowAvailability_L);
 
         exit(IsCompleteDocument_G or (not OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader_GT."BET FN Order Type Variable") or not
           OrderType_LT."Check Availability"));
@@ -1996,10 +2001,14 @@ page 5079313 "BET FN Sales Line Matrix 2"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnShowAvailabilityInMatrix(var ShowAvailability_P: Boolean; var IsHandled: Boolean)
+    local procedure OnShowAvailabilityInMatrix(var NotShowAvailability_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSuspendAvailabilityCheck(SalesHeader: Record "Sales Header"; var SuspendAvailabilityCheck: Boolean; var IsHandled: Boolean)
+    begin
+    end;
 
 }
 
