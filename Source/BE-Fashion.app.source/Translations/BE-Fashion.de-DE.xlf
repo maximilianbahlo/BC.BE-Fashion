@@ -19353,11 +19353,41 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Attachment Type Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 1885305391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Shared Key</source>
+          <target state="translated">Az Shared Key</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Az Shared Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 3130313005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Storage Account</source>
+          <target state="translated">Az Storage Account</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Az Storage Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 264074687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Storage Container</source>
+          <target state="translated">Az Storage Container</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Az Storage Container - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 2244593557 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Storage Directory</source>
+          <target state="translated">Az Storage Verzeichnis</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Az Storage Directory - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1911337900 - Field 3962123916 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create thumbnail</source>
           <target state="translated">Miniaturansicht erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Create thumbnail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 3699745362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Storage File</source>
+          <target state="translated">Storagedatei löschen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Delete Storage File - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Description</source>
@@ -19377,35 +19407,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Set Use for Factbox Scrolling - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1911337900 - Field 419157418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shared Key</source>
-          <target state="translated">Shared Key</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Shared Key - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 1911337900 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
           <target state="translated">Herkunftsstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Source Table - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1911337900 - Field 180641788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Storage Account</source>
-          <target state="translated">Storage Account</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Storage Account - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1911337900 - Field 1167283922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Storage Container</source>
-          <target state="translated">Storage Container</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Storage Container - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 1911337900 - Field 4245027764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Storage Directory</source>
-          <target state="translated">Storage Directory</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Storage Directory - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 613473307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Storage Type</source>
@@ -89403,11 +89409,35 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Stats Entrs Mgt - Method OnRun - NamedType RecreatePlanningStatisticsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 592841862 - Method 1516888481 - NamedType 1366899464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 not successfull. %2</source>
+          <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container, %2: error message</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method CreateConnectionErrorNotification - NamedType ContainerNotFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 592841862 - Method 568954888 - NamedType 442673395" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 successfull.</source>
+          <target state="translated">Verbindung zu az container %1 erfolgreich.</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method CreateConnectionSuccesfullNotification - NamedType ContainerFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 592841862 - Method 4193334241 - NamedType 28698063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The file %1 cannot be deleted.</source>
+          <target state="translated">Die Datei %1 kann nicht gelöscht werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = storage pointer</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method DeleteFile - NamedType CannotDeleteErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 592841862 - Method 2221265558 - NamedType 2456773564" size-unit="char" translate="yes" xml:space="preserve">
           <source>Download file</source>
           <target state="translated">Datei herunterladen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method OpenFile - NamedType DialogTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 592841862 - Method 2986995277 - NamedType 1894034762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A document is already assigned. A new document cannot be uploaded.</source>
+          <target state="translated">Ein Dokument ist bereits zugeordnet. Ein neues Dokument kann nicht hochgeladen werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method ThrowErrorIfStoragePointerNotEmpty - NamedType PointerNotEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 592841862 - Method 1139572727 - NamedType 464428880" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select a file to upload</source>
@@ -89439,6 +89469,30 @@
           <note from="Developer" annotates="general" priority="2">%1 = Interface name, %2 = Setup table name</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Unknown Storage - NamedType InvalidValueErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1105841571 - Method 2056288796 - NamedType 778628962" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http GET Error.</source>
+          <target state="translated">Http GET Fehler.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method CheckConnection - NamedType HttpResponseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1105841571 - Method 2056288796 - NamedType 2197075555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http status: %1.</source>
+          <target state="translated">Http status: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method CheckConnection - NamedType HttpStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1105841571 - Method 2056288796 - NamedType 470548677" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection successful</source>
+          <target state="translated">Verbindung erfolgreich</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method CheckConnection - NamedType Sucessfull</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1105841571 - Method 4193334241 - NamedType 28698063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The file %1 cannot be deleted.</source>
+          <target state="translated">Die Datei %1 kann nicht gelöscht werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = storage pointer</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method DeleteFile - NamedType CannotDeleteErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1105841571 - Method 4126200004 - NamedType 778628962" size-unit="char" translate="yes" xml:space="preserve">
           <source>Http GET Error.</source>
           <target state="translated">Http GET-Fehler.</target>
@@ -89458,8 +89512,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method UploadFile - NamedType CannotUploadMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1646361192 - Method 2106125587 - NamedType 230381468" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please choose an attachment type.</source>
-          <target state="translated">Bitte wählen Sie einen Anhangstyp.</target>
+          <source>Please choose an attachment type in the next window.</source>
+          <target state="translated">Bitte wählen Sie einen Anhangstyp im nächsten Fenster aus.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FNDoc DragDrop Mgt - Method FinalizeTransfer - NamedType ChooseAttachmentCnfrm</note>
         </trans-unit>
@@ -124788,7 +124843,6 @@
         <trans-unit id="Page 2988888992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion EDI Setup</source>
           <target state="translated">BE-Fashion EDI Einrichtung</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Property Caption</note>
         </trans-unit>
@@ -133012,6 +133066,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Create thumbnail - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 3699745362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if a file will be physically deleted in the implemented storage when the external document record is deleted.</source>
+          <target state="translated">Gibt an, ob eine Datei im implementierten Speicher physisch gelöscht wird, wenn das Externe Dokument gelöscht wird.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Delete Storage File - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3013698149 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the description. Can be used for additional description of the assignment.</source>
           <target state="translated">Gibt die Beschreibung an. Kann verwendet werden um die Zuordnung weiter zu beschreiben.</target>
@@ -133071,6 +133131,18 @@
           <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Timeout - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Action 2056288796 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Connection</source>
+          <target state="translated">Verbindung prüfen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Action CheckConnection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Action 2056288796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Connection</source>
+          <target state="translated">Verbindung prüfen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Action CheckConnection - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 579679959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>File Upload</source>
@@ -135047,8 +135119,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GLN List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4217860264 - Control 3285499861 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Alternative Export Path.</source>
-          <target state="translated">Gibt den alternativen Exportpfad an.</target>
+          <source>Specifies if an alternative azure blob storage container should be used for this GLN.</source>
+          <target state="translated">Gibt an, ob für diese GLN ein alternativer Azure-BLOB-Storagecontainer verwendet werden soll.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN GLN List - Control Alt. Export Az Strg. Container - Property ToolTip</note>
         </trans-unit>
