@@ -25,7 +25,7 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
         }
-        field(5; "Storage Pointer"; Text[250])
+        field(5; "Storage Pointer"; Text[2048])
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Pointer';

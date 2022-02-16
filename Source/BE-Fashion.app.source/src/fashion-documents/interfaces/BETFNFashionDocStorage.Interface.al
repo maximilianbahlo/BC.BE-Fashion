@@ -32,4 +32,16 @@ interface "BET FN Fashion Doc Storage"
     /// <param name="Data">The data as base 64 string.</param>
     /// <param name="FileName">The original file name.</param>
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
+
+    /// <summary>
+    /// Deletes a file.
+    /// </summary>
+    /// <param name="BETFNFashionDocument">The source record.</param>
+    procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+
+    /// <summary>
+    /// Check if connection works
+    /// </summary>
+    /// <param name="BETFNFashionDocument">The source record.</param>
+    procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
 }

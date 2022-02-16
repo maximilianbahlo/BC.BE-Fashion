@@ -83,6 +83,17 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
         BETFNFashionDocument.Modify(true);
     end;
 
+    procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+    var
+    begin
+
+    end;
+
+    procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
+    var
+    begin
+    end;
+
     local procedure UpdateFields(var BETFNFashionDocument: Record "BET FN Fashion Document"; FileName: Text)
     var
         FileManagement: Codeunit "File Management";

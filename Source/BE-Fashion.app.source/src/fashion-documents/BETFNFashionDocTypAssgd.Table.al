@@ -51,7 +51,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
                 if Rec."Storage Type" = Rec."Storage Type"::"Azure Blob Storage" then
                     if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
                         RecRef.Open(Rec."Source Table");
-                        Rec."Storage Directory" := LowerCase(RecRef.Caption());
+                        Rec."Az Storage Directory" := LowerCase(RecRef.Caption());
                     end;
             end;
         }
@@ -77,32 +77,38 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Create thumbnail';
         }
+        field(9; "Delete Storage File"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Delete Storage File';
+            InitValue = true;
+        }
         field(13; "Timeout"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Timeout';
             MinValue = 0;
         }
-        field(14; "Shared Key"; Text[100])
+        field(14; "Az Shared Key"; Text[100])
         {
             DataClassification = CustomerContent;
-            Caption = 'Shared Key';
+            Caption = 'Az Shared Key';
             ExtendedDatatype = Masked;
         }
-        field(15; "Storage Account"; Text[50])
+        field(15; "Az Storage Account"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Storage Account';
+            Caption = 'Az Storage Account';
         }
-        field(16; "Storage Container"; Text[50])
+        field(16; "Az Storage Container"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Storage Container';
+            Caption = 'Az Storage Container';
         }
-        field(17; "Storage Directory"; Text[50])
+        field(17; "Az Storage Directory"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Storage Directory';
+            Caption = 'Az Storage Directory';
         }
     }
 

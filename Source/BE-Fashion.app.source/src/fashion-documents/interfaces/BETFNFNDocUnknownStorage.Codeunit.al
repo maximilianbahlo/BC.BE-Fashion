@@ -33,6 +33,20 @@ codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc 
         exit;
     end;
 
+    procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+    var
+    begin
+        ShowMessage();
+        exit;
+    end;
+
+    procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
+    var
+    begin
+        ShowMessage();
+        exit;
+    end;
+
     #region helper
 
     /// <summary>

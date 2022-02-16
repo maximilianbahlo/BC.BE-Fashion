@@ -59,31 +59,57 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.';
                 }
+                field("Delete Storage File"; Rec."Delete Storage File")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if a file will be physically deleted in the implemented storage when the external document record is deleted.';
+                }
                 field(Timeout; Rec.Timeout)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Sets the duration in milliseconds to wait before the request times out.';
                 }
-                field("Shared Key"; Rec."Shared Key")
+                field("Shared Key"; Rec."Az Shared Key")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
                 }
-                field("Storage Account"; Rec."Storage Account")
+                field("Storage Account"; Rec."Az Storage Account")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Account.';
                 }
-                field("Storage Container"; Rec."Storage Container")
+                field("Storage Container"; Rec."Az Storage Container")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Container.';
                 }
-                field("Storage Directory"; Rec."Storage Directory")
+                field("Storage Directory"; Rec."Az Storage Directory")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Directory.';
                 }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(CheckConnection)
+            {
+                ApplicationArea = All;
+                Caption = 'Check Connection';
+                ToolTip = 'Check Connection';
+                Image = AboutNav;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.CheckConnection(Rec);
+                end;
             }
         }
     }

@@ -20,7 +20,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
         InStream: InStream;
         OutStream: OutStream;
-        ChooseAttachmentCnfrm: Label 'Please choose an attachment type.';
+        ChooseAttachmentCnfrm: Label 'Please choose an attachment type in the next window.';
     begin
         if RecRef.Number = 0 then
             exit;

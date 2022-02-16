@@ -164,6 +164,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         Remove: Boolean;
     begin
         BETFNFashionDocument.TestField("Delete Not Allowed", false);
+        Remove := true;
 
         if Prompt then
             if not Confirm(RemoveQst, false, BETFNFashionDocument.TableCaption()) then
@@ -172,6 +173,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         if Remove then begin
             if BETFNFashionDocument."Default Picture" and not CalledFromItemDelete_G then
                 DeleteMediaOnSourceTable(BETFNFashionDocument);
+
+            // delete remotefile
+            DeleteFile(BETFNFashionDocument, true);
 
             BETFNFashionDocument.Delete(true);
             exit(true);
@@ -400,12 +404,30 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.UploadBase64(BETFNFashionDocument, Data, FileName);
     end;
 
-    local procedure FetchFileFromRemote(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
+    procedure FetchFileFromRemote(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
     begin
         GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
         BETFNFashionDocStorage.FetchFileFromRemote(BETFNFashionDocument, TempBlob);
+    end;
+
+    procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
+    begin
+        GetHandler(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.DeleteFile(BETFNFashionDocument, ThrowError);
+    end;
+
+    procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
+    var
+        TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary;
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
+    begin
+        TempBETFNFashionDocument."Storage Type" := BETFNFashionDocTypAssgd."Storage Type";
+        GetHandler(BETFNFashionDocStorage, TempBETFNFashionDocument);
+        BETFNFashionDocStorage.CheckConnection(BETFNFashionDocTypAssgd);
     end;
 
     local procedure GetHandler(var BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage"; BETFNFashionDocument: Record "BET FN Fashion Document")

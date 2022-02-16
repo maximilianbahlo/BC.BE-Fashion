@@ -59,4 +59,33 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
     var
     begin
     end;
+
+    procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
+    begin
+        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+        if BETFNFashionDocTypAssgd."Delete Storage File" then
+            Error(CannotDeleteErr, BETFNFashionDocument."Storage Pointer");
+    end;
+
+    procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
+    var
+        Client: HttpClient;
+        Response: HttpResponseMessage;
+        HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
+        HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
+        Sucessfull: Label 'Connection successful';
+        MyNotification: Notification;
+    begin
+        if not Client.Get('https://www.be-terna.com', Response) then
+            Error(HttpResponseErr);
+
+        if not Response.IsSuccessStatusCode() then
+            Error(HttpStatusErr, Response.HttpStatusCode());
+
+        MyNotification.Message(Sucessfull);
+        MyNotification.Send();
+    end;
 }

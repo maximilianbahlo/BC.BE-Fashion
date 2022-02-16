@@ -64,22 +64,22 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the duration in milliseconds to wait before the request times out.';
                 }
-                field("Shared Key"; Rec."Shared Key")
+                field("Shared Key"; Rec."Az Shared Key")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
                 }
-                field("Storage Account"; Rec."Storage Account")
+                field("Storage Account"; Rec."Az Storage Account")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Account.';
                 }
-                field("Storage Container"; Rec."Storage Container")
+                field("Storage Container"; Rec."Az Storage Container")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Container.';
                 }
-                field("Storage Directory"; Rec."Storage Directory")
+                field("Storage Directory"; Rec."Az Storage Directory")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Directory.';
@@ -97,9 +97,5 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 ApplicationArea = All;
             }
         }
-    }
-
-    actions
-    {
     }
 }
