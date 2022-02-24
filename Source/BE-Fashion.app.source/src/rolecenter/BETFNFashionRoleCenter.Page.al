@@ -63,6 +63,11 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     AccessByPermission = TableData "Acc. Schedule Name" = R;
                 }
+                part(Control98; "Power BI Report Spinner Part")
+                {
+                    AccessByPermission = TableData "Power BI User Configuration" = I;
+                    ApplicationArea = Basic, Suite;
+                }
                 part(Control1907692008; "My Customers")
                 {
                     ApplicationArea = All;
