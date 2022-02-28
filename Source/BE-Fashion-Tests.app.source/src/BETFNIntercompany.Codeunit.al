@@ -545,6 +545,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] Einkaufsbestellung anlegen
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
 
         // [WHEN] Einkaufsbestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -585,6 +586,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNLibraryIntercompany.UpdateICPartnerInCompanyInformation(ICPartner.Code);
 
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [WHEN] IC Inbox verarbeiten
@@ -659,6 +661,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // EK-Bestellung anlegen und freigeben
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInCompanyInformation(ICPartner2.Code);
         IF NOT FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, 5, PurchaseHeader."No.") THEN
@@ -755,6 +758,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // EK-Bestellung anlegen und freigeben
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInCompanyInformation(ICPartner2.Code);
         IF NOT FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, 5, PurchaseHeader."No.") THEN
@@ -841,6 +845,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] EK-Bestellung anlegen und freigeben
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInCompanyInformation(ICPartner2.Code);
         IF NOT FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, 5, PurchaseHeader."No.") THEN
@@ -940,6 +945,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // EK-Bestellung anlegen und freigeben
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
+        SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // IC Inbox verarbeiten
@@ -1216,6 +1222,16 @@ codeunit 92009 "BET FN Intercompany"
         // beterna SKe 27.06.2019
         ICOutboxTransaction.Reset();
         EXIT(ICOutboxTransaction.COUNT);
+    end;
+
+    local procedure SetReOrderType(var PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        PurchaseHeader."BET FN Order Type Variable" := BETFNFashionSetup."Purch. Reorder Order Type";
+        PurchaseHeader.Modify();
     end;
 
     #endregion helpers
