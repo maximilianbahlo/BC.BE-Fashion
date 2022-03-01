@@ -102,10 +102,10 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         addlast(Processing)
         {
             #region [item-desc-sync]
-            group(Description)
+            group("BET FN Description")
             {
                 Caption = 'Description';
-                action(CopyDesc1)
+                action("BET FN CopyDesc1")
                 {
                     ApplicationArea = All;
                     Caption = 'Update Description (Selection)';
@@ -120,7 +120,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                         BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo(Description));
                     end;
                 }
-                action(CopyDesc2)
+                action("BET FN CopyDesc2")
                 {
                     ApplicationArea = All;
                     Caption = 'Update Description 2 (Selection)';
@@ -136,7 +136,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                         BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo("Description 2"));
                     end;
                 }
-                action(ResetDesc1)
+                action("BET FN ResetDesc1")
                 {
                     ApplicationArea = All;
                     Caption = 'Reset Man. Desc. (Selection)';
@@ -151,7 +151,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                         BETFNItemDescSyncMgt.ResetManualDescription(ItemVariant);
                     end;
                 }
-                action(ResetDesc2)
+                action("BET FN ResetDesc2")
                 {
                     ApplicationArea = All;
                     Caption = 'Reset Man. Desc. 2 (Selection)';

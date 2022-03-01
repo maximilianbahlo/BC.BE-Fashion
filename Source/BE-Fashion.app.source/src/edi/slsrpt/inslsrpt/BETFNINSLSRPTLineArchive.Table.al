@@ -336,7 +336,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             Caption = 'No Unit Price';
             Description = 'BEDAV BL 01.02.2017';
         }
-        field(54077020; "Origin EAN"; Text[13])
+        field(5407700; "Origin EAN"; Text[13])
         {
             DataClassification = CustomerContent;
             Caption = 'Origin EAN';

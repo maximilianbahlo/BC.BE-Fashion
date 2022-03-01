@@ -657,7 +657,7 @@ table 5079440 "BET FN EDI Setup"
             OptionMembers = "MS-DOS","UTF-8","UTF-16",WINDOWS;
             Caption = 'Import File Encoding';
             InitValue = "UTF-8";
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(313; "Export File Encoding"; Option)
         {

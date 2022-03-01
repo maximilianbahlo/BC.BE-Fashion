@@ -290,7 +290,7 @@ table 5079461 "BET FN IN SLSRPT Line"
             DataClassification = CustomerContent;
             Caption = 'No Unit Price';
         }
-        field(54077020; "Origin EAN"; Text[13])
+        field(5407700; "Origin EAN"; Text[13])
         {
             DataClassification = CustomerContent;
             Caption = 'Origin EAN';

@@ -323,7 +323,7 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
         }
         #region [shipping-label]
-        field(5032700; "Tracking-ID"; Text[30])
+        field(5079200; "Tracking-ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Tracking-ID';
