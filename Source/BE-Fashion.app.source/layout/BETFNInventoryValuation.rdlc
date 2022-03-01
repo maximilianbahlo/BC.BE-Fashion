@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,315 +11,6 @@
       <rd:DataSourceID>a0207898-4cbd-47ba-977c-adb5f61dbeb1</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="Head_PrintDateTime">
-          <DataField>Head_PrintDateTime</DataField>
-        </Field>
-        <Field Name="Head_UserID">
-          <DataField>Head_UserID</DataField>
-        </Field>
-        <Field Name="CompanyInfo1Picture">
-          <DataField>CompanyInfo1Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfo2Picture">
-          <DataField>CompanyInfo2Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfo3Picture">
-          <DataField>CompanyInfo3Picture</DataField>
-        </Field>
-        <Field Name="ReportName">
-          <DataField>ReportName</DataField>
-        </Field>
-        <Field Name="TotalLocation">
-          <DataField>TotalLocation</DataField>
-        </Field>
-        <Field Name="Page">
-          <DataField>Page</DataField>
-        </Field>
-        <Field Name="Printed">
-          <DataField>Printed</DataField>
-        </Field>
-        <Field Name="SubTotal">
-          <DataField>SubTotal</DataField>
-        </Field>
-        <Field Name="Total">
-          <DataField>Total</DataField>
-        </Field>
-        <Field Name="Revaluation">
-          <DataField>Revaluation</DataField>
-        </Field>
-        <Field Name="Head_CopyText">
-          <DataField>Head_CopyText</DataField>
-        </Field>
-        <Field Name="Head_CopyNo">
-          <DataField>Head_CopyNo</DataField>
-        </Field>
-        <Field Name="No_BETFNInventoryValHeader">
-          <DataField>No_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="Description_BETFNInventoryValHeader">
-          <DataField>Description_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="Status_BETFNInventoryValHeader">
-          <DataField>Status_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="Status_Value">
-          <DataField>Status_Value</DataField>
-        </Field>
-        <Field Name="AgingType_BETFNInventoryValHeader">
-          <DataField>AgingType_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="AgingType_Value">
-          <DataField>AgingType_Value</DataField>
-        </Field>
-        <Field Name="CreationDate_Caption">
-          <DataField>CreationDate_Caption</DataField>
-        </Field>
-        <Field Name="CreationDate_BETFNInventoryValHeader">
-          <DataField>CreationDate_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="Createdby_BETFNInventoryValHeader">
-          <DataField>Createdby_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="ReferenceSeason_BETFNInventoryValHeader">
-          <DataField>ReferenceSeason_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="ReferenceDate_Caption">
-          <DataField>ReferenceDate_Caption</DataField>
-        </Field>
-        <Field Name="ReferenceDate_BETFNInventoryValHeader">
-          <DataField>ReferenceDate_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="PostedbyDate_BETFNInventoryValHeader">
-          <DataField>PostedbyDate_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="JournalTemplateName_BETFNInventoryValHeader">
-          <DataField>JournalTemplateName_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="JournalBatchName_BETFNInventoryValHeader">
-          <DataField>JournalBatchName_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="PostingDateReveluation_Caption">
-          <DataField>PostingDateReveluation_Caption</DataField>
-        </Field>
-        <Field Name="PostingDateRevaluation_BETFNInventoryValHeader">
-          <DataField>PostingDateRevaluation_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="JournalCreated_BETFNInventoryValHeader">
-          <DataField>JournalCreated_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="RevaluationPosted_BETFNInventoryValHeader">
-          <DataField>RevaluationPosted_BETFNInventoryValHeader</DataField>
-        </Field>
-        <Field Name="Inventory_Header">
-          <DataField>Inventory_Header</DataField>
-        </Field>
-        <Field Name="Inventory_HeaderFormat">
-          <DataField>Inventory_HeaderFormat</DataField>
-        </Field>
-        <Field Name="CostAmountTotAct_Header">
-          <DataField>CostAmountTotAct_Header</DataField>
-        </Field>
-        <Field Name="CostAmountTotAct_HeaderFormat">
-          <DataField>CostAmountTotAct_HeaderFormat</DataField>
-        </Field>
-        <Field Name="CostAmountTotExp_Header">
-          <DataField>CostAmountTotExp_Header</DataField>
-        </Field>
-        <Field Name="CostAmountTotExp_HeaderFormat">
-          <DataField>CostAmountTotExp_HeaderFormat</DataField>
-        </Field>
-        <Field Name="TotalDepreciationAmountExp_Caption">
-          <DataField>TotalDepreciationAmountExp_Caption</DataField>
-        </Field>
-        <Field Name="TotalDeprAmountExp_Header">
-          <DataField>TotalDeprAmountExp_Header</DataField>
-        </Field>
-        <Field Name="TotalDeprAmountExp_HeaderFormat">
-          <DataField>TotalDeprAmountExp_HeaderFormat</DataField>
-        </Field>
-        <Field Name="TotalRevaluationAmount_Header">
-          <DataField>TotalRevaluationAmount_Header</DataField>
-        </Field>
-        <Field Name="TotalRevaluationAmount_HeaderFormat">
-          <DataField>TotalRevaluationAmount_HeaderFormat</DataField>
-        </Field>
-        <Field Name="TotalRevaluationQuantity_Header">
-          <DataField>TotalRevaluationQuantity_Header</DataField>
-        </Field>
-        <Field Name="TotalRevaluationQuantity_HeaderFormat">
-          <DataField>TotalRevaluationQuantity_HeaderFormat</DataField>
-        </Field>
-        <Field Name="TotalNewCostAmount_Header">
-          <DataField>TotalNewCostAmount_Header</DataField>
-        </Field>
-        <Field Name="TotalNewCostAmount_HeaderFormat">
-          <DataField>TotalNewCostAmount_HeaderFormat</DataField>
-        </Field>
-        <Field Name="Location_BETFNInventoryValLine">
-          <DataField>Location_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="DocumentNo_Lines">
-          <DataField>DocumentNo_Lines</DataField>
-        </Field>
-        <Field Name="LineNo_Lines">
-          <DataField>LineNo_Lines</DataField>
-        </Field>
-        <Field Name="Item_Caption">
-          <DataField>Item_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_BETFNInventoryValLine">
-          <DataField>ItemNo_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Description_BETFNInventoryValLine">
-          <DataField>Description_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Brand_BETFNInventoryValLine">
-          <DataField>Brand_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Division_Caption">
-          <DataField>Division_Caption</DataField>
-        </Field>
-        <Field Name="Division_BETFNInventoryValLine">
-          <DataField>Division_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="MWG_Caption">
-          <DataField>MWG_Caption</DataField>
-        </Field>
-        <Field Name="MainWaregroup_BETFNInventoryValLine">
-          <DataField>MainWaregroup_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="ItemCategory_Caption">
-          <DataField>ItemCategory_Caption</DataField>
-        </Field>
-        <Field Name="ItemCategoryCode_BETFNInventoryValLine">
-          <DataField>ItemCategoryCode_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="InventoryPostingGroup_BETFNInventoryValLine">
-          <DataField>InventoryPostingGroup_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="MainWaregroupDescription_Lines">
-          <DataField>MainWaregroupDescription_Lines</DataField>
-        </Field>
-        <Field Name="ColourDescription_Lines">
-          <DataField>ColourDescription_Lines</DataField>
-        </Field>
-        <Field Name="CategoryDescription_Lines">
-          <DataField>CategoryDescription_Lines</DataField>
-        </Field>
-        <Field Name="DivisionDescription_Lines">
-          <DataField>DivisionDescription_Lines</DataField>
-        </Field>
-        <Field Name="Colour_BETFNInventoryValLine">
-          <DataField>Colour_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="SizeRun_BETFNInventoryValLine">
-          <DataField>SizeRun_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Size_BETFNInventoryValLine">
-          <DataField>Size_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="SequenceSize_Lines">
-          <DataField>SequenceSize_Lines</DataField>
-        </Field>
-        <Field Name="Source_Caption">
-          <DataField>Source_Caption</DataField>
-        </Field>
-        <Field Name="SourceSeason_BETFNInventoryValLine">
-          <DataField>SourceSeason_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="LastReceiptDate_Lines">
-          <DataField>LastReceiptDate_Lines</DataField>
-        </Field>
-        <Field Name="FirstLastReceiptDate">
-          <DataField>FirstLastReceiptDate</DataField>
-        </Field>
-        <Field Name="CalculatedAge_BETFNInventoryValLine">
-          <DataField>CalculatedAge_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Depreciation_Caption">
-          <DataField>Depreciation_Caption</DataField>
-        </Field>
-        <Field Name="Depreciation_BETFNInventoryValLine">
-          <DataField>Depreciation_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Depreciation_BETFNInventoryValLineFormat">
-          <DataField>Depreciation_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="UnitCost_Caption">
-          <DataField>UnitCost_Caption</DataField>
-        </Field>
-        <Field Name="InventoryValueperUnit_BETFNInventoryValLine">
-          <DataField>InventoryValueperUnit_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="InventoryValueperUnit_BETFNInventoryValLineFormat">
-          <DataField>InventoryValueperUnit_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="Inventory_Caption">
-          <DataField>Inventory_Caption</DataField>
-        </Field>
-        <Field Name="Inventory_BETFNInventoryValLine">
-          <DataField>Inventory_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="Inventory_BETFNInventoryValLineFormat">
-          <DataField>Inventory_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="InventoryAmount_Lbl">
-          <DataField>InventoryAmount_Lbl</DataField>
-        </Field>
-        <Field Name="CostAmountTotAct_BETFNInventoryValLine">
-          <DataField>CostAmountTotAct_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="CostAmountTotAct_BETFNInventoryValLineFormat">
-          <DataField>CostAmountTotAct_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="CostAmountTotExp_BETFNInventoryValLine">
-          <DataField>CostAmountTotExp_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="CostAmountTotExp_BETFNInventoryValLineFormat">
-          <DataField>CostAmountTotExp_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="DepreciationAmount_Caption">
-          <DataField>DepreciationAmount_Caption</DataField>
-        </Field>
-        <Field Name="DepreciationAmount_BETFNInventoryValLine">
-          <DataField>DepreciationAmount_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="DepreciationAmount_BETFNInventoryValLineFormat">
-          <DataField>DepreciationAmount_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="RevaluationAmount_BETFNInventoryValLine">
-          <DataField>RevaluationAmount_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="RevaluationAmount_BETFNInventoryValLineFormat">
-          <DataField>RevaluationAmount_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="RevaluationQuantity_BETFNInventoryValLine">
-          <DataField>RevaluationQuantity_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="RevaluationQuantity_BETFNInventoryValLineFormat">
-          <DataField>RevaluationQuantity_BETFNInventoryValLineFormat</DataField>
-        </Field>
-        <Field Name="NewTotalCostAmount_BETFNInventoryValLine">
-          <DataField>NewTotalCostAmount_BETFNInventoryValLine</DataField>
-        </Field>
-        <Field Name="NewTotalCostAmount_BETFNInventoryValLineFormat">
-          <DataField>NewTotalCostAmount_BETFNInventoryValLineFormat</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -4970,4 +4661,308 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Head_PrintDateTime">
+          <DataField>Head_PrintDateTime</DataField>
+        </Field>
+        <Field Name="Head_UserID">
+          <DataField>Head_UserID</DataField>
+        </Field>
+        <Field Name="CompanyInfo1Picture">
+          <DataField>CompanyInfo1Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfo2Picture">
+          <DataField>CompanyInfo2Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfo3Picture">
+          <DataField>CompanyInfo3Picture</DataField>
+        </Field>
+        <Field Name="ReportName">
+          <DataField>ReportName</DataField>
+        </Field>
+        <Field Name="TotalLocation">
+          <DataField>TotalLocation</DataField>
+        </Field>
+        <Field Name="Page">
+          <DataField>Page</DataField>
+        </Field>
+        <Field Name="Printed">
+          <DataField>Printed</DataField>
+        </Field>
+        <Field Name="SubTotal">
+          <DataField>SubTotal</DataField>
+        </Field>
+        <Field Name="Total">
+          <DataField>Total</DataField>
+        </Field>
+        <Field Name="Revaluation">
+          <DataField>Revaluation</DataField>
+        </Field>
+        <Field Name="Head_CopyText">
+          <DataField>Head_CopyText</DataField>
+        </Field>
+        <Field Name="Head_CopyNo">
+          <DataField>Head_CopyNo</DataField>
+        </Field>
+        <Field Name="No_BETFNInventoryValHeader">
+          <DataField>No_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="Description_BETFNInventoryValHeader">
+          <DataField>Description_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="Status_BETFNInventoryValHeader">
+          <DataField>Status_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="Status_Value">
+          <DataField>Status_Value</DataField>
+        </Field>
+        <Field Name="AgingType_BETFNInventoryValHeader">
+          <DataField>AgingType_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="AgingType_Value">
+          <DataField>AgingType_Value</DataField>
+        </Field>
+        <Field Name="CreationDate_Caption">
+          <DataField>CreationDate_Caption</DataField>
+        </Field>
+        <Field Name="CreationDate_BETFNInventoryValHeader">
+          <DataField>CreationDate_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="Createdby_BETFNInventoryValHeader">
+          <DataField>Createdby_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="ReferenceSeason_BETFNInventoryValHeader">
+          <DataField>ReferenceSeason_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="ReferenceDate_Caption">
+          <DataField>ReferenceDate_Caption</DataField>
+        </Field>
+        <Field Name="ReferenceDate_BETFNInventoryValHeader">
+          <DataField>ReferenceDate_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="PostedbyDate_BETFNInventoryValHeader">
+          <DataField>PostedbyDate_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="JournalTemplateName_BETFNInventoryValHeader">
+          <DataField>JournalTemplateName_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="JournalBatchName_BETFNInventoryValHeader">
+          <DataField>JournalBatchName_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="PostingDateReveluation_Caption">
+          <DataField>PostingDateReveluation_Caption</DataField>
+        </Field>
+        <Field Name="PostingDateRevaluation_BETFNInventoryValHeader">
+          <DataField>PostingDateRevaluation_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="JournalCreated_BETFNInventoryValHeader">
+          <DataField>JournalCreated_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="RevaluationPosted_BETFNInventoryValHeader">
+          <DataField>RevaluationPosted_BETFNInventoryValHeader</DataField>
+        </Field>
+        <Field Name="Inventory_Header">
+          <DataField>Inventory_Header</DataField>
+        </Field>
+        <Field Name="Inventory_HeaderFormat">
+          <DataField>Inventory_HeaderFormat</DataField>
+        </Field>
+        <Field Name="CostAmountTotAct_Header">
+          <DataField>CostAmountTotAct_Header</DataField>
+        </Field>
+        <Field Name="CostAmountTotAct_HeaderFormat">
+          <DataField>CostAmountTotAct_HeaderFormat</DataField>
+        </Field>
+        <Field Name="CostAmountTotExp_Header">
+          <DataField>CostAmountTotExp_Header</DataField>
+        </Field>
+        <Field Name="CostAmountTotExp_HeaderFormat">
+          <DataField>CostAmountTotExp_HeaderFormat</DataField>
+        </Field>
+        <Field Name="TotalDepreciationAmountExp_Caption">
+          <DataField>TotalDepreciationAmountExp_Caption</DataField>
+        </Field>
+        <Field Name="TotalDeprAmountExp_Header">
+          <DataField>TotalDeprAmountExp_Header</DataField>
+        </Field>
+        <Field Name="TotalDeprAmountExp_HeaderFormat">
+          <DataField>TotalDeprAmountExp_HeaderFormat</DataField>
+        </Field>
+        <Field Name="TotalRevaluationAmount_Header">
+          <DataField>TotalRevaluationAmount_Header</DataField>
+        </Field>
+        <Field Name="TotalRevaluationAmount_HeaderFormat">
+          <DataField>TotalRevaluationAmount_HeaderFormat</DataField>
+        </Field>
+        <Field Name="TotalRevaluationQuantity_Header">
+          <DataField>TotalRevaluationQuantity_Header</DataField>
+        </Field>
+        <Field Name="TotalRevaluationQuantity_HeaderFormat">
+          <DataField>TotalRevaluationQuantity_HeaderFormat</DataField>
+        </Field>
+        <Field Name="TotalNewCostAmount_Header">
+          <DataField>TotalNewCostAmount_Header</DataField>
+        </Field>
+        <Field Name="TotalNewCostAmount_HeaderFormat">
+          <DataField>TotalNewCostAmount_HeaderFormat</DataField>
+        </Field>
+        <Field Name="Location_BETFNInventoryValLine">
+          <DataField>Location_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="DocumentNo_Lines">
+          <DataField>DocumentNo_Lines</DataField>
+        </Field>
+        <Field Name="LineNo_Lines">
+          <DataField>LineNo_Lines</DataField>
+        </Field>
+        <Field Name="Item_Caption">
+          <DataField>Item_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_BETFNInventoryValLine">
+          <DataField>ItemNo_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Description_BETFNInventoryValLine">
+          <DataField>Description_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Brand_BETFNInventoryValLine">
+          <DataField>Brand_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Division_Caption">
+          <DataField>Division_Caption</DataField>
+        </Field>
+        <Field Name="Division_BETFNInventoryValLine">
+          <DataField>Division_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="MWG_Caption">
+          <DataField>MWG_Caption</DataField>
+        </Field>
+        <Field Name="MainWaregroup_BETFNInventoryValLine">
+          <DataField>MainWaregroup_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="ItemCategory_Caption">
+          <DataField>ItemCategory_Caption</DataField>
+        </Field>
+        <Field Name="ItemCategoryCode_BETFNInventoryValLine">
+          <DataField>ItemCategoryCode_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="InventoryPostingGroup_BETFNInventoryValLine">
+          <DataField>InventoryPostingGroup_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="MainWaregroupDescription_Lines">
+          <DataField>MainWaregroupDescription_Lines</DataField>
+        </Field>
+        <Field Name="ColourDescription_Lines">
+          <DataField>ColourDescription_Lines</DataField>
+        </Field>
+        <Field Name="CategoryDescription_Lines">
+          <DataField>CategoryDescription_Lines</DataField>
+        </Field>
+        <Field Name="DivisionDescription_Lines">
+          <DataField>DivisionDescription_Lines</DataField>
+        </Field>
+        <Field Name="Colour_BETFNInventoryValLine">
+          <DataField>Colour_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="SizeRun_BETFNInventoryValLine">
+          <DataField>SizeRun_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Size_BETFNInventoryValLine">
+          <DataField>Size_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="SequenceSize_Lines">
+          <DataField>SequenceSize_Lines</DataField>
+        </Field>
+        <Field Name="Source_Caption">
+          <DataField>Source_Caption</DataField>
+        </Field>
+        <Field Name="SourceSeason_BETFNInventoryValLine">
+          <DataField>SourceSeason_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="LastReceiptDate_Lines">
+          <DataField>LastReceiptDate_Lines</DataField>
+        </Field>
+        <Field Name="FirstLastReceiptDate">
+          <DataField>FirstLastReceiptDate</DataField>
+        </Field>
+        <Field Name="CalculatedAge_BETFNInventoryValLine">
+          <DataField>CalculatedAge_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Depreciation_Caption">
+          <DataField>Depreciation_Caption</DataField>
+        </Field>
+        <Field Name="Depreciation_BETFNInventoryValLine">
+          <DataField>Depreciation_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Depreciation_BETFNInventoryValLineFormat">
+          <DataField>Depreciation_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="UnitCost_Caption">
+          <DataField>UnitCost_Caption</DataField>
+        </Field>
+        <Field Name="InventoryValueperUnit_BETFNInventoryValLine">
+          <DataField>InventoryValueperUnit_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="InventoryValueperUnit_BETFNInventoryValLineFormat">
+          <DataField>InventoryValueperUnit_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="Inventory_Caption">
+          <DataField>Inventory_Caption</DataField>
+        </Field>
+        <Field Name="Inventory_BETFNInventoryValLine">
+          <DataField>Inventory_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="Inventory_BETFNInventoryValLineFormat">
+          <DataField>Inventory_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="InventoryAmount_Lbl">
+          <DataField>InventoryAmount_Lbl</DataField>
+        </Field>
+        <Field Name="CostAmountTotAct_BETFNInventoryValLine">
+          <DataField>CostAmountTotAct_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="CostAmountTotAct_BETFNInventoryValLineFormat">
+          <DataField>CostAmountTotAct_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="CostAmountTotExp_BETFNInventoryValLine">
+          <DataField>CostAmountTotExp_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="CostAmountTotExp_BETFNInventoryValLineFormat">
+          <DataField>CostAmountTotExp_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="DepreciationAmount_Caption">
+          <DataField>DepreciationAmount_Caption</DataField>
+        </Field>
+        <Field Name="DepreciationAmount_BETFNInventoryValLine">
+          <DataField>DepreciationAmount_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="DepreciationAmount_BETFNInventoryValLineFormat">
+          <DataField>DepreciationAmount_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="RevaluationAmount_BETFNInventoryValLine">
+          <DataField>RevaluationAmount_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="RevaluationAmount_BETFNInventoryValLineFormat">
+          <DataField>RevaluationAmount_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="RevaluationQuantity_BETFNInventoryValLine">
+          <DataField>RevaluationQuantity_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="RevaluationQuantity_BETFNInventoryValLineFormat">
+          <DataField>RevaluationQuantity_BETFNInventoryValLineFormat</DataField>
+        </Field>
+        <Field Name="NewTotalCostAmount_BETFNInventoryValLine">
+          <DataField>NewTotalCostAmount_BETFNInventoryValLine</DataField>
+        </Field>
+        <Field Name="NewTotalCostAmount_BETFNInventoryValLineFormat">
+          <DataField>NewTotalCostAmount_BETFNInventoryValLineFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

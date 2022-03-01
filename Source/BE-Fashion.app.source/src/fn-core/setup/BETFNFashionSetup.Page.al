@@ -946,6 +946,22 @@ page 5079200 "BET FN Fashion Setup"
                     Image = StatisticsDocument;
                     RunObject = Page "BET FN Reorganize Stats Tabs";
                 }
+                action("BE-Fashion Setup Guide")
+                {
+                    ApplicationArea = All;
+                    Caption = 'BE-Fashion Setup Guide';
+                    Tooltip = 'BE-Fashion Setup Guide';
+                    Image = Setup;
+                    Promoted = true;
+                    PromotedIsBig = true;
+                    PromotedCategory = Process;
+                    trigger OnAction()
+                    var
+                        BETFNFashionSetupWizard: Codeunit "BET FN Fashion Setup Wizard";
+                    begin
+                        BETFNFashionSetupWizard.OpenWizard(true);
+                    end;
+                }
             }
         }
         area(navigation)

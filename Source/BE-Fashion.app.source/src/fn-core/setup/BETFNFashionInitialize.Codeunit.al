@@ -641,5 +641,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
         // Verkaufspreispflicht in Verkaufsbelegen aktivieren
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
     end;
+
 }
 
