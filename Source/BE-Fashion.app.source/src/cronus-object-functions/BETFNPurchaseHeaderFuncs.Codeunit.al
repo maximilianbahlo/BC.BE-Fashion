@@ -397,5 +397,18 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         if (PurchaseHeader_PT."VAT Base Discount %" = xPurchaseHeader_PT."VAT Base Discount %") then
             IsHandled_P := true;
     end;
+
+    procedure SelectVendSendICWithoutSetupedFNIC(PurchaseHeader_PL: Record "Purchase Header")
+    var
+        BETFNIntercompanySetup_LT: Record "BET FN Intercompany Setup";
+        Error_LL: Label 'You cant use "Vendor %1 %2" in "Purchase %3 %4",\because the Vendor is connected with the IC Partner Code "%5" and the BE-Fashion Intercompany Module is not active.\Please set up BE-Fashion Intercompany or change the Vendor',
+                                Comment = '%1 = Vendor No., %2 = Vendor Name, %3 = Purchase Header Type, %4 = Purchase Header No., %5 = Purchase Header Buy-from IC Partner Code';
+    begin
+        // beterna RSI 02.03.2022
+        // PBI17461 - Check, if BE-Fashion Intercompany is setuped before using Vendor with IC Partner
+        BETFNIntercompanySetup_LT.get();
+        if (NOT BETFNIntercompanySetup_LT."Use Fashion IC") and (PurchaseHeader_PL."Send IC Document") then
+            error(Error_LL, PurchaseHeader_PL."Buy-from Vendor No.", PurchaseHeader_PL."Buy-from Vendor Name", PurchaseHeader_PL."Document Type", PurchaseHeader_PL."No.", PurchaseHeader_PL."Buy-from IC Partner Code");
+    end;
 }
 

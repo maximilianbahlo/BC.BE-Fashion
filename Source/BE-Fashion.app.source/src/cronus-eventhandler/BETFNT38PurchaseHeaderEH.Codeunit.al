@@ -62,6 +62,9 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
     begin
         // [cronus-object-functions] Initialize FN fields.
         PurchaseHeaderFunctions_LC.InitPurchaseHeader_FN(PurchHeader);
+
+        // [intercompany] If not BE-Fashion Intercompany is setuped AND the selected Vendor had an IC Partner, then error
+        PurchaseHeaderFunctions_LC.SelectVendSendICWithoutSetupedFNIC(PurchHeader);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Expected Receipt Date', false, false)]
