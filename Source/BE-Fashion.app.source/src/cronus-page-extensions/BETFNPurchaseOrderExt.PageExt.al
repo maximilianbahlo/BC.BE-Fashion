@@ -464,7 +464,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 var
                     ApprovalEntries: Page "Approval Entries";
                 begin
-                    ApprovalEntries.Setfilters(Database::"Purchase Header", Rec."Document Type".AsInteger(), Rec."No.");
+                    ApprovalEntries.SetRecordFilters(Database::"Purchase Header", Rec."Document Type", Rec."No.");
                     ApprovalEntries.Run();
                 end;
             }

@@ -234,12 +234,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 
     actions
     {
-        modify(List)
-        {
-            ShortcutKey = 'Shift+Ctrl+L';
-        }
-
-        addafter(List)
+        addfirst("&Receipt")
         {
             action("BET FN Statistics")
             {

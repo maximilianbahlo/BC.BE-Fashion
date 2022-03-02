@@ -1294,7 +1294,6 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Item Re&ferences';
-                        Visible = ItemReferenceVisible;
                         Image = Change;
                         RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -2073,8 +2072,6 @@ page 5138671 "BET FN Model Card"
         [InDataSet]
         IncludeInventoryEnable: Boolean;
         [InDataSet]
-        ItemReferenceVisible: Boolean;
-        [InDataSet]
         LotAccumulationPeriodEnable: Boolean;
         [InDataSet]
         MaterialNewVisible: Boolean;
@@ -2127,11 +2124,8 @@ page 5138671 "BET FN Model Card"
 
     trigger OnOpenPage()
     var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
-
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");

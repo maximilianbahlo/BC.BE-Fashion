@@ -77,10 +77,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
 
     actions
     {
-        modify(List)
-        {
-            ShortCutKey = 'Shift+Ctrl+L';
-        }
     }
 
     trigger OnAfterGetRecord()

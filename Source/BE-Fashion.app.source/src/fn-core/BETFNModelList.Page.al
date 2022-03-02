@@ -1048,7 +1048,6 @@ page 5138689 "BET FN Model List"
                     {
                         ApplicationArea = Suite;
                         Caption = 'Item References';
-                        Visible = ItemReferenceVisible;
                         Image = Change;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -1550,8 +1549,6 @@ page 5138689 "BET FN Model List"
         [InDataSet]
         ExtDocsVisible_G: Boolean;
         [InDataSet]
-        ItemReferenceVisible: Boolean;
-        [InDataSet]
         MaterialNewVisible_G: Boolean;
         [InDataSet]
         MaterialVisible_G: Boolean;
@@ -1574,11 +1571,8 @@ page 5138689 "BET FN Model List"
 
     trigger OnOpenPage()
     var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
-
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
 

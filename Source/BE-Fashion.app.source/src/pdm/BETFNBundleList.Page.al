@@ -609,7 +609,6 @@ page 5079318 "BET FN Bundle List"
                 {
                     ApplicationArea = Suite;
                     Caption = 'Item References';
-                    Visible = ItemReferenceVisible;
                     Image = Change;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -1154,8 +1153,6 @@ page 5079318 "BET FN Bundle List"
     var
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        [InDataSet]
-        ItemReferenceVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
@@ -1163,11 +1160,7 @@ page 5079318 "BET FN Bundle List"
         ExtendedPriceEnabled: Boolean;
 
     trigger OnOpenPage()
-    var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
-
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;

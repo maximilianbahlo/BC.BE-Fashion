@@ -958,7 +958,6 @@ page 5079217 "BET FN Bundle Card"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Item Re&ferences';
-                    Visible = ItemReferenceVisible;
                     Image = Change;
                     RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1531,14 +1530,11 @@ page 5079217 "BET FN Bundle Card"
     end;
 
     trigger OnOpenPage()
-    var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         Rec.FilterGroup(2);
         Rec.SetRange("BET FN Ingredient", false);
         Rec.SetRange("BET FN Item Type", Rec."BET FN Item Type"::Bundle);
         Rec.FilterGroup(0);
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
 
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
@@ -1555,8 +1551,6 @@ page 5079217 "BET FN Bundle Card"
         DampenerQtyEnable_G: Boolean;
         [InDataSet]
         IncludeInventoryEnable_G: Boolean;
-        [InDataSet]
-        ItemReferenceVisible: Boolean;
         [InDataSet]
         LotAccumulationPeriodEnable_G: Boolean;
         [InDataSet]

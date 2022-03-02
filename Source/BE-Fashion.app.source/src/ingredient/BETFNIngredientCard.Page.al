@@ -926,7 +926,6 @@ page 5138672 "BET FN Ingredient Card"
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Item Re&ferences';
-                        Visible = ItemReferenceVisible;
                         Image = Change;
                         RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1282,13 +1281,10 @@ page 5138672 "BET FN Ingredient Card"
     end;
 
     trigger OnOpenPage()
-    var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         Rec.FilterGroup(2);
         Rec.SetRange("BET FN Ingredient", true);
         Rec.FilterGroup(0);
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
 
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
@@ -1297,8 +1293,6 @@ page 5138672 "BET FN Ingredient Card"
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         ItemCostMgt: Codeunit ItemCostManagement;
-        [InDataSet]
-        ItemReferenceVisible: Boolean;
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
         ExtendedPriceEnabled: Boolean;

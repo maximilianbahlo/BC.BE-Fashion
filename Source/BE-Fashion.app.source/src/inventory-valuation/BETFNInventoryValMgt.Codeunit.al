@@ -407,20 +407,18 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
     // procedure SetStatus(var InventoryValuationHeader_PT: Record "BET FN Inventory Val. Header"; Status_P: Option)
     procedure SetStatus(var InventoryValuationHeader_PT: Record "BET FN Inventory Val. Header"; Status_P: Enum "BET FN Inventory Val Hd Status")
     begin
-        with InventoryValuationHeader_PT do begin
-            if Status = Status_P then
-                exit;
+        if InventoryValuationHeader_PT.Status = Status_P then
+            exit;
 
-            if Status_P = Status::Released then begin
-                if "Aging Type" = "Aging Type"::Season then
-                    TestField("Reference Season");
-                TestField("Reference Date");
-            end else
-                TestField("Journal Created", false);
+        if Status_P = InventoryValuationHeader_PT.Status::Released then begin
+            if InventoryValuationHeader_PT."Aging Type" = InventoryValuationHeader_PT."Aging Type"::Season then
+                InventoryValuationHeader_PT.TestField(InventoryValuationHeader_PT."Reference Season");
+            InventoryValuationHeader_PT.TestField(InventoryValuationHeader_PT."Reference Date");
+        end else
+            InventoryValuationHeader_PT.TestField(InventoryValuationHeader_PT."Journal Created", false);
 
-            Status := Status_P;
-            Modify();
-        end;
+        InventoryValuationHeader_PT.Status := Status_P;
+        InventoryValuationHeader_PT.Modify();
     end;
 
     procedure SetHideValidationDialog(NewHideValidationDialog_P: Boolean)

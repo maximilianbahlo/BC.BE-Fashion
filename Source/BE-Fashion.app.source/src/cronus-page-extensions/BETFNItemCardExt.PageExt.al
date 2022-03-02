@@ -57,7 +57,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Ident Numbers Type.';
             }
-            field("Label Type"; Rec."BET FN Label Type")
+            field("BET FN Label Type"; Rec."BET FN Label Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Label Type.';
@@ -749,7 +749,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 end;
             }
             #region [inventory-valuation]
-            action(InventoryValuation)
+            action("BET FN InventoryValuation")
             {
                 ApplicationArea = All;
                 Caption = 'Inventory Valuation';

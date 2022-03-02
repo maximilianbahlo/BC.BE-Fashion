@@ -345,12 +345,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
     actions
     {
-        modify(List)
-        {
-            ShortcutKey = 'Shift+Ctrl+L';
-        }
-
-        addafter(List)
+        addfirst("&Shipment")
         {
             action("BET FN Statistics")
             {

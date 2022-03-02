@@ -612,7 +612,6 @@ page 5232585 "BET FN Ingredient List"
                     {
                         ApplicationArea = Suite;
                         Caption = 'Item References';
-                        Visible = ItemReferenceVisible;
                         Image = Change;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -983,19 +982,13 @@ page 5232585 "BET FN Ingredient List"
     end;
 
     trigger OnOpenPage()
-    var
-        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
-        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
-
         // [price-calculation]
         ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
-        [InDataSet]
-        ItemReferenceVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         ExtendedPriceEnabled: Boolean;
