@@ -18,7 +18,21 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 CurrPage.Update(true);
             end;
         }
-
+        addafter(Status)
+        {
+            field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Type.';
+                Editable = True;
+            }
+            field("BET FN Order Season"; Rec."BET FN Order Season")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Season.';
+                Editable = True;
+            }
+        }
         addfirst("Sell-to")
         {
             field("BET FN Customer Comment"; Rec."BET FN Customer Comment")
@@ -27,6 +41,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 Tooltip = 'Specifies the Customer Comment.';
                 Editable = false;
             }
+
         }
 
         addafter("Work Description")
@@ -54,6 +69,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
             }
+
         }
 
         addafter("Payment Method Code")
