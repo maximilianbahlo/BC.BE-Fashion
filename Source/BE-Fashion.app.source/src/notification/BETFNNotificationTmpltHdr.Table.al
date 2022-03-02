@@ -205,12 +205,12 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         EmailFeature: Codeunit "Email Feature";
         EmailMessage: Codeunit "Email Message";
         EmailScenario: Codeunit "Email Scenario";
-        SMTPMail_LC: Codeunit "SMTP Mail";
         MailBodyCreated: Boolean;
         SenderUserID_L: Code[50];
         NAVNotificationTxt: Label 'BC Notification: Process %1:, %2, %3', Comment = '%1, %2, %3';
         Recipients: List of [Text];
-        Recipients_LL: List of [Text];
+        CCRecipients: List of [Text];
+        BCCRecipients: List of [Text];
         EmailBody: Text;
         Link_L: Text;
         SendResult_L: Text;
@@ -235,8 +235,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         if NOTTempReceipassigned_LT.FindSet(false, false) then
             repeat
                 UserSetup_LT.Get(NOTTempReceipassigned_LT."User ID");
-                Clear(Recipients_LL);
-                Recipients_LL.Add(UserSetup_LT."E-Mail");
                 if UserSetup_LT."E-Mail" <> '' then
                     if not MailBodyCreated then begin
 
@@ -265,14 +263,12 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
                         MailBodyCreated := true;
                     end else begin
-                        Recipients.Add(UserSetup_LT."E-Mail");
-                        // OBSOLETE: EmailMessage.Create kann kein CC
-                        // case NOTTempReceipassigned_LT."Receiver Type" of
-                        //     NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":
-                        //         SMTPMail_LC.AddRecipients(Recipients);
-                        //     NOTTempReceipassigned_LT."Receiver Type"::Information:
-                        //         SMTPMail_LC.AddCC(Recipients);
-                        // end;
+                        case NOTTempReceipassigned_LT."Receiver Type" of
+                            NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":
+                                Recipients.Add(UserSetup_LT."E-Mail");
+                            NOTTempReceipassigned_LT."Receiver Type"::Information:
+                                CCRecipients.Add(UserSetup_LT."E-Mail");
+                        end;
                     end;
             until NOTTempReceipassigned_LT.Next() = 0;
 
@@ -285,25 +281,9 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
         // Send E-Mail
         if MailBodyCreated then begin
-            if EmailFeature.IsEnabled() then begin
-                EmailMessage.Create(Recipients, Subject, EmailBody, true);
-                EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
-                Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
-            end else begin
-                // OBSOLETE 
-                SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
-                                          SenderUserSetup_LT."E-Mail",
-                                          Recipients_LL,
-                                          Subject,
-                                          '');
-
-                if not SMTPMail_LC.Send() then
-                    if GuiAllowed() then begin
-                        SendResult_L := SMTPMail_LC.GetLastSendMailErrorText();
-                        if SendResult_L <> '' then
-                            Message(SendResult_L);
-                    end;
-            end;
+            EmailMessage.Create(Recipients, Subject, EmailBody, true, CCRecipients, BCCRecipients);
+            EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
+            Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
         end;
     end;
 
