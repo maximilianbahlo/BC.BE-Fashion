@@ -16,7 +16,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
     end;
-
+    
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
@@ -63,9 +63,6 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     begin
         // [cronus-object-functions] Initialize FN fields on new sales header.
         SalesHeaderFunctions_LC.InitSalesHeader_FN(SalesHeader);
-
-        // [intercompany] If not BE-Fashion Intercompany is setuped AND the selected Customer had an IC Partner, then error
-        SalesHeaderFunctions_LC.SelectCustSendICWithoutSetupedFNIC(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnUpdateSalesLineByChangedFieldName', '', false, false)]

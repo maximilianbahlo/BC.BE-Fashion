@@ -725,19 +725,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader.Modify();
     end;
 
-    procedure SelectCustSendICWithoutSetupedFNIC(SalesHeader_PL: Record "Sales Header")
-    var
-        BETFNIntercompanySetup_LT: Record "BET FN Intercompany Setup";
-        Error_LL: Label 'You cant use "Customer %1 %2" in "Sales %3 %4",\because the Customer is connected with the IC Partner Code "%5" and the BE-Fashion Intercompany Module is not active.\Please set up BE-Fashion Intercompany or change the Customer',
-                                Comment = '%1 = Customer No., %2 = Customer Name, %3 = Sales Header Type, %4 = Sales Header No., %5 = Sales Header Buy-from IC Partner Code';
-    begin
-        // beterna RSI 02.03.2022
-        // PBI17461 - Check, if BE-Fashion Intercompany is setuped before using Customer with IC Partner
-        BETFNIntercompanySetup_LT.get();
-        if (NOT BETFNIntercompanySetup_LT."Use Fashion IC") and (SalesHeader_PL."Send IC Document") then
-            error(Error_LL, SalesHeader_PL."Sell-to Customer No.", SalesHeader_PL."Sell-to Customer Name", SalesHeader_PL."Document Type", SalesHeader_PL."No.", SalesHeader_PL."Sell-to IC Partner Code");
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
