@@ -503,6 +503,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     var
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
+        SalesLine2_LT: Record "Sales Line";
         NewSalesLine_LT: Record "Sales Line";
         OldSalesLine_LT: Record "Sales Line";
         SourceItem_LT: Record Item;
@@ -564,12 +565,15 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         end;
                     end;
 
+                    SalesLine2_LT.LockTable();
+                    SalesLine2_LT.get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+
                     case OrderCorrectionLine_PT.Type of
                         OrderCorrectionLine_PT.Type::Substitute,
                         OrderCorrectionLine_PT.Type::Cancel:
                             begin
-                                SalesLine_LT.Validate("BET FN Canceled Quantity", SalesLine_LT."BET FN Canceled Quantity" + QuantityToCancel_L);
-                                SalesLine_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+                                SalesLine2_LT.Validate("BET FN Canceled Quantity", SalesLine2_LT."BET FN Canceled Quantity" + QuantityToCancel_L);
+                                SalesLine2_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
                                     // Ursprungsartikel Prüfung ob Standardartikel
@@ -601,28 +605,28 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                             begin
                                 UpdateShipmentDateWhseShip(OrderCorrectionLine_PT, Database::"Sales Line", SalesLine_LT."Document Type",
                                                            SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                                SalesLine_LT.Validate("Shipment Date", OrderCorrectionLine_PT."New Shipment Date");
+                                SalesLine2_LT.Validate("Shipment Date", OrderCorrectionLine_PT."New Shipment Date");
                             end;
                         OrderCorrectionLine_PT.Type::"Order Text":
                             CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
                     end;
 
-                    if SalesLine_LT."Unit Price" <> OldSalesLine_LT."Unit Price" then
-                        SalesLine_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
-                    if SalesLine_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" then
-                        SalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
-                    SalesLine_LT.Modify();
+                    if SalesLine2_LT."Unit Price" <> OldSalesLine_LT."Unit Price" then
+                        SalesLine2_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
+                    if SalesLine2_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" then
+                        SalesLine2_LT.Validate("Line Discount %", OldSalesLine_LT."Line Discount %");
+                    SalesLine2_LT.Modify();
 
                     EntriesExisting_P := true;
 
                     // Korrekturposten schreiben
                     CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
-                                          Database::"Sales Line", SalesLine_LT."Document Type", SalesLine_LT."Document No.",
-                                          SalesLine_LT."Line No.",
+                                          Database::"Sales Line", SalesLine2_LT."Document Type", SalesLine2_LT."Document No.",
+                                          SalesLine2_LT."Line No.",
                                           NewSalesLine_LT."Line No.",
-                                          0, SalesLine_LT."Sell-to Customer No.",
-                                          OldSalesLine_LT.Quantity, SalesLine_LT."BET FN Canceled Quantity" - OldSalesLine_LT."BET FN Canceled Quantity",
-                                          SalesLine_LT."Shipment Date");
+                                          0, SalesLine2_LT."Sell-to Customer No.",
+                                          OldSalesLine_LT.Quantity, SalesLine2_LT."BET FN Canceled Quantity" - OldSalesLine_LT."BET FN Canceled Quantity",
+                                          SalesLine2_LT."Shipment Date");
                 end;
             until SalesLine_LT.Next() = 0;
 
@@ -701,7 +705,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         WarehouseShipmentLine_LT.SetRange("Source Subtype", DocumentType_P);
         WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
         WarehouseShipmentLine_LT.SetRange("Source Line No.", DocumentLineNo_P);
-        if WarehouseShipmentLine_LT.FindSet() then
+        if WarehouseShipmentLine_LT.FindSet(true, false) then
             repeat
                 UpdateLine_L := WarehouseShipmentLine_LT."Shipment Date" <> OrderCorrectionLine_PT."New Shipment Date";
                 if UpdateLine_L then begin
