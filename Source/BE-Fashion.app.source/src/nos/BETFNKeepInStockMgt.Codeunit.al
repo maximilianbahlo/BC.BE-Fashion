@@ -159,7 +159,6 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         Count_L: Integer;
         DecimalBuffer_L: Decimal;
     begin
-        DistributionHeaderPurchase_PT.TestField(DistributionHeaderPurchase_PT."Allocation Type", DistributionHeaderPurchase_PT."Allocation Type"::Inventory);
         DistributionHeaderPurchase_PT.TestField("No.");
 
         DistributionLinePurchase_LT.Reset();
