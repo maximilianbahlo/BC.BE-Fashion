@@ -200,6 +200,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [edi] EDI Exportposten erstellen
         CheckDESADV_FN(PostedWhseShpmtHeader_LT);
+
+        OnAfterPostWhseShipment_FN(PostedWhseShpmtHeader_LT);
     end;
 
     /// <summary>
@@ -403,5 +405,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     local procedure OnPreparePostingFNOnBeforeSetQtyToShipFromPackageToWhseShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Location: Record Location; IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostWhseShipment_FN(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
+    begin
+    end;
+
 }
 
