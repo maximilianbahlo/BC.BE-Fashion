@@ -1783,7 +1783,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     /// Verkaufsrechnung erstellen und buchen.
     /// </summary>
     /// <param name="ShippingNo_P"></param>
-    local procedure BETFNCreateAndPostSalesInvoice(ShippingNo_P: Code[10])
+    local procedure BETFNCreateAndPostSalesInvoice(ShippingNo_P: Code[20])
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
     begin
