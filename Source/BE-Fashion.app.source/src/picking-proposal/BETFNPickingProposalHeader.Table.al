@@ -204,7 +204,15 @@ table 5232714 "BET FN Picking Proposal Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Whs. Shipments for User';
-            TableRelation = User;
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                UserSelection: Codeunit "User Selection";
+            begin
+                UserSelection.ValidateUserName("Whs. Shipments for User");
+            end;
         }
         field(80; "Allocable Amount (LCY)"; Decimal)
         {

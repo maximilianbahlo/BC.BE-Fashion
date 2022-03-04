@@ -62,6 +62,7 @@ page 5232717 "BET FN Picking Proposal"
                 field("Whs. Shipments for User"; Rec."Whs. Shipments for User")
                 {
                     ApplicationArea = All;
+                    LookupPageID = "User Lookup";
                     Tooltip = 'Specifies the user.';
                 }
                 field(Status; Rec.Status)
