@@ -1798,7 +1798,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     /// Geb. Warenausgang und Geb. Verkaufsrechnung drucken.
     /// </summary>
     /// <param name="ShippingNo_P"></param>
-    local procedure BETFNPrintDocuments(ShippingNo_P: Code[10])
+    local procedure BETFNPrintDocuments(ShippingNo_P: Code[20])
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
     begin
