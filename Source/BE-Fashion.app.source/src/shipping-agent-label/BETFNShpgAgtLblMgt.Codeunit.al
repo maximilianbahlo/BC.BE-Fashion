@@ -1462,7 +1462,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>_') +
                            Format(Time(), 0, '<Hours24,2><Filler Character,0><Minutes,2><Filler Character,0>_<Seconds,2><Filler Character,0><Thousands,3><Filler Character,0>') + '_';
 
-        exit(CopyStr(TimeStamp_L + Name_P + Ext_P, 1, 250));
+        exit(CopyStr(Path_P + TimeStamp_L + Name_P + Ext_P, 1, 250));
     end;
 
     procedure DelFromBigText(TextToDelete_P: Text; var ResponseText_P: BigText)
