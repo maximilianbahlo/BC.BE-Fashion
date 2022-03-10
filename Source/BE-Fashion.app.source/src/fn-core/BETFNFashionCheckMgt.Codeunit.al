@@ -33,6 +33,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if Rec."Item Charge No." <> '' then
             exit;
 
+        if rec.Adjustment or (rec."Value Entry Type" = rec."Value Entry Type"::Rounding) then
+            exit;
+
         // Lagerort muss Mandant zugeordnet sein
         CheckCompanyLocation(Rec); // BEDAV FN BSF 09.07.2015
 
