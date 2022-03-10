@@ -35,20 +35,21 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-                    Caption = 'Item No.  (alt. Nr.2)  Fast entry';
+                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         Item_LT: Record Item;
                         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
                     begin
-                        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
                             ItemNo2_G := Item_LT."No. 2";
 
-                        Rec.Modify(true);
-                        TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true);
-                        Clear(ItemNo2_G);
+                            Rec.Modify(true);
+                            TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true, Item_LT."No.");
+                            Clear(ItemNo2_G);
+                        end;
                         CurrPage.Update(false);
                     end;
 
@@ -57,7 +58,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
                     begin
                         Rec.Modify(true);
-                        TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true);
+                        TransferHeaderFunctions_LC.InsertTransferLineFromItemNo2_FN(ItemNo2_G, Rec, true, '');
                         Clear(ItemNo2_G);
                         CurrPage.Update(false);
                     end;

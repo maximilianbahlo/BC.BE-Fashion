@@ -321,7 +321,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         Message(FinishedMsg);
     end;
 
-    procedure InsertTransferLineFromItemNo2_FN(var ItemNo_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean)
+    procedure InsertTransferLineFromItemNo2_FN(var ItemNo2_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean; ItemNo_P: code[20])
     var
         TransferLine_LT: Record "Transfer Line";
         Item_LT: Record Item;
@@ -331,20 +331,24 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
         // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
         // BEDAV SF 27.04.15
-        if ItemNo_P = '' then
-            exit;
+
 
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
-        Item_LT.Reset();
-        Item_LT.SetCurrentKey("No. 2");
-        Item_LT.SetRange("No. 2", ItemNo_P);
 
-        if Item_LT.IsEmpty() then
-            if not Item_LT.Get(ItemNo_P) then
-                exit
-            else
+        if ItemNo_P <> '' then
+            Item_LT.Get(ItemNo_P)
+        else begin
+            Item_LT.Reset();
+            Item_LT.SetCurrentKey("No. 2");
+            Item_LT.SetRange("No. 2", ItemNo2_P);
+
+            if Item_LT.IsEmpty() then begin
+                if not Item_LT.Get(ItemNo2_P) then
+                    exit;
+            end else
                 Item_LT.FindFirst();
+        end;
 
         ItemNo_P := '';
 
