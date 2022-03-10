@@ -200,6 +200,22 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
 
     keys
     {
+
+        key(BETFNKey3; "Item Ledger Entry No.", "Document No.", "Document Line No.")
+        {
+        }
+        key(BETFNKey7; "Item No.", "Valuation Date", "Location Code", "Variant Code")
+        {
+            IncludedFields = "Cost Amount (Expected)", "Cost Amount (Actual)", "Cost Amount (Expected) (ACY)", "Cost Amount (Actual) (ACY)", "Item Ledger Entry Quantity", "Invoiced Quantity";
+        }
+        key(BETFNKey21; "Item No.", "Location Code", "Item Ledger Entry Type", "Variant Code", "Posting Date")
+        {
+            IncludedFields = "Item Ledger Entry Quantity";
+        }
+        key(BETFNKey25; "Item Ledger Entry Type", "Order No.", "Valuation Date")
+        {
+        }
+
         // Fashion Keys:  Item No.,Variant Code,Colour,Size Run,Size,Item Ledger Entry Type,Location Code,Entry Type,Phys. Inventory,Drop Shipment,Item Category Code,Posting Date  => Item
         //                Location Code,Item Category Code,Vendor No.,Season,Item Ledger Entry Type,Entry Type,Posting Date,Phys. Inventory  => Locationcode
         //                Source Type,Source No.,Item Ledger Entry Type,Item No.,Posting Date  => Kontakte
@@ -209,125 +225,15 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         //                Item No.,Location Code,Item Ledger Entry Type,Colour,Season,Posting Date  => Preisverwaltung
         //                Item No.,Colour,Location Code,Item Ledger Entry Type,Posting Date,Size Run,Size,Is IC Sale
         // Fashion diverse Schlüssel sind auf MaitainSQLIndex nein gestellt und können bei Bedarf aktiviert werden
+        // Schlüssel aufgeräumt:
+        //          alte Fashion schlüssel die im Standard sind entfernt
+        //          benötigte Schlüssel angelegt
         //
-        // Alte Fashion Keys:
-        // key(Key1; "Entry No.")
-        // {
-        //     Clustered = true;
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key2; "Item Ledger Entry No.", "Entry Type")
-        // {
-        //     SumIndexFields = "Invoiced Quantity", "Sales Amount (Expected)", "Sales Amount (Actual)", "Cost Amount (Expected)", "Cost Amount (Actual)", "Cost Amount (Non-Invtbl.)", "Cost Amount (Expected) (ACY)", "Cost Amount (Actual) (ACY)", "Cost Amount (Non-Invtbl.)(ACY)", "Purchase Amount (Actual)", "Purchase Amount (Expected)", "Discount Amount";
-        // }
-        // key(Key3; "Item Ledger Entry No.", "Document No.", "Document Line No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key4; "Item No.", "Posting Date", "Item Ledger Entry Type", "Entry Type", "Variance Type", "Item Charge No.", "Location Code", "Variant Code")
-        // {
-        //     SumIndexFields = "Invoiced Quantity", "Sales Amount (Expected)", "Sales Amount (Actual)", "Cost Amount (Expected)", "Cost Amount (Actual)", "Cost Amount (Non-Invtbl.)", "Purchase Amount (Actual)", "Expected Cost Posted to G/L", "Cost Posted to G/L", "Item Ledger Entry Quantity", "Cost Amount (Expected) (ACY)", "Cost Amount (Actual) (ACY)";
-        // }
-        // key(Key5; "Item No.", "Posting Date", "Item Ledger Entry Type", "Entry Type", "Variance Type", "Item Charge No.", "Location Code", "Variant Code", "Global Dimension 1 Code", "Global Dimension 2 Code", "Source Type", "Source No.")
-        // {
-        //     Enabled = false;
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Invoiced Quantity", "Sales Amount (Expected)", "Sales Amount (Actual)", "Cost Amount (Expected)", "Cost Amount (Actual)", "Cost Amount (Non-Invtbl.)", "Purchase Amount (Actual)", "Expected Cost Posted to G/L", "Cost Posted to G/L", "Item Ledger Entry Quantity";
-        // }
-        // key(Key6; "Document No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key7; "Item No.", "Valuation Date", "Location Code", "Variant Code")
-        // {
-        //     SumIndexFields = "Cost Amount (Expected)", "Cost Amount (Actual)", "Cost Amount (Expected) (ACY)", "Cost Amount (Actual) (ACY)", "Item Ledger Entry Quantity";
-        // }
-        // key(Key8; "Source Type", "Source No.", "Item No.", "Posting Date", "Entry Type", Adjustment, "Item Ledger Entry Type")
-        // {
-        //     SumIndexFields = "Discount Amount", "Cost Amount (Non-Invtbl.)", "Cost Amount (Actual)", "Cost Amount (Expected)", "Sales Amount (Actual)", "Sales Amount (Expected)", "Invoiced Quantity";
-        // }
-        // key(Key9; "Item Charge No.", "Inventory Posting Group", "Item No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key10; "Capacity Ledger Entry No.", "Entry Type")
-        // {
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Cost Amount (Actual)", "Cost Amount (Actual) (ACY)";
-        // }
-        // key(Key11; "Order Type", "Order No.", "Order Line No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key12; "Source Type", "Source No.", "Global Dimension 1 Code", "Global Dimension 2 Code", "Item No.", "Posting Date", "Entry Type", Adjustment)
-        // {
-        //     Enabled = false;
-        //     SumIndexFields = "Discount Amount", "Cost Amount (Non-Invtbl.)", "Cost Amount (Actual)", "Cost Amount (Expected)", "Sales Amount (Actual)", "Sales Amount (Expected)", "Invoiced Quantity";
-        // }
-        // key(Key13; "Job No.", "Job Task No.", "Document No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key14; "Item Ledger Entry Type", "Posting Date", "Item No.", "Inventory Posting Group", "Dimension Set ID")
-        // {
-        //     SumIndexFields = "Invoiced Quantity", "Sales Amount (Actual)", "Purchase Amount (Actual)";
-        // }
-        // key(Key15; "Item No.", "Variant Code", Colour, "Size Run", Size, "Item Ledger Entry Type", "Location Code", "Entry Type", "Phys. Inventory", "Drop Shipment", "Item Category Code", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Realized Gross Sales Amount", "Cost Amount (LCY)", "Discount Amount Gross (LCY)", "Discount Amount", "Item Ledger Entry Quantity", "Gross Sales Amount (LCY)", "Invoiced Quantity", "To Real. Net Sales Am. (LCY)", "Sales Amount (Actual)";
-        // }
-        // key(Key16; "Location Code", "Item Category Code", "Vendor No.", Season, "Item Ledger Entry Type", "Entry Type", "Posting Date", "Phys. Inventory")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Realized Gross Sales Amount", "Cost Amount (LCY)", "Discount Amount Gross (LCY)", "Sales Amount (Actual)", "Discount Amount", "Item Ledger Entry Quantity", "Gross Sales Amount (LCY)";
-        // }
-        // key(Key17; "Source Type", "Source No.", "Item Ledger Entry Type", "Item No.", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Discount Amount", "Cost Amount (Non-Invtbl.)", "Sales Amount (Actual)", "Realized Gross Sales Amount";
-        // }
-        // key(Key18; "Location Code", "Item Category Code", Brand, "Item Ledger Entry Type", "Entry Type", "Phys. Inventory", "Source Type", "Source No.", "Purchase Type", "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Realized Gross Sales Amount", "Cost Amount (LCY)", "Discount Amount Gross (LCY)", "Discount Amount", "Item Ledger Entry Quantity", "Gross Sales Amount (LCY)", "Invoiced Quantity", "To Real. Net Sales Am. (LCY)", "Sales Amount (Actual)";
-        // }
-        // key(Key19; "Item Ledger Entry Type", "Sales Report Created", "Expected Cost", Adjustment, "Vendor No.", "Location Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        // }
-        // key(Key20; "Lot No.", "Serial No.", "Location Code", "Item Ledger Entry Type", "Posting Date")
-        // {
-        //     SumIndexFields = "Item Ledger Entry Quantity";
-        // }
-        // key(Key21; "Item No.", "Location Code", "Item Ledger Entry Type", Colour, Season, "Posting Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Item Ledger Entry Quantity";
-        // }
+        // übrige Alte Fashion Keys:             
         // key(Key22; "Item No.", Colour, "Location Code", "Item Ledger Entry Type", "Posting Date", "Size Run", Size, "Is IC Sale")
         // {
         //     SumIndexFields = "Item Ledger Entry Quantity";
-        // }
-        // key(Key23; "Item Ledger Entry No.", "Valuation Date")
-        // {
-        //     Enabled = false;
-        // }
-        // key(Key24; "Location Code", "Inventory Posting Group")
-        // {
-        // }
-        // key(Key25; "Item Ledger Entry Type", "Order No.", "Valuation Date")
-        // {
-        // }
+        // }              
+
     }
 }
