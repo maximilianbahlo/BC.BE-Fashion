@@ -41,6 +41,11 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 Style = Strong;
                 StyleExpr = true;
             }
+            field("BET FN Prepay. per Whse. Shpt."; Rec."BET FN Prepay. per Whse. Shpt.")
+            {
+                ToolTip = 'Specifies the value of the BET FN Prepayment per Whse. Shpt. field.';
+                ApplicationArea = All;
+            }
         }
 
         addafter(City)

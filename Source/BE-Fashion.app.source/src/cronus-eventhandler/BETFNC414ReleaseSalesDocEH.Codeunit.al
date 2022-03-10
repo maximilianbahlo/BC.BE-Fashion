@@ -104,5 +104,24 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         // [cronus-object-functions] FN Prüfungen für Prepayment.
         ReleaseSalesDocumentFcts_LC.CheckIfUnpostedPrepaymentExists(SalesHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnPerformManualReleaseOnBeforeTestSalesPrepayment', '', false, false)]
+    local procedure OnPerformManualReleaseOnBeforeTestSalesPrepayment_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
+    var
+        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
+    begin
+        // Anpassungen FN Prüfungen für Prepayment.
+        ReleaseSalesDocumentFcts_LC.OnPerformManualReleaseOnBeforeTestSalesPrepayment(SalesHeader, PreviewMode, IsHandled);
+    end;
+
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnCodeOnAfterCalcShouldSetStatusPrepayment', '', false, false)]
+    local procedure OnCodeOnAfterCalcShouldSetStatusPrepayment_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
+    var
+        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
+    begin
+        // Anpassungen FN Prüfungen für Prepayment.
+        ReleaseSalesDocumentFcts_LC.OnCodeOnAfterCalcShouldSetStatusPrepayment(SalesHeader, PreviewMode, ShouldSetStatusPrepayment);
+    end;
 }
 

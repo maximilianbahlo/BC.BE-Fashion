@@ -172,5 +172,25 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
         // ...beterna MTH 28.08.18
     end;
+
+    procedure OnPerformManualReleaseOnBeforeTestSalesPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
+    var
+        Location: Record Location;
+    begin
+        if SalesHeader."Location Code" <> '' then begin
+            Location.Get(SalesHeader."Location Code");
+            if Location."BET FN Prepay. per Whse. Shpt." then
+                IsHandled := true;
+        end;
+    end;
+
+    procedure OnCodeOnAfterCalcShouldSetStatusPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
+    var
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        SalesLineDummy: Record "Sales Line";
+    begin
+        if ShouldSetStatusPrepayment then
+            ReleaseSalesDocument.CalcAndUpdateVATOnLines(SalesHeader, SalesLineDummy);
+    end;
 }
 

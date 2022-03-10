@@ -608,6 +608,11 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             FieldClass = FlowFilter;
             TableRelation = "BET FN Location Group";
         }
+        field(5594101; "BET FN Prepay. per Whse. Shpt."; Boolean)
+        {
+            Caption = 'BET FN Prepayment per Whse. Shpt.';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys
