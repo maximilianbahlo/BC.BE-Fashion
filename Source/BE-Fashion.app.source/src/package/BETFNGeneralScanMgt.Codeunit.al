@@ -389,7 +389,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
             PackageHeader_LT.PrintDefaultLabel(PackageHeader_LT, false);
 
         Commit();
-        Message(PackageCreatedMsg, PackageHeader_LT."No.");
+        if AskConfirm_P then
+            Message(PackageCreatedMsg, PackageHeader_LT."No.");
     end;
 
     procedure UpdatePackageTypeOnPackage(var PackageHeader_PT: Record "BET FN Package Header")
