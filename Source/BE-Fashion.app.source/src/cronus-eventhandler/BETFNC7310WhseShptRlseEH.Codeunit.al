@@ -22,6 +22,9 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
 
         // [prepayment] Prüfung Vorauskasse notwendig.
         PrepaymentFNMgt_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
+        OnAfterOnBeforeRelease(WarehouseShipmentHeader);
+
+
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnAfterRelease', '', false, false)]
@@ -56,6 +59,12 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
     begin
         // [cronus-object-functions] Fill FN fields.
         WhseShipmentReleFunctions_LC.FillFNFieldsOnReopen(WarehouseShipmentHeader);
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnBeforeRelease(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
     end;
 }
 
