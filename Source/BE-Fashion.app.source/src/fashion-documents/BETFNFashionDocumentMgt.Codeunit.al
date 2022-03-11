@@ -471,9 +471,11 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure DeleteMediaOnColoursAssigned(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        Item: Record Item;
     begin
         BETFNFashionDocument.TestField("Source Table", Database::Item);
-        BETFNColoursAssigned.GetBySystemId(BETFNFashionDocument."Source SystemId");
+        Item.GetBySystemId(BETFNFashionDocument."Source SystemId");
+        BETFNColoursAssigned.Get(Item."No.", BETFNFashionDocument."Colour Code");
         if not IsNullGuid(BETFNColoursAssigned."Picture (Media)".MediaId()) then begin
             Clear(BETFNColoursAssigned."Picture (Media)");
             BETFNColoursAssigned.Modify();
