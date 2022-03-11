@@ -170,13 +170,12 @@ table 5079390 "BET FN Receipt Book"
             Caption = 'User ID';
             Editable = false;
         }
-        field(37; "Source Document"; Option)
+        field(37; "Source Document"; Enum "BET FN Rcpt Bk. Src. Doc. Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document';
             Description = 'FD 17.12.15 SM';
-            OptionCaption = ' ,Purchase Order,Advice,Sales Return Order';
-            OptionMembers = " ","Purchase Order",Advice,"Sales Return Order";
+
         }
         field(38; "Source Document No."; Code[20])
         {
