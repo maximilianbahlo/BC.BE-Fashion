@@ -282,7 +282,12 @@ table 5079390 "BET FN Receipt Book"
         GetSourceDocInbound_LC: Codeunit "Get Source Doc. Inbound";
         GetSourceDocInboundFunc_LC: Codeunit "BET FN Get Src Doc Inbnd Func";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateWhseReceipt(ReceiptBook_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // BEDAV FD 17.12.15
         ReceiptBook_PT.TestField("Source Document No.");
 
@@ -310,6 +315,11 @@ table 5079390 "BET FN Receipt Book"
             ReceiptBook_PT.Status := ReceiptBook_PT.Status::"In Process";
             ReceiptBook_PT.Modify();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateWhseReceipt(var ReceiptBook_PT: Record "BET FN Receipt Book"; var IsHandled: Boolean)
+    begin
     end;
 }
 
