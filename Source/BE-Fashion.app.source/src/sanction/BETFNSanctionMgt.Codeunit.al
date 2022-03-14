@@ -69,9 +69,14 @@ codeunit 5407665 "BET FN Sanction Mgt"
         SanctionHeader_LT: Record "BET FN Sanction Header";
         OrderNo_L: Code[20];
         OneSanctionPerOrder_L: Boolean;
+        IsHandled: Boolean;
         CreateSanctionListQst: Label 'More than one Purchase Order were found to %1 %2.\Do you want to create a Sanction List per Purchase Order?', Comment = '%1, %2';
         NoSanctionListCanBeCreatedErr: Label 'No Sanction List can be created for %1 %2.', Comment = '%1, %2';
     begin
+        OnBeforeCreateSanctionFromReceiptBook(ReceiptBook_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         if not (ReceiptBook_PT."Source Document" in [ReceiptBook_PT."Source Document"::Advice, ReceiptBook_PT."Source Document"::"Purchase Order"]) then
             Error(NoSanctionListCanBeCreatedErr, ReceiptBook_PT.FieldCaption("Source Document"), ReceiptBook_PT."Source Document");
         ReceiptBook_PT.TestField("Source Document No.");
@@ -347,6 +352,11 @@ codeunit 5407665 "BET FN Sanction Mgt"
             SanctionHeader_PT.Status::Finished:
                 Error(SanctionAlreadyClosedErr);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSanctionFromReceiptBook(ReceiptBook_PT: Record "BET FN Receipt Book"; var IsHandled: Boolean)
+    begin
     end;
 }
 
