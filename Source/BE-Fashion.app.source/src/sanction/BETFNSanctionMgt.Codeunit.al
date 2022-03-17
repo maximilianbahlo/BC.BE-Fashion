@@ -178,6 +178,7 @@ codeunit 5407665 "BET FN Sanction Mgt"
         CreateCreditMemoQst: Label 'Do you really want to create a Credit Memo to this Sanction List?';
         CreditMemoHasBeenPostedMsg: Label 'A Credit Memo has already been posted to this Sanction List.';
         CreatingCreditMemoMsg: Label 'Creating Credit Memo';
+        IsHandled: Boolean;
     begin
         if SanctionHeader_PT.Status = SanctionHeader_PT.Status::Open then
             SanctionHeader_PT.FieldError(Status);
@@ -215,7 +216,11 @@ codeunit 5407665 "BET FN Sanction Mgt"
         //Gutschrift Kopf + Zeilen
         SanctionHeader_LT.Reset();
         if SanctionHeader_LT.Get(SanctionHeader_PT."No.") then begin
-            SanctionHeader_LT.TestField("Order No.");
+            IsHandled := false;
+            OnCreateCreateCreditMemoOnBeforeTestFieldOrderNo(SanctionHeader_LT, IsHandled);
+            if not IsHandled then
+                SanctionHeader_LT.TestField("Order No.");
+
             SanctionHeader_LT.TestField("Vendor No.");
 
             SanctionLine_LT.Reset();
@@ -356,6 +361,11 @@ codeunit 5407665 "BET FN Sanction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSanctionFromReceiptBook(ReceiptBook_PT: Record "BET FN Receipt Book"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateCreateCreditMemoOnBeforeTestFieldOrderNo(SanctionHeader_LT: Record "BET FN Sanction Header"; IsHandled: Boolean)
     begin
     end;
 }
