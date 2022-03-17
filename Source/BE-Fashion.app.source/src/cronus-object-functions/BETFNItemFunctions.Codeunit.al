@@ -97,7 +97,12 @@ codeunit 5079410 "BET FN Item Functions"
         ItemJournalLine_LT: Record "Item Journal Line";
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateEANCards_FN(Item_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 26.07.2019
         // Übernommen aus TAB27
 
@@ -866,6 +871,11 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyDefaultValuesFromItemCategory(ItemCategory_LT: Record "Item Category"; var Item_PT: Record Item; var xItem_PT: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateEANCards_FN(Item_PT: Record Item; var IsHandled: Boolean)
     begin
     end;
 }
