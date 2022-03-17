@@ -217,7 +217,7 @@ codeunit 5407665 "BET FN Sanction Mgt"
         SanctionHeader_LT.Reset();
         if SanctionHeader_LT.Get(SanctionHeader_PT."No.") then begin
             IsHandled := false;
-            OnCreateCreateCreditMemoOnBeforeTestFieldOrderNo(SanctionHeader_LT, IsHandled);
+            OnCreateCreditMemoOnBeforeTestFieldOrderNo(SanctionHeader_LT, IsHandled);
             if not IsHandled then
                 SanctionHeader_LT.TestField("Order No.");
 
@@ -365,7 +365,7 @@ codeunit 5407665 "BET FN Sanction Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateCreateCreditMemoOnBeforeTestFieldOrderNo(SanctionHeader_LT: Record "BET FN Sanction Header"; IsHandled: Boolean)
+    local procedure OnCreateCreditMemoOnBeforeTestFieldOrderNo(var SanctionHeader_LT: Record "BET FN Sanction Header"; var IsHandled: Boolean)
     begin
     end;
 }
