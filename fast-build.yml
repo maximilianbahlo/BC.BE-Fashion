@@ -51,57 +51,16 @@ steps:
         BE-terna_BE-Code_*.app
       TargetFolder: '$(Build.ArtifactStagingDirectory)'
       flattenFolders: true
-  - task: InlinePowershell@1
-    displayName: 'Update app.jsons'
+  - task: PowerShell@2
+    displayName: 'update app.json'
     inputs:
-      Script: |
-        # Get BE-terna Controladdins version
-        $file = Get-Item -Path "$(Agent.BuildDirectory)\work\.alpackages\BE-terna_BE-terna Controladdins_*.app"
-        $controladdinVersion = ($file.BaseName -Split "_")[2]
-        $file = Get-Item -Path "$(Agent.BuildDirectory)\work\.alpackages\BE-terna_BE-Code_*.app"
-        $becodeVersion = ($file.BaseName -Split "_")[2]
-        
-        # Update BE-Fashion app.json
-        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
-        $appJSON = @{}
-        $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
-        # update BE-terna Controladdins version in dependencies
-        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
-        $depNode.version = $controladdinVersion
-        # update BE-Code version in dependencies
-        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Code" }
-        $depNode.version = $becodeVersion
-        # update version
-        $appJSON.version = $appJSON.version+$(Build.BuildId)
-        $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
-        # update target
-        $appJSON.target = "$(AppTarget)"
-        # update preprocessorSymbols
-        $preprocessorArray = @()
-        "$(PreprocessorSymbols)".split(",").Trim() | ForEach {
-            $preprocessorArray += $_
-        }
-        $appJSON.preprocessorSymbols = $preprocessorArray
-        $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
-        
-        # Update BE-Fashion Tests app.json
-        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json"
-        $appJSON2 = @{}
-        $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
-        # update BE-Fashion version in dependencies
-        $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
-        $depNode.version = $appJSON.version
-        # update version
-        $appJSON2.version = $appJSON2.version+$(Build.BuildId)
-        $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
-        # update target
-        $appJSON.target = "$(AppTarget)"
-        $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
+      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\AppJsonHandler.ps1'
+      arguments: '-ProjectsDirectoryPath $(Agent.BuildDirectory) -ProjectName $(ProjectName) -RepositoryName $(Build.Repository.Name) -BuildID $(Build.BuildId) -ALPackagesDir "$(Agent.BuildDirectory)\work\.alpackages"'
   - task: PowerShell@2
     displayName: 'Call FastBuild.ps1'
     inputs:
       filePath: '$(Build.Repository.LocalPath)\BC.PSScripts\FastBuild\FastBuild.ps1'
-      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON $(DependencyJSON) -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
+      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     inputs:

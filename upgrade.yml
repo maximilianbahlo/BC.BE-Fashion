@@ -5,232 +5,207 @@ pool:
   demands:
     Agent.ComputerName -equals BETLPZSRV01
 
-variables:
-- name: devtoolkitdir
-  value: BC.DevToolkit
-
-stages:
-- stage: environment
-  displayName: Create upgrade container
-  jobs:
-  - job: Environment
-    steps:
-    - task: DeleteFiles@1
-      displayName: 'Delete old repo in source container'
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
-        Contents: '**'
-        RemoveSourceFolder: true
-    - task: CopyFiles@2
-      displayName: 'Copy sources to source container'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)'
-        Contents: '**'
-        TargetFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
-        OverWrite: true
-    - task: InlinePowershell@1
-      displayName: 'Get BC.DevToolkit'
-      inputs:
-        Script: |
-          param (
-              [Parameter(Mandatory=$true)]
-              [ValidateNotNullOrEmpty()]
-              [string] $TargetPath
+steps:
+- checkout: self
+  displayName: Checkout current repo
+- checkout: git://BC.DevToolkit/BC.DevToolkit
+  displayName: Checkout BC.DevToolkit
+- task: DeleteFiles@1
+  displayName: 'Delete old repo in source container'
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+    Contents: '**'
+    RemoveSourceFolder: true
+- task: CopyFiles@2
+  displayName: 'Copy sources to source container'
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)'
+    Contents: '**'
+    TargetFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\'
+    OverWrite: true
+- task: PowerShell@2
+  displayName: 'Compose down project'
+  inputs:
+    filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+    arguments: '-BaseFolder $(BaseFolder)'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: InlinePowershell@1
+  displayName: 'Delete existing project'
+  inputs:
+    Script: |
+      function Remove-PathToLongDirectory 
+      {
+          Param(
+              [string]$directory
           )
-          Set-Location $TargetPath      
-          $env:GIT_REDIRECT_STDERR = '2>&1'
-          $AUTH=[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes(":$(REPO_PAT)"))
-          if($false -eq (Test-Path -Path ${{ variables.devtoolkitdir }})){
-              git clone $(DevToolkitRepo) ${{ variables.devtoolkitdir }}
-          }
-          Set-Location ${{ variables.devtoolkitdir }}
-          git checkout $(DevToolkitBranch)
-          git pull
-        ScriptArguments: '-TargetPath D:\Repo\'
-    - task: PowerShell@2
-      displayName: 'Compose down project'
-      inputs:
-        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
-        arguments: '-BaseFolder $(BaseFolder)'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-    - task: InlinePowershell@1
-      displayName: 'Delete existing project'
-      inputs:
-        Script: |
-          function Remove-PathToLongDirectory 
-          {
-              Param(
-                  [string]$directory
-              )
-          
-              # create a temporary (empty) directory
-              $parent = [System.IO.Path]::GetTempPath()
-              [string] $name = [System.Guid]::NewGuid()
-              $tempDirectory = New-Item -ItemType Directory -Path (Join-Path $parent $name)
-          
-              robocopy /MIR $tempDirectory.FullName $directory | out-null
-              Remove-Item $directory -Force | out-null
-              Remove-Item $tempDirectory -Force | out-null
-          }
-          Remove-PathToLongDirectory -directory '$(BaseFolder)\$(ProjectName)'
-    - task: DeleteFiles@1
-      displayName: 'Delete existing source database .bak'
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
-        Contents: 'upgr_source_withapps.bak'
-    - task: PowerShell@2
-      displayName: 'Backup source database to .bak'
-      inputs:
-        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
-        arguments: '-IsPipeline -BackupFileName upgr_source_withapps.bak'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-    - task: PowerShell@2
-      displayName: 'Uninstall all apps'
-      inputs:
-        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Unpublish-AllApps.ps1'
-        arguments: '-DependencyJSON "$(Build.Repository.Name)\$(DependencyJSON)"'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-    - task: DeleteFiles@1
-      displayName: 'Delete existing backup'
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
-        Contents: 'upgr_source.bak' 
-    - task: PowerShell@2
-      displayName: 'Backup source database'
-      inputs:
-        filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
-        arguments: '-IsPipeline -BackupFileName upgr_source.bak'
-        errorActionPreference: 'continue'
-        ignoreLASTEXITCODE: true
-    - task: PowerShell@2
-      displayName: 'New Upgrade Container' 
-      inputs:
-        filePath: 'D:\Repo\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
-        arguments: >-
-                   -BaseFolder "$(BaseFolder)"
-                   -ArtifactVersion $(ArtifactVersion)
-                   -ArtifactCountry $(ArtifactCountry)
-                   -ArtifactType $(ArtifactType)
-                   -ArtifactStorageAccount $(ArtifactStorageAccount)
-                   -ArtifactSelect $(ArtifactSelect)
-                   -AuthMethode $(AuthMethode)
-                   -ProjectName $(ProjectName)
-                   -WebClientPort $(WebClientPort)
-                   -SecureWebClientPort $(SecureWebClientPort)
-                   -FileSharePort $(FileSharePort)
-                   -ManagementServicesPort $(ManagementServicesPort)
-                   -ClientServicesPort $(ClientServicesPort)
-                   -SoapServicesPort $(SoapServicesPort)
-                   -ODataServicesPort $(ODataServicesPort)
-                   -DeveloperServicesPort $(DeveloperServicesPort)
-                   -DatabasePort $(DatabasePort)
-                   -SqlImage $(SqlImage)
-                   -artifactBasePath "c:\bcartifacts.cache"
-                   -IsPipeline
-                   -BCMemoryLimit $(BCMemoryLimit)
-                   -SQLMemoryLimit $(SQLMemoryLimit)
-                   -PW $(PW)
-        errorActionPreference: 'Stop'
-    - task: CopyFiles@2
-      displayName: 'Copy db to upgrade container' 
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
-        Contents: 'upgr_source.bak'
-        TargetFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
-    - task: CopyFiles@2
-      displayName: 'Copy sources to upgrade container'
-      inputs:
-        SourceFolder: '$(Build.SourcesDirectory)'
-        Contents: '**'
-        TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
-        OverWrite: true
-    - task: UniversalPackages@0
-      displayName: 'Get BC.BE-Code'
-      inputs:
-        command: 'download'
-        downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
-        feedsToUse: 'internal'
-        vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
-        vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
-        vstsPackageVersion: '*'
-    - task: UniversalPackages@0
-      displayName: 'Get BC.Controladdins'
-      inputs:
-        command: 'download'
-        downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
-        feedsToUse: 'internal'
-        vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
-        vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
-        vstsPackageVersion: '*'
-- stage: upgrade
-  displayName: Execute upgrade steps
-  jobs:
-  - job: upgrade
-    steps:
-    - task: PowerShell@2
-      displayName: 'Restore source database as Dynamics2'
-      inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\Restore-Database.ps1'
-        arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm -DatabaseBackup "$(BaseFolder)\$(ProjectName)\data\databases\upgr_source.bak"'
-    - task: PowerShell@2
-      displayName: 'Invoke database conversion'
-      inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
-        arguments: '-DatabaseName Dynamics2'
-    - task: DeleteFiles@1
-      displayName: 'Delete client directory'
-      inputs:
-        SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Client\'
-        Contents: '**/*'
-    - task: InlinePowershell@1
-      displayName: 'Restart container with converted database'
-      inputs:
-        Script:  |
-          param (
-              [Parameter(Mandatory=$true)]
-              [ValidateNotNullOrEmpty()]
-              [string] $ProjectName,
-              [Parameter(Mandatory=$true)]
-              [ValidateNotNullOrEmpty()]
-              [string] $BaseFolder
-          )
-          $CurrentProject = Join-Path $(BaseFolder) $(ProjectName)
-          $composeYaml = Join-Path $CurrentProject "docker-compose.yml"
-          $composeYamlContent = Get-Content $composeYaml -Encoding UTF8
-          $composeYamlContent | ForEach-Object { 
-              if($_ -match "Dynamics.(ldf|mdf)")
-                  {
-                      $newLine = $_ -replace "Dynamics.ldf","Dynamics2.ldf"
-                      $newLine = $newLine -replace "Dynamics.mdf","Dynamics2.mdf"
-                      $newLine 
-                  } else {
-                      $_
-                  }      
-              } | Set-Content $composeYaml 
+      
+          # create a temporary (empty) directory
+          $parent = [System.IO.Path]::GetTempPath()
+          [string] $name = [System.Guid]::NewGuid()
+          $tempDirectory = New-Item -ItemType Directory -Path (Join-Path $parent $name)
+      
+          robocopy /MIR $tempDirectory.FullName $directory | out-null
+          Remove-Item $directory -Force | out-null
+          Remove-Item $tempDirectory -Force | out-null
+      }
+      Remove-PathToLongDirectory -directory '$(BaseFolder)\$(ProjectName)'
+- task: DeleteFiles@1
+  displayName: 'Delete existing source database .bak'
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+    Contents: 'upgr_source_withapps.bak'
+- task: PowerShell@2
+  displayName: 'Backup source database to .bak'
+  inputs:
+    filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+    arguments: '-IsPipeline -BackupFileName upgr_source_withapps.bak'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: PowerShell@2
+  displayName: 'Create dependency.json for all apps'
+  inputs:
+    filePath: '$(BaseFolder)\$(SourceProjectName)\links\upgrade\Get-InstalledApps.ps1'
+- task: PowerShell@2
+  displayName: 'Uninstall all apps'
+  inputs:
+    filePath: '$(BaseFolder)\$(SourceProjectName)\links\Unpublish-AllApps.ps1'
+    arguments: '-DependencyJSON "dependency-full.json"'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: DeleteFiles@1
+  displayName: 'Delete existing backup'
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+    Contents: 'upgr_source.bak' 
+- task: PowerShell@2
+  displayName: 'Backup source database'
+  inputs:
+    filePath: '$(BaseFolder)\$(SourceProjectName)\links\Backup-Database.ps1'
+    arguments: '-IsPipeline -BackupFileName upgr_source.bak'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: PowerShell@2
+  displayName: 'New Upgrade Container' 
+  inputs:
+    filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+    arguments: >-
+                -BaseFolder "$(BaseFolder)"
+                -ArtifactVersion $(ArtifactVersion)
+                -ArtifactCountry $(ArtifactCountry)
+                -ArtifactType $(ArtifactType)
+                -ArtifactStorageAccount $(ArtifactStorageAccount)
+                -ArtifactSelect $(ArtifactSelect)
+                -AuthMethode $(AuthMethode)
+                -ProjectName $(ProjectName)
+                -WebClientPort $(WebClientPort)
+                -SecureWebClientPort $(SecureWebClientPort)
+                -FileSharePort $(FileSharePort)
+                -ManagementServicesPort $(ManagementServicesPort)
+                -ClientServicesPort $(ClientServicesPort)
+                -SoapServicesPort $(SoapServicesPort)
+                -ODataServicesPort $(ODataServicesPort)
+                -DeveloperServicesPort $(DeveloperServicesPort)
+                -DatabasePort $(DatabasePort)
+                -SqlImage $(SqlImage)
+                -artifactBasePath $(ArtifactBasePath)
+                -IsPipeline
+                -BCMemoryLimit $(BCMemoryLimit)
+                -SQLMemoryLimit $(SQLMemoryLimit)
+                -PW $(PW)
+    errorActionPreference: 'Stop'
+- task: CopyFiles@2
+  displayName: 'Copy db to upgrade container' 
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(SourceProjectName)\data\databases\'
+    Contents: 'upgr_source.bak'
+    TargetFolder: '$(BaseFolder)\$(ProjectName)\data\databases\'
+- task: CopyFiles@2
+  displayName: 'Copy sources to upgrade container'
+  inputs:
+    SourceFolder: '$(Build.SourcesDirectory)'
+    Contents: '**'
+    TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
+    OverWrite: true
+- task: UniversalPackages@0
+  displayName: 'Get BC.BE-Code'
+  inputs:
+    command: 'download'
+    downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
+    feedsToUse: 'internal'
+    vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
+    vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
+    vstsPackageVersion: '*'
+- task: UniversalPackages@0
+  displayName: 'Get BC.Controladdins'
+  inputs:
+    command: 'download'
+    downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
+    feedsToUse: 'internal'
+    vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+    vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
+    vstsPackageVersion: '*'
+- task: PowerShell@2
+  displayName: 'Restore source database as Dynamics2'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\Restore-Database.ps1'
+    arguments: '-DatabaseName Dynamics2 -NoRestart -Confirm -DatabaseBackup "$(BaseFolder)\$(ProjectName)\data\databases\upgr_source.bak"'
+- task: PowerShell@2
+  displayName: 'Invoke database conversion'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Invoke-NAVAppDBConversion.ps1'
+    arguments: '-DatabaseName Dynamics2'
+- task: DeleteFiles@1
+  displayName: 'Delete client directory'
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Client\'
+    Contents: '**/*'
+- task: InlinePowershell@1
+  displayName: 'Restart container with converted database'
+  inputs:
+    Script:  |
+      param (
+          [Parameter(Mandatory=$true)]
+          [ValidateNotNullOrEmpty()]
+          [string] $ProjectName,
+          [Parameter(Mandatory=$true)]
+          [ValidateNotNullOrEmpty()]
+          [string] $BaseFolder
+      )
+      $CurrentProject = Join-Path $(BaseFolder) $(ProjectName)
+      $composeYaml = Join-Path $CurrentProject "docker-compose.yml"
+      $composeYamlContent = Get-Content $composeYaml -Encoding UTF8
+      $composeYamlContent | ForEach-Object { 
+          if($_ -match "Dynamics.(ldf|mdf)")
+              {
+                  $newLine = $_ -replace "Dynamics.ldf","Dynamics2.ldf"
+                  $newLine = $newLine -replace "Dynamics.mdf","Dynamics2.mdf"
+                  $newLine 
+              } else {
+                  $_
+              }      
+          } | Set-Content $composeYaml 
 
-          Push-Location $CurrentProject
-          (docker-compose -f "docker-compose.yml" down) 2> $null
-          docker-compose -f "docker-compose.yml" up -d --build --no-color
+      Push-Location $CurrentProject
+      (docker-compose -f "docker-compose.yml" down) 2> $null
+      docker-compose -f "docker-compose.yml" up -d --build --no-color
 
-          # wait until container is ready
-          $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
-          while (-not (Get-ChildItem -Path $SearchFolder -Filter *.vsix -Recurse).FullName){ 
-            Write-Host "." -NoNewline
-            Start-Sleep -Seconds 2
-          }
-        ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
-      continueOnError: true
-    - task: PowerShell@2
-      displayName: 'PublishAllApps'
-      inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
-        arguments: '-dependencyJSON "$(UpgradeDependencyJSON)" -SkipUninstall'
-        errorActionPreference: 'stop'
-        ignoreLASTEXITCODE: false
-    - task: PowerShell@2
-      displayName: 'Update control addins'
-      inputs:
-        filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Update-ControlAddins.ps1'
+      # wait until container is ready
+      $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
+      while (-not (Get-ChildItem -Path $SearchFolder -Filter *.vsix -Recurse).FullName){ 
+        Write-Host "." -NoNewline
+        Start-Sleep -Seconds 2
+      }
+    ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
+  continueOnError: true
+- task: PowerShell@2
+  displayName: 'PublishAllApps'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
+    arguments: '-dependencyJSON "$(UpgradeDependencyJSON)" -SkipUninstall'
+    errorActionPreference: 'stop'
+    ignoreLASTEXITCODE: false
+- task: PowerShell@2
+  displayName: 'Update control addins'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Update-ControlAddins.ps1'
