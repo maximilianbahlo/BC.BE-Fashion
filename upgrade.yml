@@ -19,7 +19,7 @@ steps:
 - task: CopyFiles@2
   displayName: 'Copy sources to source container'
   inputs:
-    SourceFolder: '$(Build.SourcesDirectory)'
+    SourceFolder: '$(Build.SourcesDirectory)\$(Build.Repository.Name)'
     Contents: '**'
     TargetFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\'
     OverWrite: true
@@ -189,22 +189,36 @@ steps:
       Push-Location $CurrentProject
       (docker-compose -f "docker-compose.yml" down) 2> $null
       docker-compose -f "docker-compose.yml" up -d --build --no-color
-
-      # wait until container is ready
-      $SearchFolder = Join-Path $CurrentProject "\data\dynamics\Client\"
-      while (-not (Get-ChildItem -Path $SearchFolder -Filter *.vsix -Recurse).FullName){ 
-        Write-Host "." -NoNewline
-        Start-Sleep -Seconds 2
-      }
     ScriptArguments: '-BaseFolder $(BaseFolder) -ProjectName $(ProjectName)'
   continueOnError: true
 - task: PowerShell@2
-  displayName: 'PublishAllApps'
+  displayName: 'Create Microsoft dependency.json'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Wait-BcContainerReady.ps1'
+    errorActionPreference: 'stop'
+    ignoreLASTEXITCODE: false
+- task: PowerShell@2
+  displayName: 'Create Microsoft dependency.json'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\upgrade\Get-UpdatedApps.ps1'
+    errorActionPreference: 'stop'
+    ignoreLASTEXITCODE: false
+- task: PowerShell@2
+  displayName: 'Publish Microsoft apps'
+  inputs:
+    filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
+    arguments: '-dependencyJSON "dependency-updated.json" -SkipUninstall'
+    errorActionPreference: 'stop'
+    ignoreLASTEXITCODE: false
+- task: PowerShell@2
+  enabled: false
+  displayName: 'Publish BE-terna apps'
   inputs:
     filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'
     arguments: '-dependencyJSON "$(UpgradeDependencyJSON)" -SkipUninstall'
     errorActionPreference: 'stop'
     ignoreLASTEXITCODE: false
+
 - task: PowerShell@2
   displayName: 'Update control addins'
   inputs:
