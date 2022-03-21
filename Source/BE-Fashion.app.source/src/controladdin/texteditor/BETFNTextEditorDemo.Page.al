@@ -6,8 +6,7 @@
 page 5079417 "BET FN TextEditor Demo"
 {
     PageType = Card;
-    ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
 
     layout
     {
