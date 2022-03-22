@@ -31,7 +31,7 @@ $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dyna
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdin-main" --version "19.*" --path $SourcePath
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdins-release" --version "19.*" --path $SourcePath
 
 # Get latest BE-Code app
 # https://dev.azure.com/BE-terna-Development/BC.BE-Code/
@@ -40,7 +40,7 @@ $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dyna
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.becode-release" --version "19.*" --path $SourcePath
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.be-code-release" --version "19.*" --path $SourcePath
 
 # Publish the current stack
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
