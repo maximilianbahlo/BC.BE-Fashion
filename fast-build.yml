@@ -3,6 +3,19 @@
 trigger:
 - main
 
+resources:
+  pipelines:
+  - pipeline: controladdins-release-19-0
+    project: BC.Controladdins
+    source: Release-19.0-FastBuild
+    branch: releases/19-0
+    trigger: true
+  - pipeline: be-code-release-19-0
+    project: BC.BE-Code
+    source: Release-19.0-FastBuild
+    branch: releases/19-0
+    trigger: true
+
 pool:
   name: BC.BE-Fashion
   demands:
