@@ -14,7 +14,7 @@ Param (
 
 #Requires -RunAsAdministrator
 
-$SourcePath = Join-Path $PSScriptRoot "..\..\"
+$SourcePath = Join-Path $PSScriptRoot "..\"
 
 # login to azure
 Write-Host "login to azure..." -ForegroundColor Magenta
@@ -27,7 +27,7 @@ az extension add --name azure-devops
 # Get latest BE-terna Controladdins app
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
 Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
@@ -36,7 +36,7 @@ az artifacts universal download --organization "https://dev.azure.com/BE-terna-D
 # Get latest BE-Code app
 # https://dev.azure.com/BE-terna-Development/BC.BE-Code/
 Write-Host "Get latest BE-Code..." -ForegroundColor Magenta
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
    }
@@ -46,5 +46,5 @@ az artifacts universal download --organization "https://dev.azure.com/BE-terna-D
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
 $confirmation = Read-Host
 if ($confirmation -eq 'y') {
-    . (Join-Path $PSScriptRoot "..\..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
+    . (Join-Path $PSScriptRoot "..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
 }
