@@ -19,7 +19,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             Importance = Additional;
         }
-
         addafter("Buy-from vendor name")
         {
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
@@ -786,6 +785,27 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
                     DistributionHeader_LT.SetRange("Source Document No.", Rec."No.");
                     Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
+                end;
+            }
+            action("BET FN Create &Whse. Receipt")
+            {
+                AccessByPermission = TableData "Warehouse Receipt Header" = R;
+                ApplicationArea = all;
+                Caption = 'Create &Whse. Receipt';
+                Image = NewReceipt;
+                ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+
+                trigger OnAction()
+                var
+                    GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+                begin
+                    GetSourceDocInbound.CreateFromPurchOrder(Rec);
+
+                    if not rec.Find('=><') then
+                        rec.Init;
                 end;
             }
         }

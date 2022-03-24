@@ -37,6 +37,8 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
     end;
 
     procedure FillFNFieldsInPhysInvtOrderLine(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    var
+        Item_LT: Record Item;
     begin
         // beterna SKe 19.07.2019
         // FN Felder füllen
@@ -57,8 +59,11 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
               PhysInvtOrderLine_PT."Qty. Expected (Base)" - PhysInvtOrderLine_PT."Qty. Recorded (Base)";
         end;
 
-        if not PhysInvtOrderLine_PT.EmptyLine() then
-            PhysInvtOrderLine_PT.CalcCosts();
+        if not PhysInvtOrderLine_PT.EmptyLine() then begin
+            Item_LT.get(PhysInvtOrderLine_PT."Item No.");
+            if Item_LT.Type = Item_LT.Type::Inventory then
+                PhysInvtOrderLine_PT.CalcCosts();
+        end;
 
         PhysInvtOrderLine_PT."Pos. Qty. (Base)" := 0;
         PhysInvtOrderLine_PT."Neg. Qty. (Base)" := 0;

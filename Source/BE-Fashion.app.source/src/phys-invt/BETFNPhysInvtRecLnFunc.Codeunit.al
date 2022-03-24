@@ -134,11 +134,13 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
         ItemVariant_LT: Record "Item Variant";
     begin
         // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Variant Code OnValidate
-        ItemVariant_LT.Get(PhysInvtRecordLine_PT."Item No.", PhysInvtRecordLine_PT."Variant Code");
-        PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-        PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-        PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
-        GetEAN_FN(PhysInvtRecordLine_PT);
+        if PhysInvtRecordLine_PT."BET FN Identification Nos Type" <> PhysInvtRecordLine_PT."BET FN Identification Nos Type"::Default then begin
+            ItemVariant_LT.Get(PhysInvtRecordLine_PT."Item No.", PhysInvtRecordLine_PT."Variant Code");
+            PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
+            PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+            PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+            GetEAN_FN(PhysInvtRecordLine_PT);
+        end
     end;
 }
 

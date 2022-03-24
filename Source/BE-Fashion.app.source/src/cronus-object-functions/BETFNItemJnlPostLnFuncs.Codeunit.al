@@ -411,6 +411,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="NewItemLedgEntry_PT"></param>
     /// <param name="ItemJournalLine_PT"></param>
     procedure FillFNFieldsInInitItemLedgEntry(var NewItemLedgEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        Item_LT: Record Item;
     begin
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then begin
             if (NewItemLedgEntry_PT."Location Code" <> ItemJournalLine_PT."New Location Code") then
@@ -428,7 +430,10 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Campaign Code" := ItemJournalLine_PT."BET FN Campaign No";
         NewItemLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
 
-        ItemJournalLine_PT.TestField(ItemJournalLine_PT."Inventory Posting Group");
+        Item_LT.Get(ItemJournalLine_PT."Item No.");
+        if Item_LT.Type = Item_LT.Type::Inventory then
+            ItemJournalLine_PT.TestField(ItemJournalLine_PT."Inventory Posting Group");
+
         NewItemLedgEntry_PT."BET FN Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         NewItemLedgEntry_PT."BET FN General Prod Post Gr" := ItemJournalLine_PT."Gen. Prod. Posting Group";
 
@@ -617,13 +622,14 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         else
             ItemNo_L := ValueEntry_PT."Item No.";
 
-        Error(UnitCostZeroErr, ItemNo_L,
-                        ValueEntry_PT."Variant Code",
-                        ValueEntry_PT."Location Code",
-                        ValueEntry_PT."BET FN Colour",
-                        ItemVariant_LT."BET FN Colour Description",
-                        ValueEntry_PT."BET FN Size Run",
-                        ValueEntry_PT."BET FN Size");
+        if Item_LT.Type = Item_LT.Type::Inventory then
+            Error(UnitCostZeroErr, ItemNo_L,
+                            ValueEntry_PT."Variant Code",
+                            ValueEntry_PT."Location Code",
+                            ValueEntry_PT."BET FN Colour",
+                            ItemVariant_LT."BET FN Colour Description",
+                            ValueEntry_PT."BET FN Size Run",
+                            ValueEntry_PT."BET FN Size");
     end;
 
 
