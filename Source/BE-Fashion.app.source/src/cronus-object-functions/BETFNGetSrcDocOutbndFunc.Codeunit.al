@@ -38,6 +38,7 @@ codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
 
         SourceDocSelection_LP.LookupMode(true);
         SourceDocSelection_LP.SetTableView(WhseRqst_LT);
+        IsHandled_P := true;
         if SourceDocSelection_LP.RunModal() <> Action::LookupOK then
             exit;
         SourceDocSelection_LP.GetResult(WhseRqst_LT);
@@ -57,7 +58,6 @@ codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
         WhseShptHeader_PT.Modify();
 
         OnAfterGetSingleOutboundDoc_FN(WhseShptHeader_PT);
-        IsHandled_P := true;
     end;
 
     [IntegrationEvent(false, false)]
