@@ -14,7 +14,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// </summary>
     /// <param name="Value"></param>
     /// <returns>Value of Enum "BET FN MDE Scanned Value" depending on the scanned barcode</returns>
-    procedure WhatIsScanned(Value: Code[20]): Enum "BET FN MDE Scanned Value"
+    procedure WhatIsScanned(Value: Code[20]) BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"
     var
         Bin: Record Bin;
         BETFNEAN: Record "BET FN EAN";
@@ -26,8 +26,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BETFNPackageHeader: Record "BET FN Package Header";
         BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
         BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
+        IsHandled: Boolean;
         DecimalBuffer: Decimal;
     begin
+        OnBeforeWhatIsScanned(Value, BETFNMDEScannedValue, IsHandled);
+        if IsHandled then
+            exit(BETFNMDEScannedValue);
+
         // 0 --> kein richtiger Code
         // 1 --> Lageraktivität und WA
         // 2 --> Stellplatz
@@ -1193,6 +1198,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
         ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
         Location.Get(TempBETFNMDEProcess."Location Code");
         Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhatIsScanned(Value: Code[20]; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+    begin
     end;
 
     #endregion
