@@ -2134,6 +2134,7 @@ page 5138671 "BET FN Model Card"
 
     procedure EnablePlanningControls()
     var
+        PlanningParameters: Record "Planning Parameters";
         PlanningGetParam: Codeunit "Planning-Get Parameters";
         TimeBucketEnabled: Boolean;
         SafetyLeadTimeEnabled: Boolean;
@@ -2151,12 +2152,23 @@ page 5138671 "BET FN Model Card"
         DampenerQtyEnabled: Boolean;
         OverflowLevelEnabled: Boolean;
     begin
-        PlanningGetParam.SetUpPlanningControls(Rec."Reordering Policy".AsInteger(), Rec."Include Inventory",
-          TimeBucketEnabled, SafetyLeadTimeEnabled, SafetyStockQtyEnabled,
-          ReorderPointEnabled, ReorderQtyEnabled, MaximumInventoryEnabled,
-          MinimumOrderQtyEnabled, MaximumOrderQtyEnabled, OrderMultipleEnabled, IncludeInventoryEnabled,
-          ReschedulingPeriodEnabled, LotAccumulationPeriodEnabled,
-          DampenerPeriodEnabled, DampenerQtyEnabled, OverflowLevelEnabled);
+        PlanningParameters."Reordering Policy" := Rec."Reordering Policy";
+        PlanningParameters."Include Inventory" := Rec."Include Inventory";
+        PlanningParameters."Time Bucket Enabled" := TimeBucketEnabled;
+        PlanningParameters."Safety Lead Time Enabled" := SafetyLeadTimeEnabled;
+        PlanningParameters."Safety Stock Qty Enabled" := SafetyStockQtyEnabled;
+        PlanningParameters."Reorder Point Enabled" := ReorderPointEnabled;
+        PlanningParameters."Reorder Quantity Enabled" := ReorderQtyEnabled;
+        PlanningParameters."Maximum Inventory Enabled" := MaximumInventoryEnabled;
+        PlanningParameters."Minimum Order Qty Enabled" := MinimumOrderQtyEnabled;
+        PlanningParameters."Maximum Order Qty Enabled" := MaximumOrderQtyEnabled;
+        PlanningParameters."Order Multiple Enabled" := OrderMultipleEnabled;
+        PlanningParameters."Include Inventory Enabled" := IncludeInventoryEnabled;
+        PlanningParameters."Rescheduling Period Enabled" := ReschedulingPeriodEnabled;
+        PlanningParameters."Lot Accum. Period Enabled" := LotAccumulationPeriodEnabled;
+        PlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled;
+        PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
+        PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
 
         TimeBucketEnable := TimeBucketEnabled;
         SafetyLeadTimeEnable := SafetyLeadTimeEnabled;

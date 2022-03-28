@@ -76,10 +76,21 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                 end;
 
                 trigger OnPreDataItem()
+                var
+                    CreatePickParameters: Record "Create Pick Parameters";
                 begin
                     //Error('Anzahl WAs: '+FORMAT("Warehouse Shipment Header".COUNT));
-                    CreatePick.SetValues(
-                      AssignedID, 1, SortActivity, 1, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
+                    CreatePickParameters."Assigned ID" := AssignedID;
+                    CreatePickParameters."Whse. Document" := 1;
+                    CreatePickParameters."Sorting Method" := SortActivity;
+                    CreatePickParameters."Whse. Document Type" := 1;
+                    CreatePickParameters."Max No. of Source Doc." := 0;
+                    CreatePickParameters."Max No. of Lines" := 0;
+                    CreatePickParameters."Per Zone" := false;
+                    CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandle;
+                    CreatePickParameters."Breakbulk Filter" := BreakbulkFilter;
+                    CreatePickParameters."Per Bin" := false;
+                    CreatePick.SetParameters(CreatePickParameters);
 
                     SetFilter("Qty. (Base)", '>0');
                 end;
