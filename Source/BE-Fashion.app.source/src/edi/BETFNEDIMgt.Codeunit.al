@@ -328,19 +328,17 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     procedure ConvertEDIPrice(EDIPriceString_P: Text[17]): Text[18]
+    var
+        IntBuffer: Integer;
     begin
         EDIPriceString_P := DelChr(EDIPriceString_P, '<', '0');
-        case true of
-            StrLen(EDIPriceString_P) = 0:
-                exit('0');
-            StrLen(EDIPriceString_P) = 1:
-                exit('0,0' + EDIPriceString_P);
-            StrLen(EDIPriceString_P) = 2:
-                exit('0' + ',' + EDIPriceString_P);
-            StrLen(EDIPriceString_P) > 2:
-                exit(CopyStr(EDIPriceString_P, 1, StrLen(EDIPriceString_P) - 2) + ',' + CopyStr(EDIPriceString_P, StrLen(EDIPriceString_P) - 1, 2)
-            );
-        end;
+        if StrLen(EDIPriceString_P) = 0 then
+            exit('0');
+
+        if Evaluate(IntBuffer, EDIPriceString_P) then
+            exit(Format(IntBuffer / 100))
+        else
+            exit(EDIPriceString_P);
     end;
 
     procedure ConvertEDIQuantity(EDISignedQuantityString_P: Text[15]): Text[15]
