@@ -1416,7 +1416,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// </summary>
     /// <param name="BETFNMDEProcess"></param>
     /// <param name="ItemVariant"></param>
-    local procedure FillFieldsFromItemVariant(var BETFNMDEProcess: Record "BET FN MDE Process"; ItemVariant: Record "Item Variant")
+    procedure FillFieldsFromItemVariant(var BETFNMDEProcess: Record "BET FN MDE Process"; ItemVariant: Record "Item Variant")
     var
         Item: Record Item;
     begin
@@ -1679,7 +1679,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// 
     /// </summary>
     /// <param name="BETFNMDEProcess"></param>
-    local procedure SetFirstCurrentBin(var BETFNMDEProcess: Record "BET FN MDE Process")
+    procedure SetFirstCurrentBin(var BETFNMDEProcess: Record "BET FN MDE Process")
     var
         BinContent: Record "Bin Content";
         Location: Record Location;
