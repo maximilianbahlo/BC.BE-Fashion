@@ -218,6 +218,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             if BETFNMDEProcess."Is Cancel" then
                 BETFNMDEGeneralMgt.CheckMDEProcessForCancel(BETFNMDEProcess);
             RegisterBinMovement(BETFNMDEProcess);
+            OnProcessInputPutAwayWhseReceiptOnAfterRegisterBinMovement(BETFNMDEProcess);
             BETFNMDEProcess."Is Cancel" := false;
             BETFNMDEProcess."Bin Code" := '';
             BETFNMDEProcess.Barcode := '';
@@ -1938,6 +1939,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterProcessTargetBinScanFreePutAway(Bin: Record Bin; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInputPutAwayWhseReceiptOnAfterRegisterBinMovement(BETFNMDEProcess: Record "BET FN MDE Process")
     begin
     end;
 
