@@ -8212,33 +8212,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             exit(Size_P);
     end;
 
-    [Obsolete('Replaced by GetItemRefSalesOrder().', '17.0')]
-    procedure GetCrossRefSalesOrder_FN(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
-    var
-        SalesLine_LT: Record "Sales Line";
-        PrintMatrixContainer_LT: Record "BET FN Print Matrix Container";
-    begin
-        ItemCrossReference_PT.Reset();
-        ItemCrossReference_PT.DeleteAll();
-
-        PrintMatrixContainerEntry_PT.Reset();
-        PrintMatrixContainerEntry_PT.SetRange("Entry No.", PrintMatrixContainer_PT."Entry No.");
-
-        if PrintMatrixContainerEntry_PT.Find('-') then
-            repeat
-                SalesLine_LT.Get(PrintMatrixContainer_LT."Document Type"::Order,
-                  PrintMatrixContainerEntry_PT."Document No.", PrintMatrixContainerEntry_PT."Document Line No.");
-                if SalesLine_LT.Type = SalesLine_LT.Type::Item then
-                    GetCustItemVarUOMCrossRef_FN(
-                                                 SalesLine_LT."Sell-to Customer No."
-                                                , SalesLine_LT."No."
-                                                , SalesLine_LT."Variant Code"
-                                                , SalesLine_LT."Unit of Measure Code"
-                                                , ItemCrossReference_PT
-                      );
-            until PrintMatrixContainerEntry_PT.Next() = 0;
-    end;
-
     procedure GetItemRefSalesOrder(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
     var
         SalesLine_LT: Record "Sales Line";
@@ -8261,32 +8234,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 , SalesLine_LT."Variant Code"
                                                 , SalesLine_LT."Unit of Measure Code"
                                                 , ItemReference_PT
-                      );
-            until PrintMatrixContainerEntry_PT.Next() = 0;
-    end;
-
-    [Obsolete('Replaced by GetItemRefSalesInvoic().', '17.0')]
-    procedure GetCrossRefSalesInvoice_FN(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
-    var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-    begin
-        ItemCrossReference_PT.Reset();
-        ItemCrossReference_PT.DeleteAll();
-
-        PrintMatrixContainerEntry_PT.Reset();
-        PrintMatrixContainerEntry_PT.SetRange("Entry No.", PrintMatrixContainer_PT."Entry No.");
-
-        if PrintMatrixContainerEntry_PT.Find('-') then
-            repeat
-                SalesInvoiceLine_LT.Get(
-                  PrintMatrixContainerEntry_PT."Document No.", PrintMatrixContainerEntry_PT."Document Line No.");
-                if SalesInvoiceLine_LT.Type = SalesInvoiceLine_LT.Type::Item then
-                    GetCustItemVarUOMCrossRef_FN(
-                                                 SalesInvoiceLine_LT."Sell-to Customer No."
-                                                , SalesInvoiceLine_LT."No."
-                                                , SalesInvoiceLine_LT."Variant Code"
-                                                , SalesInvoiceLine_LT."Unit of Measure Code"
-                                                , ItemCrossReference_PT
                       );
             until PrintMatrixContainerEntry_PT.Next() = 0;
     end;
@@ -8316,32 +8263,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
             until PrintMatrixContainerEntry_PT.Next() = 0;
     end;
 
-    [Obsolete('Replaced by GetItemRefSalesCrMemo().', '17.0')]
-    procedure GetCrossRefSalesCrMemo_FN(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
-    var
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-    begin
-        ItemCrossReference_PT.Reset();
-        ItemCrossReference_PT.DeleteAll();
-
-        PrintMatrixContainerEntry_PT.Reset();
-        PrintMatrixContainerEntry_PT.SetRange("Entry No.", PrintMatrixContainer_PT."Entry No.");
-
-        if PrintMatrixContainerEntry_PT.Find('-') then
-            repeat
-                SalesCrMemoLine_LT.Get(
-                  PrintMatrixContainerEntry_PT."Document No.", PrintMatrixContainerEntry_PT."Document Line No.");
-                if SalesCrMemoLine_LT.Type = SalesCrMemoLine_LT.Type::Item then
-                    GetCustItemVarUOMCrossRef_FN(
-                                                   SalesCrMemoLine_LT."Sell-to Customer No."
-                                                  , SalesCrMemoLine_LT."No."
-                                                  , SalesCrMemoLine_LT."Variant Code"
-                                                  , SalesCrMemoLine_LT."Unit of Measure Code"
-                                                  , ItemCrossReference_PT
-                                                  );
-            until PrintMatrixContainerEntry_PT.Next() = 0;
-    end;
-
     procedure GetItemRefSalesCrMemo(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
@@ -8364,34 +8285,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                   , SalesCrMemoLine_LT."Unit of Measure Code"
                                                   , ItemReference_PT
                                                   );
-            until PrintMatrixContainerEntry_PT.Next() = 0;
-    end;
-
-    [Obsolete('Replaced by GetItemRefPostedWhseShip().', '17.0')]
-    procedure GetCrossRefPostedWhseShip_FN(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
-    var
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-    begin
-        ItemCrossReference_PT.Reset();
-        ItemCrossReference_PT.DeleteAll();
-
-        PrintMatrixContainerEntry_PT.Reset();
-        PrintMatrixContainerEntry_PT.SetRange("Entry No.", PrintMatrixContainer_PT."Entry No.");
-
-        PostedWhseShipmentHeader_LT.Get(PrintMatrixContainerEntry_PT."Document No.");
-
-        if PrintMatrixContainerEntry_PT.Find('-') then
-            repeat
-                PostedWhseShipmentLine_LT.Get(
-                  PrintMatrixContainerEntry_PT."Document No.", PrintMatrixContainerEntry_PT."Document Line No.");
-                GetCustItemVarUOMCrossRef_FN(
-                                               PostedWhseShipmentLine_LT."Destination No."
-                                              , PostedWhseShipmentLine_LT."Item No."
-                                              , PostedWhseShipmentLine_LT."Variant Code"
-                                              , PostedWhseShipmentLine_LT."Unit of Measure Code"
-                                              , ItemCrossReference_PT
-                  );
             until PrintMatrixContainerEntry_PT.Next() = 0;
     end;
 
@@ -8420,40 +8313,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                               , ItemReference_PT
                   );
             until PrintMatrixContainerEntry_PT.Next() = 0;
-    end;
-
-    [Obsolete('Replaced by GetCustItemVarUOMItemReference().', '17.0')]
-    procedure GetCustItemVarUOMCrossRef_FN(CustomerNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; var ItemCrossReference_PT: Record "Item Cross Reference")
-    var
-        ItemCrossReference_LT: Record "Item Cross Reference";
-        Find_L: Boolean;
-    begin
-        if CustomerNo_P = '' then
-            exit;
-
-
-        ItemCrossReference_LT.SetRange("Item No.", ItemNo_P);
-        ItemCrossReference_LT.SetRange("Variant Code", VariantCode_P);
-        ItemCrossReference_LT.SetFilter("Unit of Measure", '%1|%2', UOM_P, '');
-        ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::Customer);
-        ItemCrossReference_LT.SetRange("Cross-Reference Type No.", CustomerNo_P);
-
-        // 1. Versuch
-        if ItemCrossReference_LT.FindFirst() then begin
-            PutCrossRef_FN(ItemCrossReference_LT, ItemCrossReference_PT);
-            Find_L := true;
-        end;
-
-        // 2. Versuch
-        if not Find_L then begin
-            ItemCrossReference_LT.SetFilter("Variant Code", '%1', '');
-            if ItemCrossReference_LT.FindFirst() then begin
-                PutCrossRef_FN(ItemCrossReference_LT, ItemCrossReference_PT);
-                Find_L := true;
-            end;
-        end;
-
-        // weitere Versuche...
     end;
 
     procedure GetCustItemVarUOMItemReference(CustomerNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; var ItemReference_PT: Record "Item Reference")
@@ -8487,34 +8346,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         end;
 
         // weitere Versuche...
-    end;
-
-    [Obsolete('Replaced by PutItemReference_FN().', '17.0')]
-    procedure PutCrossRef_FN(ItemCrossReference_PT: Record "Item Cross Reference"; var ItemCrossReference_RPT: Record "Item Cross Reference")
-    var
-        ItemVariant_LT: Record "Item Variant";
-    begin
-        if not ItemCrossReference_RPT.Get(ItemCrossReference_PT."Item No.",
-                                              ItemCrossReference_PT."Variant Code",
-                                              ItemCrossReference_PT."Unit of Measure",
-                                              ItemCrossReference_PT."Cross-Reference Type",
-                                              ItemCrossReference_PT."Cross-Reference Type No.",
-                                              ItemCrossReference_PT."Cross-Reference No.")
-            then begin
-            ItemCrossReference_RPT.Init();
-            ItemCrossReference_RPT."Item No." := ItemCrossReference_PT."Item No.";
-            ItemCrossReference_RPT."Variant Code" := ItemCrossReference_PT."Variant Code";
-            ItemCrossReference_RPT."Unit of Measure" := ItemCrossReference_PT."Unit of Measure";
-            ItemCrossReference_RPT."Cross-Reference Type" := ItemCrossReference_PT."Cross-Reference Type";
-            ItemCrossReference_RPT."Cross-Reference Type No." := ItemCrossReference_PT."Cross-Reference Type No.";
-            ItemCrossReference_RPT."Cross-Reference No." := ItemCrossReference_PT."Cross-Reference No.";
-            if ItemVariant_LT.Get(ItemCrossReference_PT."Item No.", ItemCrossReference_PT."Variant Code") then begin
-                // ItemCrossReference_RPT."Size Run tmp." := ItemVariant_LT."Size Run";
-                // ItemCrossReference_RPT."Size tmp." := ItemVariant_LT.Size;
-                // ItemCrossReference_RPT."Colour tmp." := ItemVariant_LT.Colour;
-            end;
-            ItemCrossReference_RPT.Insert();
-        end;
     end;
 
     procedure PutItemReference(ItemReference_PT: Record "Item Reference"; var ItemReference_RPT: Record "Item Reference")

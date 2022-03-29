@@ -46,12 +46,10 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
             DataClassification = CustomerContent;
             Caption = 'Position No.';
         }
-        field(9; "Destination Document Type"; Option)
+        field(9; "Destination Document Type"; Enum "Sales Document Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = ' ,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = " ","Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(10; "Destination Document No."; Code[20])
         {

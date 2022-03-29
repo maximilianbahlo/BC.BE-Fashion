@@ -262,13 +262,11 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             Caption = 'Document created';
             Description = 'BEDAV BL 01.02.2017';
         }
-        field(5407710; "Destination Document Type"; Option)
+        field(5407710; "Destination Document Type"; Enum "Sales Document Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Destination Document Type';
             Description = 'BEDAV BL 01.02.2017';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(5407711; "Destination Document No."; Code[20])
         {

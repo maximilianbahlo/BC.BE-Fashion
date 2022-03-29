@@ -241,13 +241,11 @@ table 5079292 "BET FN Distribution Line Sale"
                 LotsDistribution(Rec);
             end;
         }
-        field(100; "Document Type"; Option)
+        field(100; "Document Type"; Enum "Sales Document Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(101; "Document No."; Code[20])
         {

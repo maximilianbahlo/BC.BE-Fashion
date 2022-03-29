@@ -23,11 +23,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         moveafter("No."; Description)
 
-        modify("Cross-Reference No.")
+        modify("Item Reference No.")
         {
             trigger OnBeforeValidate()
             begin
-                CrossReferenceNoOnAfterValidat();
+                ItemReferenceNoOnAfterValidate();
             end;
         }
         addafter("Variant Code")
@@ -332,15 +332,15 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         }
     }
 
-    local procedure CrossReferenceNoOnAfterValidat()
+    local procedure ItemReferenceNoOnAfterValidate()
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
         //beterna MTH 15.11.17...
         if Rec."BET FN Agent No" <> '' then begin
             CurrPage.SaveRecord();
-            Clear(CommissionMgt_LC);
-            CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+            Clear(BETFNCommissionMgt);
+            BETFNCommissionMgt.CreateSalesCommissionLines(Rec);
         end;
         //...beterna MTH 15.11.17
     end;

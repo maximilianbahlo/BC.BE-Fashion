@@ -33,7 +33,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     begin
         //Steuerung TEMP extern
         BETFNMDEProcess."Source Table" := Database::"Warehouse Activity Header";
-        BETFNMDEProcess."Source Document Type" := WarehouseActivityHeader.Type.AsInteger();
+        BETFNMDEProcess."Source Document Type" := WarehouseActivityHeader.Type;
         BETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
         BETFNMDEProcess."Location Code" := WarehouseActivityHeader."Location Code";
         BETFNMDEProcess.Type := BETFNMDEProcess.Type::Picking;

@@ -52,12 +52,10 @@ table 5079469 "BET FN IN ORDRSP Header"
             DataClassification = CustomerContent;
             Caption = 'Document created';
         }
-        field(7; "Document Type"; Option)
+        field(7; "Document Type"; Enum "Purchase Document Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(8; "Document No."; Code[20])
         {

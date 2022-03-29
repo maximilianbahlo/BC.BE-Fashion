@@ -729,7 +729,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess.Barcode := '';
             if BETFNMDEProcess."Picking Complete" then begin
                 BETFNMDEProcess."Source Document No." := '';
-                BETFNMDEProcess."Source Document Type" := 0;
+                BETFNMDEProcess."Source Document Type" := Enum::"Warehouse Activity Type"::" ";
                 BETFNMDEProcess."Source Table" := 0;
                 BETFNMDEProcess."Curr. Package to Pick in" := '';
                 BETFNMDEProcess."Location Code" := '';
@@ -858,7 +858,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess."Container No." := '';
             if BETFNMDEProcess."Picking Complete" then begin
                 BETFNMDEProcess."Source Document No." := '';
-                BETFNMDEProcess."Source Document Type" := 0;
+                BETFNMDEProcess."Source Document Type" := Enum::"Warehouse Activity Type"::" ";
                 BETFNMDEProcess."Source Table" := 0;
                 BETFNMDEProcess."Location Code" := '';
                 BETFNMDEProcess."Whse. Shipment No." := '';
@@ -983,7 +983,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             //Behälter stehen lassen, da nur einer existiert MDEProcess_PT."Container No." := '';
             if BETFNMDEProcess."Picking Complete" then begin
                 BETFNMDEProcess."Source Document No." := '';
-                BETFNMDEProcess."Source Document Type" := 0;
+                BETFNMDEProcess."Source Document Type" := Enum::"Warehouse Activity Type"::" ";
                 BETFNMDEProcess."Source Table" := 0;
                 BETFNMDEProcess."Location Code" := '';
                 BETFNMDEProcess."Whse. Shipment No." := '';

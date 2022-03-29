@@ -42,7 +42,7 @@ table 5407677 "BET FN MDE Process"
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(61; "Source Document Type"; Integer)
+        field(61; "Source Document Type"; Enum "Warehouse Activity Type")
         {
             Caption = 'Source Document Type';
             DataClassification = CustomerContent;

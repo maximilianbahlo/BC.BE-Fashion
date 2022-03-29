@@ -209,7 +209,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         EAN_LT: Record "BET FN EAN";
         LotLine_LT: Record "BET FN Lot Line";
         SalesPrice_LT: Record "Sales Price";
-        ItemCrossRef_LT: Record "Item Cross Reference";
         ItemReference_LT: Record "Item Reference";
         ItemOversize_LT: Record "BET FN Item Oversizes";
         ItemSubstitution_LT: Record "Item Substitution";
@@ -265,8 +264,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), PriceListLine_LT.TableCaption());
                         FindSalesPrice(RecRefToDelete_PTR): // V15
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), SalesPrice_LT.TableCaption());
-                        FindItemCrossRef(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCrossRef_LT.TableCaption());
                         FindItemReference(RecRefToDelete_PTR):
                             Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemReference_LT.TableCaption());
                         FindItemOversize(RecRefToDelete_PTR):
@@ -456,23 +453,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 end;
         end;
         exit(not PriceListLine.IsEmpty());
-    end;
-
-    [Obsolete('Replaced by FindItemReference().', '17.0')]
-    procedure FindItemCrossRef(RecRefToFindWith_PTR: RecordRef): Boolean
-    var
-        ItemVariant_LT: Record "Item Variant";
-        ItemCrossRef_LT: Record "Item Cross Reference";
-    begin
-        ItemCrossRef_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ItemVariant_LT.TableName():
-                begin
-                    ItemCrossRef_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    ItemCrossRef_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
-                end;
-        end;
-        exit(not ItemCrossRef_LT.IsEmpty());
     end;
 
     procedure FindItemReference(RecRefToFindWith_PTR: RecordRef): Boolean
@@ -822,8 +802,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             FindSalesPrice(RecRefToDelete_LTR):
                 exit(false);
             FindSalesPrice2(RecRefToDelete_LTR):
-                exit(false);
-            FindItemCrossRef(RecRefToDelete_LTR):
                 exit(false);
             FindItemReference(RecRefToDelete_LTR):
                 exit(false);

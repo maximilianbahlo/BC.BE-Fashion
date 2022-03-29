@@ -1077,26 +1077,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
-    procedure GetItemCrossRefNo(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UnitOfMeasureCode_P: Code[10]; CustomerNo_P: Code[20]): Code[20]
-    var
-        ItemCrossReference_LT: Record "Item Cross Reference";
-    begin
-        ItemCrossReference_LT.Reset();
-        ItemCrossReference_LT.SetRange("Item No.", ItemNo_P);
-        ItemCrossReference_LT.SetRange("Variant Code", VariantCode_P);
-        ItemCrossReference_LT.SetRange("Unit of Measure", UnitOfMeasureCode_P);
-        ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::Customer);
-        ItemCrossReference_LT.SetRange("Cross-Reference Type No.", CustomerNo_P);
-        if ItemCrossReference_LT.FindFirst() then
-            exit(ItemCrossReference_LT."Cross-Reference No.")
-        else begin
-            ItemCrossReference_LT.SetRange("Variant Code", '');
-            if ItemCrossReference_LT.FindFirst() then
-                exit(ItemCrossReference_LT."Cross-Reference No.")
-        end;
-    end;
-
     procedure GetItemReferenceNo(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UnitOfMeasureCode_P: Code[10]; CustomerNo_P: Code[20]): Code[50]
     var
         ItemReference_LT: Record "Item Reference";

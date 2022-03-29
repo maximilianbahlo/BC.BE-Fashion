@@ -117,49 +117,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     end;
 
     /// <summary>
-    /// Get item variant from a barcode
-    /// </summary>
-    /// <param name="Barcode"></param>
-    /// <param name="ItemVariant2"></param>
-    /// <returns>true, if Item Variant was found, false if not Item Variant was found</returns>
-    [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
-    procedure GetItemVariantFromBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
-    var
-        ItemCrossReference: Record "Item Cross Reference";
-        ItemVariant: Record "Item Variant";
-        BETFNEAN: Record "BET FN EAN";
-    begin
-        if BETFNEAN.Get(Barcode) then begin
-            ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
-            exit(true);
-        end;
-
-        ItemCrossReference.Reset();
-        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-        ItemCrossReference.SetRange("Cross-Reference No.", Barcode);
-        if ItemCrossReference.Count() = 1 then begin //gescannter Barcode muss eindeutig sein
-            ItemCrossReference.FindFirst();
-            //beterna DS MG 06.04.18... #277
-            ItemVariant2.Get(ItemCrossReference."Item No.", ItemCrossReference."Variant Code");
-            exit(true);
-        end;
-
-        if CopyStr(Barcode, 1, 1) = 'P' then begin
-            ItemCrossReference.Reset();
-            ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
-            ItemCrossReference.SetFilter("Cross-Reference No.", '%1', CopyStr(Barcode, 1, StrLen(Barcode) - 1) + '*');
-            if ItemCrossReference.Count() = 1 then begin //gescannter Barcode muss eindeutig sein
-                ItemCrossReference.FindFirst();
-                ItemVariant2.Get(ItemCrossReference."Item No.", ItemCrossReference."Variant Code");
-                exit(true);
-            end;
-        end;
-        exit(false);
-    end;
-
-    /// <summary>
     /// Get item varinat from item reference barcode
     /// </summary>
     /// <param name="Barcode"></param>
