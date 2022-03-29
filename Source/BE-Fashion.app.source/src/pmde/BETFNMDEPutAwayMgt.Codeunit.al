@@ -70,7 +70,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
     /// <returns>true, if location selected, false if no location selected</returns>
-    local procedure ScanLocation(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    procedure ScanLocation(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
@@ -91,7 +91,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
     /// <returns></returns>
-    local procedure ScanEANAndBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    procedure ScanEANAndBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
     begin
