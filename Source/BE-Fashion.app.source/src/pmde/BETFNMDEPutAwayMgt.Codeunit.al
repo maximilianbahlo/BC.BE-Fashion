@@ -33,10 +33,15 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <param name="ErrorText">Error Text</param>
     /// <returns>true if scan sucessful processed, false if scan not successful processed.</returns>
 
-    procedure HandleScanFieldValidate(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    procedure HandleScanFieldValidate(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text) NoError: Boolean
     var
+        IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
+        OnBeforeHandleScanFieldValidate(TempBETFNMDEProcess, Value, ErrorText, NoError, IsHandled);
+        if IsHandled then
+            exit(NoError);
+
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
@@ -127,6 +132,11 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
             exit(BETFNMDEGeneralMgt.GetScanEANLabel())
         else
             exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleScanFieldValidate(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text; var NoError: Boolean; var IsHandled: Boolean)
+    begin
     end;
 
     #endregion Get Captions
