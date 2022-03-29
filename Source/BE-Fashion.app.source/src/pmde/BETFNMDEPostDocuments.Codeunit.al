@@ -1943,7 +1943,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnProcessInputPutAwayWhseReceiptOnAfterRegisterBinMovement(BETFNMDEProcess: Record "BET FN MDE Process")
+    local procedure OnProcessInputPutAwayWhseReceiptOnAfterRegisterBinMovement(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
     end;
 
