@@ -12,6 +12,12 @@
     "logo": "images/logo.png",
     "dependencies": [
         {
+            "id": "46a88887-fa1f-45fc-9593-fc4effc00002",
+            "name": "BE-License-Management",
+            "publisher": "BE-terna",
+            "version": "19.0.0.0"
+        },
+        {
             "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
             "name": "BE-Code",
             "publisher": "BE-terna",

@@ -24,23 +24,28 @@ az login --allow-no-subscriptions
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
 az extension add --name azure-devops
 
-# Get latest BE-terna Controladdins app
+# Get latest BE-Fashion stack
+
+# https://dev.azure.com/BE-terna-Development/BC.BE%20AppSource%20Licensing
+$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-License-Management_*.app")
+if($ExistingApp){
+    Remove-Item -Path $ExistingApp.FullName
+}
+
 # https://dev.azure.com/BE-terna-Development/BC.Controladdins
-Write-Host "Get latest BE-terna Controladdins..." -ForegroundColor Magenta
 $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
-   }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.Controladdins" --name "bc.controladdins-release" --version "19.*" --path $SourcePath
+}
 
-# Get latest BE-Code app
 # https://dev.azure.com/BE-terna-Development/BC.BE-Code/
-Write-Host "Get latest BE-Code..." -ForegroundColor Magenta
 $ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
 if($ExistingApp){
     Remove-Item -Path $ExistingApp.FullName
-   }
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --feed "BC.BE-Code" --name "bc.be-code-release" --version "19.*" --path $SourcePath
+}
+
+Write-Host "Get latest BE-Fashion stack..." -ForegroundColor Magenta
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "19.5.*" --path $SourcePath
 
 # Publish the current stack
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta

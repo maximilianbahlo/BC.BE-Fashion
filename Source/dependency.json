@@ -1,5 +1,17 @@
 [
     {
+        "Id":  "46a88887-fa1f-45fc-9593-fc4effc00002",
+        "Name":  "BE-License-Management",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Source\\BE-terna_BE-License-Management_*.app",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 0,
+		"UseDevEndpoint": 0,
+        "RunUpgrade": 1
+    },
+    {
         "Id":  "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
         "Name":  "BE-Code",
         "Publisher":  "BE-terna",
