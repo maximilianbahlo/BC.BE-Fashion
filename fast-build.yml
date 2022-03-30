@@ -49,12 +49,13 @@ steps:
       view: '$(BCAppLicensingView)'
       definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
       version: 'latest'
-      downloadPath: '$(System.ArtifactsDirectory)'
+      downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
   - task: CopyFiles@2
-    displayName: 'Copy nuget .app file'
+    displayName: 'Copy nuget apps'
     inputs:
-      SourceFolder: '$(System.ArtifactsDirectory)'
-      Contents: '**\*.app'
+      SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+      Contents: |
+        **\BE-terna_*.app
       TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
       flattenFolders: true
   - task: UniversalPackages@0
