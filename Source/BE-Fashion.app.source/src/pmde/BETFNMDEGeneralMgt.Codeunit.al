@@ -793,16 +793,27 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// </summary>
     /// <param name="Message"></param>
     /// <returns></returns>
-    procedure ShowErrorText(Message: Text): Boolean
-    // var
+    procedure ShowErrorText(Message: Text) ReturnValue: Boolean
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IsHandled: Boolean;
     //     MessageState: Option ,success,info,warning,danger,primary,default;
     begin
+        OnBeforeShowErrorText(Message, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
         //GetBEWarehouseSetup(FALSE);
         //if BEWarehouseSetup_GT."Show Message or Error in Page" then
         //  Exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
         //else
-        Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
+        BETFNBEWarehouseSetup.Get;
+        if BETFNBEWarehouseSetup."MDE Error as Confirm" then begin
+            while not confirm(Message, false) Do;
+            exit(true);
+        end else
+            Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
         exit(true);
     end;
 
@@ -1159,6 +1170,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWhatIsScanned(Value: Code[20]; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowErrorText(Message: Text; var ReturnValue: Boolean; var IsHandled: Boolean)
     begin
     end;
 

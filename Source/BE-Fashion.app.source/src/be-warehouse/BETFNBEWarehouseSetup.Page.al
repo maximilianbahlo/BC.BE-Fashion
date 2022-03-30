@@ -125,6 +125,11 @@ page 5232650 "BET FN BE Warehouse Setup"
             group("Phone MDE Setups")
             {
                 Caption = 'Phone MDE Setups';
+                field("MDE Error as Confirm"; Rec."MDE Error as Confirm")
+                {
+                    ToolTip = 'Show Errors during MDE Process as confirm message';
+                    ApplicationArea = All;
+                }
                 group(Single)
                 {
                     Caption = 'Single';

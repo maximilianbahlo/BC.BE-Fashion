@@ -311,6 +311,13 @@ table 5232650 "BET FN BE Warehouse Setup"
             DataClassification = CustomerContent;
             Description = 'beterna SFI 06.05.20 PMDE';
         }
+
+        field(608; "MDE Error as Confirm"; Boolean)
+        {
+            Caption = 'MDE Error as Confirm';
+            DataClassification = ToBeClassified;
+        }
+
         #endregion [pmde]
     }
 
