@@ -41,6 +41,15 @@ steps:
       Contents: '**'
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
+  - task: DownloadPackage@1
+    displayName: 'Get BC.BE AppSource Licensing'
+    inputs:
+      packageType: 'nuget'
+      feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
+      view: '$(BCAppLicensingView)'
+      definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
+      version: 'latest'
+      downloadPath: '$(Agent.BuildDirectory)\work\.alpackages'
   - task: UniversalPackages@0
     displayName: 'Get BC.BE-Code'
     inputs:
@@ -60,12 +69,13 @@ steps:
       vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
       vstsPackageVersion: '$(BCControladdinsVersion)'
   - task: CopyFiles@2
-    displayName: 'Copy BC.BE-Code, BC.Controladdins to results'
+    displayName: 'Copy dependencies to results'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages'
       Contents: |
         BE-terna_BE-terna Controladdins_*.app
         BE-terna_BE-Code_*.app
+        **\BE-terna_BE-License-Management_*.app
       TargetFolder: '$(Build.ArtifactStagingDirectory)'
       flattenFolders: true
   - task: PowerShell@2
@@ -123,3 +133,4 @@ steps:
       Contents: |
         BE-terna_BE-terna Controladdins_*.app
         BE-terna_BE-Code_*.app
+        BE-terna_BE-License-Management_*.app
