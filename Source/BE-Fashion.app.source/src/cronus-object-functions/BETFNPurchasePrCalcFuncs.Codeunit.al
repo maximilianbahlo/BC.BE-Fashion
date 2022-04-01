@@ -13,7 +13,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
         PurchHeader_GT: Record "Purchase Header";
 
-[Obsolete('Replaced by the new implementation (V16) of price calculation.', '20.08.2021 BE-Fashion 18.3')]
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '20.08.2021 BE-Fashion 18.3')]
     procedure SetPurchHeader_FN(PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 07.08.2019
@@ -77,7 +77,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         FillPurchaseHeader(TempPurchaseHeader, VendorCode, CurrencyCode, PriceDate);
 
         PurchaseLine.SetPurchHeader(TempPurchaseHeader);
-        UpdateUnitCost(PurchaseLine);
+        UpdateUnitCost(PurchaseLine, TempPurchaseHeader);
     end;
 
     /// <summary>
@@ -85,8 +85,36 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// </summary>
     /// <param name="PurchaseLine">target purchase line</param>
     local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line")
-    var    
+    var
         TempPurchaseHeader: Record "Purchase Header" temporary;
+        PriceCalculationMgt: codeunit "Price Calculation Mgt.";
+        PurchaseLinePrice: Codeunit "Purchase Line - Price";
+        IsHandled: Boolean;
+        PriceType: Enum "Price Type";
+        LineWithPrice: Interface "Line With Price";
+        PriceCalculation: Interface "Price Calculation";
+        Line: Variant;
+    begin
+        // SKe 20.08.2021
+        // analog PurchaseLine.GetPriceCalculationHandler() - muss imitiert werden, da Purchase Header temp ist.
+        PurchaseLine.GetLineWithPrice(LineWithPrice);
+        LineWithPrice.SetLine(PriceType::Purchase, TempPurchaseHeader, PurchaseLine);
+        PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
+
+        PriceCalculation.ApplyPrice(0);
+
+        // analog GetLineWithCalculatedPrice(PriceCalculation);
+        PriceCalculation.GetLine(Line);
+        PurchaseLine := Line;
+    end;
+
+    /// <summary>
+    /// Trigger price calculation on purchase line.
+    /// </summary>
+    /// <param name="PurchaseLine">target purchase line</param>
+    local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line"; var TempPurchaseHeader: Record "Purchase Header" temporary)
+    var
+
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
         PurchaseLinePrice: Codeunit "Purchase Line - Price";
         IsHandled: Boolean;
@@ -133,7 +161,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Assigns all parameters to the corresponding purchase header fields.
     /// </summary>
-    local procedure FillPurchaseHeader(TempPurchaseHeader: Record "Purchase Header" temporary; VendorCode: Code[20]; CurrencyCode: Code[10]; PriceDate: Date)
+    local procedure FillPurchaseHeader(var TempPurchaseHeader: Record "Purchase Header" temporary; VendorCode: Code[20]; CurrencyCode: Code[10]; PriceDate: Date)
     begin
         // SKe 20.08.2021
         TempPurchaseHeader.Init();
