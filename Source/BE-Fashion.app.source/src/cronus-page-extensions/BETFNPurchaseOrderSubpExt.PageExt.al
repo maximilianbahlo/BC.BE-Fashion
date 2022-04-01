@@ -702,12 +702,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 if not (Page.RunModal(Page::"BET FN Cancel Reason", CancelReasonCode_LT) = Action::LookupOK) then
                     exit;
 
-            if IsCancel_P then
+            if IsCancel_P then begin
                 if not Confirm(ActivatingCancelQst, false, PurchLine_LT.Count()) then
-                    exit
-                else
-                    if not Confirm(DeactivatingCancelQst, false, PurchLine_LT.Count()) then
-                        exit;
+                    exit;
+
+            end else begin
+                if not Confirm(DeactivatingCancelQst, false, PurchLine_LT.Count()) then
+                    exit;
+            end;
 
             PurchLine_LT.FindSet(true, false);
             //BEDAV LT 20.04.15...
