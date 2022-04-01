@@ -389,7 +389,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Caption = 'Matrix';
                 Tooltip = 'Matrix';
                 Image = ShowMatrix;
-                ShortCutKey = 'Alt+M';
+                ShortCutKey = 'Alt+L';
 
 
                 trigger OnAction()
