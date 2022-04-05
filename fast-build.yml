@@ -27,8 +27,6 @@ variables:
 
 steps:
   - checkout: self
-  - checkout: git://BC.PSScripts/BC.PSScripts
-    displayName: Checkout FastBuild.ps1
   - task: DeleteFiles@1
     displayName: 'Delete Source Directory'
     inputs:
@@ -37,7 +35,7 @@ steps:
   - task: CopyFiles@2
     displayName: 'Copy sources to container'
     inputs:
-      SourceFolder: '$(Build.SourcesDirectory)\$(Build.Repository.Name)\'
+      SourceFolder: '$(Build.SourcesDirectory)\'
       Contents: '**'
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
@@ -91,10 +89,19 @@ steps:
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\AppJsonHandler.ps1'
       arguments: '-ProjectsDirectoryPath $(Agent.BuildDirectory) -ProjectName $(ProjectName) -RepositoryName $(Build.Repository.Name) -BuildID $(Build.BuildId) -ALPackagesDir "$(Agent.BuildDirectory)\work\.alpackages"'
+  - task: UniversalPackages@0
+    displayName: 'Download FastBuild UniversalPackage.ps1'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(System.DefaultWorkingDirectory)'
+      feedsToUse: 'internal'
+      vstsFeed: 'c96582ee-21e0-4af1-b6ca-3b36f961ba13/6ddfe9aa-bfc7-400a-994a-6923a5ca516d'
+      vstsFeedPackage: 'af723ab3-16fc-4eae-94a7-bbfa9fa42db8'
+      vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'Call FastBuild.ps1'
     inputs:
-      filePath: '$(Build.Repository.LocalPath)\BC.PSScripts\FastBuild\FastBuild.ps1'
+      filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild.ps1'
       arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON "Source\dependency-build.json" -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName $(Build.Repository.Name) -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir $(Build.ArtifactStagingDirectory) -artifactBasePath $(ArtifactBasePath)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
@@ -135,10 +142,11 @@ steps:
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
-    displayName: 'Cleanup'
+    displayName: 'Cleanup apps'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
       Contents: |
         BE-terna_BE-terna Controladdins_*.app
         BE-terna_BE-Code_*.app
         BE-terna_BE-License-Management_*.app
+
