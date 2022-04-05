@@ -40,7 +40,7 @@ steps:
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
   - task: DownloadPackage@1
-    displayName: 'Get BC.BE AppSource Licensing'
+    displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
     inputs:
       packageType: 'nuget'
       feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
@@ -49,7 +49,7 @@ steps:
       version: 'latest'
       downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
   - task: CopyFiles@2
-    displayName: 'Copy nuget apps'
+    displayName: 'Copy \nuget apps to .alpackages'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
       Contents: |
@@ -57,7 +57,7 @@ steps:
       TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
       flattenFolders: true
   - task: UniversalPackages@0
-    displayName: 'Get BC.BE-Code'
+    displayName: 'Download BC.BE-Code to .alpackages'
     inputs:
       command: 'download'
       downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
@@ -66,7 +66,7 @@ steps:
       vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
       vstsPackageVersion: '$(BECodeVersion)'
   - task: UniversalPackages@0
-    displayName: 'Get BC.Controladdins'
+    displayName: 'Download BC.Controladdins to .alpackages'
     inputs:
       command: 'download'
       downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
@@ -75,7 +75,7 @@ steps:
       vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
       vstsPackageVersion: '$(BCControladdinsVersion)'
   - task: CopyFiles@2
-    displayName: 'Copy dependencies to results'
+    displayName: 'Copy .alpackages to results'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages'
       Contents: |
@@ -85,7 +85,7 @@ steps:
       TargetFolder: '$(Build.ArtifactStagingDirectory)'
       flattenFolders: true
   - task: PowerShell@2
-    displayName: 'update app.json'
+    displayName: 'Update app.json'
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\AppJsonHandler.ps1'
       arguments: '-ProjectsDirectoryPath $(Agent.BuildDirectory) -ProjectName $(ProjectName) -RepositoryName $(Build.Repository.Name) -BuildID $(Build.BuildId) -ALPackagesDir "$(Agent.BuildDirectory)\work\.alpackages"'
@@ -142,7 +142,7 @@ steps:
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
-    displayName: 'Cleanup apps'
+    displayName: 'Cleanup created apps in .alpackages'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
       Contents: |
