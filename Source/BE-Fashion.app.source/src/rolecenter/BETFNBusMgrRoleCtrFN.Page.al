@@ -332,7 +332,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                 Tooltip = 'Adjust Exchange Rates';
                 Ellipsis = true;
                 Image = AdjustExchangeRates;
-                RunObject = Report "Adjust Exchange Rates";
+                RunObject = Report "Exch. Rate Adjustment";
             }
             action("Adjust Item Costs/Prices")
             {

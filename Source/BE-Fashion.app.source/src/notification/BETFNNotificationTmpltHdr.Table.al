@@ -202,7 +202,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         SenderUserSetup_LT: Record "User Setup";
         UserSetup_LT: Record "User Setup";
         Email: Codeunit Email;
-        EmailFeature: Codeunit "Email Feature";
         EmailMessage: Codeunit "Email Message";
         EmailScenario: Codeunit "Email Scenario";
         MailBodyCreated: Boolean;

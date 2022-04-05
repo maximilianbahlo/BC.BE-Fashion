@@ -88,7 +88,7 @@ page 5232612 "BET FN Controlling Activities"
                 Caption = 'Production Forecast';
                 Tooltip = 'Production Forecast';
                 Image = Forecast;
-                RunObject = Page "Demand Forecast";
+                RunObject = Page "Demand Forecast Card";
                 RunPageMode = Create;
             }
         }

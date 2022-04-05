@@ -397,7 +397,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 exit(SalesPrice_LT."Unit Price");
         end;
 
-        exit(SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2,
+        exit(SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type"::Item,
                                                                          InventoryValLine_PT."Item No.",
                                                                          InventoryValLine_PT."Variant Code",
                                                                          InventoryValLine_PT.Location,

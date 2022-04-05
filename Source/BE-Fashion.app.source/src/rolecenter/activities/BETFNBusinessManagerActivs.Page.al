@@ -143,7 +143,7 @@ page 5232613 "BET FN Business Manager Activs"
                 Caption = 'Production Forecast';
                 Tooltip = 'Production Forecast';
                 Image = Forecast;
-                RunObject = Page "Demand Forecast";
+                RunObject = Page "Demand Forecast Card";
                 RunPageMode = Create;
             }
             action("New Warehouse Receipt")

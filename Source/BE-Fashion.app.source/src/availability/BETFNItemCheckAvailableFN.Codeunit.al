@@ -41,8 +41,7 @@ codeunit 5079218 "BET FN Item Check Available FN"
         if OldSalesLine.Find() then begin // Find previous quantity within Check-Avail. Period
             CompanyInfo.Get();
             LookAheadDate :=
-              AvailableToPromise_LC.GetLookAheadPeriodEndDate(
-                CompanyInfo."Check-Avail. Period Calc.", CompanyInfo."Check-Avail. Time Bucket", SalesLine_PT."Shipment Date");
+                AvailableToPromise_LC.GetForwardPeriodEndDate(CompanyInfo."Check-Avail. Period Calc.", CompanyInfo."Check-Avail. Time Bucket", SalesLine_PT."Shipment Date");
             if (OldSalesLine."Document Type" = OldSalesLine."Document Type"::Order) and
                (OldSalesLine."No." = SalesLine_PT."No.") and
                (OldSalesLine."Variant Code" = SalesLine_PT."Variant Code") and
