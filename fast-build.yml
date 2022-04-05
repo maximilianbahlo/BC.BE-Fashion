@@ -5,15 +5,15 @@ trigger:
 
 resources:
   pipelines:
-  - pipeline: controladdins-release-19-0
+  - pipeline: controladdins-release-20-0
     project: BC.Controladdins
-    source: Release-19.0-FastBuild
-    branch: releases/19-0
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
     trigger: true
-  - pipeline: be-code-release-19-0
+  - pipeline: be-code-release-20-0
     project: BC.BE-Code
-    source: Release-19.0-FastBuild
-    branch: releases/19-0
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
     trigger: true
 
 pool:

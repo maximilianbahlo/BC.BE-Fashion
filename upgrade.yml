@@ -3,7 +3,7 @@
 pool:
   name: BC.BE-Fashion
   demands:
-    Agent.ComputerName -equals BETLPZSRV01
+    Agent.ComputerName -equals $(ComputerName)
 
 steps:
 - checkout: self
@@ -134,8 +134,8 @@ steps:
     downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
     feedsToUse: 'internal'
     vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
-    vstsFeedPackage: '5b600bcd-e866-4d2f-abab-895dc181541e'
-    vstsPackageVersion: '*'
+    vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
+    vstsPackageVersion: '$(BECodeVersion)'
 - task: UniversalPackages@0
   displayName: 'Get BC.Controladdins'
   inputs:
@@ -143,8 +143,8 @@ steps:
     downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
     feedsToUse: 'internal'
     vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
-    vstsFeedPackage: 'bbae382a-4cb1-4460-a687-ed62da7cba5e'
-    vstsPackageVersion: '*'
+    vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
+    vstsPackageVersion: '$(BCControladdinsVersion)'
 - task: PowerShell@2
   displayName: 'Restore source database as Dynamics2'
   inputs:
@@ -211,7 +211,7 @@ steps:
     errorActionPreference: 'stop'
     ignoreLASTEXITCODE: false
 - task: PowerShell@2
-  enabled: false
+  enabled: true
   displayName: 'Publish BE-terna apps'
   inputs:
     filePath: '$(BaseFolder)\$(ProjectName)\links\Publish-AllApps.ps1'

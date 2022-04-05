@@ -1,0 +1,70 @@
+[
+    {
+        "Id":  "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
+        "Name":  "BE-Code",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Source\\BE-terna_BE-Code_*.app",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 0,
+		"UseDevEndpoint": 0,
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "b7410277-5d42-4ef0-84a6-d7094455e1aa",
+        "Name":  "BE-terna Controladdins",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Source\\BE-terna_BE-terna Controladdins_*.app",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 0,
+		"UseDevEndpoint": 0,
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+        "Name":  "BE-Fashion",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "",
+        "SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion.app.source",
+		"NavAppSyncMode": "ForceSync",
+		"CopyDotnetPackages": 0,
+		"UseDevEndpoint": 1,
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
+        "Name":  "System Application Test Library",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications.DE\\Microsoft_System Application Test Library_*.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
+        "Name":  "Tests-TestLibraries",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications.DE\\Microsoft_Tests-TestLibraries_*.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
+    {
+        "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
+        "Name":  "BE-Fashion Tests",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "",
+		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source",
+		"NavAppSyncMode": "Add",
+		"UseDevEndpoint": 1
+    }
+]
