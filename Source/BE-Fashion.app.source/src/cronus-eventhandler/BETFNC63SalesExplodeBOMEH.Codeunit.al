@@ -13,7 +13,16 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInSalesLine(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnAfterFromBOMCompSetFilters', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnRunOnBeforeCalcNoOfBOMComp', '', false, false)]
+    local procedure OnBeforeFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    var
+        SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
+    begin
+        // [cronus-object-functions] BOM filtern bei Artikelvariantenpflicht in Stückliste/BOM.
+        SalesExplodeBOMFunctions_LC.SetBOMFilters(BOMComponent, SalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnRunOnAfterFromBOMCompSetFilters', '', false, false)]
     local procedure OnAfterFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
