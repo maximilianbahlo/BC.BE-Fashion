@@ -727,8 +727,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
         TakeWarehouseActivityLine: Record "Warehouse Activity Line";
-        BETFNPackageHeader: Record "BET FN Package Header";
-        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
         OpenQtyToHandle: Decimal;
         MissingQtyOutstandingErr: Label 'Insuffient Oustanding Qty. in Warehouse Activity Document"%1" for Item No. "%2", Variantcode "%3"', Comment = '%1 %2 %3';
         InternalProgrammingErr: Label 'Internal programming error';
@@ -780,36 +778,43 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                 WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
                 OpenQtyToHandle := OpenQtyToHandle - WarehouseActivityLine."Qty. Outstanding";
             end;
-
-            case WarehouseActivityLine."Action Type" of
-                WarehouseActivityLine."Action Type"::Take:
-                    begin
-                        // Paketzeile erstellen (genauer!!)...
-                        BETFNPackageHeader.Get(TempBETFNMDEProcess."Curr. Package to Pick in");
-                        BETFNPackageHeader.TestField("Warehouse Activity No.", WarehouseActivityHeader."No.");
-                        case WarehouseActivityHeader."BET FN Picking Type" of
-                            WarehouseActivityHeader."BET FN Picking Type"::"One Item Order":
-                                begin
-                                    // Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
-                                    if BETFNPackageHeader."Shipment No." <> WarehouseActivityLine."Whse. Document No." then begin
-                                        BETFNPackageHeader."Shipment No." := WarehouseActivityLine."Whse. Document No.";
-                                        BETFNPackageHeader.Modify();
-                                    end;
-                                end;
-                            else
-                                BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
-                        end;
-
-                        //Paket erstellen
-                        BETFNGeneralScanMgt.ScannEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
-                        //...
-                    end;
-            end;
+            CreatePackageLineForMDEPickScan(TempBETFNMDEProcess, WarehouseActivityLine, WarehouseActivityHeader);
             WarehouseActivityLine.Modify();
         until (WarehouseActivityLine.Next() = 0) or (OpenQtyToHandle = 0);
 
         if OpenQtyToHandle <> 0 then
             Error(MissingQtyOutstandingErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+    end;
+
+    local procedure CreatePackageLineForMDEPickScan(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line"; var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    var
+        BETFNPackageHeader: Record "BET FN Package Header";
+        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+    begin
+        case WarehouseActivityLine."Action Type" of
+            WarehouseActivityLine."Action Type"::Take:
+                begin
+                    // Paketzeile erstellen (genauer!!)...
+                    BETFNPackageHeader.Get(TempBETFNMDEProcess."Curr. Package to Pick in");
+                    BETFNPackageHeader.TestField("Warehouse Activity No.", WarehouseActivityHeader."No.");
+                    case WarehouseActivityHeader."BET FN Picking Type" of
+                        WarehouseActivityHeader."BET FN Picking Type"::"One Item Order":
+                            begin
+                                // Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
+                                if BETFNPackageHeader."Shipment No." <> WarehouseActivityLine."Whse. Document No." then begin
+                                    BETFNPackageHeader."Shipment No." := WarehouseActivityLine."Whse. Document No.";
+                                    BETFNPackageHeader.Modify();
+                                end;
+                            end;
+                        else
+                            BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
+                    end;
+
+                    //Paket erstellen
+                    BETFNGeneralScanMgt.ScannEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
+                    //...
+                end;
+        end;
     end;
 
     /// <summary>
