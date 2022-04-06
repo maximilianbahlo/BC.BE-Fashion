@@ -153,10 +153,10 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         OnBeforeScanEANandBIN(TempBETFNMDEProcess, Value, ErrorText, IsHandled);
         if IsHandled then
             exit(ErrorText = '');
-        if TempBETFNMDEProcess."Curr. Package to Pick in" = '' then begin
-            ErrorText := GetMissingPackageErrText();
+
+        if not CheckMDEBuffer4ScanEANandBin(TempBETFNMDEProcess, ErrorText) then
             exit(false);
-        end;
+
 
         TempBETFNMDEProcess."Scan Input" := Value;
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
@@ -168,6 +168,24 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         exit(true);
     end;
 
+    local procedure CheckMDEBuffer4ScanEANandBin(var TempBETFNMDEProcess: Record "BET FN MDE Process"; var ErrorText: Text) HasNoError: Boolean
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeCheckMDEBuffer4ScanEANandBin(TempBETFNMDEProcess, ErrorText, HasNoError, IsHandled);
+        if IsHandled then
+            exit(HasNoError);
+
+        if TempBETFNMDEProcess."Curr. Package to Pick in" = '' then begin
+            ErrorText := GetMissingPackageErrText();
+            exit(false);
+        end;
+
+        HasNoError := true;
+
+        OnAfterCheckMDEBuffer4ScanEANandBin(TempBETFNMDEProcess, ErrorText, HasNoError);
+        exit(HasNoError);
+    end;
     /// <summary>
     /// Process scan input of a package barcode in mde picking process
     /// </summary>
@@ -1652,6 +1670,16 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeScanNewPackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; Value: Text; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckMDEBuffer4ScanEANandBin(var TempBETFNMDEProcess: Record "BET FN MDE Process"; var ErrorText: Text; var HasNoError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckMDEBuffer4ScanEANandBin(var TempBETFNMDEProcess: Record "BET FN MDE Process"; var ErrorText: Text; var HasNoError: Boolean)
     begin
     end;
 
