@@ -1543,8 +1543,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
     /// <returns>PutBoxLabel Text depending on scan state</returns>
-    procedure GetPutBoxLabelPickSingleOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
+    procedure GetPutBoxLabelPickSingleOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary) ReturnLabelText: Text
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeGetPutBoxLabelPickSingleOrder(TempBETFNMDEProcess, ReturnLabelText, IsHandled);
+        if IsHandled then
+            exit(ReturnLabelText);
+
         case true of
             TempBETFNMDEProcess."Source Document No." = '':
                 exit(GetScanPickingDocumentLabel());
@@ -1695,6 +1701,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePackageLineForMDEPickScan(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPutBoxLabelPickSingleOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var ReturnLabelText: Text; var IsHandled: Boolean)
     begin
     end;
 
