@@ -203,11 +203,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             PromotedCategory = Process;
         }
 
-        modify(Prices)
-        {
-            Promoted = true;
-            PromotedCategory = Process;
-        }
 
         addafter(Documents)
         {

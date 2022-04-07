@@ -273,11 +273,7 @@ table 5079257 "BET FN Retail Action Assigned"
 
         Campaign.TestField(Campaign."BET FN Price Relevant");
 
-
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            CreateSalesPriceLinesV16(Campaign)
-        else
-            CreateSalesPriceLinesV15(Campaign);
+        CreateSalesPriceLinesV16(Campaign)
     end;
 
     procedure TestStatusOpen()
@@ -294,32 +290,6 @@ table 5079257 "BET FN Retail Action Assigned"
     begin
         // beterna FD 05.09.18
         RetailActionMgt_LC.CalcExpectedReceiptDate(RetailActionAssigned_PT);
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure CreateSalesPriceLinesV15(Campaign_PT: Record Campaign)
-    var
-        RetailAction_LT: Record "BET FN Retail Action Assigned";
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        RetailAction_LT.Reset();
-        RetailAction_LT.SetRange(RetailAction_LT.Action, Campaign_PT."No.");
-        if RetailAction_LT.Find('-') then
-            repeat
-                RetailAction_LT.TestField("Unit Price");
-                RetailAction_LT.TestField("Campaign Unit Price");
-                SalesPrice_LT.Init();
-                SalesPrice_LT.Validate("Item No.", RetailAction_LT."Item No.");
-                SalesPrice_LT.Validate("Sales Type", SalesPrice_LT."Sales Type"::Campaign);
-                SalesPrice_LT.Validate("Sales Code", RetailAction_LT.Action);
-                SalesPrice_LT.Validate("Starting Date", Campaign_PT."Starting Date");
-                SalesPrice_LT."Currency Code" := RetailAction_LT."Currency Code";
-                //SalesPrice_LT."Unit Price" := RetailAction_LT."Unit Price";
-                SalesPrice_LT."Unit Price" := RetailAction_LT."Campaign Unit Price";  // beterna FD 05.09.18
-                SalesPrice_LT."Price Includes VAT" := RetailAction_LT."Price Includes VAT";
-                SalesPrice_LT."Ending Date" := Campaign_PT."Ending Date";
-                SalesPrice_LT.Insert(true);
-            until RetailAction_LT.Next() = 0;
     end;
 
     local procedure CreateSalesPriceLinesV16(Campaign: Record Campaign)

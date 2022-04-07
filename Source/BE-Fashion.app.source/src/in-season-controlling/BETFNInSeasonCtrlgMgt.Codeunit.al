@@ -729,42 +729,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     end;
 
-    procedure GetFirstSalesPriceLine(Item: Record Item; ColourCode: Code[35]): Decimal
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
-    begin
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-
-        if ExtendedPriceEnabled then
-            GetFirstSalesPriceLineV16(Item, ColourCode)
-        else
-            GetFirstSalesPriceLineV15(Item, ColourCode);
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure GetFirstSalesPriceLineV15(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        //Erster vorhandener VK-Preis
-        FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Retail Price Group");
-
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", PriceGroup_G);
-        if SalesPrice_LT.FindFirst() then
-            exit(SalesPrice_LT."Unit Price");
-    end;
-
     /// <summary>
     ///  Erster vorhandener VK-Preis.
     /// </summary>
     /// <returns>unit price</returns>
-    local procedure GetFirstSalesPriceLineV16(Item: Record Item; ColourCode: Code[35]): Decimal
+    local procedure GetFirstSalesPriceLine(Item: Record Item; ColourCode: Code[35]): Decimal
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         PriceListLine: Record "Price List Line";
@@ -2506,35 +2475,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     end;
 
     procedure CheckIsPriceLinePrice(Item: Record Item; ColourCode: Code[35]; UnitPrice: Decimal): Boolean
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-    begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
-            CheckIsPriceLinePriceV16(Item, ColourCode, UnitPrice);
-        end else begin
-            CheckIsPriceLinePriceV15(Item, ColourCode, UnitPrice);
-        end;
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CheckIsPriceLinePriceV15(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Retail Price Group");
-
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", PriceGroup_G);
-        SalesPrice_LT.SetRange(SalesPrice_LT."Unit Price", UnitPrice_P);
-        exit(not SalesPrice_LT.IsEmpty());
-
-    end;
-
-    procedure CheckIsPriceLinePriceV16(Item: Record Item; ColourCode: Code[35]; UnitPrice: Decimal): Boolean
     var
         PriceListLine: Record "Price List Line";
     begin

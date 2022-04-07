@@ -307,8 +307,6 @@ codeunit 5079252 "BET FN Price Mgt"
         CustomerPriceGroup: Record "Customer Price Group";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
         IsHandled: Boolean;
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
         CalculateTxt: Label 'Calculate: ';
@@ -322,7 +320,6 @@ codeunit 5079252 "BET FN Price Mgt"
         if IsHandled then
             exit;
 
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
 
@@ -359,7 +356,7 @@ codeunit 5079252 "BET FN Price Mgt"
                             // Create location notifications
                             CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
                             // Create sales prices
-                            UpdatePriceTable(PriceMgtDetailLine_LT, ExtendedPriceEnabled, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
+                            UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
                         until PriceMgtDetailLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
@@ -604,12 +601,9 @@ codeunit 5079252 "BET FN Price Mgt"
         Page.Run(Page::"BET FN Price Mgt", PriceManagement_LT);
     end;
 
-    local procedure UpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; ExtendedPriceEnabled: Boolean; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group")
+    local procedure UpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group")
     begin
-        if ExtendedPriceEnabled then
-            UpdatePriceTableV16(PriceMgtDetailLine, Item, VATPostingSetup, BETFNPriceMgtLine, PriceMgtSalesPriceList, CustomerPriceGroup)
-        else
-            UpdatePriceTableV15(PriceMgtDetailLine);
+        UpdatePriceTableV16(PriceMgtDetailLine, Item, VATPostingSetup, BETFNPriceMgtLine, PriceMgtSalesPriceList, CustomerPriceGroup)
     end;
 
     local procedure UpdatePriceTableV16(var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var Item: Record Item; var VATPostingSetup: Record "VAT Posting Setup"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group")
@@ -889,72 +883,6 @@ codeunit 5079252 "BET FN Price Mgt"
             until PriceListLine.Next() = 0;
     end;
 
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure UpdatePriceTableV15(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
-    var
-        PriceMgtLine_LT: Record "BET FN Price Mgt Line";
-        SalesPrice_LT: Record "Sales Price";
-        VATPostingSetup_LT: Record "VAT Posting Setup";
-        Item_LT: Record Item;
-        IsHandled: Boolean;
-    begin
-        // Update sales prices for item. Modify existing sales price or create new sales prices and set ending date on old sales prices.
-        IsHandled := false;
-        OnBeforeUpdatePriceTable(PriceMgtDetailLine_PT, IsHandled);
-        if IsHandled then
-            exit;
-
-        if PriceMgtDetailLine_PT."Change Sales Price Table" then begin
-            Item_LT.Get(PriceMgtDetailLine_PT."Item No.");
-            PriceMgtLine_LT.Get(PriceMgtDetailLine_PT."Document No.", PriceMgtDetailLine_PT."Line No.");
-
-            // Set Ending Date for Customer Price Group
-            SalesPrice_LT.LockTable();
-            SalesPrice_LT.Reset();
-            SalesPrice_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
-            SalesPrice_LT.SetFilter("Starting Date", '<%1', PriceMgtDetailLine_PT."Reduction Date");
-            SalesPrice_LT.SetFilter("Ending Date", '%1|>=%2', 0D, PriceMgtDetailLine_PT."Reduction Date");
-            if not PriceMgtLine_LT."All Variants Included" then
-                SalesPrice_LT.SetRange("Variant Code", PriceMgtDetailLine_PT."Variant Code")
-            else
-                SalesPrice_LT.SetFilter("Variant Code", '%1|%2', '', PriceMgtDetailLine_PT."Variant Code");
-            SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-            SalesPrice_LT.SetRange("Sales Code", PriceMgtDetailLine_PT."Customer Price Group");
-            if SalesPrice_LT.FindSet(true, false) then
-                repeat
-                    SalesPrice_LT.Validate("Ending Date", PriceMgtDetailLine_PT."Reduction Date" - 1);
-                    SalesPrice_LT.Modify(true);
-                until SalesPrice_LT.Next() = 0;
-
-            // Create or modify Sales Price lines
-            SalesPrice_LT.LockTable();
-            SalesPrice_LT.Reset();
-            SalesPrice_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
-            SalesPrice_LT.SetFilter("Variant Code", '%1|%2', '', PriceMgtDetailLine_PT."Variant Code");
-            SalesPrice_LT.SetRange("Starting Date", 0D, PriceMgtDetailLine_PT."Reduction Date");
-            SalesPrice_LT.SetFilter("Ending Date", '%1|>=%2', 0D, PriceMgtDetailLine_PT."Reduction Date");
-            SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-            SalesPrice_LT.SetRange("Sales Code", PriceMgtDetailLine_PT."Customer Price Group");
-            if not SalesPrice_LT.FindLast() then
-                InsertPriceLineV15(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT)
-            else
-                if (SalesPrice_LT."Starting Date" = PriceMgtDetailLine_PT."Reduction Date") and CheckNewVariantPrices(PriceMgtDetailLine_PT) then begin
-                    // keep existing price line for item without variant and update price
-                    if not SalesPrice_LT."Price Includes VAT" then begin
-                        VATPostingSetup_LT.Get(Item_LT."VAT Bus. Posting Gr. (Price)", Item_LT."VAT Prod. Posting Group");
-                        if VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" then
-                            SalesPrice_LT."Unit Price" := Round(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" /
-                                                          (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
-                    end else
-                        SalesPrice_LT."Unit Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-                    SalesPrice_LT.Modify(true);
-                end else
-                    InsertPriceLineV15(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT);
-        end;
-
-        OnAfterUpdatePriceTable(PriceMgtDetailLine_PT);
-    end;
-
     procedure GetLastEntryNo(PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Integer
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -967,86 +895,12 @@ codeunit 5079252 "BET FN Price Mgt"
         exit(0);
     end;
 
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure InsertPriceLineV15(var SalesPrice_PT: Record "Sales Price"; Item_PT: Record Item; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
-    var
-        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        IsHandled: Boolean;
-    begin
-        // Insert new sales price line
-        IsHandled := false;
-        OnBeforeInsertPriceLine(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT, IsHandled);
-        if IsHandled then
-            exit;
-
-        SalesPrice_PT.Init();
-        SalesPrice_PT."Sales Type" := SalesPrice_PT."Sales Type"::"Customer Price Group";
-        SalesPrice_PT.Validate("Sales Code", PriceMgtDetailLine_PT."Customer Price Group");
-        SalesPrice_PT."Item No." := PriceMgtDetailLine_PT."Item No.";
-        PriceManagementLine_LT.Get(PriceMgtDetailLine_PT."Document No.", PriceMgtDetailLine_PT."Line No.");
-
-        if PriceManagementLine_LT."All Variants Included" then
-            if not CheckNewVariantPrices(PriceMgtDetailLine_PT) then
-                SalesPrice_PT."Variant Code" := PriceMgtDetailLine_PT."Variant Code"
-            else
-                SalesPrice_PT."Variant Code" := ''
-        else
-            SalesPrice_PT."Variant Code" := PriceMgtDetailLine_PT."Variant Code";
-
-        SalesPrice_PT."Starting Date" := PriceMgtDetailLine_PT."Reduction Date";
-        SalesPrice_PT."Unit Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-        // SalesPrice_PT."Price Includes VAT" := Item_PT."Price Includes VAT"; // Use setting on customer price group
-
-        OnBeforeSalesPriceInsert(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT);
-        SalesPrice_PT.Insert();
-        OnAfterSalesPriceInsert(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT);
-    end;
-
-    procedure CheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"): Boolean
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
-    begin
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-        if ExtendedPriceEnabled then
-            exit(CheckVariantPricesV16(PriceManagementLine))
-        else
-            exit(CheckVariantPricesV15(PriceManagementLine))
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CheckVariantPricesV15(var PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Boolean
-    var
-        SalesPrice_LT: Record "Sales Price";
-        ItemVariant_LT: Record "Item Variant";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        VariantPriceExists_L: Boolean;
-    begin
-        // Check if all variants have the same sale price or individual variant prices exist.
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange("Item No.", PriceManagementLine_PT."Item No.");
-        SalesPrice_LT.SetFilter("Starting Date", '<%1', PriceManagementLine_PT."Reduction Date");
-        SalesPrice_LT.SetFilter("Ending Date", '%1|>=%2', 0D, PriceManagementLine_PT."Reduction Date");
-        SalesPrice_LT.SetFilter("Variant Code", '<>%1', '');
-        SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-        SalesPrice_LT.SetRange("Sales Code", PriceManagementLine_PT."Customer Price Group");
-        VariantPriceExists_L := not SalesPrice_LT.IsEmpty();
-
-
-        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', PriceManagementLine_PT."Item No.", ItemVariant_LT, '', '', '',
-                                              PriceManagementLine_PT."Customer Price Group", WorkDate());
-        PriceManagementLine_PT."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine_LTT."Unit Price");
-
-        exit(VariantPriceExists_L);
-    end;
-
     /// <summary>
     /// Check if all variants have the same sale price or individual variant prices exist.
     /// </summary>
     /// <param name="PriceManagementLine"></param>
     /// <returns>true if viariant-specifig prices exist</returns>
-    procedure CheckVariantPricesV16(var PriceManagementLine: Record "BET FN Price Mgt Line"): Boolean
+    procedure CheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"): Boolean
     var
         ItemVariant: Record "Item Variant";
         PriceListLine: Record "Price List Line";
@@ -1647,30 +1501,7 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure OnBeforeInsertPriceLine(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure OnBeforeSalesPriceInsert(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure OnAfterSalesPriceInsert(var SalesPrice: Record "Sales Price"; Item: Record Item; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 

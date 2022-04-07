@@ -10,7 +10,6 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryInventory: Codeunit "Library - Inventory";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryPurchase: Codeunit "Library - Purchase";
-        LibraryRandom: Codeunit "Library - Random";
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
@@ -861,7 +860,7 @@ codeunit 92003 "BET FN Sales Documents"
         ItemVariant: Record "Item Variant";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SalesPrice: Record "Sales Price";
+        PriceListLine: Record "Price List Line";
         CustomerNo: Code[20];
     begin
         // beterna SKe 23.05.2019
@@ -877,14 +876,15 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Create Customer with same Customer Price Group as Sales Price
         CustomerNo := BETFNLibrarySales.CreateCustomerNo();
 
-        SalesPrice.Reset();
-        SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::"Customer Price Group");
-        SalesPrice.SetRange("Item No.", Item."No.");
-        SalesPrice.SetRange("Price Includes VAT", TRUE);
-        SalesPrice.FindFirst();
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.SetRange("Price Includes VAT", true);
+        PriceListLine.FindFirst();
 
         Customer.Get(CustomerNo);
-        Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
+        Customer.Validate("Customer Price Group", PriceListLine."Source No.");
         Customer.Modify();
 
         // [GIVEN] Create Sales Order Header.
@@ -900,68 +900,6 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
-    end;
-
-    [Test]
-    procedure CheckSalesPricePerShipmentDateV15()
-    var
-        Customer: Record Customer;
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesLine2: Record "Sales Line";
-        SalesPrice: Record "Sales Price";
-        SalesPrice2: Record "Sales Price";
-        CustomerNo: Code[20];
-    begin
-        // beterna SKe 06.08.2019
-        // [FEATURE] [Sales]
-        // [SCENARIO] Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
-
-        // [GIVEN] Setup FN demonstration data..
-        Initialize();
-        BETFNHelpersSetup.EnableSalesPricePerShipmentDate();
-
-        // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-        SalesPrice.Reset();
-        SalesPrice.SetRange("Item No.", Item."No.");
-        SalesPrice.SetRange("Price Includes VAT", TRUE);
-        SalesPrice.FindFirst();
-        SalesPrice."Ending Date" := CALCDATE('<+6d>', WorkDate());
-        SalesPrice.Modify();
-        BETFNLibraryInventory.CreateSalesPrice(SalesPrice2, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", SalesPrice."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom.RandDecInRange(101, 120, 2));
-
-        // [GIVEN] Create Customer with same customer price group as sales prices
-        CustomerNo := BETFNLibrarySales.CreateCustomerNo();
-
-        Customer.Get(CustomerNo);
-        Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
-        Customer.Validate("Prices Including VAT", TRUE);
-        Customer.Modify();
-
-        // [WHEN] Create sales order with 2 sales lines. 1st line shipment date today, 2nd shipment date today
-        SalesHeader.SetHideValidationDialog(true);
-        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
-
-        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
-        SalesLine.Validate("Shipment Date", SalesPrice."Starting Date"); // Workdate
-        SalesLine.Modify();
-
-        LibrarySales.CreateSalesLine(SalesLine2, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
-        SalesLine2.Validate("Shipment Date", SalesPrice2."Starting Date"); // +7
-        SalesLine2.Modify();
-
-        // [THEN] 1st sales line must have sales line with sales price starting today
-        SalesLine.TESTFIELD("Unit Price", SalesPrice."Unit Price");
-
-        // [THEN] 2nd sales line must have sales line with sales price starting today+7d
-        SalesLine2.TESTFIELD("Unit Price", SalesPrice2."Unit Price");
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(TRUE);
-        BETFNHelpersSetup.DisableSalesPricePerShipmentDate();
     end;
 
     procedure CreateBinAndBinContent(var Bin: Record Bin; LocationCode: Code[10]; ItemNo: Code[20]; UnitOfMeasure: Code[10]; IsDefault: Boolean)
@@ -1817,10 +1755,8 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.MODIFY(TRUE);
 
         // [THEN] Weights mus be calculated on sales line.
-        WITH SalesLine DO BEGIN
-            TESTFIELD("Gross Weight", ItemVariant."BET FN Gross Weight" * "Qty. per Unit of Measure");
-            TESTFIELD("Net Weight", ItemVariant."BET FN Net Weight" * "Qty. per Unit of Measure");
-        END;
+        SalesLine.TESTFIELD("Gross Weight", ItemVariant."BET FN Gross Weight" * SalesLine."Qty. per Unit of Measure");
+        SalesLine.TESTFIELD("Net Weight", ItemVariant."BET FN Net Weight" * SalesLine."Qty. per Unit of Measure");
     end;
 
     [Test]

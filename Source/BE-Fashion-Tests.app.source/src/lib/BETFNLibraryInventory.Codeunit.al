@@ -19,7 +19,6 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNBrand: Record "BET FN Brand";
         CustomerPriceGroup: Record "Customer Price Group";
         ItemCategory: Record "Item Category";
-        SalesPrice: Record "Sales Price";
         BETFNSeason: Record "BET FN Season";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
@@ -74,13 +73,6 @@ codeunit 92001 "BET FN Library - Inventory"
         RandomWSSalesPrice := LibraryRandom.RandDecInRange(51, 70, 2);
         CustomerPriceGroup.Get('RETAIL');
         CustomerPriceGroup.Get('WS');
-
-        // Sales Price - V15
-        // obsolete
-        CustomerPriceGroup.Get('RETAIL');
-        CreateSalesPrice(SalesPrice, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate(), '', '', '', 0, RandomRetailSalesPrice);
-        CustomerPriceGroup.Get('WS');
-        CreateSalesPrice(SalesPrice, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate(), '', '', '', 0, RandomWSSalesPrice);
 
         // Sales Price - V16
         CustomerPriceGroup.Get('RETAIL');
@@ -366,29 +358,6 @@ codeunit 92001 "BET FN Library - Inventory"
                 CustomerPriceGroup.Validate("VAT Bus. Posting Gr. (Price)", VATProdPostGrPrice_P);
             CustomerPriceGroup.Insert(true);
         end;
-    end;
-
-    /// <summary>
-    /// Create Sales Price
-    /// </summary>
-    /// <param name="SalesPrice"></param>
-    /// <param name="ItemNo"></param>
-    /// <param name="SalesType"></param>
-    /// <param name="SalesCode"></param>
-    /// <param name="StartingDate"></param>
-    /// <param name="CurrencyCode"></param>
-    /// <param name="VariantCode"></param>
-    /// <param name="UOMCode"></param>
-    /// <param name="MinQty"></param>
-    /// <param name="UnitPrice"></param>
-    procedure CreateSalesPrice(var SalesPrice: Record "Sales Price"; ItemNo: Code[20]; SalesType: Option; SalesCode: Code[20]; StartingDate: Date; CurrencyCode: Code[10]; VariantCode: Code[10]; UOMCode: Code[10]; MinQty: Decimal; UnitPrice: Decimal)
-    begin
-        LibrarySales.CreateSalesPrice(SalesPrice, ItemNo, SalesType, SalesCode, StartingDate, CurrencyCode, VariantCode, UOMCode, MinQty, UnitPrice);
-
-        // FN fields
-        SalesPrice."BET FN Origin Price Incl VAT" := UnitPrice;
-        SalesPrice."BET FN Suggested Retail Price" := UnitPrice;
-        SalesPrice.MODIFY(TRUE);
     end;
 
     /// <summary>

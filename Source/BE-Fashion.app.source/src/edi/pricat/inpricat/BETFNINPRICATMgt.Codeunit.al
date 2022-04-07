@@ -1461,15 +1461,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
-        PurchasePrice_LT: Record "Purchase Price";
-        SalesPrice_LT: Record "Sales Price";
         ItemVariant_LT: Record "Item Variant";
         TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        ExtendedPriceEnabled: Boolean;
         Date_L: Date;
     begin
         // Create or update prices
@@ -1477,8 +1474,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDISetup_LT.Get();
         BETFNHelpersSetup.GetFashionSetup(FashionSetup_LT);
         FashionSetup_LT.TestField("Retail Price Group");
-
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
 
         if not INPRICATLine_PT."New Item Variant" then begin
             // Artikelvariante existiert bereits
@@ -1530,100 +1525,36 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             // Anlage von Einkaufspreis
             EDISetup_LT.TestField("Create Master Data");
 
-            if ExtendedPriceEnabled then begin
-                CreateDirectUnitCostForNewVariantV16(EDISetup_LT,
-                         INPRICATLine_PT."Item No. (internal)",
-                         INPRICATLine_PT."Variant Code (internal)",
-                         '',
-                         INPRICATLine_PT."Currency Code (Purchase)",
-                         INPRICATLine_PT."Vendor No.",
-                         INPRICATLine_PT."Starting Date Price (int.)",
-                         INPRICATLine_PT."Catalog Price Purchase (int.)",
-                         Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
-                         INPRICATLine_PT."Document No.", // BET FN Source No
-                         INPRICATLine_PT."Line No.", // BET FN Source Line No
-                         INPRICATLine_PT.SystemId // BET FN Source ID
-                         );
+            CreateDirectUnitCostForNewVariantV16(EDISetup_LT,
+                     INPRICATLine_PT."Item No. (internal)",
+                     INPRICATLine_PT."Variant Code (internal)",
+                     '',
+                     INPRICATLine_PT."Currency Code (Purchase)",
+                     INPRICATLine_PT."Vendor No.",
+                     INPRICATLine_PT."Starting Date Price (int.)",
+                     INPRICATLine_PT."Catalog Price Purchase (int.)",
+                     Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
+                     INPRICATLine_PT."Document No.", // BET FN Source No
+                     INPRICATLine_PT."Line No.", // BET FN Source Line No
+                     INPRICATLine_PT.SystemId // BET FN Source ID
+                     );
 
-                FashionSetup_LT.TestField("Retail Price Group");
-                CreateSalesPriceForNewVariantV16(EDISetup_LT,
-                                                INPRICATLine_PT."Item No. (internal)",
-                                                INPRICATLine_PT."Variant Code (internal)",
-                                                '',
-                                                INPRICATLine_PT."Currency Code (Sale)",
-                                                Enum::"Price Source Type"::"Customer Price Group",
-                                                FashionSetup_LT."Retail Price Group",
-                                                INPRICATLine_PT."Starting Date Price (int.)",
-                                                INPRICATLine_PT."Suggested Retail Price (int.)",
-                                                INPRICATLine_PT."Label Price (LCY) (internal)",
-                                                Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
-                                                INPRICATLine_PT."Document No.", // BET FN Source No
-                                                INPRICATLine_PT."Line No.", // BET FN Source Line No
-                                                INPRICATLine_PT.SystemId // BET FN Source ID
-                                                );
-            end else begin
-                CreateDirectUnitCostForNewVariantV15(INPRICATLine_PT."Item No. (internal)",
-                                                 INPRICATLine_PT."Variant Code (internal)",
-                                                 '',
-                                                 INPRICATLine_PT."Currency Code (Purchase)",
-                                                 INPRICATLine_PT."Vendor No.",
-                                                 0D,
-                                                 INPRICATLine_PT."Catalog Price Purchase (int.)");
-
-                FashionSetup_LT.TestField("Retail Price Group");
-                CreateSalesPriceForNewVariantV15(INPRICATLine_PT."Item No. (internal)",
-                                              INPRICATLine_PT."Variant Code (internal)",
-                                              '',
-                                              INPRICATLine_PT."Currency Code (Sale)",
-                                              SalesPrice_LT."Sales Type"::"Customer Price Group",
-                                              FashionSetup_LT."Retail Price Group",
-                                              0D,
-                                              INPRICATLine_PT."Suggested Retail Price (int.)",
-                                              INPRICATLine_PT."Label Price (LCY) (internal)");
-            end;
-        end;
-
-
-        //2. EK-Preisanlage....
-        // kann mit V16 entfernt werden (?) -> Preisanlage/Update erfolgt bereits
-        if EDISetup_LT."Create Master Data" then begin
-            if not ExtendedPriceEnabled then begin
-                CreateMasterDataV15(INPRICATLine_PT);
-            end;
-        end;
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure CreateMasterDataV15(INPRICATLine_PT: Record "BET FN IN PRICAT Line")
-    var
-        PurchasePrice_LT: Record "Purchase Price";
-    begin
-        // Prüfen, ob ohne Startdatum ein Preis existiert
-        PurchasePrice_LT.Reset();
-        PurchasePrice_LT.SetRange("Item No.", INPRICATLine_PT."Item No. (internal)");
-        PurchasePrice_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
-        PurchasePrice_LT.SetFilter("Starting Date", '%1|<=%2', 0D, INPRICATLine_PT."Starting Date Price (int.)");
-        PurchasePrice_LT.SetRange("Currency Code", INPRICATLine_PT."Currency Code (Purchase)");
-        PurchasePrice_LT.SetRange("Variant Code", INPRICATLine_PT."Variant Code (internal)");
-        if PurchasePrice_LT.FindLast() then begin
-            // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
-            if (PurchasePrice_LT."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
-               (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
-            then begin
-                PurchasePrice_LT."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
-                PurchasePrice_LT.Modify();
-            end;
-        end else begin
-            PurchasePrice_LT.Init();
-            PurchasePrice_LT."Item No." := INPRICATLine_PT."Item No. (internal)";
-            PurchasePrice_LT."Vendor No." := INPRICATLine_PT."Vendor No.";
-            PurchasePrice_LT."Starting Date" := INPRICATLine_PT."Starting Date Price (int.)";
-            PurchasePrice_LT."Currency Code" := INPRICATLine_PT."Currency Code (Purchase)";
-            PurchasePrice_LT."Variant Code" := INPRICATLine_PT."Variant Code (internal)";
-            PurchasePrice_LT."Unit of Measure Code" := '';
-            PurchasePrice_LT."Minimum Quantity" := 0;
-            PurchasePrice_LT."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
-            PurchasePrice_LT.Insert(true);
+            FashionSetup_LT.TestField("Retail Price Group");
+            CreateSalesPriceForNewVariantV16(EDISetup_LT,
+                                            INPRICATLine_PT."Item No. (internal)",
+                                            INPRICATLine_PT."Variant Code (internal)",
+                                            '',
+                                            INPRICATLine_PT."Currency Code (Sale)",
+                                            Enum::"Price Source Type"::"Customer Price Group",
+                                            FashionSetup_LT."Retail Price Group",
+                                            INPRICATLine_PT."Starting Date Price (int.)",
+                                            INPRICATLine_PT."Suggested Retail Price (int.)",
+                                            INPRICATLine_PT."Label Price (LCY) (internal)",
+                                            Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
+                                            INPRICATLine_PT."Document No.", // BET FN Source No
+                                            INPRICATLine_PT."Line No.", // BET FN Source Line No
+                                            INPRICATLine_PT.SystemId // BET FN Source ID
+                                            );
         end;
     end;
 
@@ -1649,32 +1580,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
                 PriceListLine.Modify();
             end;
-        end;
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CreateDirectUnitCostForNewVariantV15(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; VendorNo_P: Code[10]; StartingDate_P: Date; PurchPrice_P: Decimal)
-    var
-        PurchasePrice_LT: Record "Purchase Price";
-    begin
-        PurchasePrice_LT.Reset();
-        PurchasePrice_LT.SetRange("Item No.", ItemNo_P);
-        PurchasePrice_LT.SetRange("Vendor No.", VendorNo_P);
-        PurchasePrice_LT.SetRange("Starting Date", 0D);
-        PurchasePrice_LT.SetRange("Currency Code", CurrencyCode_P);
-        PurchasePrice_LT.SetRange("Variant Code", VariantCode_P);
-        PurchasePrice_LT.SetFilter("Unit of Measure Code", '%1|%2', '', UOM_P);
-        if not PurchasePrice_LT.FindFirst() then begin
-            PurchasePrice_LT.Reset();
-            PurchasePrice_LT.Init();
-            PurchasePrice_LT.Validate("Item No.", ItemNo_P);
-            PurchasePrice_LT.Validate("Vendor No.", VendorNo_P);
-            PurchasePrice_LT.Validate("Starting Date", 0D);
-            PurchasePrice_LT.Validate("Variant Code", VariantCode_P);
-            PurchasePrice_LT."Direct Unit Cost" := PurchPrice_P;
-            PurchasePrice_LT."Unit of Measure Code" := '';
-            PurchasePrice_LT."Currency Code" := CurrencyCode_P;
-            PurchasePrice_LT.Insert();
         end;
     end;
 
@@ -1815,41 +1720,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         OnAfterCreatePurchasePriceListHeader(PriceListHeader, CurrencyCode, VendorNo, StartingDate);
         PriceListHeader.Modify();
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CreateSalesPriceForNewVariantV15(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[10];
-                                                                                                                                                            StartingDate_P: Date;
-                                                                                                                                                            GrSalesPrice_P: Decimal;
-                                                                                                                                                            SuggestedRetailPrice_P: Decimal)
-    var
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange("Item No.", ItemNo_P);
-        SalesPrice_LT.SetRange("Sales Type", SalesType_P);
-        SalesPrice_LT.SetRange("Sales Code", SalesCode_P);
-        SalesPrice_LT.SetRange("Starting Date", 0D);
-        SalesPrice_LT.SetRange("Currency Code", CurrencyCode_P);
-        SalesPrice_LT.SetRange("Variant Code", VariantCode_P);
-        SalesPrice_LT.SetFilter("Unit of Measure Code", '%1|%2', '', UOM_P);
-        if not SalesPrice_LT.FindFirst() then begin
-            SalesPrice_LT.Init();
-            SalesPrice_LT.Validate("Item No.", ItemNo_P);
-            SalesPrice_LT.Validate("Sales Type", SalesType_P);
-            SalesPrice_LT.Validate("Sales Code", SalesCode_P);
-            SalesPrice_LT.Validate("Starting Date", 0D);
-            SalesPrice_LT.Validate("Variant Code", VariantCode_P);
-            SalesPrice_LT."Unit Price" := GrSalesPrice_P;
-
-            if SuggestedRetailPrice_P > 0 then
-                SalesPrice_LT."BET FN Suggested Retail Price" := SuggestedRetailPrice_P
-            else
-                SalesPrice_LT."BET FN Suggested Retail Price" := GrSalesPrice_P;
-
-            SalesPrice_LT."Unit of Measure Code" := '';
-            SalesPrice_LT.Insert(true);
-        end;
     end;
 
     procedure CreateSalesPriceForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];

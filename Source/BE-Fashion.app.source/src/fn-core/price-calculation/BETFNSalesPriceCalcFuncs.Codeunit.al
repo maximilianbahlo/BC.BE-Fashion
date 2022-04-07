@@ -10,78 +10,10 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     end;
 
     procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate)
-        else
-            GetSalesPriceV15(SalesLine, CustomerCode, ItemNo, ItemVariant, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate);
+        GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate)
     end;
 
-    #region v15
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure GetSalesPriceV15(var SalesLine_PT: Record "Sales Line"; CustomerCode_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_PT: Record "Item Variant"; CurrencyCode_P: Code[10]; Season_P: Code[10]; PriceGroup_P: Code[10]; Date_P: Date)
-    var
-        ColAss_LT: Record "BET FN Colours Assigned";
-        CustomerPriceGroup_LT: Record "Customer Price Group";
-        Customer_LT: Record Customer;
-        TempSalesHeader_LTT: Record "Sales Header" temporary;
-        SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
-    begin
-        // beterna SKe 31.07.2019
-        // Ermittelung des aktuellen Verkaufspreises für übergebene Parameter.
-        // Aus COD7000 "Sales Price Calc. Mgt."
-        Clear(SalesLine_PT);
-        SalesLine_PT.Reset();
-
-        SalesLine_PT."Sell-to Customer No." := CustomerCode_P;
-        SalesLine_PT."Customer Price Group" := PriceGroup_P;
-        SalesLine_PT.Type := SalesLine_PT.Type::Item;
-        SalesLine_PT."No." := ItemNo_P;
-        SalesLine_PT."Variant Code" := ItemVariant_PT.Code;
-        SalesLine_PT."BET FN Size Run" := ItemVariant_PT."BET FN Size Run";
-        SalesLine_PT."BET FN Size" := ItemVariant_PT."BET FN Size";
-        SalesLine_PT."BET FN Colour" := ItemVariant_PT."BET FN Colour";
-        SalesLine_PT."BET FN Order Season" := Season_P;
-
-        ColAss_LT.Reset();
-        if ItemVariant_PT."Item No." <> '' then
-            if ColAss_LT.Get(ItemVariant_PT."Item No.", ItemVariant_PT."BET FN Colour") then
-                SalesLine_PT."BET FN Statistic Colour Code" := ColAss_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
-
-        TempSalesHeader_LTT.Reset();
-        TempSalesHeader_LTT."No." := '0'; // skip no. series finding fn ticket #447.
-        TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
-
-        TempSalesHeader_LTT."Posting Date" := Date_P;
-        TempSalesHeader_LTT."Shipment Date" := Date_P;
-        TempSalesHeader_LTT."Order Date" := Date_P;
-        TempSalesHeader_LTT."Document Date" := Date_P;
-
-        //BEDAV TK 07.08.2015 Ticket 28
-        if (CustomerCode_P <> '') and
-           (Customer_LT.Get(CustomerCode_P)) then begin
-            TempSalesHeader_LTT."Prices Including VAT" := Customer_LT."Prices Including VAT";
-            SalesLine_PT."VAT Bus. Posting Group" := Customer_LT."VAT Bus. Posting Group";
-        end else
-            //ENDE
-            if PriceGroup_P <> '' then begin
-                CustomerPriceGroup_LT.Get(PriceGroup_P);
-                TempSalesHeader_LTT."Prices Including VAT" := CustomerPriceGroup_LT."Price Includes VAT";
-                SalesLine_PT."VAT Bus. Posting Group" := CustomerPriceGroup_LT."VAT Bus. Posting Gr. (Price)";
-            end;
-
-        if CustomerCode_P <> '' then
-            TempSalesHeader_LTT.Validate("Sell-to Customer No.", CustomerCode_P);
-
-        TempSalesHeader_LTT.Validate("Currency Code", CurrencyCode_P);
-
-        SalesPriceCalcMgt_LC.FindSalesLinePrice(TempSalesHeader_LTT, SalesLine_PT, 0);
-    end;
-
-    #endregion v15
     #region v16
 
     /// <summary>
@@ -297,137 +229,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #region salespricecalc_eh
 
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure SetSuggestedRetailPriceV15(var SalesLine: Record "Sales Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer)
-    begin
-        // beterna SKe 05.08.2019
-        // "Suggested Retail Price" auf Sales Line füllen
-        // Ersetzt durch SetSuggestedRetailPriceV16().
-        if SalesLine.Type = SalesLine.Type::Item then
-            if (SalesLine."BET FN Suggested Retail Price" <> 0) or
-            not ((CalledByFieldNo = SalesLine.FieldNo(SalesLine.Quantity)) or
-                (CalledByFieldNo = SalesLine.FieldNo(SalesLine."Variant Code")))
-            then
-                SalesLine."BET FN Suggested Retail Price" := SalesPrice."BET FN Suggested Retail Price";
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure FindSalesLineDiscWithShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesLineDisc_PT: Record "Sales Line Discount" temporary; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var IsHandled_P: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        Item_LT: Record Item;
-        SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
-    begin
-        // beterna SKe 07.08.2019
-        // Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums
-        // Ersetzt durch FindSalesPriceWithShipmentDateV16().
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Sales Price per Shipment Date" then begin
-            Item_LT.Get(SalesLine_PT."No.");
-            SalesPriceCalcMgt_LC.FindSalesLineDisc(
-              TempSalesLineDisc_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
-              SalesLine_PT."Customer Disc. Group", '', SalesLine_PT."No.", Item_LT."Item Disc. Group", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
-              SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
-
-            IsHandled_P := true;
-        end;
-    end;
-
-    // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst.
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CheckIfDiscountIsValidForShipmentDate(var SalesLine_PT: Record "Sales Line"; var SalesLineDiscount_PT: Record "Sales Line Discount")
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        IsLessThanErr: Label '%1 is less than %2 in the %3.', Comment = '%1, %2, %3';
-    begin
-        // beterna SKe 07.08.2019
-        // Rabattauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
-        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Sales Price per Shipment Date" then
-            if SalesLineDiscount_PT."Starting Date" > SalesLine_PT."Shipment Date" then
-                Error(
-                  IsLessThanErr,
-                  SalesLine_PT.FieldCaption("Shipment Date"),
-                  SalesLineDiscount_PT.FieldCaption("Starting Date"),
-                  SalesLineDiscount_PT.TableCaption());
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    procedure CheckIfPriceIsValidForShipmentDate(var SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var TempSalesPrice_PT: Record "Sales Price" temporary)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        IsLessThanErr: Label '%1 is less than %2 in the %3.', Comment = '%1, %2, %3';
-    begin
-        // beterna SKe 07.08.2019
-        // Preisauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
-        // Für V16 nicht notwendig. Ist im Cronus-Standard gelöst. #13635
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Sales Price per Shipment Date" then
-            if TempSalesPrice_PT."Starting Date" > SalesLine_PT."Shipment Date" then
-                Error(
-                  IsLessThanErr,
-                  SalesLine_PT.FieldCaption("Shipment Date"),
-                  TempSalesPrice_PT.FieldCaption("Starting Date"),
-                  TempSalesPrice_PT.TableCaption());
-    end;
-
-    // Ersetzt durch FillGrossSalesPriceWithRetailCustPriceGroup(), FillGrossSalesPriceWithRetailCustPriceGroup() #13192.
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '23.08.2021 BE-Fashion 18.3')]
-    procedure FindItemJnlLinePrice_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        Item: Record "Item";
-        TempSalesPrice: Record "Sales Price" temporary;
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
-        FoundSalesPrice: Boolean;
-    begin
-        IsHandled := true;
-        SalesPriceCalcMgt.SetCurrency('', 0, 0D);
-        SalesPriceCalcMgt.SetVAT(false, 0, 0, '');
-        SalesPriceCalcMgt.SetUoM(Abs(ItemJournalLine.Quantity), ItemJournalLine."Qty. per Unit of Measure");
-        ItemJournalLine.TestField(ItemJournalLine."Qty. per Unit of Measure");
-        Item.Get(ItemJournalLine."Item No.");
-        SalesPriceCalcMgt.SetItem(Item."No.");
-
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Retail Price Group" <> '' then
-            SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', FashionSetup_LT."Retail Price Group", '',
-                           ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', ItemJournalLine."Posting Date", false)
-        else
-            SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', '', '',
-                           ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', ItemJournalLine."Posting Date", false);
-
-        SalesPriceCalcMgt.CalcBestUnitPrice(TempSalesPrice);
-        if FoundSalesPrice or
-           not ((CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine.Quantity)) or
-                (CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine."Variant Code")))
-        then begin
-            if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale then
-                // Fashion Preis bei Verkauf übergeben
-                ItemJournalLine.Validate(ItemJournalLine."Unit Amount", TempSalesPrice."Unit Price");
-
-            if TempSalesPrice."Price Includes VAT" and
-               (TempSalesPrice."Currency Code" = '') then begin
-                ItemJournalLine.Validate(ItemJournalLine."BET FN Gross Sales Price LCY", TempSalesPrice."BET FN Origin Price Incl VAT");
-                ItemJournalLine.Validate(ItemJournalLine."BET FN Real Gs Sales Pr LCY", TempSalesPrice."BET FN Origin Price Incl VAT");
-            end;
-        end;
-
-    end;
-
-    procedure SetWholeDiscountOnSalesLineV15(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
-    begin
-        // beterna SKe 19.09.2019
-        // Set "whole discount" and skip discount finding
-        // Ersetzt durch SetWholeDiscountOnSalesLineV16()
-        IsHandled_P := false;
-        if (SalesHeader_PT."BET FN Whole Discount Pctg" <> 0) and (SalesLine_PT."BET FN Price From Sales Inv No" = '') then begin
-            SalesLine_PT."Line Discount %" := SalesHeader_PT."BET FN Whole Discount Pctg";
-            IsHandled_P := true;
-        end;
-    end;
-
     /// <summary>
     /// Set "whole discount" and skip discount finding.
     /// </summary>
@@ -545,23 +346,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
             SalesLine."BET FN Suggested Retail Price" := PriceListLine."BET FN Suggested Retail Price";
     end;
 
-    procedure FindSalesPriceWithShipmentDateV15(var SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header"; var TempSalesPrice_PT: Record "Sales Price" temporary; Currency_P: Record Currency; CurrencyFactor_P: Decimal; StartingDate_P: Date; Qty_P: Decimal; QtyPerUOM_P: Decimal; ShowAll_P: Boolean; var InHandled_P: Boolean)
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
-    begin
-        // beterna SKe 07.08.2019
-        // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
-        // Ersetzt durch FindSalesPriceWithShipmentDateV16()
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Sales Price per Shipment Date" then begin
-            SalesPriceCalcMgt_LC.FindSalesPrice(
-                    TempSalesPrice_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
-                    SalesLine_PT."Customer Price Group", '', SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
-                    SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
-            InHandled_P := true;
-        end;
-    end;
 
     #endregion saleslineprice_eh
 

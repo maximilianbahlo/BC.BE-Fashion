@@ -7,16 +7,11 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
 
     procedure SkipPurchPriceCalculation(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         BETFNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
-            if BETFNPurchaseLineFlags.GetFashNoPriceActualizing() then
-                IsHandled := true;
-        end else begin
-            BETFNPurchaseLineFunctions.UpdateDirectUnitCostV15_FN(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled);
-        end;
+        if BETFNPurchaseLineFlags.GetFashNoPriceActualizing() then
+            IsHandled := true;
     end;
 
     /// <summary>

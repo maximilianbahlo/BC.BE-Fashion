@@ -376,29 +376,12 @@ page 5079494 "BET FN IN DESADV Subpage"
                     RunPageLink = "GLN Vendor (internal)" = FIELD("GLN Vendor"),
                                   "Vendor Order No. (internal)" = FIELD("Vendor Order No.");
                 }
-                action("Sales Price")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Price';
-                    Image = SalesPrices;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Item No." = FIELD("Item No. (internal)"),
-                                  "Variant Code" = FIELD("Variant Code (internal)"),
-                                  "Sales Type" = CONST("Customer Price Group");
-                    RunPageView = SORTING("Item No.", "Sales Type", "Sales Code", "Starting Date", "Currency Code", "Variant Code", "Unit of Measure Code", "Minimum Quantity");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'Set up sales prices for the selected item. An item price is automatically used on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(SalesPriceLists)
                 {
                     AccessByPermission = TableData "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -416,11 +399,6 @@ page 5079494 "BET FN IN DESADV Subpage"
     }
 
     var
-        ExtendedPriceEnabled: Boolean;
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
-    trigger OnOpenPage()
-    begin
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-    end;
 }

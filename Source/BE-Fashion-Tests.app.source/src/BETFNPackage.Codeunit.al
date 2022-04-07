@@ -44,7 +44,7 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    [HandlerFunctions('MessageHandler')]
+    //[HandlerFunctions('MessageHandler')]
     procedure CreateWhseShipmentWithManualPackage()
     var
         Location: Record Location;
@@ -82,7 +82,7 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    [HandlerFunctions('MessageHandler')]
+    //[HandlerFunctions('MessageHandler')]
     procedure PostWhseShipmentWithManualPackage()
     var
         Location: Record Location;

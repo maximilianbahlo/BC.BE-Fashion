@@ -1134,44 +1134,12 @@ page 5138689 "BET FN Model List"
             {
                 Caption = 'S&ales';
                 Image = Sales;
-                action(Prices)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
-                    Image = SalesPrices;
-                    Visible = not ExtendedPriceEnabled;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
-                action("Line Discounts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
-                    Image = LineDiscount;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Sales Line Discounts";
-                    RunPageLink = Type = CONST(Item),
-                                  Code = FIELD("No.");
-                    RunPageView = SORTING(Type, Code);
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(SalesPriceLists)
                 {
                     AccessByPermission = TableData "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
@@ -1189,7 +1157,6 @@ page 5138689 "BET FN Model List"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
@@ -1254,41 +1221,12 @@ page 5138689 "BET FN Model List"
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
                 }
-                action(Action1117300087)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Prices';
-                    Image = SalesPrices;
-                    RunObject = Page "Purchase Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'View or set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '18.0';
-                }
-                action(Action1117300088)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Discounts';
-                    Image = LineDiscount;
-                    RunObject = Page "Purchase Line Discounts";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(PurchPriceLists)
                 {
                     AccessByPermission = TableData "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
-
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -1306,7 +1244,6 @@ page 5138689 "BET FN Model List"
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -1566,16 +1503,11 @@ page 5138689 "BET FN Model List"
         RoutingVisible_G: Boolean;
         DimCaption_G: array[10] of Text[30];
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
-
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model List");
     end;

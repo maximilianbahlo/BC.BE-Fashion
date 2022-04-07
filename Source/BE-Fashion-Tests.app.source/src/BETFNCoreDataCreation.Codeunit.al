@@ -27,7 +27,6 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        SalesPrice: Record "Sales Price";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         PriceListLine: Record "Price List Line";
@@ -73,11 +72,6 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNSizesAssigned.SetRange("Size Run", ItemVariant."BET FN Size Run");
         BETFNSizesAssigned.SetRange(Size, ItemVariant."BET FN Size");
         Assert.RecordIsNotEmpty(BETFNSizesAssigned);
-
-        // [THEN] V15 Sales Price must be created.
-        SalesPrice.Reset();
-        SalesPrice.SetRange("Item No.", Item."No.");
-        Assert.RecordIsNotEmpty(SalesPrice);
 
         // [THEN] V16 Sales Price must be created.
         PriceListLine.Reset();
@@ -145,9 +139,9 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNEAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        SalesPrice: Record "Sales Price";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        PriceListLine: Record "Price List Line";
     begin
         // beterna CLI 25.02.2020
         // [FEATURE] [Item]
@@ -197,10 +191,15 @@ codeunit 92002 "BET FN Core Data Creation"
             Assert.RecordIsNotEmpty(BETFNSizesAssigned);
         until ItemVariant.Next() = 0;
 
-        // [THEN] Sales Price must be created.
-        SalesPrice.Reset();
-        SalesPrice.SetRange("Item No.", Item."No.");
-        Assert.RecordIsNotEmpty(SalesPrice);
+
+        // [THEN] V16 Sales Price must be created.
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+        PriceListLine.SetRange("Source No.", 'RETAIL');
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        Assert.RecordIsNotEmpty(PriceListLine);
 
         // [THEN] EAN must be created.
         BETFNEAN.Reset();

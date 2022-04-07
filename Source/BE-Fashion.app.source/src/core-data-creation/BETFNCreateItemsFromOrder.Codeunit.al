@@ -326,20 +326,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         SkipPriceCreation := SetToValue;
     end;
 
-    procedure CreatePrices(PurchaseLine: Record "Purchase Line")
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
-    begin
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-
-        if ExtendedPriceEnabled then
-            CreatePricesV16(PurchaseLine)
-        else
-            CreatePricesV15(PurchaseLine);
-    end;
-
     /// <summary>
     /// Defines the price list source type that is used for the created sales/purchase prices.
     /// </summary>
@@ -376,7 +362,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListBETFNSourceID := NewValue;
     end;
 
-    local procedure CreatePricesV16(PurchaseLine: Record "Purchase Line")
+    procedure CreatePrices(PurchaseLine: Record "Purchase Line")
     var
         PriceListHeader: Record "Price List Header";
         PriceListHeader2: Record "Price List Header";
@@ -681,67 +667,6 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     );
     end;
 
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure CreatePricesV15(RecPurchLine_PT: Record "Purchase Line")
-    var
-        PurchPrice_LT: Record "Purchase Price";
-        SalesPrice_LT: Record "Sales Price";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        IsHandled_L: Boolean;
-    begin
-        IsHandled_L := false;
-        OnBeforeCreatePrices(RecPurchLine_PT, IsHandled_L);
-        if IsHandled_L then
-            exit;
-
-        // Purchase Price
-        if not PurchPrice_LT.Get(RecPurchLine_PT."No.",
-                                 RecPurchLine_PT."Buy-from Vendor No.",  // BEDAV THK 27.03.14
-                                 RecPurchLine_PT."Order Date",          // BEDAV THK 27.03.14
-                                 '',
-                                 '',
-                                 '',
-                                 0)
-        then begin
-            PurchPrice_LT.Init();
-            PurchPrice_LT.Validate("Item No.", RecPurchLine_PT."No.");
-            PurchPrice_LT.Validate("Vendor No.", RecPurchLine_PT."Buy-from Vendor No.");  // BEDAV THK 27.03.14
-            PurchPrice_LT.Validate("Starting Date", RecPurchLine_PT."Order Date");       // BEDAV THK 27.03.14
-            PurchPrice_LT."Direct Unit Cost" := RecPurchLine_PT."Direct Unit Cost";
-            PurchPrice_LT."Unit of Measure Code" := RecPurchLine_PT."Unit of Measure Code";
-            PurchPrice_LT."Currency Code" := RecPurchLine_PT."Currency Code";
-
-            OnBeforeInsertPurchPrice(PurchPrice_LT, RecPurchLine_PT);
-            PurchPrice_LT.Insert();
-        end;
-
-        // Sales Price
-        if RecPurchLine_PT."BET FN Colour" <> '' then begin
-            FashionSetup_LT.Get();
-            if not SalesPrice_LT.Get(RecPurchLine_PT."No.",  // Item No.
-                                     SalesPrice_LT."Sales Type"::"Customer Price Group",  // Sales Type
-                                     FashionSetup_LT."Retail Price Group",  // Sales Code
-                                     0D,  // Starting Date
-                                     '',  // Currency Code
-                                     '',  // Variant Code
-                                     '',  // Unit of Measure Code
-                                     0)  // Minimum Quantity
-            then begin
-                SalesPrice_LT.Init();
-                SalesPrice_LT.Validate("Item No.", RecPurchLine_PT."No.");
-                SalesPrice_LT.Validate("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-                SalesPrice_LT.Validate("Sales Code", FashionSetup_LT."Retail Price Group");
-                SalesPrice_LT.Validate("Starting Date", 0D);
-
-                SalesPrice_LT."Unit Price" := RecPurchLine_PT."BET FN Gross Sales Price LCY";
-                SalesPrice_LT."BET FN Suggested Retail Price" := RecPurchLine_PT."BET FN Gross Sales Price LCY";
-                SalesPrice_LT."Unit of Measure Code" := RecPurchLine_PT."Unit of Measure Code";
-                OnBeforeInsertSalesPrice(SalesPrice_LT, RecPurchLine_PT);
-                SalesPrice_LT.Insert();
-            end;
-        end;
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateItemFromOrderLine(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
@@ -784,18 +709,6 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePrices(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure OnBeforeInsertPurchPrice(var PurchasePrice: Record "Purchase Price"; PurchaseLine: Record "Purchase Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure OnBeforeInsertSalesPrice(var SalesPrice: Record "Sales Price"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 

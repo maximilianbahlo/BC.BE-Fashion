@@ -111,75 +111,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item no.</param>
     /// <param name="ToItemNo">target item no.</param> 
-    [Obsolete('Should be replaced by the new implementation (V16) of price calculation.', '16.0')]
-    procedure DeleteItemVariantPrices(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
-    var
-        ItemVariant: Record "Item Variant";
-        ItemVariant2: Record "Item Variant";
-        SalesPrice: Record "Sales Price";
-        SalesLineDiscount: Record "Sales Line Discount";
-        PurchasePrice: Record "Purchase Price";
-        PurchLineDiscount: Record "Purchase Line Discount";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-    begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            exit;
-
-        if not CopyItemBuffer."BET FN Copy Selected Variants" then
-            exit;
-
-        ItemVariant.Reset();
-        ItemVariant.SetRange("Item No.", FromItemNo);
-        if ItemVariant.FindSet(true, false) then
-            repeat
-                // Check if target item variant exists
-                ItemVariant2.Reset();
-                ItemVariant2.SetRange("Item No.", ToItemNo);
-                ItemVariant2.SetRange("Code", ItemVariant."Code");
-                if ItemVariant2.IsEmpty then begin
-                    if CopyItemBuffer."Sales Prices" then begin
-                        SalesPrice.Reset();
-                        SalesPrice.SetRange("Item No.", ToItemNo);
-                        SalesPrice.SetRange("Variant Code", ItemVariant."Code");
-                        SalesPrice.LockTable();
-                        if not SalesPrice.IsEmpty() then
-                            SalesPrice.DeleteAll();
-                    end;
-                    if CopyItemBuffer."Sales Line Discounts" then begin
-                        SalesLineDiscount.Reset();
-                        SalesLineDiscount.SetRange(Type, SalesLineDiscount.Type::Item);
-                        SalesLineDiscount.SetRange(Code, ToItemNo);
-                        SalesLineDiscount.SetRange("Variant Code", ItemVariant."Code");
-                        SalesLineDiscount.LockTable();
-                        if not SalesLineDiscount.IsEmpty() then
-                            SalesLineDiscount.DeleteAll();
-                    end;
-                    if CopyItemBuffer."Purchase Prices" then begin
-                        PurchasePrice.Reset();
-                        PurchasePrice.SetRange("Item No.", ToItemNo);
-                        PurchasePrice.SetRange("Variant Code", ItemVariant."Code");
-                        PurchasePrice.LockTable();
-                        if not PurchasePrice.IsEmpty() then
-                            PurchasePrice.DeleteAll();
-                    end;
-                    if CopyItemBuffer."Purchase Line Discounts" then begin
-                        PurchLineDiscount.Reset();
-                        PurchLineDiscount.SetRange("Item No.", ToItemNo);
-                        PurchLineDiscount.SetRange("Variant Code", ItemVariant."Code");
-                        PurchLineDiscount.LockTable();
-                        if not PurchLineDiscount.IsEmpty() then
-                            PurchLineDiscount.DeleteAll();
-                    end;
-                end;
-            until ItemVariant.Next() = 0;
-    end;
-
-    /// <summary>
-    /// Delete copied item variant data if only selected variants should be copied
-    /// </summary>
-    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
-    /// <param name="FromItemNo">source item no.</param>
-    /// <param name="ToItemNo">target item no.</param> 
     procedure DeleteItemVariantPrices2(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
     var
         ItemVariant: Record "Item Variant";
@@ -187,9 +118,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         PriceListLine: Record "Price List Line";
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        if not PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            exit;
-
         if not CopyItemBuffer."BET FN Copy Selected Variants" then
             exit;
 

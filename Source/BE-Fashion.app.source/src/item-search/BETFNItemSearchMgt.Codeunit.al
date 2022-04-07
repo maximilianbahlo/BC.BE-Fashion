@@ -193,7 +193,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
         PurchLineArchive_LT: Record "Purchase Line Archive";
         UnitPrice_L: Decimal;
         Copy_L: Boolean;
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         Copy_L := true;
 
@@ -238,13 +237,8 @@ codeunit 5079232 "BET FN Item Search Mgt."
         Clear(UnitPrice_L);
         if Copy_L then
             if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then begin
-                if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
-                    // V16 Price Calculation
-                    Copy_L := FilterSalesPriceV16(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
-                end else begin
-                    // V15 Price Calculation (obsolete)
-                    Copy_L := FilterSalesPriceV15(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate())
-                end;
+                // V16 Price Calculation
+                Copy_L := FilterSalesPriceV16(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
             end;
 
         // Lagerortfilter / Nur Artikel mit Bestand
@@ -366,38 +360,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
         end;
 
         exit(Copy_L);
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.5')]
-    local procedure FilterSalesPriceV15(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item; var UnitPrice_P: Decimal; VariantCode_P: Code[10]; CurrencyCode_P: Code[10]; StartingDate_P: Date): Boolean
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        //PRÜFEN!!!
-
-        FashionSetup_LT.Get();
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
-        SalesPrice_LT.SetFilter(SalesPrice_LT."Ending Date", '%1|>=%2', 0D, StartingDate_P);
-        SalesPrice_LT.SetFilter(SalesPrice_LT."Currency Code", '%1|%2', CurrencyCode_P, '');
-        if Item_PT."Base Unit of Measure" <> '' then
-            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit of Measure Code", '%1|%2', Item_PT."Base Unit of Measure", '');
-        SalesPrice_LT.SetRange(SalesPrice_LT."Starting Date", 0D, StartingDate_P);
-
-        if FashionSetup_LT."Retail Price Group" <> '' then begin
-            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", FashionSetup_LT."Retail Price Group");
-        end;
-
-        if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
-            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit Price", SearchTable_PT.GetFilter("Sales Price Filter"));
-
-        if SalesPrice_LT.FindFirst() and (SalesPrice_LT."Unit Price" <> 0) then begin
-            UnitPrice_P := SalesPrice_LT."Unit Price";
-            exit(true);
-        end;
-
     end;
 
     /// <summary>

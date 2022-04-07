@@ -1142,42 +1142,12 @@ page 5079217 "BET FN Bundle Card"
             {
                 Caption = 'S&ales';
                 Image = Sales;
-                action(Prices)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Prices';
-                    Image = SalesPrices;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                    ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
-                action("Line Discounts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Discounts';
-                    Image = LineDiscount;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Sales Line Discounts";
-                    RunPageLink = Type = CONST(Item),
-                                  Code = FIELD("No.");
-                    RunPageView = SORTING(Type, Code);
-                    ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(SalesPriceLists)
                 {
                     AccessByPermission = TableData "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1195,7 +1165,6 @@ page 5079217 "BET FN Bundle Card"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1323,40 +1292,12 @@ page 5079217 "BET FN Bundle Card"
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
                 }
-                action(Action1117300116)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Prices';
-                    Image = ResourcePrice;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Purchase Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
-                action(Action1117300115)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Discounts';
-                    Image = LineDiscount;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Purchase Line Discounts";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(PurchPriceLists)
                 {
                     AccessByPermission = TableData "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1375,7 +1316,6 @@ page 5079217 "BET FN Bundle Card"
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1535,9 +1475,6 @@ page 5079217 "BET FN Bundle Card"
         Rec.SetRange("BET FN Ingredient", false);
         Rec.SetRange("BET FN Item Type", Rec."BET FN Item Type"::Bundle);
         Rec.FilterGroup(0);
-
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
 
     var
@@ -1584,8 +1521,6 @@ page 5079217 "BET FN Bundle Card"
         PurchPriceListsText: Text;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
-        ExtendedPriceEnabled: Boolean;
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     procedure EnablePlanningControls()
     var

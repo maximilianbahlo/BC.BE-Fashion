@@ -1628,37 +1628,7 @@ table 5079375 "BET FN NOS Proposal Line"
         LotLine_PT.Validate("Total Quantity");
     end;
 
-    local procedure GetSalesPrice(var LotLine: Record "BET FN NOS Proposal Line")
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-    begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
-            GetSalesPricev16(LotLine)
-        else
-            GetSalesPricev15(LotLine)
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '19.08.2021 BE-Fashion 18.3')]
-    local procedure GetSalesPricev15(var LotLine_PT: Record "BET FN NOS Proposal Line")
-    var
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", LotLine_PT."Item No.");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", LotLine_PT."Price Group");
-        SalesPrice_LT.SetFilter(SalesPrice_LT."Starting Date", '<=%1', LotLine_PT."Start Date");
-        SalesPrice_LT.SetFilter(SalesPrice_LT."Ending Date", '<=%1', LotLine_PT."Start Date");
-        if SalesPrice_LT.Find('+') then
-            LotLine_PT."Unit Price" := SalesPrice_LT."Unit Price"
-        else begin
-            SalesPrice_LT.SetRange(SalesPrice_LT."Starting Date");
-            SalesPrice_LT.SetRange(SalesPrice_LT."Ending Date");
-            if SalesPrice_LT.Find('+') then
-                LotLine_PT."Unit Price" := SalesPrice_LT."Unit Price";
-        end;
-    end;
-
-    local procedure GetSalesPricev16(var LotLine_PT: Record "BET FN NOS Proposal Line")
+    local procedure GetSalesPrice(var LotLine_PT: Record "BET FN NOS Proposal Line")
     var
         PriceListLine: Record "Price List Line";
     begin

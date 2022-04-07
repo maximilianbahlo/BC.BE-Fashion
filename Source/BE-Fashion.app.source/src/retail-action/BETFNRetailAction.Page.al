@@ -292,42 +292,11 @@ page 5079257 "BET FN Retail Action"
                         RunPageView = SORTING("Campaign No.");
                     }
                 }
-                action("Sales &Prices")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales &Prices';
-                    Image = SalesPrices;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Sales Type" = CONST(Campaign),
-                                  "Sales Code" = FIELD("No.");
-                    RunPageView = SORTING("Sales Type", "Sales Code");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
-                action("Sales L&ine Discounts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales &Line Discounts';
-                    Image = SalesLineDisc;
-                    RunObject = Page "Sales Line Discounts";
-                    RunPageLink = "Sales Type" = CONST(Campaign),
-                                  "Sales Code" = FIELD("No.");
-                    RunPageView = SORTING("Sales Type", "Sales Code");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
                 action(PriceLists)
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Price Lists';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'View or set up sales price lists for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -440,11 +409,6 @@ page 5079257 "BET FN Retail Action"
         }
     }
 
-    trigger OnOpenPage()
-    begin
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-    end;
-
     var
         Campaign_GT: Record Campaign;
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
@@ -453,7 +417,6 @@ page 5079257 "BET FN Retail Action"
         PurchPriceListsText: Text;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
-        ExtendedPriceEnabled: Boolean;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin

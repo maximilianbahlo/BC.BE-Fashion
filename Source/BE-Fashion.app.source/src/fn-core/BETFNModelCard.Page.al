@@ -1521,17 +1521,6 @@ page 5138671 "BET FN Model Card"
             {
                 Caption = 'S&ales';
                 Image = Sales;
-                action(Prices)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
-                    Image = SalesPrices;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                }
                 action(SalesPriceLists)
                 {
                     AccessByPermission = TableData "Sales Price Access" = R;
@@ -1540,7 +1529,6 @@ page 5138671 "BET FN Model Card"
                     Image = Price;
                     Promoted = true;
                     PromotedCategory = Category6;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1560,7 +1548,6 @@ page 5138671 "BET FN Model Card"
                     Image = LineDiscount;
                     Promoted = true;
                     PromotedCategory = Category6;
-                    Visible = ExtendedPriceEnabled;
                     ToolTip = 'Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
 
                     trigger OnAction()
@@ -1571,18 +1558,6 @@ page 5138671 "BET FN Model Card"
                         Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
                         UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
-                }
-                action("Line Discounts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
-                    Image = LineDiscount;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Sales Line Discounts";
-                    RunPageLink = Type = CONST(Item),
-                                  Code = FIELD("No.");
-                    RunPageView = SORTING(Type, Code);
                 }
                 action("Prepa&yment Percentages")
                 {
@@ -1703,34 +1678,12 @@ page 5138671 "BET FN Model Card"
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
                 }
-                action(Action1117300091)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Prices';
-                    Tooltip = 'Prices';
-                    Image = ResourcePrice;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Purchase Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                }
-                action(Action1117300090)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Line Discounts';
-                    Tooltip = 'Line Discounts';
-                    Image = LineDiscount;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Purchase Line Discounts";
-                    RunPageLink = "Item No." = FIELD("No.");
-                }
                 action(PurchPriceLists)
                 {
                     AccessByPermission = TableData "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     Promoted = true;
                     ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -1746,7 +1699,6 @@ page 5138671 "BET FN Model Card"
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     Promoted = true;
                     ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -2114,7 +2066,6 @@ page 5138671 "BET FN Model Card"
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
         DimCaption: array[10] of Text[30];
-        ExtendedPriceEnabled: Boolean;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
@@ -2126,8 +2077,6 @@ page 5138671 "BET FN Model Card"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;

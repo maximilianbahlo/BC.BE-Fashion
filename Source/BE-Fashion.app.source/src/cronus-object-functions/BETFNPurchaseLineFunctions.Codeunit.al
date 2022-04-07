@@ -1151,39 +1151,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
-    [Obsolete('Replaced by V16 Price Calculation.', '17.0')]
-    procedure UpdateDirectUnitCostV15_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
-    var
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
-        PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-    begin
-        // replaces t39 purchase line UpdateDirectUnitCost()
-        IsHandled := true;
-
-        if (CallingFieldNo <> 0) and (PurchaseLine."Prod. Order No." <> '') then
-            PurchaseLine.UpdateAmounts();
-
-        if ((CalledByFieldNo <> CallingFieldNo) and (CallingFieldNo <> 0)) or
-           (PurchaseLine."Prod. Order No." <> '')
-        then
-            exit;
-
-        if PurchaseLine.Type = PurchaseLine.Type::Item then
-            // if not FashNoPriceActualizing_G then begin
-            if not PurchaseLineFlags_LC.GetFashNoPriceActualizing() then begin
-                PurchPriceCalcMgt.FindPurchLinePrice(PurchaseHeader, PurchaseLine, CalledByFieldNo);
-                if not (PurchaseLine."Copied From Posted Doc." and PurchaseLine.IsCreditDocType()) then
-                    PurchPriceCalcMgt.FindPurchLineLineDisc(PurchaseHeader, PurchaseLine);
-
-                if PurchaseHeader."BET FN Total Discount Pctg" <> 0 then
-                    PurchaseLine."Line Discount %" := PurchaseHeader."BET FN Total Discount Pctg";
-                PurchaseLineFunctions_LC.VendorOversizeSurcharge_FN(PurchaseLine, PurchaseHeader);
-
-                PurchaseLine.Validate(PurchaseLine."Direct Unit Cost");
-            end;
-    end;
-
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";

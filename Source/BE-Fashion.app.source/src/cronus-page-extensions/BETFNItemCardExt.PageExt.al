@@ -803,29 +803,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter(Action300)
         {
-            action("BET FN Prices")
-            {
-                ApplicationArea = All;
-                Caption = 'Prices';
-                Tooltip = 'Prices';
-                Image = SalesPrices;
-                RunObject = Page "Sales Prices";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
-                Visible = not ExtendedPriceEnabled;
-            }
-            action("BET FN Line Discounts")
-            {
-                ApplicationArea = All;
-                Caption = 'Line Discounts';
-                Tooltip = 'Line Discounts';
-                Image = LineDiscount;
-                RunObject = Page "Sales Line Discounts";
-                RunPageLink = Type = CONST(Item),
-                                  Code = FIELD("No.");
-                RunPageView = SORTING(Type, Code);
-                Visible = not ExtendedPriceEnabled;
-            }
             action("BET FN Sales Bonus")
             {
                 ApplicationArea = All;
@@ -883,26 +860,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addafter("Ven&dors")
         {
-            action("BET FN Purchase Prices")
-            {
-                ApplicationArea = All;
-                Caption = 'Prices';
-                Tooltip = 'Prices';
-                Image = ResourcePrice;
-                RunObject = Page "Purchase Prices";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
-            }
-            action("BET FN Purchase Line Discounts")
-            {
-                ApplicationArea = All;
-                Caption = 'Line Discounts';
-                Tooltip = 'Line Discounts';
-                Image = LineDiscount;
-                RunObject = Page "Purchase Line Discounts";
-                RunPageLink = "Item No." = FIELD("No.");
-                Visible = not ExtendedPriceEnabled;
-            }
             action("BET FN Prepa&yment Percentages")
             {
                 ApplicationArea = All;
@@ -1025,8 +982,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Card");
     end;

@@ -1094,38 +1094,37 @@ codeunit 92005 "BET FN Purchase Documents"
         Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
-    [Test]
-    procedure CheckGetPurchPrice_FN()
-    var
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        PurchaseLine: Record "Purchase Line";
-        PurchasePrice: Record "Purchase Price";
-        Vendor: Record Vendor;
-        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
-    begin
-        // beterna SKe 30.09.2019
-        // [SCENARIO] Check fashion purchase price finding
+    // [Test]
+    // procedure CheckGetPurchPrice_FN()
+    // var
+    //     Item: Record Item;
+    //     ItemVariant: Record "Item Variant";
+    //     PurchaseLine: Record "Purchase Line";
+    //     Vendor: Record Vendor;
+    //     BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
+    // begin
+    //     // beterna SKe 30.09.2019
+    //     // [SCENARIO] Check fashion purchase price finding
 
-        Initialize();
+    //     Initialize();
 
-        // [GIVEN] Create item
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+    //     // [GIVEN] Create item
+    //     BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
-        // [GIVEN] Create vendor
-        LibraryPurchase.CreateVendor(Vendor);
+    //     // [GIVEN] Create vendor
+    //     LibraryPurchase.CreateVendor(Vendor);
 
-        // [GIVEN] Create purchase price for item and vendor
-        LibraryCosting.CreatePurchasePrice(PurchasePrice, Vendor."No.", Item."No.", WorkDate(), '', '', '', 0);
-        PurchasePrice."Direct Unit Cost" := Item."Unit Cost";
-        PurchasePrice.Modify();
+    //     // [GIVEN] Create purchase price for item and vendor
+    //     LibraryCosting.CreatePurchasePrice(PurchasePrice, Vendor."No.", Item."No.", WorkDate(), '', '', '', 0);
+    //     PurchasePrice."Direct Unit Cost" := Item."Unit Cost";
+    //     PurchasePrice.Modify();
 
-        // [WHEN] Execute GetPurchPrice_FN()
-        BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(PurchaseLine, Vendor."No.", Item."No.", ItemVariant, '', WorkDate(), '', '');
+    //     // [WHEN] Execute GetPurchPrice_FN()
+    //     BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(PurchaseLine, Vendor."No.", Item."No.", ItemVariant, '', WorkDate(), '', '');
 
-        // [THEN] Purchase price equals purchase price on item
-        Assert.AreEqual(Item."Unit Cost", PurchaseLine."Direct Unit Cost", 'Unit Prices not equal');
-    end;
+    //     // [THEN] Purchase price equals purchase price on item
+    //     Assert.AreEqual(Item."Unit Cost", PurchaseLine."Direct Unit Cost", 'Unit Prices not equal');
+    // end;
 
     [Test]
     procedure InsertDescLineWithOrderNoInInvoice()

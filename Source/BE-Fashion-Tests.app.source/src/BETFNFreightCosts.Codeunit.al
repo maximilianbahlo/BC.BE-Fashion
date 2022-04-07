@@ -18,7 +18,7 @@ codeunit 92026 "BET FN Freight Costs"
         isInitialized: Boolean;
 
     [Test]
-    [HandlerFunctions('PackageMsgHandler')]
+    // [HandlerFunctions('PackageMsgHandler')]
     procedure FreightCostsFromPackage()
     var
         Location: Record Location;

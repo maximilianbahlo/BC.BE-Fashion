@@ -377,26 +377,8 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     local procedure GetSuggestedRetailPrice(InventoryValuation_PT: Record "BET FN Inventory Val. Header"; InventoryValLine_PT: Record "BET FN Inventory Val. Line"): Decimal
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SalesPrice_LT: Record "Sales Price";
-        Location_LT: Record Location;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        if not Location_LT.Get(InventoryValLine_PT.Location) or (Location_LT."BET FN Location Price Group" = '') then begin
-            FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Retail Price Group");
-
-            SalesPrice_LT.Reset();
-            SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-            SalesPrice_LT.SetRange("Sales Code", FashionSetup_LT."Retail Price Group");
-            SalesPrice_LT.SetRange("Item No.", InventoryValLine_PT."Item No.");
-            SalesPrice_LT.SetFilter("Variant Code", '%1|%2', InventoryValLine_PT."Variant Code", '');
-            SalesPrice_LT.SetRange("Currency Code", '');
-            SalesPrice_LT.SetFilter("Starting Date", '<=%1', InventoryValuation_PT."Reference Date");
-            if SalesPrice_LT.FindLast() then
-                exit(SalesPrice_LT."Unit Price");
-        end;
-
         exit(SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type"::Item,
                                                                          InventoryValLine_PT."Item No.",
                                                                          InventoryValLine_PT."Variant Code",

@@ -19,9 +19,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     var
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
-        ExtendedPriceEnabled: Boolean;
     begin
         //Aufruf T37
         if SalesLine_PT."Document Type" in [SalesLine_PT."Document Type"::Invoice,
@@ -59,16 +56,8 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
             ItemJournalLine."Unit of Measure Code" := SalesLine_PT."Unit of Measure Code";
             ItemJournalLine."Posting Date" := WorkDate();
 
-            // [price-calculation]
-            ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
+            ItemJournalLine.ApplyPrice(Enum::"Price Type"::Purchase, 0);
 
-            if ExtendedPriceEnabled then begin
-                // V16
-                ItemJournalLine.ApplyPrice(Enum::"Price Type"::Purchase, 0);
-            end else begin
-                // V15
-                PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine, 0);
-            end;
             UnitCost_P := ItemJournalLine."Unit Amount";
 
             if Item."Indirect Cost %" <> 0 then
@@ -80,9 +69,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
     procedure GetAverageUnitCostForItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        PurchPriceCalcMgt: Codeunit "Purch. Price Calc. Mgt.";
-        ExtendedPriceEnabled: Boolean;
         DecimalBuffer_L: Decimal;
     begin
         //Aufruf T83
@@ -107,15 +93,7 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
                                                true);//Last positiv Unit Cost
 
         if UnitCost_P <= 0 then begin
-            ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-
-            if ExtendedPriceEnabled then begin
-                // V16
-                ItemJournalLine_PT.ApplyPrice(Enum::"Price Type"::Purchase, CalledByFieldNo_P);
-            end else begin
-                // V15
-                PurchPriceCalcMgt.FindItemJnlLinePrice(ItemJournalLine_PT, CalledByFieldNo_P);
-            end;
+            ItemJournalLine_PT.ApplyPrice(Enum::"Price Type"::Purchase, CalledByFieldNo_P);
 
             UnitCost_P := ItemJournalLine_PT."Unit Amount";
             ItemJournalLine_PT."Indirect Cost %" := DecimalBuffer_L;

@@ -827,18 +827,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         end;
     end;
 
-    local procedure InsertSalesPrice(ItemNo: Code[20]; SalesPriceType: Enum "Sales Price Type"; SalesCode: Code[20]; StartDate: Date; Currency: Code[10]; UnitPrice: Decimal; SourceDocumentNo: Code[20]; SourceLineNo: Integer; SourceGuid: Guid)
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-    begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
-            InsertSalesPriceV16(ItemNo, SalesPriceType, SalesCode, StartDate, Currency, UnitPrice, SourceDocumentNo, SourceLineNo, SourceGuid);
-        end else begin
-            InsertSalesPriceV15(ItemNo, SalesPriceType, SalesCode, StartDate, Currency, UnitPrice);
-        end;
-    end;
-
-    local procedure InsertSalesPriceV16(ItemNo: Code[20]; SalesPriceType: Enum "Sales Price Type"; SalesCode: Code[20];
+    local procedure InsertSalesPrice(ItemNo: Code[20]; SalesPriceType: Enum "Sales Price Type"; SalesCode: Code[20];
                                                                               StartDate: Date;
                                                                               Currency: Code[10];
                                                                               UnitPrice: Decimal; SourceDocumentNo: Code[20]; SourceLineNo: Integer; SourceGuid: Guid)
@@ -953,69 +942,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                 );
     end;
 
-    local procedure InsertSalesPriceV15(ItemNo_P: Code[20]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[20];
-                                                                             Start_P: Date;
-                                                                             Currency_P: Code[10];
-                                                                             UnitPrice_P: Decimal)
-    var
-        SalesPrice_LT: Record "Sales Price";
-    begin
-
-        if SalesPrice_LT.Get(ItemNo_P,
-                             SalesType_P,
-                             SalesCode_P,
-                             Start_P,
-                             Currency_P,
-                             '',
-                             '',
-                             0)
-        then
-            SalesPrice_LT.Delete(true);
-
-        SalesPrice_LT.Init();
-        SalesPrice_LT.Validate("Item No.", ItemNo_P);
-        SalesPrice_LT."Sales Type" := SalesType_P;
-        SalesPrice_LT.Validate("Sales Code", SalesCode_P);
-        SalesPrice_LT."Starting Date" := Start_P;
-        SalesPrice_LT."Currency Code" := Currency_P;
-        SalesPrice_LT."Variant Code" := '';
-        SalesPrice_LT."Unit of Measure Code" := '';
-        SalesPrice_LT."Minimum Quantity" := 0;
-        SalesPrice_LT."Unit Price" := UnitPrice_P;
-        SalesPrice_LT.Insert(true);
-    end;
-
     local procedure FindPurchasePrice(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-    begin
-        if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
-            exit(FindPurchasePriceV16(VendorNo, ItemNo, CurrencyCode));
-        end else begin
-            exit(FindPurchasePriceV15(VendorNo, ItemNo, CurrencyCode));
-        end;
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '24.08.2021 BE-Fashion 18.3')]
-    local procedure FindPurchasePriceV15(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
-    var
-        PurchPriceFind_CT: Codeunit "Purch. Price Calc. Mgt.";
-        TempPurchPrice_LT: Record "Purchase Price" temporary;
-    begin
-        PurchPriceFind_CT.FindPurchPrice(TempPurchPrice_LT,
-          VendorNo,                         // VendorNo
-         ItemNo,  // ItemNo
-          '',                               // VariantCode
-          '',                               // UOM
-          CurrencyCode,          // CurrencyCode
-          WorkDate(),                         // StartingDate
-          true);                            // ShowAll
-        if TempPurchPrice_LT.FindFirst() then begin
-            exit(TempPurchPrice_LT."Direct Unit Cost");
-        end;
-    end;
-
-    local procedure FindPurchasePriceV16(VendorNo: Code[20]; ItemNo: Code[20]; CurrencyCode: Code[10]): Decimal
     var
         BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
     begin

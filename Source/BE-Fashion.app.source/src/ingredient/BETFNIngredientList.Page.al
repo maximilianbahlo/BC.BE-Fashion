@@ -761,40 +761,12 @@ page 5232585 "BET FN Ingredient List"
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
                 }
-                action(Prices)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Prices';
-                    Image = ResourcePrice;
-                    Visible = not ExtendedPriceEnabled;
-                    RunObject = Page "Purchase Prices";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
-                    ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '17.0';
-                }
-                action("Line Discounts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Purchase Discounts';
-                    Image = LineDiscount;
-                    RunObject = Page "Purchase Line Discounts";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    Visible = not ExtendedPriceEnabled;
-                    ToolTip = 'View or set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
-                    ObsoleteTag = '18.0';
-                }
                 action(PurchPriceLists)
                 {
                     AccessByPermission = TableData "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -812,7 +784,6 @@ page 5232585 "BET FN Ingredient List"
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
-                    Visible = ExtendedPriceEnabled;
                     Scope = Repeater;
                     ToolTip = 'Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.';
 
@@ -981,17 +952,10 @@ page 5232585 "BET FN Ingredient List"
         ShowDim_FN();
     end;
 
-    trigger OnOpenPage()
-    begin
-        // [price-calculation]
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
-    end;
-
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         DimCaption_G: array[10] of Text[30];
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        ExtendedPriceEnabled: Boolean;
 
     procedure GetSelectionFilter(): Code[80]
     var

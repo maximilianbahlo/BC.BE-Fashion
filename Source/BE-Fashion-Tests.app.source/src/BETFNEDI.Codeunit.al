@@ -472,7 +472,7 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
@@ -491,8 +491,8 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Price", 2000);
-        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit Price", 20);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
@@ -736,7 +736,7 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
@@ -761,8 +761,8 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Price", 2000);
-        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit Price", 20);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
@@ -1053,7 +1053,7 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", 1000);
+        PriceListLine.SetRange("Unit Cost", 10);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
@@ -1083,8 +1083,8 @@ codeunit 92025 "BET FN EDI"
         PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Sale)");
         PriceListLine.SetRange("Starting Date", BETFNINPRICATLine."Starting Date Price (int.)");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Price", 2000);
-        PriceListLine.SetRange("BET FN Suggested Retail Price", 2000);
+        PriceListLine.SetRange("Unit Price", 20);
+        PriceListLine.SetRange("BET FN Suggested Retail Price", 20);
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.Setrange("Variant Code", '1');
