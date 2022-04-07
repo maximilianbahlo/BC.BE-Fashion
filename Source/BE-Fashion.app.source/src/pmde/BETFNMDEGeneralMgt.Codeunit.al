@@ -14,7 +14,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// </summary>
     /// <param name="Value"></param>
     /// <returns>Value of Enum "BET FN MDE Scanned Value" depending on the scanned barcode</returns>
-    procedure WhatIsScanned(Value: Code[20]) BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"
+    procedure WhatIsScanned(Value: Code[50]) BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"
     var
         Bin: Record Bin;
         BETFNEAN: Record "BET FN EAN";

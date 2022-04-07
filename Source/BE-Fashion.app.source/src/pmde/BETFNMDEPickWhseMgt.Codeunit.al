@@ -72,7 +72,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure HandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                                     ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
                                                     ; var WarehouseActivityLine: Record "Warehouse Activity Line"
-                                                    ; var Value: Text
+                                                    ; var Value: Text[50]
                                                     ; var ErrorText: Text): Boolean
     var
         IsHandled: Boolean;
@@ -125,7 +125,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="WarehouseActivityLine"></param>
     /// <param name="ErrorText"></param>
     /// <returns>true, if Warehouse Activity Header was found, false if not</returns>
-    local procedure ScanWhseDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
+    procedure ScanWhseDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                     ; var WarehouseActivityHeader: Record "Warehouse Activity Header"; Value: Text
                                     ; var WarehouseActivityLine: Record "Warehouse Activity Line"
                                     ; var ErrorText: Text): Boolean
@@ -145,7 +145,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
     /// <returns>true, if scan input was processed, false if not</returns>
-    local procedure ScanEANandBIN(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    procedure ScanEANandBIN(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         IsHandled: Boolean;
@@ -195,7 +195,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
     /// <returns>true, if scan input was processed, false if not</returns>
-    local procedure ScanPackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
+    procedure ScanPackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
                                ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
                                ; var WarehouseActivityLine: Record "Warehouse Activity Line"
                                ; Value: Text
@@ -1660,7 +1660,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text; var ErrorText: Text)
+    local procedure OnAfterHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text[50]; var ErrorText: Text)
     begin
     end;
 
