@@ -790,7 +790,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         BETFNPackageHeader: Record "BET FN Package Header";
         BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreatePackageLineForMDEPickScan(TempBETFNMDEProcess, WarehouseActivityLine, WarehouseActivityHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         case WarehouseActivityLine."Action Type" of
             WarehouseActivityLine."Action Type"::Take:
                 begin
@@ -1685,6 +1690,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckMDEBuffer4ScanEANandBin(var TempBETFNMDEProcess: Record "BET FN MDE Process"; var ErrorText: Text; var HasNoError: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePackageLineForMDEPickScan(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var IsHandled: Boolean)
     begin
     end;
 
