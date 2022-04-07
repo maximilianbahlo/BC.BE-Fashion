@@ -216,26 +216,6 @@ page 5079289 "BET FN Retail Action List"
                         PriceUXManagement.ShowPriceLists(Rec, "Price Type"::Sale, "Price Amount Type"::Any);
                     end;
                 }
-                action(PriceListsDiscounts)
-                {
-                    ApplicationArea = Basic, Suite;
-                    Caption = 'Price Lists (Discounts)';
-                    Image = LineDiscount;
-                    Visible = false;
-                    ToolTip = 'View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Action PriceLists shows all sales price lists with prices and discounts';
-                    ObsoleteTag = '18.0';
-
-                    trigger OnAction()
-                    var
-                        PriceUXManagement: Codeunit "Price UX Management";
-                        AmountType: Enum "Price Amount Type";
-                        PriceType: Enum "Price Type";
-                    begin
-                        PriceUXManagement.ShowPriceLists(Rec, PriceType::Sale, AmountType::Discount);
-                    end;
-                }
             }
         }
         area(processing)

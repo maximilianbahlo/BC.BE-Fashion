@@ -1,7 +1,7 @@
 /// <summary>
 /// [fn-core] [install]
 /// This codeunit initializes BE-Fashion when the extensions is installed. 
-/// Modules: [be-code] [be-commerce] [be-warehouse] [commission] [component-providing] [file-transfer] [fn-core] 
+/// Modules: [be-code] [be-warehouse] [commission] [component-providing] [file-transfer] [fn-core] 
 ///          [helper] [pdm] [quality-check] [shipping-agent-label]
 /// </summary>
 codeunit 5079258 "BET FN Install"

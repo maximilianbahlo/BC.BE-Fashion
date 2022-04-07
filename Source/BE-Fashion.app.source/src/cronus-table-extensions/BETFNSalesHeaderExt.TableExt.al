@@ -692,18 +692,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Last Tracking ID';
         }
         #endregion [shipping-agent-label]
-        #region [be-commerce]
-        field(5407541; "BET FN WS Channel Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Channel Code';
-            NotBlank = true;
-            //TableRelation = "BET FN WS Channel".Code;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])
         {
             DataClassification = CustomerContent;

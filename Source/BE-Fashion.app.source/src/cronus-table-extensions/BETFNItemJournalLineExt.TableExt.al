@@ -763,17 +763,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Editable = false;
         }
         #endregion [consignment]
-        #region [be-commerce]
-        field(5232664; "BET FN WS item"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Item';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
     }
 
     var

@@ -64,7 +64,7 @@ report 5079350 "BET FN Prepare Stock Depr"
                                                 StocktDeprPercDivisionPeriod_G."Stocktaking Date" := "Stocktaking Date";
                                                 StocktDeprPercDivisionPeriod_G.Division := ItemCategory_GT."BET FN Division";
                                                 StocktDeprPercDivisionPeriod_G."Season Age Group" := Season_GT.Code;
-                                                StocktDeprPercDivisionPeriod_G."Depreciation %" := Season_GT."Reduction %";
+                                                // StocktDeprPercDivisionPeriod_G."Depreciation %" := Season_GT."Reduction %"; replaced by Aging Sequence"
                                                 StocktDeprPercDivisionPeriod_G."Comparison Stocktaking" := "Comparison Stocktaking";
                                                 StocktDeprPercDivisionPeriod_G."Depreciation Type" := "Depreciation Type";
                                                 StocktDeprPercDivisionPeriod_G.Insert();
@@ -76,7 +76,7 @@ report 5079350 "BET FN Prepare Stock Depr"
                                                 StocktDeprPercItemCatPeriod_GT."Stocktaking Date" := "Stocktaking Date";
                                                 StocktDeprPercItemCatPeriod_GT."Item Category Code" := ItemCategory_GT.Code;
                                                 StocktDeprPercItemCatPeriod_GT."Season Age Group" := Season_GT.Code;
-                                                StocktDeprPercItemCatPeriod_GT."Depreciation %" := Season_GT."Reduction %";
+                                                // StocktDeprPercItemCatPeriod_GT."Depreciation %" := Season_GT."Reduction %"; replaced by Aging Sequence"
                                                 StocktDeprPercItemCatPeriod_GT.Division := ItemCategory_GT."BET FN Division";
                                                 StocktDeprPercItemCatPeriod_GT."Comparison Stocktaking" := "Comparison Stocktaking";
                                                 StocktDeprPercItemCatPeriod_GT."Depreciation Type" := "Depreciation Type";

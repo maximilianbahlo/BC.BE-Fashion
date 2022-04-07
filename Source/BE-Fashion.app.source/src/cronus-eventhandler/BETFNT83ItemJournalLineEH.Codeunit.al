@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 83 "Item Journal Line".
-/// Modules: [cronus-object-functions] [consignment] [sales-bonus] [be-commerce] [price-calculation]
+/// Modules: [cronus-object-functions] [consignment] [sales-bonus] [price-calculation]
 /// </summary>
 codeunit 5407850 "BET FN T83ItemJournalLineEH"
 {

@@ -538,24 +538,6 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             Editable = false;
         }
         #endregion [intercompany]
-        #region [be-commerce]
-        field(5407541; "BET FN Returned Sales Order No"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Returned Sales Order No.';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        field(5407542; "BET FN Retd Sales Ord Ln No"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Returned Sales Order Line No.';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {

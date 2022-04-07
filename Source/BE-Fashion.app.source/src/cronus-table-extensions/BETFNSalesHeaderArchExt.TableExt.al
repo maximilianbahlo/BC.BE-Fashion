@@ -279,18 +279,6 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'IC Transaction No.';
         }
         #endregion [intercompany]
-        #region [be-commerce]
-        field(5407541; "BET FN WS Channel Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Channel Code';
-            NotBlank = true;
-            //TableRelation = "BET FN WS Channel".Code;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
         field(5407699; "BET FN Need Freight Cost Check"; Boolean)
         {
             DataClassification = CustomerContent;

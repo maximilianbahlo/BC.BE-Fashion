@@ -357,15 +357,6 @@ table 5079200 "BET FN Fashion Setup"
                 CheckEntries();
             end;
         }
-        field(51; "Create Item from Description"; Boolean)
-        {
-
-            Caption = 'Create Item from Description';
-            DataClassification = CustomerContent;
-            Description = 'beterna CLI 02.11.18';
-            ObsoleteReason = 'Cronus Standard im Sales Setup wird verwendet';
-            ObsoleteState = Removed;
-        }
         field(61; "Division used"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -655,24 +646,6 @@ table 5079200 "BET FN Fashion Setup"
             Description = 'BEDAV SF 10.03.16';
             OptionCaption = 'Pos./Neg. Adj.,Purchase';
             OptionMembers = "Pos./Neg. Adj.",Purchase;
-        }
-        field(120; "Delete Formular WebshopJournal"; DateFormula)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Delete Formular WebshopJournal';
-            Description = 'BEDAV SF 15.03.16';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        field(121; "Delete Formular WebshopChange"; DateFormula)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Delete Formular WebshopChange';
-            Description = 'BEDAV SF 15.03.16';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
         }
         field(122; "Delete Printjobs"; DateFormula)
         {
@@ -1162,7 +1135,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Restacking Default Max. Qty. To-Loc';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(5594103; "Restacking Scan Nos."; Code[20])

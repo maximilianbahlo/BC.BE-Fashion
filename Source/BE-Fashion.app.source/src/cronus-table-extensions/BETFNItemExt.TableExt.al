@@ -838,22 +838,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             InitValue = true;
         }
-        #region [be-commerce]
-        field(5407541; "BET FN WS Item"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Item';
-            /*
-            trigger OnValidate()
-            begin
-                OnAfterValidateWebshopItem(Rec, xRec, CurrFieldNo);
-            end;
-            */
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
@@ -903,9 +887,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
         }
         key("BET FN Key25"; "BET FN To Correct")
-        {
-        }
-        key("BET FN Key26"; "BET FN WS Item")
         {
         }
     }

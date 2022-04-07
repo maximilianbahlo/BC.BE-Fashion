@@ -281,19 +281,6 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'IC Source No.';
         }
         #endregion [intercompany]
-        #region [be-commerce]
-        field(5407541; "BET FN WS Channel Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Channel Code';
-            NotBlank = true;
-            //TableRelation = "BET FN WS Channel".Code;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-
-        }
-        #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])
         {
             DataClassification = CustomerContent;

@@ -29,14 +29,6 @@ table 5079226 "BET FN Brand"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
-        field(4; Picture; BLOB)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Picture';
-            SubType = Bitmap;
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Replaced by Picture2 (MediaSet)';
-        }
         field(5; Picture2; MediaSet)
         {
             DataClassification = CustomerContent;

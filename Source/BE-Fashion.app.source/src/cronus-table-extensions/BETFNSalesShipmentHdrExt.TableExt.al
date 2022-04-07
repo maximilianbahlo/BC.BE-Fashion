@@ -336,18 +336,6 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'IC Source No.';
         }
         #endregion [intercompany]
-        #region [be-commerce]
-        field(5407541; "BET FN WS Channel Code"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Channel Code';
-            NotBlank = true;
-            //TableRelation = "BET FN WS Channel".Code;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
         field(5407701; "BET FN Freight Cost From Shop"; Boolean)
         {
             DataClassification = CustomerContent;

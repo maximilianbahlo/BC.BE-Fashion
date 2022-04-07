@@ -51,14 +51,6 @@ page 5079230 "BET FN Season"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ending Date.';
                 }
-                field("Reduction %"; Rec."Reduction %")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction %.';
-                    Description = 'obsolete';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Redesign - replaced by field Aging Sequence';
-                }
                 #region [inventory-valuation]
                 field(AgingSequence; Rec."Aging Sequence")
                 {

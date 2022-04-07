@@ -66,42 +66,6 @@ table 5232722 "BET FN Fashion Document"
             Editable = false;
             TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
         }
-        field(11; "Source Field 1"; Text[30])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No.';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
-        field(12; "Source Field 2"; Text[35])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No. 2';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
-        field(13; "Source Field 3"; Text[30])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No. 3';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
-        field(14; "Source Field 4"; Text[30])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No. 4';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
         field(15; "Colour Code"; Code[35])
         {
             DataClassification = CustomerContent;
@@ -244,15 +208,6 @@ table 5232722 "BET FN Fashion Document"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(21; "Preview Picture"; BLOB)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Picture';
-            SubType = Bitmap;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
         field(25; "Show in Colours Assigned"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -337,15 +292,11 @@ table 5232722 "BET FN Fashion Document"
         {
             Clustered = true;
         }
-        key(Key2; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table")
-        {
-        }
-        key(Key3; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table", "Default Picture", "Show in Colours Assigned", "Output Sequence")
-        {
-        }
         key(Key4; "Source Table", "Source SystemId")
         {
-
+        }
+        key(Key5; "Source Table", "Source SystemId", "Default Picture", "Show in Colours Assigned", "Output Sequence")
+        {
         }
     }
 

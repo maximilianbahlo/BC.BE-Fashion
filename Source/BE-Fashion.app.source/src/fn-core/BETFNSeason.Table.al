@@ -41,18 +41,6 @@ table 5079230 "BET FN Season"
             Caption = 'Season To Compare';
             TableRelation = "BET FN Season";
         }
-        field(6; "Reduction %"; Decimal)
-        {
-            DataClassification = CustomerContent;
-            BlankZero = true;
-            Caption = 'Reduction %';
-            DecimalPlaces = 1 : 1;
-            MaxValue = 100;
-            MinValue = 0;
-            Description = 'beterna FD 03.12.2021 obsolete';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Redesign - replaced by field Aging Sequence';
-        }
         field(9; "Season Type"; Option)
         {
             DataClassification = CustomerContent;

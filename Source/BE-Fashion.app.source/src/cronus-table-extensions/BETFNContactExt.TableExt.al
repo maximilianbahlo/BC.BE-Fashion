@@ -32,13 +32,6 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079206; "BET FN Webshop Contact"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Branch';
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Replaced by type = BET FN BE-Fashion';
-        }
         field(5079207; "BET FN Regular Branch"; Code[10])
         {
             DataClassification = CustomerContent;

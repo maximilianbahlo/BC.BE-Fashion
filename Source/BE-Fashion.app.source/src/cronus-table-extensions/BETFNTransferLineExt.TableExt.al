@@ -330,7 +330,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'Is Innercompany Posting';
         }
         #endregion [innercompany-posting]
-        #region [be-commerce]
         field(5407541; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
@@ -363,7 +362,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'Source Subline No.';
             Editable = false;
         }
-        #endregion [be-commerce]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {

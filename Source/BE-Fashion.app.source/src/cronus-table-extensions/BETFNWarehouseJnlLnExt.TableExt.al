@@ -162,17 +162,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Container No.';
         }
-        #region [be-commerce]
-        field(5232672; "BET FN WS item"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Item';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
-        #endregion [be-commerce]
     }
 
     keys

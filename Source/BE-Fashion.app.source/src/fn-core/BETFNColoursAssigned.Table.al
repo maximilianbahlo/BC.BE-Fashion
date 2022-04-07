@@ -270,30 +270,6 @@ table 5079216 "BET FN Colours Assigned"
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
         }
-        field(5407541; "Webshop Colour"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Webshop Colour';
-            Description = '[be-commerce]';
-            //TableRelation = "BET FN WS Colour";
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-
-        }
-        field(5407542; "Webshop Colour Description"; Text[50])
-        {
-            //CalcFormula = Lookup("BET FN Table Translation".Text WHERE("Table ID" = CONST(5407569),
-            //                                                     Code = FIELD("Webshop Colour"),
-            //                                                     "Line Type" = CONST("Table ID")));
-            Caption = 'Webshop Colour Description';
-            Description = '[be-commerce]';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Moved to BE-Commerce';
-            ObsoleteTag = 'Isolation BE-Commerce 15913';
-        }
     }
 
     keys
@@ -364,15 +340,6 @@ table 5079216 "BET FN Colours Assigned"
         "NOS Ending Date" := Item_GT."BET FN NOS Ending Date";
         // ...Fashion NOS
     end;
-
-    // trigger OnModify()
-    // var
-    //     WebshopMgt_LC: Codeunit "Webshop Mgt.";
-    // begin
-    // beterna OST 12.01.18
-    // jetzt über Events
-    // WebshopMgt_LC.CallUpdateItemFromColour(Rec,xRec,'');   // [be-commerce]
-    // end;
 
     trigger OnRename()
     var

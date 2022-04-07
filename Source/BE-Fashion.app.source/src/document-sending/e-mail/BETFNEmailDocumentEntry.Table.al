@@ -31,24 +31,6 @@ table 5079422 "BET FN Email Document Entry"
             Caption = 'Source Type';
             Editable = false;
         }
-        field(11; "Source Subtype"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source Subtype';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
-        field(12; "Source No."; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source No.';
-            Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Replaced by ''Source SystemId''';
-            ObsoleteTag = '18.0';
-        }
         field(13; "Source SystemId"; Guid)
         {
             DataClassification = CustomerContent;
@@ -124,9 +106,6 @@ table 5079422 "BET FN Email Document Entry"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-        }
-        key(Key2; "Source No.", "Source Type", "Source Subtype")
-        {
         }
         key(Key3; "Email Sent", "Reset Email Send", "Error Email Sent")
         {
