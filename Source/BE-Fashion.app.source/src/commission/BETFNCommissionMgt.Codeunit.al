@@ -530,7 +530,13 @@ codeunit 5079326 "BET FN Commission Mgt"
         Agent_LT: Record "BET FN Agent";
         AgentsAssigned_LT: Record "BET FN Agents Assigned";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateSalesCommissionLines(SalesLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // Create sales commission lines for sales line
         DeleteSalesDocCommissionLines(SalesLine_PT);   // beterna MTH 08.03.18
 
@@ -1817,6 +1823,11 @@ codeunit 5079326 "BET FN Commission Mgt"
             CreatePurchaseCommissionLines(PurchaseLine_PT);
             // end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
