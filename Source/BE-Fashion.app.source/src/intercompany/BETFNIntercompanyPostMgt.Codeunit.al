@@ -1622,7 +1622,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         Customer_LT: Record Customer;
         ICPartner_LT: Record "IC Partner";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        // CompanyInformation_LT: Record "Company Information";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         ICSetup: Record "IC Setup";
     begin
@@ -1656,11 +1655,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             GetICPartner(Customer_LT."IC Partner Code", ICPartner_LT);
         end;
 
-        // if CompanyName_P <> '' then
-        //     CompanyInformation_LT.ChangeCompany(CompanyName_P);
-
-        // CompanyInformation_LT.Get();
-
         if CompanyName_P <> '' then
             ICSetup.ChangeCompany(CompanyName_P);
 
@@ -1685,7 +1679,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 if CompanyName_P = '' then
                     ICInboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
-                // ICInboxTransaction_LT.SetRange("IC Partner Code", CompanyInformation_LT."IC Partner Code");
                 ICInboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
                 ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
                 ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
