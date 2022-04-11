@@ -61,7 +61,7 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Main Agent';
             Editable = false;
         }
-        field(14; "Commission Code"; Code[10])
+        field(14; "Commission Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
@@ -124,7 +124,7 @@ table 5079336 "BET FN Document Commission Ln"
             DataClassification = CustomerContent;
             Caption = 'Original Commission %';
         }
-        field(18; "Original Commission Code"; Code[10])
+        field(18; "Original Commission Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Original Commission Code';
