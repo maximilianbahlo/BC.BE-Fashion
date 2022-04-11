@@ -14,7 +14,6 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
-        LibraryCosting: Codeunit "Library - Costing";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1,%2,%3';

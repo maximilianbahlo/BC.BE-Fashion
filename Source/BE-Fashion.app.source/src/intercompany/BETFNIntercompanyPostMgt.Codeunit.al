@@ -375,7 +375,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         InboxTransaction_LT: Record "IC Inbox Transaction";
         ICPartner_LT: Record "IC Partner";
-        CompanyInfo_LT: Record "Company Information";
+        ICSetup: Record "IC Setup";
         WaitWhileProcessingFinishesErr: Label '%1 found in company %2. Please wait while the processing finishes.', Comment = '%1 %2';
     begin
         InboxTransaction_LT.Reset();
@@ -385,8 +385,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GetICPartner(PurchHeader_PT."Buy-from IC Partner Code", ICPartner_LT);
         InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
-        CompanyInfo_LT.Get();
-        InboxTransaction_LT.SetRange("IC Partner Code", CompanyInfo_LT."IC Partner Code");
+        ICSetup.Get();
+        InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
         case PurchHeader_PT."Document Type" of
             PurchHeader_PT."Document Type"::Order:
@@ -1622,8 +1622,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         Customer_LT: Record Customer;
         ICPartner_LT: Record "IC Partner";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        CompanyInformation_LT: Record "Company Information";
+        // CompanyInformation_LT: Record "Company Information";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        ICSetup: Record "IC Setup";
     begin
         SalesInvoiceLine_LT.Reset();
 
@@ -1655,10 +1656,15 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             GetICPartner(Customer_LT."IC Partner Code", ICPartner_LT);
         end;
 
-        if CompanyName_P <> '' then
-            CompanyInformation_LT.ChangeCompany(CompanyName_P);
+        // if CompanyName_P <> '' then
+        //     CompanyInformation_LT.ChangeCompany(CompanyName_P);
 
-        CompanyInformation_LT.Get();
+        // CompanyInformation_LT.Get();
+
+        if CompanyName_P <> '' then
+            ICSetup.ChangeCompany(CompanyName_P);
+
+        ICSetup.Get();
 
         TempSalesShipmentHeader_LTT.Reset();
         if TempSalesShipmentHeader_LTT.Find('-') then begin
@@ -1679,7 +1685,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 if CompanyName_P = '' then
                     ICInboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
-                ICInboxTransaction_LT.SetRange("IC Partner Code", CompanyInformation_LT."IC Partner Code");
+                // ICInboxTransaction_LT.SetRange("IC Partner Code", CompanyInformation_LT."IC Partner Code");
+                ICInboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
                 ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
                 ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
                 ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
@@ -1864,7 +1871,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         InboxTransaction_LT: Record "IC Inbox Transaction";
         ICPartner_LT: Record "IC Partner";
-        CompanyInfo_LT: Record "Company Information";
+        ICSetup: Record "IC Setup";
         WaitWhileProcessingFinishesErr: Label '%1 found in company %2. Please wait while the processing finishes.', Comment = '%1 %2';
     begin
         InboxTransaction_LT.Reset();
@@ -1874,8 +1881,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GetICPartner(SalesHeader_PT."Sell-to IC Partner Code", ICPartner_LT);
         InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
-        CompanyInfo_LT.Get();
-        InboxTransaction_LT.SetRange("IC Partner Code", CompanyInfo_LT."IC Partner Code");
+        ICSetup.Get();
+        InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
         case SalesHeader_PT."Document Type" of
             SalesHeader_PT."Document Type"::Order:
@@ -2801,6 +2808,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     local procedure OnBeforeSendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean; IsHandled: Boolean)
     begin
     end;
+
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin

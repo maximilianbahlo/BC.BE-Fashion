@@ -38,14 +38,14 @@ codeunit 92008 "BET FN Library - Intercompany"
     end;
 
 
-    procedure UpdateICPartnerInCompanyInformation(ICPartnerCode: Code[20]) OldICPartnerCode: Code[20]
+    procedure UpdateICPartnerInICSetup(ICPartnerCode: Code[20]) OldICPartnerCode: Code[20]
     var
-        CompanyInformation: Record "Company Information";
+        ICSetup: Record "IC Setup";
     begin
-        CompanyInformation.Get();
-        OldICPartnerCode := CompanyInformation."IC Partner Code";
-        CompanyInformation.Validate("IC Partner Code", ICPartnerCode);
-        CompanyInformation.MODIFY(TRUE);
+        ICSetup.Get();
+        OldICPartnerCode := ICSetup."IC Partner Code";
+        ICSetup.Validate("IC Partner Code", ICPartnerCode);
+        ICSetup.Modify(true);
     end;
 
 

@@ -878,7 +878,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         ICPartner_LT: Record "IC Partner";
-        ICSetup_LT: Record "BET FN Intercompany Setup";
+        ICSetup: Record "IC Setup";
         InboxTransaction_LT: Record "IC Inbox Transaction";
         CompanyInfo_LT: Record "Company Information";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -921,9 +921,10 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             PurchaseHeader_LT.Delete(true);
             Commit();
 
+            ICSetup.Get();
+
             //Falls im Reihengeschäft eine ORDRSP eine Bestellung aktualisiert, soll hier gewartet werden, bis die Transaktion im Reihengeschäftsmandanten durchgelaufen ist...
             Clear(ICPostingMgt_LC);
-            ICSetup_LT.Get();
 
             if TempPurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
                 MaxI_L := 500;
@@ -935,8 +936,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     ICPostingMgt_LC.GetICPartner(TempPurchaseHeader_LTT."Buy-from IC Partner Code", ICPartner_LT);
                     InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
-                    CompanyInfo_LT.Get();
-                    InboxTransaction_LT.SetRange("IC Partner Code", CompanyInfo_LT."IC Partner Code");
+                    InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
                     case TempPurchaseHeader_LTT."Document Type" of
                         TempPurchaseHeader_LTT."Document Type"::Order:
