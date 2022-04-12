@@ -176,7 +176,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         UpdateAmount_FN(WarehouseReceiptLine_PT);
     end;
 
-    local procedure CalcBaseQty(var WarehouseReceiptLine_LT: Record "Warehouse Receipt Line"; Qty_P: Decimal): Decimal
+    procedure CalcBaseQty(var WarehouseReceiptLine_LT: Record "Warehouse Receipt Line"; Qty_P: Decimal): Decimal
     var
         UOMMgt_LC: Codeunit "Unit of Measure Management";
     begin
