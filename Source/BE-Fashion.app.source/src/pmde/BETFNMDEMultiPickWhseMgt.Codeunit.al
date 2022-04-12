@@ -698,6 +698,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
+        IsHandled: Boolean;
     begin
         ContainerPackageHeader_LT.Get(ContainerNo_P);
         FashionSetup_LT.Get();
@@ -741,6 +742,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if ContainerPackageLine_LT.IsEmpty() then
             ContainerPackageHeader_LT.Delete();
 
+        OnBeforeFindPickingCarriageFromContainerNo(PickingCarriageHeader_LT, ContainerNo_P, IsHandled);
+        if IsHandled then
+            exit(WhseShipPackageHeader_LT."No.");
+
         FindPickingCarriageFromContainerNo(PickingCarriageHeader_LT, ContainerNo_P);
         if PickingCarriageFunctions_LC.CheckReOpenPickingCarriage(PickingCarriageHeader_LT) then
             PickingCarriageFunctions_LC.ReOpenPickingCarriage(PickingCarriageHeader_LT);
@@ -749,5 +754,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
     #endregion RePack PC
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPickingCarriageFromContainerNo(var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var ContainerNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
 }
 
