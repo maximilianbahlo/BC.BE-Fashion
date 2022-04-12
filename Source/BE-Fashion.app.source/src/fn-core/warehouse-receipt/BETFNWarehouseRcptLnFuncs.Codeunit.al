@@ -115,6 +115,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
@@ -129,13 +130,17 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                         // beterna CLI 09.08.19...
                         // if (NOT OverShipAllowed_G) and (CurrFieldNo = FieldNo("Qty. to Receive")) then
                         WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
-                        if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
-                            // ...beterna CLI 09.08.19
+                        if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then begin
+                            OnBeforeConfirmIncreaseOrderQty(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, WarehouseReceiptHeader_LT, CurrFieldNo_P, IsHandled);
+                            If IsHandled then
+                                exit;
                             if Confirm(IncreaseOrderQuantityQst, false, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive") then
                                 // beterna CLI 09.08.19...
                                 // OverShipAllowed_G :=TRUE;
                                 WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
-                        WarehouseReceiptHeader_LT.Modify();
+
+                            WarehouseReceiptHeader_LT.Modify();
+                        end;
                         // ...beterna CLI 09.08.19
                         // beterna CLI 09.08.19...
                         // if OverShipAllowed_G then begin
@@ -395,6 +400,11 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     begin
         // beterna SKe 22.04.2020
         WhseReceiptLine_PT."BET FN Quantity To Rc Part QM" := 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmIncreaseOrderQty(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean);
+    begin
     end;
 }
 
