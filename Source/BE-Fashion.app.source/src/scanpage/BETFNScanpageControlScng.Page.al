@@ -630,7 +630,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 Caption = 'Value Added Services';
                 Tooltip = 'Value Added Services';
                 Image = ServiceAccessories;
-                
+
                 trigger OnAction()
                 begin
                     GetValueAddedServices(0);
@@ -1503,7 +1503,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(StrSubstNo(QtyEanTxt, QtyTotalPacked_G, QtyTotal_G));
     end;
 
-    procedure SetParameter(OpenShipment_P: Code[10]; OpenPackage_P: Code[20])
+    procedure SetParameter(OpenShipment_P: Code[20]; OpenPackage_P: Code[20])
     begin
         OpenShipment_G := OpenShipment_P;
         OpenPackage_G := OpenPackage_P;
@@ -1555,7 +1555,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ValueAddedServicesAssigned_LT.Reset();
                     ValueAddedServicesAssigned_LT.FilterGroup(4);
                     ValueAddedServicesAssigned_LT.SetRange("Source Table", Database::"Warehouse Shipment Line");
-                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId",WarehouseShipmentLine_LT.SystemId);
+                    ValueAddedServicesAssigned_LT.SetRange("Source SystemId", WarehouseShipmentLine_LT.SystemId);
                     ValueAddedServicesAssigned_LT.FilterGroup(0);
                 end;
         end;
