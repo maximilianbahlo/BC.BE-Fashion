@@ -930,7 +930,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
         {
         }
-        key("BET FN Key3"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date", "Document Type", Type, "Document No.", "Line No.")
+        key("BET FN Key3"; "No.", "Variant Code", "Location Code", "Document Type", Type, "Document No.", "Drop Shipment", "Shipment Date", "Line No.")
         {
         }
         key(BETFNKey4; "Bill-to Customer No.", "Currency Code", "Document Type", "Document No.", "Line No.")

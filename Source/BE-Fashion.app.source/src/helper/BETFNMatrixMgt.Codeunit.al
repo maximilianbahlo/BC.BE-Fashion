@@ -2912,6 +2912,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         VendorNo_L: Code[20];
         Colour_L: Code[35];
         SizeRun_L: Code[10];
+        Location_L: Code[10];
     begin
         // BEDAV USC 03.11.15 Colour_L Code 10=>Code35
         if (MatrixBuffer_PT."Source Type" = Database::"Transfer Line") or
@@ -2924,6 +2925,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         EntryNoSize_L := MatrixBuffer_PT."Entry No. Size";
         Colour_L := MatrixBuffer_PT.Colour;
         SizeRun_L := MatrixBuffer_PT."Size Run";
+        Location_L := MatrixBuffer_PT."Location Code";
 
         if (EntryNoSize_L = 0) or
            (MatrixBuffer_PT."Source No." = '')
@@ -2966,7 +2968,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     if ItemVariant_LT.FindFirst() then;
 
                     if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
-                        if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
+                        if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L, Location_L) then begin
                             Clear(TempSalesLine_LTT);
                             SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
                             SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
@@ -3063,6 +3065,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         VendorNo_L: Code[20];
         Colour_L: Code[10];
         SizeRun_L: Code[10];
+        LocationCode_L: Code[10];
     begin
         if MatrixBuffer_PT."Source Type" = Database::"Transfer Line" then
             exit;
@@ -3071,7 +3074,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         EntryNoPrice_L := MatrixBuffer_PT."Entry No. Price";
         EntryNoSize_L := MatrixBuffer_PT."Entry No. Size";
         SizeRun_L := MatrixBuffer_PT."Size Run";
+
         Colour_L := MatrixBuffer_PT.Colour;
+        LocationCode_L := MatrixBuffer_PT."Location Code";
+
 
         if (EntryNoSize_L = 0) or
            (MatrixBuffer_PT."Source No." = '')
@@ -3116,7 +3122,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         if ItemVariant_LT.FindFirst() then;
 
                         if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
-                            if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
+                            if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L, LocationCode_L) then begin
                                 Clear(TempSalesLine_LTT);
                                 SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
                                 SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
@@ -3181,7 +3187,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.Modify();
     end;
 
-    procedure GetPriceFromSalesLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; VariantCode_P: Code[10]; var Price_P: Decimal; var RetPrice_P: Decimal): Boolean
+    procedure GetPriceFromSalesLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; VariantCode_P: Code[10]; var Price_P: Decimal;
+                                    var RetPrice_P: Decimal; var Location_P: Code[10]): Boolean
     var
         SalesLine_LT: Record "Sales Line";
     begin
@@ -3189,11 +3196,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Clear(RetPrice_P);
 
         SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("No.", "Variant Code", "Location Code", "Document Type", Type, "Document No.", "Drop Shipment", "Shipment Date", "Line No.");
         SalesLine_LT.SetRange("Document Type", MatrixBuffer_PT."Source Subtype");
         SalesLine_LT.SetRange("Document No.", MatrixBuffer_PT."Source No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", MatrixBuffer_PT."Item No.");
         SalesLine_LT.SetRange("Variant Code", VariantCode_P);
+        if Location_P <> '' then
+            SalesLine_LT.SetRange("Location Code", Location_P);
         SalesLine_LT.LockTable();
         if SalesLine_LT.FindFirst() then begin
             Price_P := SalesLine_LT."Unit Price";
