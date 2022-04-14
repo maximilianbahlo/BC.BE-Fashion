@@ -285,6 +285,7 @@ page 5407526 "BET FN Customer Search"
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Process;
+                PromotedOnly = true;
                 RunObject = Page "Customer Card";
                 RunPageLink = "No." = FIELD("Customer No.");
             }
