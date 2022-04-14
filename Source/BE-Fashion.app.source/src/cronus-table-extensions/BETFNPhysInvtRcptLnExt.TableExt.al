@@ -133,7 +133,8 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Item No." = const('')) "BET FN EAN" else
+            "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()
