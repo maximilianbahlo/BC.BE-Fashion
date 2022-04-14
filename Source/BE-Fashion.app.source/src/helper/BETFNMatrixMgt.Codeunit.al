@@ -3071,6 +3071,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         EntryNoPrice_L := MatrixBuffer_PT."Entry No. Price";
         EntryNoSize_L := MatrixBuffer_PT."Entry No. Size";
         SizeRun_L := MatrixBuffer_PT."Size Run";
+        Colour_L := MatrixBuffer_PT.Colour;
 
         if (EntryNoSize_L = 0) or
            (MatrixBuffer_PT."Source No." = '')
