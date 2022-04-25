@@ -9,6 +9,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
     end;
 
+    var
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
 
     procedure InitMDEProcessFromMultiOrder(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
@@ -754,6 +756,120 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
     #endregion RePack PC
+
+    #region Handle Scan
+    /// <summary>
+    /// Process Scan from MDE Pick Multi Order Page
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="Value"></param>
+    /// <param name="ErrorText"></param>
+    /// <returns>true, if scanned input was processed, false if not</returns>
+    procedure HandleScanFieldValidatePickMultiOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
+                                                    ; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
+                                                    ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
+                                                    ; var Value: Text[50]
+                                                    ; var ErrorText: Text): Boolean
+    var
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+    begin
+        If not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+            exit(false);
+
+        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
+
+        TempBETFNMDEProcess."Scan Input" := Value;
+
+        case BETFNMDEScannedValue of
+            "BET FN MDE Scanned Value"::"Picking Trolley":
+                begin
+                    if not ScanPickingCarriage(BETFNPickingCarriageHeader, WarehouseActivityHeader, TempBETFNMDEProcess, Value) then begin
+                        ErrorText := GetErrorMessageNoPickCarriageFound(Value);
+                        exit(false);
+                    end;
+                    exit(true);
+                end;
+            "BET FN MDE Scanned Value"::Bin,
+            "BET FN MDE Scanned Value"::EAN,
+            "BET FN MDE Scanned Value"::Container:
+                begin
+                    if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
+                        ErrorText := GetLastErrorText();
+                        exit(false);
+                    end;
+                    exit(true);
+                end;
+            else begin
+                    ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                    exit(false);
+                end;
+        end
+
+    end;
+
+    /// <summary>
+    /// Handle Scan of Picking Carriage MDE Pick Multi Order
+    /// </summary>
+    /// <param name="BETFNPickingCarriageHeader"></param>
+    /// <param name="WarehouseActivityHeader"></param>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="Value_P"></param>
+    /// <returns></returns>
+    local procedure ScanPickingCarriage(var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
+                                        ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
+                                        ; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
+                                        ; var Value_P: Text): Boolean
+    begin
+        if not LookupPickingCarriage(BETFNPickingCarriageHeader, Value_P, 0) then
+            exit(false);
+        InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
+
+        exit(true);
+    end;
+
+    #endregion Handle Scan
+
+    #region Label & Messages
+
+    /// <summary>
+    /// Get Put Box Label MDE Pick Multi Order depending on scan state
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <returns></returns>
+    procedure GetPutBoxLabelPickMulitOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
+    var
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        ScanRecordPickingCarriageLbl: Label 'Scan/Record Picking Carriage';
+        ScanContainerLbl: Label 'Scan Container';
+    begin
+
+        case true of
+            TempBETFNMDEProcess."Picking Carriage No." = '':
+                exit(ScanRecordPickingCarriageLbl);
+            TempBETFNMDEProcess."Bin Code" = '':
+                exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+            TempBETFNMDEProcess.Barcode = '':
+                exit(BETFNMDEGeneralMgt.GetScanEANLabel());
+            else
+                exit(ScanContainerLbl);
+        end;
+    end;
+
+    /// <summary>
+    /// Get Error Message "No Picking Carriage found for scanned input"
+    /// </summary>
+    /// <param name="Value"></param>
+    /// <returns></returns>
+    procedure GetErrorMessageNoPickCarriageFound(Value: Text[50]): Text
+    var
+        NoPickCarriageFoundErr: Label 'No Picking Carriage found for scanned input %1', Comment = '%1 is scanned value text';
+    begin
+        exit(NoPickCarriageFoundErr);
+    end;
+
+    #endregion Label & Messages
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindPickingCarriageFromContainerNo(var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var ContainerNo: Code[20]; var IsHandled: Boolean)
     begin

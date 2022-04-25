@@ -50,7 +50,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ValidateScanField(Value);
                 end;
             }
-            field("MDEProcess_GTT.Quantity"; TempMDEProcess_GTT.Quantity)
+            field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
@@ -68,7 +68,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     SetScanFactor();
                 end;
             }
-            field(NextScanInformation; TempMDEProcess_GTT."Next Scan Information 1")
+            field(NextScanInformation; TempBETFNMDEProcess."Next Scan Information 1")
             {
                 ApplicationArea = All;
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
@@ -76,35 +76,35 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 StyleExpr = StyleNextEAN_G;
                 ToolTip = 'Specifies the next element to scan';
             }
-            field(NextItem; TempMDEProcess_GTT."Next Scan Information 2")
+            field(NextItem; TempBETFNMDEProcess."Next Scan Information 2")
             {
                 ApplicationArea = All;
                 Caption = 'next Item';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
-            field(ItemDescription; TempMDEProcess_GTT."Next Scan Information 3")
+            field(ItemDescription; TempBETFNMDEProcess."Next Scan Information 3")
             {
                 ApplicationArea = All;
                 Caption = 'Item Description';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
-            field(ColourContainerNo; TempMDEProcess_GTT."Next Container Pic. For Pick")
+            field(ColourContainerNo; TempBETFNMDEProcess."Next Container Pic. For Pick")
             {
                 ApplicationArea = All;
                 Caption = 'Colour Container No.';
                 Editable = false;
                 ToolTip = 'Specifies the colour of container, to add the item.';
             }
-            field(NextScan; TempMDEProcess_GTT."Bin Code" + ' |  ' + TempMDEProcess_GTT.Barcode + ' |  ' + TempMDEProcess_GTT."Container No.")
+            field(NextScan; TempBETFNMDEProcess."Bin Code" + ' |  ' + TempBETFNMDEProcess.Barcode + ' |  ' + TempBETFNMDEProcess."Container No.")
             {
                 ApplicationArea = All;
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
             }
-            field(LastScanText; TempMDEProcess_GTT."Last Scan Text")
+            field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
                 ApplicationArea = All;
                 Caption = 'letzter Scan (Bin | EAN | Container |Quantity)';
@@ -140,8 +140,8 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then begin    // beterna DS CW  18.06.18
-                            MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
+                        if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then begin    // beterna DS CW  18.06.18
+                            BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
                         end;
                     end;
                 }
@@ -159,7 +159,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                         Item_LT: Record Item;
                         MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                     begin
-                        Item_LT.Get(TempMDEProcess_GTT."Next Item No For Pick");
+                        Item_LT.Get(TempBETFNMDEProcess."Next Item No For Pick");
                         MDEPicturePreview_LP.SetItem(Item_LT);
                         MDEPicturePreview_LP.RunModal();
                     end;
@@ -184,7 +184,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                         PackageHeader_LT: Record "BET FN Package Header";
                         MDEPackages_LP: Page "BET FN MDE Packages";
                     begin
-                        MDEPickWhseMgt_GC.ShowPackages('', TempMDEProcess_GTT."Source Document No.");
+                        BETFNMDEPickWhseMgt.ShowPackages('', TempBETFNMDEProcess."Source Document No.");
                     end;
                 }
                 action(PStatistic_N)
@@ -199,7 +199,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        MDEPickWhseMgt_GC.ShowPackage(TempMDEProcess_GTT."Curr. Package to Pick in");
+                        BETFNMDEPickWhseMgt.ShowPackage(TempBETFNMDEProcess."Curr. Package to Pick in");
                     end;
                 }
                 action("Package Statistic &Details (current)")
@@ -215,7 +215,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        MDEPickWhseMgt_GC.ShowPackageDetails(TempMDEProcess_GTT."Curr. Package to Pick in");
+                        BETFNMDEPickWhseMgt.ShowPackageDetails(TempBETFNMDEProcess."Curr. Package to Pick in");
                     end;
                 }
                 action(Statistic_N)
@@ -230,7 +230,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        MDEPickWhseMgt_GC.ShowWarehouseShipmentStatistic(TempMDEProcess_GTT."Whse. Shipment No.");
+                        BETFNMDEPickWhseMgt.ShowWarehouseShipmentStatistic(TempBETFNMDEProcess."Whse. Shipment No.");
                     end;
                 }
                 action("&WS Statistic Details")
@@ -246,7 +246,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        MDEPickWhseMgt_GC.ShowWarehouseShipmentStatistic(TempMDEProcess_GTT."Whse. Shipment No.");
+                        BETFNMDEPickWhseMgt.ShowWarehouseShipmentStatistic(TempBETFNMDEProcess."Whse. Shipment No.");
                     end;
                 }
             }
@@ -281,13 +281,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
                 begin
                     DeactivateScan_G := true;
-                    TempMDEProcess_GTT."Is Stock Out" := true;
-                    if not MDEPostDocuments_LC.Run(TempMDEProcess_GTT) then begin
+                    TempBETFNMDEProcess."Is Stock Out" := true;
+                    if not MDEPostDocuments_LC.Run(TempBETFNMDEProcess) then begin
 
-                        ErrorOption_G := ErrorOption_G::"Fehler in CU";
                         ClearPutBox();
-                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, '');
-                        TempMDEProcess_GTT."Is Stock Out" := false;
+                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
+                        TempBETFNMDEProcess."Is Stock Out" := false;
                     end;
                     DeactivateScan_G := false;
                 end;
@@ -301,15 +300,14 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     end;
 
     var
-        TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        PickingCarriageHeader_GT: Record "BET FN Picking Carriage Header";
-        WarehouseActivityHeader_GT: Record "Warehouse Activity Header";
-        MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
-        MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
-        ErrorOption_G: Option "Ungültiger Wert","Fehler in CU";
         DeactivateScan_G: Boolean;
         StyleNextEAN_G: Text;
         FromExternal_G: Boolean;
@@ -330,12 +328,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ValidateButton()
     begin
-        if MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, '', 0) then begin
-            MDEMultiPickWhseMgt_GC.InitMDEProcessFromMultiOrder(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
+        if BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, '', 0) then begin
+            BETFNMDEMultiPickWhseMgt.InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
             UpdatePutBox();
         end;
 
-        UpdateQuantities();
+        BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
         ClearPutBox();
     end;
@@ -343,7 +341,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     local procedure InitializeScanField()
     begin
         //wenn alles befüllt, dann direkt starte mit Container oder EAN
-        if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
+        if (TempBETFNMDEProcess."Source Document No." <> '') and (TempBETFNMDEProcess."Picking Carriage No." <> '') then begin
             CurrPage.BETFNScanField.Caption(RecordBinLbl);
         end else begin
             CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
@@ -353,54 +351,26 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ValidateScanField(Value: Text)
     var
-        HasError_L: Boolean;
+        ErrorText: Text;
     begin
-        // bei deaktiviertem Scanner kein Event
-        if DeactivateScan_G then begin
-            ClearPutBox();
-            CurrPage.BETADDSoundHandler.Play(Enum::"BET ADD AudioType"::ErrorScan);
-            exit;
-        end;
-
-        if (not DeactivateScan_G) then begin
-            if Value <> '' then begin
-                HasError_L := StrLen(Value) > 20;
-                if not HasError_L then begin
-                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
-                end;
-
-                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::"Picking Trolley", BETFNMDEScannedValue::Container, BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Bin]) then begin
-                    HasError_L := true;
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                end;
-
-                if not HasError_L then begin
-                    case BETFNMDEScannedValue of
-                        BETFNMDEScannedValue::"Picking Trolley":
-                            ScanPickingCarriage(Value, HasError_L);
-                        BETFNMDEScannedValue::Bin:
-                            StartProcess(Value, HasError_L);
-                        BETFNMDEScannedValue::Container:
-                            StartProcess(Value, HasError_L);
-                        BETFNMDEScannedValue::EAN:
-                            StartProcess(Value, HasError_L);
-                    end;
-                end;
-                if HasError_L then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value));
-                end;
+        if not DeactivateScan_G then begin
+            DeactivateScan_G := true;
+            if not BETFNMDEMultiPickWhseMgt.HandleScanFieldValidatePickMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader, Value, ErrorText) then begin
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                exit;
             end;
+            DeactivateScan_G := false;
         end;
 
-        UpdateQuantities();
+        BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
-        ClearPutBox();
+        UpdatePutBox();
+        DeactivateScan_G := false;
     end;
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETFNScanField.Caption('');
+        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -408,114 +378,45 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
-        case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := ScanValueIsNotValidErr;
-            ErrorOption_G::"Fehler in CU":
-                Message_P := GetLastErrorText;
-        end;
-
         if Message_P <> '' then begin
             DeactivateScan_G := true;
-            while not Confirm(Message_P, false) do;
-            DeactivateScan_G := false;
-        end;
-    end;
-
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
+            DeactivateScan_G := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
         end;
     end;
 
     local procedure UpdatePutBox()
     begin
-        if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.BETFNScanField.Value('');
-            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Waagennummer');
-            CurrPage.BETFNScanField.Enable();
-        end else
-            if TempMDEProcess_GTT."Bin Code" = '' then begin
-                CurrPage.BETFNScanField.Value('');
-                CurrPage.BETFNScanField.Caption('Erfasse Stellplatz');
-                CurrPage.BETFNScanField.Enable();
-            end else
-                if TempMDEProcess_GTT.Barcode = '' then begin
-                    CurrPage.BETFNScanField.Value('');
-                    CurrPage.BETFNScanField.Caption('Erfasse Barcode');
-                    CurrPage.BETFNScanField.Enable();
-                end else begin
-                    CurrPage.BETFNScanField.Value('');
-                    CurrPage.BETFNScanField.Caption('Erfasse Behälternr.');
-                    CurrPage.BETFNScanField.Enable();
-                end;
+        CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Caption(BETFNMDEMultiPickWhseMgt.GetPutBoxLabelPickMulitOrder(TempBETFNMDEProcess));
+        CurrPage.BETFNScanField.Enable();
     end;
 
     local procedure SetScanFactor()
     begin
         DeactivateScan_G := true;
-        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_GC.LookupNumpad(TempMDEProcess_GTT.Quantity);
+        TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan_G := false;
     end;
 
     procedure SetParameters(LocationCode_P: Code[10]; UserID_P: Code[50]; WhseActivityNo_P: Code[20]; FromExternal_P: Boolean)
     begin
         FromExternal_G := FromExternal_P;
-        WarehouseActivityHeader_GT.Get(WarehouseActivityHeader_GT.Type::Pick, WhseActivityNo_P);
-        if WarehouseActivityHeader_GT."BET FN Picking Carriage No" <> '' then
-            PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."BET FN Picking Carriage No");
+        WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
+        if WarehouseActivityHeader."BET FN Picking Carriage No" <> '' then
+            BETFNPickingCarriageHeader.Get(WarehouseActivityHeader."BET FN Picking Carriage No");
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",3);
-        MDEMultiPickWhseMgt_GC.InitMDEProcessFromMultiOrder(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
-        UpdateQuantities();
+        BETFNMDEMultiPickWhseMgt.InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
+        BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
-    end;
-
-    local procedure StartNodePutBoxID(EventName_P: Text; Value_P: Text; var HasError_P: Boolean)
-    var
-        Bin_LT: Record Bin;
-        MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
-    begin
-
     end;
 
     #region Scan
 
-    local procedure ScanPickingCarriage(Value_P: Text; var HasError_P: Boolean)
-    begin
-        if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value_P, 0) then
-            HasError_P := true;
-        if not HasError_P then begin
-            MDEMultiPickWhseMgt_GC.InitMDEProcessFromMultiOrder(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
-            UpdatePutBox();
-        end;
-    end;
-
-    local procedure StartProcess(Value_P: Text; var HasError_P: Boolean)
-    begin
-        TempMDEProcess_GTT."Scan Input" := Value_P;
-        if not MDEPostDocuments_GC.Run(TempMDEProcess_GTT) then begin
-            HasError_P := true;
-            ErrorOption_G := ErrorOption_G::"Fehler in CU";
-
-        end;
-        CurrPage.Update();
-        UpdatePutBox();
-    end;
-
     local procedure FillLines()
     begin
-        LastLine_G := StrSubstNo(LastLineLbl, TempMDEProcess_GTT."Picking Carriage No.", TempMDEProcess_GTT."Source Document No.", ScanQty_G, TotalQty_G);
+        LastLine_G := StrSubstNo(LastLineLbl, TempBETFNMDEProcess."Picking Carriage No.", TempBETFNMDEProcess."Source Document No.", ScanQty_G, TotalQty_G);
     end;
 
-    local procedure UpdateQuantities()
-    begin
-        MDEPickWhseMgt_GC.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader_GT, TotalQty_G, ScanQty_G);
-    end;
 
     local procedure CheckAndUpdateClosePage()
     var
@@ -527,9 +428,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)
         //Bei Multi und Ein Aufträge muss auf dem Wagen "kommissionierung abgeschlossen" gesetzt werden
         //Was passiert mit den KOmmissionierzeilen? Die werden bei WA buchung, wenn WA gelöscht wird, auch gelöscht
-        if WarehouseActivityHeader_GT."No." = '' then
+        if WarehouseActivityHeader."No." = '' then
             exit;
-        if MDEPickWhseMgt_GC.CheckPickingComplete(WarehouseActivityHeader_GT) then
+        if BETFNMDEPickWhseMgt.CheckPickingComplete(WarehouseActivityHeader) then
             exit;
         Selection_L := StrMenu(CancelQst, 1);
 
@@ -538,7 +439,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Error(ErrorMsg); //nichts gewählt
             1: //Komm Beenden
                 begin
-                    MDEPickWhseMgt_GC.ManuallyCompletePicking(TempMDEProcess_GTT);
+                    BETFNMDEPickWhseMgt.ManuallyCompletePicking(TempBETFNMDEProcess);
                 end;
             2: //Pause
                 begin
@@ -552,7 +453,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure NextSKU()
     begin
-        MDEPickWhseMgt_GC.GetNextWarehouseActitvityLine(TempMDEProcess_GTT);
+        BETFNMDEPickWhseMgt.GetNextWarehouseActitvityLine(TempBETFNMDEProcess);
     end;
 
     #endregion
