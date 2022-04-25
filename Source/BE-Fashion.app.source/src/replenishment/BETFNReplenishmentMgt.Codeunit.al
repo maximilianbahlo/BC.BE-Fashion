@@ -907,6 +907,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         Customer.Reset();
         Customer.SetRange("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+
+        OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(Customer, BETFNReplenishmentLine);
+
         if not Customer.Find('-') then
             Error(NoTransferCustomerErr, BETFNReplenishmentLine."Location Code");
 
@@ -1111,6 +1114,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSCorrectionFactor_LT.Reset();
         NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
         NOSCorrectionFactor_LT.DeleteAll();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(var Customer: Record Customer; BETFNReplenishmentLine: Record "BET FN Replenishment Line");
+    begin
     end;
 }
 
