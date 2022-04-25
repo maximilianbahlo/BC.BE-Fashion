@@ -901,6 +901,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Customer: Record "Customer";
         NoTransferCustomerErr: Label 'There is no Transfer Customer for location %1.', Comment = '%1: location code';
         MultipleTransferCustomersErr: Label 'There are multiple Transfer Customers for location %1.', Comment = '%1: location code';
+        IsHandled: Boolean;
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("Sales Reorder Order Type");
@@ -916,34 +917,38 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         if not (Customer.Next() = 0) then
             Error(MultipleTransferCustomersErr, BETFNReplenishmentLine."Location Code");
 
-        SalesHeader.Reset();
-        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
-        SalesHeader.SetRange("BET FN Source Type", Database::"BET FN Replenishment Header");
-        SalesHeader.SetRange("BET FN Source No", BETFNReplenishmentHeader."No.");
-        SalesHeader.SetRange("Sell-to Customer No.", Customer."No.");
-        SalesHeader.SetRange("Location Code", BETFNReplenishmentLine."Replenishment from Location");
+        IsHandled := false;
+        OnBeforeCreateSalesOrder_CreateSalesHeaderTransferCustomer(Customer, BETFNReplenishmentLine, SalesHeader, IsHandled);
+        if not IsHandled then begin
+            SalesHeader.Reset();
+            SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
+            SalesHeader.SetRange("BET FN Source Type", Database::"BET FN Replenishment Header");
+            SalesHeader.SetRange("BET FN Source No", BETFNReplenishmentHeader."No.");
+            SalesHeader.SetRange("Sell-to Customer No.", Customer."No.");
+            SalesHeader.SetRange("Location Code", BETFNReplenishmentLine."Replenishment from Location");
 
-        if SalesHeader.FindFirst() then
-            exit;
+            if SalesHeader.FindFirst() then
+                exit;
 
-        SalesHeader.Init();
-        SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
-        SalesHeader."No." := '';
-        SalesHeader.Insert(true);
+            SalesHeader.Init();
+            SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+            SalesHeader."No." := '';
+            SalesHeader.Insert(true);
 
-        SalesHeader.SetHideValidationDialog(true);
+            SalesHeader.SetHideValidationDialog(true);
 
-        SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
-        SalesHeader.Validate("Location Code", BETFNReplenishmentLine."Replenishment from Location");
-        SalesHeader.Validate("Order Date", WorkDate());
-        SalesHeader.Validate("Shipment Date", WorkDate());
-        SalesHeader.Validate("BET FN Order Type Variable", BETFNFashionSetup."Sales Reorder Order Type");
-        SalesHeader.Validate("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
+            SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
+            SalesHeader.Validate("Location Code", BETFNReplenishmentLine."Replenishment from Location");
+            SalesHeader.Validate("Order Date", WorkDate());
+            SalesHeader.Validate("Shipment Date", WorkDate());
+            SalesHeader.Validate("BET FN Order Type Variable", BETFNFashionSetup."Sales Reorder Order Type");
+            SalesHeader.Validate("BET FN Transfer Cust Loc Code", BETFNReplenishmentLine."Location Code");
 
-        SalesHeader."BET FN Source Type" := Database::"BET FN Replenishment Header";
-        SalesHeader."BET FN Source No" := BETFNReplenishmentHeader."No.";
+            SalesHeader."BET FN Source Type" := Database::"BET FN Replenishment Header";
+            SalesHeader."BET FN Source No" := BETFNReplenishmentHeader."No.";
 
-        SalesHeader.Modify();
+            SalesHeader.Modify();
+        end;
     end;
 
     /// <summary>
@@ -1117,7 +1122,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(var Customer: Record Customer; BETFNReplenishmentLine: Record "BET FN Replenishment Line");
+    local procedure OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
+                                                                                   BETFNReplenishmentLine: Record "BET FN Replenishment Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesOrder_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
+                                                                               BETFNReplenishmentLine: Record "BET FN Replenishment Line";
+                                                                               var SalesHeader: Record "Sales Header";
+                                                                               var IsHandled: Boolean);
     begin
     end;
 }
