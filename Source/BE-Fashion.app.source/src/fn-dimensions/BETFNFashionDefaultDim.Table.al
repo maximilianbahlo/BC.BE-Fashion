@@ -323,7 +323,7 @@ table 5079368 "BET FN Fashion Default Dim"
         end;
     end;
 
-    procedure FashDimCaptions(var DimCaption_P: array[10] of Text[30])
+    procedure FashDimCaptions(var DimCaption_P: array[10] of Text[100])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
@@ -341,7 +341,7 @@ table 5079368 "BET FN Fashion Default Dim"
         BuildString(DimCaption_P, 10, FashionSetup_LT.FDim10, '');
     end;
 
-    procedure FashDimCapDescr(var DimCapDescr_P: array[10] of Text[30])
+    procedure FashDimCapDescr(var DimCapDescr_P: array[10] of Text[100])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         DescriptionTxt: Label 'Description';
@@ -359,7 +359,7 @@ table 5079368 "BET FN Fashion Default Dim"
         BuildString(DimCapDescr_P, 10, FashionSetup_LT.FDim10, DescriptionTxt);
     end;
 
-    local procedure BuildString(var DimCaption_P: array[10] of Text[30]; DimNo_P: Integer; DimCode_P: Code[20]; AddText_P: Text)
+    local procedure BuildString(var DimCaption_P: array[10] of Text[100]; DimNo_P: Integer; DimCode_P: Code[20]; AddText_P: Text)
     var
         Dim_LT: Record "BET FN Fashion Dimensions";
     begin
