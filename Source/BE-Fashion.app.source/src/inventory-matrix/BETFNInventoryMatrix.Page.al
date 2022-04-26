@@ -997,5 +997,10 @@ page 5079316 "BET FN Inventory Matrix"
         Filter_P := Date_LT.GetFilter("Period Start");
         // ...beterna MTH 15.02.17
     end;
+
+    procedure SetShowKeepInStockQty(ShowKeepInStockQty_P: Boolean)
+    begin
+        ShowKeepInStockQty_G := ShowKeepInStockQty_P;
+    end;
 }
 
