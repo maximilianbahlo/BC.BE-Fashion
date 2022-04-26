@@ -66,7 +66,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                         if not ItemVariant_LT.IsEmpty then begin
                             PullBackItemColour_LT.Init();
                             PullBackItemColour_LT."Document No." := PullBackHeader_PT."No.";
-                            PullBackItemColour_LT.Validate("Item No."   , ColourAssigned_LT."Item No.");
+                            PullBackItemColour_LT.Validate("Item No.", ColourAssigned_LT."Item No.");
                             PullBackItemColour_LT.Validate("Colour Code", ColourAssigned_LT."Colour Code");
                             PullBackItemColour_LT.Insert(true);
                         end;
@@ -205,7 +205,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             if not DoIt_L then
                 DoIt_L := LocationGroupLocations_LQ.Group_Count > 0;
             if DoIt_L then begin
-                Dialog_L.Update(1, '');
                 PullBackFromLocation_LT.Init();
                 PullBackFromLocation_LT."Document No." := PullBackHeader_PT."No.";
                 PullBackFromLocation_LT.Validate("From Location Code", LocationGroupLocations_LQ.Code);
@@ -514,54 +513,58 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             exit;
 
         case PullBackHeader_PT.Status of
-            PullBackHeader_PT.Status::Prepared: begin
-                PullBackItemColour_LT.Reset();
-                PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-                PullBackItemColour_LT.DeleteAll(true);
+            PullBackHeader_PT.Status::Prepared:
+                begin
+                    PullBackItemColour_LT.Reset();
+                    PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackItemColour_LT.DeleteAll(true);
 
-                PullBackFromLocation_LT.Reset();
-                PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-                PullBackFromLocation_LT.DeleteAll(true);
+                    PullBackFromLocation_LT.Reset();
+                    PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackFromLocation_LT.DeleteAll(true);
 
-                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Open);
-                PullBackHeader_PT.Modify();
-            end;
+                    PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Open);
+                    PullBackHeader_PT.Modify();
+                end;
 
-            PullBackHeader_PT.Status::"SKU per Location calculated": begin
-                PullBackSKUperLocation_LT.Reset();
-                PullBackSKUperLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-                PullBackSKUperLocation_LT.DeleteAll();
+            PullBackHeader_PT.Status::"SKU per Location calculated":
+                begin
+                    PullBackSKUperLocation_LT.Reset();
+                    PullBackSKUperLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackSKUperLocation_LT.DeleteAll();
 
-                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
-                PullBackHeader_PT.Modify();
-            end;
+                    PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
+                    PullBackHeader_PT.Modify();
+                end;
 
-            PullBackHeader_PT.Status::Scan: begin
-                if not Confirm(DeleteExistingValues_Qst) then
-                    Error(CanceledByUser_Err);
+            PullBackHeader_PT.Status::Scan:
+                begin
+                    if not Confirm(DeleteExistingValues_Qst) then
+                        Error(CanceledByUser_Err);
 
 
-                PullBackScanRequest_LT.Reset();
-                PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-                PullBackScanRequest_LT.SetRange("Requestlist Printed", true);
-                if not PullBackScanRequest_LT.IsEmpty then
-                    Error(ActionNotAllowed_Err);
+                    PullBackScanRequest_LT.Reset();
+                    PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackScanRequest_LT.SetRange("Requestlist Printed", true);
+                    if not PullBackScanRequest_LT.IsEmpty then
+                        Error(ActionNotAllowed_Err);
 
-                PullBackScanRequest_LT.SetRange("Requestlist Printed");
-                PullBackScanRequest_LT.DeleteAll(true);
+                    PullBackScanRequest_LT.SetRange("Requestlist Printed");
+                    PullBackScanRequest_LT.DeleteAll(true);
 
-                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
-                PullBackHeader_PT.Modify();
-            end;
+                    PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
+                    PullBackHeader_PT.Modify();
+                end;
 
-            PullBackHeader_PT.Status::Finished: begin
-                PullBackScanRequest_LT.Reset();
-                PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-                PullBackScanRequest_LT.ModifyAll("Document Finished", false);
+            PullBackHeader_PT.Status::Finished:
+                begin
+                    PullBackScanRequest_LT.Reset();
+                    PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackScanRequest_LT.ModifyAll("Document Finished", false);
 
-                PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Scan);
-                PullBackHeader_PT.Modify();
-            end;
+                    PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Scan);
+                    PullBackHeader_PT.Modify();
+                end;
         end;
     end;
 
@@ -679,10 +682,10 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
                     ToLocationCode_P := RestackingScanRequest_PT."To Location Code"
                 end;
-            // SourceDocumentType_P::"Price Labeling":
-            //     begin
-            //         //nicht implementiert
-            //     end;
+        // SourceDocumentType_P::"Price Labeling":
+        //     begin
+        //         //nicht implementiert
+        //     end;
         end;
 
         // Prüfen ob es auch tatsächlich schon einen Beleg gibt........
@@ -774,11 +777,13 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         SourceType_L: Integer;
     begin
         case SourceDocumentType_P of
-            SourceDocumentType_P::"Pull Back Document" : SourceType_L := Database::"BET FN Pull Back Scan Request";
-            SourceDocumentType_P::"Restacking Document": SourceType_L := Database::"BET FN Restacking Scan Request";
+            SourceDocumentType_P::"Pull Back Document":
+                SourceType_L := Database::"BET FN Pull Back Scan Request";
+            SourceDocumentType_P::"Restacking Document":
+                SourceType_L := Database::"BET FN Restacking Scan Request";
             //!!SourceDocumentType_P::"Price Labeling"      : //nicht implementiert
-        else
-            SourceType_L := 0;
+            else
+                SourceType_L := 0;
         end;
 
         // Prüfen ob es einen UA Beleg gibt.............
@@ -851,8 +856,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             //     begin
             //         // nicht implementiert
             //     end;
-        else
-            Error(DocTypeNotDefined_Err);
+            else
+                Error(DocTypeNotDefined_Err);
         end;
 
         if ShowMessage_P then
