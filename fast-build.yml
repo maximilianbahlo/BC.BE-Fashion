@@ -142,8 +142,8 @@ steps:
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
-    displayName: 'Cleanup created apps in .alpackages'
+    displayName: 'Cleanup created apps/dependencies in .alpackages'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
       Contents: |
-        BE-terna_*_*.app
+        **\BE-terna_*_*.app
