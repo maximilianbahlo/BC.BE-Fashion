@@ -5380,6 +5380,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;//FN ROP 29.06.18
 
                     NextEntryNo_L += 10000;
+
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
@@ -6578,6 +6579,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainer_PT.SetRange("Location Code", TempPurchaseLine_LTT."Location Code");
                     PrintMatrixContainer_PT.SetRange("VAT Calculation Type", TempPurchaseLine_LTT."VAT Calculation Type");
                     PrintMatrixContainer_PT.SetRange("VAT Identifier", TempPurchaseLine_LTT."VAT Identifier");
+                    OnFillPrintContainerFromT38_FNOnBeforePrintMatrixContainerFindFirst(PrintMatrixContainer_PT, TempPurchaseLine_LTT);
 
                     if PrintMatrixContainer_PT.FindFirst() then
                         CreateNewLine_L := false
@@ -6614,6 +6616,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Country/Region Ref.Size Code" := CountryCode_L;//FN ROP 28.06.18
 
                     NextEntryNo_L += 10000;
+
+                    OnFillPrintContainerFromT38_FNOnBeforeCreateConatinerLine_FN(PrintMatrixContainerBuffer_LT, TempPurchaseLine_LTT);
+
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
@@ -6871,6 +6876,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PrintMatrixContainerBuffer_LT."Source Table" := Database::"Purchase Line";
 
                     NextEntryNo_L += 10000;
+
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                , NextEntryNo_L
                                                , PrintMatrixContainerBuffer_LT
@@ -8459,6 +8465,16 @@ codeunit 5079202 "BET FN Matrix Mgt"
             CaptionRange := CaptionSet[1]
         else
             CaptionRange := CaptionSet[1] + '..' + CaptionSet[CurrSetLength];
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillPrintContainerFromT38_FNOnBeforePrintMatrixContainerFindFirst(var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillPrintContainerFromT38_FNOnBeforeCreateConatinerLine_FN(var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
     end;
 }
 
