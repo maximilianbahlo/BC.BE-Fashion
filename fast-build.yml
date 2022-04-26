@@ -146,7 +146,4 @@ steps:
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
       Contents: |
-        BE-terna_BE-terna Controladdins_*.app
-        BE-terna_BE-Code_*.app
-        BE-terna_BE-License-Management_*.app
-
+        BE-terna_*_*.app
