@@ -14,6 +14,10 @@ codeunit 92017 "BET FN Warehouse"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibrarySales: Codeunit "Library - Sales";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -271,6 +275,58 @@ codeunit 92017 "BET FN Warehouse"
 
         // teardown
         BETFNHelpersSetup.DisableFNWhseEntryPosting()
+    end;
+
+    [Test]
+    procedure ForbidCronusWhseShipmentPostingCodeunit()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+    begin
+        // beterna SKe 26.04.2022
+        // [FEATURE] [Sales]
+        // [SCENARIO] Forbid cronus whse shipment posting codeunit (5673). #24
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [WHEN] Create sales order with warehouse shipment.
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // [WHEN] Post warehouse shipment.
+        // [THEN] Throw error because codeunit is not allowed.
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ASSERTERROR BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+    end;
+
+    [Test]
+    procedure ForbidCronusWhseReceiptPostingCodeunit()
+    var
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        WarehouseEmployee: Record "Warehouse Employee";
+    begin
+        // beterna SKe 26.04.2022
+        // [FEATURE] [Purchase]
+        // [SCENARIO] Forbid cronus whse receipt posting codeunit (5670). #24
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+
+        // [GIVEN] Create purchase order with warehouse receipt.
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
+        BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+
+        // [WHEN] Post warehouse receipt.
+        // [THEN] Throw error because codeunit is not allowed.
+        ASSERTERROR BETFNLibraryPurchase.ReceiveWarehouseDocumentCronus(PurchaseHeader."No.", 0, false);
     end;
 
     #region helpers

@@ -335,6 +335,35 @@ codeunit 92000 "BET FN Library - Sales"
     end;
 
     /// <summary>
+    /// Post whse shipment using cronus posting codeunit.
+    /// </summary>
+    procedure ShipWarehouseDocumentCronus(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
+    var
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+        WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
+    begin
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        IF LineNo_P > 0 THEN
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindFirst();
+
+        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung        
+        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+        if WarehouseShipmentHeader."Shipping Agent Code" = '' then begin
+            LibraryInventory.CreateShippingAgent(ShippingAgent);
+            WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+            WarehouseShipmentHeader.Modify();
+        end;
+
+        WhseShipmentRelease.Release(WarehouseShipmentHeader);
+
+        WhsePostShipment.run(WarehouseShipmentLine);
+    end;
+
+    /// <summary>
     /// CreateFashion Sales Order for Transfer Customer
     /// </summary>
     procedure CreateSalesOrderTransferCustomer_FN(var SalesHeader: Record "Sales Header"; TransfWithInvoiceCrMemo: Boolean; var TransferFromLocation: Record "Location")

@@ -1145,6 +1145,13 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         #endregion [restacking and pullback]
+        field(5594104; "Use FN Whse. Posting CODs"; Boolean)
+        {
+            Caption = 'Use BE-Fashion Posting';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+            InitValue = Yes;
+        }
     }
 
     keys

@@ -93,5 +93,16 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         // [value-added-services]
         BETFNValueAddedServMgt_LC.VASWhseShptHeader2PostedWhseShptHeader(WarehouseShipmentHeader, PostedWhseShptHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnBeforeRun', '', false, false)]
+    local procedure OnBeforeRun_FN();
+    var
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used.
+        BETFNWhsePostShptFuncs.ShowErrorForWrongPostingCodeunit();
+    end;
+
+
 }
 

@@ -93,4 +93,16 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
                         Format(WarehouseSetup_LT."Receipt Posting Policy"::"Stop and show the first posting error"));
     end;
 
+    procedure ShowErrorForWrongPostingCodeunit()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        WrongCodeunitErr: Label 'Please use the BE-Fashion posting codeunit.';
+    begin
+        if not BETFNFashionSetup.Get() then
+            exit;
+
+        if BETFNFashionSetup."Use FN Whse. Posting CODs" then
+            Error(WrongCodeunitErr);
+    end;
+
 }

@@ -207,6 +207,22 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
+    /// Post whse shipment using cronus posting codeunit.
+    /// </summary>
+    procedure ReceiveWarehouseDocumentCronus(DocumentNo: Code[20]; LineNo: Integer; CreateInvoice: Boolean)
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WhsePostReceipt: Codeunit "Whse.-Post Receipt";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
+        IF LineNo > 0 THEN
+            WarehouseReceiptLine.SetRange("Source Line No.", LineNo);
+        WarehouseReceiptLine.FindFirst();
+        WhsePostReceipt.RUN(WarehouseReceiptLine);
+    end;
+
+    /// <summary>
     /// Get the first purchase line of the purchase order.
     /// </summary>
     procedure GetFirstPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; Type: Enum "Purchase Line Type")

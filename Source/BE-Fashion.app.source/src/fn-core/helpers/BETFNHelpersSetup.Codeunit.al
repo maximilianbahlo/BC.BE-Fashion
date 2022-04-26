@@ -747,6 +747,34 @@ codeunit 5079260 "BET FN Helpers - Setup"
     end;
 
     /// <summary>
+    /// Enable fashion psting codeunits for whse receipt and shipment.
+    /// </summary>
+    procedure EnableUseFNWhsePostingCODs()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use FN Whse. Posting CODs" := true;
+        BETFNFashionSetup.Modify();
+    end;
+
+    /// <summary>
+    /// Disable fashion psting codeunits for whse receipt and shipment.
+    /// </summary>
+    procedure DisableUseFNWhsePostingCODs()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        // beterna SKe 27.05.2019
+        BETFNFashionSetup.LockTable();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use FN Whse. Posting CODs" := false;
+        BETFNFashionSetup.Modify();
+    end;
+
+    /// <summary>
     /// Initialize EDI Setup with default BTE message names.
     /// </summary>
     procedure SetBTEEDIMessageNames()

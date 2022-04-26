@@ -69,5 +69,14 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
         // [fn-core] Fill fn fields in codeunit 5760 CreatePostedRcptLine().
         BETFNWhsePostRcptFuncs.BETFNFillFNFieldsInPostedWhseRcptLine(PostedWhseReceiptLine, WarehouseReceiptLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforeRun', '', false, false)]
+    local procedure OnBeforeRun_FN();
+    var
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used.
+        BETFNWhsePostShptFuncs.ShowErrorForWrongPostingCodeunit();
+    end;
 }
 

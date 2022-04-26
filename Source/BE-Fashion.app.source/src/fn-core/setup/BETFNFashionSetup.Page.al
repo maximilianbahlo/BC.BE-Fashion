@@ -188,6 +188,11 @@ page 5079200 "BET FN Fashion Setup"
             group(Logistics)
             {
                 Caption = 'Logistics';
+                field("Use FN Whse. Posting CODs"; Rec."Use FN Whse. Posting CODs")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the BE-Fashion posting codeunits will be used for warehouse receipt and shipment posting.';
+                }
                 field("Check Warehouse Employee"; Rec."Check Warehouse Employee")
                 {
                     ApplicationArea = All;

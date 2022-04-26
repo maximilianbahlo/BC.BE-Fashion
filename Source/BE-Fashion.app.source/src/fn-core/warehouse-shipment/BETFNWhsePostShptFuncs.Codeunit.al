@@ -391,6 +391,19 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         end;
     end;
 
+
+    procedure ShowErrorForWrongPostingCodeunit()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        WrongCodeunitErr: Label 'Please use the BE-Fashion posting codeunit.';
+    begin
+        if not BETFNFashionSetup.Get() then
+            exit;
+
+        if BETFNFashionSetup."Use FN Whse. Posting CODs" then
+            Error(WrongCodeunitErr);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin
