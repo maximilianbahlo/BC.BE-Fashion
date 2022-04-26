@@ -398,7 +398,4 @@ page 5079494 "BET FN IN DESADV Subpage"
         }
     }
 
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-
 }

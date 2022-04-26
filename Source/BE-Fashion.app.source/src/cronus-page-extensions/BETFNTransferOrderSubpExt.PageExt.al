@@ -111,6 +111,9 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 var
                     TransferLineMatrix_LP: Page "BET FN Transfer Line Matrix";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     TransferLineMatrix_LP.SetTransferLine(Rec);
                     TransferLineMatrix_LP.RunModal();
                 end;
@@ -130,6 +133,9 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     //ShowReclasDimensions_FN;
                     Rec.ShowDimensions();
                 end;
@@ -149,6 +155,9 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 var
                     ReservationEntry_LT: Record "Reservation Entry";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     ReservationEntry_LT.SetFilter("Source Type", '= %1', Database::"Transfer Line");
                     ReservationEntry_LT.SetFilter("Source ID", Rec."Document No.");
                     ReservationEntry_LT.SetRange("Source Ref. No.", Rec."Line No.");
@@ -164,5 +173,16 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
         CurrPage.SaveRecord();
         if Rec.FindLast() then;
         CurrPage.Update(false);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

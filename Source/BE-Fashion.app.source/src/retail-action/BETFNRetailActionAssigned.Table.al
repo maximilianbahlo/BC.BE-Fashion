@@ -265,7 +265,6 @@ table 5079257 "BET FN Retail Action Assigned"
 
     procedure FashionCreateSalesPriceLines(Campaign: Record Campaign)
     var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         ActivatePricesQst: Label 'Activate Prices?';
     begin
         if not Confirm(ActivatePricesQst, false) then

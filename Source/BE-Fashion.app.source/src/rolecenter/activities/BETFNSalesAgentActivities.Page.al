@@ -222,6 +222,8 @@ page 5232608 "BET FN Sales Agent Activities"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
@@ -230,6 +232,9 @@ page 5232608 "BET FN Sales Agent Activities"
         end;
 
         Rec.SetFilter("BET FN Overdue Date Filter", '<%1', WorkDate());
+
+        // [license]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

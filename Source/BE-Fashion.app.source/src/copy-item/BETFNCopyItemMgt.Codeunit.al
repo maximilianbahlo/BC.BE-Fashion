@@ -116,7 +116,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
         PriceListLine: Record "Price List Line";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         if not CopyItemBuffer."BET FN Copy Selected Variants" then
             exit;

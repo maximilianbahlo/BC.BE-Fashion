@@ -73,11 +73,25 @@ page 5232645 "BET FN Intercompany Setup FN"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         Rec.Reset();
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();
         end;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

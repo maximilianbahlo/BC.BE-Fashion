@@ -656,6 +656,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnSalesHeader(Rec);
                 end;
             }
@@ -677,6 +680,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CreatePurchOrderFromSalesOr_LC: Codeunit "BET FN Crt Purch Ord Frm Sales";
                     CreatePurchaseOrderQst: Label 'Should for sales order %1 create purchase orders?', Comment = '%1';
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     if not Confirm(CreatePurchaseOrderQst, false, Rec."No.") then
                         exit;
                     CreatePurchOrderFromSalesOr_LC.Run(Rec);
@@ -698,6 +704,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // beterna THK 20.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromSalesOrder(Rec, false, false, false, true);
                 end;
@@ -713,6 +722,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Clear(PickingProposalMgt_LC);
                     PickingProposalMgt_LC.CreatePickingPropFromSalesOrder(Rec, true, false, true);  // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
                 end;
@@ -733,6 +745,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // Fashion BEDAV YB 29.11.2016 ...
                     if not Confirm(CreateKeepInStockQtyQst) then
                         exit;
@@ -756,6 +771,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine_LT: Record "Sales Line";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetRange("Document Type", Rec."Document Type");
                         SalesLine_LT.SetRange("Document No.", Rec."No.");
@@ -778,6 +796,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine_LT: Record "Sales Line";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetRange("Document Type", Rec."Document Type");
                         SalesLine_LT.SetRange("Document No.", Rec."No.");
@@ -800,6 +821,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine_LT: Record "Sales Line";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetRange("Document Type", Rec."Document Type");
                         SalesLine_LT.SetRange("Document No.", Rec."No.");
@@ -821,6 +845,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine_LT: Record "Sales Line";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetRange("Document Type", Rec."Document Type");
                         SalesLine_LT.SetRange("Document No.", Rec."No.");
@@ -842,6 +869,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalesLine_LT: Record "Sales Line";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalesLine_LT.Reset();
                         SalesLine_LT.SetRange("Document Type", Rec."Document Type");
                         SalesLine_LT.SetRange("Document No.", Rec."No.");
@@ -907,6 +937,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Report.RunModal(Report::"Batch Post Sales Orders", true, true, Rec);
                     CurrPage.Update(false);
                 end;
@@ -931,6 +964,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
                     begin
                         // BEDAV CZ 11.04.16
+
+                        // [licensing]
+                        CheckLicence();
+
                         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, true, 3);
                     end;
                 }
@@ -957,6 +994,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     var
                         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
                     end;
                 }
@@ -978,6 +1018,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 var
                     ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run;
                 end;
@@ -1007,4 +1050,16 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         Clear(ItemNo2_G);
         CurrPage.Update(false);
     end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
 }

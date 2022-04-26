@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core]
-/// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation]
+/// Modules: [scancheck] [restacking] [price-management] [core-data-creation] [inventory-valuation] [licence]
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
 {
@@ -983,11 +983,24 @@ page 5079200 "BET FN Fashion Setup"
                     RunObject = Page "BET FN Document Foo Setup Lt";
                 }
             }
+            action("Contact Information")
+            {
+                ApplicationArea = All;
+                Caption = 'Contact Information';
+                Tooltip = 'Contact Information';
+                Image = Addresses;
+                RunObject = Page "BET FN BE-Fashion Contact";
+            }
         }
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
+        // [licence]
+        BETFNLicenseCheckMgt.CheckLicense();
+
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();

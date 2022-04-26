@@ -181,5 +181,16 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
         IsQSQuantEditable := QSQuantEditable_P;
     end;
 
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
 
 }

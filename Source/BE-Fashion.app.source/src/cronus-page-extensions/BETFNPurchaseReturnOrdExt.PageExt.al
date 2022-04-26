@@ -106,6 +106,9 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
@@ -125,6 +128,9 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
@@ -164,5 +170,16 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             ExtDocsNewVisible_G := true;
             ExtDocsVisible_G := false;
         end;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

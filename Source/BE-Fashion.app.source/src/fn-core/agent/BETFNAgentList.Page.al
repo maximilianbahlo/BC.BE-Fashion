@@ -177,6 +177,9 @@ page 5079239 "BET FN Agent List"
     trigger OnOpenPage()
     begin
         CurrPage.Editable(not CurrPage.LookupMode());
+
+        // [licensing]
+        CheckLicence();
     end;
 
     procedure GetSelectionFilter_FN(): Text
@@ -188,6 +191,17 @@ page 5079239 "BET FN Agent List"
         CurrPage.SetSelectionFilter(Agent);
         exit(SelectionFilterManagement.GetSelectionFilterForAgent_FN(Agent));
         //.. BEDAV CLI 23.09.15
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

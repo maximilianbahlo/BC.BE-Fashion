@@ -78,5 +78,22 @@ page 5079320 "BET FN Label Print Jobs"
     actions
     {
     }
+
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
 }
 

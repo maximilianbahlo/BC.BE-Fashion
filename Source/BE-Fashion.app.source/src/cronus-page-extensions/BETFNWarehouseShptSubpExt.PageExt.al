@@ -182,6 +182,9 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
                 var
                     BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BinContentFunctions_LC.ShowBinContentsForZone_FN(Rec."Location Code", Rec."Item No.", Rec."Variant Code");
                 end;
             }
@@ -197,4 +200,15 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             }
         }
     }
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
 }

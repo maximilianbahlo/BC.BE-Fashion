@@ -55,6 +55,9 @@ page 5079370 "BET FN Order Types"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 
@@ -67,6 +70,17 @@ page 5079370 "BET FN Order Types"
         CurrPage.SetSelectionFilter(OrderType_LT);
         exit(SelectionFilterManagement.GetSelectionFilterForOrderType_FN(OrderType_LT));
         //.. BEDAV CLI 23.02.16
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

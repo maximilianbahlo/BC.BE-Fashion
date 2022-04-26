@@ -955,7 +955,6 @@ page 5232585 "BET FN Ingredient List"
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         DimCaption_G: array[10] of Text[30];
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     procedure GetSelectionFilter(): Code[80]
     var

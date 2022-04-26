@@ -122,6 +122,9 @@ page 5079226 "BET FN Brands List"
     trigger OnOpenPage()
     begin
         CurrPage.Editable(not CurrPage.LookupMode());
+
+        // [licensing]
+        CheckLicence();
     end;
 
     procedure GetSelectionFilter(): Text
@@ -136,6 +139,17 @@ page 5079226 "BET FN Brands List"
     procedure SetSelection(var Brand_PT: Record "BET FN Brand")
     begin
         CurrPage.SetSelectionFilter(Brand_PT);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

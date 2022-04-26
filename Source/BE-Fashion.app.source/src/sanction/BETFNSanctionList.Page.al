@@ -135,6 +135,9 @@ page 5407667 "BET FN Sanction List"
 
     trigger OnAfterGetRecord()
     begin
+        // [licensing]
+        CheckLicence();
+
         SetActionsVisible();
     end;
 
@@ -155,6 +158,17 @@ page 5407667 "BET FN Sanction List"
             ExtDocsNewVisible_G := true;
             ExtDocsVisible_G := false;
         end;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

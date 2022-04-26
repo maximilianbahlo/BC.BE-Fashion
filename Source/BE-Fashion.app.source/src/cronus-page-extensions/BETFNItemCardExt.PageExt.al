@@ -994,7 +994,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
     end;
 
     var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         DivisionVisible: Boolean;
         FDim1Editable_G: Boolean;
         FDim2Editable_G: Boolean;

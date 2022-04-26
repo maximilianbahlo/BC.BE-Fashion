@@ -180,6 +180,24 @@ page 5079394 "BET FN Receipt Book List"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
+
     var
         ReceiptBook_GT: Record "BET FN Receipt Book";
 }

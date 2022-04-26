@@ -95,12 +95,29 @@ page 5079344 "BET FN Washing Labels"
     {
     }
 
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
         Rec.TransferFields(xRec, false);
         Rec.Description := '';
         Rec."Long Text" := '';
         Rec."Picture Text" := '';
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

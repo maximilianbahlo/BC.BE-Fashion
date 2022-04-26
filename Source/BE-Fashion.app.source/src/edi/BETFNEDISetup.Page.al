@@ -792,8 +792,11 @@ page 5079440 "BET FN EDI Setup"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
-        //BEDAV BL 22.03.2016
+        BETFNLicenseCheckMgt.CheckLicense();
+
         Rec.Reset();
         if not Rec.Get() then begin
             Rec.Init();

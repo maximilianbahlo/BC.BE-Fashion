@@ -392,7 +392,6 @@ page 5079257 "BET FN Retail Action"
     var
         Campaign_GT: Record Campaign;
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         SalesPriceListsText: Text;
         PurchPriceListsText: Text;
         CreateNewTxt: Label 'Create New...';

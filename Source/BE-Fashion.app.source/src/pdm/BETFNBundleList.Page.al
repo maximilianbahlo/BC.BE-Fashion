@@ -1094,7 +1094,6 @@ page 5079318 "BET FN Bundle List"
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         DimCaption_G: array[10] of Text[30];
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     procedure GetSelectionFilter(): Code[80]
     var

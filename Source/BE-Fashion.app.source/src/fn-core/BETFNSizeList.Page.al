@@ -62,6 +62,14 @@ page 5079204 "BET FN Size List"
     {
     }
 
+    trigger OnOpenPage()
+    var
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
     procedure GetSelectionFilter(): Text
     var
         SizesTotal_LT: Record "BET FN Sizes Total";
@@ -77,6 +85,17 @@ page 5079204 "BET FN Size List"
     begin
         // BEDAV USC 23.07.14
         CurrPage.SetSelectionFilter(SizesTotal_PT);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

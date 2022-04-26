@@ -584,6 +584,9 @@ page 5407520 "BET FN Item Search"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        // [licensing]
+        CheckLicence();
+
         Rec.Reset();
         Rec.DeleteAll();
 
@@ -696,6 +699,17 @@ page 5407520 "BET FN Item Search"
     procedure GetSelectedItemNo(): Code[20]
     begin
         exit(Rec."Item No.");
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

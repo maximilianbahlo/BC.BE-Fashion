@@ -92,6 +92,23 @@ page 5079214 "BET FN Vendor Colours"
         UseVendorColourInternal_G := FashionSetup_LT."Use Vendor Colour as Internal";
     end;
 
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
     var
         UseVendorColourInternal_G: Boolean;
 }

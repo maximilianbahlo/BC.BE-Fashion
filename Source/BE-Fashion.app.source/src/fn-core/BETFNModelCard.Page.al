@@ -1968,7 +1968,6 @@ page 5138671 "BET FN Model Card"
         CalculateStandardCost: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt: Codeunit ItemCostManagement;
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         [InDataSet]
         AdmScaleDesignNewVisible: Boolean;
         [InDataSet]
@@ -2077,6 +2076,9 @@ page 5138671 "BET FN Model Card"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        // [licensing]
+        CheckLicence();
+
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;
@@ -2309,6 +2311,17 @@ page 5138671 "BET FN Model Card"
         if PriceListLine.IsEmpty() then
             exit(CreateNewTxt);
         exit(ViewExistingTxt);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

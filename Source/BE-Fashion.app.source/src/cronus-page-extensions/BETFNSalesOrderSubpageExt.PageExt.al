@@ -164,6 +164,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
                     RecRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // Fashion TB
                     CurrPage.SaveRecord();
                     RecRef_LRR.GetTable(Rec);
@@ -182,6 +185,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
                     RecRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // Fashion TB
                     RecRef_LRR.GetTable(Rec);
                     AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR, false);
@@ -206,6 +212,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNCallSalesLineMatrix(false, true);
                     end;
                 }
@@ -219,6 +228,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNMatrixOpenStockReceipt();
                     end;
                 }
@@ -233,6 +245,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNCancelSelectedLines(true);
                     end;
                 }
@@ -245,6 +260,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNCancelSelectedLines(false);
                     end;
                 }
@@ -259,6 +277,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNChangeCommission(); //BEDAV SF 04.05.15...
                     end;
                 }
@@ -273,6 +294,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNChangeWhseShipmentDate(); //BEDAV SF 04.05.15
                     end;
                 }
@@ -287,6 +311,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
                     trigger OnAction()
                     begin
+                        // [licensing]
+                        CheckLicence();
+
                         BETFNCallDistribShipDate();
                     end;
                 }
@@ -555,4 +582,16 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         else
             exit(10000);
     end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
 }

@@ -1465,7 +1465,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Date_L: Date;
     begin

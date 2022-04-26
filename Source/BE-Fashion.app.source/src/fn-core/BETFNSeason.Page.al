@@ -81,6 +81,9 @@ page 5079230 "BET FN Season"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         if CurrPage.LookupMode() then
             CurrPage.Editable(false);
     end;
@@ -94,6 +97,17 @@ page 5079230 "BET FN Season"
         CurrPage.SetSelectionFilter(Season_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForSeason_FN(Season_LT));
         // ..BEDAV CLI 03.08.15
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

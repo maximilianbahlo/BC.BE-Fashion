@@ -38,7 +38,11 @@ page 5232636 "BET FN Commission Setup"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
+        BETFNLicenseCheckMgt.CheckLicense();
+
         if not Rec.Get() then Rec.Insert();
     end;
 }

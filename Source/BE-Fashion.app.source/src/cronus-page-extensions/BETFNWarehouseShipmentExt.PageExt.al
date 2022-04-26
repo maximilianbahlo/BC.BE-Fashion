@@ -361,6 +361,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     WhseDocStatistics_LP.CallCalculateValues(Rec."No.", Database::"Warehouse Shipment Header");
                     WhseDocStatistics_LP.RunModal();
                 end;
@@ -436,6 +439,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Clear(ScanMgt_LC);
                     ScanMgt_LC.PropposalQtyManualPackage(Rec, true);
                 end;
@@ -455,6 +461,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Clear(ScanMgt_LC);
                     ScanMgt_LC.CreateManualPackage(Rec, true, true);
                 end;
@@ -475,6 +484,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // beterna THK 20.04.20
                     LabelPrintJobMgt_LC.CreateLabelPrintJobFromWarehouseShipment(Rec, false, false, false, true);
                 end;
@@ -490,6 +502,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(Rec);
                 end;
             }
@@ -505,6 +520,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Clear(PrepaymentFNMgt_LC);
                     PrepaymentFNMgt_LC.CalculateandPostPrepaymentsSO(Rec, true);
                     CurrPage.Update(false);
@@ -522,6 +540,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     Clear(PrepaymentFNMgt_LC);
                     PrepaymentFNMgt_LC.CalculatePostPrepaymentsCRMemo(Rec, true);
                     CurrPage.Update(false);
@@ -541,6 +562,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     SalMgt_LC.CreateShipment_WhseShipment(Rec, '', true);
                 end;
             }
@@ -557,6 +581,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 var
                     CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnWhseShpt(Rec);
                 end;
             }
@@ -599,6 +626,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     WhsShipHeader_LT: Record "Warehouse Shipment Header";
                     DeliveryInformation_LR: Report "BET FN Whse Shpt Dlvy Info FN";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     WhsShipHeader_LT.Reset();
                     WhsShipHeader_LT.SetRange("No.", Rec."No.");
                     DeliveryInformation_LR.SetTableView(WhsShipHeader_LT);
@@ -619,6 +649,17 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
         DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec, TotalOrderAmtLCY_L, TotalOrderAmtWorkdateLCY_L, OtherAllocatedAmtLCY_L,
                             NotAllocOrdersDueLCY_L) * 100;
         StatusAttention_G := Rec.Status = Rec.Status::Open;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 
     var

@@ -129,6 +129,10 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     SalesLine_LT: Record "Sales Line";
                     SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
+
                     SalesLine_LT.Reset();
                     BETFNGetSelectionFilter(SalesLine_LT);
                     SalesHeader_LT.Get(Rec."Document Type", Rec."Document No.");
@@ -150,6 +154,9 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 var
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     SalesLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
                 end;
             }
@@ -165,6 +172,9 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                     SalesLine_LT: Record "Sales Line";
                     SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     CurrPage.SetSelectionFilter(SalesLine_LT);
                     if SalesLine_LT.FindSet() then
                         SalesLineFunctions_LC.ChangeReturnReason_FN(SalesLine_LT);
@@ -200,5 +210,16 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
         CurrPage.SaveRecord();
         if Rec.FindLast() then;
         CurrPage.Update(false);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

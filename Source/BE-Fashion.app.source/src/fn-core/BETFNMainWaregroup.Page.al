@@ -113,6 +113,9 @@ page 5079282 "BET FN Main Waregroup"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         if CurrPage.LookupMode() then
             CurrPage.Editable(false);
     end;
@@ -132,6 +135,17 @@ page 5079282 "BET FN Main Waregroup"
     begin
         // BEDAV USC 22.07.14
         CurrPage.SetSelectionFilter(MainWaregroup_PT);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

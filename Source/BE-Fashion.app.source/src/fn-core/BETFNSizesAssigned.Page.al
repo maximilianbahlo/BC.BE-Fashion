@@ -64,7 +64,21 @@ page 5079208 "BET FN Sizes Assigned"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         CurrPage.Editable(not CurrPage.LookupMode());
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

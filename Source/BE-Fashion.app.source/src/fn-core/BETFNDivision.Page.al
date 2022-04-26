@@ -80,7 +80,7 @@ page 5079243 "BET FN Division"
                         ItemCategoryTreeList_LP.Run();
                     end;
                 }
-                 #region [inventory-valuation]
+                #region [inventory-valuation]
                 action(InventoryValuation)
                 {
                     ApplicationArea = All;
@@ -103,6 +103,9 @@ page 5079243 "BET FN Division"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         if CurrPage.LookupMode() then
             CurrPage.Editable(false);
     end;
@@ -122,6 +125,17 @@ page 5079243 "BET FN Division"
     begin
         // BEDAV USC 22.07.14
         CurrPage.SetSelectionFilter(Division_PT);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 

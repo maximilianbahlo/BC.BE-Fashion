@@ -276,7 +276,11 @@ page 5407755 "BET FN EDI Error Codes Setup"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
+        BETFNLicenseCheckMgt.CheckLicense();
+
         if not Rec.Get() then begin
             Rec.Init();
             Rec.Insert();

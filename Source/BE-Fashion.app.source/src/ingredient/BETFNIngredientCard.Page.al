@@ -1267,7 +1267,6 @@ page 5138672 "BET FN Ingredient Card"
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     local procedure AverageCostLCYOnActivate()
     begin

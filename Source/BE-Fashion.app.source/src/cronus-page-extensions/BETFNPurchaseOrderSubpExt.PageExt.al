@@ -394,6 +394,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNCallPurchaseLineMatrixLot(false, true);
                 end;
             }
@@ -427,6 +430,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNShowIDNREntries();
                 end;
             }
@@ -439,6 +445,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNDefNewVendorItem();
                 end;
             }
@@ -468,6 +477,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNGetOrderLines(Rec);
                 end;
             }
@@ -487,6 +499,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
                     RecRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     CurrPage.SaveRecord();
                     RecRef_LRR.GetTable(Rec);
                     AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, Rec.FieldNo("No."), true);
@@ -504,6 +519,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
                     RecRef_LRR: RecordRef;
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     RecRef_LRR.GetTable(Rec);
                     AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR, false);
                 end;
@@ -522,6 +540,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 PromotedIsBig = true;
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNCreateItem();
                 end;
             }
@@ -538,6 +559,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     // [purch-line-matrix]
                     BETFNCallPurchaseLineMatrix();
                 end;
@@ -553,6 +577,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNCancelSelectedLines(true);
                 end;
             }
@@ -567,6 +594,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
+                    // [licensing]
+                    CheckLicence();
+
                     BETFNCancelSelectedLines(false);
                 end;
             }
@@ -755,5 +785,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         PurchLinSel_LP.SetValuesFromPurchaseOrderLine(PurchaseLine_PT);
         PurchLinSel_LP.LookupMode(true);
         PurchLinSel_LP.RunModal();
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

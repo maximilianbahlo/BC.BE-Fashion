@@ -1502,12 +1502,14 @@ page 5138689 "BET FN Model List"
         [InDataSet]
         RoutingVisible_G: Boolean;
         DimCaption_G: array[10] of Text[30];
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        // [licensing]
+        CheckLicence();
+
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model List");
     end;
@@ -1797,6 +1799,17 @@ page 5138689 "BET FN Model List"
             BOMNewVisible_G := false;
             BOMVisible_G := true;
         end;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 
     var

@@ -476,6 +476,9 @@ page 5079205 "BET FN Size Run List"
 
     trigger OnOpenPage()
     begin
+        // [licensing]
+        CheckLicence();
+
         Over20SizesVisible_G := true;//FN ROP 07.06.18
     end;
 
@@ -500,6 +503,17 @@ page 5079205 "BET FN Size Run List"
     begin
         // BEDAV USC 23.07.14
         CurrPage.SetSelectionFilter(SizeRunsTotal_PT);
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
 
