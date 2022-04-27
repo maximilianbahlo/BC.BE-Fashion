@@ -598,6 +598,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         StrMenuResult: Integer;
+        IsHandled: Boolean;
         LocationIsDirectShipment_L: Boolean;
         CreateDocumentsQst: Label 'Would you like to create the documents?';
         CreateDocumentsLbl: Label 'Create Documents';
@@ -729,15 +730,18 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             until TempTransferHeaderToRelease_LTT.Next() = 0;
 
         //Aufträge freigeben
-        TempSalesHeaderToRelease.Reset();
-        if TempSalesHeaderToRelease.FindSet(false, false) then
-            repeat
-                SalesHeader.Reset();
-                SalesHeader.Get(TempSalesHeaderToRelease."Document Type", TempSalesHeaderToRelease."No.");
-                Clear(ReleaseSalesDocument);
-                ReleaseSalesDocument.PerformManualRelease(SalesHeader);
-            until TempSalesHeaderToRelease.Next() = 0;
-
+        IsHandled := false;
+        OnBeforeReleaseSalesHeaders_CreateDocuments(TempSalesHeaderToRelease, IsHandled);
+        if not IsHandled then begin
+            TempSalesHeaderToRelease.Reset();
+            if TempSalesHeaderToRelease.FindSet(false, false) then
+                repeat
+                    SalesHeader.Reset();
+                    SalesHeader.Get(TempSalesHeaderToRelease."Document Type", TempSalesHeaderToRelease."No.");
+                    Clear(ReleaseSalesDocument);
+                    ReleaseSalesDocument.PerformManualRelease(SalesHeader);
+                until TempSalesHeaderToRelease.Next() = 0;
+        end;
         if ReplenishmentHeader_PT."Delete after Processing" then begin
             ReplenishmentLine_LT.Reset();
             ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
@@ -1132,6 +1136,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                                                                BETFNReplenishmentLine: Record "BET FN Replenishment Line";
                                                                                var SalesHeader: Record "Sales Header";
                                                                                var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReleaseSalesHeaders_CreateDocuments(var TempSalesHeaderToRelease: Record "Sales Header" temporary;
+                                                                var IsHandled: Boolean);
     begin
     end;
 }
