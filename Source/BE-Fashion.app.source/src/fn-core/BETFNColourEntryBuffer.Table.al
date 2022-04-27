@@ -179,12 +179,11 @@ table 5079329 "BET FN Colour Entry Buffer"
             DataClassification = CustomerContent;
             Caption = 'NOS';
         }
-        field(50; Picture; BLOB)
+        field(50; Picture; Media)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
-            SubType = Bitmap;
         }
         field(51; "RGB Value (Red)"; Integer)
         {

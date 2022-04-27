@@ -58,9 +58,10 @@ table 5079215 "BET FN Colour"
 
             trigger OnValidate()
             begin
-                ValidateColour("RGB Value");
-                if CurrFieldNo = FieldNo("RGB Value") then
+                if CurrFieldNo = FieldNo("RGB Value") then begin
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+                end;
+                ColorFunctions_GC.ImportColourImageToList("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec)
             end;
         }
         field(5138671; "RGB Value (Red)"; Integer)
@@ -72,7 +73,6 @@ table 5079215 "BET FN Colour"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
             end;
         }
         field(5138672; "RGB Value (Green)"; Integer)
@@ -84,7 +84,6 @@ table 5079215 "BET FN Colour"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
             end;
         }
         field(5138673; "RGB Value (Blue)"; Integer)
@@ -96,14 +95,12 @@ table 5079215 "BET FN Colour"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
             end;
         }
-        field(5138674; Picture; BLOB)
+        field(5138674; Picture; Media)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
         }
     }
 
@@ -123,8 +120,11 @@ table 5079215 "BET FN Colour"
 
     fieldgroups
     {
+        fieldgroup(Brick; Code, Description, Picture)
+        { }
+        fieldgroup(DropDown; Code, Description, Picture)
+        { }
     }
-
     trigger OnDelete()
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -148,19 +148,5 @@ table 5079215 "BET FN Colour"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
-    procedure ValidateColour(Color_P: Integer)
-    // var
-    //     OutStream_L: OutStream;
-    //     Width_L: Integer;
-    //     Height_L: Integer;
-    begin
-        // beterna KWE 12.10.21 disabled ...
-        // Clear(Picture);
-        // Picture.CreateOutStream(OutStream_L);
-        // Width_L := 40;
-        // Height_L := 25;
-        // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
-        // ... beterna KWE 12.10.21 disabled
-    end;
 }
 

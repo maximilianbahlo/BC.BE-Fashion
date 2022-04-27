@@ -49,7 +49,7 @@ page 5232672 "BET FN Quality Check Subpage"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Text.';
                 }
-                field("Colour Blob"; Rec."Colour Blob")
+                field("Colour Blob"; Rec."Colour Picture")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Blob.';
@@ -197,7 +197,7 @@ page 5232672 "BET FN Quality Check Subpage"
 
     trigger OnAfterGetRecord()
     begin
-        Rec.CalcFields("Colour Blob")
+        Rec.CalcFields("Colour Picture")
     end;
 }
 

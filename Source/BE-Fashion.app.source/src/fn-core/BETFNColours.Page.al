@@ -104,6 +104,27 @@ page 5079215 "BET FN Colours"
                 }
             }
         }
+        area(Processing)
+        {
+            group("Validate Colour Picture")
+            {
+                Caption = 'Validate Colour Pictures';
+                action("Run Validate Colour Pictures")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Run Validate Colour Pictures';
+                    Tooltip = 'Run Validate Colour Pictures';
+                    Image = UpdateDescription;
+
+                    trigger OnAction()
+                    var
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        BETFNColourFunctionsFN.ValidateColourPictureINColourList()
+                    end;
+                }
+            }
+        }
     }
 
     trigger OnOpenPage()

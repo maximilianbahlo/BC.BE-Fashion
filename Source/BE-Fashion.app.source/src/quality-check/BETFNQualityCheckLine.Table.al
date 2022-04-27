@@ -57,7 +57,7 @@ table 5407591 "BET FN Quality Check Line"
 
                     if ColoursAssigned_LT.Get("Item No.", Colour) then begin
                         ColoursAssigned_LT.CalcFields(Picture);
-                        "Colour Blob" := ColoursAssigned_LT.Picture;
+                        "Colour Picture" := ColoursAssigned_LT.Picture;
                     end;
                 end;
             end;
@@ -386,11 +386,10 @@ table 5407591 "BET FN Quality Check Line"
             DataClassification = CustomerContent;
             Caption = 'Blocked by User';
         }
-        field(120; "Colour Blob"; BLOB)
+        field(120; "Colour Picture"; Media)
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Blob';
-            SubType = Bitmap;
+            Caption = 'Colour Picture';
         }
         field(130; "No. of Check Lines"; Integer)
         {

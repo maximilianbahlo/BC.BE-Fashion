@@ -209,12 +209,11 @@ table 5079216 "BET FN Colours Assigned"
                 ReplenishmentMgt_LC.CheckStartEndDate("NOS Starting Date", "NOS Ending Date");
             end;
         }
-        field(50; Picture; BLOB)
+        field(50; Picture; Media)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
-            SubType = Bitmap;
         }
         field(51; "RGB Value (Red)"; Integer)
         {
@@ -266,8 +265,10 @@ table 5079216 "BET FN Colours Assigned"
             trigger OnValidate()
             begin
                 ValidateColour("RGB Value");
-                if CurrFieldNo = FieldNo("RGB Value") then
+                if CurrFieldNo = FieldNo("RGB Value") then begin
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+                end;
+                ColorFunctions_GC.ImportColourImagetoColourAssigned("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec);
             end;
         }
     }
@@ -282,7 +283,10 @@ table 5079216 "BET FN Colours Assigned"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Colour Code", "Colour Description", "Picture (Media)")
+        fieldgroup(DropDown; "Colour Code", "Picture", "Colour Description", "Picture (Media)")
+        {
+        }
+        fieldgroup(Brick; "Colour Code", "Colour Description", "Picture")
         {
         }
     }

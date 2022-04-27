@@ -194,6 +194,25 @@ page 5232578 "BET FN Model Assigned Colours"
                     end;
                 }
             }
+            group("Validate Colour Picture")
+            {
+                Caption = 'Validate Colour Pictures';
+                action("Run Validate Colour Pictures")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Run Validate Colour Pictures';
+                    Tooltip = 'Run Validate Colour Pictures';
+                    Promoted = true;
+                    Image = UpdateDescription;
+
+                    trigger OnAction()
+                    var
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                    begin
+                        BETFNColourFunctionsFN.ValidateColourPictureINColourAssigned();
+                    end;
+                }
+            }
         }
     }
 }
