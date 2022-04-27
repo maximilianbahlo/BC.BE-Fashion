@@ -68,6 +68,13 @@ page 5079215 "BET FN Colours"
         }
         area(factboxes)
         {
+            part(ColorPicker; "BET FN Color Picker")
+            {
+                Caption = 'Color Picker';
+                ApplicationArea = All;
+                Visible = true;
+                SubPageLink = Code = FIELD(Code);
+            }
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
