@@ -265,9 +265,9 @@ table 5079216 "BET FN Colours Assigned"
             trigger OnValidate()
             begin
                 ValidateColour("RGB Value");
-                if CurrFieldNo = FieldNo("RGB Value") then begin
+                if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
-                end;
+
                 ColorFunctions_GC.ImportColourImagetoColourAssigned("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec);
             end;
         }

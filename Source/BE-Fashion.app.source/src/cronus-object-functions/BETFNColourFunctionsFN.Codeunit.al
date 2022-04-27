@@ -34,93 +34,88 @@ codeunit 5407590 "BET FN Colour Functions FN"
     end;
 
     /// <summary>
-    /// CreateColourImage.
+    /// Saves a new image from the given RGB values to the specified stream.
     /// </summary>
-    /// <param name="Red_V">Integer.</param>
-    /// <param name="Green_V">Integer.</param>
-    /// <param name="Blue_V">Integer.</param>
-    /// <param name="OutStream">VAR OutStream.</param>
-
-    /// <returns>Return value of type OutStream.</returns>
-    procedure CreateColourImage(Red_V: Integer; Green_V: Integer; Blue_V: Integer; var OutStream: OutStream)
+    /// <param name="Red">The red component. Valid values are 0 through 255.</param>
+    /// <param name="Green">The green component. Valid values are 0 through 255.</param>
+    /// <param name="Blue">The blue component. Valid values are 0 through 255.</param>
+    /// <param name="OutStream">A Stream that will store the image data.</param>
+    procedure CreateColourImage(Red: Integer; Green: Integer; Blue: Integer; var OutStream: OutStream)
     var
         Image: Codeunit Image;
         Base64ColourBaseImage: Label 'iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAJwSURBVHhe7dIBDQAADMOg+ze9+2hAAzcIEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGaFKFJEZoUoUkRmhShSRGakO0BfxGEYV2/BkYAAAAASUVORK5CYII=', Locked = true;
     begin
-        //Creating image via Base64-String and use streams to import the picture to the field
+        // Creating image via Base64-String and use streams to import the picture to the field
         Image.FromBase64(Base64ColourBaseImage);
-        Image.Clear(255, Red_V, Green_V, Blue_V);
+        Image.Clear(255, Red, Green, Blue);
         Image.Save(OutStream);
     end;
 
     /// <summary>
-    /// ColourImageToList.
+    /// Saves a new image from the given RGB values to the "BET FN Colour" table.
     /// </summary>
-    /// <param name="Red_V">Integer.</param>
-    /// <param name="Green_V">Integer.</param>
+    /// <param name="Red">The red component. Valid values are 0 through 255.</param>
+    /// <param name="Green">The green component. Valid values are 0 through 255.</param>
+    /// <param name="Blue">The blue component. Valid values are 0 through 255.</param>
     /// <param name="BETFNColour">VAR Record "BET FN Colour".</param>
-    /// <param name="Blue_V">Integer.</param>
-    procedure ImportColourImageToList(Red_V: Integer; Green_V: Integer; Blue_V: Integer; var BETFNColour: Record "BET FN Colour")
+    procedure ImportColourImageToList(Red: Integer; Green: Integer; Blue: Integer; var BETFNColour: Record "BET FN Colour")
     var
-        Tempblob: Codeunit "Temp Blob";
+        TempBlob: Codeunit "Temp Blob";
         InStream: InStream;
         OutStream: OutStream;
     begin
-        Tempblob.CreateOutStream(OutStream);
-        CreateColourImage(Red_V, Green_V, Blue_V, OutStream);
-        Tempblob.CreateInStream(InStream);
+        TempBlob.CreateOutStream(OutStream);
+        CreateColourImage(Red, Green, Blue, OutStream);
+        TempBlob.CreateInStream(InStream);
         BETFNColour.Picture.ImportStream(InStream, 'Colour Image');
     end;
+
     /// <summary>
-    /// ImportColourImageToColourAssigned.
+    /// Saves a new image from the given RGB values to the "BET FN Colours Assigned" table.
     /// </summary>
-    /// <param name="Red_V">Integer.</param>
-    /// <param name="Green_V">Integer.</param>
-    /// <param name="Blue_V">Integer.</param>
-    /// <param name="BETFNColourAssigned">VAR Record "BET FN Colours Assigned".</param>
-    procedure ImportColourImageToColourAssigned(Red_V: Integer; Green_V: Integer; Blue_V: Integer; var BETFNColourAssigned: Record "BET FN Colours Assigned")
+    /// <param name="Red">The red component. Valid values are 0 through 255.</param>
+    /// <param name="Green">The green component. Valid values are 0 through 255.</param>
+    /// <param name="Blue">The blue component. Valid values are 0 through 255.</param>
+    /// <param name="BETFNColoursAssigned">VAR Record "BET FN Colours Assigned".</param>
+    procedure ImportColourImageToColourAssigned(Red: Integer; Green: Integer; Blue: Integer; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
     var
         Tempblob: Codeunit "Temp Blob";
         InStream: InStream;
         OutStream: OutStream;
     begin
         Tempblob.CreateOutStream(OutStream);
-        CreateColourImage(Red_V, Green_V, Blue_V, OutStream);
+        CreateColourImage(Red, Green, Blue, OutStream);
         Tempblob.CreateInStream(InStream);
-        BETFNColourAssigned.Picture.ImportStream(InStream, 'Colour Image');
+        BETFNColoursAssigned.Picture.ImportStream(InStream, 'Colour Image');
     end;
 
     /// <summary>
     /// ValidateColour.
     /// </summary>
-    procedure ValidateColourPictureINColourList()
+    procedure ValidateColourPictureInColourList()
     var
         BETFNColour: Record "BET FN Colour";
     begin
         BETFNColour.Reset();
-        if BETFNColour.FindSet() then begin
+        if BETFNColour.FindSet() then
             repeat
                 BETFNColour.Validate("RGB Value");
                 BETFNColour.Modify();
             until BETFNColour.Next() = 0;
-        end;
     end;
 
     /// <summary>
     /// ValidateColourPictureINColourAssigned.
     /// </summary>
-    procedure ValidateColourPictureINColourAssigned()
+    procedure ValidateColourPictureInColourAssigned()
     var
-        BETFNColourAssigned: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
-        BETFNColourAssigned.Reset();
-        if BETFNColourAssigned.FindSet() then begin
+        BETFNColoursAssigned.Reset();
+        if BETFNColoursAssigned.FindSet() then
             repeat
-                BETFNColourAssigned.Validate("RGB Value");
-                BETFNColourAssigned.Modify();
-            until BETFNColourAssigned.Next() = 0;
-        end;
+                BETFNColoursAssigned.Validate("RGB Value");
+                BETFNColoursAssigned.Modify();
+            until BETFNColoursAssigned.Next() = 0;
     end;
-
 }
-
