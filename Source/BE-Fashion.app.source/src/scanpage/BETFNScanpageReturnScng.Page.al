@@ -965,7 +965,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetColour(EAN_LT."Vendor Colour") then begin
+                    if not GetColour(EAN_LT."Colour Code") then begin
                         ClearValues(2);
                         exit;
                     end;
