@@ -1347,7 +1347,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                 begin
                     Clear(BETFNMDEPickWhseActivity);
                     BETFNMDEPickWhseActivity.SetParameters(LocationCode, UserId, WhseActivityNo, true);
-                    BETFNMDEPickWhseActivity.Editable(false);
                     BETFNMDEPickWhseActivity.RunModal();
                 end;
 
