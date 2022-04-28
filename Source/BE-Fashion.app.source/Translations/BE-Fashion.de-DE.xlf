@@ -8127,18 +8127,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Statistic Colour Code - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2444194716 - Field 2918618864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Webshop Colour</source>
-          <target state="translated">Webshop-farbe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Webshop Colour - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2444194716 - Field 70879526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Webshop Colour Description</source>
-          <target state="translated">Webshop-Farbbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Webshop Colour Description - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 891665973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Combine Documents Planning</source>
           <target state="translated">Sammelbeleg Planung</target>
@@ -17667,18 +17655,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Reset Email Send time - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2052798168 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source No.</source>
-          <target state="translated">Herkunftsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Source No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2052798168 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source Subtype</source>
-          <target state="translated">Herkunftsunterart</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Source Subtype - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2052798168 - Field 970445055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source SystemId</source>
           <target state="translated">Herkunfts-SystemId</target>
@@ -19521,12 +19497,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Output Sequence - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1573206538 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Picture</source>
-          <target state="translated">Bild</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Preview Picture - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 65077076 - Field 865398282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Read Only</source>
           <target state="translated">Schreibgeschützt</target>
@@ -19550,30 +19520,6 @@
           <target state="translated">Bitte zuerst einen Farbcode wählen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Show in Colours Assigned - Method OnValidate - NamedType ChooseColourCodeErr</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 3077994 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source No.</source>
-          <target state="translated">Herkunftsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Source Field 1 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 2384955439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source No. 2</source>
-          <target state="translated">Herkunftsfeld 2</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Source Field 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 3022652056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source No. 3</source>
-          <target state="translated">Herkunftsfeld 3</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Source Field 3 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 65077076 - Field 1916167845 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Source No. 4</source>
-          <target state="translated">Herkunftsfeld 4</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Source Field 4 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 970445055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source SystemId</source>
@@ -19976,18 +19922,6 @@
           <target state="translated">Konto %1 ist kein direktes Konto. </target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Sanction Account - Method OnValidate - NamedType GLAccountIsNotDirectAccountErr</note>
-        </trans-unit>
-        <trans-unit id="Table 3778302012 - Field 3336602105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Formular WebshopChange</source>
-          <target state="translated">Löschen Webshopänderungsprotokoll</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Delete Formular WebshopChange - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3778302012 - Field 2951406508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Formular WebshopJournal</source>
-          <target state="translated">Löschen Webshopvorgangsjournal</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Delete Formular WebshopJournal - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 4172467857 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Picking Proposals</source>
@@ -79095,12 +79029,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Season - Field End Date - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 833446146 - Field 3098690440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reduction %</source>
-          <target state="translated">Redu- zierung %</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Season - Field Reduction % - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 833446146 - Field 2822638371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season To Compare</source>
           <target state="translated">Vergleichssaison</target>
@@ -91392,7 +91320,6 @@
         <trans-unit id="Codeunit 407899054 - Method 1315485397 - NamedType 2012558403" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 Variant %2 Size %3 %4 Colour %5 Lot No. %6 Serial No. %7 Location %8 Remaining Quantity %9 is not on inventory.</source>
           <target state="needs-adaptation">Artikel %1 Variante %2 Größengang %3 Größe %4 Farbe %5 Charge %6 Seriennr. %7  ist nicht auf Lager.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4 %5 %6 %7 %8 %9</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Ledger Entry Funcs - Method CheckIfItemVariantHasInventory - NamedType IsNotOnInventoryErr</note>
         </trans-unit>
@@ -95547,18 +95474,6 @@
           <target state="translated">Möchten Sie die Umlagerung von %1 an %2 buchen?</target>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Posting Print FN - Method ConfirmPost - NamedType PostTransferQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3012808946 - Method 3771909257 - NamedType 2807862791" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 is less than %2 in the %3.</source>
-          <target state="translated">%1 ist geringer als %2 in der Tabelle %3.</target>
-          <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Price Calc Funcs - Method CheckIfDiscountIsValidForShipmentDate - NamedType IsLessThanErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3012808946 - Method 536789697 - NamedType 2807862791" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 is less than %2 in the %3.</source>
-          <target state="translated">%1 ist geringer als %2 in der Tabelle %3.</target>
-          <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Price Calc Funcs - Method CheckIfPriceIsValidForShipmentDate - NamedType IsLessThanErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2438674432 - Method 3386033371 - NamedType 446605496" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Doc.No. %1.</source>
@@ -106624,30 +106539,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300111 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 2460110746 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richtet Einkaufsrabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300115 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 2460110746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Discounts</source>
-          <target state="translated">Einkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300115 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 547020895 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Einkaufspreise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300116 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 547020895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Prices</source>
-          <target state="translated">Einkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Action1117300116 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3289859373 - Action 2718363635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pla&amp;nned Delivery Dates</source>
           <target state="translated">Geplante Liefer&amp;termine</target>
@@ -106876,18 +106767,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up sales discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Verkaufsrabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Discounts</source>
-          <target state="translated">Verkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Line Discounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3289859373 - Action 3381351663 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Documents</source>
           <target state="translated">Gebuchte Belege</target>
@@ -106953,18 +106832,6 @@
           <target state="translated">&amp;Vorauszahlungsprozentsätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Prepa&amp;yment Percentages - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Verkaufspreise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3289859373 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Prices</source>
-          <target state="translated">Verkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 3730920496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
@@ -107938,30 +107805,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300014 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 410283967 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richtet Einkaufsrabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300017 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 410283967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Discounts</source>
-          <target state="translated">Einkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300017 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 1385798630 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Zeigt Einkaufspreise für den Artikel an oder richtet diese ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300018 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 1385798630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Prices</source>
-          <target state="translated">Einkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Action1117300018 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1823209591 - Action 2718363635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pla&amp;nned Delivery Dates</source>
           <target state="translated">Geplante Liefer&amp;termine</target>
@@ -108190,18 +108033,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up sales discounts for the selected item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Verkaufrabatte für den ausgewählten Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Discounts</source>
-          <target state="translated">Verkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Line Discounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1823209591 - Action 3381351663 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Documents</source>
           <target state="translated">Gebuchte Belege</target>
@@ -108267,18 +108098,6 @@
           <target state="translated">&amp;Vorauszahlungsprozentsätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Prepa&amp;yment Percentages - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up sales prices for the selected item. An item price is automatically used on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Verkaufspreise für den ausgewählten Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen verwendet, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1823209591 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Prices</source>
-          <target state="translated">Verkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 3730920496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
@@ -138622,18 +138441,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action ResetIgnoreLine - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2422421270 - Action 2243515271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up sales prices for the selected item. An item price is automatically used on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Verkaufspreise für den ausgewählten Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen verwendet, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action Sales Price - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2422421270 - Action 2243515271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales Price</source>
-          <target state="translated">Verkaufspreis</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action Sales Price - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2422421270 - Action 3730920496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set up sales prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
           <target state="translated">Richten Sie Verkaufspreise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
@@ -156442,18 +156249,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Invoices - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2095332238 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richtet Einkaufsrabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2095332238 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Discounts</source>
-          <target state="translated">Einkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Line Discounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2095332238 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Orders</source>
           <target state="translated">Einkaufsbestellungen</target>
@@ -156465,18 +156260,6 @@
           <target state="translated">Einkaufsbestellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Orders - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2095332238 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Einkaufspreise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2095332238 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Prices</source>
-          <target state="translated">Einkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 3230232676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
@@ -157342,18 +157125,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Invoices - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3089639528 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Zeigt Einkaufsrabatte für den Artikel an oder richtet diese ein. Ein Artikelrabatt wird automatisch bei Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3089639528 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Discounts</source>
-          <target state="translated">Einkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Line Discounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3435539207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Orders</source>
           <target state="translated">Einkaufsbestellungen</target>
@@ -157365,18 +157136,6 @@
           <target state="translated">Einkaufsbestellungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Orders - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3089639528 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richten Sie Einkaufspreise für den Artikel ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3089639528 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Prices</source>
-          <target state="translated">Einkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 3230232676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
@@ -175360,30 +175119,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300089 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1634934070 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300090 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1634934070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300090 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 997237453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300091 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 997237453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Action1117300091 - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2718363635 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planned Delivery Dates</source>
           <target state="translated">Geplante Liefertermine</target>
@@ -175612,18 +175347,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Whs. Shipments - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Line Discounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2782619524 - Action 3381351663 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Documents</source>
           <target state="translated">Gebuchte Belege</target>
@@ -175689,18 +175412,6 @@
           <target state="translated">&amp;Vorauszahlungsprozentsätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Prepa&amp;yment Percentages - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 2782619524 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Card - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Action 2585012663 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Bonus</source>
@@ -176025,30 +175736,6 @@
           <target state="translated">&amp;Einkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action &amp;Purchases - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 3554219096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or set up purchase prices for the item. An item price is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Zeigt Einkaufspreise für den Artikel an oder richtet diese ein. Ein Artikelpreis wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300087 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 3554219096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Prices</source>
-          <target state="translated">Einkaufspreise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300087 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 3254340525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up purchase discounts for the item. An item discount is automatically granted on invoice lines when the specified criteria are met, such as vendor, quantity, or ending date.</source>
-          <target state="translated">Richtet Einkaufsrabatte für den Artikel ein. Ein Artikelrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Kreditor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300088 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 3254340525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Discounts</source>
-          <target state="translated">Einkaufsrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Action1117300088 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 997237453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Documents</source>
@@ -177087,30 +176774,6 @@
           <target state="translated">Reklamationen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Return Orders - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 2185526028 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 2185526028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Line Discounts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 1167061642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1903335170 - Action 1167061642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model List - Action Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1903335170 - Action 2585012663 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Bonus</source>
@@ -222958,18 +222621,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action PriceLists - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 617262734 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Verschiedene Rabatte für Produkte, die Sie an den Debitor verkaufen, anzeigen oder einrichten. Ein Produktzeilenrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action PriceListsDiscounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 617262734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Price Lists (Discounts)</source>
-          <target state="translated">Preislisten (Rabatte)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action PriceListsDiscounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3115175750 - Action 3755256842 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>S&amp;egments</source>
           <target state="translated">Se&amp;gmente</target>
@@ -222981,30 +222632,6 @@
           <target state="translated">Se&amp;gmente</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action S&amp;egments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 1887374556 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.</source>
-          <target state="translated">Legt fest, wie Verkaufspreisvereinbarungen eingerichtet werden. Diese Verkaufspreise können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Sales &amp;Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 1887374556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Prices</source>
-          <target state="translated">&amp;VK-Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Sales &amp;Prices - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 2556632954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.</source>
-          <target state="translated">Zeigen Sie die verfügbaren VK-Zeilenrabatte an. Diese Rabattvereinbarungen können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Sales L&amp;ine Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3115175750 - Action 2556632954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Line Discounts</source>
-          <target state="translated">VK-&amp;Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action - Action Sales L&amp;ine Discounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3115175750 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
@@ -223246,18 +222873,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action PriceLists - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 617262734 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
-          <target state="translated">Verschiedene Rabatte für Produkte, die Sie an den Debitor verkaufen, anzeigen oder einrichten. Ein Produktzeilenrabatt wird automatisch in Rechnungszeilen gewährt, wenn die angegebenen Kriterien erfüllt sind, wie Debitor, Menge oder Enddatum.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action PriceListsDiscounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 617262734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Price Lists (Discounts)</source>
-          <target state="translated">Preislisten (Rabatte)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action PriceListsDiscounts - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3192767364 - Action 3755256842 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>S&amp;egments</source>
           <target state="translated">Se&amp;gmente</target>
@@ -223269,30 +222884,6 @@
           <target state="translated">Se&amp;gmente</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action S&amp;egments - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 3358533850 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View the sales line discounts that are available. These discount agreements can be for individual customers, for a group of customers, for all customers or for a campaign.</source>
-          <target state="translated">Zeigen Sie die verfügbaren VK-Zeilenrabatte an. Diese Rabattvereinbarungen können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action Sales &amp;Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 3358533850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Line Discounts</source>
-          <target state="translated">VK-&amp;Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action Sales &amp;Line Discounts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 1887374556 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.</source>
-          <target state="translated">Legt fest, wie Verkaufspreisvereinbarungen eingerichtet werden. Diese Verkaufspreise können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action Sales &amp;Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3192767364 - Action 1887374556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Prices</source>
-          <target state="translated">&amp;VK-Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Retail Action List - Action Sales &amp;Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3192767364 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
@@ -234489,12 +234080,6 @@
           <target state="translated">Gibt 'Enddatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Control End Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 833446146 - Control 3098690440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Reduction %.</source>
-          <target state="translated">Gibt 'Redu- zierung %' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Control Reduction % - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 833446146 - Control 2822638371 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Season To Compare.</source>
@@ -260200,30 +259785,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Warehouse Shipments - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 1044770381 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 1044770381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Line Discounts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 3448960295 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 3448960295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Prices - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Action 3674094626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Sales Bonus</source>
           <target state="translated">Verkaufsprämien</target>
@@ -260313,30 +259874,6 @@
           <target state="translated">&amp;Vorauszahlungsprozentsätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Prepa&amp;yment Percentages - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 2237492412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Line Discounts - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 2237492412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Line Discounts</source>
-          <target state="translated">Zeilenrabatte</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Line Discounts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 2072367386 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Prices - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3899317133 - Action 2072367386 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
-          <source>Prices</source>
-          <target state="translated">Preise</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Card Ext - Action BET FN Purchase Prices - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3899317133 - Control 3215154298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Specifies the No. 2.</source>
@@ -267286,30 +266823,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Price List Ext - Control BET FN Source Type - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3508303561 - Control 472888770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
-          <source>Specifies the Colour Code.</source>
-          <target state="translated">Gibt 'Farbcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Prices Ext - Control BET FN Colour Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3508303561 - Control 2417366583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
-          <source>Specifies the Colour Description.</source>
-          <target state="translated">Gibt 'Farbbeschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Prices Ext - Control BET FN Colour Description - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3508303561 - Control 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
-          <source>Specifies the Size.</source>
-          <target state="translated">Gibt 'Größe' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Prices Ext - Control BET FN Size - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3508303561 - Control 1811535545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
-          <source>Specifies the Size Run.</source>
-          <target state="translated">Gibt 'Größengang' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Prices Ext - Control BET FN Size Run - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 889217481 - Action 569850922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 997943925">
           <source>Open the purchase line matrix.</source>
           <target state="translated">Öffnen Sie die Einkaufszeilenmatrix.</target>
@@ -269698,36 +269211,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Price List Ext - Control BET FN Source Type - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 667559696 - Control 472888770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 352260082">
-          <source>Specifies the Colour Code.</source>
-          <target state="translated">Gibt 'Farbcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Prices Ext - Control BET FN Colour Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 667559696 - Control 2417366583 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 352260082">
-          <source>Specifies the Colour Description.</source>
-          <target state="translated">Gibt 'Farbbeschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Prices Ext - Control BET FN Colour Description - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 667559696 - Control 28570594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 352260082">
-          <source>Specifies the Size.</source>
-          <target state="translated">Gibt 'Größe' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Prices Ext - Control BET FN Size - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 667559696 - Control 1811535545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 352260082">
-          <source>Specifies the Size Run.</source>
-          <target state="translated">Gibt 'Größengang' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Prices Ext - Control BET FN Size Run - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 667559696 - Control 1419464712 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 352260082">
-          <source>Specifies the Suggested Retail Price.</source>
-          <target state="translated">Gibt 'Empfohlener VK Preis' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Prices Ext - Control BET FN Suggested Retail Price - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1923032844 - Action 2046594603 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 280137910">
           <source>EDI</source>
           <target state="translated">EDI</target>
@@ -270751,14 +270234,12 @@
         <trans-unit id="PageExtension 966928889 - Control 1586904169 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Enter an Item No. or an Item No. 2 to open the input matrix.</source>
           <target state="needs-adaptation">Gibt 'Artikelnr.' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Control BET FN FastEntry - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 966928889 - Control 1586904169 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Input Matrix (Item No./No. 2)</source>
           <target state="needs-adaptation">Artikelnr. (Alt. Nr.2) Schnelleingabe</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Control BET FN FastEntry - Property Caption</note>
         </trans-unit>
@@ -275634,12 +275115,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Workflow - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2254860393 - Field 97551558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>Webshop Item</source>
-          <target state="translated">Webshop-Artikel</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN WS Item - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 591023038 - Field 1356933295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2545485356">
           <source>Document No.</source>
           <target state="translated">Belegnr.</target>
@@ -276168,12 +275643,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN Warehouse Src Subl No - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 392960444 - Field 4205872038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
-          <source>Webshop Item</source>
-          <target state="translated">Webshop-Artikel</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN WS item - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 3180672452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
           <source>Zone Code</source>
           <target state="translated">Zonencode</target>
@@ -276605,12 +276074,6 @@
           <target state="translated">Erfolgsmeldung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Job Queue Log Entry Ext - Field BET FN Success Notification - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 374975796 - Field 3489024781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4093990710">
-          <source>Webshop Description Language</source>
-          <target state="translated">Webshop-Beschreibungssprache</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Language Ext - Field BET FN WS Description Language - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 3815828624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>2 Step Multipicking allowed</source>
@@ -282900,30 +282363,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Vendor Order No - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 552888096 - Field 472888770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3105979010">
-          <source>Colour Code</source>
-          <target state="translated">Farbcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Price Ext - Field BET FN Colour Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 552888096 - Field 2417366583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3105979010">
-          <source>Colour Description</source>
-          <target state="translated">Farbbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Price Ext - Field BET FN Colour Description - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 552888096 - Field 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3105979010">
-          <source>Size Code</source>
-          <target state="translated">Größe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Price Ext - Field BET FN Size - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 552888096 - Field 1811535545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3105979010">
-          <source>Size Run Code</source>
-          <target state="translated">Größengangcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Price Ext - Field BET FN Size Run - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 780711782 - Field 1242422542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1052755578">
           <source>Agency Address</source>
           <target state="translated">Agenturadresse</target>
@@ -284448,12 +283887,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Whole Reduce Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 384718590 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN WS Channel Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Agent No.</source>
           <target state="translated">Vertreternr.</target>
@@ -284874,23 +284307,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Retail Consignment Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 889712798 - Field 2231151162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
-          <source>Returned Sales Order Line No.</source>
-          <target state="translated">Retournierte Auftragszeilennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Retd Sales Ord Ln No - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 1640354552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Return Reason Description</source>
           <target state="translated">Reklamationsgrund Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Return Reason Desc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 889712798 - Field 2678947537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
-          <source>Returned Sales Order No.</source>
-          <target state="translated">Retournierte Auftragsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Returned Sales Order No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 833446146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Season Code</source>
@@ -285936,12 +285357,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Whole Reduce Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 541504273 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN WS Channel Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 496313625 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Agent No.</source>
           <target state="translated">Vertreternr.</target>
@@ -286386,23 +285801,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Retail Consignment Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 496313625 - Field 2231151162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
-          <source>Returned Sales Order Line No.</source>
-          <target state="translated">Retournierte Auftragszeilennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Retd Sales Ord Ln No - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 496313625 - Field 1640354552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Return Reason Description</source>
           <target state="translated">Reklamationsgrund Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Return Reason Desc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 496313625 - Field 2678947537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
-          <source>Returned Sales Order No.</source>
-          <target state="translated">Retournierte Auftragsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Returned Sales Order No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 496313625 - Field 833446146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Season Code</source>
@@ -286956,12 +286359,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Whole Discount Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1187800807 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN WS Channel Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Agent No.</source>
           <target state="translated">Vertreternr.</target>
@@ -287424,12 +286821,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Whole Discount Pctg - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 111366647 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN WS Channel Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1228409415 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
           <source>Agent No.</source>
           <target state="translated">Vertreternr.</target>
@@ -287759,12 +287150,6 @@
           <target state="translated">Gesamtrabatt %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Whole Reduce Pctg - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1228409415 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN WS Channel Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Agent No.</source>
@@ -288762,23 +288147,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Retail Consignment Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 744369554 - Field 2231151162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
-          <source>Returned Sales Order Line No.</source>
-          <target state="translated">Retournierte Auftragszeilennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Retd Sales Ord Ln No - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 1640354552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Return Reason Description</source>
           <target state="translated">Reklamationsgrund Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Return Reason Desc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 744369554 - Field 2678947537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
-          <source>Returned Sales Order No.</source>
-          <target state="translated">Retournierte Auftragsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Returned Sales Order No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 833446146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Season Code</source>
@@ -289362,23 +288735,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Retail Consignment Type - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1565348768 - Field 2231151162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>Returned Sales Order Line No.</source>
-          <target state="translated">Retournierte Auftragszeilennr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Retd Sales Ord Ln No - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1640354552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Return Reason Description</source>
           <target state="translated">Reklamationsgrund Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Return Reason Desc - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1565348768 - Field 2678947537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>Returned Sales Order No.</source>
-          <target state="translated">Retournierte Auftragsnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Returned Sales Order No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 833446146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Season Code</source>
@@ -289463,42 +288824,6 @@
           <target state="translated">Empfohlener VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Suggested Retail Price - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 472888770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Colour Code</source>
-          <target state="translated">Farbcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Colour Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 2417366583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Colour Description</source>
-          <target state="translated">Farbbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Colour Description - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 2842709427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Origin Price incl. VAT</source>
-          <target state="translated">Ursprungspreis inkl. MwSt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Origin Price Incl VAT - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 28570594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Size Code</source>
-          <target state="translated">Größe</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Size - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 1811535545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Size Run Code</source>
-          <target state="translated">Größengangcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Size Run - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 222752209 - Field 1419464712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2243515271">
-          <source>Suggested Retail Price</source>
-          <target state="translated">Empfohlener VK-Preis</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Price Ext - Field BET FN Suggested Retail Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1045529256 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
           <source>Agent No.</source>
@@ -289847,12 +289172,6 @@
           <target state="translated">Gesamtrabatt %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Whole Reduce Pctg - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1045529256 - Field 1640570843 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
-          <source>Webshop Channel Code</source>
-          <target state="translated">Webshop-Kanalcode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN WS Channel Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Agent No.</source>
@@ -292314,12 +291633,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Jnl Ln Ext - Field BET FN Vendor Item No - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1627815063 - Field 4205872038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1143503822">
-          <source>Webshop Item</source>
-          <target state="translated">Webshop-Artikel</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Jnl Ln Ext - Field BET FN WS item - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 642393120 - Field 2149556593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1003430490">
           <source>Allow Overshipping</source>
           <target state="translated">Überlieferung erlaubt</target>
@@ -293864,7 +293177,7 @@
         </trans-unit>
         <trans-unit id="Enum 558006188 - EnumValue 3316352928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Existing Price List</source>
-          <target state="translated">Existierende Preislieste</target>
+          <target state="translated">Bestehende Preisliste</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Item Creation Pr Lt Typ - EnumValue Existing Price List - Property Caption</note>
         </trans-unit>
