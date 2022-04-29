@@ -246,6 +246,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         LocationFilter_L: Code[1024];
         NextLineNo_L: Integer;
         GetItemColoursAndLocationsLbl: Label 'Get item colours and locations';
+        IsHandled: Boolean;
     begin
         // Fashion USC 08.01.2014 - LocationFilter_L auf 1024 erhöht
         LocationFilter_L := '';
@@ -262,10 +263,14 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentLocations_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
         ReplenishmentLocations_LT.SetFilter("Location Code", LocationFilter_L);
 
-        ColoursAssigned_PT.SetRange(NOS, true);
-        ColoursAssigned_PT.SetFilter("Restocking by", '<>%1', ColoursAssigned_PT."Restocking by"::" ");
-        ColoursAssigned_PT.SetFilter("NOS Starting Date", '..%1|%2', WorkDate(), 0D);
-        ColoursAssigned_PT.SetFilter("NOS Ending Date", '%1..|%2', WorkDate(), 0D);
+        IsHandled := false;
+        OnBeforeAssignColors_CalcReplenishmentBuffer(ReplenishmentHeader_PT, ReplenishmentLineBuffer_PT, ColoursAssigned_PT, IsHandled);
+        if not IsHandled then begin
+            ColoursAssigned_PT.SetRange(NOS, true);
+            ColoursAssigned_PT.SetFilter("Restocking by", '<>%1', ColoursAssigned_PT."Restocking by"::" ");
+            ColoursAssigned_PT.SetFilter("NOS Starting Date", '..%1|%2', WorkDate(), 0D);
+            ColoursAssigned_PT.SetFilter("NOS Ending Date", '%1..|%2', WorkDate(), 0D);
+        end;
         if ColoursAssigned_PT.Find('-') then begin
             DialogMgt_LC.OpenDialog(ColoursAssigned_PT.Count(), GetItemColoursAndLocationsLbl);
             repeat
@@ -1141,6 +1146,14 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleaseSalesHeaders_CreateDocuments(var TempSalesHeaderToRelease: Record "Sales Header" temporary;
+                                                                var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAssignColors_CalcReplenishmentBuffer(ReplenishmentHeader_PT: Record "BET FN Replenishment Header";
+                                                                var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line";
+                                                                var ColoursAssigned_PT: Record "BET FN Colours Assigned";
                                                                 var IsHandled: Boolean);
     begin
     end;
