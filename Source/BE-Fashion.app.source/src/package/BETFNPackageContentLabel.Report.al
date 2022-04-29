@@ -103,7 +103,7 @@ report 5079415 "BET FN Package Content Label"
                 column(kgCaption; kgCaptionLbl)
                 {
                 }
-                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
+                column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64)
                 {
                 }
                 column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.")
@@ -198,6 +198,8 @@ report 5079415 "BET FN Package Content Label"
                 FormatAddr_LC: Codeunit "BET FN Format Address Funcs";
                 Language_LC: Codeunit Language;
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
@@ -218,22 +220,28 @@ report 5079415 "BET FN Package Content Label"
                 TempPackageLine_GTT.DeleteAll();
                 FillTempPackageLines(TempPackageLine_GTT, "No.");
 
-                // beterna OW 01.07.20 ...
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
-                                                                         "No.",
-                                                                         false,
-                                                                         1200, //Width
-                                                                         300 //Height
-                                                                        );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
-                // ... beterna OW 01.07.20
+                // // beterna OW 01.07.20 ...
+                // TempBarcodeTenantMedia_GTT.Reset();
+                // TempBarcodeTenantMedia_GTT.DeleteAll();
+                // Clear(BarcodeScanMgt_LC);
+                // BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
+                //                                                          "No.",
+                //                                                          false,
+                //                                                          1200, //Width
+                //                                                          300 //Height
+                //                                                         );
+                // if BarcodeTempBlob_GC.HasValue() then begin
+                //     BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                //     TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                //     CopyStream(OutStream_L, InStream_L);
+                // end;
+                // // ... beterna OW 01.07.20
+
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
             end;
         }
     }
@@ -268,9 +276,7 @@ report 5079415 "BET FN Package Content Label"
         Item_GT: Record Item;
         TempPackageLine_GTT: Record "BET FN Package Line" temporary;
         SalesSetup_GT: Record "Sales & Receivables Setup";
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         WhsShipHeader_GT: Record "Warehouse Shipment Header";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         TotalQty_G: Decimal;
         BoxCaptionLbl: Label 'Box';
         ColourCaptionLbl: Label 'Colour';
@@ -289,6 +295,8 @@ report 5079415 "BET FN Package Content Label"
         DocNoBarcode_G: Text[30];
         CompanyAddr_G: array[8] of Text[50];
         ShipToAddr: array[8] of Text[50];
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
 
     procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[10])
     var

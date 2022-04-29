@@ -11,6 +11,180 @@
       <rd:DataSourceID>42f15e4b-c879-4da0-b600-8eec1c64e777</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Head_CompanyToUse">
+          <DataField>Head_CompanyToUse</DataField>
+        </Field>
+        <Field Name="Head_WorkDate">
+          <DataField>Head_WorkDate</DataField>
+        </Field>
+        <Field Name="Head_PrintTime">
+          <DataField>Head_PrintTime</DataField>
+        </Field>
+        <Field Name="Head_UserID">
+          <DataField>Head_UserID</DataField>
+        </Field>
+        <Field Name="Head_CopyText">
+          <DataField>Head_CopyText</DataField>
+        </Field>
+        <Field Name="Head_BarcodeRestackNo">
+          <DataField>Head_BarcodeRestackNo</DataField>
+        </Field>
+        <Field Name="Head_DocumentNo">
+          <DataField>Head_DocumentNo</DataField>
+        </Field>
+        <Field Name="Head_CopyNo">
+          <DataField>Head_CopyNo</DataField>
+        </Field>
+        <Field Name="Head_FromLocationCode">
+          <DataField>Head_FromLocationCode</DataField>
+        </Field>
+        <Field Name="Head_ToLocationCode">
+          <DataField>Head_ToLocationCode</DataField>
+        </Field>
+        <Field Name="Head_FromLocationName">
+          <DataField>Head_FromLocationName</DataField>
+        </Field>
+        <Field Name="Head_ToLocationName">
+          <DataField>Head_ToLocationName</DataField>
+        </Field>
+        <Field Name="Head_DocDescription">
+          <DataField>Head_DocDescription</DataField>
+        </Field>
+        <Field Name="Head_SKUCalcAtDate">
+          <DataField>Head_SKUCalcAtDate</DataField>
+        </Field>
+        <Field Name="Head_SubDocumentNo">
+          <DataField>Head_SubDocumentNo</DataField>
+        </Field>
+        <Field Name="Head_PrintQty">
+          <DataField>Head_PrintQty</DataField>
+        </Field>
+        <Field Name="Report_Caption">
+          <DataField>Report_Caption</DataField>
+        </Field>
+        <Field Name="ItemCat_Caption">
+          <DataField>ItemCat_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_Caption">
+          <DataField>ItemNo_Caption</DataField>
+        </Field>
+        <Field Name="Colour_Caption">
+          <DataField>Colour_Caption</DataField>
+        </Field>
+        <Field Name="Descr_Caption">
+          <DataField>Descr_Caption</DataField>
+        </Field>
+        <Field Name="CalcQty_Caption">
+          <DataField>CalcQty_Caption</DataField>
+        </Field>
+        <Field Name="Comment_Caption">
+          <DataField>Comment_Caption</DataField>
+        </Field>
+        <Field Name="FinishedBy_Caption">
+          <DataField>FinishedBy_Caption</DataField>
+        </Field>
+        <Field Name="FinishedDate_Caption">
+          <DataField>FinishedDate_Caption</DataField>
+        </Field>
+        <Field Name="FinishedTime_Caption">
+          <DataField>FinishedTime_Caption</DataField>
+        </Field>
+        <Field Name="DocNo_Caption">
+          <DataField>DocNo_Caption</DataField>
+        </Field>
+        <Field Name="StartDate_Caption">
+          <DataField>StartDate_Caption</DataField>
+        </Field>
+        <Field Name="EndDate_Caption">
+          <DataField>EndDate_Caption</DataField>
+        </Field>
+        <Field Name="FromLoc_Caption">
+          <DataField>FromLoc_Caption</DataField>
+        </Field>
+        <Field Name="ToLoc_Caption">
+          <DataField>ToLoc_Caption</DataField>
+        </Field>
+        <Field Name="Company_Caption">
+          <DataField>Company_Caption</DataField>
+        </Field>
+        <Field Name="PrintDate_Caption">
+          <DataField>PrintDate_Caption</DataField>
+        </Field>
+        <Field Name="PrintTime_Caption">
+          <DataField>PrintTime_Caption</DataField>
+        </Field>
+        <Field Name="PrintUser_Caption">
+          <DataField>PrintUser_Caption</DataField>
+        </Field>
+        <Field Name="Size_Caption">
+          <DataField>Size_Caption</DataField>
+        </Field>
+        <Field Name="Page_Caption">
+          <DataField>Page_Caption</DataField>
+        </Field>
+        <Field Name="TotalQty_Caption">
+          <DataField>TotalQty_Caption</DataField>
+        </Field>
+        <Field Name="Of_Caption">
+          <DataField>Of_Caption</DataField>
+        </Field>
+        <Field Name="BarcodeBlob">
+          <DataField>BarcodeBlob</DataField>
+        </Field>
+        <Field Name="Com_IsComment">
+          <DataField>Com_IsComment</DataField>
+        </Field>
+        <Field Name="Com_Comment">
+          <DataField>Com_Comment</DataField>
+        </Field>
+        <Field Name="Line_IsLine">
+          <DataField>Line_IsLine</DataField>
+        </Field>
+        <Field Name="Line_ItemCatCode">
+          <DataField>Line_ItemCatCode</DataField>
+        </Field>
+        <Field Name="Line_ItemNo2">
+          <DataField>Line_ItemNo2</DataField>
+        </Field>
+        <Field Name="Line_Colour">
+          <DataField>Line_Colour</DataField>
+        </Field>
+        <Field Name="Line_ColourText">
+          <DataField>Line_ColourText</DataField>
+        </Field>
+        <Field Name="Line_Description">
+          <DataField>Line_Description</DataField>
+        </Field>
+        <Field Name="Line_Quantity">
+          <DataField>Line_Quantity</DataField>
+        </Field>
+        <Field Name="Line_QuantityFormat">
+          <DataField>Line_QuantityFormat</DataField>
+        </Field>
+        <Field Name="Line_PrintQuantity">
+          <DataField>Line_PrintQuantity</DataField>
+        </Field>
+        <Field Name="Line_SplitQtyforNoOfLocation">
+          <DataField>Line_SplitQtyforNoOfLocation</DataField>
+        </Field>
+        <Field Name="Line_Comment">
+          <DataField>Line_Comment</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -67,7 +241,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_CompanyToUse.Value</Value>
+                                                        <Value>=Fields!Head_CompanyToUse.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -96,7 +270,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Company_Caption.Value</Value>
+                                                        <Value>=Fields!Company_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -125,7 +299,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!PrintDate_Caption.Value</Value>
+                                                        <Value>=Fields!PrintDate_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -155,7 +329,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_WorkDate.Value</Value>
+                                                        <Value>=Fields!Head_WorkDate.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -187,7 +361,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!PrintTime_Caption.Value</Value>
+                                                        <Value>=Fields!PrintTime_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -217,7 +391,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_PrintTime.Value</Value>
+                                                        <Value>=Fields!Head_PrintTime.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -249,7 +423,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!PrintUser_Caption.Value</Value>
+                                                        <Value>=Fields!PrintUser_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -279,7 +453,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_UserID.Value</Value>
+                                                        <Value>=Fields!Head_UserID.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -309,7 +483,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!FromLoc_Caption.Value</Value>
+                                                        <Value>=Fields!FromLoc_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -338,7 +512,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_FromLocationCode.Value+" "+Fields!Head_FromLocationName.Value</Value>
+                                                        <Value>=Fields!Head_FromLocationCode.Value+" "+Fields!Head_FromLocationName.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -368,7 +542,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ToLoc_Caption.Value</Value>
+                                                        <Value>=Fields!ToLoc_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -397,7 +571,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_ToLocationCode.Value+" "+Fields!Head_ToLocationName.Value</Value>
+                                                        <Value>=Fields!Head_ToLocationCode.Value+" "+Fields!Head_ToLocationName.Value</Value>
                                                         <Style>
                                                           <FontWeight>Bold</FontWeight>
                                                         </Style>
@@ -429,7 +603,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Descr_Caption.Value</Value>
+                                                        <Value>=Fields!Descr_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -458,7 +632,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!Head_DocDescription.Value</Value>
+                                                        <Value>=Fields!Head_DocDescription.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -487,7 +661,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto" />
+                                                        <Value />
                                                         <Style>
                                                           <Color>Red</Color>
                                                         </Style>
@@ -567,7 +741,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                                                 <Paragraph>
                                                                   <TextRuns>
                                                                     <TextRun>
-                                                                      <Value EvaluationMode="Auto">=Fields!Com_Comment.Value</Value>
+                                                                      <Value>=Fields!Com_Comment.Value</Value>
                                                                       <Style />
                                                                     </TextRun>
                                                                   </TextRuns>
@@ -653,7 +827,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ItemNo_Caption.Value</Value>
+                                                    <Value>=Fields!ItemNo_Caption.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -689,7 +863,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Descr_Caption.Value</Value>
+                                                    <Value>=Fields!Descr_Caption.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -725,7 +899,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Colour_Caption.Value</Value>
+                                                    <Value>=Fields!Colour_Caption.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -761,7 +935,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Parameters!NoOfLoc_lbl.Value</Value>
+                                                    <Value>=Parameters!NoOfLoc_lbl.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -797,7 +971,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CalcQty_Caption.Value</Value>
+                                                    <Value>=Fields!CalcQty_Caption.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -835,7 +1009,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Comment_Caption.Value</Value>
+                                                    <Value>=Fields!Comment_Caption.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -876,7 +1050,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_ItemNo2.Value</Value>
+                                                    <Value>=Fields!Line_ItemNo2.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -905,7 +1079,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_Description.Value</Value>
+                                                    <Value>=Fields!Line_Description.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -934,7 +1108,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_Colour.Value + " " + Fields!Line_ColourText.Value</Value>
+                                                    <Value>=Fields!Line_Colour.Value + " " + Fields!Line_ColourText.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -963,7 +1137,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_SplitQtyforNoOfLocation.Value</Value>
+                                                    <Value>=Fields!Line_SplitQtyforNoOfLocation.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -992,7 +1166,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_PrintQuantity.Value</Value>
+                                                    <Value>=Fields!Line_PrintQuantity.Value</Value>
                                                     <Style>
                                                       <Format>=Fields!Line_QuantityFormat.Value</Format>
                                                     </Style>
@@ -1025,7 +1199,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Line_Comment.Value</Value>
+                                                    <Value>=Fields!Line_Comment.Value</Value>
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -1064,7 +1238,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -1098,7 +1272,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -1132,7 +1306,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TotalQty_Caption.Value + " " + Fields!Head_FromLocationCode.Value + " - " + Fields!Head_ToLocationCode.Value</Value>
+                                                    <Value>=Fields!TotalQty_Caption.Value + " " + Fields!Head_FromLocationCode.Value + " - " + Fields!Head_ToLocationCode.Value</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -1168,7 +1342,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                     </Style>
@@ -1204,7 +1378,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Sum(Fields!Line_Quantity.Value)</Value>
+                                                    <Value>=Sum(Fields!Line_Quantity.Value)</Value>
                                                     <Style>
                                                       <FontWeight>Bold</FontWeight>
                                                       <Format>=Fields!Line_QuantityFormat.Value</Format>
@@ -1241,7 +1415,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -1282,7 +1456,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!FinishedBy_Caption.Value</Value>
+                                                        <Value>=Fields!FinishedBy_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -1311,7 +1485,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!FinishedDate_Caption.Value</Value>
+                                                        <Value>=Fields!FinishedDate_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -1341,7 +1515,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!FinishedTime_Caption.Value</Value>
+                                                        <Value>=Fields!FinishedTime_Caption.Value</Value>
                                                         <Style />
                                                       </TextRun>
                                                     </TextRuns>
@@ -1549,7 +1723,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(4) + " " + cstr(Globals!PageNumber) + " " + Code.GetData(9) + " " + cstr(Globals!TotalPages)</Value>
+                      <Value>=Code.GetData(4) + " " + cstr(Globals!PageNumber) + " " + Code.GetData(9) + " " + cstr(Globals!TotalPages)</Value>
                       <Style />
                     </TextRun>
                   </TextRuns>
@@ -1579,7 +1753,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(1)</Value>
+                      <Value>=Code.GetData(1)</Value>
                       <Style>
                         <FontStyle>Italic</FontStyle>
                         <FontSize>12pt</FontSize>
@@ -1611,7 +1785,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(2)</Value>
+                      <Value>=Code.GetData(2)</Value>
                       <Style>
                         <FontWeight>Bold</FontWeight>
                       </Style>
@@ -1642,7 +1816,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(3)</Value>
+                      <Value>=Code.GetData(3)</Value>
                       <Style>
                         <FontWeight>Bold</FontWeight>
                       </Style>
@@ -1674,7 +1848,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(5)</Value>
+                      <Value>=Code.GetData(5)</Value>
                       <Style />
                     </TextRun>
                   </TextRuns>
@@ -1706,7 +1880,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(10)</Value>
+                      <Value>=Code.GetData(10)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -1733,7 +1907,7 @@ Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
               <Source>Database</Source>
               <Value>=Code.GetData(11)</Value>
               <MIMEType>image/png</MIMEType>
-              <Sizing>FitProportional</Sizing>
+              <Sizing>Clip</Sizing>
               <Top>1.59062cm</Top>
               <Left>7.43685cm</Left>
               <Height>1.29307cm</Height>
@@ -1846,173 +2020,4 @@ End Function</Code>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>e6b44f2d-a011-47e9-a648-67829de63d2e</rd:ReportID>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="Head_CompanyToUse">
-          <DataField>Head_CompanyToUse</DataField>
-        </Field>
-        <Field Name="Head_WorkDate">
-          <DataField>Head_WorkDate</DataField>
-        </Field>
-        <Field Name="Head_PrintTime">
-          <DataField>Head_PrintTime</DataField>
-        </Field>
-        <Field Name="Head_UserID">
-          <DataField>Head_UserID</DataField>
-        </Field>
-        <Field Name="Head_CopyText">
-          <DataField>Head_CopyText</DataField>
-        </Field>
-        <Field Name="Head_BarcodeRestackNo">
-          <DataField>Head_BarcodeRestackNo</DataField>
-        </Field>
-        <Field Name="Head_DocumentNo">
-          <DataField>Head_DocumentNo</DataField>
-        </Field>
-        <Field Name="Head_CopyNo">
-          <DataField>Head_CopyNo</DataField>
-        </Field>
-        <Field Name="Head_FromLocationCode">
-          <DataField>Head_FromLocationCode</DataField>
-        </Field>
-        <Field Name="Head_ToLocationCode">
-          <DataField>Head_ToLocationCode</DataField>
-        </Field>
-        <Field Name="Head_FromLocationName">
-          <DataField>Head_FromLocationName</DataField>
-        </Field>
-        <Field Name="Head_ToLocationName">
-          <DataField>Head_ToLocationName</DataField>
-        </Field>
-        <Field Name="Head_DocDescription">
-          <DataField>Head_DocDescription</DataField>
-        </Field>
-        <Field Name="Head_SKUCalcAtDate">
-          <DataField>Head_SKUCalcAtDate</DataField>
-        </Field>
-        <Field Name="Head_SubDocumentNo">
-          <DataField>Head_SubDocumentNo</DataField>
-        </Field>
-        <Field Name="Head_PrintQty">
-          <DataField>Head_PrintQty</DataField>
-        </Field>
-        <Field Name="Report_Caption">
-          <DataField>Report_Caption</DataField>
-        </Field>
-        <Field Name="ItemCat_Caption">
-          <DataField>ItemCat_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_Caption">
-          <DataField>ItemNo_Caption</DataField>
-        </Field>
-        <Field Name="Colour_Caption">
-          <DataField>Colour_Caption</DataField>
-        </Field>
-        <Field Name="Descr_Caption">
-          <DataField>Descr_Caption</DataField>
-        </Field>
-        <Field Name="CalcQty_Caption">
-          <DataField>CalcQty_Caption</DataField>
-        </Field>
-        <Field Name="Comment_Caption">
-          <DataField>Comment_Caption</DataField>
-        </Field>
-        <Field Name="FinishedBy_Caption">
-          <DataField>FinishedBy_Caption</DataField>
-        </Field>
-        <Field Name="FinishedDate_Caption">
-          <DataField>FinishedDate_Caption</DataField>
-        </Field>
-        <Field Name="FinishedTime_Caption">
-          <DataField>FinishedTime_Caption</DataField>
-        </Field>
-        <Field Name="DocNo_Caption">
-          <DataField>DocNo_Caption</DataField>
-        </Field>
-        <Field Name="StartDate_Caption">
-          <DataField>StartDate_Caption</DataField>
-        </Field>
-        <Field Name="EndDate_Caption">
-          <DataField>EndDate_Caption</DataField>
-        </Field>
-        <Field Name="FromLoc_Caption">
-          <DataField>FromLoc_Caption</DataField>
-        </Field>
-        <Field Name="ToLoc_Caption">
-          <DataField>ToLoc_Caption</DataField>
-        </Field>
-        <Field Name="Company_Caption">
-          <DataField>Company_Caption</DataField>
-        </Field>
-        <Field Name="PrintDate_Caption">
-          <DataField>PrintDate_Caption</DataField>
-        </Field>
-        <Field Name="PrintTime_Caption">
-          <DataField>PrintTime_Caption</DataField>
-        </Field>
-        <Field Name="PrintUser_Caption">
-          <DataField>PrintUser_Caption</DataField>
-        </Field>
-        <Field Name="Size_Caption">
-          <DataField>Size_Caption</DataField>
-        </Field>
-        <Field Name="Page_Caption">
-          <DataField>Page_Caption</DataField>
-        </Field>
-        <Field Name="TotalQty_Caption">
-          <DataField>TotalQty_Caption</DataField>
-        </Field>
-        <Field Name="Of_Caption">
-          <DataField>Of_Caption</DataField>
-        </Field>
-        <Field Name="BarcodeBlob">
-          <DataField>BarcodeBlob</DataField>
-        </Field>
-        <Field Name="Com_IsComment">
-          <DataField>Com_IsComment</DataField>
-        </Field>
-        <Field Name="Com_Comment">
-          <DataField>Com_Comment</DataField>
-        </Field>
-        <Field Name="Line_IsLine">
-          <DataField>Line_IsLine</DataField>
-        </Field>
-        <Field Name="Line_ItemCatCode">
-          <DataField>Line_ItemCatCode</DataField>
-        </Field>
-        <Field Name="Line_ItemNo2">
-          <DataField>Line_ItemNo2</DataField>
-        </Field>
-        <Field Name="Line_Colour">
-          <DataField>Line_Colour</DataField>
-        </Field>
-        <Field Name="Line_ColourText">
-          <DataField>Line_ColourText</DataField>
-        </Field>
-        <Field Name="Line_Description">
-          <DataField>Line_Description</DataField>
-        </Field>
-        <Field Name="Line_Quantity">
-          <DataField>Line_Quantity</DataField>
-        </Field>
-        <Field Name="Line_QuantityFormat">
-          <DataField>Line_QuantityFormat</DataField>
-        </Field>
-        <Field Name="Line_PrintQuantity">
-          <DataField>Line_PrintQuantity</DataField>
-        </Field>
-        <Field Name="Line_SplitQtyforNoOfLocation">
-          <DataField>Line_SplitQtyforNoOfLocation</DataField>
-        </Field>
-        <Field Name="Line_Comment">
-          <DataField>Line_Comment</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>

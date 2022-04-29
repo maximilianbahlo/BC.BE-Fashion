@@ -74,7 +74,7 @@ report 5079409 "BET FN Picking Document FN"
                 column(Name_ShippingAgent; ShippingAgent_GT.Name)
                 {
                 }
-                column(DocNoBarcodeNew; TempBarcodeTenantMedia_GTT.Content)
+                column(DocNoBarcodeNew; DocNoBarcodeBase64)
                 {
                 }
             }
@@ -145,7 +145,7 @@ report 5079409 "BET FN Picking Document FN"
                 column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
-                column(EANBarcode_WarehouseShipmentLine; TempEANBarcodeTenantMedia_GTT.Content)
+                column(EANBarcode_WarehouseShipmentLine; EANBarcodeBase64)
                 {
                 }
                 dataitem(WarehouseCommentLine2; "Integer")
@@ -179,6 +179,8 @@ report 5079409 "BET FN Picking Document FN"
                     CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
                     BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                    BETCODFunctions: Codeunit "BET COD Functions";
+                    BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
@@ -190,31 +192,15 @@ report 5079409 "BET FN Picking Document FN"
                         if SizesAssigned_LT."Print Size" <> '' then
                             "BET FN Size" := SizesAssigned_LT."Print Size";
 
-                    //BEDAV SF 20.05.16...
-                    Clear(EANBarcodeTempBlob_GC);
-                    TempEANBarcodeTenantMedia_GTT.Reset();
-                    TempEANBarcodeTenantMedia_GTT.DeleteAll();
-                    if "BET FN EAN Code" <> '' then begin
-                        Clear(BarcodeScanMgt_LC);
-                        BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GC,
-                                                                      "BET FN EAN Code",
-                                                                      true,
-                                                                      300, //Width
-                                                                      70 //Height
-                                                                      );
-                        if EANBarcodeTempBlob_GC.HasValue() then begin
-                            EANBarcodeTempBlob_GC.CreateInStream(InStream_L);
-                            TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                            CopyStream(OutStream_L, InStream_L);
-                        end;
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
+                    if "BET FN EAN Code" <> '' then begin
+                        Clear(EANBarcodeBase64);
+
+                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
                     end;
 
-                    //...BEDAV SF 20.05.16
-                    if "BET FN EAN Code" <> '' then
-                        EANBarcode_G := CreateVariantsandmore_LC.CodeEAN("BET FN EAN Code")
-                    else
-                        EANBarcode_G := '';
 
                     // FN TB 12.08.14 ...
                     Clear(TempBlob_GC);
@@ -620,6 +606,8 @@ report 5079409 "BET FN Picking Document FN"
                 // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
 
@@ -629,25 +617,11 @@ report 5079409 "BET FN Picking Document FN"
                 if not ShippingAgent_GT.Get("Shipping Agent Code") then
                     Clear(ShippingAgent_GT);
 
-                //BEDAV SF 20.05.16...
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                Clear(BarcodeTempBlob_GC);
-                Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
-                                                                    "No.",
-                                                                    false,
-                                                                    1200, //Width
-                                                                    300 //Height
-                                                                    );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
-                //...BEDAV SF 20.05.16
-                //STATT:
-                //DocNoBarcode_G := CreateVariantsandmore_LC.Code39("No.");
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Warehouse Shipment Header"."No."));
 
 
                 if PrintMatrix_G then begin
@@ -784,8 +758,6 @@ report 5079409 "BET FN Picking Document FN"
         WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempEANBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
         BarcodeTempBlob_GC: Codeunit "Temp Blob";
         EANBarcodeTempBlob_GC: Codeunit "Temp Blob";
@@ -803,6 +775,8 @@ report 5079409 "BET FN Picking Document FN"
         PrintItemPicture_G: Boolean;
         PickingAdviceLbl: Label 'Picking Advice:';
         CustAddr_G: array[8] of Text[50];
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
 
     local procedure SetPrinted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
@@ -947,5 +921,6 @@ report 5079409 "BET FN Picking Document FN"
         TempWhseCommentLine_GTT.Reset();
         // ... BEDAV BSF 18.12.2014
     end;
+
 }
 

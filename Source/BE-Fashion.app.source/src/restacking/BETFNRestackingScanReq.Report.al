@@ -133,7 +133,7 @@ report 5594111 "BET FN Restacking Scan Req."
                 column(Of_Caption; Of_Lbl)
                 {
                 }
-                column(BarcodeBlob; TempTenantMedia_GTT.Content)
+                column(BarcodeBlob; DocNoBarcodeBase64)
                 {
                 }
                 dataitem("Comment Line"; "Comment Line")
@@ -224,6 +224,8 @@ report 5594111 "BET FN Restacking Scan Req."
                 BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");
@@ -241,16 +243,7 @@ report 5594111 "BET FN Restacking Scan Req."
 
                 CalcFields("From Location Name", "To Location Name");
 
-                Clear(TempBlob_GC);
-                Clear(BarcodeManagement_LC);
-                TempTenantMedia_GTT.Reset();
-                TempTenantMedia_GTT.DeleteAll();
-                BarcodeManagement_LC.EncodeCode128("Sub Document No.", false, 3, TempBlob_GC);
-                if TempBlob_GC.HasValue() then begin
-                    TempBlob_GC.CreateInStream(InStream_L);
-                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sub Document No."));
             end;
 
             trigger OnPreDataItem()
@@ -315,8 +308,6 @@ report 5594111 "BET FN Restacking Scan Req."
         Item_GT: Record Item;
         ItemCategory_GT: Record "Item Category";
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
-        TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
         Copy_Lbl: Label 'COPY';
         CalculationDate_Lbl: Label '(Date from calculation %1 )', Comment = '%1 = RestackingHeader_GT."Update outbound Qty. Date"';
         NoOfCopies_G: Integer;
@@ -352,6 +343,7 @@ report 5594111 "BET FN Restacking Scan Req."
         PrintQty_G: Boolean;
         Complete_Lbl: Label 'complete';
         Proportionally_Lbl: Label 'proportionally';
+        DocNoBarcodeBase64: Text;
 
     local procedure GetQty(RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound"): Text
     begin

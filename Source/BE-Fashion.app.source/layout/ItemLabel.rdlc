@@ -11,6 +11,52 @@
       <rd:DataSourceID>230dbc22-d57d-4ab2-84d1-aa142f7fd71d</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="ItemColour_">
+          <DataField>ItemColour_</DataField>
+        </Field>
+        <Field Name="ItemDescription_">
+          <DataField>ItemDescription_</DataField>
+        </Field>
+        <Field Name="ColourDescription_">
+          <DataField>ColourDescription_</DataField>
+        </Field>
+        <Field Name="PrintSize_">
+          <DataField>PrintSize_</DataField>
+        </Field>
+        <Field Name="EAN_">
+          <DataField>EAN_</DataField>
+        </Field>
+        <Field Name="EANBarcodePicture_">
+          <DataField>EANBarcodePicture_</DataField>
+        </Field>
+        <Field Name="UnitPrice_">
+          <DataField>UnitPrice_</DataField>
+        </Field>
+        <Field Name="LabelPriceLCY_">
+          <DataField>LabelPriceLCY_</DataField>
+        </Field>
+        <Field Name="LotSerialNo_">
+          <DataField>LotSerialNo_</DataField>
+        </Field>
+        <Field Name="CompanyName_">
+          <DataField>CompanyName_</DataField>
+        </Field>
+        <Field Name="CompanyPicture_">
+          <DataField>CompanyPicture_</DataField>
+        </Field>
+        <Field Name="BrandPicture_">
+          <DataField>BrandPicture_</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -30,7 +76,7 @@
                       <CellContents>
                         <Image Name="EANBarcodePicture">
                           <Source>Database</Source>
-                          <Value>=Fields!EANBarcodePicture_.Value</Value>
+                          <Value>=Convert.FromBase64String(Fields!EANBarcodePicture_.Value)</Value>
                           <MIMEType>image/png</MIMEType>
                           <Sizing>FitProportional</Sizing>
                           <Style>
@@ -54,7 +100,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!EAN_.Value</Value>
+                                  <Value>=Fields!EAN_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -91,7 +137,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!PrintSize_.Value</Value>
+                                  <Value>=Fields!PrintSize_.Value</Value>
                                   <Style>
                                     <FontSize>26pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -148,7 +194,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!ItemColour_.Value</Value>
+                                  <Value>=Fields!ItemColour_.Value</Value>
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -201,7 +247,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!ItemDescription_.Value</Value>
+                                  <Value>=Fields!ItemDescription_.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -256,7 +302,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!ColourDescription_.Value</Value>
+                                  <Value>=Fields!ColourDescription_.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -311,7 +357,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!LotSerialNo_.Value</Value>
+                                  <Value>=Fields!LotSerialNo_.Value</Value>
                                   <Style>
                                     <FontSize>6pt</FontSize>
                                   </Style>
@@ -375,6 +421,7 @@
                             <PaddingBottom>0.1cm</PaddingBottom>
                           </Style>
                         </Image>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -390,7 +437,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!LabelPriceLCY_.Value</Value>
+                                  <Value>=Fields!LabelPriceLCY_.Value</Value>
                                   <Style>
                                     <FontSize>26pt</FontSize>
                                     <TextDecoration>LineThrough</TextDecoration>
@@ -444,7 +491,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Fields!UnitPrice_.Value</Value>
+                                  <Value>=Fields!UnitPrice_.Value</Value>
                                   <Style>
                                     <FontStyle>Italic</FontStyle>
                                     <FontSize>30pt</FontSize>
@@ -483,7 +530,7 @@
                           <Source>Database</Source>
                           <Value>=Fields!CompanyPicture_.Value</Value>
                           <MIMEType>image/png</MIMEType>
-                          <Sizing>FitProportional</Sizing>
+                          <Sizing>Clip</Sizing>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -573,6 +620,12 @@
       </Page>
     </ReportSection>
   </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -612,50 +665,4 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="ItemColour_">
-          <DataField>ItemColour_</DataField>
-        </Field>
-        <Field Name="ItemDescription_">
-          <DataField>ItemDescription_</DataField>
-        </Field>
-        <Field Name="ColourDescription_">
-          <DataField>ColourDescription_</DataField>
-        </Field>
-        <Field Name="PrintSize_">
-          <DataField>PrintSize_</DataField>
-        </Field>
-        <Field Name="EAN_">
-          <DataField>EAN_</DataField>
-        </Field>
-        <Field Name="EANBarcodePicture_">
-          <DataField>EANBarcodePicture_</DataField>
-        </Field>
-        <Field Name="UnitPrice_">
-          <DataField>UnitPrice_</DataField>
-        </Field>
-        <Field Name="LabelPriceLCY_">
-          <DataField>LabelPriceLCY_</DataField>
-        </Field>
-        <Field Name="LotSerialNo_">
-          <DataField>LotSerialNo_</DataField>
-        </Field>
-        <Field Name="CompanyName_">
-          <DataField>CompanyName_</DataField>
-        </Field>
-        <Field Name="CompanyPicture_">
-          <DataField>CompanyPicture_</DataField>
-        </Field>
-        <Field Name="BrandPicture_">
-          <DataField>BrandPicture_</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>

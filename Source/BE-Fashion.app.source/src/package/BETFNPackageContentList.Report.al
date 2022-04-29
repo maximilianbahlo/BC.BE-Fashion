@@ -116,7 +116,7 @@ report 5079414 "BET FN Package Content List"
                 column(DocNoBarcode; DocNoBarcode_G)
                 {
                 }
-                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
+                column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64)
                 {
                 }
                 column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.")
@@ -185,7 +185,7 @@ report 5079414 "BET FN Package Content List"
                 column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
-                column(EANAsBarcodeNew_G_PackageLine; TempBarcodeTenantMedia_GTT.Content)
+                column(EANAsBarcodeNew_G_PackageLine; EANBarcodeBase64)
                 {
                 }
 
@@ -198,6 +198,9 @@ report 5079414 "BET FN Package Content List"
                     RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
+                    BETCODFunctions: Codeunit "BET COD Functions";
+                    BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+
                 begin
                     if Number = 1 then
                         TempPackageLine_GTT.FindSet()
@@ -220,23 +223,13 @@ report 5079414 "BET FN Package Content List"
                         end;
                     // ... FN TB 12.08.14
 
-                    // beterna OW 01.07.20 ...
-                    TempBarcodeTenantMedia_GTT.Reset();
-                    TempBarcodeTenantMedia_GTT.DeleteAll();
-                    Clear(BarcodeScanMgt_LC);
-                    BarcodeScanMgt_LC.GenerateEANBarcodeFromString(BarcodeTempBlob_GC,
-                                                                   TempPackageLine_GTT."EAN-Code",
-                                                                   false,
-                                                                   1200, //Width
-                                                                   300 //Height
-                                                                  );
+                    if TempPackageLine_GTT."EAN-Code" <> '' then begin
+                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                    if BarcodeTempBlob_GC.HasValue() then begin
-                        BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                        TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                        CopyStream(OutStream_L, InStream_L);
+                        Clear(EANBarcodeBase64);
+                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13(TempPackageLine_GTT."EAN-Code"));
                     end;
-                    // ... beterna OW 01.07.20
 
                     TotalQty_G += TempPackageLine_GTT.Quantity;
 
@@ -618,6 +611,8 @@ report 5079414 "BET FN Package Content List"
                 Language_LC: Codeunit Language;
                 OutStream_L: OutStream;
                 InStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -635,25 +630,11 @@ report 5079414 "BET FN Package Content List"
 
                 TotalQty_G := 0;
 
-                //FN ROP 25.06.18...
-                Clear(TempBlob_GC);
-                Clear(BarcodeScanMgt_LC);
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
-                                                                    "No.",
-                                                                    false,
-                                                                    1200, //Width
-                                                                    300 //Height
-                                                                    );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                //statt:DocNoBarcode_G := CreateVariants_GC.Code39("No.");
-                // ...FN ROP 25.06.18
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
 
                 if not PrintMatrix_G then begin
                     TempPackageLine_GTT.Reset();
@@ -774,9 +755,7 @@ report 5079414 "BET FN Package Content List"
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         CreateVariants_GC: Codeunit "BET FN Create Vrnts And More";
         ShipToAddr: array[8] of Text[50];
         CompanyAddr_G: array[8] of Text[50];
@@ -809,6 +788,8 @@ report 5079414 "BET FN Package Content List"
         CompressSizes_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
 
     procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var

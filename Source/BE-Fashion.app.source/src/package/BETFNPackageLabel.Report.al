@@ -103,16 +103,10 @@ report 5407507 "BET FN Package Label"
             column(Absender_Caption; Absender_CaptionLbl)
             {
             }
-            column(WhseShptNoBarcode; TempWhseShptNoTenantMedia_GTT.Content)
+            column(WhseShptNoBarcode; WhseShptNoBarcodeBase64)
             {
             }
-            column(PackageNoBarcode; TempPackageNoTenantMedia_GTT.Content)
-            {
-            }
-            column(WarehouseShipmentBarcodeTempBlob_PackageHeader; TempWhseShptNoTenantMedia_GTT.Content)
-            {
-            }
-            column(PackageNoBarcodeTempBlob_PackageHeader; TempPackageNoTenantMedia_GTT.Content)
+            column(PackageNoBarcode; PackageNoBarcodeBase64)
             {
             }
 
@@ -128,7 +122,9 @@ report 5407507 "BET FN Package Label"
                 PackageNoOutStream_L: OutStream;
                 PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
-                PackageFromLbl: Label 'Package %1 from %2', Comment = '%1 %2';
+                PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
@@ -171,35 +167,15 @@ report 5407507 "BET FN Package Label"
                 else
                     PackageNoText_G := '';
 
-                Clear(BarcodeScanMgt_LC);
-                TempWhseShptNoTenantMedia_GTT.Reset();
-                TempWhseShptNoTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(WhseShptNoTempBlob_GC,
-                                                              "Shipment No.",
-                                                              false,
-                                                              300, //Width
-                                                              70 //Height
-                                                              );
-                if WhseShptNoTempBlob_GC.HasValue() then begin
-                    WhseShptNoTempBlob_GC.CreateInStream(WhseShptNoInStream_L);
-                    TempWhseShptNoTenantMedia_GTT.Content.CreateOutStream(WhseShptNoOutStream_L);
-                    CopyStream(WhseShptNoOutStream_L, WhseShptNoInStream_L);
-                end;
+                // Barcodes
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(BarcodeScanMgt_LC);
-                TempPackageNoTenantMedia_GTT.Reset();
-                TempPackageNoTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(PackageNoTempBlob_GC,
-                                                              "No.",
-                                                              false,
-                                                              300, //Width
-                                                              70 //Height
-                                                              );
-                if PackageNoTempBlob_GC.HasValue() then begin
-                    PackageNoTempBlob_GC.CreateInStream(PackageNoInStream_L);
-                    TempPackageNoTenantMedia_GTT.Content.CreateOutStream(PackageNoOutStream_L);
-                    CopyStream(PackageNoOutStream_L, PackageNoInStream_L);
-                end;
+                Clear(WhseShptNoBarcodeBase64);
+                WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."Shipment No."));
+
+                Clear(PackageNoBarcodeBase64);
+                PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
             end;
         }
     }
@@ -224,8 +200,6 @@ report 5407507 "BET FN Package Label"
         WhseShipmentHeader_GT: Record "Warehouse Shipment Header";
         CompanyInfo_GT: Record "Company Information";
         Customer_GT: Record Customer;
-        TempWhseShptNoTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempPackageNoTenantMedia_GTT: Record "Tenant Media" temporary;
         WhseShptNoTempBlob_GC: Codeunit "Temp Blob";
         PackageNoTempBlob_GC: Codeunit "Temp Blob";
         CreateVariants_GC: Codeunit "BET FN Create Vrnts And More";
@@ -248,6 +222,8 @@ report 5407507 "BET FN Package Label"
         Paketnr__CaptionLbl: Label 'Package No.:';
         WA_Nr_CaptionLbl: Label 'Whs.No.';
         Lieferung_an_CaptionLbl: Label 'Delivery adress:';
+        WhseShptNoBarcodeBase64: Text;
+        PackageNoBarcodeBase64: Text;
         Absender_CaptionLbl: Label 'Sender:';
 
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)

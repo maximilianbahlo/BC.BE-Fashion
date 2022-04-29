@@ -99,10 +99,10 @@ report 5079462 "BET FN Package Archive Label"
             column(Absender_Caption; Absender_CaptionLbl)
             {
             }
-            column(WarehouseShipmentBarcodeTempBlob_PackageHeader; TempWhseShptNoTenantMedia_GTT.Content)
+            column(WhseShptNoBarcode; WhseShptNoBarcodeBase64)
             {
             }
-            column(PackageNoBarcodeTempBlob_PackageHeader; TempPackageNoTenantMedia_GTT.Content)
+            column(PackageNoBarcode; PackageNoBarcodeBase64)
             {
             }
 
@@ -113,12 +113,10 @@ report 5079462 "BET FN Package Archive Label"
                 ShippingAgent_LT: Record "Shipping Agent";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
-                WhseShptNoOutStream_L: OutStream;
-                WhseShptNoInStream_L: InStream;
-                PackageNoOutStream_L: OutStream;
-                PackageNoInStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 VatIdNoLbl: Label 'VAT-ID No.: ';
-                PackageFromLbl: Label 'Package %1 from %2', Comment = '%1 %2';
+                PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
             begin
                 PostedWhseShipmentHeader_GT.Reset();
                 PostedWhseShipmentHeader_GT.SetFilter("Whse. Shipment No.", "Shipment No.");
@@ -163,37 +161,15 @@ report 5079462 "BET FN Package Archive Label"
                 else
                     PackageNoText_G := '';
 
-                // beterna OW 01.07.20 ...
-                TempWhseShptNoTenantMedia_GTT.Reset();
-                TempWhseShptNoTenantMedia_GTT.DeleteAll();
-                Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(WhseShptNoTempBlob_GC,
-                                                                         "Shipment No.",
-                                                                         false,
-                                                                         1200, //Width
-                                                                         300 //Height
-                                                                        );
-                if WhseShptNoTempBlob_GC.HasValue() then begin
-                    WhseShptNoTempBlob_GC.CreateInStream(WhseShptNoInStream_L);
-                    TempWhseShptNoTenantMedia_GTT.Content.CreateOutStream(WhseShptNoOutStream_L);
-                    CopyStream(WhseShptNoOutStream_L, WhseShptNoInStream_L);
-                end;
+                // Barcodes
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                TempWhseShptNoTenantMedia_GTT.Reset();
-                TempWhseShptNoTenantMedia_GTT.DeleteAll();
-                Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(WhseShptNoTempBlob_GC,
-                                                                         "No.",
-                                                                         false,
-                                                                         1200, //Width
-                                                                         300 //Height
-                                                                        );
-                if PackageNoTempBlob_GC.HasValue() then begin
-                    PackageNoTempBlob_GC.CreateInStream(PackageNoInStream_L);
-                    TempPackageNoTenantMedia_GTT.Content.CreateOutStream(PackageNoOutStream_L);
-                    CopyStream(PackageNoOutStream_L, PackageNoInStream_L);
-                end;
-                // ... beterna OW 01.07.20
+                Clear(WhseShptNoBarcodeBase64);
+                WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."Shipment No."));
+
+                Clear(PackageNoBarcodeBase64);
+                PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."No."));
             end;
         }
     }
@@ -249,6 +225,8 @@ report 5079462 "BET FN Package Archive Label"
         ShipToAddr2: array[8] of Text[50];
         TargetShipToBranch_G: Text[50];
         ShippingAgentText_G: Text[250];
+        WhseShptNoBarcodeBase64: Text;
+        PackageNoBarcodeBase64: Text;
 
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin

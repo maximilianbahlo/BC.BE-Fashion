@@ -96,7 +96,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                     column(TransferFromCaption_G; TransferFromLbl)
                     {
                     }
-                    column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
+                    column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64)
                     {
                     }
 
@@ -219,7 +219,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                     column(TotalQuantityText_G; TotalLbl)
                     {
                     }
-                    column(EANAsBarcodeNew_G; TempEANBarcodeTenantMedia_GTT.Content)
+                    column(EANAsBarcodeNew_G; EANBarcodeBase64)
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -281,40 +281,23 @@ report 5079397 "BET FN Transfer Order Fashion"
                         InStream_L: InStream;
                         EANBarcodeOutStream_L: OutStream;
                         EANBarcodeInStream_L: InStream;
+                        BETCODFunctions: Codeunit "BET COD Functions";
+                        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     begin
                         if PrintMatrix_G then
                             CurrReport.Break();
 
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
-                        //BEDAV SF 20.05.16...
-                        Clear(EANBarcodeTempBlob_GC);
-                        TempEANBarcodeTenantMedia_GTT.Reset();
-                        TempEANBarcodeTenantMedia_GTT.DeleteAll();
+                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
                         if "BET FN EAN Code" <> '' then begin
-                            Clear(BarcodeScanMgt_LC);
-                            BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GC,
-                                                                          "BET FN EAN Code",
-                                                                          true,
-                                                                          300, //Width
-                                                                          70 //Height
-                                                                          );
-                            if EANBarcodeTempBlob_GC.HasValue() then begin
-                                EANBarcodeTempBlob_GC.CreateInStream(EANBarcodeInStream_L);
-                                TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(EANBarcodeOutStream_L);
-                                CopyStream(EANBarcodeOutStream_L, EANBarcodeInStream_L);
-                            end;
+                            Clear(EANBarcodeBase64);
+
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
                         end;
 
-                        //...BEDAV SF 20.05.16
-                        //STATT:
-                        /*
-                        if "EAN-Code" <> '' then
-                          EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("EAN-Code")
-                        else
-                          EANAsBarcode_G := '';
-                        */
                         case PrintQuantityType_G of
                             PrintQuantityType_G::Quantity:
                                 Quantity_G := Quantity;
@@ -779,6 +762,8 @@ report 5079397 "BET FN Transfer Order Fashion"
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
                 FormatAddr.TransferHeaderTransferFrom(TransferFromAddr, "Transfer Header");
@@ -787,26 +772,12 @@ report 5079397 "BET FN Transfer Order Fashion"
                 if not ShipmentMethod.Get("Shipment Method Code") then
                     ShipmentMethod.Init();
 
-                //BEDAV SF 20.05.16...
-                Clear(BarcodeTempBlob_GC);
-                Clear(BarcodeScanMgt_LC);
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
-                                                                    "No.",
-                                                                    false,
-                                                                    1200, //Width
-                                                                    300 //Height
-                                                                    );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
-                //...BEDAV SF 20.05.16
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                // FN TB 25.06.14 ...
-                DocNoAsBarcode_G := CreateVariantsandmore_LC.Code39("No.");
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Transfer Header"."No."));
+
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
@@ -936,8 +907,6 @@ report 5079397 "BET FN Transfer Order Fashion"
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempEANBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         BarcodeTempBlob_GC: Codeunit "Temp Blob";
         EANBarcodeTempBlob_GC: Codeunit "Temp Blob";
         TempBlob_GC: Codeunit "Temp Blob";
@@ -951,7 +920,7 @@ report 5079397 "BET FN Transfer Order Fashion"
         OldDimText: Text[75];
         ShowInternalInfo: Boolean;
         Continue: Boolean;
-        DocNoAsBarcode_G: Text[30];
+        // DocNoAsBarcode_G: Text[30];
         // EANAsBarcode_G: Text[30];
         Quantity_G: Decimal;
         [InDataSet]
@@ -974,6 +943,8 @@ report 5079397 "BET FN Transfer Order Fashion"
         TransferFromLbl: Label 'Transfer from';
         CommentLbl: Label 'Comment';
         TotalLbl: Label 'Total';
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
 
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var

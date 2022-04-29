@@ -32,7 +32,7 @@ report 5079340 "BET FN Item Label"
                 column(EAN_; "Label Print Job Line".EAN)
                 {
                 }
-                column(EANBarcodePicture_; TempTenantMedia_GTT.Content)
+                column(EANBarcodePicture_; EANBarcodeBase64)
                 {
                 }
                 column(UnitPrice_; UnitPrice_G)
@@ -90,7 +90,8 @@ report 5079340 "BET FN Item Label"
             trigger OnAfterGetRecord()
             var
                 Item_LT: Record Item;
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 Item_LT.Get("Label Print Job Line"."Item No.");
                 Clear(Brand_GT);
@@ -102,14 +103,11 @@ report 5079340 "BET FN Item Label"
                 if "Label Print Job Line"."Label Price (LCY)" > "Label Print Job Line"."Unit Price" then
                     LabelPriceLCY_G := FormatPrice("Label Print Job Line"."Label Price (LCY)", "Label Print Job Line"."Currency Code");
 
-                Clear(TempTenantMedia_GTT);
-                Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC, "Label Print Job Line".EAN, false, 0, 0);
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                Clear(EANBarcodeBase64);
+                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("Label Print Job Line".EAN));
             end;
         }
     }
@@ -154,6 +152,7 @@ report 5079340 "BET FN Item Label"
         LotSerialNo_G: Text;
         TrackingExists_G: Boolean;
         OutStream_L: OutStream;
+        EANBarcodeBase64: Text;
         InStream_L: InStream;
 
     local procedure FormatPrice(Price_P: Decimal; CurrencyCode_P: Code[10]): Text

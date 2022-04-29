@@ -450,7 +450,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                     end;
                 end;
             else begin
-                    
+
                 end;
         end;
 
@@ -655,35 +655,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    procedure GenerateEANBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
-    var
-        BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
-    begin
-        //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
-        if Barcode_P <> '' then begin
-            BarcodeManagement_LC.EncodeEAN13(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
-        end
-    end;
-
-    procedure GenerateDocumentBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
-    var
-        BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
-    begin
-        //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
-        if Barcode_P <> '' then begin
-            BarcodeManagement_LC.EncodeCode39(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
-        end;
-    end;
-
-    procedure Generate128BarcodeFromStringToTempBlob(var TempBlob_PC: Codeunit "Temp Blob"; BarCodeString_P: Text; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
-    var
-        BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
-    begin
-        if BarCodeString_P <> '' then begin
-            BarcodeManagement_LC.EncodeCode128(BarCodeString_P, IncludeLabel_P, 5, TempBlob_PC);
-        end;
-    end;
-
     procedure CheckBarcode(Barcode_P: Code[20]; var ItemNo_P: Code[20]; var VariantCode_P: Code[10]): Integer
     var
         EAN_LT: Record "BET FN EAN";
@@ -710,65 +681,5 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         exit(0);
     end;
 
-    procedure CreateBarcode_128b(SourceText_P: Text[30]) Barcode_R: Text[30]
-    var
-        i_L: Integer;
-        CurrentChar_L: Char;
-        StartChar_L: Char;
-        StopChar_L: Char;
-        ChecksumChartemp_L: Char;
-        ChecksumChar_L: Char;
-        Checksum_L: Integer;
-        ChecksumVar_L: Integer;
-    begin
-        StartChar_L := 'š';
-        StopChar_L := 'œ';
-        Checksum_L := 104;
-
-        while StrLen(SourceText_P) < 9 do
-            SourceText_P := '0' + SourceText_P;
-
-        for i_L := 1 to StrLen(SourceText_P) do begin
-            CurrentChar_L := SourceText_P[i_L];
-            Checksum_L := Checksum_L + (i_L * (CurrentChar_L - 32));
-        end;
-        ChecksumChartemp_L := Checksum_L mod 103;
-
-        SourceText_P := ConvertStr(SourceText_P, ' ', '€');
-
-        case true of
-            ChecksumChartemp_L = 0:
-                ChecksumChar_L := 176;
-            (ChecksumChartemp_L > 0) and (ChecksumChartemp_L < 95):
-                ChecksumChar_L := ChecksumChartemp_L + 32;
-            (ChecksumChartemp_L >= 95) and (ChecksumChartemp_L <= 101):
-                ChecksumChar_L := ChecksumChartemp_L + 105;
-            (ChecksumChartemp_L = 102):
-                ChecksumChar_L := 213;
-            (ChecksumChartemp_L >= 103) and (ChecksumChartemp_L <= 106):
-                ChecksumChar_L := ChecksumChartemp_L + 114;
-        end;
-
-        ChecksumVar_L := ChecksumChar_L;
-
-        Barcode_R := StrSubstNo('%1%2%3%4', StartChar_L, SourceText_P, ChecksumChar_L, StopChar_L);
-        exit(Barcode_R);
-    end;
-
-    procedure CreateBarcode2_128b(SourceText_P: Text[30]) Barcode_R: Text[30]
-    var
-        barcodevorb_L: Text[30];
-    begin
-        //Barcode := StrSubstNo('%1%2%3%4',StartChar,SourceText,ChecksumChar,StopChar);
-        barcodevorb_L := SourceText_P;
-
-        while StrLen(barcodevorb_L) < 13 do begin
-            barcodevorb_L := '0' + barcodevorb_L;
-        end;
-
-        Barcode_R := barcodevorb_L;
-
-        exit(Barcode_R);
-    end;
 }
 

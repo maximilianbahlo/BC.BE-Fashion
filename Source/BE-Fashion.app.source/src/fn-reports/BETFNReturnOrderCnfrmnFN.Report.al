@@ -184,7 +184,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     column(ExternalDocumentNo_SalesHeader; "Sales Header"."External Document No.")
                     {
                     }
-                    column(DocNoBarcode_HeaderNew; TempBarcodeTenantMedia_GTT.Content)
+                    column(DocNoBarcode_HeaderNew; DocNoBarcodeBase64)
                     {
                     }
                 }
@@ -1350,6 +1350,8 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 Language_LC: Codeunit Language;
                 InStream_L: InStream;
                 OutStream_L: OutStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 // FN TB 22.07.14 ...
                 Customer_GT.Get("Sell-to Customer No.");
@@ -1446,23 +1448,12 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 end;
                 // ... FN TB 22.07.14
 
-                // BEDAV SF 20.05.16...
-                Clear(BarcodeScanMgt_LC);
-                Clear(BarcodeTempBlob_GC);
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
-                                                                    "No.",
-                                                                    false,
-                                                                    1200, //Width
-                                                                    300 //Height
-                                                                    );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
-                //...BEDAV SF 20.05.16
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sales Header"."No."));
+
             end;
         }
     }
@@ -1638,10 +1629,8 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         Customer_GT: Record Customer;
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         CurrExchRate: Record "Currency Exchange Rate";
         TempBlob_GC: Codeunit "Temp Blob";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         SalesCountPrinted: Codeunit "Sales-Printed";
         FormatAddr: Codeunit "Format Address";
         SegManagement: Codeunit SegManagement;
@@ -1743,6 +1732,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         SizeLbl: Label 'Size';
         UomLbl: Label 'UOM';
         QuantityLbl: Label 'Quantity';
+        DocNoBarcodeBase64: Text;
         AmountLbl: Label 'Amount';
 
     procedure InitLogInteraction()

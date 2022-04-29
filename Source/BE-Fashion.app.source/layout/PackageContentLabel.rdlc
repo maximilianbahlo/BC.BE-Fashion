@@ -11,6 +11,160 @@
       <rd:DataSourceID>c3a8e22f-80cf-4e36-964f-5aa093a7c9bd</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="No_PackageHeader">
+          <DataField>No_PackageHeader</DataField>
+        </Field>
+        <Field Name="Package_ContentCaption">
+          <DataField>Package_ContentCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="Recipient_Caption">
+          <DataField>Recipient_Caption</DataField>
+        </Field>
+        <Field Name="DestinationNo_WhsShipHeader">
+          <DataField>DestinationNo_WhsShipHeader</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+        <Field Name="Sender_Caption">
+          <DataField>Sender_Caption</DataField>
+        </Field>
+        <Field Name="CompanyAddr1">
+          <DataField>CompanyAddr1</DataField>
+        </Field>
+        <Field Name="CompanyAddr2">
+          <DataField>CompanyAddr2</DataField>
+        </Field>
+        <Field Name="CompanyAddr3">
+          <DataField>CompanyAddr3</DataField>
+        </Field>
+        <Field Name="CompanyAddr4">
+          <DataField>CompanyAddr4</DataField>
+        </Field>
+        <Field Name="CompanyAddr5">
+          <DataField>CompanyAddr5</DataField>
+        </Field>
+        <Field Name="CompanyAddr6">
+          <DataField>CompanyAddr6</DataField>
+        </Field>
+        <Field Name="CompanyAddr7">
+          <DataField>CompanyAddr7</DataField>
+        </Field>
+        <Field Name="CompanyAddr8">
+          <DataField>CompanyAddr8</DataField>
+        </Field>
+        <Field Name="LogoPositiononDocuments_SalesSetup">
+          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
+        </Field>
+        <Field Name="BoxCaption">
+          <DataField>BoxCaption</DataField>
+        </Field>
+        <Field Name="WeightCaption">
+          <DataField>WeightCaption</DataField>
+        </Field>
+        <Field Name="Package_Header_Weight">
+          <DataField>Package_Header_Weight</DataField>
+        </Field>
+        <Field Name="Package_Header_WeightFormat">
+          <DataField>Package_Header_WeightFormat</DataField>
+        </Field>
+        <Field Name="kgCaption">
+          <DataField>kgCaption</DataField>
+        </Field>
+        <Field Name="DocNoAsBarcodeNew_G">
+          <DataField>DocNoAsBarcodeNew_G</DataField>
+        </Field>
+        <Field Name="ShipNo_PackageLine">
+          <DataField>ShipNo_PackageLine</DataField>
+        </Field>
+        <Field Name="Number_PackageLine">
+          <DataField>Number_PackageLine</DataField>
+        </Field>
+        <Field Name="ItemNo_PackageLine_Caption">
+          <DataField>ItemNo_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_PackageLine">
+          <DataField>ItemNo_PackageLine</DataField>
+        </Field>
+        <Field Name="Description_Item_Caption">
+          <DataField>Description_Item_Caption</DataField>
+        </Field>
+        <Field Name="Description_Item">
+          <DataField>Description_Item</DataField>
+        </Field>
+        <Field Name="SizeRun_PackageLine_Caption">
+          <DataField>SizeRun_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="SizeRun_PackageLine">
+          <DataField>SizeRun_PackageLine</DataField>
+        </Field>
+        <Field Name="Size_PackageLine_Caption">
+          <DataField>Size_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Size_PackageLine">
+          <DataField>Size_PackageLine</DataField>
+        </Field>
+        <Field Name="Colour_PackageLine_Caption">
+          <DataField>Colour_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Colour_PackageLine">
+          <DataField>Colour_PackageLine</DataField>
+        </Field>
+        <Field Name="ColourDescription_PackageLine">
+          <DataField>ColourDescription_PackageLine</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLine_Caption">
+          <DataField>Quantity_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLine">
+          <DataField>Quantity_PackageLine</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLineFormat">
+          <DataField>Quantity_PackageLineFormat</DataField>
+        </Field>
+        <Field Name="Total_Caption">
+          <DataField>Total_Caption</DataField>
+        </Field>
+        <Field Name="TotalQty">
+          <DataField>TotalQty</DataField>
+        </Field>
+        <Field Name="TotalQtyFormat">
+          <DataField>TotalQtyFormat</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -37,7 +191,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!Sender_Caption.Value)</Value>
+                                      <Value>=First(Fields!Sender_Caption.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -70,7 +224,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto" />
+                                      <Value />
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -103,7 +257,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr1.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr1.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -136,7 +290,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr2.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr2.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -169,7 +323,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr3.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr3.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -202,7 +356,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr4.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr4.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -235,7 +389,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr5.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr5.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -268,7 +422,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr6.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr6.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -301,7 +455,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr7.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr7.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -334,7 +488,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!CompanyAddr8.Value)</Value>
+                                      <Value>=First(Fields!CompanyAddr8.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -367,7 +521,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!BoxCaption.Value)</Value>
+                                      <Value>=First(Fields!BoxCaption.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -397,7 +551,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!No_PackageHeader.Value)</Value>
+                                      <Value>=First(Fields!No_PackageHeader.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -428,7 +582,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!WeightCaption.Value)</Value>
+                                      <Value>=First(Fields!WeightCaption.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -458,7 +612,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!Package_Header_Weight.Value)</Value>
+                                      <Value>=First(Fields!Package_Header_Weight.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -490,7 +644,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!kgCaption.Value)</Value>
+                                      <Value>=First(Fields!kgCaption.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -546,7 +700,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ItemNo_PackageLine_Caption.Value</Value>
+                                                    <Value>=Fields!ItemNo_PackageLine_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -583,7 +737,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_Item_Caption.Value</Value>
+                                                    <Value>=Fields!Description_Item_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -620,7 +774,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Size_PackageLine_Caption.Value</Value>
+                                                    <Value>=Fields!Size_PackageLine_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -655,7 +809,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Colour_PackageLine_Caption.Value</Value>
+                                                    <Value>=Fields!Colour_PackageLine_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -692,7 +846,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Quantity_PackageLine_Caption.Value</Value>
+                                                    <Value>=Fields!Quantity_PackageLine_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -734,7 +888,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ItemNo_PackageLine.Value</Value>
+                                                    <Value>=Fields!ItemNo_PackageLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -764,7 +918,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_Item.Value</Value>
+                                                    <Value>=Fields!Description_Item.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -794,7 +948,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Size_PackageLine.Value</Value>
+                                                    <Value>=Fields!Size_PackageLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -822,7 +976,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Colour_PackageLine.Value &amp; " " &amp; Fields!ColourDescription_PackageLine.Value</Value>
+                                                    <Value>=Fields!Colour_PackageLine.Value &amp; " " &amp; Fields!ColourDescription_PackageLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -852,7 +1006,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Quantity_PackageLine.Value</Value>
+                                                    <Value>=Fields!Quantity_PackageLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -886,7 +1040,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -912,7 +1066,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -938,7 +1092,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -965,7 +1119,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Total_Caption.Value</Value>
+                                                    <Value>=Fields!Total_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -995,7 +1149,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Last(Fields!TotalQty.Value)</Value>
+                                                    <Value>=Last(Fields!TotalQty.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -1077,7 +1231,7 @@
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!Package_ContentCaption.Value + " " + 
+                                      <Value>=Fields!Package_ContentCaption.Value + " " + 
 Fields!No_PackageHeader.Value</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
@@ -1110,7 +1264,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr7.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr7.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1140,7 +1294,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr6.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr6.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1170,7 +1324,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr5.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr5.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1200,7 +1354,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr4.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr4.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1230,7 +1384,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr3.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr3.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1260,7 +1414,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr2.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr2.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1290,7 +1444,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!ShipToAddr1.Value)</Value>
+                                      <Value>=First(Fields!ShipToAddr1.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1320,7 +1474,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!DestinationNo_WhsShipHeader.Value)</Value>
+                                      <Value>=First(Fields!DestinationNo_WhsShipHeader.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>7pt</FontSize>
@@ -1350,7 +1504,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=First(Fields!Recipient_Caption.Value)</Value>
+                                      <Value>=First(Fields!Recipient_Caption.Value)</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -1380,7 +1534,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!ShipNo_PackageLine.Value</Value>
+                                      <Value>=Fields!ShipNo_PackageLine.Value</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -1411,7 +1565,7 @@ Fields!No_PackageHeader.Value</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Parameters!ShipNo_lbl.Value</Value>
+                                      <Value>=Parameters!ShipNo_lbl.Value</Value>
                                       <Style>
                                         <FontFamily>Segoe UI</FontFamily>
                                         <FontSize>8pt</FontSize>
@@ -1439,9 +1593,9 @@ Fields!No_PackageHeader.Value</Value>
                             </Textbox>
                             <Image Name="Barcode">
                               <Source>Database</Source>
-                              <Value>=Fields!DocNoAsBarcodeNew_G_PackageHeader.Value</Value>
+                              <Value>=Convert.FromBase64String(Fields!BarcodeBlob.Value)</Value>
                               <MIMEType>image/jpeg</MIMEType>
-                              <Sizing>Fit</Sizing>
+                              <Sizing>Clip</Sizing>
                               <Top>4.4908cm</Top>
                               <Left>4.85278cm</Left>
                               <Height>32.00013pt</Height>
@@ -1589,158 +1743,4 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>06f547dc-8893-453a-8a04-5563ff7ca70e</rd:ReportID>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="No_PackageHeader">
-          <DataField>No_PackageHeader</DataField>
-        </Field>
-        <Field Name="Package_ContentCaption">
-          <DataField>Package_ContentCaption</DataField>
-        </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="Recipient_Caption">
-          <DataField>Recipient_Caption</DataField>
-        </Field>
-        <Field Name="DestinationNo_WhsShipHeader">
-          <DataField>DestinationNo_WhsShipHeader</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-        <Field Name="Sender_Caption">
-          <DataField>Sender_Caption</DataField>
-        </Field>
-        <Field Name="CompanyAddr1">
-          <DataField>CompanyAddr1</DataField>
-        </Field>
-        <Field Name="CompanyAddr2">
-          <DataField>CompanyAddr2</DataField>
-        </Field>
-        <Field Name="CompanyAddr3">
-          <DataField>CompanyAddr3</DataField>
-        </Field>
-        <Field Name="CompanyAddr4">
-          <DataField>CompanyAddr4</DataField>
-        </Field>
-        <Field Name="CompanyAddr5">
-          <DataField>CompanyAddr5</DataField>
-        </Field>
-        <Field Name="CompanyAddr6">
-          <DataField>CompanyAddr6</DataField>
-        </Field>
-        <Field Name="CompanyAddr7">
-          <DataField>CompanyAddr7</DataField>
-        </Field>
-        <Field Name="CompanyAddr8">
-          <DataField>CompanyAddr8</DataField>
-        </Field>
-        <Field Name="LogoPositiononDocuments_SalesSetup">
-          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
-        </Field>
-        <Field Name="BoxCaption">
-          <DataField>BoxCaption</DataField>
-        </Field>
-        <Field Name="WeightCaption">
-          <DataField>WeightCaption</DataField>
-        </Field>
-        <Field Name="Package_Header_Weight">
-          <DataField>Package_Header_Weight</DataField>
-        </Field>
-        <Field Name="Package_Header_WeightFormat">
-          <DataField>Package_Header_WeightFormat</DataField>
-        </Field>
-        <Field Name="kgCaption">
-          <DataField>kgCaption</DataField>
-        </Field>
-        <Field Name="DocNoAsBarcodeNew_G">
-          <DataField>DocNoAsBarcodeNew_G</DataField>
-        </Field>
-        <Field Name="ShipNo_PackageLine">
-          <DataField>ShipNo_PackageLine</DataField>
-        </Field>
-        <Field Name="Number_PackageLine">
-          <DataField>Number_PackageLine</DataField>
-        </Field>
-        <Field Name="ItemNo_PackageLine_Caption">
-          <DataField>ItemNo_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_PackageLine">
-          <DataField>ItemNo_PackageLine</DataField>
-        </Field>
-        <Field Name="Description_Item_Caption">
-          <DataField>Description_Item_Caption</DataField>
-        </Field>
-        <Field Name="Description_Item">
-          <DataField>Description_Item</DataField>
-        </Field>
-        <Field Name="SizeRun_PackageLine_Caption">
-          <DataField>SizeRun_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="SizeRun_PackageLine">
-          <DataField>SizeRun_PackageLine</DataField>
-        </Field>
-        <Field Name="Size_PackageLine_Caption">
-          <DataField>Size_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Size_PackageLine">
-          <DataField>Size_PackageLine</DataField>
-        </Field>
-        <Field Name="Colour_PackageLine_Caption">
-          <DataField>Colour_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Colour_PackageLine">
-          <DataField>Colour_PackageLine</DataField>
-        </Field>
-        <Field Name="ColourDescription_PackageLine">
-          <DataField>ColourDescription_PackageLine</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLine_Caption">
-          <DataField>Quantity_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLine">
-          <DataField>Quantity_PackageLine</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLineFormat">
-          <DataField>Quantity_PackageLineFormat</DataField>
-        </Field>
-        <Field Name="Total_Caption">
-          <DataField>Total_Caption</DataField>
-        </Field>
-        <Field Name="TotalQty">
-          <DataField>TotalQty</DataField>
-        </Field>
-        <Field Name="TotalQtyFormat">
-          <DataField>TotalQtyFormat</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>

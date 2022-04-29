@@ -45,7 +45,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 column(DocNoAsBarcode; DocNoAsBarcode_G)
                 {
                 }
-                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
+                column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64)
                 {
                 }
             }
@@ -68,7 +68,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 column(LineNo_PostedWhseReceiptLine; "Line No.")
                 {
                 }
-                column(EANAsBarcode; EANAsBarcode_G)
+                column(EANAsBarcode; EANBarcodeBase64)
                 {
                 }
                 column(ItemNo_PostedWhseRcpLine; "Item No.")
@@ -110,11 +110,17 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 var
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
                     CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
+                    BETCODFunctions: Codeunit "BET COD Functions";
+                    BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 begin
-                    if "BET FN EAN Code" <> '' then
-                        EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("BET FN EAN Code")
-                    else
-                        EANAsBarcode_G := '';
+                    if "BET FN EAN Code" <> '' then begin
+                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                        Clear(EANBarcodeBase64);
+                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                    end else
+                        EANBarcodeBase64 := '';
 
                     if not Item_GT.Get("Item No.") then
                         Clear(Item_GT);
@@ -488,25 +494,15 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
-                //FN ROP 15.06.18...
-                Clear(TempBlob_GC);
-                Clear(BarcodeScanMgt_LC);
-                TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
-                                                                    "No.",
-                                                                    false,
-                                                                    1200, //Width
-                                                                    300 //Height
-                                                                    );
-                if BarcodeTempBlob_GC.HasValue() then begin
-                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
-                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
-                //statt:DocNoAsBarcode_G := CreateVariantsandmore_LT.Code39("No.");
-                // ...FN ROP 15.06.18
+                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                Clear(DocNoBarcodeBase64);
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Posted Whse. Receipt Header"."No."));
+
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
@@ -623,11 +619,9 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         Item_GT: Record Item;
         PostedWhseReceiptLine_GT: Record "Posted Whse. Receipt Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
         BarcodeTempBlob_GC: Codeunit "Temp Blob";
         DocNoAsBarcode_G: Text[25];
-        EANAsBarcode_G: Text[20];
         [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
@@ -637,6 +631,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintItemPicture_G: Boolean;
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
         ReportItemNo_G: Code[20];
 
     local procedure GetLocation(LocationCode: Code[10])

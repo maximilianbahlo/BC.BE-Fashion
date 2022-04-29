@@ -31,7 +31,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                 column(Head_CopyText; CopyText_G)
                 {
                 }
-                column(Head_BarcodePullBackNo; BarcodePullBackNo_G)
+                column(Head_BarcodePullBackNo; DocNoBarcodeBase64)
                 {
                 }
                 column(Head_PullBackNo; "Pull Back Scan Request"."Document No.")
@@ -142,7 +142,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                 column(Head_DoNotPost; DoNotPost_G)
                 {
                 }
-                column(BarcodeBlob; TempTenantMedia_GTT.Content)
+                column(BarcodeBlob; EANBarcodeBase64)
                 {
                 }
                 dataitem("Comment Line"; "Comment Line")
@@ -308,7 +308,9 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                 PullBackHeader_GT.CalcFields("Return Reason Description");
 
-                BarcodePullBackNo_G := CreateBarcode_LC.Code39("Document No.");
+                // Barcode
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Document No."));
+
                 if PullBackHeader_GT."All Sizes" then
                     TextAllSizes_G := ReturnAllSizesOfItemColour_Txt
                 else
@@ -347,17 +349,6 @@ report 5594102 "BET FN Pull Back Scan Request"
                         TempPullBackSKUperLocation_GTT."Inventory Quantity" += PullBackSKUPerLocation_LT."Inventory Quantity";
                         TempPullBackSKUperLocation_GTT.Modify();
                     until PullBackSKUPerLocation_LT.Next() = 0;
-
-                Clear(TempBlob_GC);
-                Clear(BarcodeManagement_LC);
-                TempTenantMedia_GTT.Reset();
-                TempTenantMedia_GTT.DeleteAll();
-                BarcodeManagement_LC.EncodeCode128("Document No.", false, 3, TempBlob_GC);
-                if TempBlob_GC.HasValue() then begin
-                    TempBlob_GC.CreateInStream(InStream_L);
-                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                    CopyStream(OutStream_L, InStream_L);
-                end;
             end;
 
             trigger OnPreDataItem()
@@ -417,20 +408,19 @@ report 5594102 "BET FN Pull Back Scan Request"
         Item_GT: Record Item;
         ItemCategory_GT: Record "Item Category";
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
-        TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
         Copy_Lbl: Label 'COPY';
         ReturnAllSizesOfItemColour_Txt: Label 'Return ALL sizes of the item colour!';
         OnlyPrintedSizes_Txt: Label 'Only printed sizes!';
         DateOfCalc_Txt: Label '(Date of calculation %1)', Comment = '%1 = PullBackHeader_GT."Update SKU per Location Date"';
         SumQuantity_G: Decimal;
-        BarcodePullBackNo_G: Code[80];
         CompanyToUse_G: Text;
         TextAllSizes_G: Text;
         SKUCalcAtDate_G: Text;
         CopyText_G: Text;
         DoNotPost_G: Text;
         LineDescription_G: Text;
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
         ItemCategory_Lbl: Label 'Item Category';
         ItemNo2_Lbl: Label 'Item No. 2';
         Colour_Lbl: Label 'Colour';
@@ -460,5 +450,7 @@ report 5594102 "BET FN Pull Back Scan Request"
         NoOfLoops_G: Integer;
         PrintSizes_G: Boolean;
         FirstSize_G: Boolean;
+        BETCODFunctions: Codeunit "BET COD Functions";
+        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
 }
 
