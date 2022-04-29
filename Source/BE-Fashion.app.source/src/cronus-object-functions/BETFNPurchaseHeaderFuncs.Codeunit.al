@@ -105,6 +105,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     procedure CalcLeadTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; FieldNo_P: Integer)
     var
         LeadTimeCalc_L: Text;
+        IsHandled: Boolean;
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB38
@@ -119,8 +120,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
                         PurchaseHeader_PT.Validate(PurchaseHeader_PT."BET FN Shipment Date Ex Work", PurchaseHeader_PT."Expected Receipt Date");
             PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Lead Time Calculation"), PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."BET FN Shipment Date Ex Work"):
                 if Format(PurchaseHeader_PT."Lead Time Calculation") <> '' then begin
-                    if PurchaseHeader_PT."BET FN Shipment Date Ex Work" <> 0D then
-                        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Expected Receipt Date", CalcDate(PurchaseHeader_PT."Lead Time Calculation", PurchaseHeader_PT."BET FN Shipment Date Ex Work"));
+                    if PurchaseHeader_PT."BET FN Shipment Date Ex Work" <> 0D then begin
+                        OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(PurchaseHeader_PT, FieldNo_P, IsHandled);
+                        if not IsHandled then
+                            PurchaseHeader_PT.Validate(PurchaseHeader_PT."Expected Receipt Date", CalcDate(PurchaseHeader_PT."Lead Time Calculation", PurchaseHeader_PT."BET FN Shipment Date Ex Work"));
+                    end;
                     if (PurchaseHeader_PT."BET FN Shipment Date Ex Work" = 0D) and
                        (PurchaseHeader_PT."Expected Receipt Date" <> 0D)
                     then begin
@@ -396,6 +400,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         // amounts will be updated while purchase order gets released anyway
         if (PurchaseHeader_PT."VAT Base Discount %" = xPurchaseHeader_PT."VAT Base Discount %") then
             IsHandled_P := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
