@@ -227,12 +227,10 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Option Order End Date';
         }
-        field(5079364; "BET FN Customer Type"; Option)
+        field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Option Order End Date';
-            OptionCaption = 'Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner';
-            OptionMembers = "Whole Sale Customer","Retail Customer",Agent,"Sub Agent","Licence Partner","Franchise Partner";
+            Caption = 'Customer Type';
         }
         field(5079365; "BET FN Business Type"; Option)
         {

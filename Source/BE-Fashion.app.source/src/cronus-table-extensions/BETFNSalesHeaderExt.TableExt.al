@@ -433,12 +433,10 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 UpdateSalesLines(FieldCaption("BET FN Option Order End Date"), false);
             end;
         }
-        field(5079364; "BET FN Customer Type"; Option)
+        field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
-            OptionCaption = 'Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner';
-            OptionMembers = "Whole Sale Customer","Retail Customer",Agent,"Sub Agent","Licence Partner","Franchise Partner";
 
             trigger OnValidate()
             begin

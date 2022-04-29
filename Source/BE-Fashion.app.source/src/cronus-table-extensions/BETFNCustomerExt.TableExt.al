@@ -233,12 +233,10 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
         }
-        field(5079364; "BET FN Customer Type"; Option)
+        field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
-            OptionCaption = 'Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse';
-            OptionMembers = "Whole Sale Customer","Retail Customer",Agent,"Sub Agent","Licence Partner","Franchise Partner",Diverse;
         }
         field(5079365; "BET FN Business Type"; Option)
         {

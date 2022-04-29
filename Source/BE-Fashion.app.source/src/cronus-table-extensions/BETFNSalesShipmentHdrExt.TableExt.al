@@ -169,12 +169,10 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Option Order End Date';
         }
-        field(5079364; "BET FN Customer Type"; Option)
+        field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
-            OptionCaption = 'Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner';
-            OptionMembers = "Whole Sale Customer","Retail Customer",Agent,"Sub Agent","Licence Partner","Franchise Partner";
         }
         field(5079365; "BET FN Business Type"; Option)
         {
