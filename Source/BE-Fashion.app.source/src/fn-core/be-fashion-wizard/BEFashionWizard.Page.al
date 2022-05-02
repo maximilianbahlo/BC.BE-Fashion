@@ -198,6 +198,31 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     }
                 }
             }
+            group(Step6)
+            {
+                Visible = Step6Visible;
+                group("Demo Data")
+                {
+                    Caption = 'Step 6: BE-Fashion Demo Data';
+                    group("DemoData")
+                    {
+                        Caption = 'Would you like to create BE-Fashion demo data?';
+                        InstructionalText = 'Specific demo data required for the use of BE-Fashion is generated.';
+
+                        field(CreateDemoData;CreateDemoData)
+                        {
+                            Caption = 'Create BE-Fashion Demo Data';
+                            ApplicationArea = All;
+                            ToolTip = 'Specifies if BE-Fashion Demo Data will be created.';
+                            
+                            trigger OnValidate()
+                            begin
+                                BETFNDemoCreateData.CreateFNDemoData(CreateDemoData);
+                            end;
+                        }
+                    }
+                }
+            }
             group(Finish)
             {
                 Visible = StepFinalVisible;
@@ -262,6 +287,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         MediaResourcesDone: Record "Media Resources";
         MediaResourcesStandard: Record "Media Resources";
         BETFNFashionSetupWizardCodeunit: Codeunit "BET FN Fashion Setup Wizard";
+        BETFNDemoCreateData: Codeunit "BET FN Demo Create Data";
         BackActionEnabled: Boolean;
         CreateOrderTypePurchaseBooleanSettings: Boolean;
         CreateOrderTypeSaleBooleanSettings: Boolean;
@@ -272,16 +298,18 @@ page 5079276 "BET FN Fashion Setup Wizard"
         NoSeriesDefaultBooleanSettings: Boolean;
         CreatePurchaseDefaultSettings: Boolean;
         CreateSalesDefaultSettings: Boolean;
+        CreateDemoData: Boolean;
         StartVisible: Boolean;
         Step1Visible: Boolean;
         Step2Visible: Boolean;
         Step3Visible: Boolean;
         Step4Visible: Boolean;
         Step5Visible: Boolean;
+        Step6Visible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
         QuitLabel: Label 'Do you want to exit and lose all progress?';
-        Step: Option Start,Step1,Step2,Step3,Step4,Step5,Final;
+        Step: Option Start,Step1,Step2,Step3,Step4,Step5,Step6,Final;
 
     trigger OnInit();
     begin
@@ -331,6 +359,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 ShowStep4();
             Step::Step5:
                 ShowStep5();
+            Step::Step6:
+                ShowStep6();
             Step::Final:
                 ShowStepFinal();
         end;
@@ -392,6 +422,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step5Visible := true;
     end;
 
+    local procedure ShowStep6();
+    begin
+        Step6Visible := true;
+    end;
+
     local procedure ShowStepFinal();
     begin
         StepFinalVisible := true;
@@ -412,6 +447,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step3Visible := false;
         Step4Visible := false;
         Step5Visible := false;
+        Step6Visible := false;
         StepFinalVisible := false;
     end;
 
@@ -428,10 +464,10 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     local procedure SetDefaultValues()
     begin
-        CreateLogisticsDefaultSettings := true;
-        CreateMasterdataDefaultSettings := true;
-        CreatePurchaseDefaultSettings := true;
-        CreateSalesDefaultSettings := true;
+        CreateLogisticsDefaultSettings := false;
+        CreateMasterdataDefaultSettings := false;
+        CreatePurchaseDefaultSettings := false;
+        CreateSalesDefaultSettings := false;
     end;
 
 
