@@ -60,11 +60,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 1: Master Data';
                     group("Master Data")
                     {
-                        Caption = 'Would you like to use the standard settings for the BE-Fashion master data model?';
+                        Caption = 'Would you like to use the default settings for the BE-Fashion master data model?';
                         InstructionalText = 'This makes article variants and associated master data such as article hierarchy, brands and seasons mandatory.';
                         field("Master Data Default Settings"; CreateMasterdataDefaultSettings)
                         {
-                            Caption = 'Default Settings';
+                            Caption = 'Use Default Settings';
                             ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
 
@@ -86,11 +86,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 2: Purchase';
                     group("Purchase")
                     {
-                        Caption = 'Would you like to use the standard settings for the BE-Fashion purchase module?';
+                        Caption = 'Would you like to use the default settings for the BE-Fashion purchase module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
                         field("Purchase Default Settings"; CreatePurchaseDefaultSettings)
                         {
-                            Caption = 'Default Settings';
+                            Caption = 'Use Default Settings';
                             ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
 
@@ -123,12 +123,12 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 3: Sales';
                     group("Sales")
                     {
-                        Caption = 'Would you like to use the standard settings for the BE-Fashion sales module?';
+                        Caption = 'Would you like to use the default settings for the BE-Fashion sales module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
                         field("Sales Default Settings"; CreateSalesDefaultSettings)
                         {
-                            Caption = 'Default Settings';
+                            Caption = 'Use Default Settings';
                             ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
@@ -182,12 +182,12 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 5: Logistics';
                     group(Log)
                     {
-                        Caption = 'Would you like to use the standard settings for the BE-Fashion logistics module?';
+                        Caption = 'Would you like to use the default settings for the BE-Fashion logistics module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
                         field("Logistic"; CreateLogisticsDefaultSettings)
                         {
-                            Caption = 'Default Settings';
+                            Caption = 'Use Default Settings';
                             ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
