@@ -4815,36 +4815,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Availability Matrix Ln - Field Unit Price - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 2503739315 - Field 109164251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CharA</source>
-          <target state="translated">CharA</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Barcode Helper - Field CharA - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2503739315 - Field 2022254102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CharB</source>
-          <target state="translated">CharB</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Barcode Helper - Field CharB - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2503739315 - Field 1384557485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CharC</source>
-          <target state="translated">CharC</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Barcode Helper - Field CharC - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2503739315 - Field 4129991821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Encoding</source>
-          <target state="translated">Codierung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Barcode Helper - Field Encoding - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2503739315 - Field 1131619133 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Value</source>
-          <target state="translated">Wert</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Barcode Helper - Field Value - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2824170222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Bar Code Key</source>
           <target state="translated">Fashion Barcodeschlüssel EAN13</target>
@@ -20564,6 +20534,12 @@
           <target state="translated">Fashion Artikelvariante verwenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Item Variant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1397223153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use BE-Fashion Posting</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Whse. Posting CODs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2760942746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Item Category</source>
@@ -71265,11 +71241,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Colour - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3370920354 - Field 766285157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Blob</source>
-          <target state="translated">Farbbild</target>
+        <trans-unit id="Table 3370920354 - Field 460024088 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Picture</source>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Colour Blob - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Colour Picture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3370920354 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Colour Text</source>
@@ -86775,84 +86751,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Availability Calc Mgt - Method SetFullAvail - NamedType HyphenTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - NamedType 1088879578" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The label for this barcode is currently not supported.</source>
-          <target state="translated">Für diesen Barcode wird die Beschriftung derzeit nicht unterstützt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - NamedType LabelIsCurrentlyNotSupportedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - NamedType 1602787651" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The size must be between 1 and 5.</source>
-          <target state="translated">Die Größe muss zwischen 1 und 5 sein.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - NamedType SizeMustBeBetweenOneAndFiveErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 3071506236 - NamedType 1023304374" size-unit="char" translate="yes" xml:space="preserve">
-          <source>ES25-1: Numeric data only.</source>
-          <target state="translated">ES25-1: Nur numerische Werte erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method Encode2Of5 - NamedType NumericDataOnlyErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 3934593325 - NamedType 2838774292" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EI25-1: Data length invalid.</source>
-          <target state="translated">EI25-1: Codelänge ungültig.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method Encode2Of5Interleaved - NamedType DataLengthInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 882094722 - NamedType 2838774292" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EEAN13-1: Data length invalid. (Length must be 12 or 13)</source>
-          <target state="translated">EEAN13-1: Datenlänge ungültig (Länge muss zwischen 12 und 13 Zeichen sein).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodeEAN13 - NamedType DataLengthInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 882094722 - NamedType 1023304374" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EEAN13-2: Numeric data only.</source>
-          <target state="translated">EEAN13-2: Nur numerische Daten erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodeEAN13 - NamedType NumericDataOnlyErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 1519791339 - NamedType 2838774292" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EEAN14-1: Data length invalid. (Length must be 14)</source>
-          <target state="translated">EEAN14-1: Datenlänge ungültig (Länge muss 14 Zeichen sein).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodeEAN14 - NamedType DataLengthInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 2771752792 - NamedType 2675189268" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EEAN8-1: Invalid data length (7 or 9 numbers only).</source>
-          <target state="translated">EEAN8-1: Codelänge ungültig (7 oder 9 Ziffern).</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodeEAN8 - NamedType InvalidDataLengthErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 2771752792 - NamedType 1023304374" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EEAN8-2: Numeric data only.</source>
-          <target state="translated">EEAN8-2: Nur numerische Daten erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodeEAN8 - NamedType NumericDataOnlyErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 1486704416 - NamedType 1023304374" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPHARM-1: Numeric data only.</source>
-          <target state="translated">EPHARM-1: Nur numerische Werte erlaubt.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodePharmacode - NamedType NumericDataOnlyErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 1486704416 - NamedType 3609287775" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPHARM-2: Data cannot be longer than 6 digits.</source>
-          <target state="translated">EPHARM-2: Wert darf nicht länger als 6 Zeichen sein.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodePharmacode - NamedType DataCannotBeLongerThanErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 1486704416 - NamedType 3840802376" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPHARM-3: Data invalid.</source>
-          <target state="translated">EPHARM-3: Ungültiger Wert.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodePharmacode - NamedType DataInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2510231323 - Method 1486704416 - NamedType 3658193841" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPHARM-4: Data must be between 3 and 131070.</source>
-          <target state="translated">EPHARM-4: Der Wert muss zwischen 3 - 131070 liegen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Barcode Mgt - Method EncodePharmacode - NamedType DataMustBeBetweenErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 7708714 - Method 2677363324 - NamedType 300722734" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancelation not possible.</source>
           <target state="translated">Storno nicht möglich, da nicht genügende Restmenge.</target>
@@ -88010,6 +87908,24 @@
           <target state="translated">Tabelle %1 - Daten löschen</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Delete EDI Data Archive - Method INSLSRPTArchive_DeleteOldData - NamedType DeleteDataTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1277632512 - Method 1000643081 - NamedType 3489222166" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create BE-Fashion Demo Data</source>
+          <target state="translated">BE-Fashion Demodaten erstellen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Create Data - Method CreateFNDemoData - NamedType CreateFNDemoData_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2325217911 - Method 2224120845 - NamedType 437566331" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 %3</source>
+          <target state="translated">%1 %2 %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = "Item No.", %2 = "Source Type", %3 = "Source No."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Library Inventory - Method CreatePriceList - NamedType PriceListDesc_Txt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2325217911 - Method 2224120845 - NamedType 548750858" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 %3</source>
+          <target state="translated">%1 %2 %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = "Item No.", %2 = "Source Type", %3 = "Source No."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Library Inventory - Method CreatePriceList - NamedType PriceListDescription_Txt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3290962964 - Method 2896946720 - NamedType 2633335253" size-unit="char" translate="yes" xml:space="preserve">
           <source>The dimensions that are used in transfer order %1, line no. %2 are not valid. %3.</source>
@@ -91683,6 +91599,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Label Print Job Mgt - Method ScanBarcode - NamedType BarcodeUnknownMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 64759350 - NamedType 1997258928" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field "%1" must be part of the primary key in the Table "%2".</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Lib. Utility - NamedType KeyNotFoundError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3458123748 - NamedType 2202893579" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sorry, you can't create a %1 from this device.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Company Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType CanNotOpenCompanyFromDevicelMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3458123748 - NamedType 2300894749" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set up a BE-Fashion company</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType EvaluationNotificationLinkTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3458123748 - NamedType 647376398" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ready to try BE-Fashion for Business Central with your own company data? We’ll walk you through the setup.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType EvaluationNotificationMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3458123748 - NamedType 3947099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partner Agreement has not been accepted.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType PartnerAgreementNotAcceptedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4038828709 - Method 1001269623 - NamedType 3588080511" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are already lines existing.</source>
           <target state="translated">Es existieren bereits Zeilen.</target>
@@ -92072,6 +92018,24 @@
           <target state="translated">Kommissionierwagen wird gerade von Benutzer %1 für Kommissionierung %2 verwendet.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Multi Pick Whse Mgt - Method FindWhseActivitityPerPickingCarriage - NamedType PickCarrInUseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2583532668 - Method 3664897197 - NamedType 1359744605" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Picking Carriage found for scanned input %1</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 is scanned value text</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Multi Pick Whse Mgt - Method GetErrorMessageNoPickCarriageFound - NamedType NoPickCarriageFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2583532668 - Method 357165022 - NamedType 2799186395" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan/Record Picking Carriage</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Multi Pick Whse Mgt - Method GetPutBoxLabelPickMulitOrder - NamedType ScanRecordPickingCarriageLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2583532668 - Method 357165022 - NamedType 2466901630" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan Container</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Multi Pick Whse Mgt - Method GetPutBoxLabelPickMulitOrder - NamedType ScanContainerLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2583532668 - Method 1698436712 - NamedType 3993897000" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 was assigned User %3.</source>
@@ -97341,6 +97305,12 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method BETFNShowErrorForWhseSetup - NamedType OptionNotSupportedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 81045390 - Method 1274501948 - NamedType 3736592535" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please use the BE-Fashion posting codeunit.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method ShowErrorForWrongPostingCodeunit - NamedType WrongCodeunitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 318101443 - Method 3501113216 - NamedType 2562009768" size-unit="char" translate="yes" xml:space="preserve">
           <source>&amp;Ship,Ship &amp;and Create Invoice</source>
           <target state="translated">&amp;Liefern,Liefern &amp;und Rechnung errichten</target>
@@ -97400,6 +97370,12 @@
           <target state="translated">Abbruch durch Benutzer.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Shpt Funcs - Method CheckQty_FN - NamedType CancelledByUserErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2776323964 - Method 1274501948 - NamedType 3736592535" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please use the BE-Fashion posting codeunit.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Shpt Funcs - Method ShowErrorForWrongPostingCodeunit - NamedType WrongCodeunitErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 396329760 - Method 3662965247 - NamedType 143375440" size-unit="char" translate="yes" xml:space="preserve">
           <source>Should the Posting Date be changed to Workdate?</source>
@@ -104943,6 +104919,60 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Weight Shipment No Weight Che. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 463509775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Contact Information</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 4251469320" size-unit="char" translate="yes" xml:space="preserve">
+          <source>be-fashion-info@be-terna.com</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 2818731130" size-unit="char" translate="yes" xml:space="preserve">
+          <source>mailto:be-fashion-info@be-terna.com</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressMailToLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 4105051417" size-unit="char" translate="yes" xml:space="preserve">
+          <source>+49 34297 648 0</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType PhoneNoLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 267657989" size-unit="char" translate="yes" xml:space="preserve">
+          <source>https://www.be-terna.com/de/industrien/fashion</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType UrlTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Control 4058819640 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact us by phone or email. We will reply to you within the next 2 working days.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Control 4058819640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The test period has ended. Do you have questions or need more information?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Control 1121962313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Banner</source>
+          <target state="translated">Standard-Banner</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control StandardBanner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Action 914282563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OK</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Action ActionNext - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 425122102 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Report,Insert,Find Text</source>
           <target state="translated">Neu,Vorgang,Bericht,Einfügen,Text-Suche</target>
@@ -111873,6 +111903,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Control Statistic Colour Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1534843588 - Control 1003507325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Color Picker</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Control ColorPicker - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1534843588 - Action 3831446735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Co&amp;lours</source>
           <target state="translated">Fa&amp;rben</target>
@@ -111890,6 +111926,24 @@
           <target state="translated">Kreditorenfarben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Vendor Colours - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1534843588 - Action 945648246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Validate Colour Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1534843588 - Action 3036168020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Run Validate Colour Pictures - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1534843588 - Action 3036168020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Run Validate Colour Pictures - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2224008241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Colour Picture</source>
@@ -131745,6 +131799,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Reduction realized by transfer - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1397223153 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the BE-Fashion posting codeunits will be used for warehouse receipt and shipment posting.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use FN Whse. Posting CODs - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Control 975448000 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Masterdata</source>
           <target state="translated">Stammdaten</target>
@@ -132387,6 +132447,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Symb. Invalid Variants Matrix - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Action 4058819640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact Information</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Contact Information - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Action 4058819640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact Information</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Contact Information - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Action 3324780168 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Documents</source>
           <target state="translated">Belege</target>
@@ -132502,8 +132574,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 138642376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the standard settings for the BE-Fashion master data model?</source>
-          <target state="translated">Sie möchten die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-Fashion master data model?</source>
+          <target state="needs-adaptation">Sie möchten die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property Caption</note>
         </trans-unit>
@@ -132514,8 +132587,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data Default Settings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1857894334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default Settings</source>
-          <target state="translated">Standardeinstellungen</target>
+          <source>Use Default Settings</source>
+          <target state="needs-adaptation">Standardeinstellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data Default Settings - Property Caption</note>
         </trans-unit>
@@ -132532,8 +132606,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the standard settings for the BE-Fashion purchase module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das BE-Fashion Einkaufsmodul nutzen?</target>
+          <source>Would you like to use the default settings for the BE-Fashion purchase module?</source>
+          <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das BE-Fashion Einkaufsmodul nutzen?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase - Property Caption</note>
         </trans-unit>
@@ -132556,8 +132631,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase Default Settings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 2170980319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default Settings</source>
-          <target state="translated">Standardeinstellungen</target>
+          <source>Use Default Settings</source>
+          <target state="needs-adaptation">Standardeinstellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase Default Settings - Property Caption</note>
         </trans-unit>
@@ -132574,8 +132650,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the standard settings for the BE-Fashion sales module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das Verkaufsmodul BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-Fashion sales module?</source>
+          <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das Verkaufsmodul BE-Fashion nutzen?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales - Property Caption</note>
         </trans-unit>
@@ -132598,8 +132675,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales Default Settings - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 2177312434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default Settings</source>
-          <target state="translated">Standardeinstellungen</target>
+          <source>Use Default Settings</source>
+          <target state="needs-adaptation">Standardeinstellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales Default Settings - Property Caption</note>
         </trans-unit>
@@ -132646,8 +132724,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Log - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1979318928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the standard settings for the BE-Fashion logistics module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das Logistikmodul BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-Fashion logistics module?</source>
+          <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das Logistikmodul BE-Fashion nutzen?</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Log - Property Caption</note>
         </trans-unit>
@@ -132658,10 +132737,41 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistic - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 4105289148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default Settings</source>
-          <target state="translated">Standardeinstellungen</target>
+          <source>Use Default Settings</source>
+          <target state="needs-adaptation">Standardeinstellungen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistic - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3446166469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 6: BE-Fashion Demo Data</source>
+          <target state="translated">Schritt 6: BE-Fashion Demodaten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Demo Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 4012215381 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specific demo data required for the use of BE-Fashion is generated.</source>
+          <target state="translated">Es werden spezifische Demodaten generiert, die für die Nutzung von BE-Fashion erforderlich sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control DemoData - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 4012215381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to create BE-Fashion demo data?</source>
+          <target state="translated">Möchten Sie BE-Fashion Demodaten erstellen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control DemoData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3029919729 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if BE-Fashion Demo Data will be created.</source>
+          <target state="translated">Gibt an, ob BE-Fashion Demodaten erstellt werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDemoData - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3029919729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create BE-Fashion Demo Data</source>
+          <target state="translated">BE-Fashion Demodaten erstellen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDemoData - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Action 2438272767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Back</source>
@@ -173618,6 +173728,24 @@
           <target state="translated">Möchten Sie das Bild von Artikel %1, zugeordnete Farbe %2 löschen?</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action &amp;Delete Colour Picture - Method OnAction - NamedType DeletePictureQst</note>
+        </trans-unit>
+        <trans-unit id="Page 1468794617 - Action 945648246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action Validate Colour Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1468794617 - Action 3036168020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action Run Validate Colour Pictures - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1468794617 - Action 3036168020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Validate Colour Pictures</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Model Assigned Colours - Action Run Validate Colour Pictures - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2782619524 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Report,Model,Item,Export</source>
@@ -239505,6 +239633,102 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Test Database Activs - Action Aufträge erstellen - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3168606625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set up a BE-Fashion company</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 3716739058" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Are you sure that you want to cancel?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType AbortTrialQst</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 551720374" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the setups that we provide, and import or create items, customers, and vendors to do things like post invoices or use graphs and reports to analyze your finances.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType Content1Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 429317139" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If you decide to subscribe to Business Central, you can continue using the data and setup you create during the trial.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType Content2Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 297820724" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose Next to learn more about how to get started.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType Content3Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 1728885777" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please review the terms and conditions for using Business Central with your own company data.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType Content4Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - NamedType 1575154318" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View terms &amp; conditions</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType LinkLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 1167155820 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explore the benefits of BE-Fashion with your own company data for 30 days.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control Get started with a free 30-day trial - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 1167155820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Try BE-Fashion with your own data</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control Get started with a free 30-day trial - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 2440504920 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create demo data</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control CreateDemoDataCheckBox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 2178867479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>I accept the Terms &amp; Conditions</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control TermsAndConditionsCheckBox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 2102032765 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You can keep using the Cronus demo company for evaluation, also when the trial ends. Just go to My Settings and choose the Cronus company.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control We're ready, let's get started - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Control 2102032765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>We're ready, let's get started</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control We're ready, let's get started - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Action 2438272767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Back</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Action ActionBack - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Action 914282563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Action ActionNext - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3168606625 - Action 160654720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get started</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Action ActionStartTrial - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3111451903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Line Matrix</source>
           <target state="translated">Umlagerungszeile Matrix</target>
@@ -247402,8 +247626,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Package Archive Label - ReportDataItem Package Header Archive - Method OnAfterGetRecord - NamedType VatIdNoLbl</note>
         </trans-unit>
         <trans-unit id="Report 906279423 - ReportDataItem 135934865 - Method 3245603402 - NamedType 3040616122" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Package %1 from %2</source>
-          <target state="translated">Paket %1 von %2</target>
+          <source>Package %1 of %2</source>
+          <target state="needs-adaptation">Paket %1 von %2</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Package Archive Label - ReportDataItem Package Header Archive - Method OnAfterGetRecord - NamedType PackageFromLbl</note>
         </trans-unit>
@@ -247720,8 +247945,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Package Label - ReportDataItem Package Header - Method OnAfterGetRecord - NamedType VatIdNoLbl</note>
         </trans-unit>
         <trans-unit id="Report 599355377 - ReportDataItem 334256255 - Method 3245603402 - NamedType 3040616122" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Package %1 from %2</source>
-          <target state="translated">Paket %1 von %2</target>
+          <source>Package %1 of %2</source>
+          <target state="needs-adaptation">Paket %1 von %2</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Package Label - ReportDataItem Package Header - Method OnAfterGetRecord - NamedType PackageFromLbl</note>
         </trans-unit>
@@ -273951,12 +274177,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1428850034 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner,Diverse</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner,Diverse</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 89203833 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Def. Condition</source>
           <target state="translated">Standard-Kondition</target>
@@ -283659,12 +283879,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 384718590 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 384718590 - Field 674455676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>From Return Order</source>
           <target state="translated">Aus Reklamationnr.</target>
@@ -283996,16 +284210,11 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Currency Code Normal - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 4292978809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
-          <source>Option Order End Date</source>
-          <target state="translated">Optionauftrag Endedatum</target>
+          <source>Customer Type</source>
+          <target state="needs-adaptation">Optionauftrag Endedatum</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 889712798 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 1454096406 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Divison Code</source>
@@ -285003,6 +285212,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Rmdr Fin Chrg Ent Ext - Field BET FN Canceling Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 693655641 - Field 3883555732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
+          <source>BE-Fashion Evaluation Notification State</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Evaluation Notif State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 693655641 - Field 3883555732 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
+          <source>Disabled,Enabled,Clicked</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Evaluation Notif State - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 693655641 - Field 1808298987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
+          <source>BE-Fashion Buy Notification State</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Notification State - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 693655641 - Field 1808298987 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
+          <source>Disabled,Enabled,Clicked</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Notification State - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3248072849 - Field 3494130568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4066909999">
           <source>Credit Memo</source>
           <target state="translated">Gutschrift</target>
@@ -285098,12 +285331,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 541504273 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 541504273 - Field 674455676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
           <source>From Return Order</source>
@@ -285482,12 +285709,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 496313625 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 496313625 - Field 3489408044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Discount Amount Gross (LCY)</source>
@@ -286059,12 +286280,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1187800807 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Arch Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1187800807 - Field 888371235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
           <source>Deleted manually</source>
           <target state="translated">Manuell gelöscht</target>
@@ -286454,12 +286669,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 111366647 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 888371235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Deleted manually</source>
@@ -286869,12 +287078,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1228409415 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1228409415 - Field 2954539888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
           <source>Freight Cost Checked</source>
           <target state="translated">Frachtkosten geprüft</target>
@@ -287276,12 +287479,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3627798879 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 3489408044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Discount Amount Gross (LCY)</source>
@@ -287804,12 +288001,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 744369554 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 3489408044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Discount Amount Gross (LCY)</source>
@@ -288357,12 +288548,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1565348768 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 3489408044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Discount Amount Gross (LCY)</source>
           <target state="translated">Rabattbetrag Brutto (LCY)</target>
@@ -288885,12 +289070,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1045529256 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Customer Type - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1045529256 - Field 2875449075 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
           <source>Freight Cost From Shop</source>
           <target state="translated">Frachtkosten vom Shop</target>
@@ -289316,12 +289495,6 @@
           <target state="translated">Kundenart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Customer Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2775454680 - Field 4292978809 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
-          <source>Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner</source>
-          <target state="translated">Großhandelskunde,Einzelhandelskunde,Vertreter,Untervertreter,Lizenznehmer,Franchisepartner</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Customer Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 3489408044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Discount Amount Gross (LCY)</source>
@@ -292952,6 +293125,48 @@
           <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Barcode Type - EnumValue None - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 972110707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Agent</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Agent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 723849998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Diverse</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Diverse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 3389142571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Franchise Partner</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Franchise Partner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 1637055991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Licence Partner</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Licence Partner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 1890294165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Retail Customer</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Retail Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 3242095831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sub Agent</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Sub Agent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4292978809 - EnumValue 1769760410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whole Sale Customer</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Whole Sale Customer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2582391078 - EnumValue 586198576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Age Group</source>
