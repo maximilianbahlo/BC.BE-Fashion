@@ -53,44 +53,60 @@ codeunit 5079258 "BET FN Install"
         if Company.FindSet() then begin
             repeat
                 // [be-warehouse]
-                BETFNBEWarehouseSetup.ChangeCompany(Company.Name);
-                if not BETFNBEWarehouseSetup.Get() then
-                    BETFNBEWarehouseSetup.Insert();
+                if BETFNBEWarehouseSetup.ChangeCompany(Company.Name) then
+                    if not BETFNBEWarehouseSetup.Get() then begin
+                        BETFNBEWarehouseSetup.Init();
+                        BETFNBEWarehouseSetup.Insert();
+                    end;
 
                 // [commission]
-                BETFNCommissionSetup.ChangeCompany(Company.Name);
-                if not BETFNCommissionSetup.Get() then
-                    BETFNCommissionSetup.Insert();
+                if BETFNCommissionSetup.ChangeCompany(Company.Name) then
+                    if not BETFNCommissionSetup.Get() then begin
+                        BETFNCommissionSetup.Init();
+                        BETFNCommissionSetup.Insert();
+                    end;
 
                 // [component-providing]
-                BETFNProvidingSetup.ChangeCompany(Company.Name);
-                if not BETFNProvidingSetup.Get() then
-                    BETFNProvidingSetup.Insert();
+                if BETFNProvidingSetup.ChangeCompany(Company.Name) then
+                    if not BETFNProvidingSetup.Get() then begin
+                        BETFNProvidingSetup.Init();
+                        BETFNProvidingSetup.Insert();
+                    end;
 
                 // [fn-core]
-                BETFNFashionSetup.ChangeCompany(Company.Name);
-                if not BETFNFashionSetup.Get() then
-                    BETFNFashionSetup.Insert();
+                if BETFNFashionSetup.ChangeCompany(Company.Name) then
+                    if not BETFNFashionSetup.Get() then begin
+                        BETFNFashionSetup.Init();
+                        BETFNFashionSetup.Insert();
+                    end;
 
                 // [helper]
-                BETFNIntercompanySetup.ChangeCompany(Company.Name);
-                if not BETFNIntercompanySetup.Get() then
-                    BETFNIntercompanySetup.Insert();
+                if BETFNIntercompanySetup.ChangeCompany(Company.Name) then
+                    if not BETFNIntercompanySetup.Get() then begin
+                        BETFNIntercompanySetup.Init();
+                        BETFNIntercompanySetup.Insert();
+                    end;
 
                 // [pdm]
-                BETFNPDMSetup.ChangeCompany(Company.Name);
-                if not BETFNPDMSetup.Get() then
-                    BETFNPDMSetup.Insert();
+                if BETFNPDMSetup.ChangeCompany(Company.Name) then
+                    if not BETFNPDMSetup.Get() then begin
+                        BETFNPDMSetup.Init();
+                        BETFNPDMSetup.Insert();
+                    end;
 
                 // [quality-check]
-                BETFNQualityCheckSetup.ChangeCompany(Company.Name);
-                if not BETFNQualityCheckSetup.Get() then
-                    BETFNQualityCheckSetup.Insert();
+                if BETFNQualityCheckSetup.ChangeCompany(Company.Name) then
+                    if not BETFNQualityCheckSetup.Get() then begin
+                        BETFNQualityCheckSetup.Init();
+                        BETFNQualityCheckSetup.Insert();
+                    end;
 
                 // [shipping-agent-label]
-                BETFNShippingAgtLblSetup.ChangeCompany(Company.Name);
-                if not BETFNShippingAgtLblSetup.Get() then
-                    BETFNShippingAgtLblSetup.Insert();
+                if BETFNShippingAgtLblSetup.ChangeCompany(Company.Name) then
+                    if not BETFNShippingAgtLblSetup.Get() then begin
+                        BETFNShippingAgtLblSetup.Init();
+                        BETFNShippingAgtLblSetup.Insert();
+                    end;
             until Company.Next() = 0;
         end;
     end;
