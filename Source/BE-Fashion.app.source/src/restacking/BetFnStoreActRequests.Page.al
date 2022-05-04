@@ -13,6 +13,8 @@ page 5594125 "BET FN Store Act. Requests"
         {
             group(Control62511)
             {
+                ShowCaption = false;
+
                 cuegroup(PullBacks)
                 {
                     Caption = 'Pull Backs';
@@ -103,6 +105,7 @@ page 5594125 "BET FN Store Act. Requests"
             }
             group(Control62512)
             {
+                ShowCaption = false;
                 cuegroup(Restacking)
                 {
                     Caption = 'Restacking';
@@ -209,11 +212,25 @@ page 5594125 "BET FN Store Act. Requests"
         GetFilterValues();
     end;
 
+    trigger OnAfterGetRecord()
+    begin
+        GetFilterValues();
+    end;
+
     procedure GetFilterValues()
     var
         WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
+        IsHandled: Boolean;
     begin
+        OnBeforeGetFilterValues(Rec, IsHandled);
+        if IsHandled then
+            exit;
         Rec.SetFilter("Location Filter", WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId()));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetFilterValues(var BETFNSalesAreaMgtCue: Record "BET FN Sales Area Mgt Cue"; var IsHandled: Boolean);
+    begin
     end;
 }
 
