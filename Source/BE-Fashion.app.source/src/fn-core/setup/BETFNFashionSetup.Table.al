@@ -1149,8 +1149,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Use BE-Fashion Posting';
             DataClassification = CustomerContent;
-            TableRelation = "No. Series";
-            InitValue = Yes;
+            InitValue = true;
         }
     }
 
