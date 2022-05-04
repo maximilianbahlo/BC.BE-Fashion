@@ -1425,6 +1425,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
             WhsePostShipmentFN_LC.SetPostingSettings(true);
             WhsePostShipmentFN_LC.SetPrint(false);
+            OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(PackageHeader_LT, WhseShptLine_LT, WhsePostShipmentFN_LC);
             WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
             WhsePostShipmentFN_LC.GetResultMessage();
 
@@ -1562,6 +1563,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         BETFNValueAddedServAssLt_LP.SetTableView(ValueAddedServicesAssigned_LT);
         BETFNValueAddedServAssLt_LP.Run();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt")
+    begin
     end;
 }
 
