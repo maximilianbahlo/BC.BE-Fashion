@@ -1429,6 +1429,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEProcess."Size Run" := ItemVariant."BET FN Size Run";
         BETFNMDEProcess.Size := ItemVariant."BET FN Size";
         BETFNMDEProcess."Item No. 2" := Item."No. 2";
+
+        OnAfterFillFieldsFromItemVariant(Item, BETFNMDEProcess, ItemVariant);
     end;
 
     /// <summary>
@@ -1944,6 +1946,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInputPutAwayWhseReceiptOnAfterRegisterBinMovement(var BETFNMDEProcess: Record "BET FN MDE Process")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillFieldsFromItemVariant(Item: Record Item; var BETFNMDEProcess: Record "BET FN MDE Process"; ItemVariant: Record "Item Variant")
     begin
     end;
 
