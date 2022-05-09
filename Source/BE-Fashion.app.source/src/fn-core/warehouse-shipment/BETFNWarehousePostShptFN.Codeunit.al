@@ -1801,13 +1801,18 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure BETFNPrintDocuments(ShippingNo_P: Code[20])
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
+        BETFNWarehousePstdShptFN: Report "BET FN Warehouse Pstd Shpt FN";
     begin
         if Print then begin
             Commit();
 
             if PostedWhseShpmtHeader_LT.Get(ShippingNo_P) then begin
                 PostedWhseShpmtHeader_LT.SetRecFilter();
-                Report.Run(Report::"BET FN Warehouse Pstd Shpt FN", false, false, PostedWhseShpmtHeader_LT);
+
+                BETFNWarehousePstdShptFN.SetTableView(PostedWhseShpmtHeader_LT);
+                BETFNWarehousePstdShptFN.UseRequestPage(false);
+                BETFNWarehousePstdShptFN.RunModal();
+                //Report.Run(Report::"BET FN Warehouse Pstd Shpt FN", false, false, PostedWhseShpmtHeader_LT);
             end;
 
             if TempSalesInvoiceHeader_GTT.Find('-') then
