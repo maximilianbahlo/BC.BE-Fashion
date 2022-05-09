@@ -311,7 +311,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CheckAndUpdateClosePage();
     end;
 
-    var
+    protected var
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
