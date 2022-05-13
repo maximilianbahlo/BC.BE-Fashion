@@ -2,7 +2,7 @@
 /// [cronus-table-extensions]
 /// Modules: 
 /// </summary>
-tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Line"
+tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
 {
 
     // [intercompany], KBS, [consignment], [commission]
@@ -567,6 +567,9 @@ tableextension 5232708 "BET FN Sales Cr Memo Line Ext" extends "Sales Cr.Memo Li
         {
         }
         key("BET FN Key10"; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        {
+        }
+        key("BET FN Key11"; "Order No.", "Order Line No.")
         {
         }
     }

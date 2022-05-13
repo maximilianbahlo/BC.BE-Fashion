@@ -113,6 +113,12 @@ page 5232608 "BET FN Sales Agent Activities"
                     DrillDownPageID = "Sales Credit Memos";
                     ToolTip = 'Specifies the value of the Sales Credit Memos - All field.';
                 }
+                field("Return Receipts Not Credited"; Rec."BET FN Re. Rec. not Credited")
+                {
+                    ApplicationArea = All;
+                    DrillDownPageID = "Posted Return Receipts";
+                    ToolTip = 'Specifies the value of the Return Receipts Not Credited field';
+                }
             }
             cuegroup(Print)
             {

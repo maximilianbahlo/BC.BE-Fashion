@@ -235,6 +235,11 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             DataClassification = CustomerContent;
             Caption = 'Create OUT DESADV';
         }
+        field(5079482; "BET FN Returned Not Credited"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Returned not credited';
+        }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
