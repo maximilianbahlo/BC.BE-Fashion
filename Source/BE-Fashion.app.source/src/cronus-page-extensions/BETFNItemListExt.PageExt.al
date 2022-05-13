@@ -160,12 +160,15 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                 trigger OnAction()
                 begin
-                    case Rec."BET FN Item Type" of
-                        Rec."BET FN Item Type"::Production:
-                            Page.Run(Page::"BET FN Model Card", Rec);
-                        else
-                            Page.Run(Page::"Item Card", Rec);
-                    end;
+                    if Rec."BET FN Ingredient" then
+                        Page.Run(Page::"BET FN Ingredient Card", Rec)
+                    else
+                        case Rec."BET FN Item Type" of
+                            Rec."BET FN Item Type"::Production:
+                                Page.Run(Page::"BET FN Model Card", Rec);
+                            else
+                                Page.Run(Page::"Item Card", Rec);
+                        end;
                 end;
             }
         }
