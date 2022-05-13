@@ -377,6 +377,17 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
             }
+            action("IN SLSRPT Statistic Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'IN SLSRPT Statistic Entries';
+                Tooltip = 'IN SLSRPT Statistic Entries';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "BET FN IN SLSRPT Stat Ent List";
+                RunPageLink = "IN SLSRPT Document No." = field("Document No.");
+            }
         }
         area(Processing)
         {
