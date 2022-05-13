@@ -548,7 +548,11 @@ page 5407780 "BET FN IN INVRPT Archive"
     var
         NavigateForm: Page Navigate;
     begin
-        NavigateForm.SetDoc(0D, Rec."No.");
+        if Rec."New Posting Date" <> 0D then
+            NavigateForm.SetDoc(Rec."New Posting Date", Rec."No.")
+        else
+            NavigateForm.SetDoc(Rec."Inventory Report Date (int.)", Rec."No.");
+
         NavigateForm.Run();
     end;
 }
