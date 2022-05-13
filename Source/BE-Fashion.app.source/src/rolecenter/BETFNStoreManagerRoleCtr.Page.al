@@ -160,6 +160,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'Control Lines WWS';
                 RunObject = Page "BET FN Control Lines WWS";
                 ToolTip = 'Control Lines WWS';
+                Visible = false;
             }
             action(Stores)
             {
