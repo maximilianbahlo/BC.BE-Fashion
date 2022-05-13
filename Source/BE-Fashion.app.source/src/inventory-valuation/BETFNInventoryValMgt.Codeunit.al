@@ -611,9 +611,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                     ItemJnlLine_LT.SetRange("Location Code", InventoryValuationLine_LT.Location);
                     if ItemJnlLine_LT.FindFirst() then begin
                         ItemJnlLine_LT.Validate("Location Code"); // Dimensionen
-                        ItemJnlLine_LT.Validate("Inventory Value (Revalued)", (InventoryValuationLine_LT."Cost Amount Tot. (Act)" +
-                                                                                                                                    InventoryValuationLine_LT."Cost Amount Tot. (Exp)") -
-                                                                                                                                    InventoryValuationLine_LT."Depreciation Amount");
+                        InventoryValuationLine_LT.TestField("New Unit Cost");
+                        ItemJnlLine_LT.Validate("Unit Cost (Revalued)", InventoryValuationLine_LT."New Unit Cost"); // beterna FD 07.04.2022 Preis statt Wert
+
                         ItemJnlLine_LT.Validate("Gen. Bus. Posting Group", InventoryValuation_LT."Gen. Bus. Posting Group");
                         ItemJnlLine_LT.Modify();
                     end;

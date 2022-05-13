@@ -132,6 +132,8 @@ page 5594082 "BET FN Inventory Val. Sub"
                     Style = Strong;
                     StyleExpr = true;
                     ApplicationArea = All;
+                    MinValue = 0;
+                    MaxValue = 100;
                     ToolTip = 'Specifies the Depreciation %.';
                 }
                 field(DepreciationAmount; Rec."Depreciation Amount")
@@ -140,6 +142,12 @@ page 5594082 "BET FN Inventory Val. Sub"
                     StyleExpr = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Depreciation Amount.';
+                }
+                field("New Unit Cost"; Rec."New Unit Cost")
+                {
+                    Editable = false;
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the New Unit Cost field.';
                 }
                 field(ManualReduction; Rec."Manual Reduction")
                 {
