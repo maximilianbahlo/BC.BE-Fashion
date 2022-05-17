@@ -1985,40 +1985,40 @@ codeunit 5079287 "BET FN Demo Create Data"
     var
         CompanyInformation: Record "Company Information";
     begin
-        with CompanyInformation do begin
-            if not Get() then
-                Init();
-            // General
-            Name := 'BE-terna GmbH';
-            Address := 'Bornaer Strasse 19';
-            City := 'Leipzig';
-            "Post Code" := '04288';
-            "Country/Region Code" := 'DE';
-            "VAT Registration No." := 'DE777777777';
-            "VAT Representative" := '12345';
-            // Communication
-            "E-Mail" := 'info@be-terna.com';
-            "Home Page" := 'www.be-terna.com';
-            // Payments
-            "Bank Name" := 'Sparkasse';
-            "Bank Branch No." := '800800800';
-            "Bank Account No." := '081599879';
-            "Payment Routing No." := '';
-            "Giro No." := '';
-            "SWIFT Code" := '';
-            IBAN := '11111111111111111111111';
-            // Tax Office
-            "Tax Office Number" := '1546';
-            "Registration No." := '12345678912';
-            "Tax Office Name" := 'Finanzamt Leipzig';
-            "Tax Office Address" := 'Wilhelm-Liebknecht-Platz 3/4';
-            "Tax Office Post Code" := '04105';
-            "Tax Office City" := 'Leipzig';
-            "Tax Office Country/Region Code" := 'DE';
-            "Tax Office Area" := "Tax Office Area"::Sachsen;
+        if not CompanyInformation.Get() then
+            CompanyInformation.Init();
 
-            Modify();
-        end;
+        // General
+        CompanyInformation.Name := 'BE-terna GmbH';
+        CompanyInformation.Address := 'Bornaer Strasse 19';
+        CompanyInformation.City := 'Leipzig';
+        CompanyInformation."Post Code" := '04288';
+        CompanyInformation."Country/Region Code" := 'DE';
+        CompanyInformation."VAT Registration No." := 'DE777777777';
+        CompanyInformation."VAT Representative" := '12345';
+        // Communication
+        CompanyInformation."E-Mail" := 'info@be-terna.com';
+        CompanyInformation."Home Page" := 'www.be-terna.com';
+        // Payments
+        CompanyInformation."Bank Name" := 'Sparkasse';
+        CompanyInformation."Bank Branch No." := '800800800';
+        CompanyInformation."Bank Account No." := '081599879';
+        CompanyInformation."Payment Routing No." := '';
+        CompanyInformation."Giro No." := '';
+        CompanyInformation."SWIFT Code" := '';
+        CompanyInformation.IBAN := '11111111111111111111111';
+        // Tax Office
+        CompanyInformation."Tax Office Number" := '1546';
+        CompanyInformation."Registration No." := '12345678912';
+        CompanyInformation."Tax Office Name" := 'Finanzamt Leipzig';
+        CompanyInformation."Tax Office Address" := 'Wilhelm-Liebknecht-Platz 3/4';
+        CompanyInformation."Tax Office Post Code" := '04105';
+        CompanyInformation."Tax Office City" := 'Leipzig';
+        CompanyInformation."Tax Office Country/Region Code" := 'DE';
+        CompanyInformation."Tax Office Area" := CompanyInformation."Tax Office Area"::Sachsen;
+
+        CompanyInformation.Modify();
+
     end;
 
     /// <summary>

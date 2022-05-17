@@ -71,52 +71,48 @@ codeunit 5079220 "BET FN Lib. ERM"
 
     procedure SetGeneralPostingSetupInvtAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
-        with GeneralPostingSetup do begin
-            if "COGS Account" = '' then
-                Validate("COGS Account", CreateGLAccountNo);
-            if "COGS Account (Interim)" = '' then
-                Validate("COGS Account (Interim)", CreateGLAccountNo);
-            if "Inventory Adjmt. Account" = '' then
-                Validate("Inventory Adjmt. Account", CreateGLAccountNo);
-            if "Invt. Accrual Acc. (Interim)" = '' then
-                Validate("Invt. Accrual Acc. (Interim)", CreateGLAccountNo);
-        end;
+        if GeneralPostingSetup."COGS Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account", CreateGLAccountNo);
+        if GeneralPostingSetup."COGS Account (Interim)" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account (Interim)", CreateGLAccountNo);
+        if GeneralPostingSetup."Inventory Adjmt. Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Inventory Adjmt. Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Invt. Accrual Acc. (Interim)" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Invt. Accrual Acc. (Interim)", CreateGLAccountNo);
+
     end;
 
     procedure SetGeneralPostingSetupMfgAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
-        with GeneralPostingSetup do begin
-            if "Direct Cost Applied Account" = '' then
-                Validate("Direct Cost Applied Account", CreateGLAccountNo);
-            if "Overhead Applied Account" = '' then
-                Validate("Overhead Applied Account", CreateGLAccountNo);
-            if "Purchase Variance Account" = '' then
-                Validate("Purchase Variance Account", CreateGLAccountNo);
-        end;
+        if GeneralPostingSetup."Direct Cost Applied Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Direct Cost Applied Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Overhead Applied Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Overhead Applied Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Purchase Variance Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purchase Variance Account", CreateGLAccountNo);
+
     end;
 
     procedure SetGeneralPostingSetupPrepAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
-        with GeneralPostingSetup do begin
-            if "Sales Prepayments Account" = '' then
-                Validate("Sales Prepayments Account", CreateGLAccountNo);
-            if "Purch. Prepayments Account" = '' then
-                Validate("Purch. Prepayments Account", CreateGLAccountNo);
-        end;
+        if GeneralPostingSetup."Sales Prepayments Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Sales Prepayments Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Purch. Prepayments Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Prepayments Account", CreateGLAccountNo);
+
     end;
 
     procedure SetGeneralPostingSetupPurchAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
-        with GeneralPostingSetup do begin
-            if "Purch. Account" = '' then
-                Validate("Purch. Account", CreateGLAccountNo);
-            if "Purch. Line Disc. Account" = '' then
-                Validate("Purch. Line Disc. Account", CreateGLAccountNo);
-            if "Purch. Inv. Disc. Account" = '' then
-                Validate("Purch. Inv. Disc. Account", CreateGLAccountNo);
-            if "Purch. Credit Memo Account" = '' then
-                Validate("Purch. Credit Memo Account", CreateGLAccountNo);
-        end;
+        if GeneralPostingSetup."Purch. Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Purch. Line Disc. Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Line Disc. Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Purch. Inv. Disc. Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Inv. Disc. Account", CreateGLAccountNo);
+        if GeneralPostingSetup."Purch. Credit Memo Account" = '' then
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Credit Memo Account", CreateGLAccountNo);
+
     end;
 
     procedure FindGeneralPostingSetupInvtBase(var GeneralPostingSetup: Record "General Posting Setup")

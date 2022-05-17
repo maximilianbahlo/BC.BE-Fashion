@@ -12,8 +12,7 @@ page 5079337 "BET FN Color Picker"
     {
         area(Content)
         {
-            usercontrol(BETFNColorPicker;
-            "BET ADD ColorPicker")
+            usercontrol(BETFNColorPicker; "BET ADD ColorPicker")
             {
                 ApplicationArea = All;
 
