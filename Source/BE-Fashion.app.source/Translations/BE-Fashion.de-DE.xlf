@@ -72107,7 +72107,7 @@
         </trans-unit>
         <trans-unit id="Table 1759809900 - Field 293070022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finished</source>
-          <target state="translated">Fertig</target>
+          <target state="translated">Abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference - Field Finished - Property Caption</note>
         </trans-unit>
@@ -72293,7 +72293,7 @@
         </trans-unit>
         <trans-unit id="Table 4013875563 - Field 293070022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finished</source>
-          <target state="translated">Fertig</target>
+          <target state="translated">Abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Receipt Difference Buf - Field Finished - Property Caption</note>
         </trans-unit>
@@ -132576,7 +132576,6 @@
         <trans-unit id="Page 1325618869 - Control 138642376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to use the standard settings for the BE-Fashion master data model?</source>
           <target state="needs-adaptation">Sie möchten die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property Caption</note>
         </trans-unit>
@@ -132589,7 +132588,6 @@
         <trans-unit id="Page 1325618869 - Control 1857894334 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Settings</source>
           <target state="needs-adaptation">Standardeinstellungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data Default Settings - Property Caption</note>
         </trans-unit>
@@ -132608,7 +132606,6 @@
         <trans-unit id="Page 1325618869 - Control 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to use the standard settings for the BE-Fashion purchase module?</source>
           <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das BE-Fashion Einkaufsmodul nutzen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase - Property Caption</note>
         </trans-unit>
@@ -132633,7 +132630,6 @@
         <trans-unit id="Page 1325618869 - Control 2170980319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Settings</source>
           <target state="needs-adaptation">Standardeinstellungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase Default Settings - Property Caption</note>
         </trans-unit>
@@ -132652,7 +132648,6 @@
         <trans-unit id="Page 1325618869 - Control 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to use the standard settings for the BE-Fashion sales module?</source>
           <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das Verkaufsmodul BE-Fashion nutzen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales - Property Caption</note>
         </trans-unit>
@@ -132677,7 +132672,6 @@
         <trans-unit id="Page 1325618869 - Control 2177312434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Settings</source>
           <target state="needs-adaptation">Standardeinstellungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales Default Settings - Property Caption</note>
         </trans-unit>
@@ -132726,7 +132720,6 @@
         <trans-unit id="Page 1325618869 - Control 1979318928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to use the standard settings for the BE-Fashion logistics module?</source>
           <target state="needs-adaptation">Möchten Sie die Standardeinstellungen für das Logistikmodul BE-Fashion nutzen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Log - Property Caption</note>
         </trans-unit>
@@ -132739,7 +132732,6 @@
         <trans-unit id="Page 1325618869 - Control 4105289148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Settings</source>
           <target state="needs-adaptation">Standardeinstellungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistic - Property Caption</note>
         </trans-unit>
@@ -284402,7 +284394,6 @@
         <trans-unit id="TableExtension 889712798 - Field 4292978809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Option Order End Date</source>
           <target state="needs-adaptation">Optionauftrag Endedatum</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Customer Type - Property Caption</note>
         </trans-unit>
