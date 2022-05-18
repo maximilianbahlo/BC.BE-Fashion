@@ -77,8 +77,8 @@ codeunit 5079220 "BET FN Lib. ERM"
             GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account (Interim)", CreateGLAccountNo);
         if GeneralPostingSetup."Inventory Adjmt. Account" = '' then
             GeneralPostingSetup.Validate(GeneralPostingSetup."Inventory Adjmt. Account", CreateGLAccountNo);
-        if GeneralPostingSetup."Invt. Accrual Acc. (Interim)" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Invt. Accrual Acc. (Interim)", CreateGLAccountNo);
+        // if GeneralPostingSetup."Invt. Accrual Acc. (Interim)" = '' then
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Invt. Accrual Acc. (Interim)", CreateGLAccountNo);
 
     end;
 
@@ -86,19 +86,19 @@ codeunit 5079220 "BET FN Lib. ERM"
     begin
         if GeneralPostingSetup."Direct Cost Applied Account" = '' then
             GeneralPostingSetup.Validate(GeneralPostingSetup."Direct Cost Applied Account", CreateGLAccountNo);
-        if GeneralPostingSetup."Overhead Applied Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Overhead Applied Account", CreateGLAccountNo);
-        if GeneralPostingSetup."Purchase Variance Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purchase Variance Account", CreateGLAccountNo);
+        // if GeneralPostingSetup."Overhead Applied Account" = '' then
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Overhead Applied Account", CreateGLAccountNo);
+        // if GeneralPostingSetup."Purchase Variance Account" = '' then
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purchase Variance Account", CreateGLAccountNo);
 
     end;
 
     procedure SetGeneralPostingSetupPrepAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
-        if GeneralPostingSetup."Sales Prepayments Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Sales Prepayments Account", CreateGLAccountNo);
-        if GeneralPostingSetup."Purch. Prepayments Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Prepayments Account", CreateGLAccountNo);
+        // if GeneralPostingSetup."Sales Prepayments Account" = '' then
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Sales Prepayments Account", CreateGLAccountNo);
+        // if GeneralPostingSetup."Purch. Prepayments Account" = '' then
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Prepayments Account", CreateGLAccountNo);
 
     end;
 

@@ -1271,6 +1271,30 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
+    /// Create Inventory Posting Setup
+    /// </summary>
+    /// <param name="CustomerPostingGroup"></param>
+    /// <param name="CustPostGrCode"></param>
+    /// <param name="Desc"></param>
+    procedure CreateInvtPostingSetup(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10]; InventoryPostingGroupCode: Code[20]; InventoryAcc: Code[20]; InventoryAccInterim: Code[20]; WIPAcc: Code[20]; MatVarAcc: Code[20]; CapVarAcc: Code[20]; SubVarAcc: Code[20]; CapOverVarAcc: Code[20]; MfgOverVarAcc: Code[20])
+    begin
+        if not InventoryPostingSetup.get(LocationCode, InventoryPostingGroupCode) then begin
+            InventoryPostingSetup.Init();
+            InventoryPostingSetup."Location Code" := LocationCode;
+            InventoryPostingSetup."Invt. Posting Group Code" := InventoryPostingGroupCode;
+            InventoryPostingSetup.validate("Inventory Account", InventoryAcc);
+            InventoryPostingSetup.validate("Inventory Account (Interim)", InventoryAccInterim);
+            InventoryPostingSetup.validate("WIP Account", WIPAcc);
+            InventoryPostingSetup.validate("Material Variance Account", MatVarAcc);
+            InventoryPostingSetup.validate("Capacity Variance Account", CapVarAcc);
+            InventoryPostingSetup.validate("Subcontracted Variance Account", SubVarAcc);
+            InventoryPostingSetup.validate("Cap. Overhead Variance Account", CapOverVarAcc);
+            InventoryPostingSetup.validate("Mfg. Overhead Variance Account", MfgOverVarAcc);
+            InventoryPostingSetup.Insert();
+        end;
+    end;
+
+    /// <summary>
     /// Create Customer Posting Group
     /// </summary>
     /// <param name="CustomerPostingGroup"></param>
