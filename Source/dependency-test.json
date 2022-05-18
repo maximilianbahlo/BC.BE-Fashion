@@ -10,16 +10,6 @@
         "RunUpgrade": 1
     },
     {
-        "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
-        "Name":  "Library Assert",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
         "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
         "Name":  "Any",
         "Publisher":  "Microsoft",
@@ -30,12 +20,12 @@
         "RunUpgrade": 1
     },
     {
-        "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
-        "Name":  "Library Variable Storage",
+        "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+        "Name":  "Library Assert",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
@@ -49,13 +39,23 @@
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
+	{
+        "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
+        "Name":  "Library Variable Storage",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
+		"NavAppSyncMode": "Add",
+        "RunUpgrade": 1
+    },
     {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
         "Name":  "Tests-TestLibraries",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\BaseApp\\Test\\Microsoft_Tests-TestLibraries.app",
+        "AppFile":  "C:\\Applications.DE\\Microsoft_Tests-TestLibraries_*.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     }
