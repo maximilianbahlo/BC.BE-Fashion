@@ -19,119 +19,119 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         Dialog.open(CreateFNDemoData_Lbl);
         // insert empty setup tables
-        // InsertSetupTables();
+        InsertSetupTables();
 
-        // // unit of measure codes
-        // CreateUnitOfMeasureCodes();
+        // unit of measure codes
+        CreateUnitOfMeasureCodes();
 
-        // // posting groups        
-        // CreatePostingGroupSetup();
+        // posting groups        
+        CreatePostingGroupSetup();
 
-        // // // currencies
-        // // CreateCurrencies();
+        // // currencies
+        // CreateCurrencies();
 
-        // // price groups
-        // CreateCustomerPriceGroups();
+        // price groups
+        CreateCustomerPriceGroups();
 
-        // // no. series
-        // CreateNoSeries();
+        // no. series
+        CreateNoSeries();
 
-        // // order types
-        // CreateOrderTypes();
+        // order types
+        CreateOrderTypes();
 
-        // // locations
-        // CreateLocations();
+        // locations
+        CreateLocations();
 
-        // // inventory posting setup
-        // CreateInventoryPostingSetup();
+        // inventory posting setup
+        CreateInventoryPostingSetup();
 
-        // // general ledger setup
-        // CreateGeneralLedgerSetupSettings();
+        // general ledger setup
+        CreateGeneralLedgerSetupSettings();
 
-        // // company information demo data
-        // SetCompanyInformationDemoData();
+        // company information demo data
+        SetCompanyInformationDemoData();
 
-        // //
-        // // Process Setups
-        // //
+        //
+        // Process Setups
+        //
 
-        // // Advice
-        // SetupAdviceProcess();
+        // Advice
+        SetupAdviceProcess();
 
-        // // Setup reports
-        // SetupReports();
+        // Setup reports
+        SetupReports();
 
-        // // sizes
-        // CreateSizes();
+        // sizes
+        CreateSizes();
 
-        // // size runs
-        // CreateSizeRunGroups();
+        // size runs
+        CreateSizeRunGroups();
 
-        // // size runs
-        // CreateSizeRuns();
+        // size runs
+        CreateSizeRuns();
 
-        // // add sizes to size runs
-        // CreateSizesAssigned();
+        // add sizes to size runs
+        CreateSizesAssigned();
 
-        // // country size translations
-        // CreateCountrySizeTranslations();
+        // country size translations
+        CreateCountrySizeTranslations();
 
-        // // colours
-        // CreateColours();
+        // colours
+        CreateColours();
 
-        // // statistic colours
-        // CreateStatisticColours();
+        // statistic colours
+        CreateStatisticColours();
 
-        // // brands
-        // CreateBrands();
+        // brands
+        CreateBrands();
 
-        // // seasons
-        // CreateSeasons();
+        // seasons
+        CreateSeasons();
 
-        // // divisions
-        // CreateDivisions();
+        // divisions
+        CreateDivisions();
 
-        // // main waregroups
-        // CreateMainWaregroups();
+        // main waregroups
+        CreateMainWaregroups();
 
-        // // item categories
-        // CreateItemCategories();
+        // item categories
+        CreateItemCategories();
 
-        // // Preislagen
-        // CreatePriceClassRanges();
+        // Preislagen
+        CreatePriceClassRanges();
 
-        // // Eckpreise
-        // CreateRoundedPrices();
+        // Eckpreise
+        CreateRoundedPrices();
 
-        // // Verkaufsprämien
-        // CreateSalesBonus();
+        // Verkaufsprämien
+        CreateSalesBonus();
 
-        // // Etikettentypen
-        // CreateLabelType();
+        // Etikettentypen
+        CreateLabelType();
 
-        // // Fashion-Eigenschaften
-        // CreateFashionDimensions();
+        // Fashion-Eigenschaften
+        CreateFashionDimensions();
 
-        // // Branch Ranking
-        // CreateBranchRankings();
+        // Branch Ranking
+        CreateBranchRankings();
 
-        // // Transport Methods
-        // CreateTransportMethods();
+        // Transport Methods
+        CreateTransportMethods();
 
-        // // Sanction Task
-        // CreateSanctionTasks();
+        // Sanction Task
+        CreateSanctionTasks();
 
-        // // Sanction Templates
-        // CreateSanctionTemplates();
+        // Sanction Templates
+        CreateSanctionTemplates();
 
-        // // Comissions
-        // CreateCommissions();
+        // Comissions
+        CreateCommissions();
 
-        // // Agents
-        // CreateAgents();
+        // Agents
+        CreateAgents();
 
-        // // Cancel Reason
-        // CreateCancelReasons();
+        // Cancel Reason
+        CreateCancelReasons();
 
         // create demo items
         CreateDemoItems();
