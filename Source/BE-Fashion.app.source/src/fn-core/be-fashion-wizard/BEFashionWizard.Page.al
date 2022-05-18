@@ -15,7 +15,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         {
             group(StandardBanner)
             {
-                Caption = 'Standard Banner';
+                ShowCaption = false;
                 Editable = false;
                 Visible = TopBannerVisible and not FinishActionEnabled;
                 field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
@@ -27,7 +27,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
             }
             group(FinishedBanner)
             {
-                Caption = 'Finished Banner';
+                ShowCaption = false;
                 Editable = false;
                 Visible = TopBannerVisible and FinishActionEnabled;
                 field(MediaResourcesDone; MediaResourcesDone."Media Reference")

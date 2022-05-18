@@ -162,6 +162,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     procedure CreateDefaultNumberSeries(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
         NoSeries: Record "No. Series";
+        BETFNCommissionSetup: Record "BET FN Commission Setup";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
     begin
         if not Checkstatus then
             exit;
@@ -314,6 +316,37 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'UMSSCAN', 'Nummernserie UMSSCAN', true, false, 'UMSSCAN00001', '');
         BETFNFashionSetup."Restacking Scan Nos." := NoSeries.Code;
+
+        // [commission]
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'PROV', 'Provision', true, false, 'P000001', '');
+        BETFNCommissionSetup."Commission Nos." := 'PROV';
+
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'PROVABR', 'Provisionsabrechnung', true, false, 'PA000001', '');
+        BETFNCommissionSetup."Account Document Nos." := 'PROVABR';
+
+        BETFNCommissionSetup.Modify();
+
+        // [pdm]
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'PDMCALC', 'PDM Kalkulationen', true, true, 'PDMC00001', '');
+        BETFNPDMSetup.Calculations := 'PDMCALC';
+
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'EBESTM', 'EK-Bestellung Muster', true, false, 'EKM00001', '');
+        BETFNPDMSetup."Sample Orders" := 'EBESTM';
+
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'KOLL', 'Kollektionen', true, true, '22/1-0001', '22/1-9999');
+        BETFNPDMSetup.Collections := 'KOLL';
+
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'MASSTAB', 'Maßtabellennr.', true, false, 'MA-0001', '');
+        BETFNPDMSetup."Admeasurement Scale Nos." := 'MASSTAB';
+        BETFNPDMSetup."Prod. Admeasurement Scale Nos." := 'MASSTAB';
+
+        BETFNPDMSetup.Modify()
     end;
 
     /// <summary>
@@ -322,6 +355,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// <param name="Checkstatus">Boolean.</param>
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
     procedure CreateLogisticsDefaultSettings(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    var
+        WarehouseSetup: Record "Warehouse Setup";
     begin
         if not Checkstatus then
             exit;
@@ -333,7 +368,17 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Post direct Transfer with FN" := Checkstatus;
         BETFNFashionSetup."Complete Transfer Order" := Checkstatus;
         BETFNFashionSetup."Reduction realized by transfer" := Checkstatus;
+        
+        if not WarehouseSetup.Get() then begin
+            WarehouseSetup.Init();
+            WarehouseSetup.Insert();
+        end;
+
+        WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
+        WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
+        WarehouseSetup.Modify();
     end;
+
     /// <summary>
     /// CreateNoSeriesLine.
     /// </summary>
