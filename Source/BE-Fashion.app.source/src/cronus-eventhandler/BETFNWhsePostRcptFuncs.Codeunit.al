@@ -26,6 +26,8 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             TempWarehouseJournalLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
             TempWarehouseJournalLine_PT."BET FN Item No 2" := Item_LT."No. 2";
         end;
+
+        OnAfterBETFNFillFNFieldsOnWarehouseJournalLine(Item_LT, TempWarehouseJournalLine_PT, PostedWhseReceiptLine_PT);
     end;
 
     /// <summary>
@@ -103,6 +105,11 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 
         if BETFNFashionSetup."Use FN Whse. Posting CODs" then
             Error(WrongCodeunitErr);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterBETFNFillFNFieldsOnWarehouseJournalLine(Item_LT: Record Item; var TempWarehouseJournalLine_PT: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
+    begin
     end;
 
 }
