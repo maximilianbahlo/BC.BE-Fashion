@@ -44,7 +44,11 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
             repeat
                 i_L := i_L + 1;
                 Window_L.Update(1, SalesLine_LT."No.");
-                if not SalesLine_LT."Drop Shipment" and not SalesLine_LT."Special Order" then begin      //beterna DAN 10.08.17
+                if not SalesLine_LT."Drop Shipment" and not
+                    (SalesLine_LT."Special Order" and
+                    ((SalesLine_LT."Special Order Purch. Line No." <> 0) or
+                    (SalesLine_LT."Special Order Purchase No." <> '')))
+                then begin      //beterna DAN 10.08.17
                     Item_LT.Reset();
                     Item_LT.Get(SalesLine_LT."No.");
                     if (Item_LT."Vendor No." <> '') and (Vendor_LT.Get(Item_LT."Vendor No.")) then begin
