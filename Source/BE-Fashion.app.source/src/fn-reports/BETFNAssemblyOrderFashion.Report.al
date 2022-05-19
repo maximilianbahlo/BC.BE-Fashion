@@ -61,7 +61,7 @@ report 5079443 "BET FN Assembly Order Fashion"
             column(COMPANYNAME; COMPANYPROPERTY.DisplayName())
             {
             }
-            column(DocNoBarcode; DocNoBarcode_G)
+            column(DocNoBarcode; DocNoBarcodeBase64)
             {
             }
             column(ColourText_AssemblyHeader; "BET FN Colour Description")
@@ -140,14 +140,14 @@ report 5079443 "BET FN Assembly Order Fashion"
             trigger OnAfterGetRecord()
             var
                 ATOLink: Record "Assemble-to-Order Link";
-                CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 Clear(SalesDocNo);
                 if ATOLink.Get("Document Type", "No.") then
                     SalesDocNo := ATOLink."Document No.";
 
-                Clear(CreateVariantsandmore_LC);
-                DocNoBarcode_G := CreateVariantsandmore_LC.Code39("No.");
+                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
             end;
         }
     }
@@ -188,6 +188,6 @@ report 5079443 "BET FN Assembly Order Fashion"
     var
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
         SalesDocNo: Code[20];
-        DocNoBarcode_G: Code[20];
+        DocNoBarcodeBase64: Text;
 }
 

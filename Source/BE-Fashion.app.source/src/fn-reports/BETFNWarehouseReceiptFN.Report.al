@@ -119,7 +119,6 @@ report 5079232 "BET FN Warehouse Receipt FN"
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 begin
                     if "BET FN EAN Code" <> '' then begin
-                        // EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("BET FN EAN Code")
                         BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
                         BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 

@@ -168,7 +168,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                     {
                         IncludeCaption = true;
                     }
-                    column(EANAsBarcode; EANAsBarcode_G)
+                    column(EANAsBarcode; EANBarcodeBase64)
                     {
                     }
                     column(SizeRun_TransferReceiptLine; "BET FN Size Run")
@@ -240,6 +240,8 @@ report 5079399 "BET FN Transfer Receipt FN"
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                        BETCODFunctions: Codeunit "BET COD Functions";
+                        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                         RecRef_LTR: RecordRef;
                         OutStream_L: OutStream;
                         InStream_L: InStream;
@@ -247,10 +249,6 @@ report 5079399 "BET FN Transfer Receipt FN"
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
                         // FN TB 09.07.14 ...
-                        if "BET FN EAN Code" <> '' then
-                            EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("BET FN EAN Code")
-                        else
-                            EANAsBarcode_G := '';
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
@@ -267,6 +265,15 @@ report 5079399 "BET FN Transfer Receipt FN"
                                 end;
                             end;
                         // ... FN TB 12.08.14
+
+                        if "BET FN EAN Code" <> '' then begin
+                            BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                            BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                            Clear(EANBarcodeBase64);
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                        end else
+                            EANBarcodeBase64 := '';
 
                         if SizesAssigned_LT.Get("BET FN Size Run", "BET FN Size") then
                             if SizesAssigned_LT."Print Size" <> '' then
@@ -702,7 +709,8 @@ report 5079399 "BET FN Transfer Receipt FN"
 
             trigger OnAfterGetRecord()
             var
-                CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -710,7 +718,9 @@ report 5079399 "BET FN Transfer Receipt FN"
                 FormatAddr.TransferRcptTransferTo(TransferToAddr, "Transfer Receipt Header");
 
                 // FN TB 09.07.14 ...
-                DocNoAsBarcode_G := CreateVariantsandmore_LC.Code39("No.");
+
+                // Derzeit nicht im Layout
+                // DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
@@ -833,8 +843,8 @@ report 5079399 "BET FN Transfer Receipt FN"
         TransferReceiptLine_GT: Record "Transfer Receipt Line";
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
         FormatAddr: Codeunit "Format Address";
+        TempBlob_GC: Codeunit "Temp Blob";
         TransferFromAddr: array[8] of Text[50];
         TransferToAddr: array[8] of Text[50];
         MoreLines: Boolean;
@@ -845,8 +855,8 @@ report 5079399 "BET FN Transfer Receipt FN"
         OldDimText: Text[75];
         ShowInternalInfo: Boolean;
         Continue: Boolean;
-        DocNoAsBarcode_G: Text[30];
-        EANAsBarcode_G: Text[30];
+        DocNoBarcodeBase64: Text;
+        EANBarcodeBase64: Text;
         [InDataSet]
         PrintMatrix_G: Boolean;
         [InDataSet]

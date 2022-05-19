@@ -31,7 +31,7 @@ report 5594111 "BET FN Restacking Scan Req."
                 column(Head_CopyText; CopyText_G)
                 {
                 }
-                column(Head_BarcodeRestackNo; BarcodeRestackingNo_G)
+                column(Head_BarcodeRestackNo; DocNoBarcodeBase64)
                 {
                 }
                 column(Head_DocumentNo; "Restacking Scan Request"."Document No.")
@@ -237,8 +237,6 @@ report 5594111 "BET FN Restacking Scan Req."
                     Modify();
                 end;
 
-                BarcodeRestackingNo_G := CreateBarcode_LC.Code39("Sub Document No.");
-
                 SKUCalcAtDate_G := StrSubstNo(CalculationDate_Lbl, Format(RestackingHeader_GT."Update outbound Qty. Date"));
 
                 CalcFields("From Location Name", "To Location Name");
@@ -312,7 +310,6 @@ report 5594111 "BET FN Restacking Scan Req."
         CalculationDate_Lbl: Label '(Date from calculation %1 )', Comment = '%1 = RestackingHeader_GT."Update outbound Qty. Date"';
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
-        BarcodeRestackingNo_G: Code[80];
         CompanyToUse_G: Text;
         SKUCalcAtDate_G: Text;
         CopyText_G: Text;
