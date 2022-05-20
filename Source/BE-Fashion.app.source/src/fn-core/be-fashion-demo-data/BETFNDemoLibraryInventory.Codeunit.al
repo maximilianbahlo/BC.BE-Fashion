@@ -18,6 +18,9 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         ItemCategory: Record "Item Category";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        c: Codeunit "Feature - Price Calculation";
+        FeatureKey: record "Feature Key";
+        m: page "Feature Management";
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
@@ -45,8 +48,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Item.validate("BET FN Ingredient", IsIngredient);
         Item.Modify(true);
 
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroupRetail, Item."No.", RetailSalesPrice, RetailSalesPrice);
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroupWS, Item."No.", WSSalesPrice, WSSalesPrice);
+        if FeatureKey.get('SalesPrices') then begin
+            
+        end;
+
+        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"All Customers", '', Item."No.", WSSalesPrice, WSSalesPrice);
+        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"All Customers", '', Item."No.", WSSalesPrice, WSSalesPrice);
     end;
 
     /// <summary>
@@ -1259,6 +1266,9 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         end;
     end;
 
+    /// <summary>
+    /// Create InTransitLocation
+    /// </summary>
     procedure CreateInTransitLocation(var Location: Record Location; LCode: Code[10]; Name: Text[50])
     begin
         if not Location.Get(LCode) then begin
@@ -1267,6 +1277,32 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             Location.Validate(Name, Name);
             Location.IsInTransit(LCode);
             Location.insert(true);
+        end;
+    end;
+
+    /// <summary>
+    /// Create Location Group
+    /// </summary>
+    procedure CreatetLocationGroup(var BETFNLocationGroup: Record "BET FN Location Group"; LocationCode: Code[10]; Desc: Text[50])
+    begin
+        if not BETFNLocationGroup.Get(LocationCode) then begin
+            BETFNLocationGroup.Init();
+            BETFNLocationGroup.Validate(Code, LocationCode);
+            BETFNLocationGroup.Validate(Description, Desc);
+            BETFNLocationGroup.insert(true);
+        end;
+    end;
+
+    /// <summary>
+    /// Create Location Group
+    /// </summary>
+    procedure AssignLocationToLocationGroup(var BETFNLocationAssigned: Record "BET FN Location Assigned"; LocationGroupCode: Code[10]; LocationCode: Code[10])
+    begin
+        if not BETFNLocationAssigned.Get(LocationCode) then begin
+            BETFNLocationAssigned.Init();
+            BETFNLocationAssigned.Validate("Location Group Code", LocationGroupCode);
+            BETFNLocationAssigned.Validate("Location Code", LocationCode);
+            BETFNLocationAssigned.insert(true);
         end;
     end;
 

@@ -214,11 +214,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             Caption = 'Create BE-Fashion Demo Data';
                             ApplicationArea = All;
                             ToolTip = 'Specifies if BE-Fashion Demo Data will be created.';
-                            
-                            trigger OnValidate()
-                            begin
-                                BETFNDemoCreateData.CreateFNDemoData(CreateDemoData);
-                            end;
                         }
                     }
                 }
@@ -377,6 +372,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
         BETFNFashionSetup.TransferFields(Rec, false);
         BETFNFashionSetup.Modify(true);
+
+        if CreateDemoData then
+            BETFNDemoCreateData.CreateFNDemoData(CreateDemoData);
     end;
 
     local procedure NextStep(Backwards: Boolean);
