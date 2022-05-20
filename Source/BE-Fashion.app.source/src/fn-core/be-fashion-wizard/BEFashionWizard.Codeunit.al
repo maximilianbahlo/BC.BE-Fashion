@@ -110,7 +110,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             exit;
 
         CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', false, false);
+        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
         CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'PREORDER', 'Vororder', false, false);
 
     end;
@@ -128,7 +128,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             exit;
 
         CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
-        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SOFORT', 'Sofortauftrag', false, false);
+        CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SOFORT', 'Sofortauftrag', true, false);
         CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
     end;
 
