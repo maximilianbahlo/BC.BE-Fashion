@@ -896,6 +896,8 @@ page 5407509 "BET FN Scanpage Control Scng"
             CommentLine_LT.SetRange("BET FN Picking Document", true);
             ShowCustShipComments_G := not CommentLine_LT.IsEmpty();
         end;
+
+        OnAfterGetCustomer(Customer_GT);
     end;
 
     local procedure ClearValues(Step_P: Integer)
@@ -1567,6 +1569,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetCustomer(Customer: Record Customer)
     begin
     end;
 }
