@@ -311,6 +311,15 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.GetUnitPriceForReturnOrder(SalesLine, IsHandled);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeValidateEvent', 'Unit Price', false, false)]
+    local procedure OnBeforeValidateUnitPrice_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+    begin
+        // [cronus-object-functions] TestStatusOpen before validating the unit price
+        SalesLineFunctions_LC.TestStatusOpen(Rec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeGetUnitCost', '', false, false)]
     local procedure OnBeforeGetUnitCost_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var

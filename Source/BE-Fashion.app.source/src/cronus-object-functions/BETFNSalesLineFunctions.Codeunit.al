@@ -880,6 +880,13 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    procedure TestStatusOpen(var SalesLine_PT: Record "Sales Line")
+    begin
+        // beterna CLi 20.05.2022
+        // TestStatusOpen
+        SalesLine_PT.TestStatusOpen();
+    end;
+
     procedure SkipUpdateDates(var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
