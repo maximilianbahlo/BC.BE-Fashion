@@ -4,6 +4,7 @@
     "publisher": "BE-terna",
     "version": "20.0.0.0",
     "brief": "BE-Fashion Tests",
+    "applicationInsightsConnectionString": "",
     "description": "BE-Fashion Tests",
     "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
     "EULA": "https://www.be-terna.com/be-fashion/eula/",

@@ -4,6 +4,7 @@
     "publisher": "BE-terna",
     "version": "20.0.0.0",
     "brief": "BE-Fashion",
+    "applicationInsightsConnectionString": "",
     "description": "BE-Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
     "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
     "EULA": "https://www.be-terna.com/be-fashion/eula/",
