@@ -19803,6 +19803,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Invoices - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2835022618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Barcodes with BE-Code</source>
+          <target state="translated">Erstelle Barcodes mit BE-Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Create Barcodes with BE-Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1796997310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create EAN card automaticly</source>
           <target state="translated">EAN-Karten automatisch errichten</target>
@@ -131426,6 +131432,18 @@
           <target state="translated">Gibt an, ob Avise automatisch beendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Finish Advice automatically - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 4142758001 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Code</source>
+          <target state="translated">BE-Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control BE-Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 2835022618 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether Barcodes are generated with the BE-Code App.</source>
+          <target state="translated">Gibt an, ob Barcodes mit der BE-Code App erstellt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Create Barcodes with BE-Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 495199604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI</source>
