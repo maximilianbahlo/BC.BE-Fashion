@@ -1345,13 +1345,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 SalesPost: Codeunit "Sales-Post";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 Language_LC: Codeunit Language;
-                InStream_L: InStream;
-                OutStream_L: OutStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                InStream_L: InStream;
+                OutStream_L: OutStream;
             begin
                 // FN TB 22.07.14 ...
                 Customer_GT.Get("Sell-to Customer No.");
@@ -1448,11 +1449,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 end;
                 // ... FN TB 22.07.14
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sales Header"."No."));
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sales Header"."No."));
+                end;
 
             end;
         }

@@ -108,17 +108,23 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
                 trigger OnAfterGetRecord()
                 var
+                    BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
                     CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 begin
-                    if "BET FN EAN Code" <> '' then begin
-                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                        Clear(EANBarcodeBase64);
-                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+
+                    if "BET FN EAN Code" <> '' then begin
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                            BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                            BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                            Clear(EANBarcodeBase64);
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                        end;
                     end else
                         EANBarcodeBase64 := '';
 
@@ -491,18 +497,22 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Posted Whse. Receipt Header"."No."));
-
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Posted Whse. Receipt Header"."No."));
+                end;
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();

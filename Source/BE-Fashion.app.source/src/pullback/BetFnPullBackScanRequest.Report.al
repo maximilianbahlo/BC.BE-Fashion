@@ -280,6 +280,7 @@ report 5594102 "BET FN Pull Back Scan Request"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
                 PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
                 CreateBarcode_LC: Codeunit "BET FN Create Vrnts And More";
@@ -309,7 +310,9 @@ report 5594102 "BET FN Pull Back Scan Request"
                 PullBackHeader_GT.CalcFields("Return Reason Description");
 
                 // Barcode
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Document No."));
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Document No."));
 
                 if PullBackHeader_GT."All Sizes" then
                     TextAllSizes_G := ReturnAllSizesOfItemColour_Txt

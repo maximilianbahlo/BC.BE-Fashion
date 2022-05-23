@@ -24,6 +24,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         // insert empty setup tables
         InsertSetupTables();
 
+        // Set Barcode Creation with BE-Code to false
+        DisableBarcodeCreationWithBECode();
+
         // unit of measure codes
         CreateUnitOfMeasureCodes();
 
@@ -155,6 +158,16 @@ codeunit 5079287 "BET FN Demo Create Data"
                 error(FeatureSalesPriceNotEnabledErr, FeatureKey.Description, FeatureManagement.Caption);
     end;
 
+    local procedure DisableBarcodeCreationWithBECode()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+            BETFNFashionSetup."Create Barcodes with BE-Code" := false;
+            BETFNFashionSetup.Modify();
+        end;
+    end;
 
     local procedure InsertSetupTables()
     var

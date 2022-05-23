@@ -219,13 +219,14 @@ report 5594111 "BET FN Restacking Scan Req."
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
                 CreateBarcode_LC: Codeunit "BET FN Create Vrnts And More";
                 BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");
@@ -241,7 +242,9 @@ report 5594111 "BET FN Restacking Scan Req."
 
                 CalcFields("From Location Name", "To Location Name");
 
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sub Document No."));
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Sub Document No."));
             end;
 
             trigger OnPreDataItem()

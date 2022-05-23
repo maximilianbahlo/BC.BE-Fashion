@@ -237,6 +237,7 @@ report 5079399 "BET FN Transfer Receipt FN"
 
                     trigger OnAfterGetRecord()
                     var
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
@@ -267,11 +268,14 @@ report 5079399 "BET FN Transfer Receipt FN"
                         // ... FN TB 12.08.14
 
                         if "BET FN EAN Code" <> '' then begin
-                            BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                            BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                            BETFNFashionSetup.Get();
+                            if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                            Clear(EANBarcodeBase64);
-                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                                Clear(EANBarcodeBase64);
+                                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                            end;
                         end else
                             EANBarcodeBase64 := '';
 
@@ -709,6 +713,7 @@ report 5079399 "BET FN Transfer Receipt FN"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
@@ -720,7 +725,9 @@ report 5079399 "BET FN Transfer Receipt FN"
                 // FN TB 09.07.14 ...
 
                 // Derzeit nicht im Layout
-                // DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
+                // BETFNFashionSetup.Get();
+                // if BETFNFashionSetup."Create Barcodes with BE-Code" then
+                //     DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();

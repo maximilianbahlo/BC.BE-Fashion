@@ -175,6 +175,7 @@ report 5079409 "BET FN Picking Document FN"
 
                 trigger OnAfterGetRecord()
                 var
+                    BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
                     CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
@@ -192,15 +193,17 @@ report 5079409 "BET FN Picking Document FN"
                         if SizesAssigned_LT."Print Size" <> '' then
                             "BET FN Size" := SizesAssigned_LT."Print Size";
 
-                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                    BETFNFashionSetup.Get();
+                    if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                    if "BET FN EAN Code" <> '' then begin
-                        Clear(EANBarcodeBase64);
+                        if "BET FN EAN Code" <> '' then begin
+                            Clear(EANBarcodeBase64);
 
-                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                        end;
                     end;
-
 
                     // FN TB 12.08.14 ...
                     Clear(TempBlob_GC);
@@ -601,13 +604,14 @@ report 5079409 "BET FN Picking Document FN"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                 OutStream_L: OutStream;
                 InStream_L: InStream;
-                BETCODFunctions: Codeunit "BET COD Functions";
-                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
 
@@ -617,12 +621,14 @@ report 5079409 "BET FN Picking Document FN"
                 if not ShippingAgent_GT.Get("Shipping Agent Code") then
                     Clear(ShippingAgent_GT);
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Warehouse Shipment Header"."No."));
-
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Warehouse Shipment Header"."No."));
+                end;
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();

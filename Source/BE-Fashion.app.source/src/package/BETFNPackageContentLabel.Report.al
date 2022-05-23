@@ -194,6 +194,7 @@ report 5079415 "BET FN Package Content Label"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
                 FormatAddr_LC: Codeunit "BET FN Format Address Funcs";
                 Language_LC: Codeunit Language;
@@ -237,11 +238,14 @@ report 5079415 "BET FN Package Content Label"
                 // end;
                 // // ... beterna OW 01.07.20
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
+                end;
             end;
         }
     }

@@ -191,16 +191,16 @@ report 5079414 "BET FN Package Content List"
 
                 trigger OnAfterGetRecord()
                 var
+                    BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                     BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                    BETCODFunctions: Codeunit "BET COD Functions";
+                    BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
-                    BETCODFunctions: Codeunit "BET COD Functions";
-                    BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-
                 begin
                     if Number = 1 then
                         TempPackageLine_GTT.FindSet()
@@ -223,12 +223,16 @@ report 5079414 "BET FN Package Content List"
                         end;
                     // ... FN TB 12.08.14
 
-                    if TempPackageLine_GTT."EAN-Code" <> '' then begin
-                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                        Clear(EANBarcodeBase64);
-                        EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13(TempPackageLine_GTT."EAN-Code"));
+                    if TempPackageLine_GTT."EAN-Code" <> '' then begin
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                            BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                            BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+
+                            Clear(EANBarcodeBase64);
+                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13(TempPackageLine_GTT."EAN-Code"));
+                        end;
                     end;
 
                     TotalQty_G += TempPackageLine_GTT.Quantity;
@@ -605,14 +609,15 @@ report 5079414 "BET FN Package Content List"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 FormatAddr_LC: Codeunit "Format Address";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
                 Language_LC: Codeunit Language;
-                OutStream_L: OutStream;
-                InStream_L: InStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -630,11 +635,14 @@ report 5079414 "BET FN Package Content List"
 
                 TotalQty_G := 0;
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
+                end;
 
                 if not PrintMatrix_G then begin
                     TempPackageLine_GTT.Reset();

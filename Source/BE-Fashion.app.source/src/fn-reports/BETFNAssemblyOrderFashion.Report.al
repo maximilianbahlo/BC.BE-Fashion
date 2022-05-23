@@ -139,6 +139,7 @@ report 5079443 "BET FN Assembly Order Fashion"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 ATOLink: Record "Assemble-to-Order Link";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
@@ -146,8 +147,10 @@ report 5079443 "BET FN Assembly Order Fashion"
                 Clear(SalesDocNo);
                 if ATOLink.Get("Document Type", "No.") then
                     SalesDocNo := ATOLink."Document No.";
-
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
+                
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("No."));
             end;
         }
     }

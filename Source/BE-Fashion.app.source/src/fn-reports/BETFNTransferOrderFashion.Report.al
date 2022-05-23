@@ -272,30 +272,34 @@ report 5079397 "BET FN Transfer Order Fashion"
 
                     trigger OnAfterGetRecord()
                     var
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                        BETCODFunctions: Codeunit "BET COD Functions";
+                        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                         // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                         RecRef_LTR: RecordRef;
                         OutStream_L: OutStream;
                         InStream_L: InStream;
                         EANBarcodeOutStream_L: OutStream;
                         EANBarcodeInStream_L: InStream;
-                        BETCODFunctions: Codeunit "BET COD Functions";
-                        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     begin
                         if PrintMatrix_G then
                             CurrReport.Break();
 
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
-                        BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                        BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                            BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                            BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                        if "BET FN EAN Code" <> '' then begin
-                            Clear(EANBarcodeBase64);
+                            if "BET FN EAN Code" <> '' then begin
+                                Clear(EANBarcodeBase64);
 
-                            EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("BET FN EAN Code"));
+                            end;
                         end;
 
                         case PrintQuantityType_G of
@@ -758,12 +762,13 @@ report 5079397 "BET FN Transfer Order Fashion"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
                 FormatAddr.TransferHeaderTransferFrom(TransferFromAddr, "Transfer Header");
@@ -772,12 +777,14 @@ report 5079397 "BET FN Transfer Order Fashion"
                 if not ShipmentMethod.Get("Shipment Method Code") then
                     ShipmentMethod.Init();
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(DocNoBarcodeBase64);
-                DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Transfer Header"."No."));
-
+                    Clear(DocNoBarcodeBase64);
+                    DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Transfer Header"."No."));
+                end;
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();

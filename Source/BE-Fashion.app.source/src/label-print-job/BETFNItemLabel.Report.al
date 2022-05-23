@@ -90,6 +90,7 @@ report 5079340 "BET FN Item Label"
             trigger OnAfterGetRecord()
             var
                 Item_LT: Record Item;
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
@@ -103,11 +104,14 @@ report 5079340 "BET FN Item Label"
                 if "Label Print Job Line"."Label Price (LCY)" > "Label Print Job Line"."Unit Price" then
                     LabelPriceLCY_G := FormatPrice("Label Print Job Line"."Label Price (LCY)", "Label Print Job Line"."Currency Code");
 
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(EANBarcodeBase64);
-                EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("Label Print Job Line".EAN));
+                    Clear(EANBarcodeBase64);
+                    EANBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateEAN13("Label Print Job Line".EAN));
+                end;
             end;
         }
     }

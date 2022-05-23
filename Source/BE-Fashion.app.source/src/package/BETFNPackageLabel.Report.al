@@ -112,19 +112,20 @@ report 5407507 "BET FN Package Label"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Customer_LT: Record Customer;
                 ShippingAgent_LT: Record "Shipping Agent";
                 Location_LT: Record Location;
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
+                BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 WhseShptNoOutStream_L: OutStream;
                 WhseShptNoInStream_L: InStream;
                 PackageNoOutStream_L: OutStream;
                 PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
-                BETCODFunctions: Codeunit "BET COD Functions";
-                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
@@ -168,14 +169,17 @@ report 5407507 "BET FN Package Label"
                     PackageNoText_G := '';
 
                 // Barcodes
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(WhseShptNoBarcodeBase64);
-                WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."Shipment No."));
+                    Clear(WhseShptNoBarcodeBase64);
+                    WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."Shipment No."));
 
-                Clear(PackageNoBarcodeBase64);
-                PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
+                    Clear(PackageNoBarcodeBase64);
+                    PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header"."No."));
+                end;
             end;
         }
     }

@@ -1151,6 +1151,12 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        field(5594105; "Create Barcodes with BE-Code"; Boolean)
+        {
+            Caption = 'Create Barcodes with BE-Code';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
     }
 
     keys

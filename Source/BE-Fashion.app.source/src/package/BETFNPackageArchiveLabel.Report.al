@@ -108,6 +108,7 @@ report 5079462 "BET FN Package Archive Label"
 
             trigger OnAfterGetRecord()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Customer_LT: Record Customer;
                 Location_LT: Record Location;
                 ShippingAgent_LT: Record "Shipping Agent";
@@ -162,14 +163,17 @@ report 5079462 "BET FN Package Archive Label"
                     PackageNoText_G := '';
 
                 // Barcodes
-                BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
-                BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
+                BETFNFashionSetup.Get();
+                if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
+                    BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes
+                    BETCODFunctions.SetWidth(22); //adjust inches if size in rdlc changes
 
-                Clear(WhseShptNoBarcodeBase64);
-                WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."Shipment No."));
+                    Clear(WhseShptNoBarcodeBase64);
+                    WhseShptNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."Shipment No."));
 
-                Clear(PackageNoBarcodeBase64);
-                PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."No."));
+                    Clear(PackageNoBarcodeBase64);
+                    PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Package Header Archive"."No."));
+                end;
             end;
         }
     }

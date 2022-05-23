@@ -857,6 +857,15 @@ page 5079200 "BET FN Fashion Setup"
                         Tooltip = 'Specifies which price list is used for new sales prices by the price management.';
                     }
                 }
+                group("BE-Code")
+                {
+                    Caption = 'BE-Code';
+                    field("Create Barcodes with BE-Code"; Rec."Create Barcodes with BE-Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies whether Barcodes are generated with the BE-Code App.';
+                    }
+                }
             }
             group(Migration)
             {
