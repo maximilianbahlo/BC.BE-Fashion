@@ -153,33 +153,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
             group(Step4)
             {
                 Visible = Step4Visible;
-                group("No. Series")
-                {
-                    Caption = 'Step 4: No. Series';
-                    group(Numbers)
-                    {
-                        Caption = 'Would you like to create all number series that will be required for BE-Fashion?';
-                        InstructionalText = 'The default settings are recommended and help make setup a little easier.';
-
-                        field("No. Series Default Settings"; NoSeriesDefaultBooleanSettings)
-                        {
-                            Caption = 'Create No. Series';
-                            ApplicationArea = All;
-                            ToolTip = 'Specifies whether the default no. series for BE-Fashion will be created.';
-                            trigger OnValidate()
-                            begin
-                                BETFNFashionSetupWizardCodeunit.CreateDefaultNumberSeries(NoSeriesDefaultBooleanSettings, Rec);
-                            end;
-                        }
-                    }
-                }
-            }
-            group(Step5)
-            {
-                Visible = Step5Visible;
                 group("Logistics")
                 {
-                    Caption = 'Step 5: Logistics';
+                    Caption = 'Step 4: Logistics';
                     group(Log)
                     {
                         Caption = 'Would you like to use the default settings for the BE-Fashion logistics module?';
@@ -198,12 +174,12 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     }
                 }
             }
-            group(Step6)
+            group(Step5)
             {
-                Visible = Step6Visible;
+                Visible = Step5Visible;
                 group("Demo Data")
                 {
-                    Caption = 'Step 6: BE-Fashion Demo Data';
+                    Caption = 'Step 5: BE-Fashion Demo Data';
                     group("DemoData")
                     {
                         Caption = 'Would you like to create BE-Fashion demo data?';
@@ -300,11 +276,10 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step3Visible: Boolean;
         Step4Visible: Boolean;
         Step5Visible: Boolean;
-        Step6Visible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
         QuitLabel: Label 'Do you want to exit and lose all progress?';
-        Step: Option Start,Step1,Step2,Step3,Step4,Step5,Step6,Final;
+        Step: Option Start,Step1,Step2,Step3,Step4,Step5,Final;
 
     trigger OnInit();
     begin
@@ -354,8 +329,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 ShowStep4();
             Step::Step5:
                 ShowStep5();
-            Step::Step6:
-                ShowStep6();
             Step::Final:
                 ShowStepFinal();
         end;
@@ -420,11 +393,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step5Visible := true;
     end;
 
-    local procedure ShowStep6();
-    begin
-        Step6Visible := true;
-    end;
-
     local procedure ShowStepFinal();
     begin
         StepFinalVisible := true;
@@ -445,7 +413,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step3Visible := false;
         Step4Visible := false;
         Step5Visible := false;
-        Step6Visible := false;
         StepFinalVisible := false;
     end;
 

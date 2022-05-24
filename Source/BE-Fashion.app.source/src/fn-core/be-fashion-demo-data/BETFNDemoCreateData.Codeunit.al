@@ -33,9 +33,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         // posting groups        
         CreatePostingGroupSetup();
 
-        // // currencies
-        // CreateCurrencies();
-
         // price groups
         CreateCustomerPriceGroups();
 
@@ -1293,18 +1290,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup.Modify();
     end;
 
-    // local procedure CreateCurrencies()
-    // var
-    //     Currency: Record Currency;
-    // begin
-    //     // beterna SKe 18.12.2019
-    //     // Create FN currencies
-    //     Clear(Currency);
-    //     BETFNLibraryInventory.CreateCurrency(Currency, 'CHF', 'Schweizer Franken');
-    //     Clear(Currency);
-    //     BETFNLibraryInventory.CreateCurrency(Currency, 'USD', 'US-Dollar');
-    // end;
-
     local procedure CreateNoSeries()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1317,9 +1302,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
     begin
-        // beterna SKe 18.12.2019
-        // Create FN No. Series
-
         // Sales & Receivables Setup
         SalesReceivablesSetup.Get();
 
@@ -1536,30 +1518,20 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KOMM+', 'Gebuchte Lagerkommissionierung', true, false, 'GLKO000001', 'GLKO999999');
         InventorySetup."Posted Invt. Pick Nos." := NoSeries.Code;
 
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // InventorySetup."Inventory Movement Nos." := NoSeries.Code;
-
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // InventorySetup."Registered Invt. Movement Nos." := NoSeries.Code;
-
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // InventorySetup."Internal Movement Nos." := NoSeries.Code;
-
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // InventorySetup."Phys. Inv. Order Nos." := NoSeries.Code;
-
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // InventorySetup."Posted Phys. Invt. Order Nos." := NoSeries.Code;
-
         InventorySetup.Modify();
 
         // Fashion Setup;
         BETFNFashionSetup.Get();
+
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'G-IDNR', 'Nummernserie Gruppenidentnummern', true, false, '1000000', '');
+        BETFNFashionSetup."Tracking Code Group Ident" := NoSeries.Code;
+        BETFNFashionSetup."Group Ident Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-IDNR', 'Nummernserie Einzelidentnummern', true, false, '20000000', '');
+        BETFNFashionSetup."Tracking Code Single Ident" := NoSeries.Code;
+        BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '');
@@ -1570,15 +1542,19 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup.Productplanning := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'KOMMRECH', 'Nummernserie KOMMRECH', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'KOMMRECH', 'Nummernserie KOMMRECH', true, false, 'KR00000', '');
         BETFNFashionSetup."Consignment Invoices" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDOP', 'Nummernserie ORDOP', true, false, 'OP00000', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'PRICELIST', 'Nummernserie PRICELIST', true, false, 'PL00000', '');
+        BETFNFashionSetup."Whole Sale Price List" := NoSeries.Code;
+
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORD_PROP', 'Nummernserie ORD_PROP', true, false, 'OP00000', '');
         BETFNFashionSetup.Replenishments := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'PACKAGE', 'Paket', true, false, 'P000001', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'PACKAGE', 'Nummernserie PACKAGE', true, false, 'P000001', '');
         BETFNFashionSetup.Packages := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1602,35 +1578,35 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Receipt Book" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'VERTEILUNG', 'VT00000', true, false, 'VT00000', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'VERTEILUNG', 'Verteilung', true, false, 'VT00000', '');
         BETFNFashionSetup.Distributions := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT', 'AS00000', true, false, 'AS00000', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT', 'Abschriften', true, false, 'AS00000', '');
         BETFNFashionSetup."Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT+', 'GAS000000', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ABSCHRIFT+', 'Gebuchte Abschriften', true, false, 'GAS000000', '');
         BETFNFashionSetup."Posted Retail Price Reductions" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'BONI', 'BO00000', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'BONI', 'BONI', true, false, 'BO00000', '');
         BETFNFashionSetup.Gratifications := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'GBO', 'Geb. Bonusbelege', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'GBO', 'Geb. Bonusbelege', true, false, 'GBO00001', 'GBO99999');
         BETFNFashionSetup."Posted Gratifications" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVABSCH', 'Nummernserie INVABSCH', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVABSCH', 'Nummernserie INVABSCH', true, false, 'PP00000', '');
         BETFNFashionSetup.Stocktakings := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVFACHKON', 'Nummernserie INVFACHKON', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'INVFACHKON', 'Nummernserie INVFACHKON', true, false, 'FK00000', '');
         BETFNFashionSetup."Stocktaking Bin Check" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'DRUCKJOB', 'Nummernserie DRUCKJOB', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ETIKETTEN', 'Etikettendruckauftrag', true, false, 'PJ00000001', '');
         BETFNFashionSetup."Label Print Job Nos." := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1646,19 +1622,16 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Posted Sales Order Corrections" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'VKVERTEILE', 'Verkaufsverteiler', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'VKVERTEILE', 'Verkaufsverteiler', true, false, 'KS00000', '');
         BETFNFashionSetup."Sales Distribution" := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, 'UMSCHICHT00001', '');
+        BETFNFashionSetup."Restacking Nos." := NoSeries.Code;
         BETFNFashionSetup.Redistribution := NoSeries.Code;
 
-        // Clear(NoSeries);
-        // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
-        // FashionSetup."Group Ident Nos." := NoSeries.Code;
-
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, '1001', '1999');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, 'L000001', '');
         BETFNFashionSetup."Process Chain Nos." := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1666,7 +1639,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Order Proposal Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDSPLIT', '', true, false, 'OS000001', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ORDSPLIT', 'Order Split', true, false, 'OS000001', '');
         BETFNFashionSetup."Delivery Distribution Nos." := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1674,7 +1647,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR+', '', true, false, 'LKG00001', '');
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LAG-KORR+', 'Lagerkorrektur gebucht', true, false, 'LKG00001', '');
         BETFNFashionSetup."Posted Logistic Corr. Nos." := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1688,6 +1661,14 @@ codeunit 5079287 "BET FN Demo Create Data"
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'COLLINVOIC', 'Sammelrechnungsliste', true, false, 'CI000001', '');
         BETFNFashionSetup."Collective Invoice Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'SCANNBELEG', 'Scannbeleg (WE etc.)', true, false, 'SB000001', '');
+        BETFNFashionSetup."Scan Check Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSSCAN', 'Nummernserie UMSSCAN', true, false, 'UMSSCAN00001', '');
+        BETFNFashionSetup."Restacking Scan Nos." := NoSeries.Code;
 
         BETFNFashionSetup.Modify();
 

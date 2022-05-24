@@ -18,9 +18,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         ItemCategory: Record "Item Category";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        c: Codeunit "Feature - Price Calculation";
         FeatureKey: record "Feature Key";
-        m: page "Feature Management";
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
@@ -47,10 +45,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Item.validate("Vendor Item No.", VendorItemNo);
         Item.validate("BET FN Ingredient", IsIngredient);
         Item.Modify(true);
-
-        if FeatureKey.get('SalesPrices') then begin
-            
-        end;
 
         CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"All Customers", '', Item."No.", WSSalesPrice, WSSalesPrice);
         CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"All Customers", '', Item."No.", WSSalesPrice, WSSalesPrice);
