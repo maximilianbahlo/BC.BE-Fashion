@@ -173,7 +173,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(61519; "BET FN Re. Rec. not Credited"; Integer)
+        field(5079270; "BET FN Re. Rec. not Credited"; Integer)
         {
             FieldClass = FlowField;
             CalcFormula = Count("Return Receipt Header" WHERE("BET FN Returned Not Credited" = FILTER(true))); // "Office Employee"=FIELD(Office Employee Filter) not exist

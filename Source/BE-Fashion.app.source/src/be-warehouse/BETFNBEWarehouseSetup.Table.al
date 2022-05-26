@@ -315,7 +315,7 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(608; "MDE Error as Confirm"; Boolean)
         {
             Caption = 'MDE Error as Confirm';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
 
         #endregion [pmde]
