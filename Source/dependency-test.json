@@ -5,7 +5,6 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\testframework\\TestLibraries\\permissions mock\\Microsoft_Permissions Mock.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
@@ -15,7 +14,6 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
@@ -25,17 +23,6 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app",
-		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
-    },
-    {
-        "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
-        "Name":  "System Application Test Library",
-        "Publisher":  "Microsoft",
-        "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
@@ -45,17 +32,15 @@
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     },
-    {
-        "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
-        "Name":  "Tests-TestLibraries",
+	{
+        "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
+        "Name":  "Test Runner",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Applications.DE\\Microsoft_Tests-TestLibraries_*.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
     }

@@ -49,7 +49,7 @@ steps:
                   -DeveloperServicesPort $(DeveloperServicesPort)
                   -DatabasePort $(DatabasePort)
                   -SqlImage $(SqlImage)
-                  -artifactBasePath "c:\bcartifacts.cache"
+                  -artifactBasePath "$(ArtifactBasePath)"
                   -IsPipeline
                   -BCMemoryLimit $(BCMemoryLimit)
                   -SQLMemoryLimit $(SQLMemoryLimit)
@@ -68,7 +68,7 @@ steps:
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
   - task: DownloadPackage@1
-    displayName: 'Get BC.BE AppSource Licensing to source\nuget'
+    displayName: 'Get BC.BE AppSource Licensing'
     inputs:
       packageType: 'nuget'
       feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
@@ -77,7 +77,7 @@ steps:
       version: 'latest'
       downloadPath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\nuget'
   - task: CopyFiles@2
-    displayName: 'Copy \nuget apps to .alpackages'
+    displayName: 'Copy nuget apps'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\nuget'
       Contents: |
@@ -92,7 +92,7 @@ steps:
       feedsToUse: 'internal'
       vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
       vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
-      vstsPackageVersion: '$(BECodeVersion)'
+      vstsPackageVersion: '*'
   - task: UniversalPackages@0
     displayName: 'Get BC.Controladdins'
     inputs:
@@ -101,59 +101,31 @@ steps:
       feedsToUse: 'internal'
       vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
       vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
-      vstsPackageVersion: '$(BCControladdinsVersion)'
-  - task: InlinePowershell@1
+      vstsPackageVersion: '*'
+  - task: PowerShell@2
     displayName: 'Update app.jsons'
     inputs:
-      Script: |
-        # Get BE-terna Controladdins version
-        $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app"
-        $controladdinVersion = ($file.BaseName -Split "_")[2]
-        $file = Get-Item -Path "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\BE-terna_BE-Code_*.app"
-        $becodeVersion = ($file.BaseName -Split "_")[2]
-        
-        # Update BE-Fashion app.json
-        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion.app.source\app.json"
-        $appJSON = @{}
-        $appJSON = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
-        # update BE-terna Controladdins version in dependencies
-        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-terna Controladdins" }
-        $depNode.version = $controladdinVersion
-        # update BE-Code version in dependencies
-        $depNode = $appJSON.dependencies | where { $_.Name -eq "BE-Code" }
-        $depNode.version = $becodeVersion
-        # update version
-        $appJSON.version = $appJSON.version+$(Build.BuildId)
-        $appJSON.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
-        # update target
-        $appJSON.target = "$(AppTarget)"
-        $appJSON | ConvertTo-Json | Set-Content $appJSONPath          
-        
-        # Update BE-Fashion Tests app.json
-        $appJSONPath = "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\Source\BE-Fashion-Tests.app.source\app.json"
-        $appJSON2 = @{}
-        $appJSON2 = (Get-Content -Path $appJSONPath) | ConvertFrom-Json
-        # update BE-Fashion version in dependencies
-        $depNode = $appJSON2.dependencies | where { $_.Name -eq "BE-Fashion" }
-        $depNode.version = $appJSON.version
-        # update version
-        $appJSON2.version = $appJSON2.version+$(Build.BuildId)
-        $appJSON2.description = $appJSON.description + "\Build No.: " + $(Build.BuildNumber)
-        # update target
-        $appJSON.target = "$(AppTarget)"
-        $appJSON2 | ConvertTo-Json | Set-Content $appJSONPath
+      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\AppJsonHandler.ps1'
+      arguments: '-ProjectsDirectoryPath $(Agent.BuildDirectory) -ProjectName $(ProjectName) -RepositoryName $(Build.Repository.Name) -BuildID $(Build.BuildId) -ALPackagesDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\"'
   - task: PowerShell@2
-    displayName: 'Publish dependency-test'
+    displayName: 'Publish dependency-test (published apps)'
+    inputs:
+      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Install-AllApps.ps1'
+      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test.json" -SkipUninstall'
+      errorActionPreference: 'continue'
+      ignoreLASTEXITCODE: true
+  - task: PowerShell@2
+    displayName: 'Publish dependency-test2'
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
-      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test.json"'
+      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test2.json" -SkipUninstall'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
   - task: PowerShell@2
     displayName: 'Publish dependency-build'
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
-      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json"'
+      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json" -SkipUninstall'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
   - task: PowerShell@2
@@ -177,9 +149,3 @@ steps:
       arguments: '-BaseFolder $(Agent.BuildDirectory)'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
-  - task: DeleteFiles@1
-    displayName: 'Remove project'
-    inputs:
-      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)'
-      Contents: '*'
-      RemoveSourceFolder: true
