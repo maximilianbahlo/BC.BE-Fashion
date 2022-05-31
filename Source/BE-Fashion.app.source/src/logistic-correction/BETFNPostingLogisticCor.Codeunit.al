@@ -121,6 +121,8 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     end;
 
     local procedure CreateItemJnlLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var ItemJnlIne_PT: Record "Item Journal Line"; Description_P: Text[50]; PostingNo_P: Code[20]; PostingNoSeries_P: Code[10])
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         ItemJnlIne_PT.Init();
         case LogisticCorrectionLine_PT."Entry Type" of
@@ -131,6 +133,15 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             else
                 LogisticCorrectionLine_PT.FieldError("Entry Type");
         end;
+
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup.TestField("Item Jnl. Batch Name");
+        BETFNBEWarehouseSetup.TestField("Item Jnl. Template Name");
+
+        ItemJnlIne_PT."Journal Template Name" := BETFNBEWarehouseSetup."Item Jnl. Template Name";
+        ItemJnlIne_PT."Journal Batch Name" := BETFNBEWarehouseSetup."Item Jnl. Batch Name";
+
+
         ItemJnlIne_PT.Validate("Posting Date", LogisticCorrectionLine_PT."Posting Date");
         ItemJnlIne_PT."Document Date" := LogisticCorrectionHeader_PT."Document Date";
         ItemJnlIne_PT.Validate("Document No.", PostingNo_P);
