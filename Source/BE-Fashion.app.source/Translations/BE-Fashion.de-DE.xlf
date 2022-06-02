@@ -38933,7 +38933,7 @@
         </trans-unit>
         <trans-unit id="Table 4231255790 - Field 791323579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Unit Cost</source>
-          <target state="needs-translation"/>
+          <target state="translated">Neuer Einstandspreis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Line - Field New Unit Cost - Property Caption</note>
         </trans-unit>
@@ -87171,6 +87171,366 @@
           <note from="Developer" annotates="general" priority="2">%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Chart Mgt Functions - Method UpdateStatusText_FN - NamedType MediumStatusTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 660313720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general commission settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Provisionseinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType CommissionSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3347481908" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commission</source>
+          <target state="translated">Provision</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType CommissionSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1748645036" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commission</source>
+          <target state="translated">Provision</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType CommissionSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3357811910" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commission Setup</source>
+          <target state="translated">Provision Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType CommissionSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 4001866773" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general control lines settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Kontrollzeileneinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ControlLineCoDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 396781153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Control Lines</source>
+          <target state="translated">Kontrollzeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ControlLineCoKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 238244937" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Control Lines</source>
+          <target state="translated">Kontrollzeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ControlLineCoShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3362976919" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Control Line Setup</source>
+          <target state="translated">Kontrollzeilen Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ControlLineCoTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 367878229" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general company settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Unternehmenseinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType DocumentFooterSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 440877601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Footer</source>
+          <target state="translated">Belegfußzeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType DocumentFooterSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 212229897" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Footer</source>
+          <target state="translated">Belegfußzeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType DocumentFooterSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2410821591" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company information</source>
+          <target state="translated">Unternehmensdaten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType DocumentFooterSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1626315793" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup EDI error codes.</source>
+          <target state="translated">EDI-Fehlercodes einrichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDIErrorCodesSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 121213701" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Error Codes</source>
+          <target state="translated">EDI-Fehlercodes</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDIErrorCodesSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2010380269" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Error Codes</source>
+          <target state="translated">EDI-Fehlercodes</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDIErrorCodesSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2276122523" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Error Codes Setup</source>
+          <target state="translated">EDI Fehlercode Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDIErrorCodesSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 832141931" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general EDI settings.</source>
+          <target state="translated">Nehmen Sie allgemeine EDI-Einstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDISetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 588210167" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI</source>
+          <target state="translated">EDI</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDISetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2880798383" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI</source>
+          <target state="translated">EDI</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDISetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 4130762737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EDI Setup</source>
+          <target state="translated">EDI Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDISetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 852584207" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general BE-Fashion settings.</source>
+          <target state="translated">Nehmen Sie allgemeine BE-Fashion-Einstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3803406643" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3966730683" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 926240861" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Setup</source>
+          <target state="translated">BE-Fashion Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3319808974" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general intercompany settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Intercompany-Einstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType IntercompanySetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 478139186" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intercompany</source>
+          <target state="translated">Intercompany</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType IntercompanySetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2361725738" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intercompany</source>
+          <target state="translated">Intercompany</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType IntercompanySetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3388395792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intercompany Setup</source>
+          <target state="translated">Intercompanyeinrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType IntercompanySetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 182223481" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general notification settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Benachrichtigungsseinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType NotificationUseSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1602717373" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notification Usage</source>
+          <target state="translated">Benachrichtigungsverwendung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType NotificationUseSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3676198901" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notification Usage</source>
+          <target state="translated">Benachrichtigungsverwendung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType NotificationUseSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2217495683" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notification Usage Setup</source>
+          <target state="translated">Benachrichtigung Verwendung Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType NotificationUseSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1992741532" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general PDM settings.</source>
+          <target state="translated">Nehmen Sie allgemeine PDM-Einstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PDMSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 174419184" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PDM</source>
+          <target state="translated">PDM</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PDMSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 4189907112" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PDM</source>
+          <target state="translated">PDM</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PDMSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3185676898" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PDM Setup</source>
+          <target state="translated">PDM Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PDMSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2961701782" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make picking proposal batch processing settings.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PickingPrpslBatSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3896226922" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking Proposal Batch</source>
+          <target state="translated">Kommissioniervorschlag Stapelverarbeitung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PickingPrpslBatSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3117466130" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking Proposal Batch</source>
+          <target state="translated">Kommissioniervorschlag Stapelverarbeitung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PickingPrpslBatSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 608583928" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking Proposal Batch Setup</source>
+          <target state="translated">Kommissioniervorschlag Stapelverarbeitung Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PickingPrpslBatSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3794188136" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general planning settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Planungsseinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PlanningSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1253696164" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning</source>
+          <target state="translated">Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PlanningSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3007020028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning</source>
+          <target state="translated">Planung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PlanningSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1969989814" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning Setup</source>
+          <target state="translated">Planung Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PlanningSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3019901481" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general print container settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Druckcontainereinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PrintContainerSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 925648749" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Container</source>
+          <target state="translated">Druckcontainer</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PrintContainerSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3346664901" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Container</source>
+          <target state="translated">Druckcontainer</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PrintContainerSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2418111539" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Container Setup</source>
+          <target state="translated">Druckcontainer Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType PrintContainerSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2287219729" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general providing settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Beistellungseinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 4065913605" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Providing</source>
+          <target state="translated">Beistellung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3952136173" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Providing</source>
+          <target state="translated">Beistellung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 4203411355" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Providing Setup</source>
+          <target state="translated">Beistellung Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ProvidingSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 2457008526" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general quality check settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Qualitätskontrolleinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType QualityCheckSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1404228210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quality Check</source>
+          <target state="translated">Qualitätskontrolle</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType QualityCheckSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1174473834" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quality Check</source>
+          <target state="translated">Qualitätskontrolle</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType QualityCheckSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 672975056" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quality Check Setup</source>
+          <target state="translated">Qualitätskontrolleinrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType QualityCheckSetupTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 1494192288" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make general warehouse settings.</source>
+          <target state="translated">Nehmen Sie allgemeine Lagereinstellungen vor.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType WarehouseSetupDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 187563084" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse</source>
+          <target state="translated">Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType WarehouseSetupKeywordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 3034162868" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse</source>
+          <target state="translated">Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType WarehouseSetupShortTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 78768483 - NamedType 507393550" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Setup</source>
+          <target state="translated">Logistik Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType WarehouseSetupTitleTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2073555036 - Method 2207529575 - NamedType 1016690327" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to cancel the collective invoice list '%1'?</source>
           <target state="translated">Wollen Sie wirklich die Rechnungssammelliste '%1' stornieren?</target>
@@ -92051,7 +92411,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2583532668 - Method 357165022 - NamedType 2466901630" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Container</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scan Behälter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Multi Pick Whse Mgt - Method GetPutBoxLabelPickMulitOrder - NamedType ScanContainerLbl</note>
         </trans-unit>
@@ -132693,39 +133053,10 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales Default Settings - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1325618869 - Control 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Step 4: No. Series</source>
-          <target state="translated">Schritt 4: Nummernserien</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control No. Series - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1325618869 - Control 2635562404 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The default settings are recommended and help make setup a little easier.</source>
-          <target state="translated">Die Standardeinstellungen werden empfohlen und erleichtern die Einrichtung etwas.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Numbers - Property InstructionalText</note>
-        </trans-unit>
-        <trans-unit id="Page 1325618869 - Control 2635562404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to create all number series that will be required for BE-Fashion?</source>
-          <target state="translated">Möchten Sie alle Nummernserien erstellen, die für BE-Fashion benötigt werden?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Numbers - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1325618869 - Control 2938697942 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether the default no. series for BE-Fashion will be created.</source>
-          <target state="translated">Gibt an, ob die Standard-Nummernserien für BE-Fashion errichtet werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control No. Series Default Settings - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1325618869 - Control 2938697942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create No. Series</source>
-          <target state="translated">Nummernserien errichten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control No. Series Default Settings - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1325618869 - Control 553059709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Step 5: Logistics</source>
+          <source>Step 4: Logistics</source>
           <target state="translated">Schritt 5: Logistik</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistics - Property Caption</note>
         </trans-unit>
@@ -132754,8 +133085,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistic - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3446166469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Step 6: BE-Fashion Demo Data</source>
+          <source>Step 5: BE-Fashion Demo Data</source>
           <target state="translated">Schritt 6: BE-Fashion Demodaten</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Demo Data - Property Caption</note>
         </trans-unit>
@@ -171695,7 +172027,7 @@
         </trans-unit>
         <trans-unit id="Page 90225326 - Method 562908354 - NamedType 3859039204" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel not implemented yet. Use "MDE Free Take" or "MDE Free Putaway" instead.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Cancel noch nicht implementiert. Verwenden Sie stattdessen "MDE Free Take" oder "MDE Free Putaway".</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Pick Whse Activity - Method ValidateToggleSwitch - NamedType CancelNotImplementedErr</note>
         </trans-unit>
@@ -239915,7 +240247,7 @@
         </trans-unit>
         <trans-unit id="Page 3168606625 - NamedType 1575154318" size-unit="char" translate="yes" xml:space="preserve">
           <source>View terms &amp; conditions</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nutzungsbedingungen anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType LinkLbl</note>
         </trans-unit>
@@ -239945,7 +240277,7 @@
         </trans-unit>
         <trans-unit id="Page 3168606625 - Control 2102032765 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>You can keep using the Cronus demo company for evaluation, also when the trial ends. Just go to My Settings and choose the Cronus company.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sie können das Cronus-Demounternehmen weiterhin zur Evaluierung verwenden, auch wenn die Testversion endet. Gehen Sie einfach zu Meine Einstellungen und wählen Sie das Unternehmen Cronus aus.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control We're ready, let's get started - Property InstructionalText</note>
         </trans-unit>
@@ -284279,7 +284611,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 384718590 - Field 482122835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>Returned not credited</source>
-          <target state="needs-translation"/>
+          <target state="translated">rückgesendet nicht fakturiert</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Returned Not Credited - Property Caption</note>
         </trans-unit>
@@ -285461,7 +285793,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 693655641 - Field 3883555732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
           <source>BE-Fashion Evaluation Notification State</source>
-          <target state="needs-translation"/>
+          <target state="translated">BE-Fashion Bewertung Benachrichtigungsstatus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Evaluation Notif State - Property Caption</note>
         </trans-unit>
@@ -285473,7 +285805,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 693655641 - Field 1808298987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
           <source>BE-Fashion Buy Notification State</source>
-          <target state="needs-translation"/>
+          <target state="translated">BE-Fashion Buy Benachrichtigungsstatus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Notification State - Property Caption</note>
         </trans-unit>
@@ -286403,7 +286735,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 4205580619 - Field 2261303307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 388441093">
           <source>Return Receipts not credited</source>
-          <target state="needs-translation"/>
+          <target state="translated">Rücksendungen n. fakt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cue Ext - Field BET FN Re. Rec. not Credited - Property Caption</note>
         </trans-unit>
@@ -293387,25 +293719,25 @@
         </trans-unit>
         <trans-unit id="Enum 4292978809 - EnumValue 723849998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Diverse</source>
-          <target state="needs-translation"/>
+          <target state="translated">Divers</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Diverse - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4292978809 - EnumValue 3389142571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Franchise Partner</source>
-          <target state="needs-translation"/>
+          <target state="translated">Franchise Partners</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Franchise Partner - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4292978809 - EnumValue 1637055991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Licence Partner</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lizenzpartner</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Licence Partner - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4292978809 - EnumValue 1890294165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Retail Customer</source>
-          <target state="needs-translation"/>
+          <target state="translated">Retail-Debitor</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Customer Type - EnumValue Retail Customer - Property Caption</note>
         </trans-unit>
@@ -293897,7 +294229,7 @@
         </trans-unit>
         <trans-unit id="Enum 3286574853 - EnumValue 387971303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rcpt Bk. Src. Doc. Type - EnumValue Purchase Order - Property Caption</note>
         </trans-unit>
@@ -294171,6 +294503,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Washing Type - EnumValue Washing - Property Caption</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 25146220 - EnumValue 331911184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1150498218">
+          <source>Set up BE-Fashion</source>
+          <target state="translated">BE-Fashion einrichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Assist Set Group Ext - EnumValue SetupBEFashion - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3363252028 - EnumValue 1628914279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2636521091">
           <source>Posted Return Shipment/Receipt</source>
           <target state="translated">Geb. Rücklieferung/Rücksendung</target>
@@ -294182,6 +294520,12 @@
           <target state="translated">Geb. Verkaufs-/Einkaufslieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN IC Transac Doc Type Ext - EnumValue BET FN Posted Shipment/Receipt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 4158251193 - EnumValue 861267986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 4244706559">
+          <source>BE-Fashion</source>
+          <target state="translated">BE-Fashion</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Man Setup Category Ext - EnumValue BE-Fashion - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3651000670 - EnumValue 111378111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 685620016">
           <source>BE-Fashion</source>
