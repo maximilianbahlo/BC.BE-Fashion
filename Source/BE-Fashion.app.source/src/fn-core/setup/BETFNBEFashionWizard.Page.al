@@ -1,6 +1,6 @@
 /// <summary>
 /// Page Fashion Wizard (ID 5079276).
-/// [be-fashion-wizard]
+/// [setup]
 /// </summary>
 page 5079276 "BET FN Fashion Setup Wizard"
 {
@@ -185,7 +185,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         Caption = 'Would you like to create BE-Fashion demo data?';
                         InstructionalText = 'Specific demo data required for the use of BE-Fashion is generated.';
 
-                        field(CreateDemoData;CreateDemoData)
+                        field(CreateDemoData; CreateDemoData)
                         {
                             Caption = 'Create BE-Fashion Demo Data';
                             ApplicationArea = All;
@@ -305,10 +305,10 @@ page 5079276 "BET FN Fashion Setup Wizard"
     var
         GuidedExperience: Codeunit "Guided Experience";
     begin
-        /*if CloseAction = ACTION::OK then
-            if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, PAGE::"Assisted Company Setup Wizard") then
+        if CloseAction = ACTION::OK then
+            if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, PAGE::"BET FN Fashion Setup Wizard") then
                 if not Confirm(QuitLabel, false) then
-                    Error('');*/
+                    Error('');
     end;
 
 

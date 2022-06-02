@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit BE-Fashion Wizard (ID 5079275).
-/// [be-fashion-wizard]
+/// [setup]
 /// </summary>
 codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
@@ -22,7 +22,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     begin
         CurrentGlobalLanguage := GlobalLanguage;
         AssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 1000, ObjectType::Page, Page::"BET FN Fashion Setup Wizard",
-        "Assisted Setup Group"::GettingStarted, '', "Video Category"::Uncategorized, '');
+        "Assisted Setup Group"::SetupBEFashion, '', "Video Category"::Uncategorized, '');
         GlobalLanguage(Language.GetDefaultApplicationLanguageId());
         AssistedSetup.AddTranslationForSetupObjectDescription(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, Page::"BET FN Fashion Setup Wizard", Language.GetDefaultApplicationLanguageId(), SetupTxt);
         GlobalLanguage(CurrentGlobalLanguage);
@@ -368,7 +368,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Post direct Transfer with FN" := Checkstatus;
         BETFNFashionSetup."Complete Transfer Order" := Checkstatus;
         BETFNFashionSetup."Reduction realized by transfer" := Checkstatus;
-        
+
         if not WarehouseSetup.Get() then begin
             WarehouseSetup.Init();
             WarehouseSetup.Insert();
