@@ -32,6 +32,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        // !! this field may only be used if there are few data records in the purchase line table !!
         field(5079211; "BET FN Purchase Orders Overdue"; Integer)
         {
 
@@ -143,7 +144,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         }
         field(5079270; "BET FN Purch Return Ords Open"; Integer)
         {
-            CalcFormula = Count ("Purchase Header" WHERE("Document Type" = FILTER("Return Order"),
+            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER("Return Order"),
                                                          Status = filter(Open)));
             Caption = 'Purchase Return Orders - Open';
             Editable = false;

@@ -28,6 +28,7 @@ page 5232609 "BET FN Purchaser Activities"
                     DrillDownPageID = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Purchase Orders - Open field.';
                 }
+                // !! this field may only be used if there are few data records in the purchase line table !!
                 field("Purchase Orders - Overdue"; Rec."BET FN Purchase Orders Overdue")
                 {
                     ApplicationArea = All;
