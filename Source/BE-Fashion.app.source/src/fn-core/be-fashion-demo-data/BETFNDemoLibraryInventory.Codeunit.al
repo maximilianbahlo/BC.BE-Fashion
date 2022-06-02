@@ -205,11 +205,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         Index := Item.Picture.count + 1;
         TempBlob.CreateOutStream(PictureOutStream);
-        Base64Convert.fromBase64(PicText,PictureOutStream);
+        Base64Convert.fromBase64(PicText, PictureOutStream);
         TempBLOB.CreateInStream(PictureInStream);
         PictureName := strsubstno('%1_%2_%3.txt', Item."No.", Item.Description, Index);
         Item.Picture.ImportStream(PictureInStream, PictureName);
-        Item.Modify;  
+        Item.Modify;
     end;
 
     /// <summary>
@@ -360,6 +360,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNColoursAssigned.Validate("NOS Starting Date", NOSStartingDate);
             BETFNColoursAssigned.Validate("NOS Ending Date", NOSEndingDate);
         end;
+        BETFNColour.Get(BETFNColoursAssigned."Colour Code");
+        BETFNColoursAssigned."RGB Value (Red)" := BETFNColour."RGB Value (Red)";
+        BETFNColoursAssigned."RGB Value (Green)" := BETFNColour."RGB Value (Green)";
+        BETFNColoursAssigned."RGB Value (Blue)" := BETFNColour."RGB Value (Blue)";
+        BETFNColoursAssigned.Validate("RGB Value");
         BETFNColoursAssigned.Insert(true);
     end;
 
@@ -391,11 +396,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         Index := BETFNBrand.Picture2.count + 1;
         TempBlob.CreateOutStream(PictureOutStream);
-        Base64Convert.fromBase64(PicText,PictureOutStream);
+        Base64Convert.fromBase64(PicText, PictureOutStream);
         TempBLOB.CreateInStream(PictureInStream);
         PictureName := strsubstno('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
         BETFNBrand.Picture2.ImportStream(PictureInStream, PictureName);
-        BETFNBrand.Modify;  
+        BETFNBrand.Modify;
     end;
 
     /// <summary>
@@ -590,76 +595,76 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         case
             FNDimID of
-                1:
-                    begin
-                        if BETFNFashionDimension1.Get(FNDimCode) then
-                            BETFNFashionDimension1.Delete(true);
+            1:
+                begin
+                    if BETFNFashionDimension1.Get(FNDimCode) then
+                        BETFNFashionDimension1.Delete(true);
 
-                        BETFNFashionDimension1.Init();
-                        BETFNFashionDimension1.Validate(Code, FNDimCode);
-                        BETFNFashionDimension1.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension1.Insert(true);
-                    end;
-                2:
-                    begin
-                        if BETFNFashionDimension2.Get(FNDimCode) then
-                            BETFNFashionDimension2.Delete(true);
+                    BETFNFashionDimension1.Init();
+                    BETFNFashionDimension1.Validate(Code, FNDimCode);
+                    BETFNFashionDimension1.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension1.Insert(true);
+                end;
+            2:
+                begin
+                    if BETFNFashionDimension2.Get(FNDimCode) then
+                        BETFNFashionDimension2.Delete(true);
 
-                        BETFNFashionDimension2.Init();
-                        BETFNFashionDimension2.Validate(Code, FNDimCode);
-                        BETFNFashionDimension2.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension2.Insert(true);
-                    end;
-                3:
-                    begin
-                        if BETFNFashionDimension3.Get(FNDimCode) then
-                            BETFNFashionDimension3.Delete(true);
+                    BETFNFashionDimension2.Init();
+                    BETFNFashionDimension2.Validate(Code, FNDimCode);
+                    BETFNFashionDimension2.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension2.Insert(true);
+                end;
+            3:
+                begin
+                    if BETFNFashionDimension3.Get(FNDimCode) then
+                        BETFNFashionDimension3.Delete(true);
 
-                        BETFNFashionDimension3.Init();
-                        BETFNFashionDimension3.Validate(Code, FNDimCode);
-                        BETFNFashionDimension3.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension3.Insert(true);
-                    end;
-                4:
-                    begin
-                        if BETFNFashionDimension4.Get(FNDimCode) then
-                            BETFNFashionDimension4.Delete(true);
+                    BETFNFashionDimension3.Init();
+                    BETFNFashionDimension3.Validate(Code, FNDimCode);
+                    BETFNFashionDimension3.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension3.Insert(true);
+                end;
+            4:
+                begin
+                    if BETFNFashionDimension4.Get(FNDimCode) then
+                        BETFNFashionDimension4.Delete(true);
 
-                        BETFNFashionDimension4.Init();
-                        BETFNFashionDimension4.Validate(Code, FNDimCode);
-                        BETFNFashionDimension4.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension4.Insert(true);
-                    end;
-                5:
-                    begin
-                        if BETFNFashionDimension5.Get(FNDimCode) then
-                            BETFNFashionDimension5.Delete(true);
+                    BETFNFashionDimension4.Init();
+                    BETFNFashionDimension4.Validate(Code, FNDimCode);
+                    BETFNFashionDimension4.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension4.Insert(true);
+                end;
+            5:
+                begin
+                    if BETFNFashionDimension5.Get(FNDimCode) then
+                        BETFNFashionDimension5.Delete(true);
 
-                        BETFNFashionDimension5.Init();
-                        BETFNFashionDimension5.Validate(Code, FNDimCode);
-                        BETFNFashionDimension5.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension5.Insert(true);
-                    end;
-                6:
-                    begin
-                        if BETFNFashionDimension6.Get(FNDimCode) then
-                            BETFNFashionDimension6.Delete(true);
+                    BETFNFashionDimension5.Init();
+                    BETFNFashionDimension5.Validate(Code, FNDimCode);
+                    BETFNFashionDimension5.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension5.Insert(true);
+                end;
+            6:
+                begin
+                    if BETFNFashionDimension6.Get(FNDimCode) then
+                        BETFNFashionDimension6.Delete(true);
 
-                        BETFNFashionDimension6.Init();
-                        BETFNFashionDimension6.Validate(Code, FNDimCode);
-                        BETFNFashionDimension6.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension6.Insert(true);
-                    end;
-                7:
-                    begin
-                        if BETFNFashionDimension7.Get(FNDimCode) then
-                            BETFNFashionDimension7.Delete(true);
+                    BETFNFashionDimension6.Init();
+                    BETFNFashionDimension6.Validate(Code, FNDimCode);
+                    BETFNFashionDimension6.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension6.Insert(true);
+                end;
+            7:
+                begin
+                    if BETFNFashionDimension7.Get(FNDimCode) then
+                        BETFNFashionDimension7.Delete(true);
 
-                        BETFNFashionDimension7.Init();
-                        BETFNFashionDimension7.Validate(Code, FNDimCode);
-                        BETFNFashionDimension7.Validate(Description, FNDimDesc);
-                        BETFNFashionDimension7.Insert(true);
-                    end;
+                    BETFNFashionDimension7.Init();
+                    BETFNFashionDimension7.Validate(Code, FNDimCode);
+                    BETFNFashionDimension7.Validate(Description, FNDimDesc);
+                    BETFNFashionDimension7.Insert(true);
+                end;
         end;
     end;
 
@@ -1241,7 +1246,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// Create Location
     /// </summary>
-        procedure CreateLocation(var Location: Record Location; LocCode: Code[10]; Name: Text[50]; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
+    procedure CreateLocation(var Location: Record Location; LocCode: Code[10]; Name: Text[50]; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     begin
         if not Location.Get(LocCode) then begin
             Location.Init();
