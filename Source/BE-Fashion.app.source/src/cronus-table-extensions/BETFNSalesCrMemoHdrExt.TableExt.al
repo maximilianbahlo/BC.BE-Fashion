@@ -306,4 +306,10 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
         }
         #endregion FN KBS
     }
+    keys
+    {
+        key("BET FN key13"; "BET FN Prepmt For Whse Shpt")
+        {
+        }
+    }
 }

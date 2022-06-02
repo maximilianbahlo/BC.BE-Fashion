@@ -332,5 +332,8 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
         key("BET FN Key12"; "Due Date")
         {
         }
+        key("BET FN Key13"; "BET FN Prepmt For Whse Shpt")
+        {
+        }
     }
 }
