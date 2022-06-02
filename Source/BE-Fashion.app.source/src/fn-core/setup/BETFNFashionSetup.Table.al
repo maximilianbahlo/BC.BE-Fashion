@@ -767,6 +767,8 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Company Start ID No. Series';
             Description = 'FN MIG FL 12.05.14';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18884 field unused';
         }
         field(5079400; "Reduction realized by transfer"; Boolean)
         {

@@ -867,15 +867,6 @@ page 5079200 "BET FN Fashion Setup"
                     }
                 }
             }
-            group(Migration)
-            {
-                Caption = 'Migration';
-                field("Company Start ID No. Series"; Rec."Company Start ID No. Series")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company Start ID No. Series.';
-                }
-            }
             group("Delete Old Data")
             {
                 field("Delete Printjobs"; Rec."Delete Printjobs")
