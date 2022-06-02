@@ -34,8 +34,8 @@ codeunit 5079291 "BET FN Checklist Mgt"
         EDISetupKeywordsTxt: Label 'EDI';
 
         DocumentFooterSetupShortTitleTxt: Label 'Document Footer';
-        DocumentFooterSetupTitleTxt: Label 'Company information';
-        DocumentFooterSetupDescriptionTxt: Label 'Make general company settings.';
+        DocumentFooterSetupTitleTxt: Label 'Document Footer Setup';
+        DocumentFooterSetupDescriptionTxt: Label 'Definde report footers.';
         DocumentFooterSetupKeywordsTxt: Label 'Document Footer';
 
         FashionSetupShortTitleTxt: Label 'BE-Fashion';
