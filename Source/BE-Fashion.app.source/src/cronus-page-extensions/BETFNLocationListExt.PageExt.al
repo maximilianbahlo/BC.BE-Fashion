@@ -156,6 +156,13 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 Tooltip = 'Specifies the Sell-to Customer No.';
             }
         }
+        addlast(factboxes)
+        {
+            part(LocationAttributesFactbox; "BET FN Location Attr Factbox")
+            {
+                ApplicationArea = Basic, Suite;
+            }
+        }
     }
 
     actions
@@ -174,6 +181,199 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 RunObject = Page "BET FN Shop Class Assgd";
                 RunPageLink = "Location Code" = FIELD(Code);
             }
+            #region [location-attributes]
+            group(Attributes)
+            {
+                Image = NewWarehouse;
+
+                action("BET FN Attributes")
+                {
+                    AccessByPermission = TableData "BET FN Location Attribute" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Attributes';
+                    Image = Lot;
+                    Scope = Repeater;
+                    ToolTip = 'View or edit the location''s attributes that help to describe the location.';
+
+                    trigger OnAction()
+                    begin
+                        PAGE.RunModal(PAGE::"BET FN Loc Attr Value Editor", Rec);
+                        CurrPage.SaveRecord();
+                        CurrPage.LocationAttributesFactbox.PAGE.LoadlocationAttributesData(Rec.Code);
+                    end;
+                }
+                action("BET FN Location Attribute Categories")
+                {
+                    AccessByPermission = TableData "BET FN Location Attr Category" = R;
+                    ApplicationArea = Suite;
+                    Caption = 'Attribute Categories';
+                    Image = Category;
+                    Scope = Repeater;
+                    ToolTip = 'View or edit the location''s attribute categories.';
+
+                    RunObject = Page "BET FN Loc Attr Categories";
+                }
+                action("BET FN Filter By Attributes")
+                {
+                    AccessByPermission = TableData "BET FN Location Attribute" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Filter by Attributes';
+                    Image = EditFilter;
+                    ToolTip = 'Find locations that match specific attributes. To make sure you include recent changes made by other users, clear the filter and then reset it.';
+
+                    trigger OnAction()
+                    var
+                        LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
+                        TypeHelper: Codeunit "Type Helper";
+                        CloseAction: Action;
+                        FilterText: Text;
+                        FilterPageID: Integer;
+                        ParameterCount: Integer;
+                    begin
+                        FilterPageID := PAGE::"BET FN Loc Attr Filter";
+                        if ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone then
+                            FilterPageID := PAGE::"BET FN Loc Attr Filter Phone";
+
+                        CloseAction := PAGE.RunModal(FilterPageID, TempFilterLocationAttributesBuffer);
+                        if (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone) and (CloseAction <> ACTION::LookupOK) then
+                            exit;
+
+                        if TempFilterLocationAttributesBuffer.IsEmpty() then begin
+                            ClearAttributesFilter();
+                            exit;
+                        end;
+                        TempLocationFilteredFromAttributes.Reset();
+                        TempLocationFilteredFromAttributes.DeleteAll();
+                        LocationAttributeManagement.FindLocationsByAttributes(TempFilterLocationAttributesBuffer, TempLocationFilteredFromAttributes);
+                        FilterText := LocationAttributeManagement.GetLocationNoFilterText(TempLocationFilteredFromAttributes, ParameterCount);
+
+                        if ParameterCount < TypeHelper.GetMaxNumberOfParametersInSQLQuery() - 100 then begin
+                            Rec.FilterGroup(0);
+                            Rec.MarkedOnly(false);
+                            Rec.SetFilter(Code, FilterText);
+                        end else begin
+                            RunOnTempRec := true;
+                            Rec.ClearMarks();
+                            Rec.Reset();
+                        end;
+                    end;
+                }
+                action("BET FN Clear Attributes")
+                {
+                    AccessByPermission = TableData "BET FN Location Attribute" = R;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Clear Attributes Filter';
+                    Image = RemoveFilterLines;
+                    //Promoted = true;
+                    //PromotedCategory = Category10;
+                    //PromotedOnly = true;
+                    ToolTip = 'Remove the filter for specific Location attributes.';
+
+                    trigger OnAction()
+                    begin
+                        ClearAttributesFilter();
+                        TempLocationFilteredFromAttributes.Reset();
+                        TempLocationFilteredFromAttributes.DeleteAll();
+                        RunOnTempRec := false;
+
+                        RestoreTempLocationFilteredFromAttributes();
+                    end;
+                }
+            }
+            #endregion [location-attributes]
         }
     }
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+    end;
+
+
+    // TODO not needed?
+    // trigger OnFindRecord(Which: Text): Boolean
+    // var
+    //     Found: Boolean;
+    // begin
+    //     if RunOnTempRec then begin
+    //         TempLocationFilteredFromAttributes.Copy(Rec);
+    //         Found := TempLocationFilteredFromAttributes.Find(Which);
+    //         if Found then
+    //             Rec := TempLocationFilteredFromAttributes;
+    //         exit(Found);
+    //     end;
+    //     exit(Rec.Find(Which));
+    // end;
+
+    // TODO not needed?
+    // trigger OnNextRecord(Steps: Integer): Integer
+    // var
+    //     ResultSteps: Integer;
+    // begin
+    //     if RunOnTempRec then begin
+    //         TempLocationFilteredFromAttributes.Copy(Rec);
+    //         ResultSteps := TempLocationFilteredFromAttributes.Next(Steps);
+    //         if ResultSteps <> 0 then
+    //             Rec := TempLocationFilteredFromAttributes;
+    //         exit(ResultSteps);
+    //     end;
+    //     exit(Rec.Next(Steps));
+    // end;
+
+    var
+        TempFilterLocationAttributesBuffer: Record "BET FN Loc Attr Filter Buffer" temporary;
+        TempLocationFilteredFromAttributes: Record Location temporary;
+        TempLocationFilteredFromPickLocation: Record Location temporary;
+        ClientTypeManagement: Codeunit "Client Type Management";
+
+        RunOnPickLocation: Boolean;
+        RunOnTempRec: Boolean;
+
+    #region [location-attributes]
+    local procedure ClearAttributesFilter()
+    begin
+        Rec.ClearMarks;
+        Rec.MarkedOnly(false);
+        TempFilterLocationAttributesBuffer.Reset();
+        TempFilterLocationAttributesBuffer.DeleteAll();
+        Rec.FilterGroup(0);
+        Rec.SetRange(Code);
+    end;
+
+    // TODO not needed?
+    // procedure SetTempFilteredLocationRec(var Location: Record Location)
+    // begin
+    //     TempLocationFilteredFromAttributes.Reset();
+    //     TempLocationFilteredFromAttributes.DeleteAll();
+
+    //     TempLocationFilteredFromPickLocation.Reset();
+    //     TempLocationFilteredFromPickLocation.DeleteAll();
+
+    //     RunOnTempRec := true;
+    //     RunOnPickLocation := true;
+
+    //     if Location.FindSet() then
+    //         repeat
+    //             TempLocationFilteredFromAttributes := Location;
+    //             TempLocationFilteredFromAttributes.Insert();
+    //             TempLocationFilteredFromPickLocation := Location;
+    //             TempLocationFilteredFromPickLocation.Insert();
+    //         until Location.Next() = 0;
+    // end;
+
+    local procedure RestoreTempLocationFilteredFromAttributes()
+    begin
+        if not RunOnPickLocation then
+            exit;
+
+        TempLocationFilteredFromAttributes.Reset();
+        TempLocationFilteredFromAttributes.DeleteAll();
+        RunOnTempRec := true;
+
+        if TempLocationFilteredFromPickLocation.FindSet() then
+            repeat
+                TempLocationFilteredFromAttributes := TempLocationFilteredFromPickLocation;
+                TempLocationFilteredFromAttributes.Insert();
+            until TempLocationFilteredFromPickLocation.Next() = 0;
+    end;
+    #endregion [location-attributes]
 }

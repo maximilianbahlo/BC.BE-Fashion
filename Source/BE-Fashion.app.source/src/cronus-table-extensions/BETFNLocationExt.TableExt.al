@@ -613,6 +613,31 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'BET FN Prepayment per Whse. Shpt.';
             DataClassification = CustomerContent;
         }
+        field(5079200; "BET FN Location Category Code"; Code[20])
+        {
+            Caption = 'Location Category Code';
+            TableRelation = "BET FN Location Attr Category";
+
+            trigger OnValidate()
+            var
+                LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
+            begin
+                if not IsTemporary() then
+                    LocationAttributeManagement.InheritAttributesFromLocationCategory(Rec, "BET FN Location Category Code", xRec."BET FN Location Category Code");
+                UpdateLocationCategoryId();
+            end;
+        }
+        field(5079201; "BET FN Location Category Id"; Guid)
+        {
+            Caption = 'Location Category Id';
+            DataClassification = SystemMetadata;
+            TableRelation = "BET FN Location Attr Category".SystemId;
+
+            trigger OnValidate()
+            begin
+                UpdateLocationCategoryCode();
+            end;
+        }
     }
 
     keys
@@ -630,4 +655,56 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
         }
     }
+    #region [location-attributes]
+    trigger OnRename()
+    var
+        BETFNLocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+    begin
+        BETFNLocationAttributeValueMapping.RenameLocationAttributeValueMapping(xRec.Code, Code);
+    end;
+
+    trigger OnDelete()
+    var
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+    begin
+        LocationAttributeValueMapping.Reset();
+        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange(Code, Code);
+        LocationAttributeValueMapping.DeleteAll();
+    end;
+    #endregion [location-attributes]
+
+    #region [location-attributes]
+    procedure UpdateLocationCategoryId()
+    var
+        LocationCategory: Record "BET FN Location Attr Category";
+        GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
+    begin
+        if IsTemporary then
+            exit;
+
+        if not GraphMgtGeneralTools.IsApiEnabled then
+            exit;
+
+        if "BET FN Location Category Code" = '' then begin
+            Clear("BET FN Location Category Id");
+            exit;
+        end;
+
+        if not LocationCategory.Get("BET FN Location Category Code") then
+            exit;
+
+        "BET FN Location Category Id" := LocationCategory.SystemId;
+    end;
+
+    local procedure UpdateLocationCategoryCode()
+    var
+        ItemCategory: Record "BET FN Location Attr Category";
+    begin
+        if not IsNullGuid("BET FN Location Category Id") then
+            ItemCategory.GetBySystemId("BET FN Location Category Id");
+
+        "BET FN Location Category Code" := ItemCategory.Code;
+    end;
+    #endregion [location-attributes]
 }

@@ -324,7 +324,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     }
                 }
             }
-
             group("BET FN Innercompany")
             {
                 Caption = 'Innercompany';
@@ -344,7 +343,33 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     Tooltip = 'Specifies the Sell-to Customer No.';
                 }
             }
+            #region [location-attributes]
+            group("Location Attribute")
+            {
+                Caption = 'Location Attribute';
+                field("BET FN Location Category Code"; Rec."BET FN Location Category Code")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the category that the Location belongs to. Location categories also contain any assigned Location attributes.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+                    end;
+                }
+            }
+            #endregion [location-attributes]
         }
+        #region [location-attributes]
+        addlast(factboxes)
+        {
+            part(LocationAttributesFactbox; "BET FN Location Attr Factbox")
+            {
+                ApplicationArea = Basic, Suite;
+
+            }
+        }
+        #endregion [location-attributes]
     }
 
     actions
@@ -408,6 +433,44 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 RunObject = Page "BET FN Branch Retail Actions";
                 RunPageLink = "Location Code" = FIELD(Code);
             }
+            #region [location-attributes]
+            action("BET FN Attributes")
+            {
+                AccessByPermission = TableData "BET FN Location Attribute" = R;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attributes';
+                Image = Category;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedOnly = true;
+                ToolTip = 'View or edit the location''s attributes that help to describe the location.';
+
+                trigger OnAction()
+                begin
+                    PAGE.RunModal(PAGE::"Item Attribute Value Editor", Rec);
+                    CurrPage.SaveRecord();
+                    CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+                end;
+            }
+            action("BET FN Location Attribute Categories")
+            {
+                AccessByPermission = TableData "BET FN Location Attr Category" = R;
+                ApplicationArea = Suite;
+                Caption = 'Attribute Categories';
+                Image = Category;
+                Scope = Repeater;
+                ToolTip = 'View or edit the location''s attribute categories.';
+
+                RunObject = Page "BET FN Loc Attr Category Card";
+                RunPageLink = Code = Field("BET FN Location Category Code");
+            }
+            #endregion [location-attributes]
         }
     }
+    #region [location-attributes]
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+    end;
+    #endregion [location-attributes]
 }

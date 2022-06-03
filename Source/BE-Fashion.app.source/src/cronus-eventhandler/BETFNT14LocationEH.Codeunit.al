@@ -10,6 +10,7 @@ codeunit 5407827 "BET FN T14LocationEH"
     local procedure OnAfterDelete(var Rec: Record Location; RunTrigger: Boolean)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
+
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [replenishment] Delete NOS correction factors.

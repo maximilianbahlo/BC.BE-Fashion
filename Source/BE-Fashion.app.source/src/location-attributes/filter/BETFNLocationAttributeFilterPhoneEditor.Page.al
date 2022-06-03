@@ -1,0 +1,47 @@
+page 5079406 "BET FN Loc Attr Filter Phone"
+{
+    Caption = 'Location Attribute Filter';
+    DataCaptionExpression = '';
+    PageType = List;
+    SourceTable = "BET FN Loc Attr Filter Buffer";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control2)
+            {
+                ShowCaption = false;
+                field(Attribute; Rec.Attribute)
+                {
+                    ApplicationArea = Basic, Suite;
+                    TableRelation = "BET FN Location Attribute".Name;
+                    ToolTip = 'Specifies the name of the attribute to filter on.';
+                }
+                field(Value; Rec.Value)
+                {
+                    ApplicationArea = Basic, Suite;
+                    AssistEdit = true;
+                    ToolTip = 'Specifies the value of the filter. You can use single values or filter expressions, such as >,<,>=,<=,|,&, and 1..100.';
+
+                    trigger OnAssistEdit()
+                    begin
+                        Rec.ValueAssistEdit;
+                    end;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnQueryClosePage(CloseAction: Action): Boolean
+    begin
+        Rec.SetRange(Value, '');
+        Rec.DeleteAll();
+    end;
+}
+
