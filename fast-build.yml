@@ -103,8 +103,28 @@ steps:
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild.ps1'
       arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -ArtifactType $(ArtifactType) -ArtifactStorageAccount $(ArtifactStorageAccount) -ArtifactSelect $(ArtifactSelect) -DependencyJSON $(DependencyJSON) -SourceDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\" -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)"'
+  - task: PowerShell@2
+    displayName: 'Debugging artifacts'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $dir = "$(Build.ArtifactStagingDirectory)"
+        Get-ChildItem –Path $dir -Recurse -Filter *.app | Foreach-Object {      
+            Write-Host "Checking file" $_.FullName
+            $publisher =  $_.BaseName.split('_')[0]
+            $name =  $_.BaseName.split('_')[1]          
+            $path = Get-ChildItem -Path $dir -Filter "$($publisher)_$($name)_*.app"
+            if($path.Count -gt 1){
+                Write-Host "WARNING: multiple files found:"
+                foreach ($i in $path){
+                    Write-Host "- "$i.FullName
+                }
+                throw "multiple files found"
+            }
+        }
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
+    condition: ne(variables['Build.Reason'], 'PullRequest')
     inputs:
       targetPath: '$(Build.ArtifactStagingDirectory)'
       publishLocation: 'pipeline'
