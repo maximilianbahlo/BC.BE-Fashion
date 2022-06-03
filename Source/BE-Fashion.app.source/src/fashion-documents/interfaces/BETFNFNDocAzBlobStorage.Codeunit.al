@@ -144,10 +144,15 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
     begin
-        BETFNFashionDocTypAssgd.TestField("Az Shared Key");
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
-        Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
+
+        if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then begin
+            BETFNFashionDocTypAssgd.TestField("Az Shared Key");
+            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
+        end else
+            Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
+
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;
 
@@ -273,5 +278,24 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
             ErrorMessage := ABSOperationResponse.GetError();
             exit(false);
         end;
+    end;
+
+    /// <summary>
+    /// Creates an account SAS (Shared Access Signature) for authorizing HTTP request to Azure Storage Services.
+    /// </summary>
+    /// <param name="URL">The URL to connect a ABS via SAS</param>
+    /// <returns>An account SAS authorization.</returns>
+    procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
+    var
+        StorageServiceAuth: codeunit "BET FN Stor Serv Auth SAS URL";
+        List: List of [Text];
+        Query: Text;
+    begin
+        // Get Query
+        List := URL.Split('?');
+        Query := List.Get(2);
+
+        StorageServiceAuth.SetQuery(Query);
+        exit(StorageServiceAuth);
     end;
 }

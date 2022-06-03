@@ -84,6 +84,11 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Directory.';
                 }
+                field("Az Shared Access Signature"; Rec."Az Shared Access Signature")
+                {
+                    ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
+                    ApplicationArea = All;
+                }
             }
         }
         area(factboxes)

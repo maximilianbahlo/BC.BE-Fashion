@@ -145,6 +145,11 @@ page 5079440 "BET FN EDI Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage container where exported EDI-files will be archived.';
                     }
+                    field("Az Shared Access Signature"; Rec."ABS Shared Access Signature")
+                    {
+                        ToolTip = 'Specifies the value of the ABS Shared Access Signature field.';
+                        ApplicationArea = All;
+                    }
                 }
                 group("Test System")
                 {

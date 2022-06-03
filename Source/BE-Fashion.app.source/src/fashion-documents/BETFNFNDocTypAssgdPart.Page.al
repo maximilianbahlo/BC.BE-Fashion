@@ -89,6 +89,11 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Directory.';
                 }
+                field("Az Shared Access Signature"; Rec."Az Shared Access Signature")
+                {
+                    ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
+                    ApplicationArea = All;
+                }
             }
         }
     }

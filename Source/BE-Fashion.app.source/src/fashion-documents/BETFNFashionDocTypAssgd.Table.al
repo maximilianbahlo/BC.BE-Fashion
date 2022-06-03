@@ -94,6 +94,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Az Shared Key';
             ExtendedDatatype = Masked;
+
+            trigger OnValidate()
+            begin
+                if (Rec."Az Shared Access Signature" <> '') and (xRec."Az Shared Key" <> Rec."Az Shared Key") and (Rec."Az Shared Key" <> '') then
+                    Rec."Az Shared Access Signature" := '';
+            end;
         }
         field(15; "Az Storage Account"; Text[50])
         {
@@ -110,6 +116,18 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Az Storage Directory';
         }
+        field(18; "Az Shared Access Signature"; Text[1024])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Az Shared Access Signature';
+            ExtendedDatatype = Masked;
+
+            trigger OnValidate()
+            begin
+                if (Rec."Az Shared Key" <> '') and (xRec."Az Shared Access Signature" <> Rec."Az Shared Access Signature") and (Rec."Az Shared Access Signature" <> '') then
+                    Rec."Az Shared Key" := '';
+            end;
+        }
     }
 
     keys
@@ -118,9 +136,5 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Clustered = true;
         }
-    }
-
-    fieldgroups
-    {
     }
 }

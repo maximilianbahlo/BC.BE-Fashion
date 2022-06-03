@@ -101,6 +101,24 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import';
             ExtendedDatatype = Masked;
+
+            trigger OnValidate()
+            begin
+                if (Rec."ABS Shared Access Signature" <> '') and (xRec."ABS Shared Key" <> Rec."ABS Shared Key") and (Rec."ABS Shared Key" <> '') then
+                    Rec."ABS Shared Access Signature" := '';
+            end;
+        }
+        field(46; "ABS Shared Access Signature"; Text[1024])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS Shared Access Signature Import';
+            ExtendedDatatype = Masked;
+
+            trigger OnValidate()
+            begin
+                if (Rec."ABS Shared Key" <> '') and (xRec."ABS Shared Access Signature" <> Rec."ABS Shared Access Signature") and (Rec."ABS Shared Access Signature" <> '') then
+                    Rec."ABS Shared Key" := '';
+            end;
         }
         field(41; "ABS StgAcc."; Text[50])
         {
@@ -129,33 +147,33 @@ table 5079440 "BET FN EDI Setup"
         }
         #endregion
         #region ABS test
-        field(46; "ABS Shared Key Test"; Text[100])
+        field(47; "ABS Shared Key Test"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import Test';
             ExtendedDatatype = Masked;
         }
-        field(47; "ABS StgAcc. Test"; Text[50])
+        field(48; "ABS StgAcc. Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Account Import Test';
         }
-        field(48; "ABS StgCnt. Import Test"; Text[50])
+        field(49; "ABS StgCnt. Import Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Container Import Test';
         }
-        field(49; "ABS StgCnt. Imp. Archive Test"; Text[50])
+        field(50; "ABS StgCnt. Imp. Archive Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Container Import Archive Test';
         }
-        field(50; "ABS StgCnt. Export Test"; Text[50])
+        field(51; "ABS StgCnt. Export Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Container Export Test';
         }
-        field(51; "ABS StgCnt. Exp. Archive Test"; Text[50])
+        field(52; "ABS StgCnt. Exp. Archive Test"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Container Export Archive Test';
