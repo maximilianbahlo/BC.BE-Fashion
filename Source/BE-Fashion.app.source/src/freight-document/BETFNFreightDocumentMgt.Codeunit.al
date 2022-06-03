@@ -452,6 +452,9 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         FreightDocumentLine_LT.Quantity := Quantity_P;
         FreightDocumentLine_LT."Shipment Date" := ShipmentDate_P;
         FreightDocumentLine_LT."Logistic Document" := LogisticDocument_P;
+
+        OnInsertDOurceDocumentOnBeforeInsertFreightDocumentLine(FreightDocumentLine_LT);
+
         FreightDocumentLine_LT.Insert();
         NextLine_P += 1000;
     end;
@@ -765,6 +768,11 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
 
         exit(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertDOurceDocumentOnBeforeInsertFreightDocumentLine(var BETFNFreightDocumentLine: Record "BET FN Freight Document Line")
+    begin
     end;
 }
 
