@@ -135,8 +135,13 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     procedure PrintDocument(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch")
     var
         FreightDocumentList_LR: Report "BET FN Freight Document List";
+        IsHandled: Boolean;
         InvalidFunctionCallErr: Label 'Procedure called incorrectly. \There are no filters set.';
     begin
+        OnBeforePrintDocument(FreightDocumentHeaderArchive_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(FreightDocumentList_LR);
         if FreightDocumentHeaderArchive_PT.GetFilters() = '' then
             Error(InvalidFunctionCallErr);
@@ -252,6 +257,11 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
             FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
         end;
         Commit();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintDocument(var FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"; var IsHandled: Boolean)
+    begin
     end;
 }
 
