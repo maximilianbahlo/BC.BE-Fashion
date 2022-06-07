@@ -1654,7 +1654,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text; var ErrorText: Text; var IsHandled: Boolean)
+    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text[50]; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 
