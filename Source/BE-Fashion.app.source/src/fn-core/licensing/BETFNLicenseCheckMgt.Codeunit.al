@@ -142,8 +142,8 @@ codeunit 5079286 "BET FN License Check Mgt"
         if not EnvironmentInfo.IsSaaS() then
             exit(false);
 
-        // if EnvironmentInfo.IsSandbox() then // auskommentiert für dev
-        //     exit(false);
+        if EnvironmentInfo.IsSandbox() then // auskommentiert für dev
+            exit(false);
 
         Commit();
 
@@ -174,9 +174,9 @@ codeunit 5079286 "BET FN License Check Mgt"
         EnvironmentInfo: Codeunit "Environment Information";
     begin
         // Skip notification if a fashion setup is already existing
-        if not EnvironmentInfo.IsSandbox() then // dev
-            if FashionSetupExisting() then
-                exit;
+        // if not EnvironmentInfo.IsSandbox() then // dev
+        if FashionSetupExisting() then
+            exit;
 
         if not AreNotificationsSupported then
             exit(false);
@@ -232,8 +232,8 @@ codeunit 5079286 "BET FN License Check Mgt"
         if not EnvironmentInfo.IsSaaS then
             exit(false);
 
-        // if EnvironmentInfo.IsSandbox then
-        //     exit(false);
+        if EnvironmentInfo.IsSandbox then
+            exit(false);
 
         exit(true);
     end;
