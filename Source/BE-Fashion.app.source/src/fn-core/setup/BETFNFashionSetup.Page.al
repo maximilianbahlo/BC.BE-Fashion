@@ -967,6 +967,14 @@ page 5079200 "BET FN Fashion Setup"
                         BETFNFashionSetupWizard.OpenWizard(true);
                     end;
                 }
+                action("Edit Application Areas")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Edit Application Areas';
+                    Tooltip = 'Edit Application Areas';
+                    Image = Worksheet;
+                    RunObject = Page "BET FN Edit Application Areas";
+                }
             }
         }
         area(navigation)
