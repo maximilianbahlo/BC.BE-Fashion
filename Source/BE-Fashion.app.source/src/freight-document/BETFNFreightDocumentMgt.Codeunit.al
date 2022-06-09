@@ -71,6 +71,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             PackageHeader_LT.SetRange("Destination No.", FreightDocumentHeader_PT."Customer No.");
 
         PackageHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
+        OnGetPackageDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PackageHeader_LT);
         NextLineNo_L := 10000;
         if PackageHeader_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
@@ -142,6 +143,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             PackageHeaderArchive_LT.SetRange("Destination No.", FreightDocumentHeader_PT."Customer No.");
 
         PackageHeaderArchive_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
+        OnGetPostedPackageDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PackageHeaderArchive_LT);
         NextLineNo_L := 10000;
         if PackageHeaderArchive_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
@@ -212,6 +214,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             WarehouseShipmentHeader_LT.SetRange("BET FN Destination No", FreightDocumentHeader_PT."Customer No.");
 
         WarehouseShipmentHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
+        OnGetWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, WarehouseShipmentHeader_LT);
         NextLineNo_L := 10000;
         if WarehouseShipmentHeader_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
@@ -283,6 +286,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             PostedWhseShipmentHeader_LT.SetRange("BET FN Destination No", FreightDocumentHeader_PT."Customer No.");
 
         PostedWhseShipmentHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
+        OnGetPostedWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PostedWhseShipmentHeader_LT);
         NextLineNo_L := 10000;
         if PostedWhseShipmentHeader_LT.FindSet(true, false) then begin
             Clear(DialogMgt_LC);
@@ -772,6 +776,26 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertDOurceDocumentOnBeforeInsertFreightDocumentLine(var BETFNFreightDocumentLine: Record "BET FN Freight Document Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetPostedPackageDocumentsOnAfterPackageHeaderSetFilter(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetPackageDocumentsOnAfterPackageHeaderSetFilter(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var BETFNPackageHeader: Record "BET FN Package Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetPostedWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
     begin
     end;
 }
