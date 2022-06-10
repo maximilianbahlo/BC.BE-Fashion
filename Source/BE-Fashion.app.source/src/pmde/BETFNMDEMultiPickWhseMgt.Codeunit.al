@@ -709,11 +709,14 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WhseShipPackageHeader_LT."No." := '';
 
         WhseShipPackageHeader_LT.TransferFields(ContainerPackageHeader_LT);
-        WhseShipPackageHeader_LT."No." := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT.Packages, WorkDate, true);
+        WhseShipPackageHeader_LT."No." := '';
         WhseShipPackageHeader_LT."Is Picking Container" := false;
         WhseShipPackageHeader_LT."Shipping Unit" := PackageType_P;
         if WarehouseShipmentNo_P <> '' then
             WhseShipPackageHeader_LT."Shipment No." := WarehouseShipmentNo_P;
+
+        OnRepackContainerOnBeforeWhseShipPackageInsert(WhseShipPackageHeader_LT);
+
         WhseShipPackageHeader_LT.Insert(true);
 
         Clear(ContainerPackageLine_LT);
@@ -872,6 +875,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindPickingCarriageFromContainerNo(var PickingCarriageHeader: Record "BET FN Picking Carriage Header"; var ContainerNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRepackContainerOnBeforeWhseShipPackageInsert(var BETFNPackageHeader: Record "BET FN Package Header")
     begin
     end;
 }
