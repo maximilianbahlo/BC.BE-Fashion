@@ -147,7 +147,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     begin
         // beterna SKe 03.05.2019
         // FN-Felder füllen in InitValueEntry().
-        ValueEntry_PT."BET FN Contact No" := ValueEntry_PT."BET FN Contact No";  // beterna USC 10.11.17 #1012
+        ValueEntry_PT."BET FN Contact No" := ItemJournalLine_PT."BET FN Contact No";  // beterna USC 10.11.17 #1012
     end;
 
     procedure CheckItemTrackingInfo_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var TrackingSpecification_PT: Record "Tracking Specification"; SNInfoRequired_P: Boolean; LotInfoRequired_P: Boolean)
