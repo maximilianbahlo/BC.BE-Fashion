@@ -63,6 +63,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_PT."Shipping Agent Code" := WarehouseShipmentHeader_LT."Shipping Agent Code";
         PackageHeader_PT."Shipping Agent Service Code" := WarehouseShipmentHeader_LT."Shipping Agent Service Code";
         PackageHeader_PT."Manual Package" := IsManualPackage_G;
+
+        OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT, PackageHeader_PT);
     end;
 
     procedure ScannEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
@@ -421,6 +423,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
     begin
         // beterna SFI 16.04.20 @PMDE
         WarehouseActivityNo_G := WarehouseActivityNo_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header"; var PackageHeader_PT: Record "BET FN Package Header")
+    begin
     end;
 }
 
