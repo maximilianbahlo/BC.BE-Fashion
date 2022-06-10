@@ -73,6 +73,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
             else
                 Error(ABSOperationResponse.GetError());
         end;
+
     end;
 
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
@@ -138,7 +139,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         CheckStorageContainerAccessableThrowNotification(ABSBlobClient, BETFNFashionDocTypAssgd."Az Storage Container");
     end;
 
-    [NonDebuggable]
+    //[NonDebuggable] Test TK
     local procedure InitializeABSClient(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"; var ABSBlobClient: Codeunit "ABS Blob Client")
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
@@ -159,12 +160,15 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     local procedure UpdateFields(var BETFNFashionDocument: Record "BET FN Fashion Document"; BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"; FullBlobName: Text; FileName: Text)
     var
         FileManagement: Codeunit "File Management";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         BETFNFashionDocument."File Name" := FullBlobName;
         BETFNFashionDocument."Original File Name" := FileName;
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
         BETFNFashionDocument."Storage Pointer" := CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName);
+        if BETFNFashionDocTypAssgd."Create thumbnail" then
+            BETFNFashionDocumentMgt.CreateThumbnail(BETFNFashionDocument);
     end;
 
     local procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
