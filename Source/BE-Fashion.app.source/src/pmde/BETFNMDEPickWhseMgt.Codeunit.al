@@ -1228,7 +1228,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         Message(PickFinishedMsg);
         Location.Get(WarehouseActivityHeader."Location Code");
         SetPickingCompletePickingCarriage(WarehouseActivityHeader);
-        exit;
+
+        OnAfterCompletePicking(Location, WarehouseActivityHeader);
     end;
 
     /// <summary>
@@ -1715,6 +1716,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePackageLineForMDEPickScanOnBeforeScannEANToPackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line"; var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCompletePicking(Location: Record Location; var WarehouseActivityHeader: Record "Warehouse Activity Header")
     begin
     end;
 
