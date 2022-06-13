@@ -162,6 +162,7 @@ steps:
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
+    condition: always()
     displayName: 'Cleanup created apps/dependencies in .alpackages'
     inputs:
       SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
