@@ -816,6 +816,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     end;
 
                     //Paket erstellen
+                    IsHandled := false;
+                    OnCreatePackageLineForMDEPickScanOnBeforeScannEANToPackage(TempBETFNMDEProcess, WarehouseActivityLine, BETFNPackageHeader, IsHandled);
+                    if IsHandled then
+                        exit;
+
                     BETFNGeneralScanMgt.ScannEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
                     //...
                 end;
@@ -1705,6 +1710,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPutBoxLabelPickSingleOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var ReturnLabelText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePackageLineForMDEPickScanOnBeforeScannEANToPackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityLine: Record "Warehouse Activity Line"; var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
 
