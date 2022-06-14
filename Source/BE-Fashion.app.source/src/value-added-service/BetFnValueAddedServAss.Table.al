@@ -96,6 +96,26 @@ table 5594071 "BET FN Value Added Serv. Ass."
             Caption = 'Origin Source SystemId';
             DataClassification = CustomerContent;
         }
+
+        field(203; "Source Subtype"; Integer)
+        {
+            Caption = 'Source Subtype';
+            DataClassification = CustomerContent;
+        }
+
+        field(204; "Source No. 1"; Code[20])
+        {
+            Caption = 'Source No. 1';
+            DataClassification = CustomerContent;
+        }
+
+        field(205; "Source No. 2"; Code[20])
+        {
+            Caption = 'Source No. 2';
+            DataClassification = CustomerContent;
+        }
+
+
     }
 
     keys
@@ -115,6 +135,10 @@ table 5594071 "BET FN Value Added Serv. Ass."
         key(Key4; Sequence)
         {
             MaintainSIFTIndex = false;
+        }
+        key(Key5; "Source Table", "Source Subtype", "Source No. 1", "Source No. 2")
+        {
+            MaintainSiftIndex = false;
         }
     }
 
@@ -141,6 +165,51 @@ table 5594071 "BET FN Value Added Serv. Ass."
         "Source Table" := RecRef_PRR.Number;
         "Source SystemId" := RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value();
         "Master Data" := MasterData_P;
+        SetSourceNoFields(RecRef_PRR);
+    end;
+
+    procedure SetSourceNoFields(RecRef_PRR: RecordRef)
+    var
+        PK: Array[8] of Variant;
+    begin
+        GetPKFieldsFromRecordRec(RecRef_PRR, PK);
+        case RecRef_PRR.Number of
+            DATABASE::Customer:
+                "Source No. 1" := PK[1];
+            Database::"Sales Header":
+                begin
+                    "Source Subtype" := PK[1];
+                    "Source No. 1" := PK[2];
+                end;
+            Database::"Sales Line":
+                begin
+                    "Source Subtype" := PK[1];
+                    "Source No. 1" := PK[2];
+                    "Source No. 2" := Format(PK[3]);
+                end;
+
+        end;
+
+    end;
+
+    procedure GetPKFieldsFromRecordRec(var ParamRecordRef: RecordRef; var PK: Array[8] of Variant)
+    var
+        LocalFieldRef: FieldRef;
+        i: Integer;
+        OptionBuffer: Integer;
+        LocalKeyRef: KeyRef;
+    begin
+        LocalKeyRef := ParamRecordRef.KeyIndex(1);
+
+        For i := 1 to LocalKeyRef.FieldCount Do begin
+            LocalFieldRef := LocalKeyRef.FieldIndex(i);
+            if LocalFieldRef.Type = LocalFieldRef.Type::Option then begin
+                OptionBuffer := LocalFieldRef.Value;
+                Pk[i] := Format(OptionBuffer);
+            end else
+                PK[i] := Format(LocalFieldRef.Value());
+        end;
+
     end;
 }
 

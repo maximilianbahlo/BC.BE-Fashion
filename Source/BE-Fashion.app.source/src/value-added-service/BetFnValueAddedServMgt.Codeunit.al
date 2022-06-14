@@ -174,6 +174,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
             if SrcValueAddedServicesAssigned_LT."Master Data" then begin
                 DstValueAddedServicesAssigned_LT."Origin Master Table No." := SrcRecRef_PRR.Number;
                 DstValueAddedServicesAssigned_LT."Origin Source SystemId" := SrcRecRef_PRR.Field(SrcRecRef_PRR.SystemIdNo()).Value();
+                DstValueAddedServicesAssigned_LT.SetSourceNoFields(DstRecRef_PRR);
             end;
             DstValueAddedServicesAssigned_LT.SetSource(DstRecRef_PRR, false);
             DstValueAddedServicesAssigned_LT.Insert(true);
