@@ -33,7 +33,7 @@ steps:
       SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
       Contents: '*'
   - task: CopyFiles@2
-    displayName: 'Copy sources to container'
+    displayName: 'Copy sources'
     inputs:
       SourceFolder: '$(Build.SourcesDirectory)\'
       Contents: '**'
@@ -163,8 +163,15 @@ steps:
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: DeleteFiles@1
     condition: always()
-    displayName: 'Cleanup created apps/dependencies in .alpackages'
+    displayName: 'Cleanup working dir'
     inputs:
-      SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\'
-      Contents: |
-        **\BE-terna_*_*.app
+      SourceFolder: '$(Agent.BuildDirectory)\work\'
+      Contents: '**'
+      RemoveSourceFolder: true
+  - task: DeleteFiles@1
+    condition: always()
+    displayName: 'Cleanup sources'
+    inputs:
+      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)'
+      Contents: '**'
+      RemoveSourceFolder: true
