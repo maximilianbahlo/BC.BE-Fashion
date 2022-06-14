@@ -1,0 +1,23 @@
+# Create BE-Fashion changelog
+
+pool:
+  name: BC.BE-Fashion
+  demands:
+    agent.name -equals $(AgentName)
+    
+steps:
+  - task: InlinePowershell@1
+    displayName: 'Git Pull'
+    inputs:
+      Script: |
+        Set-Location "D:\Repos\BC.PSScripts"
+        $result = git checkout main 2>&1
+        if ($LASTEXITCODE) { Throw "git failed (exit code: $LASTEXITCODE):`n$($result -join "`n")" }                                            #`
+        $result | % ToString
+        git pull
+    continueOnError: true
+  - task: PowerShell@2
+    displayName: 'Call Do-UpdateChangelog.ps1'
+    inputs:
+      filePath: 'D:\Repos\BC.PSScripts\AzureDevOps\Do-UpdateChangelog.ps1'
+      arguments: '-Organization $(Organization) -Project $(Project) -RepositoryId $(Build.Repository.ID) -wikiPageUrl $(wikiPageUrl) -token $(ReadRepoPAT)'
