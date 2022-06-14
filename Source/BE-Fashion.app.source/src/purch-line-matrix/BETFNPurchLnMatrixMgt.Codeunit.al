@@ -26,7 +26,13 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrixPage: Page "BET FN Purchase Line Matrix";
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
         Item: Record Item;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeMatrixOpenPrefacing(PurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
         PurchaseLine.TestField("No.");
 
@@ -1476,5 +1482,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         //..BEDAV USC 06.11.15
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMatrixOpenPrefacing(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
 
 }
