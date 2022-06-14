@@ -1142,6 +1142,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     UpdateQuantities();
                     ClearValues(1);
                     Hint_G := StrSubstNo(WhseShipScannedTxt, WarehouseShipmentHeader_GT."No.");
+                    OnEvaluateInputOnAfterSetHintWhseShipment(WarehouseShipmentHeader_GT);
                 end else
                     ClearValues(0);
                 exit;
@@ -1574,6 +1575,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetCustomer(Customer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputOnAfterSetHintWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 }
