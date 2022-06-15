@@ -21,8 +21,14 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <returns></returns>
     procedure ProcessInput(var BETFNMDEProcess: Record "BET FN MDE Process"): Boolean
     var
+        IsHandled: Boolean;
+        ReturnParamEventPub: Boolean;
         TypeInProgressErr: Label 'Type %1 in progress.', Comment = '%1: MDE process type';
     begin
+        OnBeforeProcessInput(BETFNMDEProcess, ReturnParamEventPub, IsHandled);
+        if IsHandled then
+            exit(ReturnParamEventPub);
+
         //Fall Unterscheidungen
         //0 Wareneingang erfassen
         //1. Einlagerung WE
@@ -1951,6 +1957,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillFieldsFromItemVariant(Item: Record Item; var BETFNMDEProcess: Record "BET FN MDE Process"; ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInput(var BETFNMDEProcess: Record "BET FN MDE Process"; var ReturnParamEventPub: Boolean; var IsHandled: Boolean)
     begin
     end;
 
