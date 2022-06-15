@@ -177,9 +177,7 @@ table 5232722 "BET FN Fashion Document"
             var
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNFashionDocTypAssgd2: Record "BET FN Fashion Doc Typ Assgd";
-                BETFNFashionDocTypAssgdx: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
                 EmbeddedFileExistsErr: Label 'The storage type of this attachment type is defined as external. It cannot be used because an embedded file exists.';
             begin
@@ -190,22 +188,11 @@ table 5232722 "BET FN Fashion Document"
                     if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type" = BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
                         Error(FileuploadSupportBlobOnlyErr);
 
-                    // external cannot be used with a mediaset - 
-                    //if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type" <> BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
-                    //    Error(EmbeddedFileExistsErr);
-
+                    // external cannot be used with a mediaset
+                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type" <> BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
+                        Error(EmbeddedFileExistsErr);
 
                     Rec."Storage Type" := BETFNFashionDocTypAssgd2."Storage Type";
-
-
-                    if ((not BETFNFashionDocTypAssgdx.Get(xRec."Source Table", xRec."Attachment Type") and
-                        BETFNFashionDocTypAssgd2."Create thumbnail") or
-                        ((BETFNFashionDocTypAssgdx."Create thumbnail" <> BETFNFashionDocTypAssgd2."Create thumbnail") and
-                         BETFNFashionDocTypAssgd2."Create thumbnail")) and
-                         (rec."Original File Name" <> '')
-                        then
-                        BETFNFashionDocumentMgt.CreateThumbnail(Rec);
-
                 end;
 
                 "Use for Factbox Scrolling" := false;

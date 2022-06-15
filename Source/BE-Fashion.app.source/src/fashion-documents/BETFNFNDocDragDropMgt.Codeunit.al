@@ -24,24 +24,25 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
     begin
         if RecRef.Number = 0 then
             exit;
+
+        if not Confirm(ChooseAttachmentCnfrm) then
+            exit;
+
+        BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrm;
+        BETFNFashionDocTypAssgdPage.Editable := false;
+        BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
+        BETFNFashionDocTypAssgdPage.LookupMode(true);
+        if not (BETFNFashionDocTypAssgdPage.RunModal() = Action::LookupOK) then
+            exit;
+
         BETFNFashionDocTypAssgdPage.GetRecord(BETFNFashionDocTypAssgd);
+
         BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
-        if Confirm(ChooseAttachmentCnfrm) then begin
-            Commit();
-            BETFNFashionDocTypAssgd.FilterGroup(2);
-            BETFNFashionDocTypAssgd.SetRange("Source Table", BETFNFashionDocument."Source Table");
-            BETFNFashionDocTypAssgd.FilterGroup(0);
-            if page.RunModal(0, BETFNFashionDocTypAssgd) = Action::LookupOK then begin
-                BETFNFashionDocument.Validate("Attachment Type", BETFNFashionDocTypAssgd."Attachment Type");
-                BETFNFashionDocument.Modify();
-            end;
-        end;
+        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionDocTypAssgd."Attachment Type");
 
         TempBlob.CreateOutStream(OutStream);
         Base64Convert.FromBase64(Data, OutStream);
         BETFNFashionDocumentMgt.UploadBase64(BETFNFashionDocument, Data, FileName);
-        BETFNFashionDocument.Modify();
-
     end;
 
 }
