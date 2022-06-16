@@ -80,6 +80,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             WhseShpmtHeader_PT."BET FN Charge Forward" := PaymentMethod_LT."BET FN Is COD";
         end;
         // ...BEDAV FL 24.03.16
+
+        OnAfterFillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
     end;
 
     procedure DeletePackages_FN(WhseShpmtHeader_PT: Record "Warehouse Shipment Header")
@@ -315,5 +317,12 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             Error(StrSubstNo(PickingDocumentAlreadyExistsErr, Rec."No."));
     end;
     #endregion [pmde]
+
+    #region Events
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillWhseShpmtHeaderFields_FN(var WhseShpmtHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+    #endregion Events
 }
 
