@@ -134,9 +134,17 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
     end;
 
     procedure SetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    var
+        IsHandled: Boolean;
     begin
         // beterna SKe 02.09.2019
         // Set "Customer Block Reason Code"
+
+        IsHandled := false;
+        OnBeforeSetBlockReasonFromCustomer(SalesHeader_PT, Customer_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesHeader_PT."BET FN Customer Block Rsn Code" := Customer_PT."BET FN Customer Block Rsn Code";
     end;
 
@@ -271,5 +279,12 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CustBlockChangelogEntry_LT."Bill-To Customer No." := BillToCustomer_P;
         CustBlockChangelogEntry_LT.Insert(true);
     end;
+
+    #region Events
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+    #endregion Events
 }
 
