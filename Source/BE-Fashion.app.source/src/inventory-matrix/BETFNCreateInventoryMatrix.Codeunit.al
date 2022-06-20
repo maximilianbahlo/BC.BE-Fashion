@@ -1174,7 +1174,14 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
         Sizes_L: array[40] of Code[10];
+        IsHandled: Boolean;
+        IsEditable: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFieldKeepInStockQtyIsEditable(InventoryMatrixRec_PT, InventoryMatrix_PT, FieldNo_P, IsEditable, IsHandled);
+        if IsHandled then
+            exit(IsEditable);
+
         GetSizes(InventoryMatrix_PT, InventoryMatrixRec_PT."Item No.", InventoryMatrixRec_PT."Size Run", Sizes_L);
         Item_LT.Get(InventoryMatrixRec_PT."Item No.");
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
@@ -1399,8 +1406,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             end;
             // else all Companies
         end else begin
-                if Location_LT."BET FN Attached To Company" <> '' then
-                    Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
+            if Location_LT."BET FN Attached To Company" <> '' then
+                Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
         end;
 
         if Company_LT.FindSet() then
@@ -1600,5 +1607,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
         // ... BEDAV EB BSF 09.07.2015
     end;
+
+    #region Events
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFieldKeepInStockQtyIsEditable(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; FieldNo_P: Integer; var IsEditable: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+    #endregion Events
 }
 
