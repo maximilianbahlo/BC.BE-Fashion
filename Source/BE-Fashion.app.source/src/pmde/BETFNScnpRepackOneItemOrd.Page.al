@@ -1022,6 +1022,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         PackWithNoWeight_L: Integer;
+
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
@@ -1049,6 +1050,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
             WhsePostShipmentFN_LC.SetPostingSettings(true);
             WhsePostShipmentFN_LC.SetPrint(true);
+            OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
             WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
             WhsePostShipmentFN_LC.GetResultMessage();
 
@@ -1111,5 +1113,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             ClearValues(4);
         end;
     end;
+
+    #region Event Publisher
+    [IntegrationEvent(false, false)]
+    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRun(var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
+    begin
+    end;
+    #endregion Event Publisher
+
 }
 
