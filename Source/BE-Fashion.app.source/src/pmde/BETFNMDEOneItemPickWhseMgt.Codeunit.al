@@ -9,14 +9,18 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     begin
     end;
 
+    var
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
 
-    procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
+    procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var ErrorText: Text): Boolean
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
         WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
         PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
+        PickingCarriageTestFieldErr: Label '%1 must be %2', Comment = '%1 Fieldname, %2 expected value';
     begin
         //Steuerung TEMP extern
 
@@ -29,12 +33,21 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         if PickingCarriageHeader_PT."No." = '' then
             exit;
 
-        if PickingCarriageHeader_PT.Status in [PickingCarriageHeader_PT.Status::"Picking Complete", PickingCarriageHeader_PT.Status::Pack] then
-            Error(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
+        if PickingCarriageHeader_PT.Status in [PickingCarriageHeader_PT.Status::"Picking Complete", PickingCarriageHeader_PT.Status::Pack] then begin
+            ErrorText := StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
+            exit(false);
+        end;
 
-        PickingCarriageHeader_PT.TestField(Type, PickingCarriageHeader_PT.Type::"One Item Order");
+        if PickingCarriageHeader_PT.Type <> PickingCarriageHeader_PT.Type::"One Item Order" then begin
+            ErrorText := StrSubstNo(PickingCarriageTestFieldErr, PickingCarriageHeader_PT.FieldCaption(Type), PickingCarriageHeader_PT.Type::"One Item Order");
+            exit(false);
+        end;
         PickingCarriageHeader_PT.CalcFields("No. Of Container");
-        PickingCarriageHeader_PT.TestField("No. Of Container", 1);//!!
+
+        if PickingCarriageHeader_PT."No. Of Container" <> 1 then begin
+            ErrorText := StrSubstNo(PickingCarriageTestFieldErr, PickingCarriageHeader_PT.FieldCaption("No. Of Container"), 1);
+            exit(false);
+        end;
 
         MDEProcess_PT."Picking Carriage No." := PickingCarriageHeader_PT."No.";
         PickingCarriageHeader_PT.TestField("Location Code");
@@ -58,9 +71,11 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                 begin
                     MDEProcess_PT."Source Document No." := MDEMultiPickWhseMgt_LC.FindWhseActivitityPerPickingCarriage(WarehouseActivityHeader_PT, PickingCarriageHeader_PT);
                     WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
-                end
-            else
-                Error(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
+                end;
+            else begin
+                    ErrorText := StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
+                    exit(false);
+                end;
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
@@ -75,6 +90,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         //nächste Komm Zeile
         MDEPickWhseMgt_LC.WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
         Commit();
+        exit(true);
     end;
 
     #region Calc One Order
@@ -116,5 +132,101 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     end;
 
     #endregion Calc One Order
+
+    #region Scan
+    /// <summary>
+    /// Handle Scan Field Validate Picking One Item Order
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="WarehouseActivityHeader"></param>
+    /// <param name="WarehouseActivityLine"></param>
+    /// <param name="BETFNPickingCarriageHeader"></param>
+    /// <param name="Value"></param>
+    /// <param name="ErrorText"></param>
+    /// <returns></returns>
+    procedure HandleScanFieldValidatePickingWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
+                                                        ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
+                                                        ; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
+                                                        ; var Value: Text[50]
+                                                        ; var ErrorText: Text): Boolean
+    var
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+    begin
+        If not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+            exit(false);
+
+        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
+
+        case BETFNMDEScannedValue of
+            "BET FN MDE Scanned Value"::"Picking Trolley":
+                exit(ScanPickingCarriage(TempBETFNMDEProcess, Value, BETFNPickingCarriageHeader, WarehouseActivityHeader, ErrorText));
+            "BET FN MDE Scanned Value"::Bin, "BET FN MDE Scanned Value"::EAN, "BET FN MDE Scanned Value"::Container:
+                exit(CallMDEPostDocument(TempBETFNMDEProcess, Value, ErrorText));
+        end;
+
+    end;
+
+    /// <summary>
+    /// Handle Picking Carriage Scan
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">BET FN MDE Process Buffer</param>
+    /// <param name="Value">Value</param>
+    /// <param name="BETFNPickingCarriageHeader">BET FN Picking Carriage Header</param>
+    /// <param name="WarehouseActivityHeader">Warehouse Activity Header</param>
+    /// <returns></returns>
+    local procedure ScanPickingCarriage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var ErrorText: Text): Boolean
+    begin
+        if not BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, Value, 1) then begin
+            ErrorText := BETFNMDEGeneralMgt.GetNoPickingCarriageSelectedMessage();
+            exit(false);
+        end;
+        exit(InitMDEProcessFromOneItemPicking(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader, ErrorText));
+    end;
+
+    /// <summary>
+    /// Run BET FN MDE Post Document for Single Item Picking
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">BET FN MDE Process Buffer</param>
+    /// <param name="Value">Scanned Value</param>
+    /// <param name="ErrorText">Error Text</param>
+    /// <returns></returns>
+    local procedure CallMDEPostDocument(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    var
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+    begin
+        TempBETFNMDEProcess."Scan Input" := Value;
+        if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
+            ErrorText := GetLastErrorText();
+            exit(false);
+        end;
+        exit(true);
+    end;
+    #endregion Scan
+
+    #region Labels & Messages
+    /// <summary>
+    /// Get Label for Scanfield depending on Scan State
+    /// </summary>
+    /// <param name="TempMDEProcess"></param>
+    procedure GetScanFieldLabel(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
+    begin
+
+        case true of
+            (TempBETFNMDEProcess."Picking Carriage No." = ''):
+                exit(BETFNMDEGeneralMgt.GetScanPickingCarriageLabel());
+            (TempBETFNMDEProcess."Container No." = ''):
+                exit(BETFNMDEGeneralMgt.GetPutBoxLabelRegisterContainer());
+            (TempBETFNMDEProcess."Bin Code" = ''):
+                exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+            (TempBETFNMDEProcess.Barcode = ''):
+                exit(BETFNMDEGeneralMgt.GetScanEANLabel());
+
+
+        end;
+    end;
+
+
+
+    #endregion Labels & Messages
 }
 

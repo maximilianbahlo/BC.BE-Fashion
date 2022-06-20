@@ -213,6 +213,7 @@ page 5407676 "BET FN MDE Put Away"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
 
@@ -281,6 +282,7 @@ page 5407676 "BET FN MDE Put Away"
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
@@ -305,6 +307,7 @@ page 5407676 "BET FN MDE Put Away"
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEPutAwayMgt.GetPutBoxCaption(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>

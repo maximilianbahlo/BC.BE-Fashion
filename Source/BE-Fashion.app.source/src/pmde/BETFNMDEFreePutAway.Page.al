@@ -211,6 +211,7 @@ page 5407678 "BET FN MDE Free Put Away"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
 
@@ -277,6 +278,8 @@ page 5407678 "BET FN MDE Free Put Away"
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
         end;
+
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
@@ -286,6 +289,7 @@ page 5407678 "BET FN MDE Free Put Away"
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreePutAway(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>

@@ -346,6 +346,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         end else begin
             CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
         end;
+        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
 
@@ -382,6 +383,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             DeactivateScan_G := true;
             DeactivateScan_G := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
         end;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure UpdatePutBox()
@@ -389,6 +391,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         CurrPage.BETFNScanField.Value('');
         CurrPage.BETFNScanField.Caption(BETFNMDEMultiPickWhseMgt.GetPutBoxLabelPickMulitOrder(TempBETFNMDEProcess));
         CurrPage.BETFNScanField.Enable();
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure SetScanFactor()

@@ -191,6 +191,7 @@ page 5407677 "BET FN MDE Free Take"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
 
@@ -255,6 +256,7 @@ page 5407677 "BET FN MDE Free Take"
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
@@ -264,6 +266,7 @@ page 5407677 "BET FN MDE Free Take"
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
+        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>

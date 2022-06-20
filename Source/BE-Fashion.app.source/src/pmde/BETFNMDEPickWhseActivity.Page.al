@@ -350,6 +350,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure InitializeScanField()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEPickWhseMgt.GetPutBoxLabelPickSingleOrder(TempBETFNMDEProcess));
+        CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
 
@@ -412,6 +413,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             DeactivateScan_G := true;
             DeactivateScan_G := not MDEGeneralMgt_LC.ShowErrorText(Message_P);
         end;
+        CurrPage.BETFNScanField.Focus();
     end;
 
 
@@ -428,6 +430,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEPickWhseMgt.GetPutBoxLabelPickSingleOrder(TempBETFNMDEProcess));
         CurrPage.BETFNScanField.Enable();
+        CurrPage.BETFNScanField.Focus();
     end;
 
 

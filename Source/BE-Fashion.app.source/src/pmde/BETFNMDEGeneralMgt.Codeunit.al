@@ -424,6 +424,39 @@ codeunit 5407666 "BET FN MDE General Mgt"
         exit(MissingQtyErr);
     end;
 
+    /// <summary>
+    /// Get PutBoxLabel Register Container
+    /// </summary>
+    /// <returns>Text: "Record Container No."</returns>
+    procedure GetPutBoxLabelRegisterContainer(): Text
+    var
+        RecordContainerLbl: Label 'Record Container No.';
+    begin
+        exit(RecordContainerLbl);
+    end;
+
+    /// <summary>
+    /// Get Scan Picking Carriage Label
+    /// </summary>
+    /// <returns>Label "Scan Picking Carriage</returns>
+    procedure GetScanPickingCarriageLabel(): Text
+    var
+        ScanRecordPickingCarriageLbl: Label 'Scan Picking Carriage';
+    begin
+        exit(ScanRecordPickingCarriageLbl);
+    end;
+
+    /// <summary>
+    /// Get Message No Picking Carriage Selected
+    /// </summary>
+    /// <returns>Label "No Picking Carriage selected"</returns>
+    procedure GetNoPickingCarriageSelectedMessage(): Text
+    var
+        NoPickingCarrSelectedMsg: Label 'No Picking Carriage selected';
+    begin
+        exit(NoPickingCarrSelectedMsg);
+    end;
+
     #endregion
 
     #region Lookup

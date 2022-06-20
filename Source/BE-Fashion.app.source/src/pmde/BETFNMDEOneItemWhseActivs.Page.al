@@ -236,9 +236,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     TempMDEProcess_GTT."Is Stock Out" := true;
                     if not MDEPostDocuments_LC.Run(TempMDEProcess_GTT) then begin
 
-                        ErrorOption_G := ErrorOption_G::"Fehler in CU";
                         ClearPutBox();
-                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, '');
+                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
                         TempMDEProcess_GTT."Is Stock Out" := false;
                     end;
                     DeactivateScan_G := false;
@@ -262,7 +261,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
-        ErrorOption_G: Option "Ungültiger Wert","Fehler in CU";
+        ErrorText: Text;
         DeactivateScan_G: Boolean;
         StyleNextEAN_G: Text;
         FromExternal_G: Boolean;
@@ -272,10 +271,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         ValueNotValidOnePlaceholderErr: Label 'The value %1 is not valid.', Comment = '%1';
         LastLineCapLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
         ValueIsNotValidErr: Label 'Invalid value scanned.';
-        RecordContainerLbl: Label 'Record Container No.';
-        RecordBinLbl: Label 'Record Bin';
         PickingCarriageLbl: Label 'Picking Carriage';
-        ScanRecordPickingCarriageLbl: Label 'Scan/Record Picking Carriage';
 
     local procedure InitializeButton()
     begin
@@ -286,8 +282,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     local procedure ValidateButton()
     begin
         if MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, '', 1) then begin
-            MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
-            UpdatePutBox();
+            if not MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT, ErrorText) then
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+
+            UpdateXpansionControls();
         end;
 
         UpdateQuantities();
@@ -297,21 +295,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure InitializeScanField()
     begin
-        if TempMDEProcess_GTT."Container No." = '' then begin
-            CurrPage.BETFNScanField.Value('');
-            CurrPage.BETFNScanField.Caption(RecordContainerLbl);
-            CurrPage.BETFNScanField.Create();
-        end else begin
-            if (TempMDEProcess_GTT."Source Document No." <> '') and (TempMDEProcess_GTT."Picking Carriage No." <> '') then begin
-                CurrPage.BETFNScanField.Value('');
-                CurrPage.BETFNScanField.Caption(RecordBinLbl);
-                CurrPage.BETFNScanField.Create();
-            end else begin
-                CurrPage.BETFNScanField.Value('');
-                CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
-                CurrPage.BETFNScanField.Create();
-            end;
-        end;
+        CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Caption(MDEOneItemPickWhseMgt_GC.GetScanFieldLabel(TempMDEProcess_GTT));
+        CurrPage.BETFNScanField.Focus();
+        CurrPage.BETFNScanField.Create();
     end;
 
     local procedure ValidateScanField(Value: Text)
@@ -326,39 +313,23 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         end;
 
         if (not DeactivateScan_G) then begin
-            if Value <> '' then begin
-                HasError_L := StrLen(Value) > 20;
-                if not HasError_L then begin
-                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
-                end;
-
-                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::"Picking Trolley", BETFNMDEScannedValue::"Container", BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Bin]) then begin
-                    HasError_L := true;
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                end;
-
-                if not HasError_L then begin
-                    case BETFNMDEScannedValue of
-                        BETFNMDEScannedValue::"Picking Trolley":
-                            ScanPickingCarriage(Value, HasError_L);
-                        BETFNMDEScannedValue::Bin:
-                            StartProcess(Value, HasError_L);
-                        BETFNMDEScannedValue::"Container":
-                            StartProcess(Value, HasError_L);
-                        BETFNMDEScannedValue::EAN:
-                            StartProcess(Value, HasError_L);
-                    end;
-                end;
-                if HasError_L then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueNotValidOnePlaceholderErr, Value));
-                end;
+            DeactivateScan_G := true;
+            If not MDEOneItemPickWhseMgt_GC.HandleScanFieldValidatePickingWhseActivity(TempMDEProcess_GTT
+                                                                                        , WarehouseActivityHeader_GT
+                                                                                        , PickingCarriageHeader_GT
+                                                                                        , Value
+                                                                                        , ErrorText)
+            then begin
+                PlaySound(enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                exit;
             end;
         end;
 
+        UpdateXpansionControls();
         UpdateQuantities();
         FillLines();
         ClearPutBox();
+        DeactivateScan_G := false;
     end;
 
     local procedure ClearPutBox()
@@ -371,54 +342,18 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
-        case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := ValueIsNotValidErr;
-            ErrorOption_G::"Fehler in CU":
-                Message_P := GetLastErrorText;
-        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;
-            while not Confirm(Message_P, false) do;
-            DeactivateScan_G := false;
+            DeactivateScan_G := MDEGeneralMgt_GC.ShowErrorText(Message_P);
         end;
+        CurrPage.BETFNScanField.Focus();
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
+    local procedure UpdateXpansionControls()
     begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
-    local procedure UpdatePutBox()
-    begin
-        if TempMDEProcess_GTT."Picking Carriage No." = '' then begin
-            CurrPage.BETFNScanField.Value('');
-            CurrPage.BETFNScanField.Caption('Scanne/Erfasse Waagennummer');
-            CurrPage.BETFNScanField.Enable();
-        end else
-            if TempMDEProcess_GTT."Container No." = '' then begin
-                CurrPage.BETFNScanField.Value('');
-                CurrPage.BETFNScanField.Caption('Erfasse Behälternr.');
-                CurrPage.BETFNScanField.Enable();
-            end else begin
-                if TempMDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.BETFNScanField.Value('');
-                    CurrPage.BETFNScanField.Caption('Erfasse Stellplatz');
-                    CurrPage.BETFNScanField.Enable();
-                end else
-                    if TempMDEProcess_GTT.Barcode = '' then begin
-                        CurrPage.BETFNScanField.Value('');
-                        CurrPage.BETFNScanField.Caption('Erfasse Barcode');
-                        CurrPage.BETFNScanField.Enable();
-                    end;
-            end;
+        CurrPage.BETFNScanField.Caption(MDEOneItemPickWhseMgt_GC.GetScanFieldLabel(TempMDEProcess_GTT));
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure SetScanFactor()
@@ -435,34 +370,15 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         if WarehouseActivityHeader_GT."BET FN Picking Carriage No" <> '' then
             PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."BET FN Picking Carriage No");
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",2);
-        MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
+        if not MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT, ErrorText) then begin
+            PlaySound(ENUm::"BET ADD AudioType"::Error, ErrorText);
+            exit;
+        end;
         UpdateQuantities();
         FillLines();
     end;
 
     #region Scan
-
-    local procedure ScanPickingCarriage(Value_P: Text; var HasError_P: Boolean)
-    begin
-        if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value_P, 1) then
-            HasError_P := true;
-        if not HasError_P then begin
-            MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
-            UpdatePutBox();
-        end;
-    end;
-
-    local procedure StartProcess(Value_P: Text; var HasError_P: Boolean)
-    begin
-        TempMDEProcess_GTT."Scan Input" := Value_P;
-        if not MDEPostDocuments_GC.Run(TempMDEProcess_GTT) then begin
-            HasError_P := true;
-            ErrorOption_G := ErrorOption_G::"Fehler in CU";
-
-        end;
-        CurrPage.Update();
-        UpdatePutBox();
-    end;
 
     local procedure FillLines()
     begin
