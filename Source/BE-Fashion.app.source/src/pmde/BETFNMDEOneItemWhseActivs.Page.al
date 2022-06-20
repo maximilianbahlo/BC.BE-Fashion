@@ -345,7 +345,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;
-            DeactivateScan_G := MDEGeneralMgt_GC.ShowErrorText(Message_P);
+            DeactivateScan_G := not MDEGeneralMgt_GC.ShowErrorText(Message_P);
         end;
         CurrPage.BETFNScanField.Focus();
     end;

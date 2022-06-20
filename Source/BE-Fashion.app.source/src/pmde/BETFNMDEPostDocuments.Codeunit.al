@@ -67,7 +67,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 ProcessInputMultiPicking(BETFNMDEProcess);
             //6. Ein Artikel Kommissionierung
             BETFNMDEProcess.Type::"One Item Picking":
-                ProcessInputOneItemPicking(BETFNMDEProcess);
+                exit(ProcessInputOneItemPicking(BETFNMDEProcess));
             else
                 Error(StrSubstNo(TypeInProgressErr, Format(BETFNMDEProcess.Type)));
         end;

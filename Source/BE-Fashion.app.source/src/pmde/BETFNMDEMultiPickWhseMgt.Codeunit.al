@@ -668,6 +668,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+        RegisteredWhseActivityHdr: Record "Registered Whse. Activity Hdr.";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
     begin
         //WENN Whse. Act. Header gelöscht wird, wo eventuell ein Waagen hinterlegt war, dann muss der Waagen vom Status offen gestellt werden, Pakete gelöscht werden
@@ -675,6 +676,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             exit;
         //wenn gebucht wurde, dann nix machen, dann wird auch gelöscht, wenn keine Zeilen existieren
         if WarehouseActivityHeader_PT."Last Registering No." <> '' then
+            exit;
+
+        RegisteredWhseActivityHdr.Reset();
+        RegisteredWhseActivityHdr.SetCurrentKey("Whse. Activity No.");
+        RegisteredWhseActivityHdr.SetRange("Whse. Activity No.", WarehouseActivityHeader_PT."No.");
+        if not RegisteredWhseActivityHdr.IsEmpty then
             exit;
 
         PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."BET FN Picking Carriage No");

@@ -190,7 +190,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     /// <param name="Value">Scanned Value</param>
     /// <param name="ErrorText">Error Text</param>
     /// <returns></returns>
-    local procedure CallMDEPostDocument(TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    local procedure CallMDEPostDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
     begin
