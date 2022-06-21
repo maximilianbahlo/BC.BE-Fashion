@@ -377,9 +377,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailSubject: Text[250];
         FileName: Text[250];
     begin
-        // #todo temporär auskommentiert ske
-        // BETFNEmailDocumentEntry.TestField("Email Sent", false);
-        // BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
+        BETFNEmailDocumentEntry.TestField("Email Sent", false);
+        BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
 
         GetFashionSetup();
         IsTestEmail := BETFNFashionSetup."Test Database";
@@ -453,7 +452,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         TempEmailItem.Subject := EmailSubject;
         AttachmentBlob.CreateInStream(AttachmentStream);
         TempEmailItem.AddAttachment(AttachmentStream, FileName);
-        // TempEmailItem.Send(true, EmailScenario); #todo auskommentiert zum testen
+        TempEmailItem.Send(true, EmailScenario);
 
         BETFNEmailDocumentEntry.Validate("Error Email Sent", false);
         BETFNEmailDocumentEntry.Validate("Email Sent", true);
