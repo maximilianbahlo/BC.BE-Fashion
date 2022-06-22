@@ -58,6 +58,26 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     end;
 
     /// <summary>
+    /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt HEader was manually created 
+    /// </summary>
+    /// <param name="WarehouseRequest_PT"></param>
+    /// <param name="WarehouseReceiptHeader_PT"></param>
+    /// <param name="OnHeaderCreated"></param>
+    /// <param name="LineCreated"></param>
+    /// <param name="PurchaseLine"></param>
+    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; OnHeaderCreated: Boolean; LineCreated: Boolean; PurchaseLine: Record "Purchase Line")
+    begin
+        If OnHeaderCreated and LineCreated and (WarehouseReceiptHeader_PT."BET FN Source Type" = 0) then begin
+            WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
+            WarehouseReceiptHeader_PT."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
+            WarehouseReceiptHeader_PT."BET FN Source No" := PurchaseLine."Document No.";
+            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
+
+            WarehouseReceiptHeader_PT.Modify();
+        end;
+    end;
+
+    /// <summary>
     /// Fill FN fields on warehouse receipt header with values from transfer line.
     /// </summary>
     /// <param name="WarehouseRequest_PT">source</param>

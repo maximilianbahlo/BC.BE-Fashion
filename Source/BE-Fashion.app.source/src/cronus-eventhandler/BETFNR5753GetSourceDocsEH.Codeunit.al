@@ -70,4 +70,12 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         // [advice]
         AdviceMgt.SetCreateAdviceFlag(WarehouseReceiptHeader);
     end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader', '', false, false)]
+    local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader(var PurchaseLine: Record "Purchase Line"; var WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var OneHeaderCreated: Boolean; var WhseHeaderCreated: Boolean; var LineCreated: Boolean; var ErrorOccured: Boolean)
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WarehouseReceiptHeader, OneHeaderCreated, LineCreated, PurchaseLine);
+    end;
 }
