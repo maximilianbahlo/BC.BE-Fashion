@@ -471,6 +471,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             if PickingCarriageLine_LT.Picture.HasValue then begin
                 PackageHeader_PT."Picking Container Picture" := PickingCarriageLine_LT.Picture; //reicht das
             end;
+
+            if WarehouseShipmentHeader_LT."BET FN Picking Type" = "BET FN Picking Type"::"One Item Order" then
+                PackageHeader_PT."Shipment No." := '';
+
             PackageHeader_PT.Modify();
         end;
     end;
