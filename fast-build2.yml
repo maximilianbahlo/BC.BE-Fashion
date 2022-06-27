@@ -1,0 +1,106 @@
+# Name: BE-Fashion FastBuild CI pipeline
+
+trigger:
+- main
+
+resources:
+  pipelines:
+  - pipeline: controladdins-release-20-0
+    project: BC.Controladdins
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
+    trigger: true
+  - pipeline: be-code-release-20-0
+    project: BC.BE-Code
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
+    trigger: true
+
+pool:
+  name: BC.BE-Fashion
+  demands:
+    Agent.ComputerName -equals $(ComputerName)
+
+variables:
+  isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+  isRelease: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/releases/')]
+
+steps:
+  - checkout: self
+  - task: DownloadPackage@1
+    displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
+    inputs:
+      packageType: 'nuget'
+      feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
+      view: '$(BCAppLicensingView)'
+      definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
+      version: 'latest'
+      downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+  - task: CopyFiles@2
+    displayName: 'Copy \nuget apps to .alpackages'
+    inputs:
+      SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+      Contents: |
+        **\BE-terna_*.app
+      TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
+      flattenFolders: true
+  - task: UniversalPackages@0
+    displayName: 'Download BC.BE-Code to .alpackages'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+      feedsToUse: 'internal'
+      vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
+      vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
+      vstsPackageVersion: '$(BECodeVersion)'
+  - task: UniversalPackages@0
+    displayName: 'Download BC.Controladdins to .alpackages'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+      feedsToUse: 'internal'
+      vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+      vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
+      vstsPackageVersion: '$(BCControladdinsVersion)' 
+  - task: UniversalPackages@0
+    displayName: 'Download FastBuild UniversalPackage.ps1'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(System.DefaultWorkingDirectory)'
+      feedsToUse: 'internal'
+      vstsFeed: 'c96582ee-21e0-4af1-b6ca-3b36f961ba13/6ddfe9aa-bfc7-400a-994a-6923a5ca516d'
+      vstsFeedPackage: 'af723ab3-16fc-4eae-94a7-bbfa9fa42db8'
+      vstsPackageVersion: '*'
+  - task: PowerShell@2
+    displayName: 'Call FastBuild2.ps1'
+    inputs:
+      filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
+      arguments: '-ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish artifacts'
+    condition: ne(variables['Build.Reason'], 'PullRequest')
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)'
+      publishLocation: 'pipeline'
+  - task: UniversalPackages@0
+    displayName: 'Publish main UniversalPackage'
+    condition: and(eq(variables['AppTarget'], 'Cloud'), ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'))
+    inputs:
+      command: 'publish'
+      publishDirectory: '$(Build.ArtifactStagingDirectory)'
+      feedsToUsePublish: 'internal'
+      vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
+      vstsFeedPackagePublish: 'bc.be-fashion-main'
+      versionOption: 'custom'
+      versionPublish: '$(PackageVersion).$(Build.BuildId)'
+  - task: UniversalPackages@0
+    displayName: 'Publish release UniversalPackage'
+    condition: and(eq(variables['AppTarget'], 'Cloud'), ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'))
+    inputs:
+      command: 'publish'
+      publishDirectory: '$(Build.ArtifactStagingDirectory)'
+      feedsToUsePublish: 'internal'
+      vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
+      vstsFeedPackagePublish: 'bc.be-fashion-release'
+      versionOption: 'custom'
+      versionPublish: '$(PackageVersion).$(Build.BuildId)'
