@@ -84,7 +84,7 @@ steps:
       publishLocation: 'pipeline'
   - task: UniversalPackages@0
     displayName: 'Publish main UniversalPackage'
-    condition: and(eq(variables['AppTarget'], 'Cloud'), ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'))
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'))
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
@@ -95,7 +95,7 @@ steps:
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: UniversalPackages@0
     displayName: 'Publish release UniversalPackage'
-    condition: and(eq(variables['AppTarget'], 'Cloud'), ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'))
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'))
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
