@@ -143,13 +143,14 @@ table 5232722 "BET FN Fashion Document"
                 if "Default Picture" then begin
                     // fetch thumbnail
                     if IsNullGuid(Rec.Media.MediaId()) then begin
-                        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+                        Rec.TestField("Source Table");
+                        Rec.TestField("Attachment Type");
+                        BETFNFashionDocTypAssgd.Get(Rec."Source Table", Rec."Attachment Type");
                         if BETFNFashionDocTypAssgd."Create thumbnail" then
                             BETFNFashionDocumentMgt.CreateThumbnail(Rec)
                         else
                             Error(MissingThumbnailErr);
                     end;
-
 
                     if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
