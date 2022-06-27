@@ -28,6 +28,9 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         if not Confirm(ChooseAttachmentCnfrm) then
             exit;
 
+        BETFNFashionDocTypAssgd.FilterGroup(2);
+        BETFNFashionDocTypAssgd.SetRange("Source Table", BETFNFashionDocument."Source Table");
+        BETFNFashionDocTypAssgd.FilterGroup(0);
         BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrm;
         BETFNFashionDocTypAssgdPage.Editable := false;
         BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
@@ -43,6 +46,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         TempBlob.CreateOutStream(OutStream);
         Base64Convert.FromBase64(Data, OutStream);
         BETFNFashionDocumentMgt.UploadBase64(BETFNFashionDocument, Data, FileName);
+        BETFNFashionDocumentMgt.CreateThumbnail(BETFNFashionDocument);
     end;
 
 }

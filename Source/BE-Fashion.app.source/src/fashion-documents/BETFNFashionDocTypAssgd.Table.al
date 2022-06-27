@@ -76,6 +76,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             DataClassification = CustomerContent;
             Caption = 'Create thumbnail';
+            InitValue = true;
         }
         field(9; "Delete Storage File"; Boolean)
         {

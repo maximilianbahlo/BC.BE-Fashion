@@ -18,6 +18,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // Sequence Size in Item Variants
         if not UpgradeTagMgt.HasUpgradeTag(GetVariantSequenceSizeTag()) then
             UpdateVariantSequenceSize();
+
+        // Use thumbnails in external documents as default
+        if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then
+            UpdateUseThumbnailInExternalDocuments();
     end;
 
     #region MoveBrandPictures
@@ -74,14 +78,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
         if ItemVariant.FindSet(true, false) then begin
-            repeat
-                if Item."No." <> ItemVariant."Item No." then
-                    Item.Get(ItemVariant."Item No.");
+                                                     repeat
+                                                         if Item."No." <> ItemVariant."Item No." then
+                                                             Item.Get(ItemVariant."Item No.");
 
-                ItemVariant.Description := Item.Description;
-                ItemVariant."Description 2" := Item."Description 2";
-                ItemVariant.Modify();
-            until ItemVariant.Next() = 0;
+                                                         ItemVariant.Description := Item.Description;
+                                                         ItemVariant."Description 2" := Item."Description 2";
+                                                         ItemVariant.Modify();
+                                                     until ItemVariant.Next() = 0;
         end;
     end;
 
@@ -107,13 +111,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
         if ItemVariant.FindSet(true, false) then begin
-            repeat
-                if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
-                    BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
+                                                     repeat
+                                                         if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
+                                                             BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
 
-                ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
-                ItemVariant.Modify();
-            until ItemVariant.Next() = 0;
+                                                         ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
+                                                         ItemVariant.Modify();
+                                                     until ItemVariant.Next() = 0;
         end;
     end;
 
@@ -126,6 +130,23 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion VariantSequenceSize
 
+    # region default thumbnails
+    procedure UpdateUseThumbnailInExternalDocuments()
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+    begin
+        BETFNFashionDocTypAssgd.LockTable();
+        if not BETFNFashionDocTypAssgd.IsEmpty() then
+            BETFNFashionDocTypAssgd.ModifyAll("Create thumbnail", true);
+    end;
+
+    local procedure GetDefaulThumbnailsTag(): Text
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-19077-DefaulThumbnails-20220627');
+    end;
+    # endregion
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -133,6 +154,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMoveBrandPicturesUpgradeTag());
         PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
         PerCompanyUpgradeTags.Add(GetVariantSequenceSizeTag());
+        PerCompanyUpgradeTags.Add(GetDefaulThumbnailsTag());
     end;
 
 

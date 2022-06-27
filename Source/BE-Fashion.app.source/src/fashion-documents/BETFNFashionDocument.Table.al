@@ -134,14 +134,22 @@ table 5232722 "BET FN Fashion Document"
             trigger OnValidate()
             var
                 BETFNFashionDocument: Record "BET FN Fashion Document";
+                BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
                 MissingThumbnailErr: Label 'This external document hast no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.';
             begin
                 if "Default Picture" then begin
-                    if IsNullGuid(Rec.Media.MediaId()) then
-                        Error(MissingThumbnailErr);
+                    // fetch thumbnail
+                    if IsNullGuid(Rec.Media.MediaId()) then begin
+                        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+                        if BETFNFashionDocTypAssgd."Create thumbnail" then
+                            BETFNFashionDocumentMgt.CreateThumbnail(Rec)
+                        else
+                            Error(MissingThumbnailErr);
+                    end;
+
 
                     if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then
                         Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
