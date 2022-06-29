@@ -2014,7 +2014,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 PurchPostPrepmt.CalcVATAmountLines("Purchase Header", TempPrepmtPurchLine, TempPrepmtVATAmountLine, 0);
                 if TempPrepmtVATAmountLine.FindSet() then
                     repeat
-                        TempPrePmtVATAmountLineDeduct := TempPrepmtVATAmountLine;
+                            TempPrePmtVATAmountLineDeduct := TempPrepmtVATAmountLine;
                         if TempPrePmtVATAmountLineDeduct.Find() then begin
                             TempPrepmtVATAmountLine."VAT Base" := TempPrepmtVATAmountLine."VAT Base" - TempPrePmtVATAmountLineDeduct."VAT Base";
                             TempPrepmtVATAmountLine."VAT Amount" := TempPrepmtVATAmountLine."VAT Amount" - TempPrePmtVATAmountLineDeduct."VAT Amount";
@@ -2040,7 +2040,8 @@ report 5079320 "BET FN Purchase Order Fashion"
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
-
+                    // TempPrintMatrixContainerEntry_GTT.Reset();
+                    // TempPrintMatrixContainerEntry_GTT.DeleteAll();
                     //FN ROP 28.06.18...
                     TempPrintMatrixContainer_GTT.FillPrintContainerFromT38("Purchase Header", TempPrintMatrixContainer_GTT, TempPrintMatrixContainerEntry_GTT, 0, PrintAllSizes_G, CompressSizes_G, PrintReferenceSize_G);
                     //statt:TempPrintMatrixContainer_GTT.FillPrintContainerFromT38("Purchase Header",TempPrintMatrixContainer_GTT,TempPrintMatrixContainerEntry_GTT,0,PrintAllSizes_G);
@@ -2194,7 +2195,7 @@ report 5079320 "BET FN Purchase Order Fashion"
 
             LogInteractionEnable := LogInteraction;
 
-            PrintMatrix_G := true;
+            // PrintMatrix_G := true; #19243
 
             //beterna LS 22.06.2018
             if ShowInternalInfo then
