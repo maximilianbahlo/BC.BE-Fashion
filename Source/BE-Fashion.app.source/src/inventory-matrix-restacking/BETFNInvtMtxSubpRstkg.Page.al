@@ -1260,6 +1260,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         FieldTextStyle_G := GetFieldTextStyle();
         TotalTextStyle_G := GetTotalTextStyle();
         MasterDataStyle_G := GetMasterDataTextStyle();
+        UpdateStatusText();
     end;
 
     trigger OnInit()
@@ -1995,7 +1996,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 InventoryRestackingLines_LT.SetRange("To Location", '');
                 if InventoryRestackingLines_LT.Find('-') then
                     repeat
-                        InventoryRestackingLines_LT."To Location" := MatrixLine_PT."Location Code";
+                            InventoryRestackingLines_LT."To Location" := MatrixLine_PT."Location Code";
                         InventoryRestackingLines_LT.TestField("User ID", UserId());
                         InventoryRestackingLines_LT.Modify();
                     until InventoryRestackingLines_LT.Next() = 0;
@@ -2200,11 +2201,11 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InventoryRestacking_LT.SetRange("Variant Code", Variant_P);
         InventoryRestacking_LT.SetRange("To Location", Rec."Location Code");
         if InventoryRestacking_LT.FindSet() then
-            repeat
-                TempInventoryRestacking_LTT.Init();
-                TempInventoryRestacking_LTT := InventoryRestacking_LT;
-                TempInventoryRestacking_LTT.Insert();
-            until InventoryRestacking_LT.Next() = 0;
+                repeat
+                    TempInventoryRestacking_LTT.Init();
+                    TempInventoryRestacking_LTT := InventoryRestacking_LT;
+                    TempInventoryRestacking_LTT.Insert();
+                until InventoryRestacking_LT.Next() = 0;
 
         InventoryRestacking_LT.Reset();
         InventoryRestacking_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
@@ -2213,7 +2214,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InventoryRestacking_LT.SetRange("From Location", Rec."Location Code");
         if InventoryRestacking_LT.FindSet() then
             repeat
-                TempInventoryRestacking_LTT.Init();
+                    TempInventoryRestacking_LTT.Init();
                 TempInventoryRestacking_LTT := InventoryRestacking_LT;
                 TempInventoryRestacking_LTT.Insert();
             until InventoryRestacking_LT.Next() = 0;
@@ -2236,84 +2237,84 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InvRestackingLines_LT.Reset();
         InvRestackingLines_LT.SetRange("User ID", UserId());
         if InvRestackingLines_LT.Find('-') then
-            repeat
-                Item_LT.Get(InvRestackingLines_LT."Item No.");
-                if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
-                    //Verteilung für Artikelvariante und Lagerort zusammen durchführen (falls Empfang aufgeteilt wurde)
-                    if not TempKeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
-                        TempKeepinStockQuantities_LTT.Init();
-                        TempKeepinStockQuantities_LTT."Item No." := InvRestackingLines_LT."Item No.";
-                        TempKeepinStockQuantities_LTT."Variant Code" := InvRestackingLines_LT."Variant Code";
-                        TempKeepinStockQuantities_LTT."Location Code" := InvRestackingLines_LT."From Location";
-                        TempKeepinStockQuantities_LTT.Insert();
+                repeat
+                    Item_LT.Get(InvRestackingLines_LT."Item No.");
+                    if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
+                        //Verteilung für Artikelvariante und Lagerort zusammen durchführen (falls Empfang aufgeteilt wurde)
+                        if not TempKeepinStockQuantities_LTT.Get(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Variant Code", InvRestackingLines_LT."From Location", 0D) then begin
+                            TempKeepinStockQuantities_LTT.Init();
+                            TempKeepinStockQuantities_LTT."Item No." := InvRestackingLines_LT."Item No.";
+                            TempKeepinStockQuantities_LTT."Variant Code" := InvRestackingLines_LT."Variant Code";
+                            TempKeepinStockQuantities_LTT."Location Code" := InvRestackingLines_LT."From Location";
+                            TempKeepinStockQuantities_LTT.Insert();
 
-                        //Hole Bestand je Identnummer
-                        TempInvRestackingLines_LTT.Reset();
-                        TempInvRestackingLines_LTT.DeleteAll();
-                        ItemLedgerEntry_LT.Reset();
-                        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
-                        ItemLedgerEntry_LT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
-                        ItemLedgerEntry_LT.SetRange("Variant Code", InvRestackingLines_LT."Variant Code");
-                        ItemLedgerEntry_LT.SetRange(Positive, true);
-                        ItemLedgerEntry_LT.SetRange("Location Code", InvRestackingLines_LT."From Location");
-                        ItemLedgerEntry_LT.SetFilter("Remaining Quantity", '>0');
-                        if ItemLedgerEntry_LT.FindSet(false, false) then
-                            repeat
-                                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::"Single Ident" then
-                                    IdentNo_L := ItemLedgerEntry_LT."Serial No."
-                                else
-                                    IdentNo_L := ItemLedgerEntry_LT."Lot No.";
-                                TempInvRestackingLines_LTT.Reset();
-                                TempInvRestackingLines_LTT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
-                                TempInvRestackingLines_LTT.SetRange("Ident No.", IdentNo_L);
-                                if TempInvRestackingLines_LTT.Find('-') then begin
-                                    TempInvRestackingLines_LTT.Quantity += ItemLedgerEntry_LT."Remaining Quantity";
-                                    TempInvRestackingLines_LTT.Modify();
-                                end else begin
-                                    TempInvRestackingLines_LTT := InvRestackingLines_LT;
-                                    EntryNo_L += 1;
-                                    TempInvRestackingLines_LTT."Line No." := EntryNo_L;
-                                    TempInvRestackingLines_LTT."Ident No." := IdentNo_L;
-                                    TempInvRestackingLines_LTT.Quantity := ItemLedgerEntry_LT."Remaining Quantity";
-                                    TempInvRestackingLines_LTT.Insert();
-                                end;
-                            until ItemLedgerEntry_LT.Next() = 0;
+                            //Hole Bestand je Identnummer
+                            TempInvRestackingLines_LTT.Reset();
+                            TempInvRestackingLines_LTT.DeleteAll();
+                            ItemLedgerEntry_LT.Reset();
+                            ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
+                            ItemLedgerEntry_LT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
+                            ItemLedgerEntry_LT.SetRange("Variant Code", InvRestackingLines_LT."Variant Code");
+                            ItemLedgerEntry_LT.SetRange(Positive, true);
+                            ItemLedgerEntry_LT.SetRange("Location Code", InvRestackingLines_LT."From Location");
+                            ItemLedgerEntry_LT.SetFilter("Remaining Quantity", '>0');
+                            if ItemLedgerEntry_LT.FindSet(false, false) then
+                                    repeat
+                                        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::"Single Ident" then
+                                            IdentNo_L := ItemLedgerEntry_LT."Serial No."
+                                        else
+                                            IdentNo_L := ItemLedgerEntry_LT."Lot No.";
+                                        TempInvRestackingLines_LTT.Reset();
+                                        TempInvRestackingLines_LTT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
+                                        TempInvRestackingLines_LTT.SetRange("Ident No.", IdentNo_L);
+                                        if TempInvRestackingLines_LTT.Find('-') then begin
+                                            TempInvRestackingLines_LTT.Quantity += ItemLedgerEntry_LT."Remaining Quantity";
+                                            TempInvRestackingLines_LTT.Modify();
+                                        end else begin
+                                            TempInvRestackingLines_LTT := InvRestackingLines_LT;
+                                            EntryNo_L += 1;
+                                            TempInvRestackingLines_LTT."Line No." := EntryNo_L;
+                                            TempInvRestackingLines_LTT."Ident No." := IdentNo_L;
+                                            TempInvRestackingLines_LTT.Quantity := ItemLedgerEntry_LT."Remaining Quantity";
+                                            TempInvRestackingLines_LTT.Insert();
+                                        end;
+                                    until ItemLedgerEntry_LT.Next() = 0;
 
-                        //Verarbeite alle Zeilen zu Lagerort Artikelvariante
-                        TempInvRestackingLines_LTT.Reset();
-                        TempInvRestackingLines_LTT.FindSet(true, false);
-                        repeat
-                            InvRestackingLines2_LT.Reset();
-                            InvRestackingLines2_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
-                            InvRestackingLines2_LT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
-                            InvRestackingLines2_LT.SetRange("Variant Code", InvRestackingLines_LT."Variant Code");
-                            InvRestackingLines2_LT.SetRange("From Location", InvRestackingLines_LT."From Location");
-                            InvRestackingLines2_LT.SetRange("Ident No.", '');
-                            if InvRestackingLines2_LT.FindSet(true, false) then
-                                repeat
-                                    QtyToShip_L := InvRestackingLines2_LT.Quantity;
-                                    if TempInvRestackingLines_LTT.Quantity >= QtyToShip_L then begin
-                                        InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
-                                        InvRestackingLines2_LT.Modify();
-                                        TempInvRestackingLines_LTT.Quantity := TempInvRestackingLines_LTT.Quantity - QtyToShip_L;
-                                        TempInvRestackingLines_LTT.Modify();
-                                    end else begin
-                                        InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
-                                        InvRestackingLines2_LT.Quantity := TempInvRestackingLines_LTT.Quantity;
-                                        InvRestackingLines2_LT.Modify();
-                                        QtyToShip_L := QtyToShip_L - TempInvRestackingLines_LTT.Quantity;
-                                        InvRestackingLines2_LT."Line No." := 0;
-                                        InvRestackingLines2_LT.Quantity := QtyToShip_L;
-                                        InvRestackingLines2_LT."Ident No." := '';
-                                        InvRestackingLines2_LT.Insert(true);
-                                        TempInvRestackingLines_LTT.Quantity := 0;
-                                        TempInvRestackingLines_LTT.Modify();
-                                    end;
-                                until (InvRestackingLines2_LT.Next() = 0) or (TempInvRestackingLines_LTT.Quantity = 0);
-                        until (TempInvRestackingLines_LTT.Next() = 0) or InvRestackingLines2_LT.IsEmpty();
+                            //Verarbeite alle Zeilen zu Lagerort Artikelvariante
+                            TempInvRestackingLines_LTT.Reset();
+                            TempInvRestackingLines_LTT.FindSet(true, false);
+                                                                                                                                                                                             repeat
+                                                                                                                                                                                                 InvRestackingLines2_LT.Reset();
+                                                                                                                                                                                                 InvRestackingLines2_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
+                                                                                                                                                                                                 InvRestackingLines2_LT.SetRange("Item No.", InvRestackingLines_LT."Item No.");
+                                                                                                                                                                                                 InvRestackingLines2_LT.SetRange("Variant Code", InvRestackingLines_LT."Variant Code");
+                                                                                                                                                                                                 InvRestackingLines2_LT.SetRange("From Location", InvRestackingLines_LT."From Location");
+                                                                                                                                                                                                 InvRestackingLines2_LT.SetRange("Ident No.", '');
+                                                                                                                                                                                                 if InvRestackingLines2_LT.FindSet(true, false) then
+                                                                                                                                                                                                     repeat
+                                                                                                                                                                                                             QtyToShip_L := InvRestackingLines2_LT.Quantity;
+                                                                                                                                                                                                         if TempInvRestackingLines_LTT.Quantity >= QtyToShip_L then begin
+                                                                                                                                                                                                             InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
+                                                                                                                                                                                                             InvRestackingLines2_LT.Modify();
+                                                                                                                                                                                                             TempInvRestackingLines_LTT.Quantity := TempInvRestackingLines_LTT.Quantity - QtyToShip_L;
+                                                                                                                                                                                                             TempInvRestackingLines_LTT.Modify();
+                                                                                                                                                                                                         end else begin
+                                                                                                                                                                                                             InvRestackingLines2_LT."Ident No." := TempInvRestackingLines_LTT."Ident No.";
+                                                                                                                                                                                                             InvRestackingLines2_LT.Quantity := TempInvRestackingLines_LTT.Quantity;
+                                                                                                                                                                                                             InvRestackingLines2_LT.Modify();
+                                                                                                                                                                                                             QtyToShip_L := QtyToShip_L - TempInvRestackingLines_LTT.Quantity;
+                                                                                                                                                                                                             InvRestackingLines2_LT."Line No." := 0;
+                                                                                                                                                                                                             InvRestackingLines2_LT.Quantity := QtyToShip_L;
+                                                                                                                                                                                                             InvRestackingLines2_LT."Ident No." := '';
+                                                                                                                                                                                                             InvRestackingLines2_LT.Insert(true);
+                                                                                                                                                                                                             TempInvRestackingLines_LTT.Quantity := 0;
+                                                                                                                                                                                                             TempInvRestackingLines_LTT.Modify();
+                                                                                                                                                                                                         end;
+                                                                                                                                                                                                     until (InvRestackingLines2_LT.Next() = 0) or (TempInvRestackingLines_LTT.Quantity = 0);
+                                                                                                                                                                                             until (TempInvRestackingLines_LTT.Next() = 0) or InvRestackingLines2_LT.IsEmpty();
+                        end;
                     end;
-                end;
-            until InvRestackingLines_LT.Next() = 0;
+                until InvRestackingLines_LT.Next() = 0;
     end;
 
     procedure RegRestacking(ItemNo_P: Code[20]; var RegistrationNo_P: Code[20]) Result: Boolean
@@ -2400,20 +2401,20 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InvRestackingLines_LT.Reset();
         InvRestackingLines_LT.SetRange("User ID", UserId());
         if InvRestackingLines_LT.Find('-') then
-            repeat
-                RegInvRestackingLines_LT.Init();
-                RegInvRestackingLines_LT.TransferFields(InvRestackingLines_LT);
-                Clear(RegInvRestackingLines_LT."Entry No.");
-                RegInvRestackingLines_LT."Registration No." := RegistrationNo_L;
-                RegInvRestackingLines_LT."Registration Date" := WorkDate();
-                RegInvRestackingLines_LT."Registration Time" := Time();
-                RegInvRestackingLines_LT.Quantity := InvRestackingLines_LT.Quantity;
-                RegInvRestackingLines_LT."Remaining Quantity" := InvRestackingLines_LT.Quantity;
-                RegInvRestackingLines_LT.Validate(Positive, true);
-                RegInvRestackingLines_LT.Validate(Open, true);
-                RegInvRestackingLines_LT.Insert(true);
-                InvRestackingLines_LT.Delete();
-            until InvRestackingLines_LT.Next() = 0;
+                repeat
+                    RegInvRestackingLines_LT.Init();
+                    RegInvRestackingLines_LT.TransferFields(InvRestackingLines_LT);
+                    Clear(RegInvRestackingLines_LT."Entry No.");
+                    RegInvRestackingLines_LT."Registration No." := RegistrationNo_L;
+                    RegInvRestackingLines_LT."Registration Date" := WorkDate();
+                    RegInvRestackingLines_LT."Registration Time" := Time();
+                    RegInvRestackingLines_LT.Quantity := InvRestackingLines_LT.Quantity;
+                    RegInvRestackingLines_LT."Remaining Quantity" := InvRestackingLines_LT.Quantity;
+                    RegInvRestackingLines_LT.Validate(Positive, true);
+                    RegInvRestackingLines_LT.Validate(Open, true);
+                    RegInvRestackingLines_LT.Insert(true);
+                    InvRestackingLines_LT.Delete();
+                until InvRestackingLines_LT.Next() = 0;
 
         Result := true;
         RegistrationNo_P := RegInvRestackingLines_LT."Registration No.";
