@@ -642,10 +642,10 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         if PurchCrMemoLine.Find('-') then begin
                             VATAmountText := StrSubstNo(VatTxt, PurchCrMemoLine."VAT %");
                             VATIdentifier := PurchCrMemoLine."VAT Identifier";
-                            repeat
-                                if (PurchCrMemoLine."VAT Identifier" <> VATIdentifier) and (PurchCrMemoLine.Quantity <> 0) then
-                                    VATAmountText := VatAmountTxt;
-                            until PurchCrMemoLine.Next() = 0;
+                                                              repeat
+                                                                  if (PurchCrMemoLine."VAT Identifier" <> VATIdentifier) and (PurchCrMemoLine.Quantity <> 0) then
+                                                                      VATAmountText := VatAmountTxt;
+                                                              until PurchCrMemoLine.Next() = 0;
                         end;
                         AllowInvDiscount := Format("Purch. Cr. Memo Line"."Allow Invoice Disc.");
                     end;
@@ -1366,7 +1366,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(TempVATAmountLine_GTTVAT; TempVATAmountLine_GTT."VAT %")
+                    column(VATAmountLineVAT; TempVATAmountLine_GTT."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
@@ -1972,28 +1972,28 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
         PurchCrMemoLine_LT.SetRange(PurchCrMemoLine_LT."Document No.", PurchCrMemoHdr_PT."No.");
         if PurchCrMemoLine_LT.FindSet() then
-            repeat
-                TempVATAmountLine_GTT.Init();
-                TempVATAmountLine_GTT."VAT Identifier" := PurchCrMemoLine_LT."VAT Identifier";
-                TempVATAmountLine_GTT."VAT Calculation Type" := PurchCrMemoLine_LT."VAT Calculation Type";
-                TempVATAmountLine_GTT."Tax Group Code" := PurchCrMemoLine_LT."Tax Group Code";
-                TempVATAmountLine_GTT."Use Tax" := PurchCrMemoLine_LT."Use Tax";
-                TempVATAmountLine_GTT."VAT %" := PurchCrMemoLine_LT."VAT %";
-                TempVATAmountLine_GTT."VAT Base" := PurchCrMemoLine_LT.Amount;
-                TempVATAmountLine_GTT."Amount Including VAT" := PurchCrMemoLine_LT."Amount Including VAT";
-                TempVATAmountLine_GTT."Line Amount" := PurchCrMemoLine_LT."Line Amount";
-                if PurchCrMemoLine_LT."Allow Invoice Disc." then
-                    TempVATAmountLine_GTT."Inv. Disc. Base Amount" := PurchCrMemoLine_LT."Line Amount";
-                TempVATAmountLine_GTT."Invoice Discount Amount" := PurchCrMemoLine_LT."Inv. Discount Amount";
-                TempVATAmountLine_GTT.InsertLine();
+                repeat
+                    TempVATAmountLine_GTT.Init();
+                    TempVATAmountLine_GTT."VAT Identifier" := PurchCrMemoLine_LT."VAT Identifier";
+                    TempVATAmountLine_GTT."VAT Calculation Type" := PurchCrMemoLine_LT."VAT Calculation Type";
+                    TempVATAmountLine_GTT."Tax Group Code" := PurchCrMemoLine_LT."Tax Group Code";
+                    TempVATAmountLine_GTT."Use Tax" := PurchCrMemoLine_LT."Use Tax";
+                    TempVATAmountLine_GTT."VAT %" := PurchCrMemoLine_LT."VAT %";
+                    TempVATAmountLine_GTT."VAT Base" := PurchCrMemoLine_LT.Amount;
+                    TempVATAmountLine_GTT."Amount Including VAT" := PurchCrMemoLine_LT."Amount Including VAT";
+                    TempVATAmountLine_GTT."Line Amount" := PurchCrMemoLine_LT."Line Amount";
+                    if PurchCrMemoLine_LT."Allow Invoice Disc." then
+                        TempVATAmountLine_GTT."Inv. Disc. Base Amount" := PurchCrMemoLine_LT."Line Amount";
+                    TempVATAmountLine_GTT."Invoice Discount Amount" := PurchCrMemoLine_LT."Inv. Discount Amount";
+                    TempVATAmountLine_GTT.InsertLine();
 
-                TotalSubTotal += PurchCrMemoLine_LT."Line Amount";
-                TotalInvoiceDiscountAmount -= PurchCrMemoLine_LT."Inv. Discount Amount";
-                TotalAmount += PurchCrMemoLine_LT.Amount;
-                TotalAmountVAT += PurchCrMemoLine_LT."Amount Including VAT" - PurchCrMemoLine_LT.Amount;
-                TotalAmountInclVAT += PurchCrMemoLine_LT."Amount Including VAT";
-                TotalPaymentDiscountOnVAT += -(PurchCrMemoLine_LT."Line Amount" - PurchCrMemoLine_LT."Inv. Discount Amount" - PurchCrMemoLine_LT."Amount Including VAT");
-            until PurchCrMemoLine_LT.Next() = 0;
+                    TotalSubTotal += PurchCrMemoLine_LT."Line Amount";
+                    TotalInvoiceDiscountAmount -= PurchCrMemoLine_LT."Inv. Discount Amount";
+                    TotalAmount += PurchCrMemoLine_LT.Amount;
+                    TotalAmountVAT += PurchCrMemoLine_LT."Amount Including VAT" - PurchCrMemoLine_LT.Amount;
+                    TotalAmountInclVAT += PurchCrMemoLine_LT."Amount Including VAT";
+                    TotalPaymentDiscountOnVAT += -(PurchCrMemoLine_LT."Line Amount" - PurchCrMemoLine_LT."Inv. Discount Amount" - PurchCrMemoLine_LT."Amount Including VAT");
+                until PurchCrMemoLine_LT.Next() = 0;
 
         // ... FN TB 11.07.14
     end;
