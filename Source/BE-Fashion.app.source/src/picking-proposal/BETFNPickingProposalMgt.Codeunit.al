@@ -1405,6 +1405,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
             PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code"); // BEDAV FD 26.01.17
 
+            OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(PickingProposalPreselection_LT, SalesHeader_LT);
             PickingProposalPreselection_LT.Insert(true);
         end;
 
@@ -2182,6 +2183,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPresFilter_PT.SetFilter(Priority, PickPropBatchSetup_PT."Order Priority Filter");
         PickingProposalPresFilter_PT.SetFilter("Salesperson Code", PickPropBatchSetup_PT."Salesperson Code Filter");
         PickingProposalPresFilter_PT.SetFilter("Ship-to Country/Region Code", PickPropBatchSetup_PT."Ship-to Country Code Filter");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var SalesHeader: Record "Sales Header")
+    begin
     end;
 }
 
