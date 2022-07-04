@@ -143,12 +143,19 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
+        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.';
+        DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup';
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
 
+        if (BETFNFashionDocTypAssgd."Az Shared Access Signature" = '') and (BETFNFashionDocTypAssgd."Az Shared Key" = '') then
+            Error(MissingKeysErr, BETFNFashionDocTypAssgd.FieldCaption("Az Shared Access Signature"), BETFNFashionDocTypAssgd.FieldCaption("Az Shared Key"));
+
+        if (BETFNFashionDocTypAssgd."Az Shared Access Signature" <> '') and (BETFNFashionDocTypAssgd."Az Shared Key" <> '') then
+            Error(DoubleKeysErr);
+
         if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then begin
-            BETFNFashionDocTypAssgd.TestField("Az Shared Key");
             Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
         end else
             Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
