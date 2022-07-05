@@ -7,7 +7,6 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
-      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>42f15e4b-c879-4da0-b600-8eec1c64e777</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -686,7 +685,7 @@ Cstr(Fields!StartDate_Caption.Value) &amp; Chr(177) &amp;
 Cstr(Fields!EndDate_Caption.Value) &amp; Chr(177) &amp; 
 Cstr(Fields!Of_Caption.Value) &amp; Chr(177) &amp; 
 Cstr(Fields!Head_SubDocumentNo.Value) &amp; Chr(177) &amp; 
-Cstr(Code.ConvertImageToString(Fields!BarcodeBlob.Value)))</Hidden>
+Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 </Visibility>
                                                 <Style>
                                                   <Border>
