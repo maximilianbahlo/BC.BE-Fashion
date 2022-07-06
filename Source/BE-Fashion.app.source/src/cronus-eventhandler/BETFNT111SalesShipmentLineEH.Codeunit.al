@@ -48,7 +48,13 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
         SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeOnBeforeInitSalesLine_FN(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo, IsHandled);
+        if IsHandled then
+            exit;
+
         // [cronus-object-functions] Copy Sales Comment Lines.
         SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine."Document Type",
              SalesShipmentLine."Order No.", SalesLine."Document No.");
@@ -70,6 +76,11 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     begin
         // [invoiced-qty] Only add sales line if rem. quantity to invoice is enough.
         BETFNInvoicedQtyMgt.SetQuantityOnSalesLine(SalesShipmentLine, SalesLine, IsHandled);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnBeforeInitSalesLine_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
