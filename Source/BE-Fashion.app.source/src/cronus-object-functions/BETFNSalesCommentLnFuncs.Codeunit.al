@@ -79,7 +79,13 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
     end;
 
     procedure OnInsert_FN(var SalesCommentLine_PT: Record "Sales Comment Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeOnInsertEvent(SalesCommentLine_PT, IsHandled);
+        If IsHandled then
+            exit;
         // beterna KWE 08.08.2019
         // Set FN categorization fields on Sales Comment Line
         case SalesCommentLine_PT."Document Type" of
@@ -97,6 +103,11 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
             SalesCommentLine_PT."Document Type"::"Return Order":
                 SalesCommentLine_PT."BET FN Credit Memo" := true;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnInsertEvent(var SalesCommentLine: Record "Sales Comment Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
