@@ -6,7 +6,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 {
     ApplicationArea = All;
     Caption = 'Sales Orders To Ship Statistic';
-    PageType = Worksheet;
+    PageType = Card;
     SourceTable = "BET FN Sales Ords Shp Stats";
     UsageCategory = ReportsAndAnalysis;
 
