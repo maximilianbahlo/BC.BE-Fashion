@@ -88,7 +88,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
-    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
+    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal; IdentType: Integer)
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -102,6 +102,10 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         // NOS
         SetNOSPropertiesFNDemo(Item, IsNOSItem, NOSStartingDate, NOSEndingDate, NOSOrderLimitQty, NOSPickQty);
+
+        // Ident Type
+        Item."BET FN Identification Nos Type" := IdentType;
+        Item.Modify();
 
         // Size Run, Sizes
         BETFNSizeRunsAssigned.Init();
@@ -217,13 +221,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateSizesFNDemo(var BETFNSizesTotal: Record "BET FN Sizes Total"; SizeCode: Code[10]; SizeDescription: Text[30])
     begin
-        if BETFNSizesTotal.Get(SizeCode) then
-            BETFNSizesTotal.Delete(true);
-
-        BETFNSizesTotal.Init();
-        BETFNSizesTotal.Validate(Code, SizeCode);
-        BETFNSizesTotal.Validate(Description, SizeDescription);
-        BETFNSizesTotal.Insert(true);
+        if not BETFNSizesTotal.Get(SizeCode) then begin
+            BETFNSizesTotal.Init();
+            BETFNSizesTotal.Validate(Code, SizeCode);
+            BETFNSizesTotal.Validate(Description, SizeDescription);
+            BETFNSizesTotal.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -231,13 +234,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateSizeRunGroupFNDemo(var BETFNSizeRunGroup: Record "BET FN Size Run Group"; SizeRunGroupCode: Code[10]; SizeRunGroupDescription: Text[30])
     begin
-        if BETFNSizeRunGroup.Get(SizeRunGroupCode) then
-            BETFNSizeRunGroup.Delete(true);
-
-        BETFNSizeRunGroup.Init();
-        BETFNSizeRunGroup.Validate(Code, SizeRunGroupCode);
-        BETFNSizeRunGroup.Validate(Description, SizeRunGroupDescription);
-        BETFNSizeRunGroup.Insert(true);
+        if BETFNSizeRunGroup.Get(SizeRunGroupCode) then begin
+            BETFNSizeRunGroup.Init();
+            BETFNSizeRunGroup.Validate(Code, SizeRunGroupCode);
+            BETFNSizeRunGroup.Validate(Description, SizeRunGroupDescription);
+            BETFNSizeRunGroup.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -245,16 +247,15 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateSizeRunsFNDemo(var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; SizeRunCode: Code[10]; SizeRunDescription: Text[30]; SizeRunGroup: Code[10]; SizeRunGroupSequence: Integer)
     begin
-        if BETFNSizeRunsTotal.Get(SizeRunCode) then
-            BETFNSizeRunsTotal.Delete(true);
-
-        BETFNSizeRunsTotal.Init();
-        BETFNSizeRunsTotal.Validate(Code, SizeRunCode);
-        BETFNSizeRunsTotal.Validate(Description, SizeRunDescription);
-        BETFNSizeRunsTotal.Validate("Size Run Group", SizeRunGroup);
-        if SizeRunGroupSequence <> 0 then
-            BETFNSizeRunsTotal.Validate("Size Run Group Sequence", SizeRunGroupSequence);
-        BETFNSizeRunsTotal.Insert(true);
+        if not BETFNSizeRunsTotal.Get(SizeRunCode) then begin
+            BETFNSizeRunsTotal.Init();
+            BETFNSizeRunsTotal.Validate(Code, SizeRunCode);
+            BETFNSizeRunsTotal.Validate(Description, SizeRunDescription);
+            BETFNSizeRunsTotal.Validate("Size Run Group", SizeRunGroup);
+            if SizeRunGroupSequence <> 0 then
+                BETFNSizeRunsTotal.Validate("Size Run Group Sequence", SizeRunGroupSequence);
+            BETFNSizeRunsTotal.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -262,15 +263,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure AssignSizeToSizeRunFNDemo(var BETFNSizesAssigned: Record "BET FN Sizes Assigned"; SizeRunCode: Code[10]; SizeCode: Code[10]; Sequence: Integer)
     begin
-        if BETFNSizesAssigned.Get(SizeRunCode, SizeCode) then
-            BETFNSizesAssigned.Delete(true);
-
-        BETFNSizesAssigned.Init();
-        BETFNSizesAssigned.validate("Size Run", SizeRunCode);
-        BETFNSizesAssigned.validate(Size, SizeCode);
-        if Sequence <> 0 then
-            BETFNSizesAssigned.Sequence := Sequence;
-        BETFNSizesAssigned.Insert(true);
+        if not BETFNSizesAssigned.Get(SizeRunCode, SizeCode) then begin
+            BETFNSizesAssigned.Init();
+            BETFNSizesAssigned.validate("Size Run", SizeRunCode);
+            BETFNSizesAssigned.validate(Size, SizeCode);
+            if Sequence <> 0 then
+                BETFNSizesAssigned.Sequence := Sequence;
+            BETFNSizesAssigned.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -280,21 +280,20 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     var
         CountryRegion: Record "Country/Region";
     begin
-        if BETFNCountrySizeTranln.Get(SizeRunCode, SizeCode, CountryCode) then
-            BETFNCountrySizeTranln.Delete(true);
+        if not BETFNCountrySizeTranln.Get(SizeRunCode, SizeCode, CountryCode) then begin
+            if CountryRegion.Get(CountryCode) then begin
+                CountryRegion."BET FN Reference Size" := true;
+                CountryRegion.Modify();
+            end;
 
-        if CountryRegion.Get(CountryCode) then begin
-            CountryRegion."BET FN Reference Size" := true;
-            CountryRegion.Modify();
+            BETFNCountrySizeTranln.Init();
+            BETFNCountrySizeTranln.Validate("Size Run", SizeRunCode);
+            BETFNCountrySizeTranln.Validate(Size, SizeCode);
+            BETFNCountrySizeTranln.Validate("Country Code", CountryCode);
+            BETFNCountrySizeTranln.Validate("Reference Size", RefSizeCode);
+            BETFNCountrySizeTranln.Validate(Description, Description);
+            BETFNCountrySizeTranln.Insert(true);
         end;
-
-        BETFNCountrySizeTranln.Init();
-        BETFNCountrySizeTranln.Validate("Size Run", SizeRunCode);
-        BETFNCountrySizeTranln.Validate(Size, SizeCode);
-        BETFNCountrySizeTranln.Validate("Country Code", CountryCode);
-        BETFNCountrySizeTranln.Validate("Reference Size", RefSizeCode);
-        BETFNCountrySizeTranln.Validate(Description, Description);
-        BETFNCountrySizeTranln.Insert(true);
     end;
 
     /// <summary>
@@ -302,14 +301,13 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateColoursFNDemo(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValue: Integer)
     begin
-        if BETFNColour.Get(ColourCode) then
-            BETFNColour.Delete(true);
-
-        BETFNColour.Init();
-        BETFNColour.Validate(Code, ColourCode);
-        BETFNColour.validate(Description, ColourDescription);
-        BETFNColour.Validate("RGB Value", RGBValue);
-        BETFNColour.Insert(true);
+        if not BETFNColour.Get(ColourCode) then begin
+            BETFNColour.Init();
+            BETFNColour.Validate(Code, ColourCode);
+            BETFNColour.validate(Description, ColourDescription);
+            BETFNColour.Validate("RGB Value", RGBValue);
+            BETFNColour.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -317,16 +315,15 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateColoursRGBFNDemo(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer)
     begin
-        if BETFNColour.Get(ColourCode) then
-            BETFNColour.Delete(true);
-
-        BETFNColour.Init();
-        BETFNColour.Validate(Code, ColourCode);
-        BETFNColour.validate(Description, ColourDescription);
-        BETFNColour.Validate("RGB Value (Red)", RGBValueRed);
-        BETFNColour.Validate("RGB Value (Green)", RGBValueGreen);
-        BETFNColour.Validate("RGB Value (Blue)", RGBValueBlue);
-        BETFNColour.Insert(true);
+        if not BETFNColour.Get(ColourCode) then begin
+            BETFNColour.Init();
+            BETFNColour.Validate(Code, ColourCode);
+            BETFNColour.validate(Description, ColourDescription);
+            BETFNColour.Validate("RGB Value (Red)", RGBValueRed);
+            BETFNColour.Validate("RGB Value (Green)", RGBValueGreen);
+            BETFNColour.Validate("RGB Value (Blue)", RGBValueBlue);
+            BETFNColour.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -335,13 +332,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="BETFNStatisticColour"></param>
     procedure CreateStatisticColoursFNDemo(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
     begin
-        if BETFNStatisticColour.Get(ColourCode) then
-            BETFNStatisticColour.Delete(true);
-
-        BETFNStatisticColour.Init();
-        BETFNStatisticColour.Validate(Code, ColourCode);
-        BETFNStatisticColour.Validate(Description, ColourDescription);
-        BETFNStatisticColour.Insert();
+        if not BETFNStatisticColour.Get(ColourCode) then begin
+            BETFNStatisticColour.Init();
+            BETFNStatisticColour.Validate(Code, ColourCode);
+            BETFNStatisticColour.Validate(Description, ColourDescription);
+            BETFNStatisticColour.Insert();
+        end;
     end;
 
     /// <summary>
@@ -373,13 +369,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateBrandsFNDemo(var BETFNBrand: Record "BET FN Brand"; BrandCode: Code[10]; BrandDescription: Text[30])
     begin
-        if BETFNBrand.Get(BrandCode) then
-            BETFNBrand.Delete(true);
-
-        BETFNBrand.Init();
-        BETFNBrand.Validate(Code, BrandCode);
-        BETFNBrand.Validate(Description, BrandDescription);
-        BETFNBrand.Insert(true);
+        if not BETFNBrand.Get(BrandCode) then begin
+            BETFNBrand.Init();
+            BETFNBrand.Validate(Code, BrandCode);
+            BETFNBrand.Validate(Description, BrandDescription);
+            BETFNBrand.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -409,17 +404,16 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="BETFNSeason"></param>
     procedure CreateSeasonsFNDemo(var BETFNSeason: Record "BET FN Season"; SeasonCode: Code[10]; SeasonDescription: Text[30]; StartDate: Date; EndDate: Date; SeasonType: Integer; SeasonToCompare: Code[10])
     begin
-        if BETFNSeason.Get(SeasonCode) then
-            BETFNSeason.Delete(true);
-
-        BETFNSeason.Init();
-        BETFNSeason.Validate(Code, SeasonCode);
-        BETFNSeason.Validate(Description, SeasonDescription);
-        BETFNSeason.Validate("Starting Date", StartDate);
-        BETFNSeason.Validate("End Date", EndDate);
-        BETFNSeason.Validate("Season Type", SeasonType);
-        BETFNSeason.Validate("Season To Compare", SeasonToCompare);
-        BETFNSeason.Insert(true);
+        if not BETFNSeason.Get(SeasonCode) then begin
+            BETFNSeason.Init();
+            BETFNSeason.Validate(Code, SeasonCode);
+            BETFNSeason.Validate(Description, SeasonDescription);
+            BETFNSeason.Validate("Starting Date", StartDate);
+            BETFNSeason.Validate("End Date", EndDate);
+            BETFNSeason.Validate("Season Type", SeasonType);
+            BETFNSeason.Validate("Season To Compare", SeasonToCompare);
+            BETFNSeason.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -427,13 +421,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateDivisionsFNDemo(var BETFNDivision: Record "BET FN Division"; DivisionCode: Code[10]; DivisionDescription: Text[30])
     begin
-        if BETFNDivision.Get(DivisionCode) then
-            BETFNDivision.Delete(true);
-
-        BETFNDivision.Init();
-        BETFNDivision.Validate(Code, DivisionCode);
-        BETFNDivision.Validate(Description, DivisionDescription);
-        BETFNDivision.Insert(true);
+        if not BETFNDivision.Get(DivisionCode) then begin
+            BETFNDivision.Init();
+            BETFNDivision.Validate(Code, DivisionCode);
+            BETFNDivision.Validate(Description, DivisionDescription);
+            BETFNDivision.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -441,14 +434,13 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateMainWaregroupsFNDemo(var BETFNMainWaregroup: Record "BET FN Main Waregroup"; MainWaregroupCode: Code[10]; DivisionCode: Code[10]; MainWaregroupDescription: Text[30])
     begin
-        if BETFNMainWaregroup.Get(MainWaregroupCode) then
-            BETFNMainWaregroup.Delete(true);
-
-        BETFNMainWaregroup.Init();
-        BETFNMainWaregroup.Validate(Code, MainWaregroupCode);
-        BETFNMainWaregroup.Validate(Division, DivisionCode);
-        BETFNMainWaregroup.Validate(Description, MainWaregroupDescription);
-        BETFNMainWaregroup.Insert();
+        if not BETFNMainWaregroup.Get(MainWaregroupCode) then begin
+            BETFNMainWaregroup.Init();
+            BETFNMainWaregroup.Validate(Code, MainWaregroupCode);
+            BETFNMainWaregroup.Validate(Division, DivisionCode);
+            BETFNMainWaregroup.Validate(Description, MainWaregroupDescription);
+            BETFNMainWaregroup.Insert();
+        end;
     end;
 
     /// <summary>
@@ -456,18 +448,19 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateItemCategoriesFNDemo(var ItemCategory: Record "Item Category"; DivisionCode: Code[10]; MainWaregroupCode: Code[10]; ItemCategoryCode: Code[20]; ItemCategoryDescription: Text[100]; DefGenProdPostGrp: Code[20]; DefInvtPostGrp: Code[20]; DefVATBusPostGrp: Code[20])
     begin
-        if ItemCategory.Get(MainWaregroupCode) then
-            ItemCategory.Delete(true);
+        if not ItemCategory.Get(ItemCategoryCode) then begin
+            ItemCategory.Init();
+            ItemCategory.Validate(Code, ItemCategoryCode);
+            ItemCategory.Validate(Description, ItemCategoryDescription);
+            ItemCategory.Insert(true);
+        end;
 
-        ItemCategory.Init();
         ItemCategory.Validate("BET FN Division", DivisionCode);
         ItemCategory.Validate("BET FN Main Waregroup", MainWaregroupCode);
-        ItemCategory.Validate(Code, ItemCategoryCode);
-        ItemCategory.Validate(Description, ItemCategoryDescription);
         ItemCategory.Validate("BET FN Def Gen Prod Post Gr", DefGenProdPostGrp);
         ItemCategory.Validate("BET FN Def Inventory Post Gr", DefInvtPostGrp);
         ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", DefVATBusPostGrp);
-        ItemCategory.Insert(true);
+        ItemCategory.Modify(true);
     end;
 
     /// <summary>
@@ -475,13 +468,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreatePriceClassificationFNDemo(var BETFNPriceClassification: Record "BET FN Price Classification"; PriceClassCode: Code[10]; PriceClassDesc: Text[30])
     begin
-        if BETFNPriceClassification.Get(PriceClassCode) then
-            BETFNPriceClassification.Delete(true);
-
-        BETFNPriceClassification.Init();
-        BETFNPriceClassification.Validate(Code, PriceClassCode);
-        BETFNPriceClassification.Validate(Description, PriceClassDesc);
-        BETFNPriceClassification.Insert(true);
+        if not BETFNPriceClassification.Get(PriceClassCode) then begin
+            BETFNPriceClassification.Init();
+            BETFNPriceClassification.Validate(Code, PriceClassCode);
+            BETFNPriceClassification.Validate(Description, PriceClassDesc);
+            BETFNPriceClassification.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -489,16 +481,15 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreatePriceClassRangesFNDemo(var BETFNPriceClassRngs: Record "BET FN Price Class Rngs"; PriceClassCode: Code[10]; PriceClassArea: Integer; FromPrice: Decimal; ToPrice: Decimal; PriceClassSign: Integer)
     begin
-        if BETFNPriceClassRngs.Get(PriceClassCode) then
-            BETFNPriceClassRngs.Delete(true);
-
-        BETFNPriceClassRngs.Init();
-        BETFNPriceClassRngs.Validate("Price Class Code", PriceClassCode);
-        BETFNPriceClassRngs.Validate("Area", PriceClassArea);
-        BETFNPriceClassRngs.Validate("From Price", FromPrice);
-        BETFNPriceClassRngs.Validate("To Price", ToPrice);
-        BETFNPriceClassRngs.Validate("Price Class Sign", PriceClassSign);
-        BETFNPriceClassRngs.Insert(true);
+        if not BETFNPriceClassRngs.Get(PriceClassCode) then begin
+            BETFNPriceClassRngs.Init();
+            BETFNPriceClassRngs.Validate("Price Class Code", PriceClassCode);
+            BETFNPriceClassRngs.Validate("Area", PriceClassArea);
+            BETFNPriceClassRngs.Validate("From Price", FromPrice);
+            BETFNPriceClassRngs.Validate("To Price", ToPrice);
+            BETFNPriceClassRngs.Validate("Price Class Sign", PriceClassSign);
+            BETFNPriceClassRngs.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -506,15 +497,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateRoundedPricesHeaderFNDemo(var BETFNRoundedPricesHeader: Record "BET FN Rounded Prices Header"; RoundedPriceCode: Code[10]; RoundedPriceDescription: Text[30]; RoundedPriceDate: Date; RoundedPriceCurrencyCode: Code[10])
     begin
-        if BETFNRoundedPricesHeader.Get(RoundedPriceCode) then
-            BETFNRoundedPricesHeader.Delete(true);
-
-        BETFNRoundedPricesHeader.Init();
-        BETFNRoundedPricesHeader.Validate(Code, RoundedPriceCode);
-        BETFNRoundedPricesHeader.Validate(Description, RoundedPriceDescription);
-        BETFNRoundedPricesHeader.Validate(Date, RoundedPriceDate);
-        BETFNRoundedPricesHeader.Validate("Currency Code", RoundedPriceCurrencyCode);
-        BETFNRoundedPricesHeader.Insert(true);
+        if not BETFNRoundedPricesHeader.Get(RoundedPriceCode) then begin
+            BETFNRoundedPricesHeader.Init();
+            BETFNRoundedPricesHeader.Validate(Code, RoundedPriceCode);
+            BETFNRoundedPricesHeader.Validate(Description, RoundedPriceDescription);
+            BETFNRoundedPricesHeader.Validate(Date, RoundedPriceDate);
+            BETFNRoundedPricesHeader.Validate("Currency Code", RoundedPriceCurrencyCode);
+            BETFNRoundedPricesHeader.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -522,15 +512,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateRoundedPricesLineFNDemo(var BETFNRoundedPricesLine: Record "BET FN Rounded Prices Line"; RoundedPriceCode: Code[10]; RoundedPriceLineNo: Integer; RoundedPriceTo: Decimal; RoundedPriceOnLabel: Decimal)
     begin
-        if BETFNRoundedPricesLine.Get(RoundedPriceCode, RoundedPriceLineNo) then
-            BETFNRoundedPricesLine.Delete(true);
-
-        BETFNRoundedPricesLine.Init();
-        BETFNRoundedPricesLine.Validate("Rounded Price Code", RoundedPriceCode);
-        BETFNRoundedPricesLine.Validate("Line No.", RoundedPriceLineNo);
-        BETFNRoundedPricesLine.Validate("Price To", RoundedPriceTo);
-        BETFNRoundedPricesLine.Validate("Price On Label", RoundedPriceOnLabel);
-        BETFNRoundedPricesLine.Insert(true);
+        if not BETFNRoundedPricesLine.Get(RoundedPriceCode, RoundedPriceLineNo) then begin
+            BETFNRoundedPricesLine.Init();
+            BETFNRoundedPricesLine.Validate("Rounded Price Code", RoundedPriceCode);
+            BETFNRoundedPricesLine.Validate("Line No.", RoundedPriceLineNo);
+            BETFNRoundedPricesLine.Validate("Price To", RoundedPriceTo);
+            BETFNRoundedPricesLine.Validate("Price On Label", RoundedPriceOnLabel);
+            BETFNRoundedPricesLine.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -538,15 +527,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateSalesBonusFNDemo(var BETFNSalesBonus: Record "BET FN Sales Bonus"; SalesBonusCode: Code[10]; SalesBonusDesc: Text[30]; SalesBonusAmount: Decimal; SalesBonusType: Integer)
     begin
-        if BETFNSalesBonus.Get(SalesBonusCode) then
-            BETFNSalesBonus.Delete(true);
-
-        BETFNSalesBonus.Init();
-        BETFNSalesBonus.Validate(Code, SalesBonusCode);
-        BETFNSalesBonus.Validate(Description, SalesBonusDesc);
-        BETFNSalesBonus.Validate(Amount, SalesBonusAmount);
-        BETFNSalesBonus.Validate(Type, SalesBonusType);
-        BETFNSalesBonus.Insert(true);
+        if not BETFNSalesBonus.Get(SalesBonusCode) then begin
+            BETFNSalesBonus.Init();
+            BETFNSalesBonus.Validate(Code, SalesBonusCode);
+            BETFNSalesBonus.Validate(Description, SalesBonusDesc);
+            BETFNSalesBonus.Validate(Amount, SalesBonusAmount);
+            BETFNSalesBonus.Validate(Type, SalesBonusType);
+            BETFNSalesBonus.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -554,15 +542,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateLabelTypeFNDemo(var BETFNLabelType: Record "BET FN Label Type"; LabelTypeCode: Code[10]; LabelTypeDesc: Text[30]; LabelTypeProcess: Integer; LabelTypeWeightingBase: Decimal)
     begin
-        if BETFNLabelType.Get(LabelTypeCode) then
-            BETFNLabelType.Delete(true);
-
-        BETFNLabelType.Init();
-        BETFNLabelType.Validate(Code, LabelTypeCode);
-        BETFNLabelType.Validate(Description, LabelTypeDesc);
-        BETFNLabelType.Validate(Process, LabelTypeProcess);
-        BETFNLabelType.Validate("Weighting Base", LabelTypeWeightingBase);
-        BETFNLabelType.Insert(true);
+        if not BETFNLabelType.Get(LabelTypeCode) then begin
+            BETFNLabelType.Init();
+            BETFNLabelType.Validate(Code, LabelTypeCode);
+            BETFNLabelType.Validate(Description, LabelTypeDesc);
+            BETFNLabelType.Validate(Process, LabelTypeProcess);
+            BETFNLabelType.Validate("Weighting Base", LabelTypeWeightingBase);
+            BETFNLabelType.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -671,32 +658,31 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// creates BE-Fashion Demo branch rankings
     /// </summary>
-    procedure CreateBranchRanking(var BranchRanking: Record "BET FN Branch Ranking"; BranchRankingCode: Code[10]; Desc: Text[30]; PurchaserCode: Code[20])
+    procedure CreateBranchRanking(var BETFNBranchRanking: Record "BET FN Branch Ranking"; BranchRankingCode: Code[10]; Desc: Text[30]; PurchaserCode: Code[20])
     begin
-        if not BranchRanking.Get(BranchRankingCode) then begin
-            BranchRanking.Init();
-            BranchRanking.Validate(Code, BranchRankingCode);
-            BranchRanking.Validate(Description, Desc);
-            BranchRanking.Validate("Purchaser Code", PurchaserCode); // cant find Purchaser AH  
-            BranchRanking.Insert();
+        if not BETFNBranchRanking.Get(BranchRankingCode) then begin
+            BETFNBranchRanking.Init();
+            BETFNBranchRanking.Validate(Code, BranchRankingCode);
+            BETFNBranchRanking.Validate(Description, Desc);
+            BETFNBranchRanking.Validate("Purchaser Code", PurchaserCode); // cant find Purchaser AH  
+            BETFNBranchRanking.Insert();
         end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo branch ranking lines
     /// </summary>
-    procedure CreateBranchRankingLines(var BranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)
+    procedure CreateBranchRankingLines(var BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)
     begin
-        if BranchRankingLines.Get(BranchRankingCode, LocationCode) then
-            BranchRankingLines.Delete();
-
-        BranchRankingLines.Init();
-        BranchRankingLines.Validate(Code, BranchRankingCode);
-        BranchRankingLines.Validate("Location Code", LocationCode);
-        BranchRankingLines.Ranking := Ranking;
-        BranchRankingLines."Creation Date" := CreateDate;
-        BranchRankingLines.Validate(Sequence, Sequence);
-        BranchRankingLines.Insert(true);
+        if not BETFNBranchRankingLines.Get(BranchRankingCode, LocationCode) then begin
+            BETFNBranchRankingLines.Init();
+            BETFNBranchRankingLines.Validate(Code, BranchRankingCode);
+            BETFNBranchRankingLines.Validate("Location Code", LocationCode);
+            BETFNBranchRankingLines.Ranking := Ranking;
+            BETFNBranchRankingLines."Creation Date" := CreateDate;
+            BETFNBranchRankingLines.Validate(Sequence, Sequence);
+            BETFNBranchRankingLines.Insert(true);
+        end;
     end;
 
     /// <summary>
@@ -704,84 +690,81 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateTransportMethod(var TransportMethod: Record "Transport Method"; TransportCode: Code[10]; Desc: Text[100])
     begin
-        if TransportMethod.Get(TransportCode) then
-            TransportMethod.Delete();
-
-        TransportMethod.Init();
-        TransportMethod.Validate(Code, TransportCode);
-        TransportMethod.Validate(Description, Desc);
-        TransportMethod.Insert();
+        if not TransportMethod.Get(TransportCode) then begin
+            TransportMethod.Init();
+            TransportMethod.Validate(Code, TransportCode);
+            TransportMethod.Validate(Description, Desc);
+            TransportMethod.Insert();
+        end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo sanction tasks
     /// </summary>
-    procedure CreateSanctionTasks(var SanctionTask: Record "BET FN Sanction Task"; SanctionCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
+    procedure CreateSanctionTasks(var BETFNSanctionTask: Record "BET FN Sanction Task"; SanctionCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
     begin
-        if not SanctionTask.Get(SanctionCode) then begin
-            SanctionTask.Init();
-            SanctionTask.Validate(Code, SanctionCode);
-            SanctionTask.Validate(Description, Description);
-            SanctionTask.Validate("Description 2", Description2);
-            SanctionTask.Validate("Base Quantity", BaseQuantity);
-            SanctionTask.Validate("Price (LCY)", Price);
-            SanctionTask.Insert();
+        if not BETFNSanctionTask.Get(SanctionCode) then begin
+            BETFNSanctionTask.Init();
+            BETFNSanctionTask.Validate(Code, SanctionCode);
+            BETFNSanctionTask.Validate(Description, Description);
+            BETFNSanctionTask.Validate("Description 2", Description2);
+            BETFNSanctionTask.Validate("Base Quantity", BaseQuantity);
+            BETFNSanctionTask.Validate("Price (LCY)", Price);
+            BETFNSanctionTask.Insert();
         end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo sanction template headers
     /// </summary>
-    procedure CreateSanctionTemplateHeaders(var SanctionTemplateHeader: Record "BET FN Sanction Template Hdr"; SanctionTemplateCode: Code[20]; Description: Text[50])
+    procedure CreateSanctionTemplateHeaders(var BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr"; SanctionTemplateCode: Code[20]; Description: Text[50])
     begin
-        if SanctionTemplateHeader.Get(SanctionTemplateCode) then
-            SanctionTemplateHeader.Delete();
-
-        SanctionTemplateHeader.Init();
-        SanctionTemplateHeader.Validate("No.", SanctionTemplateCode);
-        SanctionTemplateHeader.Validate(Description, Description);
-        SanctionTemplateHeader.Insert(true);
+        if not BETFNSanctionTemplateHdr.Get(SanctionTemplateCode) then begin
+            BETFNSanctionTemplateHdr.Init();
+            BETFNSanctionTemplateHdr.Validate("No.", SanctionTemplateCode);
+            BETFNSanctionTemplateHdr.Validate(Description, Description);
+            BETFNSanctionTemplateHdr.Insert(true);
+        end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo sanction template lines
     /// </summary>
-    procedure CreateSanctionTemplateLines(var SanctionTemplateLine: Record "BET FN Sanction Template Line"; Type: Option; TaskNo: Code[10]; SanctionTemplateCode: Code[20]; LineNo: Integer; Description: Text[50])
+    procedure CreateSanctionTemplateLines(var BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line"; Type: Option; TaskNo: Code[10]; SanctionTemplateCode: Code[20]; LineNo: Integer; Description: Text[50])
     begin
-        if SanctionTemplateLine.Get(SanctionTemplateCode, LineNo) then
-            SanctionTemplateLine.Delete();
+        if not BETFNSanctionTemplateLine.Get(SanctionTemplateCode, LineNo) then begin
+            BETFNSanctionTemplateLine.Init();
+            BETFNSanctionTemplateLine.Type := Type;
+            BETFNSanctionTemplateLine.Validate("Document No.", SanctionTemplateCode);
+            BETFNSanctionTemplateLine.Validate("Line No.", LineNo);
 
-        SanctionTemplateLine.Init();
-        SanctionTemplateLine.Type := Type;
-        SanctionTemplateLine.Validate("Document No.", SanctionTemplateCode);
-        SanctionTemplateLine.Validate("Line No.", LineNo);
-
-        if Type = SanctionTemplateLine.Type::Task then
-            SanctionTemplateLine.Validate("Task No.", TaskNo);
-        if Type = SanctionTemplateLine.Type::Headline then
-            SanctionTemplateLine.Validate(Description, Description);
-        SanctionTemplateLine.Insert(true);
+            if Type = BETFNSanctionTemplateLine.Type::Task then
+                BETFNSanctionTemplateLine.Validate("Task No.", TaskNo);
+            if Type = BETFNSanctionTemplateLine.Type::Headline then
+                BETFNSanctionTemplateLine.Validate(Description, Description);
+            BETFNSanctionTemplateLine.Insert(true);
+        end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo agents
     /// </summary>
-    procedure CreateAgent(var Agent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
+    procedure CreateAgent(var BETFNAgent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
     begin
-        if not Agent.Get(AgentCode) then begin
-            Agent.Init();
-            Agent.Validate(Code, AgentCode);
+        if not BETFNAgent.Get(AgentCode) then begin
+            BETFNAgent.Init();
+            BETFNAgent.Validate(Code, AgentCode);
 
             if CommissionCode = '' then
-                Agent.Validate("Commission %", CommissionPctg)
+                BETFNAgent.Validate("Commission %", CommissionPctg)
             else
-                Agent.Validate("Commission Code", CommissionCode);
+                BETFNAgent.Validate("Commission Code", CommissionCode);
 
-            Agent.Validate(Description, Description);
-            Agent."Accounting Type" := AccountingType;
-            Agent.Validate("Assigned No.", AssignedNo);
-            Agent.Validate("G/L Account Commission", AccountCommission);
-            Agent.Insert(true);
+            BETFNAgent.Validate(Description, Description);
+            BETFNAgent."Accounting Type" := AccountingType;
+            BETFNAgent.Validate("Assigned No.", AssignedNo);
+            BETFNAgent.Validate("G/L Account Commission", AccountCommission);
+            BETFNAgent.Insert(true);
         end;
     end;
 
@@ -801,43 +784,42 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// creates BE-Fashion Demo commissions
     /// </summary>
-    procedure CreateCommission(var Commission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
+    procedure CreateCommission(var BETFNCommission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
     begin
-        if not Commission.Get(CommissionCode) then begin
-            Commission.Init();
-            Commission.Validate(Code, CommissionCode);
-            Commission.Validate(Description, Description);
-            Commission.Type := CommissionType;
-            Commission.Insert(true);
+        if not BETFNCommission.Get(CommissionCode) then begin
+            BETFNCommission.Init();
+            BETFNCommission.Validate(Code, CommissionCode);
+            BETFNCommission.Validate(Description, Description);
+            BETFNCommission.Type := CommissionType;
+            BETFNCommission.Insert(true);
         end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo commission lines
     /// </summary>
-    procedure CreateCommissionLine(var CommissionLine: Record "BET FN Commission Line"; CommissionCode: Code[10]; MinAmount: Decimal; MaxAmount: Decimal; CommissionPctg: Decimal)
+    procedure CreateCommissionLine(var BETFNCommissionLine: Record "BET FN Commission Line"; CommissionCode: Code[10]; MinAmount: Decimal; MaxAmount: Decimal; CommissionPctg: Decimal)
     begin
-        if CommissionLine.Get(CommissionCode, MinAmount, MaxAmount) then
-            CommissionLine.DeleteAll();
-
-        CommissionLine.Init();
-        CommissionLine.Validate("Commission Code", CommissionCode);
-        CommissionLine.Validate("Minimum Amount (Document)", MinAmount);
-        CommissionLine.Validate("Maximum Line Discount %", MaxAmount);
-        CommissionLine.Validate("Commission %", CommissionPctg);
-        CommissionLine.Insert();
+        if not BETFNCommissionLine.Get(CommissionCode, MinAmount, MaxAmount) then begin
+            BETFNCommissionLine.Init();
+            BETFNCommissionLine.Validate("Commission Code", CommissionCode);
+            BETFNCommissionLine.Validate("Minimum Amount (Document)", MinAmount);
+            BETFNCommissionLine.Validate("Maximum Line Discount %", MaxAmount);
+            BETFNCommissionLine.Validate("Commission %", CommissionPctg);
+            BETFNCommissionLine.Insert();
+        end;
     end;
 
     /// <summary>
     /// creates BE-Fashion Demo cancel reasons
     /// </summary>
-    procedure CreateCancelReason(var CancelReason: Record "BET FN Cancel Reason"; CancelReasonCode: Code[10]; Description: Text[50])
+    procedure CreateCancelReason(var BETFNCancelReason: Record "BET FN Cancel Reason"; CancelReasonCode: Code[10]; Description: Text[50])
     begin
-        if not CancelReason.get(CancelReasonCode) then begin
-            CancelReason.Init();
-            CancelReason.Validate(Code, CancelReasonCode);
-            CancelReason.Validate(Description, Description);
-            CancelReason.Insert();
+        if not BETFNCancelReason.get(CancelReasonCode) then begin
+            BETFNCancelReason.Init();
+            BETFNCancelReason.Validate(Code, CancelReasonCode);
+            BETFNCancelReason.Validate(Description, Description);
+            BETFNCancelReason.Insert();
         end;
     end;
 
@@ -858,8 +840,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             CustomerPriceGroup.Init();
             CustomerPriceGroup.Validate(Code, Code);
             CustomerPriceGroup.Validate(Description, Description_P);
-            if CurrencyCode <> '' then
-                CustomerPriceGroup.Validate("BET FN Currency Code", CurrencyCode);
             CustomerPriceGroup.Validate("Price Includes VAT", PriceInclVAT_P);
             CustomerPriceGroup.Validate("Allow Invoice Disc.", AllowInvoiceDisc_P);
             CustomerPriceGroup.Validate("Allow Line Disc.", AllowLineDisc_P);
@@ -867,30 +847,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
                 CustomerPriceGroup.Validate("VAT Bus. Posting Gr. (Price)", VATProdPostGrPrice_P);
             CustomerPriceGroup.Insert(true);
         end;
+
+        if CurrencyCode <> '' then
+            CustomerPriceGroup.Validate("BET FN Currency Code", CurrencyCode);
+        CustomerPriceGroup.Modify(true);
     end;
-
-    // /// <summary>
-    // /// Create Sales Price
-    // /// </summary>
-    // /// <param name="SalesPrice"></param>
-    // /// <param name="ItemNo"></param>
-    // /// <param name="SalesType"></param>
-    // /// <param name="SalesCode"></param>
-    // /// <param name="StartingDate"></param>
-    // /// <param name="CurrencyCode"></param>
-    // /// <param name="VariantCode"></param>
-    // /// <param name="UOMCode"></param>
-    // /// <param name="MinQty"></param>
-    // /// <param name="UnitPrice"></param>
-    // procedure CreateSalesPrice(var SalesPrice: Record "Sales Price"; ItemNo: Code[20]; SalesType: Option; SalesCode: Code[20]; StartingDate: Date; CurrencyCode: Code[10]; VariantCode: Code[10]; UOMCode: Code[10]; MinQty: Decimal; UnitPrice: Decimal)
-    // begin
-    //     LibrarySales.CreateSalesPrice(SalesPrice, ItemNo, SalesType, SalesCode, StartingDate, CurrencyCode, VariantCode, UOMCode, MinQty, UnitPrice);
-
-    //     // FN fields
-    //     SalesPrice."BET FN Origin Price Incl VAT" := UnitPrice;
-    //     SalesPrice."BET FN Suggested Retail Price" := UnitPrice;
-    //     SalesPrice.MODIFY(TRUE);
-    // end;
 
     /// <summary>
     /// Deactivate unit cost check for location
@@ -971,107 +932,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         end;
         FOR i := 0 TO 4 DO
             StrNumber := StrNumber + FORMAT(LibraryRandom.RandIntInRange(0, 9));
-
-        // FakeEAN[1] := '0557993286992';
-        // FakeEAN[2] := '5035838306616';
-        // FakeEAN[3] := '8507395197114';
-        // FakeEAN[4] := '1126030529133';
-        // FakeEAN[5] := '0442221028935';
-        // FakeEAN[6] := '2617735958605';
-        // FakeEAN[7] := '3814652966914';
-        // FakeEAN[8] := '7356303378036';
-        // FakeEAN[9] := '3118386231882';
-        // FakeEAN[10] := '1823910740908';
-        // FakeEAN[11] := '8399244476347';
-        // FakeEAN[12] := '6319545606085';
-        // FakeEAN[13] := '5347035887509';
-        // FakeEAN[14] := '2781131457991';
-        // FakeEAN[15] := '5908564630167';
-        // FakeEAN[16] := '7338315807759';
-        // FakeEAN[17] := '7541901619715';
-        // FakeEAN[18] := '4682864482862';
-        // FakeEAN[19] := '8906082396623';
-        // FakeEAN[20] := '9445718266217';
-        // FakeEAN[21] := '4294666398052';
-        // FakeEAN[22] := '9872048289188';
-        // FakeEAN[23] := '6492315425953';
-        // FakeEAN[24] := '2278995539364';
-        // FakeEAN[25] := '9302316307271';
-        // FakeEAN[26] := '4180121522660';
-        // FakeEAN[27] := '3421547785569';
-        // FakeEAN[28] := '7079845951610';
-        // FakeEAN[29] := '4235462050294';
-        // FakeEAN[30] := '6584302608958';
-        // FakeEAN[31] := '9392054216621';
-        // FakeEAN[32] := '7630958007221';
-        // FakeEAN[33] := '2154045515246';
-        // FakeEAN[34] := '7750468539286';
-        // FakeEAN[35] := '5852427181443';
-        // FakeEAN[36] := '7200885084666';
-        // FakeEAN[37] := '5411856053600';
-        // FakeEAN[38] := '9002862234457';
-        // FakeEAN[39] := '6154360429392';
-        // FakeEAN[40] := '1767757163769';
-        // FakeEAN[41] := '3856399488205';
-        // FakeEAN[42] := '8484141336242';
-        // FakeEAN[43] := '6944509474778';
-        // FakeEAN[44] := '5008550999848';
-        // FakeEAN[45] := '0024042655875';
-        // FakeEAN[46] := '5449330072632';
-        // FakeEAN[47] := '6502582643025';
-        // FakeEAN[48] := '2920294383024';
-        // FakeEAN[49] := '7734862842630';
-        // FakeEAN[50] := '5015887693912';
-        // FakeEAN[51] := '8954484498704';
-        // FakeEAN[52] := '9037664600544';
-        // FakeEAN[53] := '5265777134005';
-        // FakeEAN[54] := '9396917123040';
-        // FakeEAN[55] := '0629523745023';
-        // FakeEAN[56] := '2961588776238';
-        // FakeEAN[57] := '2327957479597';
-        // FakeEAN[58] := '5050727490559';
-        // FakeEAN[59] := '3433650958419';
-        // FakeEAN[60] := '7524311096116';
-        // FakeEAN[61] := '6765149028356';
-        // FakeEAN[62] := '2970653641159';
-        // FakeEAN[63] := '0744012343198';
-        // FakeEAN[64] := '6056675858976';
-        // FakeEAN[65] := '6963802639769';
-        // FakeEAN[66] := '7221448293882';
-        // FakeEAN[67] := '9358798428218';
-        // FakeEAN[68] := '2412530347902';
-        // FakeEAN[69] := '8459822875211';
-        // FakeEAN[70] := '0107799341373';
-        // FakeEAN[71] := '8499687306772';
-        // FakeEAN[72] := '1160878372292';
-        // FakeEAN[73] := '8708853125117';
-        // FakeEAN[74] := '4334810284432';
-        // FakeEAN[75] := '4122532752076';
-        // FakeEAN[76] := '7941325816163';
-        // FakeEAN[77] := '6339194113352';
-        // FakeEAN[78] := '6535844838693';
-        // FakeEAN[79] := '9518998509340';
-        // FakeEAN[80] := '8720567261004';
-        // FakeEAN[81] := '6498232711704';
-        // FakeEAN[82] := '3677766583800';
-        // FakeEAN[83] := '2187218624032';
-        // FakeEAN[84] := '0891698642883';
-        // FakeEAN[85] := '2967883934717';
-        // FakeEAN[86] := '9069519548282';
-        // FakeEAN[87] := '8015403614930';
-        // FakeEAN[88] := '9905629537528';
-        // FakeEAN[89] := '5708129407919';
-        // FakeEAN[90] := '998677880973';
-        // FakeEAN[91] := '1121783367421';
-        // FakeEAN[92] := '7567759156219';
-        // FakeEAN[93] := '8522061514026';
-        // FakeEAN[94] := '8372124533149';
-        // FakeEAN[95] := '8218336699658';
-        // FakeEAN[96] := '7000420001277';
-        // FakeEAN[97] := '9434348304970';
-        // FakeEAN[98] := '1409514423289';
-        // FakeEAN[99] := '1761277913019';
-        // FakeEAN[100] := '5892948171370';
 
         BETFNEAN.Init();
         BETFNEAN.Validate(Code, StrNumber);
@@ -1341,19 +1201,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             CustomerPostingGroup.Init();
             CustomerPostingGroup.Validate(Code, CustPostGrCode);
             CustomerPostingGroup.Validate(Description, Desc);
-            // CustomerPostingGroup.Validate("Receivables Account", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Invoice Rounding Account", LibraryERM.CreateGLAccountWithSalesSetup);
-            // CustomerPostingGroup.Validate("Debit Rounding Account", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Credit Rounding Account", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Payment Disc. Debit Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Payment Disc. Credit Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Payment Tolerance Debit Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Payment Tolerance Credit Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Debit Curr. Appln. Rndg. Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Credit Curr. Appln. Rndg. Acc.", LibraryERM.CreateGLAccountNo);
-            // CustomerPostingGroup.Validate("Interest Account", LibraryERM.CreateGLAccountWithSalesSetup);
-            // CustomerPostingGroup.Validate("Additional Fee Account", LibraryERM.CreateGLAccountWithSalesSetup);
-            // CustomerPostingGroup.Validate("Add. Fee per Line Account", LibraryERM.CreateGLAccountWithSalesSetup);
             CustomerPostingGroup.Insert(true);
         end;
     end;
@@ -1502,4 +1349,3 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         BETFNBrandsAssigned.Insert(true);
     end;
 }
-

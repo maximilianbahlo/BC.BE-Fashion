@@ -168,18 +168,20 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     local procedure InsertSetupTables()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         WarehouseSetup: Record "Warehouse Setup";
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
         InventorySetup: Record "Inventory Setup";
         CompanyInformation: Record "Company Information";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNCommissionSetup: Record "BET FN Commission Setup";
     begin
         // beterna SKe 18.12.2019
         // Creates initial empty setup records
@@ -195,6 +197,12 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         if not BETFNQualityCheckSetup.Get() then
             BETFNQualityCheckSetup.Insert();
+        
+        if not BETFNPDMSetup.Get() then
+            BETFNPDMSetup.Insert();
+        
+        if not BETFNCommissionSetup.Get() then
+            BETFNCommissionSetup.Insert();
 
         // [edi]
         if not BETFNEDIErrorCodesSetup.Get() then
@@ -227,7 +235,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     var
         UnitOfMeasure: Record "Unit of Measure";
     begin
-        // beterna SKe 18.12.2019
         // Creates FN Unit of Measure codes
         clear(UnitOfMeasure);
         BETFNDemoLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'DOSE', 'Dose', '');
@@ -264,7 +271,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     procedure CreatePostingGroupSetup()
     var
         CustomerPostingGroup: Record "Customer Posting Group";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         GLAccount: Record "G/L Account";
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
         GenProductPostingGroup: Record "Gen. Product Posting Group";
@@ -273,46 +279,14 @@ codeunit 5079287 "BET FN Demo Create Data"
         VATBusinessPostingGroup: Record "VAT Business Posting Group";
         VATPostingSetup: Record "VAT Posting Setup";
         VATProductPostingGroup: Record "VAT Product Posting Group";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 18.12.2019
         // Creates FN Posting Group Setup
 
         // update Fashion Setup
         BETFNFashionSetup.Get();
         BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := true;
         BETFNFashionSetup.Modify();
-
-        // Create VAT Product Posting Groups
-        // clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
-        // clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
-        // clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'MWST.19', 'Diverse mit 19 % MwSt.');
-        // clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'MWST.7', 'Diverse mit 7 % MwSt.');
-
-        // Create Gen. Product Posting Groups
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'BET FN HANDEL', 'BET FN HANDEL', 'VAT19', true);
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
-
-        // Create VAT Business Posting Groups
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU');
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)');
-        // clear(GenProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'INLAND', 'Inländ. Debitoren und Kreditoren');
 
         // Create Inventory Posting Groups
         clear(InventoryPostingGroup);
@@ -322,943 +296,11 @@ codeunit 5079287 "BET FN Demo Create Data"
         clear(InventoryPostingGroup);
         BETFNDemoLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '3', 'Rohmaterial');
 
-        // Create VAT Product Posting Groups
-        // Clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
-        // Clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
-        // Clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'MWST.19', 'Diverse mit MwSt. 19 %');
-        // Clear(VATProductPostingGroup);
-        // BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'MWST.7', 'Diverse mit MwSt. 7 %');
-
         // Create Gen. Business Posting Group
-        // Clear(GenBusinessPostingGroup);
-        // BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU', 'EU');
-        // Clear(GenBusinessPostingGroup);
-        // BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)', 'EXPORT');
         Clear(GenBusinessPostingGroup);
         BETFNDemoLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'INNERBETR', 'Intercompany', '');
         Clear(GenBusinessPostingGroup);
         BETFNDemoLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'KBS', 'Komponentenbeistellung', '');
-        // Clear(GenBusinessPostingGroup);
-        // BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'INLAND', 'Inländ. Debitoren und Kreditoren', 'INLAND');
-
-        // Create G/L Accounts #todo SKR03
-        clear(GLAccount);
-        // LibraryERM.CreateGLAccount(GLAccount);
-
-        // // Create VAT Posting Setup
-        // // "" - OHNE MWST
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'OHNE MWST', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup.Modify();
-
-        // // "" - VAT19
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'MWST.19', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup.Modify();
-
-        // // "" - VAT7
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, '', 'MWST.7', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup.Modify();
-
-        // // EU - OHNE MWST
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'OHNE MWST', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // EU - VAT19
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'MWST.19', 0, 'MWST.19');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := GLAccount."No.";
-        // VATPostingSetup.Modify();
-
-        // // EU - VAT7
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EU', 'MWST.7', 0, 'MWST.7');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := GLAccount."No.";
-        // VATPostingSetup.Modify();
-
-        // // EXPORT - OHNE MWST
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'OHNE MWST', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // EXPORT - VAT19
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'MWST.19', 0, 'MWST.19');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // EXPORT - VAT7
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'EXPORT', 'MWST.7', 0, 'MWST.7');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // INLAND - EUST
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'INLAND', 'EUST', 0, 'EUST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // INLAND - OHNE MWST
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'INLAND', 'OHNE MWST', 0, 'OHNE MWST');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // INLAND - VAT19
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'INLAND', 'MWST.19', 19, 'MWST.19');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // INLAND - VAT7
-        // Clear(VATPostingSetup);
-        // BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, 'INLAND', 'MWST.7', 7, 'MWST.7');
-        // VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
-        // VATPostingSetup."Sales VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Purchase VAT Account" := GLAccount."No.";
-        // VATPostingSetup."Reverse Chrg. VAT Acc." := '';
-        // VATPostingSetup.Modify();
-
-        // // General Posting Setup
-        // // "" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "" - OHNE MWST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'OHNE MWST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "" - PRODUKTION
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'PRODUKTION');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "" - SONST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, '', 'SONST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - OHNE MWST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'OHNE MWST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - PRODUKTION
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'PRODUKTION');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - SERVICES
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SERVICES');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EU" - SONST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EU', 'SONST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - OHNE MWST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'OHNE MWST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - PRODUKTION
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'PRODUKTION');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - SERVICES
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SERVICES');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "EXPORT" - SONST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'EXPORT', 'SONST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INNERBETR" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INNERBETR" - OHNE MWST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'OHNE MWST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INNERBETR" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INNERBETR" - SONST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INNERBETR', 'SONST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "KBS" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "KBS" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'KBS', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - HANDEL
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'HANDEL');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - OHNE MWST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'OHNE MWST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - PRODUKTION
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'PRODUKTION');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - ROHMAT
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'ROHMAT');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - SERVICES
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'SERVICES');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // "INLAND" - SONST
-        // Clear(GeneralPostingSetup);
-        // BETFNDemoLibraryInventory.CreateGeneralPostingSetup(GeneralPostingSetup, 'INLAND', 'SONST');
-        // GeneralPostingSetup."Sales Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Sales Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Credit Memo Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Line Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Inv. Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Debit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := GLAccount."No.";
-        // GeneralPostingSetup."Purch. Prepayments Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account" := GLAccount."No.";
-        // GeneralPostingSetup."COGS Account (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Inventory Adjmt. Account" := GLAccount."No.";
-        // GeneralPostingSetup."Invt. Accrual Acc. (Interim)" := GLAccount."No.";
-        // GeneralPostingSetup."Direct Cost Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Overhead Applied Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purchase Variance Account" := GLAccount."No.";
-        // GeneralPostingSetup."Purch. FA Disc. Account" := GLAccount."No.";
-        // GeneralPostingSetup.Modify();
-
-        // // Create Customer Posting Groups
-        // Clear(CustomerPostingGroup);
-        // BETFNDemoLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'AUSLAND', 'Ausland');
-        // CustomerPostingGroup."Receivables Account" := GLAccount."No.";
-        // CustomerPostingGroup.Modify();
-
-        // Clear(CustomerPostingGroup);
-        // BETFNDemoLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'EU', 'EU');
-        // CustomerPostingGroup."Receivables Account" := GLAccount."No.";
-        // CustomerPostingGroup.Modify();
-
-        // Clear(CustomerPostingGroup);
-        // BETFNDemoLibraryInventory.CreateCustomerPostingGroup(CustomerPostingGroup, 'INLAND', 'Inland');
-        // CustomerPostingGroup."Receivables Account" := GLAccount."No.";
-        // CustomerPostingGroup.Modify();
-
-        // TODO:
-        // eigene Funktion für CreateGeneralPostingSetup verwenden, die mit if..get arbeitet.
     end;
 
     local procedure CreateCustomerPriceGroups()
@@ -1266,9 +308,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
-        // Code: Description_P: CurrencyCode: VATProdPostGrPrice_P:  AllowInvoiceDisc_P:AllowLineDisc_P: PriceInclVAT_P:
         BETFNDemoLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
         BETFNDemoLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
         BETFNDemoLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
@@ -1292,12 +332,12 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     local procedure CreateNoSeries()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         InventorySetup: Record "Inventory Setup";
         NoSeries: Record "No. Series";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
@@ -1781,7 +821,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        // beterna SKe 20.12.2019
         // Setup Advice Process
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Dif. AdviceGenB. Posting Group" := 'INLAND';
@@ -1794,7 +833,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNOrderType: Record "BET FN Order Type";
     begin
-        // beterna SKe 20.12.2019
         // Create FN Order Types
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'PREORDER', 'Vororder', false, false);
         Clear(BETFNOrderType);
@@ -1832,7 +870,8 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup.Get();
 
         // 01
-        BETFNDemoLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
+        if not Location.Get('01') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
         Location.Address := 'Bornaer Str. 19';
         Location.Validate("Post Code", '04229');
         Location.Validate(City, 'Leipzig');
@@ -1851,7 +890,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         // 02
         clear(Location);
-        BETFNDemoLibraryInventory.CreateLocation(Location, '02', 'Zentrallager Einzelhandel', false, false, false, true, true); //WE/WA
+        if not Location.Get('02') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '02', 'Zentrallager Einzelhandel', false, false, false, true, true); //WE/WA
         Location.Address := 'Bornaer Str. 19';
         Location.Validate("Post Code", '04229');
         Location.Validate(City, 'Leipzig');
@@ -1869,7 +909,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         // 101
         clear(Location);
-        BETFNDemoLibraryInventory.CreateLocation(Location, '101', 'Leipzig', false, false, false, true, true);
+        if not Location.Get('101') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '101', 'Leipzig', false, false, false, true, true);
         Location.Address := 'Bornaische Str. 5';
         Location.Validate("Post Code", '04229');
         Location.Validate(City, 'Leipzig');
@@ -1886,7 +927,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         // 102
         clear(Location);
-        BETFNDemoLibraryInventory.CreateLocation(Location, '102', 'Wien', false, false, false, false, false);
+        if not Location.Get('102') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '102', 'Wien', false, false, false, false, false);
         Location.Validate("Post Code", '1100');
         Location.Validate(City, 'Wien');
         Location."Country/Region Code" := 'AT';
@@ -1902,7 +944,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         // 103
         clear(Location);
-        BETFNDemoLibraryInventory.CreateLocation(Location, '103', 'München', false, true, false, false, false);
+        if not Location.Get('103') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '103', 'München', false, true, false, false, false);
         Location.Validate("Post Code", '80997');
         Location.Validate(City, 'München');
         Location."Country/Region Code" := 'DE';
@@ -1918,7 +961,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         //01A
         clear(Location);
-        BETFNDemoLibraryInventory.CreateLocation(Location, '01A', 'Schwimmende Ware Zentrallager', false, false, false, true, true);
+        if not Location.Get('01A') then
+            BETFNDemoLibraryInventory.CreateLocation(Location, '01A', 'Schwimmende Ware Zentrallager', false, false, false, true, true);
         // FN
         Location."BET FN Type" := Location."BET FN Type"::Retail;
         Location.Validate("BET FN Active", true);
@@ -1942,16 +986,20 @@ codeunit 5079287 "BET FN Demo Create Data"
                 TransLocation.TestField("Use As In-Transit")
             else
                 TransLocation.Reset();
-            TransLocation.Init();
-            TransLocation := Location;
-            TransLocation.Code := TransLocationString;
+            if not TransLocation.get(TransLocationString) then begin
+                TransLocation.Init();
+                TransLocation := Location;
+                TransLocation.Code := TransLocationString;
+                TransLocation.Insert();
+            end;
             TransLocation.Name := 'TRANSIT ' + CopyStr(Location.Name, 1, 22);
             TransLocation."Use As In-Transit" := true;
             TransLocation."BET FN Deliver With IN Transt" := false;
             TransLocation."BET FN Shop" := false;
             TransLocation."BET FN Ranking Base" := 0;
             TransLocation."BET FN Ranking" := 0;
-            TransLocation.Insert();
+            TransLocation.Modify();
+
             Route.Reset();
             Route.SetRange("Transfer-to Code", Location.Code);
             Route.DeleteAll();
@@ -4187,27 +3235,27 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     local procedure CreateBranchRankings()
     var
-        BranchRanking: Record "BET FN Branch Ranking";
-        BranchRankingLines: Record "BET FN Branch Ranking Lines";
+        BETFNBranchRanking: Record "BET FN Branch Ranking";
+        BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines";
     begin
         // 1. Branch Ranking    
-        BETFNDemoLibraryInventory.CreateBranchRanking(BranchRanking, '122', 'Röcke', 'HS'); // cant find Purchaser AH  
-        clear(BranchRanking);
-        BETFNDemoLibraryInventory.CreateBranchRanking(BranchRanking, '123', 'Hosen indiv. Verteiler', 'JH');
+        BETFNDemoLibraryInventory.CreateBranchRanking(BETFNBranchRanking, '122', 'Röcke', 'HS'); // cant find Purchaser AH  
+        clear(BETFNBranchRanking);
+        BETFNDemoLibraryInventory.CreateBranchRanking(BETFNBranchRanking, '123', 'Hosen indiv. Verteiler', 'JH');
 
         // 2. Branch Ranking Lines
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '122', '101', 3.00, 20181012D, 3);
-        clear(BranchRankingLines);
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '122', '102', 4.00, 20181012D, 1);
-        clear(BranchRankingLines);
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '122', '103', 3.00, 20181012D, 2);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '122', '101', 3.00, 20181012D, 3);
+        clear(BETFNBranchRankingLines);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '122', '102', 4.00, 20181012D, 1);
+        clear(BETFNBranchRankingLines);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '122', '103', 3.00, 20181012D, 2);
 
-        clear(BranchRankingLines);
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '123', '101', 3.00, 20151215D, 3);
-        clear(BranchRankingLines);
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '123', '102', 4.00, 20151215D, 1);
-        clear(BranchRankingLines);
-        BETFNDemoLibraryInventory.CreateBranchRankingLines(BranchRankingLines, '123', '103', 3.00, 20151215D, 2);
+        clear(BETFNBranchRankingLines);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '123', '101', 3.00, 20151215D, 3);
+        clear(BETFNBranchRankingLines);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '123', '102', 4.00, 20151215D, 1);
+        clear(BETFNBranchRankingLines);
+        BETFNDemoLibraryInventory.CreateBranchRankingLines(BETFNBranchRankingLines, '123', '103', 3.00, 20151215D, 2);
     end;
 
     /// <summary>
@@ -4237,23 +3285,23 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     local procedure CreateSanctionTasks()
     var
-        SanctionTask: Record "BET FN Sanction Task";
+        BETFNSanctionTask: Record "BET FN Sanction Task";
     begin
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '01', 'Kartons waren nicht durchnummeriert', 'Cartons were not numbered consecutively', 1, 50);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '02', 'Empfänger war nicht auf Ktn aufgedruckt', 'Receiver was not printed on the carton', 1, 50);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '03', 'Absender war nicht auf Ktn aufgedruckt', 'Consignor was not printed on the carton', 1, 50);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '30', 'Verwaltungsaufwand (Belastungsbetrag unter € 200,00)', 'administration effort (debit note amount less € 200,00)', 1, 40);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '31', 'Verwaltungsaufwand (Belastungsbetrag über € 200)', 'administration effort (debit note amoung more than € 200,00)', 1, 75);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '32', 'Aufwand pro Filiale / Artikel ( € 2,50 x Anzahl Filialen )', 'Expenses per Branch / Article ( € 2,50 x Number of Branches )', 0, 2.50);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '33', 'Mehrarbeit beim Entladen durch Fremdware auf dem LKW', 'morework at discharge because of goods for other consignees', 1, 32);
-        Clear(SanctionTask);
-        BETFNDemoLibraryInventory.CreateSanctionTasks(SanctionTask, '36', 'Sonstiges', 'Other', 0, 32);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '01', 'Kartons waren nicht durchnummeriert', 'Cartons were not numbered consecutively', 1, 50);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '02', 'Empfänger war nicht auf Ktn aufgedruckt', 'Receiver was not printed on the carton', 1, 50);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '03', 'Absender war nicht auf Ktn aufgedruckt', 'Consignor was not printed on the carton', 1, 50);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '30', 'Verwaltungsaufwand (Belastungsbetrag unter € 200,00)', 'administration effort (debit note amount less € 200,00)', 1, 40);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '31', 'Verwaltungsaufwand (Belastungsbetrag über € 200)', 'administration effort (debit note amoung more than € 200,00)', 1, 75);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '32', 'Aufwand pro Filiale / Artikel ( € 2,50 x Anzahl Filialen )', 'Expenses per Branch / Article ( € 2,50 x Number of Branches )', 0, 2.50);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '33', 'Mehrarbeit beim Entladen durch Fremdware auf dem LKW', 'morework at discharge because of goods for other consignees', 1, 32);
+        Clear(BETFNSanctionTask);
+        BETFNDemoLibraryInventory.CreateSanctionTasks(BETFNSanctionTask, '36', 'Sonstiges', 'Other', 0, 32);
     end;
 
     /// <summary>
@@ -4261,33 +3309,33 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     local procedure CreateSanctionTemplates()
     var
-        SanctionTemplateHeader: Record "BET FN Sanction Template Hdr";
-        SanctionTemplateLine: Record "BET FN Sanction Template Line";
+        BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr";
+        BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line";
     begin
         // 1. Header
-        BETFNDemoLibraryInventory.CreateSanctionTemplateHeaders(SanctionTemplateHeader, 'MLV0002', 'Kleine Prüfungen');
-        Clear(SanctionTemplateHeader);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateHeaders(SanctionTemplateHeader, 'MLV0003', 'Aufwände');
+        BETFNDemoLibraryInventory.CreateSanctionTemplateHeaders(BETFNSanctionTemplateHdr, 'MLV0002', 'Kleine Prüfungen');
+        Clear(BETFNSanctionTemplateHdr);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateHeaders(BETFNSanctionTemplateHdr, 'MLV0003', 'Aufwände');
 
         // 2. Lines
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Headline, '', 'MLV0002', 5000, 'Kartons');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '01', 'MLV0002', 10000, '');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '02', 'MLV0002', 20000, '');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '03', 'MLV0002', 30000, '');
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Headline, '', 'MLV0002', 5000, 'Kartons');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '01', 'MLV0002', 10000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '02', 'MLV0002', 20000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '03', 'MLV0002', 30000, '');
 
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Headline, '', 'MLV0003', 10000, 'Zusatzaufwände');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '30', 'MLV0003', 20000, '');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '31', 'MLV0003', 30000, '');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '33', 'MLV0003', 40000, '');
-        Clear(SanctionTemplateLine);
-        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(SanctionTemplateLine, SanctionTemplateLine.Type::Task, '36', 'MLV0003', 50000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Headline, '', 'MLV0003', 10000, 'Zusatzaufwände');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '30', 'MLV0003', 20000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '31', 'MLV0003', 30000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '33', 'MLV0003', 40000, '');
+        Clear(BETFNSanctionTemplateLine);
+        BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '36', 'MLV0003', 50000, '');
     end;
 
     /// <summary>
@@ -4295,49 +3343,49 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     local procedure CreateCommissions()
     var
-        Commission: Record "BET FN Commission";
-        CommissionLine: Record "BET FN Commission Line";
+        BETFNCommission: Record "BET FN Commission";
+        BETFNCommissionLine: Record "BET FN Commission Line";
     begin
         // 1. Commissions:
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'E1', 'Betrag', Commission.Type::"Net Turnover");
-        Clear(Commission);
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'F1', 'Formel', Commission.Type::"Net Turnover");
-        Clear(Commission);
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'N1', 'Nettoumsatz 1%', Commission.Type::"Net Turnover");
-        Clear(Commission);
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'N3', 'Nettoumsatz 3%', Commission.Type::"Net Turnover");
-        Clear(Commission);
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'N4', 'Nettoumsatz 4%', Commission.Type::"Net Turnover");
-        Clear(Commission);
-        BETFNDemoLibraryInventory.CreateCommission(Commission, 'N5', 'Brutto', Commission.Type::"Gross Turnover");
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'E1', 'Betrag', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'F1', 'Formel', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'N1', 'Nettoumsatz 1%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'N3', 'Nettoumsatz 3%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'N4', 'Nettoumsatz 4%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        BETFNDemoLibraryInventory.CreateCommission(BETFNCommission, 'N5', 'Brutto', BETFNCommission.Type::"Gross Turnover");
 
         // 2. Commission Lines
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'E1', 15, 10, 6);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'E1', 15, 10, 6);
 
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'F1', 0, 0, 5);
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'F1', 0, 5, 3);
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'F1', 1000, 3, 7);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'F1', 0, 0, 5);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'F1', 0, 5, 3);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'F1', 1000, 3, 7);
 
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N1', 0, 0, 1);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N1', 0, 0, 1);
 
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N3', 0, 0, 3);
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N3', 1000, 0, 3.5);
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N3', 2000, 0, 4);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N3', 0, 0, 3);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N3', 1000, 0, 3.5);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N3', 2000, 0, 4);
 
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N4', 0, 0, 4);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N4', 0, 0, 4);
 
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N5', 0, 0, 2);
-        Clear(CommissionLine);
-        BETFNDemoLibraryInventory.CreateCommissionLine(CommissionLine, 'N5', 2000, 0, 3);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N5', 0, 0, 2);
+        Clear(BETFNCommissionLine);
+        BETFNDemoLibraryInventory.CreateCommissionLine(BETFNCommissionLine, 'N5', 2000, 0, 3);
     end;
 
     /// <summary>
@@ -4426,7 +3474,8 @@ codeunit 5079287 "BET FN Demo Create Data"
                                                                         20220401D, // NOS Starting Date
                                                                         20230331D, // NOS Ending Date
                                                                         0.00, // NOS Order Limit
-                                                                        0.00); //NOS Pick Quantity
+                                                                        0.00, //NOS Pick Quantity
+                                                                        3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 1, 'STEH');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 2, 'LA');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 3, 'MODERN');
@@ -4467,7 +3516,8 @@ codeunit 5079287 "BET FN Demo Create Data"
                                                                         20220401D, // NOS Starting Date
                                                                         20230331D, // NOS Ending Date
                                                                         4.00, // NOS Order Limit
-                                                                        8.00); //NOS Pick Quantity
+                                                                        8.00, //NOS Pick Quantity
+                                                                        3); //Ident Type
 
         // test --> replace PictureText through the correct picture
         clear(PictureText);
@@ -4507,7 +3557,8 @@ codeunit 5079287 "BET FN Demo Create Data"
                                                                         20220401D, // NOS Starting Date
                                                                         20230331D, // NOS Ending Date
                                                                         0.00, // NOS Order Limit
-                                                                        0.00); //NOS Pick Quantity
+                                                                        0.00, //NOS Pick Quantity
+                                                                        3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 3, 'SLIM');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 4, '11');
         clear(PictureText);
@@ -4548,7 +3599,8 @@ codeunit 5079287 "BET FN Demo Create Data"
                                                                         20220401D, // NOS Starting Date
                                                                         20230331D, // NOS Ending Date
                                                                         0.00, // NOS Order Limit
-                                                                        0.00); //NOS Pick Quantity
+                                                                        0.00, //NOS Pick Quantity
+                                                                        3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 6, '03');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 7, '03');
         clear(PictureText);
