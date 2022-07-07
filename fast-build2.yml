@@ -18,8 +18,6 @@ resources:
 
 pool:
   name: BC.BE-Fashion
-  demands:
-    Agent.ComputerName -equals $(ComputerName)
 
 variables:
   isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
