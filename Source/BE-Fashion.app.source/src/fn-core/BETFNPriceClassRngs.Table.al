@@ -34,12 +34,10 @@ table 5079240 "BET FN Price Class Rngs"
             AutoFormatType = 2;
             Caption = 'To Price';
         }
-        field(5; "Price Class Sign"; Option)
+        field(5; "Price Class Sign"; Enum "BET FN Price Class Rngs Sign")
         {
             DataClassification = CustomerContent;
             Caption = 'Price Class Sign';
-            OptionCaption = 'low,middle,high,exclusive';
-            OptionMembers = low,middle,high,exclusive;
         }
     }
 
