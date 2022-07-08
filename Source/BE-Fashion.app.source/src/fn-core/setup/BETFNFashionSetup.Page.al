@@ -869,6 +869,7 @@ page 5079200 "BET FN Fashion Setup"
             }
             group("Delete Old Data")
             {
+                Caption = 'Delete Old Data';
                 field("Delete Printjobs"; Rec."Delete Printjobs")
                 {
                     ApplicationArea = All;
