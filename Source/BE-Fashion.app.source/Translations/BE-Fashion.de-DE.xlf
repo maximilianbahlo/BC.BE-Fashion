@@ -132777,6 +132777,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Cumulative Availability - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 3048500626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Old Data</source>
+          <target state="translated">Lösche alte Daten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Delete Old Data - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2583656447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a document with a posting date before the defined date can be deleted.</source>
           <target state="translated">Gibt an, ob ein Beleg mit einem Buchungsdatum vor dem definierten Datum gelöscht werden kann.</target>
