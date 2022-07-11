@@ -10,6 +10,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
         ClearJobQuery();
         ClearPrintjobs();
         ClearPickingProposals();
+        ClearSessionEvents();
     end;
 
     procedure ClearPrintjobs()
@@ -84,6 +85,31 @@ codeunit 5407528 "BET FN Delete Old Datas"
         PickingProposalHeader_LT.SetRange("Creation Date", 0D, DeleteDate_L);
         if not PickingProposalHeader_LT.IsEmpty() then
             PickingProposalHeader_LT.DeleteAll(true);
+    end;
+
+    procedure ClearSessionEvents()
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        SessionEvent_LT: Record "Session Event";
+        DeleteDate_L: Date;
+        TIme_L: Time;
+        DeleteDateTime_L: DateTime;
+    begin
+        FashionSetup_LT.Get();
+        if Format(FashionSetup_LT."Delete Session Events") = '' then
+            exit;
+
+        DeleteDate_L := CalcDate(FashionSetup_LT."Delete Session Events", Today());
+        if DeleteDate_L >= Today() then
+            exit;
+
+        Clear(TIme_L);
+        DeleteDateTime_L := CreateDateTime(DeleteDate_L, TIme_L);
+
+        SessionEvent_LT.Reset();
+        SessionEvent_LT.SetRange("Event Datetime", 0DT, DeleteDateTime_L);
+        if not SessionEvent_LT.IsEmpty() then
+            SessionEvent_LT.DeleteAll(true);
     end;
 }
 
