@@ -819,6 +819,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
         CloseScanRequests_Qst: Label 'There is no Transfer Order / Posted Transfer Order. Close the Scan request. Continue?';
         ScanRequestCompleted_Lbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
+        IsHandled: Boolean;
     begin
         if AskQuestion_P then
             if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo_P), true) then
@@ -851,6 +852,10 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
                     RestackingScanRequest_LT.Validate("Scan finished", true);
                     RestackingScanRequest_LT.Modify();
+                    IsHandled := false;
+                    OnAfterFinishPullBackOrRestackingDocument(RestackingScanRequest_LT, IsHandled);
+                    if IsHandled then
+                        exit;
                 end;
             // SourceDocumentType_P::"Price Labeling":
             //     begin
@@ -890,6 +895,12 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackSKUperLocation_LT.SetRange(Colour, ItemVariant_LT."BET FN Colour");
         if PullBackSKUperLocation_LT.IsEmpty then
             Error(ItemNotRequestedForPullBack_Err, ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour");
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFinishPullBackOrRestackingDocument(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean);
+    begin
     end;
 }
 

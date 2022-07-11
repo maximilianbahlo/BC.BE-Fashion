@@ -150,26 +150,18 @@ page 5594125 "BET FN Store Act. Requests"
                             trigger OnAction()
                             var
                                 RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
-                                RegdInvtRstkgLns_LT: Record "BET FN Regd Invt Rstkg Lns";
                                 RestackingScanRequest_LR: Report "BET FN Restacking Scan Req.";
-                                PrtRegdInvtRstktLn_LR: Report "BET FN Prt Regd Invt Rstkt Ln";
                                 IsHandled: Boolean;
                             begin
                                 IsHandled := false;
                                 OnBeforePrintOpenRestackingDocuments(Rec, IsHandled);
-                                if not IsHandled then begin
-                                    RestackingScanRequest_LT.Reset();
-                                    RestackingScanRequest_LT.SetFilter("From Location Code", Rec.GetFilter("Location Filter"));
-                                    RestackingScanRequest_LT.SetRange("Requestlist Printed", false);
-                                    RestackingScanRequest_LR.SetTableView(RestackingScanRequest_LT);
-                                    RestackingScanRequest_LR.RunModal();
-                                end else begin
-                                    RegdInvtRstkgLns_LT.Reset();
-                                    RegdInvtRstkgLns_LT.SetFilter("From Location", Rec.GetFilter("Location Filter"));
-                                    RegdInvtRstkgLns_LT.SetRange("Printed", false);
-                                    PrtRegdInvtRstktLn_LR.SetTableView(RegdInvtRstkgLns_LT);
-                                    PrtRegdInvtRstktLn_LR.RunModal();
-                                end;
+                                if IsHandled then
+                                    exit;
+                                RestackingScanRequest_LT.Reset();
+                                RestackingScanRequest_LT.SetFilter("From Location Code", Rec.GetFilter("Location Filter"));
+                                RestackingScanRequest_LT.SetRange("Requestlist Printed", false);
+                                RestackingScanRequest_LR.SetTableView(RestackingScanRequest_LT);
+                                RestackingScanRequest_LR.RunModal();
                             end;
                         }
                         action(ScanRestackingTransferDocument)
