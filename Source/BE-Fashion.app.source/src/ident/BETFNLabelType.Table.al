@@ -25,10 +25,12 @@ table 5079245 "BET FN Label Type"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
-        field(3; Process; Enum "BET FN Label Type Process")
+        field(3; Process; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Process';
+            OptionCaption = 'Self printing,Text output';
+            OptionMembers = "Self printing","Text output";
         }
         field(4; "Weighting Base"; Decimal)
         {
