@@ -563,8 +563,12 @@ page 5232691 "BET FN Advanced Inventory Info"
     }
 
     trigger OnAfterGetCurrRecord()
+    var
+        TempBETFNAdvancedInventoryInfo_LTT: Record "BET FN Advanced Inventory Info" temporary;
     begin
-        ShowSize();
+        TempBETFNAdvancedInventoryInfo_LTT.Copy(Rec, true);
+        if TempBETFNAdvancedInventoryInfo_LTT.Get(Rec."Entry No.") then
+            ShowSize(TempBETFNAdvancedInventoryInfo_LTT);
     end;
 
     trigger OnAfterGetRecord()
@@ -618,73 +622,22 @@ page 5232691 "BET FN Advanced Inventory Info"
         CurrDateTime_G := CurrentDateTime();
     end;
 
-    procedure ShowSize()
+    procedure ShowSize(BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info")
+    var
+        ItemVariant: Record "Item Variant";
+        RecRef_L: RecordRef;
+        I_L: Integer;
+        ItemVariantCode: Code[10];
+        FieldRef_L: FieldRef;
     begin
         Clear(SizeCaption_G);
-        SizeCaption_G[1] := GetSizeCaption(Rec."Item No.", Rec."Variant 1");
-        SizeCaption_G[2] := GetSizeCaption(Rec."Item No.", Rec."Variant 2");
-        SizeCaption_G[3] := GetSizeCaption(Rec."Item No.", Rec."Variant 3");
-        SizeCaption_G[4] := GetSizeCaption(Rec."Item No.", Rec."Variant 4");
-        SizeCaption_G[5] := GetSizeCaption(Rec."Item No.", Rec."Variant 5");
-        SizeCaption_G[6] := GetSizeCaption(Rec."Item No.", Rec."Variant 6");
-        SizeCaption_G[7] := GetSizeCaption(Rec."Item No.", Rec."Variant 7");
-        SizeCaption_G[8] := GetSizeCaption(Rec."Item No.", Rec."Variant 8");
-        SizeCaption_G[9] := GetSizeCaption(Rec."Item No.", Rec."Variant 9");
-        SizeCaption_G[10] := GetSizeCaption(Rec."Item No.", Rec."Variant 10");
-        SizeCaption_G[11] := GetSizeCaption(Rec."Item No.", Rec."Variant 11");
-        SizeCaption_G[12] := GetSizeCaption(Rec."Item No.", Rec."Variant 12");
-        SizeCaption_G[13] := GetSizeCaption(Rec."Item No.", Rec."Variant 13");
-        SizeCaption_G[14] := GetSizeCaption(Rec."Item No.", Rec."Variant 14");
-        SizeCaption_G[15] := GetSizeCaption(Rec."Item No.", Rec."Variant 15");
-        SizeCaption_G[16] := GetSizeCaption(Rec."Item No.", Rec."Variant 16");
-        SizeCaption_G[17] := GetSizeCaption(Rec."Item No.", Rec."Variant 17");
-        SizeCaption_G[18] := GetSizeCaption(Rec."Item No.", Rec."Variant 18");
-        SizeCaption_G[19] := GetSizeCaption(Rec."Item No.", Rec."Variant 19");
-        SizeCaption_G[20] := GetSizeCaption(Rec."Item No.", Rec."Variant 20");
-
-        //FN ROP 13.06.18...
-        SizeCaption_G[21] := GetSizeCaption(Rec."Item No.", Rec."Variant 21");
-        SizeCaption_G[22] := GetSizeCaption(Rec."Item No.", Rec."Variant 22");
-        SizeCaption_G[23] := GetSizeCaption(Rec."Item No.", Rec."Variant 23");
-        SizeCaption_G[24] := GetSizeCaption(Rec."Item No.", Rec."Variant 24");
-        SizeCaption_G[25] := GetSizeCaption(Rec."Item No.", Rec."Variant 25");
-        SizeCaption_G[26] := GetSizeCaption(Rec."Item No.", Rec."Variant 26");
-        SizeCaption_G[27] := GetSizeCaption(Rec."Item No.", Rec."Variant 27");
-        SizeCaption_G[28] := GetSizeCaption(Rec."Item No.", Rec."Variant 28");
-        SizeCaption_G[29] := GetSizeCaption(Rec."Item No.", Rec."Variant 29");
-        SizeCaption_G[30] := GetSizeCaption(Rec."Item No.", Rec."Variant 30");
-        SizeCaption_G[31] := GetSizeCaption(Rec."Item No.", Rec."Variant 31");
-        SizeCaption_G[32] := GetSizeCaption(Rec."Item No.", Rec."Variant 32");
-        SizeCaption_G[33] := GetSizeCaption(Rec."Item No.", Rec."Variant 33");
-        SizeCaption_G[34] := GetSizeCaption(Rec."Item No.", Rec."Variant 34");
-        SizeCaption_G[35] := GetSizeCaption(Rec."Item No.", Rec."Variant 35");
-        SizeCaption_G[36] := GetSizeCaption(Rec."Item No.", Rec."Variant 36");
-        SizeCaption_G[37] := GetSizeCaption(Rec."Item No.", Rec."Variant 37");
-        SizeCaption_G[38] := GetSizeCaption(Rec."Item No.", Rec."Variant 38");
-        SizeCaption_G[39] := GetSizeCaption(Rec."Item No.", Rec."Variant 39");
-        SizeCaption_G[40] := GetSizeCaption(Rec."Item No.", Rec."Variant 40");
-
-        // ...FN ROP 13.06.18
-    end;
-
-    procedure GetSizeCaption(ItemNo_P: Code[20]; VariantCode_P: Code[10]): Code[10]
-    var
-        ItemVariant_LT: Record "Item Variant";
-    begin
-        if ItemVariant_LT.Get(ItemNo_P, VariantCode_P) then
-            exit(ItemVariant_LT."BET FN Size")
-        else
-            exit('');
-
-
-        // if ItemSizeRatio_LT.Get(ItemNo_P,VariantCode_P) then begin
-        //  if SizeRunsTotal_LT.Get(ItemSizeRatio_LT."Size Run") then
-        //    exit(ItemSizeRatio_LT.Size + SizeRunsTotal_LT.Cup)
-        //  else
-        //    exit(ItemSizeRatio_LT.Size);
-        // end else
-        //  exit('');
-        //### ...BEDAV SCH ASH 150930
+        RecRef_L.GetTable(BETFNAdvancedInventoryInfo);
+        for I_L := 1 to 40 do begin
+            FieldRef_L := RecRef_L.Field(100 + I_L);
+            ItemVariantCode := FieldRef_L.Value;
+            if ItemVariant.get(BETFNAdvancedInventoryInfo."Item No.", ItemVariantCode) then
+                SizeCaption_G[I_L] := '11,' + ConvertStr(BETFNAdvancedInventoryInfo."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(ItemVariant."BET FN Size");
+        end;
     end;
 
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
