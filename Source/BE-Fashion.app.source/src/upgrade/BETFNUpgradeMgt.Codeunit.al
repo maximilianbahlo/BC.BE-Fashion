@@ -22,6 +22,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // Use thumbnails in external documents as default
         if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then
             UpdateUseThumbnailInExternalDocuments();
+
+        // Update price class ranges sign from option to enum
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then
+            UpdatePriceClassRangeSigns();
     end;
 
     #region MoveBrandPictures
@@ -147,6 +151,40 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     # endregion
 
+    # region price class range signs
+    procedure UpdatePriceClassRangeSigns()
+    var
+        BETFNPriceClassRngs: Record "BET FN Price Class Rngs";
+    begin
+        BETFNPriceClassRngs.Reset();
+        BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::low);
+        if not BETFNPriceClassRngs.IsEmpty then
+            BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::low);
+        
+        BETFNPriceClassRngs.Reset();
+        BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::middle);
+        if not BETFNPriceClassRngs.IsEmpty then
+            BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::middle);
+
+        BETFNPriceClassRngs.Reset();
+        BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::high);
+        if not BETFNPriceClassRngs.IsEmpty then
+            BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::high);
+
+        BETFNPriceClassRngs.Reset();
+        BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::exclusive);
+        if not BETFNPriceClassRngs.IsEmpty then
+            BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::exclusive);
+    end;
+
+    local procedure GetUpdatePriceClassRangeSignsTag(): Text
+    begin
+        // #18473
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-18474-UpdatePriceClassRangeSigns-20220712');
+    end;
+    # endregion price class range signs
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -155,6 +193,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
         PerCompanyUpgradeTags.Add(GetVariantSequenceSizeTag());
         PerCompanyUpgradeTags.Add(GetDefaulThumbnailsTag());
+        PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
     end;
 
 

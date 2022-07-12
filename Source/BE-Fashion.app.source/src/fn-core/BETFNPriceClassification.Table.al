@@ -37,6 +37,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Low';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+            ObsoleteTag = '20.2';
         }
         field(22; "No. of Normal"; Integer)
         {
@@ -46,6 +49,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Normal';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+            ObsoleteTag = '20.2';
         }
         field(23; "No. of High"; Integer)
         {
@@ -55,6 +61,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of High';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+            ObsoleteTag = '20.2';
         }
         field(24; "No. of Exclusiv"; Integer)
         {
@@ -62,6 +71,45 @@ table 5079241 "BET FN Price Classification"
             CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
                                                             "Price Class Sign" = CONST(exclusive)));
             Caption = 'No. of Exclusiv';
+            Editable = false;
+            FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+            ObsoleteTag = '20.2';
+        }
+        field(25; "No. of Low Signs"; Integer)
+        {
+
+            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
+                                                            "Price Class Range Sign" = CONST(low)));
+            Caption = 'No. of Low';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(26; "No. of Normal Signs"; Integer)
+        {
+
+            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
+                                                            "Price Class Range Sign" = CONST(middle)));
+            Caption = 'No. of Normal';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(27; "No. of High Signs"; Integer)
+        {
+
+            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
+                                                            "Price Class Range Sign" = CONST(high)));
+            Caption = 'No. of High';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(28; "No. of Exclusive Signs"; Integer)
+        {
+
+            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
+                                                            "Price Class Range Sign" = CONST(exclusive)));
+            Caption = 'No. of Exclusive';
             Editable = false;
             FieldClass = FlowField;
         }

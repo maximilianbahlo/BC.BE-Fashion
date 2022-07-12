@@ -37,21 +37,57 @@ page 5079240 "BET FN Price Classification"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Low price classes.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+                    ObsoleteTag = '20.2';
                 }
                 field("No. of Normal"; Rec."No. of Normal")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Normal price classes.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+                    ObsoleteTag = '20.2';
                 }
                 field("No. of High"; Rec."No. of High")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of High price classes.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+                    ObsoleteTag = '20.2';
                 }
                 field("No. of Exclusiv"; Rec."No. of Exclusiv")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of Exclusiv price classes.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+                    ObsoleteTag = '20.2';
+                }
+                field("No. of Low Signs"; Rec."No. of Low Signs")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of low price classes.';
+                }
+                field("No. of Normal Signs"; Rec."No. of Normal Signs")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of normal price classes.';
+                }
+                field("No. of High Signs"; Rec."No. of High Signs")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of high price classes.';
+                }
+                field("No. of Exclusive Signs"; Rec."No. of Exclusive Signs")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of exclusive price classes.';
                 }
             }
         }

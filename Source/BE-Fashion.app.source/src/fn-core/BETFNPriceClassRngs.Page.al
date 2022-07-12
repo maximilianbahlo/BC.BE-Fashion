@@ -43,6 +43,15 @@ page 5079241 "BET FN Price Class Rngs"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Price Class Sign.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
+                    ObsoleteTag = '20.2';
+                }
+                field("Price Class Range Sign"; Rec."Price Class Range Sign")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Class Sign.';
                 }
             }
         }

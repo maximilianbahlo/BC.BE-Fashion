@@ -487,7 +487,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNPriceClassRngs.Validate("Area", PriceClassArea);
             BETFNPriceClassRngs.Validate("From Price", FromPrice);
             BETFNPriceClassRngs.Validate("To Price", ToPrice);
-            BETFNPriceClassRngs.Validate("Price Class Sign", PriceClassSign);
+            BETFNPriceClassRngs.Validate("Price Class Range Sign", PriceClassSign);
             BETFNPriceClassRngs.Insert(true);
         end;
     end;
