@@ -532,7 +532,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNSalesBonus.Validate(Code, SalesBonusCode);
             BETFNSalesBonus.Validate(Description, SalesBonusDesc);
             BETFNSalesBonus.Validate(Amount, SalesBonusAmount);
-            BETFNSalesBonus.Validate(Type, SalesBonusType);
+            BETFNSalesBonus.Validate("Sales Bonus Type", SalesBonusType);
             BETFNSalesBonus.Insert(true);
         end;
     end;

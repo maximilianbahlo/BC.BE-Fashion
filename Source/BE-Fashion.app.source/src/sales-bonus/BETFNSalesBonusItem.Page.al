@@ -93,6 +93,17 @@ page 5079348 "BET FN Sales Bonus Item"
                     Tooltip = 'Specifies the Bonus Type.';
                     DrillDown = false;
                     Lookup = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'v20 #18473 field wil be replaced by new field Sales Bonus Type';
+                    ObsoleteTag = '20.2';
+                }
+                field("Sales Bonus Type"; Rec."Sales Bonus Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bonus Type.';
+                    DrillDown = false;
+                    Lookup = false;
                 }
                 field("Bonus Amount"; Rec."Bonus Amount")
                 {

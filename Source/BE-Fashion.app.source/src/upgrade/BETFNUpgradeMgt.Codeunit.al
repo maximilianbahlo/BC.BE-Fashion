@@ -23,6 +23,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then
             UpdateUseThumbnailInExternalDocuments();
 
+        // Update sales bonus type from option to enum
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then
+            UpdateSalesBonusTypes();
+
         // Update price class ranges sign from option to enum
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then
             UpdatePriceClassRangeSigns();
@@ -151,6 +155,30 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     # endregion
 
+    # region sales bonus types
+    procedure UpdateSalesBonusTypes()
+    var
+        BETFNSalesBonus: Record "BET FN Sales Bonus";
+    begin
+        BETFNSalesBonus.Reset();
+        BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
+        if not BETFNSalesBonus.IsEmpty then
+            BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
+        
+        BETFNSalesBonus.Reset();
+        BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
+        if not BETFNSalesBonus.IsEmpty then
+            BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
+    end;
+
+    local procedure GetUpdateSalesBonusTypesTag(): Text
+    begin
+        // #18473
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-18473-UpdateSalesBonusTypes-20220712');
+    end;
+    # endregion sales bonus types
+
     # region price class range signs
     procedure UpdatePriceClassRangeSigns()
     var
@@ -193,6 +221,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
         PerCompanyUpgradeTags.Add(GetVariantSequenceSizeTag());
         PerCompanyUpgradeTags.Add(GetDefaulThumbnailsTag());
+        PerCompanyUpgradeTags.Add(GetUpdateSalesBonusTypesTag());
         PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
     end;
 

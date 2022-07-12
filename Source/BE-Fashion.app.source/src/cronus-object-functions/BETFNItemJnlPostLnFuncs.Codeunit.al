@@ -344,7 +344,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             SalesBonusEntry_LT.Quantity := ItemJournalLine_PT.Quantity;
             if SalesBonus_LT.Get(SalesBonusEntry_LT."Bonus Code") then begin
                 SalesBonusEntry_LT.Description := SalesBonus_LT.Description;
-                if SalesBonus_LT.Type = SalesBonus_LT.Type::Amount then
+                if SalesBonus_LT."Sales Bonus Type" = SalesBonus_LT."Sales Bonus Type"::Amount then
                     // Abs.Amount
                     SalesBonusEntry_LT.Amount := ItemJournalLine_PT.Quantity * SalesBonus_LT.Amount
                 else
