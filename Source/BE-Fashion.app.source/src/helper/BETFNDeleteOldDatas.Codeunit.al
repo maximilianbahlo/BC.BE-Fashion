@@ -10,7 +10,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
         ClearJobQuery();
         ClearPrintjobs();
         ClearPickingProposals();
-        ClearSessionEvents();
     end;
 
     procedure ClearPrintjobs()
@@ -87,6 +86,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
             PickingProposalHeader_LT.DeleteAll(true);
     end;
 
+    [Obsolete('Pending removal - the records in table Session Event can be deleted by setting the parameter SessionEventTableRetainInterval on the Business Central Server Instance', '20.2')]
     procedure ClearSessionEvents()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
