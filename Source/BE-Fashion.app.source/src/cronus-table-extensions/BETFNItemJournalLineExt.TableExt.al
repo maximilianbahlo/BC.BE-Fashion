@@ -349,8 +349,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             begin
                 if "Entry Type" = "Entry Type"::Sale then begin
                     Item_LT.Get("Item No.");
-                    if "BET FN Real Gs Sales Pr LCY" <> 0 then
-                        Item_LT.TestField("Price Includes VAT", true);
                     Item_LT.TestField(Blocked, false);
 
                     // if Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
