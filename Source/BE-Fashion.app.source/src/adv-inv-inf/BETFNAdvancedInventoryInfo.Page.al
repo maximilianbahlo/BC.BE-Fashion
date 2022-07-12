@@ -563,8 +563,12 @@ page 5232691 "BET FN Advanced Inventory Info"
     }
 
     trigger OnAfterGetCurrRecord()
+    var
+        TempBETFNAdvancedInventoryInfo_LTT: Record "BET FN Advanced Inventory Info" temporary;
     begin
-        ShowSize();
+        TempBETFNAdvancedInventoryInfo_LTT.Copy(Rec, true);
+        if TempBETFNAdvancedInventoryInfo_LTT.Get(Rec."Entry No.") then
+            ShowSizeCaption(TempBETFNAdvancedInventoryInfo_LTT);
     end;
 
     trigger OnAfterGetRecord()
@@ -618,6 +622,7 @@ page 5232691 "BET FN Advanced Inventory Info"
         CurrDateTime_G := CurrentDateTime();
     end;
 
+    [Obsolete('Pending removal - replaced by procedure ShowSizeCaption', '20.2')]
     procedure ShowSize()
     begin
         Clear(SizeCaption_G);
@@ -667,6 +672,7 @@ page 5232691 "BET FN Advanced Inventory Info"
         // ...FN ROP 13.06.18
     end;
 
+    [Obsolete('Pending removal - replaced by procedure ShowSizeCaption', '20.2')]
     procedure GetSizeCaption(ItemNo_P: Code[20]; VariantCode_P: Code[10]): Code[10]
     var
         ItemVariant_LT: Record "Item Variant";
@@ -685,6 +691,24 @@ page 5232691 "BET FN Advanced Inventory Info"
         // end else
         //  exit('');
         //### ...BEDAV SCH ASH 150930
+    end;
+
+    procedure ShowSizeCaption(BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info")
+    var
+        ItemVariant: Record "Item Variant";
+        RecRef_L: RecordRef;
+        I_L: Integer;
+        ItemVariantCode: Code[10];
+        FieldRef_L: FieldRef;
+    begin
+        Clear(SizeCaption_G);
+        RecRef_L.GetTable(BETFNAdvancedInventoryInfo);
+        for I_L := 1 to 40 do begin
+            FieldRef_L := RecRef_L.Field(100 + I_L);
+            ItemVariantCode := FieldRef_L.Value;
+            if ItemVariant.get(BETFNAdvancedInventoryInfo."Item No.", ItemVariantCode) then
+                SizeCaption_G[I_L] := '11,' + ConvertStr(BETFNAdvancedInventoryInfo."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(ItemVariant."BET FN Size");
+        end;
     end;
 
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
