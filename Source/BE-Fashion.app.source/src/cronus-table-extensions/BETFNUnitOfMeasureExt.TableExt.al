@@ -16,7 +16,13 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
             var
                 UnitOfMeasure_LT: Record "Unit of Measure";
                 IsAlreadyInUseErr: Label '%1 %2 is already in use for %3 %4.', Comment = '%1, %2, %3, %4';
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidate_EDIUnitOfMeasure_FN(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "BET FN EDI Unit Of Meas Code" <> '' then begin
                     UnitOfMeasure_LT.Reset();
                     UnitOfMeasure_LT.SetFilter(Code, '<>%1', Code);
@@ -35,4 +41,9 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
             MaintainSIFTIndex = false;
         }
     }
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidate_EDIUnitOfMeasure_FN(var Rec: Record "Unit of Measure"; var xRec: Record "Unit of Measure"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
 }
