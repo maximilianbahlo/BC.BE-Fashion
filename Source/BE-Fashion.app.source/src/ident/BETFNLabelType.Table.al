@@ -31,11 +31,19 @@ table 5079245 "BET FN Label Type"
             Caption = 'Process';
             OptionCaption = 'Self printing,Text output';
             OptionMembers = "Self printing","Text output";
+            ObsoleteState = Pending;
+            ObsoleteReason = 'v20 #18475 field wil be replaced by new field Label Type Process';
+            ObsoleteTag = '20.2';
         }
         field(4; "Weighting Base"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Weighting Base';
+        }
+        field(5; "Label Type Process"; Enum "BET FN Label Type Process")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Process';
         }
     }
 

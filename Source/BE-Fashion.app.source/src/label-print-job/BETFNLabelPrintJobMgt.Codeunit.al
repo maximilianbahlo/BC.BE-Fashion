@@ -804,8 +804,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         end;
 
         LabelType_LT.Get(LabelPrintJobHeader_PT."Label Type");
-        case LabelType_LT.Process of
-            LabelType_LT.Process::"Self printing":
+        case LabelType_LT."Label Type Process" of
+            LabelType_LT."Label Type Process"::"Self printing":
                 begin
                     // Ausdruck über Report
                     IsHandled_L := false;
@@ -813,7 +813,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     if not IsHandled_L then
                         Report.Print(Report::"BET FN Item Label", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
                 end;
-            LabelType_LT.Process::"Text output":
+            LabelType_LT."Label Type Process"::"Text output":
                 begin
                     // Datei erstellen für Schnittstelle zu Etikettendrucker
                     IsHandled_L := false;
@@ -857,8 +857,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         end;
 
         LabelType_LT.Get(LabelPrintJobHeader_PT."Label Type");
-        case LabelType_LT.Process of
-            LabelType_LT.Process::"Self printing":
+        case LabelType_LT."Label Type Process" of
+            LabelType_LT."Label Type Process"::"Self printing":
                 begin
                     Clear(ItemLabel_LR);
                     LabelPrintJobLine_LT.Reset();
@@ -866,7 +866,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     ItemLabel_LR.SetTableView(LabelPrintJobLine_LT);
                     ItemLabel_LR.RunModal();
                 end;
-            LabelType_LT.Process::"Text output":
+            LabelType_LT."Label Type Process"::"Text output":
                 Message(PreviewNotPossibleMsg);
             else
                 Error(ProcessUnkownErr)

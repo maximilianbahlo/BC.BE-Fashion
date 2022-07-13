@@ -30,6 +30,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // Update price class ranges sign from option to enum
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then
             UpdatePriceClassRangeSigns();
+
+        // Update label type process from option to enum
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLabelTypeProcessTag()) then
+            UpdateLabelTypeProcess();
     end;
 
     #region MoveBrandPictures
@@ -207,11 +211,35 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     local procedure GetUpdatePriceClassRangeSignsTag(): Text
     begin
-        // #18473
+        // #18474
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-18474-UpdatePriceClassRangeSigns-20220712');
     end;
     # endregion price class range signs
+    
+    # region label type process
+    procedure UpdateLabelTypeProcess()
+    var
+        BETFNLabelType: Record "BET FN Label Type";
+    begin
+        BETFNLabelType.Reset();
+        BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Self printing");
+        if not BETFNLabelType.IsEmpty then
+            BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Self printing");
+        
+        BETFNLabelType.Reset();
+        BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Text output");
+        if not BETFNLabelType.IsEmpty then
+            BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Text output");
+    end;
+
+    local procedure GetUpdateLabelTypeProcessTag(): Text
+    begin
+        // #18475
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-18475-UpdateLabelTypeProcess-20220713');
+    end;
+    # endregion label type process
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
@@ -223,6 +251,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetDefaulThumbnailsTag());
         PerCompanyUpgradeTags.Add(GetUpdateSalesBonusTypesTag());
         PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
+        PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
     end;
 
 
