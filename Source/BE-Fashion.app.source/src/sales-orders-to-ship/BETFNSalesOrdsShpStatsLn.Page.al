@@ -385,6 +385,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         SalesHeader_LT.SetFilter("BET FN Order Type Variable", SOToShipStat_PT.GetFilter("Order Type (variable) Filter"));
         SalesHeader_LT.SetFilter("BET FN Agent No", SOToShipStat_PT.GetFilter("Agent No. Filter"));
         SalesHeader_LT.SetRange(Status, SalesHeader_LT.Status::Released);
+        OnAfterSetSalesHeaderFilters(SOToShipStat_PT, SalesHeader_LT, SalesLine_LT);
         if SalesHeader_LT.Find('-') then begin
             f.Open('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
             ges := SalesHeader_LT.Count();
@@ -438,6 +439,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
 
                 TempSOToShipStat_GTT."Agent No." := SalesHeader_LT."BET FN Agent No";
                 TempSOToShipStat_GTT.Status := SalesHeader_LT.Status;
+                OnBeforeInsertTempSOToShipStat(SalesHeader_LT, SalesLine_LT, TempSOToShipStat_GTT);
                 TempSOToShipStat_GTT.Insert();
 
             until SalesHeader_LT.Next() = 0;
@@ -466,5 +468,20 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
         QtyInv_G := TempSOToShipStat_GTT."Order Quantity invoiced";
         OutstQty_G := TempSOToShipStat_GTT."Order Quantity Outstanding";
     end;
+
+    #region IntegrationEvents
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetSalesHeaderFilters(var SOToShipStat_PT: Record "BET FN Sales Ords Shp Stats"; var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line")
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats")
+    begin
+
+    end;
+
+    #endregion
 }
 
