@@ -105,12 +105,17 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
             trigger OnValidate()
             var
-                TransLocation_LT: Record Location;
                 NoTransitLocation_LT: Record Location;
+                TransLocation_LT: Record Location;
                 Route_LT: Record "Transfer Route";
+                IsHandled: Boolean;
                 TransLocationString_L: Code[10];
                 CreateTransitLocationQst: Label 'Create Transit Location %1 ?', Comment = '%1';
             begin
+                IsHandled := false;
+                OnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
+                if IsHandled then
+                    exit;
                 if "BET FN Deliver With IN Transt" then begin
                     TestField("Use As In-Transit", false);
                     TransLocationString_L := '#' + CopyStr(Code, 1, 9);
@@ -707,4 +712,10 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         "BET FN Location Category Code" := ItemCategory.Code;
     end;
     #endregion [location-attributes]
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
+    begin
+    end;
+
 }
