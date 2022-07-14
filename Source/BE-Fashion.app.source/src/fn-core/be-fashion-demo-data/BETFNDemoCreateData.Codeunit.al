@@ -3447,35 +3447,35 @@ codeunit 5079287 "BET FN Demo Create Data"
         CountMax := 3;
         ColourFilter := '<>000';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
-        BETFNDemoLibraryInventory.CreateItemWithDifferentVariantsFNDemo(Item, ItemVariant,
-                                                                        'BE-FASHION', // Brand
-                                                                        '22/1', // Season
-                                                                        '202', // Item Category Code
-                                                                        'HANDEL', // Gen. Prod. Posting Group
-                                                                        'MWST.19', // VAT Prod. Posting Group
-                                                                        'INLAND', // VAT Bus. Posting Group
-                                                                        '1', // Inventory Posting Group
-                                                                        'Businesshemd', // Description
-                                                                        'Businesshemd', // Description 2
-                                                                        43.50, // Unit Cost
-                                                                        true, // Price incl. VAT
-                                                                        69.95, // Retail Sales Price
-                                                                        64.95, // Whole Sale Sales Price
-                                                                        'RETAIL', // Customer Price Group Retail
-                                                                        'WS', // Customer Price Group Whole Sale
-                                                                        'STÜCK', // Unit of Measure
-                                                                        '10000', // Vendor No.
-                                                                        'K00100-BLB', // Vendor Item No.
-                                                                        false, // Is Ingredient
-                                                                        'KW', // Size Run 
-                                                                        ColourCodeArray, // Colours
-                                                                        CountMax, // No. of variants
-                                                                        false, // Is NOS Item
-                                                                        20220401D, // NOS Starting Date
-                                                                        20230331D, // NOS Ending Date
-                                                                        0.00, // NOS Order Limit
-                                                                        0.00, //NOS Pick Quantity
-                                                                        3); //Ident Type
+        BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
+                                                                    'BE-FASHION', // Brand
+                                                                    '22/1', // Season
+                                                                    '202', // Item Category Code
+                                                                    'HANDEL', // Gen. Prod. Posting Group
+                                                                    'MWST.19', // VAT Prod. Posting Group
+                                                                    'INLAND', // VAT Bus. Posting Group
+                                                                    '1', // Inventory Posting Group
+                                                                    'Businesshemd', // Description
+                                                                    'Businesshemd', // Description 2
+                                                                    43.50, // Unit Cost
+                                                                    true, // Price incl. VAT
+                                                                    69.95, // Retail Sales Price
+                                                                    64.95, // Whole Sale Sales Price
+                                                                    'RETAIL', // Customer Price Group Retail
+                                                                    'WS', // Customer Price Group Whole Sale
+                                                                    'STÜCK', // Unit of Measure
+                                                                    '10000', // Vendor No.
+                                                                    'K00100-BLB', // Vendor Item No.
+                                                                    false, // Is Ingredient
+                                                                    'KW', // Size Run 
+                                                                    ColourCodeArray, // Colours
+                                                                    CountMax, // No. of variants
+                                                                    false, // Is NOS Item
+                                                                    20220401D, // NOS Starting Date
+                                                                    20230331D, // NOS Ending Date
+                                                                    0.00, // NOS Order Limit
+                                                                    0.00, //NOS Pick Quantity
+                                                                    3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 1, 'STEH');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 2, 'LA');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 3, 'MODERN');
@@ -3489,35 +3489,35 @@ codeunit 5079287 "BET FN Demo Create Data"
         CountMax := 4;
         ColourFilter := '<>000';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
-        BETFNDemoLibraryInventory.CreateItemWithDifferentVariantsFNDemo(Item, ItemVariant,
-                                                                        'BE-FASHION', // Brand
-                                                                        '22/1', // Season
-                                                                        '101', // Item Category Code
-                                                                        'HANDEL', // Gen. Prod. Posting Group
-                                                                        'MWST.19', // VAT Prod. Posting Group
-                                                                        'INLAND', // VAT Bus. Posting Group
-                                                                        '1', // Inventory Posting Group
-                                                                        'Damenrock', // Description
-                                                                        'Damenrock', // Description 2
-                                                                        24.65, // Unit Cost
-                                                                        true, // Price incl. VAT
-                                                                        54.90, // Retail Sales Price
-                                                                        49.90, // Whole Sale Sales Price
-                                                                        'RETAIL', // Customer Price Group Retail
-                                                                        'WS', // Customer Price Group Whole Sale
-                                                                        'STÜCK', // Unit of Measure
-                                                                        '40000', // Vendor No.
-                                                                        '37183137', // Vendor Item No.
-                                                                        false, // Is Ingredient
-                                                                        'DG', // Size Run
-                                                                        ColourCodeArray, // Colours
-                                                                        CountMax, // No. of variants
-                                                                        true, // Is NOS Item
-                                                                        20220401D, // NOS Starting Date
-                                                                        20230331D, // NOS Ending Date
-                                                                        4.00, // NOS Order Limit
-                                                                        8.00, //NOS Pick Quantity
-                                                                        3); //Ident Type
+        BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
+                                                                    'BE-FASHION', // Brand
+                                                                    '22/1', // Season
+                                                                    '101', // Item Category Code
+                                                                    'HANDEL', // Gen. Prod. Posting Group
+                                                                    'MWST.19', // VAT Prod. Posting Group
+                                                                    'INLAND', // VAT Bus. Posting Group
+                                                                    '1', // Inventory Posting Group
+                                                                    'Damenrock', // Description
+                                                                    'Damenrock', // Description 2
+                                                                    24.65, // Unit Cost
+                                                                    true, // Price incl. VAT
+                                                                    54.90, // Retail Sales Price
+                                                                    49.90, // Whole Sale Sales Price
+                                                                    'RETAIL', // Customer Price Group Retail
+                                                                    'WS', // Customer Price Group Whole Sale
+                                                                    'STÜCK', // Unit of Measure
+                                                                    '40000', // Vendor No.
+                                                                    '37183137', // Vendor Item No.
+                                                                    false, // Is Ingredient
+                                                                    'DG', // Size Run
+                                                                    ColourCodeArray, // Colours
+                                                                    CountMax, // No. of variants
+                                                                    true, // Is NOS Item
+                                                                    20220401D, // NOS Starting Date
+                                                                    20230331D, // NOS Ending Date
+                                                                    4.00, // NOS Order Limit
+                                                                    8.00, //NOS Pick Quantity
+                                                                    3); //Ident Type
 
         // test --> replace PictureText through the correct picture
         clear(PictureText);
@@ -3530,35 +3530,35 @@ codeunit 5079287 "BET FN Demo Create Data"
         CountMax := 2;
         ColourFilter := '100..106';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
-        BETFNDemoLibraryInventory.CreateItemWithDifferentVariantsFNDemo(Item, ItemVariant,
-                                                                        'BE-FASHION', // Brand
-                                                                        '21/0', // Season
-                                                                        '104', // Item Category Code
-                                                                        'HANDEL', // Gen. Prod. Posting Group
-                                                                        'MWST.19', // VAT Prod. Posting Group
-                                                                        'INLAND', // VAT Bus. Posting Group
-                                                                        '1', // Inventory Posting Group
-                                                                        'Slim-fit Jeans', // Description
-                                                                        'Slim-fit Jeans', // Description 2
-                                                                        35.40, // Unit Cost
-                                                                        true, // Price incl. VAT
-                                                                        69.95, // Retail Sales Price
-                                                                        63.45, // Whole Sale Sales Price
-                                                                        'RETAIL', // Customer Price Group Retail
-                                                                        'WS', // Customer Price Group Whole Sale
-                                                                        'STÜCK', // Unit of Measure
-                                                                        '40000', // Vendor No.
-                                                                        '81301-JE-SF-ORL', // Vendor Item No.
-                                                                        false, // Is Ingredient
-                                                                        'L32', // Size Run
-                                                                        ColourCodeArray, // Colours
-                                                                        CountMax, // No. of variants
-                                                                        false, // Is NOS Item
-                                                                        20220401D, // NOS Starting Date
-                                                                        20230331D, // NOS Ending Date
-                                                                        0.00, // NOS Order Limit
-                                                                        0.00, //NOS Pick Quantity
-                                                                        3); //Ident Type
+        BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
+                                                                    'BE-FASHION', // Brand
+                                                                    '21/0', // Season
+                                                                    '104', // Item Category Code
+                                                                    'HANDEL', // Gen. Prod. Posting Group
+                                                                    'MWST.19', // VAT Prod. Posting Group
+                                                                    'INLAND', // VAT Bus. Posting Group
+                                                                    '1', // Inventory Posting Group
+                                                                    'Slim-fit Jeans', // Description
+                                                                    'Slim-fit Jeans', // Description 2
+                                                                    35.40, // Unit Cost
+                                                                    true, // Price incl. VAT
+                                                                    69.95, // Retail Sales Price
+                                                                    63.45, // Whole Sale Sales Price
+                                                                    'RETAIL', // Customer Price Group Retail
+                                                                    'WS', // Customer Price Group Whole Sale
+                                                                    'STÜCK', // Unit of Measure
+                                                                    '40000', // Vendor No.
+                                                                    '81301-JE-SF-ORL', // Vendor Item No.
+                                                                    false, // Is Ingredient
+                                                                    'L32', // Size Run
+                                                                    ColourCodeArray, // Colours
+                                                                    CountMax, // No. of variants
+                                                                    false, // Is NOS Item
+                                                                    20220401D, // NOS Starting Date
+                                                                    20230331D, // NOS Ending Date
+                                                                    0.00, // NOS Order Limit
+                                                                    0.00, //NOS Pick Quantity
+                                                                    3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 3, 'SLIM');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 4, '11');
         clear(PictureText);
@@ -3572,35 +3572,35 @@ codeunit 5079287 "BET FN Demo Create Data"
         CountMax := 5;
         ColourFilter := '001..099';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
-        BETFNDemoLibraryInventory.CreateItemWithDifferentVariantsFNDemo(Item, ItemVariant,
-                                                                        'BE-FASHION', // Brand
-                                                                        '22/1', // Season
-                                                                        '125', // Item Category Code
-                                                                        'HANDEL', // Gen. Prod. Posting Group
-                                                                        'MWST.19', // VAT Prod. Posting Group
-                                                                        'INLAND', // VAT Bus. Posting Group
-                                                                        '1', // Inventory Posting Group
-                                                                        'Damensneaker', // Description
-                                                                        'Damensneaker', // Description 2
-                                                                        54.25, // Unit Cost
-                                                                        true, // Price incl. VAT
-                                                                        159.70, // Retail Sales Price
-                                                                        159.70, // Whole Sale Sales Price
-                                                                        'RETAIL', // Customer Price Group Retail
-                                                                        'WS', // Customer Price Group Whole Sale
-                                                                        'STÜCK', // Unit of Measure
-                                                                        '40000', // Vendor No.
-                                                                        '81301-JE-SF-ORL', // Vendor Item No.
-                                                                        false, // Is Ingredient
-                                                                        'DSE', // Size Run
-                                                                        ColourCodeArray, // Colours
-                                                                        CountMax, // No. of variants
-                                                                        false, // Is NOS Item
-                                                                        20220401D, // NOS Starting Date
-                                                                        20230331D, // NOS Ending Date
-                                                                        0.00, // NOS Order Limit
-                                                                        0.00, //NOS Pick Quantity
-                                                                        3); //Ident Type
+        BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
+                                                                    'BE-FASHION', // Brand
+                                                                    '22/1', // Season
+                                                                    '125', // Item Category Code
+                                                                    'HANDEL', // Gen. Prod. Posting Group
+                                                                    'MWST.19', // VAT Prod. Posting Group
+                                                                    'INLAND', // VAT Bus. Posting Group
+                                                                    '1', // Inventory Posting Group
+                                                                    'Damensneaker', // Description
+                                                                    'Damensneaker', // Description 2
+                                                                    54.25, // Unit Cost
+                                                                    true, // Price incl. VAT
+                                                                    159.70, // Retail Sales Price
+                                                                    159.70, // Whole Sale Sales Price
+                                                                    'RETAIL', // Customer Price Group Retail
+                                                                    'WS', // Customer Price Group Whole Sale
+                                                                    'STÜCK', // Unit of Measure
+                                                                    '40000', // Vendor No.
+                                                                    '81301-JE-SF-ORL', // Vendor Item No.
+                                                                    false, // Is Ingredient
+                                                                    'DSE', // Size Run
+                                                                    ColourCodeArray, // Colours
+                                                                    CountMax, // No. of variants
+                                                                    false, // Is NOS Item
+                                                                    20220401D, // NOS Starting Date
+                                                                    20230331D, // NOS Ending Date
+                                                                    0.00, // NOS Order Limit
+                                                                    0.00, //NOS Pick Quantity
+                                                                    3); //Ident Type
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 6, '03');
         BETFNDemoLibraryInventory.SetFashionDimensionsFNDemo(Item, 7, '03');
         clear(PictureText);

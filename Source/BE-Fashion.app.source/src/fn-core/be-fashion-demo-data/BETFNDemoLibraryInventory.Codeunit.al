@@ -88,7 +88,45 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
-    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal; IdentType: Integer)
+    [Obsolete('Pending removal - replaced by procedure CreateFashionDemoItemWithVariants', '20.2')]
+    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
+    var
+        BETFNColour: Record "BET FN Colour";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        Counter: Integer;
+    begin
+        // Item
+        CreateItemFNDemo(Item, BrandCode, SeasonCode, ItemCategoryCode, GenProdPostGrp, VATProdPostGrp, VATBusPostGrp, InvtPostGrp, ItemDescription, ItemDescription2, UnitCost, PriceInclVAT, RetailSalesPrice, WSSalesPrice, CustomerPriceGroupRetail, CustomerPriceGroupWS, UnitOfMeasure, VendorNo, VendorItemNo, IsIngredient);
+
+        // NOS
+        SetNOSPropertiesFNDemo(Item, IsNOSItem, NOSStartingDate, NOSEndingDate, NOSOrderLimitQty, NOSPickQty);
+
+        // Size Run, Sizes
+        BETFNSizeRunsAssigned.Init();
+        BETFNSizeRunsAssigned.validate("Size Run", SizeRunCode);
+        BETFNSizeRunsAssigned.validate("Item No.", Item."No.");
+        BETFNSizeRunsAssigned.Insert(true);
+
+        for Counter := 1 to CountMax do begin
+            // Colour
+            BETFNColour.Get(ColourCodeArray[Counter]);
+            CreateAssignedColourFNDemo(BETFNColoursAssigned, Item, BETFNColour, IsNOSItem, NOSStartingDate, NOSEndingDate);
+
+            BETFNSizesAssigned.reset();
+            BETFNSizesAssigned.SetRange("Size Run", SizeRunCode);
+            if BETFNSizesAssigned.FindSet() then
+                repeat
+                    CreateItemVariantFNDemo(ItemVariant, Item."No.", BETFNColour.Code, SizeRunCode, BETFNSizesAssigned.Size);
+                    // EAN
+                    CreateEAN(ItemVariant, BETFNEAN);
+                until BETFNSizesAssigned.Next() = 0;
+        end;
+    end;
+
+    procedure CreateFashionDemoItemWithVariants(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal; IdentType: Integer)
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
