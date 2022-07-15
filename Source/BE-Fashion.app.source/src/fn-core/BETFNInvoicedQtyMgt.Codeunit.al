@@ -5,6 +5,9 @@
 codeunit 5079234 "BET FN Invoiced Qty Mgt"
 {
 
+    Permissions = tabledata "Sales Shipment Line" = m,
+                  tabledata "Purch. Rcpt. Line" = m;
+
     var
         MustBePositiveErr: Label 'must be positive.';
         MustBeNegativeErr: Label 'must be negative.';
