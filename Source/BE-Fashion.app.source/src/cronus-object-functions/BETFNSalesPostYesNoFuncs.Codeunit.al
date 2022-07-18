@@ -48,17 +48,25 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
+        ShipTxt: Label '&Ship';
     begin
         // beterna SKe 24.04.2019
         // analog CU 81 ConfirmPost().
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
                 begin
-                    Selection := StrMenu(ShipInvoiceQst, 3);
-                    SalesHeader.Ship := Selection in [1, 3];
-                    SalesHeader.Invoice := Selection in [2, 3];
-                    if Selection = 0 then
-                        exit(false);
+                    if SalesHeader."BET FN Transfer Customer" then begin
+                        Selection := StrMenu(ShipTxt, 1);
+                        SalesHeader.Ship := Selection in [1];
+                        if Selection = 0 then
+                            exit(false);
+                    end else begin
+                        Selection := StrMenu(ShipInvoiceQst, 3);
+                        SalesHeader.Ship := Selection in [1, 3];
+                        SalesHeader.Invoice := Selection in [2, 3];
+                        if Selection = 0 then
+                            exit(false);
+                    end;
                 end;
             SalesHeader."Document Type"::"Return Order":
                 begin
