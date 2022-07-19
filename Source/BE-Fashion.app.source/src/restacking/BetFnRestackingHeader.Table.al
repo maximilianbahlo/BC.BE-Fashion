@@ -62,7 +62,7 @@ table 5594111 "BET FN Restacking Header"
         field(10; "No. of From Locations"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking From-Loc." where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Restacking From-Loc." where("Document No." = field("No.")));
             Caption = 'No. of From Locations';
             Editable = false;
             FieldClass = FlowField;
@@ -70,7 +70,7 @@ table 5594111 "BET FN Restacking Header"
         field(11; "No. of Item Colours"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Item Colour" where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Restacking Item Colour" where("Document No." = field("No.")));
             Caption = 'No. of Item Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -84,6 +84,7 @@ table 5594111 "BET FN Restacking Header"
         {
             Caption = 'Status';
             DataClassification = CustomerContent;
+            OptionCaption = 'Open,Prepared,Outbound Qty. calc.,Inbound Qty. calc.,Released,Finished';
             OptionMembers = Open,Prepared,"Outbound Qty. calc.","Inbound Qty. calc.",Released,Finished;
 
             trigger OnValidate()
@@ -133,8 +134,7 @@ table 5594111 "BET FN Restacking Header"
                             if not RestackingScanRequest_LT.IsEmpty then
                                 RestackingScanRequest_LT.ModifyAll("Document finished", true);
                         end;
-                else
-
+                    else
                 end;
             end;
         }
@@ -195,7 +195,7 @@ table 5594111 "BET FN Restacking Header"
         field(23; "No. of Loc. Scan not started"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Restacking Scan Request" where("Document No." = field("No."),
                                                                         "Scan started" = const(false),
                                                                         "Scan finished" = const(false)));
             Caption = 'No. of Loc. Scan not started';
@@ -205,7 +205,7 @@ table 5594111 "BET FN Restacking Header"
         field(24; "No. of Loc. Scan startNot fin"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Restacking Scan Request" where("Document No." = field("No."),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(false)));
             Caption = 'No. of Loc. Scan startNot fin';
@@ -215,7 +215,7 @@ table 5594111 "BET FN Restacking Header"
         field(25; "No. of Loc. Scan finished"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Restacking Scan Request" where("Document No." = field("No."),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(true)));
             Caption = 'No. of Loc. Scan finished';
@@ -259,7 +259,7 @@ table 5594111 "BET FN Restacking Header"
         field(302; "No. of To-Locations"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking To-Loc." where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Restacking To-Loc." where("Document No." = field("No.")));
             Caption = 'No. of To-Locations';
             Editable = false;
             FieldClass = FlowField;
@@ -279,7 +279,7 @@ table 5594111 "BET FN Restacking Header"
             BlankZero = true;
             Caption = 'Minimum Sales Rate lower then';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MaxValue = 1;
             MinValue = 0;
         }
@@ -287,14 +287,14 @@ table 5594111 "BET FN Restacking Header"
         {
             Caption = 'Item Colour Inv. lower then';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(307; "Item Colour Inv. greater then"; Decimal)
         {
             Caption = 'Item Colour Inv. greater then';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(308; "Mini. Sales Rate greater then"; Decimal)
@@ -302,7 +302,7 @@ table 5594111 "BET FN Restacking Header"
             BlankZero = true;
             Caption = 'Mini. Sales Rate greater then';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MaxValue = 1;
             MinValue = 0;
         }
@@ -357,7 +357,7 @@ table 5594111 "BET FN Restacking Header"
         field(500; "No. of Loc. To Scan"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Scan Request" where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Restacking Scan Request" where("Document No." = field("No.")));
             Caption = 'No. of Loc. to Scan';
             Editable = false;
             FieldClass = FlowField;
@@ -365,7 +365,7 @@ table 5594111 "BET FN Restacking Header"
         field(501; "No. of Loc. Req. Printed"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Restacking Scan Request" where("Document No." = field("No."),
                                                                         "Requestlist Printed" = const(true)));
             Caption = 'No. of Loc. Req. Printed';
             Editable = false;

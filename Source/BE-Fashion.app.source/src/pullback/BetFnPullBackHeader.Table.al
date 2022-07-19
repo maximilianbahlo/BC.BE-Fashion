@@ -87,7 +87,7 @@ table 5594100 "BET FN Pull Back Header"
         field(10; "No. of From Locations"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Pull Back From Location" where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Pull Back From Location" where("Document No." = field("No.")));
             Caption = 'No. of From Locations';
             Editable = false;
             FieldClass = FlowField;
@@ -95,7 +95,7 @@ table 5594100 "BET FN Pull Back Header"
         field(11; "No. of Item Colours"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Pull Back Item Colour" where("Document No." = field("No.")));
+            CalcFormula = count("BET FN Pull Back Item Colour" where("Document No." = field("No.")));
             Caption = 'No. of Item Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -115,6 +115,7 @@ table 5594100 "BET FN Pull Back Header"
         {
             Caption = 'Status';
             DataClassification = CustomerContent;
+            OptionCaption = 'Open,Prepared,SKU per Location calculated,Scan,Finished';
             OptionMembers = Open,Prepared,"SKU per Location calculated",Scan,Finished;
 
             trigger OnValidate()
@@ -147,7 +148,7 @@ table 5594100 "BET FN Pull Back Header"
         field(18; "No. of Loc. Scan not started"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("Document No." = field("No."),
                                                                         "Scan Started" = const(false),
                                                                         "Scan Finished" = const(false)));
             Caption = 'No. of Loc. Scan not started';
@@ -157,7 +158,7 @@ table 5594100 "BET FN Pull Back Header"
         field(19; "No. of Loc. Scan startNot fin"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("Document No." = field("No."),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(false)));
             Caption = 'No. of Loc. Scan started and not finished';
@@ -167,7 +168,7 @@ table 5594100 "BET FN Pull Back Header"
         field(20; "No. of Loc. Scan finished"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("Document No." = field("No."),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("Document No." = field("No."),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(true)));
             Caption = 'No. of Loc. Scan finished';
@@ -235,14 +236,14 @@ table 5594100 "BET FN Pull Back Header"
         }
         field(26; "Return Reason Description"; Text[100])
         {
-            CalcFormula = lookup ("Return Reason".Description where(Code = field("Return Reason Code")));
+            CalcFormula = lookup("Return Reason".Description where(Code = field("Return Reason Code")));
             Caption = 'Return Reason Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(27; "Pull Back to Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("Pull Back to Location")));
+            CalcFormula = lookup(Location.Name where(Code = field("Pull Back to Location")));
             Caption = 'Pull Back to Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -255,9 +256,9 @@ table 5594100 "BET FN Pull Back Header"
         }
         field(201; "Total Inventory"; Decimal)
         {
-            CalcFormula = sum ("BET FN Pull Back SKU per Loc."."Inventory Quantity" where("Document No." = field("No.")));
+            CalcFormula = sum("BET FN Pull Back SKU per Loc."."Inventory Quantity" where("Document No." = field("No.")));
             Caption = 'Total Inventory';
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
         }
