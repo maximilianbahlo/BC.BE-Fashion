@@ -568,6 +568,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Default Sanction Acount';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal - replaced by field Default Deficiency Account';
+            ObsoleteTag = '20.2';
 
             trigger OnValidate()
             var
@@ -589,6 +592,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Sanction Nos.';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal - replaced by field Deficiency Nos.';
+            ObsoleteTag = '20.2';
         }
         field(104; "Sanction Templ. Nos."; Code[20])
         {
@@ -596,6 +602,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Sanction Templ. Nos.';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal - replaced by field Deficiency Templ. Nos.';
+            ObsoleteTag = '20.2';
         }
         field(105; "Default Reduction Level"; Option)
         {
@@ -1159,6 +1168,40 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        # region [deficiency]
+        field(5594106; "Default Deficiency Account"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Default Deficiency Acount';
+            TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
+
+            trigger OnValidate()
+            var
+                GLAccount_LT: Record "G/L Account";
+                GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
+                GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
+            begin
+                GLAccount_LT.Reset();
+                if not GLAccount_LT.Get("Default Deficiency Account") then
+                    Error(GLAccountDoesNotExistErr, "Default Deficiency Account");
+
+                if not GLAccount_LT."Direct Posting" then
+                    Error(GLAccountIsNotDirectAccountErr, "Default Deficiency Account");
+            end;
+        }
+        field(5594107; "Deficiency Nos."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Deficiency Nos.';
+            TableRelation = "No. Series";
+        }
+        field(5594108; "Deficiency Tmplt Nos."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Deficiency Tmplt. Nos.';
+            TableRelation = "No. Series";
+        }
+        # endregion [deficiency]
     }
 
     keys

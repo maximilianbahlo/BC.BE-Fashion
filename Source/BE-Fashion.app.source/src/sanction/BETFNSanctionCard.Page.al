@@ -9,6 +9,9 @@ page 5407665 "BET FN Sanction Card"
     Caption = 'Sanction Card';
     PageType = Document;
     SourceTable = "BET FN Sanction Header";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new page BET FN Deficiency Card';
+    ObsoleteTag = '20.2';
 
     layout
     {

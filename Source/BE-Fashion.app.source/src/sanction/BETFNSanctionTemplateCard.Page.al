@@ -8,6 +8,9 @@ page 5407668 "BET FN Sanction Template Card"
     UsageCategory = Lists;
     Caption = 'Sanction Template Card';
     SourceTable = "BET FN Sanction Template Hdr";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new table BET FN Deficiency Tmplt Card';
+    ObsoleteTag = '20.2';
 
     layout
     {

@@ -953,6 +953,10 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sanction Templates';
                     Tooltip = 'Sanction Templates';
                     RunObject = Page "BET FN Sanction Template List";
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency Template List';
+                    ObsoleteTag = '20.2';
                 }
                 action("Sanction Tasks")
                 {
@@ -960,6 +964,24 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sanction Tasks';
                     Tooltip = 'Sanction Tasks';
                     RunObject = Page "BET FN Sanction Task";
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency Tasks';
+                    ObsoleteTag = '20.2';
+                }
+                action("Deficiency Template List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Deficiency Templates';
+                    Tooltip = 'Deficiency Templates';
+                    RunObject = Page "BET FN Deficiency Tmplt List";
+                }
+                action("Deficiency Tasks")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Deficiency Tasks';
+                    Tooltip = 'Deficiency Tasks';
+                    RunObject = Page "BET FN Deficiency Task";
                 }
             }
             group(Action1117300040)
@@ -1014,6 +1036,17 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sanctions';
                     Tooltip = 'Sanctions';
                     RunObject = Page "BET FN Sanction List";
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency List';
+                    ObsoleteTag = '20.2';
+                }
+                action("Deficiency List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Deficiencies';
+                    Tooltip = 'Deficiencies';
+                    RunObject = Page "BET FN Deficiency List";
                 }
                 action("Retail Action")
                 {

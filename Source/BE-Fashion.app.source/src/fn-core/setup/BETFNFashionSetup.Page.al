@@ -832,20 +832,55 @@ page 5079200 "BET FN Fashion Setup"
                 group("Sanction Management")
                 {
                     Caption = 'Sanction Management';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - group will be replaced by new group Deficiency Management';
+                    ObsoleteTag = '20.2';
                     field("Sanction Nos."; Rec."Sanction Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number-series for Sanctions .';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Deficiency Nos.';
+                        ObsoleteTag = '20.2';
                     }
                     field("Sanction Templ. Nos."; Rec."Sanction Templ. Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the number-series for Sanction Templates.';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Deficiency Tmplt Nos.';
+                        ObsoleteTag = '20.2';
                     }
                     field("Default Sanction Account"; Rec."Default Sanction Account")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the default Sanction Account.';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Default Deficiency Account';
+                        ObsoleteTag = '20.2';
+                    }
+                }
+                group("Deficiency Management")
+                {
+                    Caption = 'Deficiency Management';
+                    field("Deficiency Nos."; Rec."Deficiency Nos.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number-series for Deficiencies .';
+                    }
+                    field("Deficiency Templ. Nos."; Rec."Deficiency Tmplt Nos.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number-series for Deficiency Templates.';
+                    }
+                    field("Default Deficiency Account"; Rec."Default Deficiency Account")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Default Deficiency Account.';
                     }
                 }
                 group("Price Management")

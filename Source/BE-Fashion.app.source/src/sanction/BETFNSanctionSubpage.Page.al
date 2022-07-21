@@ -9,6 +9,9 @@ page 5407666 "BET FN Sanction Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Sanction Line";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new table BET FN Deficiency Subpage';
+    ObsoleteTag = '20.2';
 
     layout
     {

@@ -1,0 +1,174 @@
+/// <summary>
+/// [deficiency]
+/// Modules: 
+/// </summary>
+page 5594092 "BET FN Deficiency List"
+{
+    ApplicationArea = All;
+    Caption = 'Deficiencies';
+    CardPageID = "BET FN Deficiency Card";
+    Editable = false;
+    PageType = List;
+    SourceTable = "BET FN Deficiency Header";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control5079209)
+            {
+                ShowCaption = false;
+                field("No."; Rec."No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
+                }
+                field(Description; Rec.Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
+                field("Order No."; Rec."Order No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
+                }
+                field("Vendor No."; Rec."Vendor No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
+                }
+                field("Vendor Name"; Rec."Vendor Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
+                }
+                field("Purchaser Code"; Rec."Purchaser Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
+                }
+                field("Creation Date"; Rec."Creation Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079201; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079200; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Credit Memos")
+            {
+                ApplicationArea = All;
+                Caption = 'Credit Memos';
+                Tooltip = 'Credit Memos';
+                Image = CreditMemo;
+                RunObject = Page "Purchase Credit Memos";
+                RunPageLink = "Document Type" = CONST("Credit Memo"),
+                              "BET FN Source Type" = CONST(5594090),
+                              "BET FN Source No" = FIELD("No.");
+            }
+            action("Posted Purch. Credit Memos")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Purch. Credit Memos';
+                Tooltip = 'Posted Purch. Credit Memos';
+                Image = PostedMemo;
+                RunObject = Page "Posted Purchase Credit Memos";
+                RunPageLink = "BET FN Source Type" = CONST(5594090),
+                              "BET FN Source No" = FIELD("No.");
+            }
+            action(BETFNExtDocsNew)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'Open the list of attached external documents.';
+                Image = NewSparkle;
+                Visible = ExtDocsNewVisible;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecRef: RecordRef;
+                begin
+                    RecRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecRef);
+                end;
+            }
+            action(BETFNExtDocs)
+            {
+                ApplicationArea = All;
+                Caption = '&External Documents';
+                Tooltip = 'Open the list of attached external documents.';
+                Image = Approve;
+                Visible = ExtDocsVisible;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecRef: RecordRef;
+                begin
+                    RecRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecRef);
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        // [licensing]
+        CheckLicence();
+
+        SetActionsVisible();
+    end;
+
+    var
+        ExtDocsVisible: Boolean;
+        ExtDocsNewVisible: Boolean;
+
+    local procedure SetActionsVisible()
+    var
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(Rec);
+        if BETFNFashionDocumentMgt.HasDocument(RecRef) then begin
+            ExtDocsNewVisible := false;
+            ExtDocsVisible := true;
+        end else begin
+            ExtDocsNewVisible := true;
+            ExtDocsVisible := false;
+        end;
+    end;
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+}
+

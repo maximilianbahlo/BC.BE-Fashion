@@ -192,6 +192,10 @@ page 5079393 "BET FN Receipt Book Card"
                     Image = NewToDo;
                     Promoted = true;
                     PromotedCategory = Process;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Create Deficiency Lists';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -200,6 +204,24 @@ page 5079393 "BET FN Receipt Book Card"
                     begin
                         if Confirm(CreateSanctionsListsQst, true) then
                             SanctionMgt_LC.CreateSanctionFromReceiptBook(Rec);
+                    end;
+                }
+                action("Create &Deficiency List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create &Deficiency List';
+                    Tooltip = 'Create &Deficiency List';
+                    Image = NewToDo;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        BETFNDeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
+                        CreateDeficiencyListsQst: Label 'Do you really want to create deficiency lists?';
+                    begin
+                        if Confirm(CreateDeficiencyListsQst, true) then
+                            BETFNDeficiencyMgt.CreateDeficiencyFromReceiptBook(Rec);
                     end;
                 }
             }
@@ -238,6 +260,20 @@ page 5079393 "BET FN Receipt Book Card"
                 Tooltip = 'Sanction &Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Sanction List";
+                RunPageLink = "Source Type" = CONST(5079390),
+                              "Source No." = FIELD("No.");
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency Lists';
+                ObsoleteTag = '20.2';
+            }
+            action("Deficiency &Lists")
+            {
+                ApplicationArea = All;
+                Caption = 'Deficiency &Lists';
+                Tooltip = 'Deficiency &Lists';
+                Image = CheckList;
+                RunObject = Page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = CONST(5079390),
                               "Source No." = FIELD("No.");
             }

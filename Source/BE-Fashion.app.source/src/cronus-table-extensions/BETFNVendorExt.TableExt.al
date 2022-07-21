@@ -111,6 +111,9 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DataClassification = CustomerContent;
             Caption = 'Sanction Template No.';
             TableRelation = "BET FN Sanction Template Hdr";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#18560 Pending removal - field will be replaced by new field BET FN Deficiency Tmplt No';
+            ObsoleteTag = '20.2';
         }
         #region [edi]
         field(5407700; "BET FN EDI Partner Code"; Code[10])
@@ -231,5 +234,13 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             TableRelation = Location;
         }
         #endregion FN KBS
+        #region deficiency
+        field(5594090; "BET FN Deficiency Tmplt No"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Deficiency Template No.';
+            TableRelation = "BET FN Deficiency Tmplt Header";
+        }
+        #endregion deficiency
     }
 }

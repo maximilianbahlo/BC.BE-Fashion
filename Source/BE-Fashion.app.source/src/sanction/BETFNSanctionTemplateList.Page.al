@@ -11,6 +11,9 @@ page 5407671 "BET FN Sanction Template List"
     PageType = List;
     SourceTable = "BET FN Sanction Template Hdr";
     UsageCategory = Lists;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new table BET FN Deficiency Tmplt List';
+    ObsoleteTag = '20.2';
 
     layout
     {

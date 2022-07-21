@@ -9,6 +9,9 @@ page 5407670 "BET FN Sanction Task"
     PageType = List;
     SourceTable = "BET FN Sanction Task";
     UsageCategory = Lists;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new table BET FN Deficiency Task';
+    ObsoleteTag = '20.2';
 
     layout
     {

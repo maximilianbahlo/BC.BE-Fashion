@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407665 "BET FN Sanction Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - codeunit will be replaced by new table BET FN Deficiency Mgt';
+    ObsoleteTag = '20.2';
 
     trigger OnRun()
     begin

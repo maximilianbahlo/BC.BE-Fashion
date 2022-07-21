@@ -8,6 +8,9 @@ page 5407669 "BET FN Sanction Template Subp"
     Caption = 'Lines';
     PageType = ListPart;
     SourceTable = "BET FN Sanction Template Line";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - page will be replaced by new table BET FN Deficiency Tmplt Subp';
+    ObsoleteTag = '20.2';
 
     layout
     {

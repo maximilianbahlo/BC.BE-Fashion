@@ -9,6 +9,9 @@ table 5407665 "BET FN Sanction Header"
     Caption = 'Sanction Header';
     DrillDownPageID = "BET FN Sanction List";
     LookupPageID = "BET FN Sanction List";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Header';
+    ObsoleteTag = '20.2';
 
     fields
     {

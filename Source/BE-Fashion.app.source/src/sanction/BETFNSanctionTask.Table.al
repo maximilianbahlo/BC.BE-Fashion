@@ -7,6 +7,9 @@ table 5407669 "BET FN Sanction Task"
     Caption = 'Sanction Task';
     DrillDownPageID = "BET FN Sanction Task";
     LookupPageID = "BET FN Sanction Task";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Task';
+    ObsoleteTag = '20.2';
 
     fields
     {

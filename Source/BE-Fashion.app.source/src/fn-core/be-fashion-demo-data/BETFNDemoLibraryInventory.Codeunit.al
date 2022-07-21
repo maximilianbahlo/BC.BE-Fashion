@@ -739,6 +739,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// creates BE-Fashion Demo sanction tasks
     /// </summary>
+    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTasks', '20.2')]
     procedure CreateSanctionTasks(var BETFNSanctionTask: Record "BET FN Sanction Task"; SanctionCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
     begin
         if not BETFNSanctionTask.Get(SanctionCode) then begin
@@ -753,8 +754,25 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
+    /// creates BE-Fashion Demo deficiency tasks
+    /// </summary>
+    procedure CreateDeficiencyTasks(var BETFNDeficiencyTask: Record "BET FN Deficiency Task"; DeficiencyCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
+    begin
+        if not BETFNDeficiencyTask.Get(DeficiencyCode) then begin
+            BETFNDeficiencyTask.Init();
+            BETFNDeficiencyTask.Validate(Code, DeficiencyCode);
+            BETFNDeficiencyTask.Validate(Description, Description);
+            BETFNDeficiencyTask.Validate("Description 2", Description2);
+            BETFNDeficiencyTask.Validate("Base Quantity", BaseQuantity);
+            BETFNDeficiencyTask.Validate("Price (LCY)", Price);
+            BETFNDeficiencyTask.Insert();
+        end;
+    end;
+
+    /// <summary>
     /// creates BE-Fashion Demo sanction template headers
     /// </summary>
+    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
     procedure CreateSanctionTemplateHeaders(var BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr"; SanctionTemplateCode: Code[20]; Description: Text[50])
     begin
         if not BETFNSanctionTemplateHdr.Get(SanctionTemplateCode) then begin
@@ -766,8 +784,22 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
+    /// creates BE-Fashion Demo deficiency template headers
+    /// </summary>
+    procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHdr: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
+    begin
+        if not BETFNDeficiencyTmpltHdr.Get(DeficiencyTmpltCode) then begin
+            BETFNDeficiencyTmpltHdr.Init();
+            BETFNDeficiencyTmpltHdr.Validate("No.", DeficiencyTmpltCode);
+            BETFNDeficiencyTmpltHdr.Validate(Description, Description);
+            BETFNDeficiencyTmpltHdr.Insert(true);
+        end;
+    end;
+
+    /// <summary>
     /// creates BE-Fashion Demo sanction template lines
     /// </summary>
+    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
     procedure CreateSanctionTemplateLines(var BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line"; Type: Option; TaskNo: Code[10]; SanctionTemplateCode: Code[20]; LineNo: Integer; Description: Text[50])
     begin
         if not BETFNSanctionTemplateLine.Get(SanctionTemplateCode, LineNo) then begin
@@ -781,6 +813,25 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             if Type = BETFNSanctionTemplateLine.Type::Headline then
                 BETFNSanctionTemplateLine.Validate(Description, Description);
             BETFNSanctionTemplateLine.Insert(true);
+        end;
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo deficiency template lines
+    /// </summary>
+    procedure CreateDeficiencyTmpltLines(var BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line"; Type: Option; TaskNo: Code[10]; DeficiencyTmpltCode: Code[20]; LineNo: Integer; Description: Text[50])
+    begin
+        if not BETFNDeficiencyTmpltLine.Get(DeficiencyTmpltCode, LineNo) then begin
+            BETFNDeficiencyTmpltLine.Init();
+            BETFNDeficiencyTmpltLine.Type := Type;
+            BETFNDeficiencyTmpltLine.Validate("Document No.", DeficiencyTmpltCode);
+            BETFNDeficiencyTmpltLine.Validate("Line No.", LineNo);
+
+            if Type = BETFNDeficiencyTmpltLine.Type::Task then
+                BETFNDeficiencyTmpltLine.Validate("Task No.", TaskNo);
+            if Type = BETFNDeficiencyTmpltLine.Type::Headline then
+                BETFNDeficiencyTmpltLine.Validate(Description, Description);
+            BETFNDeficiencyTmpltLine.Insert(true);
         end;
     end;
 

@@ -34,6 +34,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // Update label type process from option to enum
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLabelTypeProcessTag()) then
             UpdateLabelTypeProcess();
+
+        // Update sanction to deficiency
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSanctionTag()) then
+            UpdateSanction();
     end;
 
     #region MoveBrandPictures
@@ -90,14 +94,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
         if ItemVariant.FindSet(true, false) then begin
-                                                     repeat
-                                                         if Item."No." <> ItemVariant."Item No." then
-                                                             Item.Get(ItemVariant."Item No.");
+            repeat
+                if Item."No." <> ItemVariant."Item No." then
+                    Item.Get(ItemVariant."Item No.");
 
-                                                         ItemVariant.Description := Item.Description;
-                                                         ItemVariant."Description 2" := Item."Description 2";
-                                                         ItemVariant.Modify();
-                                                     until ItemVariant.Next() = 0;
+                ItemVariant.Description := Item.Description;
+                ItemVariant."Description 2" := Item."Description 2";
+                ItemVariant.Modify();
+            until ItemVariant.Next() = 0;
         end;
     end;
 
@@ -123,13 +127,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
         if ItemVariant.FindSet(true, false) then begin
-                                                     repeat
-                                                         if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
-                                                             BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
+            repeat
+                if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
+                    BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
 
-                                                         ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
-                                                         ItemVariant.Modify();
-                                                     until ItemVariant.Next() = 0;
+                ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
+                ItemVariant.Modify();
+            until ItemVariant.Next() = 0;
         end;
     end;
 
@@ -168,7 +172,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
         if not BETFNSalesBonus.IsEmpty then
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
-        
+
         BETFNSalesBonus.Reset();
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
         if not BETFNSalesBonus.IsEmpty then
@@ -192,7 +196,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::low);
         if not BETFNPriceClassRngs.IsEmpty then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::low);
-        
+
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::middle);
         if not BETFNPriceClassRngs.IsEmpty then
@@ -215,9 +219,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-18474-UpdatePriceClassRangeSigns-20220712');
     end;
-    # endregion price class range signs
-    
-    # region label type process
+    #endregion price class range signs
+
+    #region label type process
     procedure UpdateLabelTypeProcess()
     var
         BETFNLabelType: Record "BET FN Label Type";
@@ -226,7 +230,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Self printing");
         if not BETFNLabelType.IsEmpty then
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Self printing");
-        
+
         BETFNLabelType.Reset();
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Text output");
         if not BETFNLabelType.IsEmpty then
@@ -241,6 +245,101 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     # endregion label type process
 
+    # region sanction
+    procedure UpdateSanction()
+    var
+        Vendor: Record Vendor;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSanctionHeader: Record "BET FN Sanction Header";
+        BETFNSanctionLine: Record "BET FN Sanction Line";
+        BETFNSanctionTask: Record "BET FN Sanction Task";
+        BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr";
+        BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line";
+        BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
+        BETFNDeficiencyLine: Record "BET FN Deficiency Line";
+        BETFNDeficiencyTask: Record "BET FN Deficiency Task";
+        BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
+        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
+    begin
+        BETFNSanctionHeader.Reset();
+        if BETFNSanctionHeader.FindSet() then
+            repeat
+                if not BETFNDeficiencyHeader.get(BETFNSanctionHeader."No.") then begin
+                    BETFNDeficiencyHeader.Init();
+                    BETFNDeficiencyHeader.TransferFields(BETFNSanctionHeader, true);
+                    BETFNDeficiencyHeader.SystemId := BETFNSanctionHeader.SystemId;
+                    BETFNDeficiencyHeader.Insert(false, true);
+                end;
+            until BETFNSanctionHeader.Next() = 0;
+
+        BETFNSanctionLine.Reset();
+        if BETFNSanctionLine.FindSet() then
+            repeat
+                if not BETFNDeficiencyLine.get(BETFNSanctionLine."Document No.", BETFNSanctionLine."Line No.") then begin
+                    BETFNDeficiencyLine.Init();
+                    BETFNDeficiencyLine.TransferFields(BETFNSanctionLine, true);
+                    BETFNDeficiencyLine.SystemId := BETFNSanctionLine.SystemId;
+                    BETFNDeficiencyLine.Insert(false, true);
+                end;
+            until BETFNSanctionLine.Next() = 0;
+
+        BETFNSanctionTask.Reset();
+        if BETFNSanctionTask.FindSet() then
+            repeat
+                if not BETFNDeficiencyTask.get(BETFNSanctionTask."Code") then begin
+                    BETFNDeficiencyTask.Init();
+                    BETFNDeficiencyTask.TransferFields(BETFNSanctionTask, true);
+                    BETFNDeficiencyTask.SystemId := BETFNSanctionTask.SystemId;
+                    BETFNDeficiencyTask.Insert(false, true);
+                end;
+            until BETFNSanctionTask.Next() = 0;
+
+        BETFNSanctionTemplateHdr.Reset();
+        if BETFNSanctionTemplateHdr.FindSet() then
+            repeat
+                if not BETFNDeficiencyTmpltHeader.get(BETFNSanctionTemplateHdr."No.") then begin
+                    BETFNDeficiencyTmpltHeader.Init();
+                    BETFNDeficiencyTmpltHeader.TransferFields(BETFNSanctionTemplateHdr, true);
+                    BETFNDeficiencyTmpltHeader.SystemId := BETFNSanctionTemplateHdr.SystemId;
+                    BETFNDeficiencyTmpltHeader.Insert(false, true);
+                end;
+            until BETFNSanctionTemplateHdr.Next() = 0;
+
+        BETFNSanctionTemplateLine.Reset();
+        if BETFNSanctionTemplateLine.FindSet() then
+            repeat
+                if not BETFNDeficiencyTmpltLine.get(BETFNSanctionTemplateLine."Document No.", BETFNSanctionTemplateLine."Line No.") then begin
+                    BETFNDeficiencyTmpltLine.Init();
+                    BETFNDeficiencyTmpltLine.TransferFields(BETFNSanctionTemplateLine, true);
+                    BETFNDeficiencyTmpltLine.SystemId := BETFNSanctionTemplateLine.SystemId;
+                    BETFNDeficiencyTmpltLine.Insert(false, true);
+                end;
+            until BETFNSanctionTemplateLine.Next() = 0;
+
+        if BETFNFashionSetup.get then begin
+            BETFNFashionSetup."Default Deficiency Account" := BETFNFashionSetup."Default Sanction Account";
+            BETFNFashionSetup."Deficiency Nos." := BETFNFashionSetup."Sanction Nos.";
+            BETFNFashionSetup."Deficiency Tmplt Nos." := BETFNFashionSetup."Sanction Templ. Nos.";
+            BETFNFashionSetup.modify();
+        end;
+
+        Vendor.Reset();
+        Vendor.setfilter("BET FN Sanction Template No", '<>%1', '');
+        if Vendor.findset(true, false) then
+            repeat
+                Vendor."BET FN Deficiency Tmplt No" := Vendor."BET FN Sanction Template No";
+                Vendor.modify(true);
+            until Vendor.Next() = 0;
+    end;
+
+    local procedure GetUpdateSanctionTag(): Text
+    begin
+        // #18560
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-18560-UpdateSanction-20220720');
+    end;
+    # endregion sanction
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -252,6 +351,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateSalesBonusTypesTag());
         PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
         PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
+        PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
     end;
 
 

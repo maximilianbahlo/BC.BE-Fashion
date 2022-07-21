@@ -124,10 +124,10 @@ codeunit 5079287 "BET FN Demo Create Data"
         CreateTransportMethods();
 
         // Sanction Task
-        CreateSanctionTasks();
+        CreateDeficiencyTasks();
 
         // Sanction Templates
-        CreateSanctionTemplates();
+        CreateDeficiencyTemplates();
 
         // Comissions
         CreateCommissions();
@@ -197,10 +197,10 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         if not BETFNQualityCheckSetup.Get() then
             BETFNQualityCheckSetup.Insert();
-        
+
         if not BETFNPDMSetup.Get() then
             BETFNPDMSetup.Insert();
-        
+
         if not BETFNCommissionSetup.Get() then
             BETFNCommissionSetup.Insert();
 
@@ -3283,6 +3283,7 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <summary>
     /// Create sanction tasks
     /// </summary>
+    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTasks', '20.2')]
     local procedure CreateSanctionTasks()
     var
         BETFNSanctionTask: Record "BET FN Sanction Task";
@@ -3305,8 +3306,33 @@ codeunit 5079287 "BET FN Demo Create Data"
     end;
 
     /// <summary>
+    /// Create deficiency tasks
+    /// </summary>
+    local procedure CreateDeficiencyTasks()
+    var
+        BETFNDeficiencyTask: Record "BET FN Deficiency Task";
+    begin
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '01', 'Kartons waren nicht durchnummeriert', 'Cartons were not numbered consecutively', 1, 50);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '02', 'Empfänger war nicht auf Ktn aufgedruckt', 'Receiver was not printed on the carton', 1, 50);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '03', 'Absender war nicht auf Ktn aufgedruckt', 'Consignor was not printed on the carton', 1, 50);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '30', 'Verwaltungsaufwand (Belastungsbetrag unter € 200,00)', 'administration effort (debit note amount less € 200,00)', 1, 40);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '31', 'Verwaltungsaufwand (Belastungsbetrag über € 200)', 'administration effort (debit note amoung more than € 200,00)', 1, 75);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '32', 'Aufwand pro Filiale / Artikel ( € 2,50 x Anzahl Filialen )', 'Expenses per Branch / Article ( € 2,50 x Number of Branches )', 0, 2.50);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '33', 'Mehrarbeit beim Entladen durch Fremdware auf dem LKW', 'morework at discharge because of goods for other consignees', 1, 32);
+        Clear(BETFNDeficiencyTask);
+        BETFNDemoLibraryInventory.CreateDeficiencyTasks(BETFNDeficiencyTask, '36', 'Sonstiges', 'Other', 0, 32);
+    end;
+
+    /// <summary>
     /// Create sanction templates
     /// </summary>
+    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTemplates', '20.2')]
     local procedure CreateSanctionTemplates()
     var
         BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr";
@@ -3336,6 +3362,40 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '33', 'MLV0003', 40000, '');
         Clear(BETFNSanctionTemplateLine);
         BETFNDemoLibraryInventory.CreateSanctionTemplateLines(BETFNSanctionTemplateLine, BETFNSanctionTemplateLine.Type::Task, '36', 'MLV0003', 50000, '');
+    end;
+
+    /// <summary>
+    /// Create deficiency templates
+    /// </summary>
+    local procedure CreateDeficiencyTemplates()
+    var
+        BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
+        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
+    begin
+        // 1. Header
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltHeaders(BETFNDeficiencyTmpltHeader, 'MLV0002', 'Kleine Prüfungen');
+        Clear(BETFNDeficiencyTmpltHeader);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltHeaders(BETFNDeficiencyTmpltHeader, 'MLV0003', 'Aufwände');
+
+        // 2. Lines
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Headline, '', 'MLV0002', 5000, 'Kartons');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '01', 'MLV0002', 10000, '');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '02', 'MLV0002', 20000, '');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '03', 'MLV0002', 30000, '');
+
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Headline, '', 'MLV0003', 10000, 'Zusatzaufwände');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '30', 'MLV0003', 20000, '');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '31', 'MLV0003', 30000, '');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '33', 'MLV0003', 40000, '');
+        Clear(BETFNDeficiencyTmpltLine);
+        BETFNDemoLibraryInventory.CreateDeficiencyTmpltLines(BETFNDeficiencyTmpltLine, BETFNDeficiencyTmpltLine.Type::Task, '36', 'MLV0003', 50000, '');
     end;
 
     /// <summary>
