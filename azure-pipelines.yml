@@ -7,6 +7,8 @@ pool:
   name: BC.BE-Fashion
   demands:
     Agent.ComputerName -equals $(ComputerName)
+  timeoutInMinutes: 180 # Mins before job is automatically canceled, 0 = infinte
+  cancelTimeoutInMinutes: 30 # Wait for confirm cancel agent
 
 steps:
   - checkout: self
