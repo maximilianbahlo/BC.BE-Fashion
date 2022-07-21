@@ -2033,13 +2033,13 @@
         </trans-unit>
         <trans-unit id="Table 3332083163 - Field 3336008322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CW</source>
-          <target state="translated">LW</target>
+          <target state="translated">KW</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Inventory Info - Field Calendar Week - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3332083163 - Field 4285380736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CW</source>
-          <target state="translated">LW</target>
+          <target state="translated">KW</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Inventory Info - Field Calendar Week Sorting - Property Caption</note>
         </trans-unit>
@@ -96291,6 +96291,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Post Yes No Funcs - Method ConfirmPost - NamedType ReceiveInvoiceQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2958175204 - Method 2962302870 - NamedType 2253671846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Ship</source>
+          <target state="translated">&amp;Liefern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Post Yes No Funcs - Method ConfirmPost - NamedType ShipTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2095052670 - Method 3745149860 - NamedType 2900406333" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfercustomer only for Order and Return Order.</source>
           <target state="translated">Umlagerungsdebitor nur für Auftrag und Reklamation.</target>
@@ -104741,7 +104747,7 @@
         </trans-unit>
         <trans-unit id="Page 3332719408 - Control 1910491912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the CW.</source>
-          <target state="translated">Gibt 'LW' an.</target>
+          <target state="translated">Gibt 'KW' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability Info - Control CW - Property ToolTip</note>
         </trans-unit>
@@ -105041,7 +105047,7 @@
         </trans-unit>
         <trans-unit id="Page 4259176588 - Control 1910491912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the CW.</source>
-          <target state="translated">Gibt 'LW' an.</target>
+          <target state="translated">Gibt 'KW' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Availability List - Control CW - Property ToolTip</note>
         </trans-unit>
@@ -162803,7 +162809,7 @@
         </trans-unit>
         <trans-unit id="Page 15348114 - Method 3245603402 - NamedType 2353037730" size-unit="char" translate="yes" xml:space="preserve">
           <source>CW</source>
-          <target state="translated">LW</target>
+          <target state="translated">KW</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Availability Mtx - Method OnAfterGetRecord - NamedType CWLbl</note>
         </trans-unit>
@@ -166181,7 +166187,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Method 2387065356 - NamedType 584989961" size-unit="char" translate="yes" xml:space="preserve">
           <source>CW</source>
-          <target state="translated">LW</target>
+          <target state="translated">KW</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Method ShowWeekNosAndMonthCaption - NamedType CurrentWeekLbl</note>
         </trans-unit>
@@ -244289,7 +244295,7 @@
         </trans-unit>
         <trans-unit id="Page 2673450306 - NamedType 584989961" size-unit="char" translate="yes" xml:space="preserve">
           <source>CW</source>
-          <target state="translated">LW</target>
+          <target state="translated">KW</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Avail Subp - NamedType CurrentWeekLbl</note>
         </trans-unit>
