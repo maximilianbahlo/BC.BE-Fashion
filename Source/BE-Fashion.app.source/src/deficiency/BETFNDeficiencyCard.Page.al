@@ -39,7 +39,7 @@ page 5594090 "BET FN Deficiency Card"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Deficiency Template No.';
-                    Caption = 'Vorlagennr.';
+                    Caption = 'Deficiency Template No.';
                 }
                 field(Comment; Rec.Comment)
                 {
