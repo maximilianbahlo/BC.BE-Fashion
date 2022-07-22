@@ -439,7 +439,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
 
                 TempSOToShipStat_GTT."Agent No." := SalesHeader_LT."BET FN Agent No";
                 TempSOToShipStat_GTT.Status := SalesHeader_LT.Status;
-                OnBeforeInsertTempSOToShipStat(SalesHeader_LT, SalesLine_LT, TempSOToShipStat_GTT);
+                OnBeforeInsertTempSOToShipStat(SalesHeader_LT, SalesLine_LT, TempSOToShipStat_GTT, WhsShipLine_LT, PackageLine_LT);
                 TempSOToShipStat_GTT.Insert();
 
             until SalesHeader_LT.Next() = 0;
@@ -477,7 +477,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats")
+    local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats"; var WhsShipLine_LT: Record "Warehouse Shipment Line"; PackageLine_LT: Record "BET FN Package Line")
     begin
 
     end;
