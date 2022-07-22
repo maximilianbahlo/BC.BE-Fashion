@@ -69537,6 +69537,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Header - Field Status - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 965450190 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open,Prepared,SKU per Location calculated,Scan,Finished</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 965450190 - Field 269981148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Inventory</source>
           <target state="translated">Gesamtbestand</target>
@@ -75860,6 +75866,12 @@
           <target state="translated">Status</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Header - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2791382239 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open,Prepared,Outbound Qty. calc.,Inbound Qty. calc.,Released,Finished</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Header - Field Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2791382239 - Field 471668698 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>To-Location Filtertext</source>
@@ -118912,8 +118924,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Deficiency Template No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2596684678 - Control 3461376646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Vorlagennr.</source>
-          <target state="needs-translation"/>
+          <source>Deficiency Template No.</source>
+          <target state="translated">Mängellisten Vorlagennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Deficiency Template No. - Property Caption</note>
         </trans-unit>
