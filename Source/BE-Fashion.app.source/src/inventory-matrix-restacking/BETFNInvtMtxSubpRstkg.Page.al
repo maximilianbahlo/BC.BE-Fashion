@@ -1469,7 +1469,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     var
         i_L: Integer;
         RestackingLbl: Label 'Restacking %1', Comment = '%1';
-        Size_L: array[20] of Code[20];
+        Size_L: array[40] of Code[20];
     begin
         Clear(SizeCaption_G);
         Clear(RestackCaption_G);
