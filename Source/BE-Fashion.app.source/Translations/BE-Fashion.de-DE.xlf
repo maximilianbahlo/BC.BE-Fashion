@@ -11205,6 +11205,336 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Customer Structure Buf - Field VAT Registration No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3077625067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Header</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <target state="translated">Bemerkung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1407200743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created at</source>
+          <target state="translated">Errichten von</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Creation Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 58967329 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memo created</source>
+          <target state="translated">Gutschrift errichtet</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Credit Memo created - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1018779586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memo posted</source>
+          <target state="translated">Guschrift gebucht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Credit Memo posted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 3461376646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Template No.</source>
+          <target state="translated">Mängellisten Vorlagennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Deficiency Template No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <target state="translated">Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 3082308233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Faults</source>
+          <target state="translated">Anzahl Mängel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field No. of Faults - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <target state="translated">Nummernserie</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order No.</source>
+          <target state="translated">Einkaufsbestellungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Order No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 801304080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchaser Code</source>
+          <target state="translated">Einkäufercode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Purchaser Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target state="translated">Herkunftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Source No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target state="translated">Herkunftsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Source Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <target state="translated">Status</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 513339096 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open,Released,Finished</source>
+          <target state="translated">Offen,Freigegeben,Abgeschlossen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 3692706522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount</source>
+          <target state="translated">Gesamtbetrag</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Total Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Name</source>
+          <target state="translated">Kreditor Name</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3077625067 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="translated">Kreditorennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Header - Field Vendor No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Line</source>
+          <target state="translated">Mängellistenzeile</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 592951229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount (LCY)</source>
+          <target state="translated">Betrag (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Amount (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target state="translated">Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <target state="translated">Belegnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 213071998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fault</source>
+          <target state="translated">Mangel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Fault - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indentation</source>
+          <target state="translated">Einrückung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Indentation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <target state="translated">Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target state="translated">Menge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 3522988966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Task No.</source>
+          <target state="translated">Aufgabennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Task No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <target state="translated">Art</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Headline,Task</source>
+          <target state="translated">Kopfzeile,Aufgabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1875492804 - Field 1708449288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <target state="translated">VK-Preis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Line - Field Unit Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Task</source>
+          <target state="translated">Mängellistenaufgabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Field 3280503858 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Quantity</source>
+          <target state="translated">Basiseinheit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Field Base Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="translated">Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target state="translated">Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1793889877 - Field 3323073654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price (LCY)</source>
+          <target state="translated">Preis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Task - Field Price (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Template Header</source>
+          <target state="translated">Mängellistenvorlagekopf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Field 739290757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Template</source>
+          <target state="translated">Standardvorlage</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Field Default Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Field 739290757 - Method 2126772001 - NamedType 1014200491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A default template has already been defined.</source>
+          <target state="translated">Es wurde bereits eine Standardvorlage definiert.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Field Default Template - Method OnValidate - NamedType DefaultTemplateAlreadyDefinedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <target state="translated">Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 160809492 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <target state="translated">Nummernserie</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Header - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Template Line</source>
+          <target state="translated">Mängellistenvorlagenzeile</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 3280503858 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Quantity</source>
+          <target state="translated">Basiseinheit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Base Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target state="translated">Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <target state="translated">Belegnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indentation</source>
+          <target state="translated">Einrückung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Indentation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <target state="translated">Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 3522988966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Task No.</source>
+          <target state="translated">Aufgabennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Task No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <target state="translated">Art</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Headline,Task</source>
+          <target state="translated">Kopfzeile,Aufgabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 3418729499 - Field 1708449288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <target state="translated">VK-Preis (MW)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Deficiency Tmplt Line - Field Unit Price (LCY) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 918426058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dependency Matrix Template</source>
           <target state="translated">Rechenvorschrift Vorlage</target>
@@ -19857,6 +20187,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Colour - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 931866881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Deficiency Acount</source>
+          <target state="translated">Standard Mängelkonto</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Deficiency Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 931866881 - Method 2126772001 - NamedType 2545150152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GL Account %1 does not exist.</source>
+          <target state="translated">Konto %1 existiert nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Deficiency Account - Method OnValidate - NamedType GLAccountDoesNotExistErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 931866881 - Method 2126772001 - NamedType 3474238488" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GL Account %1 is not a direct account.</source>
+          <target state="translated">Konto %1 ist kein direktes Konto. </target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Deficiency Account - Method OnValidate - NamedType GLAccountIsNotDirectAccountErr</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1201104878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Distribution Option</source>
           <target state="translated">Vorgabe Verteiloption</target>
@@ -19910,6 +20258,18 @@
           <target state="translated">Konto %1 ist kein direktes Konto. </target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Default Sanction Account - Method OnValidate - NamedType GLAccountIsNotDirectAccountErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 4235626483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Nos.</source>
+          <target state="translated">Mängellistennummern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Deficiency Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2169924172 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Tmplt. Nos.</source>
+          <target state="translated">Mängellisten Vorlagenummern</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Deficiency Tmplt Nos. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 4172467857 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Picking Proposals</source>
@@ -40907,7 +41267,7 @@
         </trans-unit>
         <trans-unit id="Table 3784562905 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Loc Attr Value Mapping - Field Code - Property Caption</note>
         </trans-unit>
@@ -41093,7 +41453,7 @@
         </trans-unit>
         <trans-unit id="Table 1381288903 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indentation</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einrückung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Location Attr Category - Field Indentation - Property Caption</note>
         </trans-unit>
@@ -88725,6 +89085,72 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Structure Mgt - Method TraverseCustomers - NamedType NoCustomersFoundErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4155033637 - NamedType 789250222" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Close deficiency list without creating a credit memo?</source>
+          <target state="translated">Mängelliste abschließen, obwohl dazu keine Gutschrift erstellt wurde?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CloseDeficiency - NamedType CloseWithoutCreatingCreditMemoQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4155033637 - NamedType 2413451085" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please insert a reason in field %1.</source>
+          <target state="translated">Bitte Grund in Feld %1 angeben.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CloseDeficiency - NamedType InsertReasonInFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4269191029 - NamedType 3590955825" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is nothing to create.</source>
+          <target state="translated">Es gibt nichts zu erstellen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateCreditMemo - NamedType NothingToCreateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4269191029 - NamedType 4066501119" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This Deficiency List already has a Credit Memo.</source>
+          <target state="translated">Zu dieser Mängelliste wurde bereits eine Gutschrift erstellt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateCreditMemo - NamedType DeficiencyListAlreadyHasCreditMemoMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4269191029 - NamedType 330399447" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to create a Credit Memo to this Deficiency List?</source>
+          <target state="translated">Soll zu dieser Mängelliste wirklich eine Gutschrift erstellt werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateCreditMemo - NamedType CreateCreditMemoQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4269191029 - NamedType 3023629427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A Credit Memo has already been posted to this Deficiency List.</source>
+          <target state="translated">Zu dieser Mängelliste wurde bereits eine Gutschrift gebucht.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateCreditMemo - NamedType CreditMemoHasBeenPostedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 4269191029 - NamedType 2519669673" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating Credit Memo</source>
+          <target state="translated">Erstelle Gutschrift</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateCreditMemo - NamedType CreatingCreditMemoMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 3791948862 - NamedType 965484303" size-unit="char" translate="yes" xml:space="preserve">
+          <source>More than one Purchase Order were found to %1 %2.\Do you want to create a Deficiency List per Purchase Order?</source>
+          <target state="translated">Zu %1 %2 wurden mehrere zugeordnete Bestellungen gefunden.\Wollen Sie je Bestellung eine Mängelliste errichten?</target>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateDeficiencyFromReceiptBook - NamedType CreateDeficiencyListQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 3791948862 - NamedType 1240731164" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Deficiency List can be created for %1 %2.</source>
+          <target state="translated">Für %1 %2 kann keine Mängelliste errichtet werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method CreateDeficiencyFromReceiptBook - NamedType NoDeficiencyListCanBeCreatedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 1461570459 - NamedType 4276794448" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot change the Status, because a Credit Memo already exists.</source>
+          <target state="translated">Sie können den Status nicht zurücksetzen, da zu diesem Mangel bereits eine Gutschrift existiert.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method ResetStatus - NamedType CreditMemoAlreadyExistsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1285704772 - Method 1461570459 - NamedType 1806754920" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot change the Status because the Deficiency is already closed.</source>
+          <target state="translated">Sie können den Status nicht zurücksetzen, da diese Mangel bereits abgeschlossen ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Deficiency Mgt - Method ResetStatus - NamedType DeficiencyAlreadyClosedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3599879604 - Method 1954640311 - NamedType 979170043" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table %1 - delete data</source>
           <target state="translated">Tabelle %1 - Daten löschen</target>
@@ -118449,6 +118875,516 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Data Exchange Procs Sts - Control POS New Journal Lines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2596684678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Card</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Comment.</source>
+          <target state="translated">Gibt 'Bemerkung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 58967329 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if a Purchase Credit Memo was created.</source>
+          <target state="translated">Gibt an, ob eine Einkaufsgutschrift erstellt wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Credit Memo created - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 1018779586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if a Purchase Credit Memo was posted.</source>
+          <target state="translated">Gibt an, ob eine Einkaufsgutschrift gebucht wurde.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Credit Memo posted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3461376646 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Deficiency Template No.</source>
+          <target state="translated">Gibt 'Mängellisten Vorlagennr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Deficiency Template No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3461376646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorlagennr.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Deficiency Template No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No.</source>
+          <target state="translated">Gibt 'Nr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Status.</source>
+          <target state="translated">Gibt 'Status' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3692706522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Total Amount.</source>
+          <target state="translated">Gibt 'Gesamtbetrag' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Total Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 419426744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source>
+          <target state="translated">Information</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Creation Date.</source>
+          <target state="translated">Gibt 'Errichtungsdatum' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Creation Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 2202932243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Purchase Order No.</source>
+          <target state="translated">Gibt die Einkaufsbestellnr. an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Order No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 801304080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Purchaser Code.</source>
+          <target state="translated">Gibt 'Einkäufercode' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Purchaser Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3119688693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <target state="translated">Gibt 'Kreditor Name' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="translated">Gibt 'Kreditorennummer' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Control 3471137671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1101333899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action BETFNExtDocs - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1101333899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;External Documents</source>
+          <target state="translated">&amp;Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action BETFNExtDocs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 716614135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action BETFNExtDocsNew - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 716614135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;External Documents</source>
+          <target state="translated">&amp;Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action BETFNExtDocsNew - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1180535208 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memos</source>
+          <target state="translated">Gutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Credit Memos - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1180535208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memos</source>
+          <target state="translated">Gutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Credit Memos - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2599851673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Purch. Credit Memos</source>
+          <target state="translated">Geb. Einkaufsgutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Posted Purch. Credit Memos - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2599851673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Purch. Credit Memos</source>
+          <target state="translated">Geb. Einkaufsgutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Posted Purch. Credit Memos - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <target state="translated">Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2674503554 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Close</source>
+          <target state="translated">Abschließen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Close - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2674503554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Close</source>
+          <target state="translated">Abschließen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Close - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1497229789 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Credit Memo</source>
+          <target state="translated">&amp;Gutschrift errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Create Credit Memo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 1497229789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Credit Memo</source>
+          <target state="translated">&amp;Gutschrift errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Create Credit Memo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 4032263875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Release</source>
+          <target state="translated">Freigeben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Release - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Release</source>
+          <target state="translated">Freigeben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Release - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2071937805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reopen</source>
+          <target state="translated">Status zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Reopen - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2596684678 - Action 2071937805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reopen</source>
+          <target state="translated">Status zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Action Reopen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiencies</source>
+          <target state="translated">Mängellisten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 1407200743 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Creation Date.</source>
+          <target state="translated">Gibt 'Errichtungsdatum' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Creation Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No.</source>
+          <target state="translated">Gibt 'Nr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 2202932243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Order No.</source>
+          <target state="translated">Gibt 'Auftragsnummer' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Order No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 801304080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Purchaser Code.</source>
+          <target state="translated">Gibt 'Einkäufercode' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Purchaser Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 3119688693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <target state="translated">Gibt 'Kreditor Name' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="translated">Gibt 'Kreditorennummer' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Control Vendor No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 1101333899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action BETFNExtDocs - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 1101333899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;External Documents</source>
+          <target state="translated">&amp;Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action BETFNExtDocs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 716614135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the list of attached external documents.</source>
+          <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action BETFNExtDocsNew - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 716614135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;External Documents</source>
+          <target state="translated">&amp;Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action BETFNExtDocsNew - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 1180535208 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memos</source>
+          <target state="translated">Gutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action Credit Memos - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 1180535208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memos</source>
+          <target state="translated">Gutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action Credit Memos - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 2599851673 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Purch. Credit Memos</source>
+          <target state="translated">Geb. Einkaufsgutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action Posted Purch. Credit Memos - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2236954080 - Action 2599851673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Purch. Credit Memos</source>
+          <target state="translated">Geb. Einkaufsgutschriften</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency List - Action Posted Purch. Credit Memos - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 592951229 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Amount (LCY).</source>
+          <target state="translated">Gibt 'Betrag (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Amount (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description 2.</source>
+          <target state="translated">Gibt 'Beschreiung 2' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 213071998 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fault.</source>
+          <target state="translated">Gibt 'Mangel' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Fault - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity.</source>
+          <target state="translated">Gibt 'Menge' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1542515131 - Control 1708449288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Unit Price (LCY).</source>
+          <target state="translated">Gibt 'VK-Preis (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Subpage - Control Unit Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Task</source>
+          <target state="translated">Mängellistenaufgabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Control 3280503858 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Base Quantity.</source>
+          <target state="translated">Gibt 'Basiseinheit' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Control Base Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Code.</source>
+          <target state="translated">Gibt 'Code' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description 2.</source>
+          <target state="translated">Gibt 'Beschreiung 2' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1793889877 - Control 3323073654 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Price (LCY).</source>
+          <target state="translated">Gibt 'Preis (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Task - Control Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Template Card</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Control 739290757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Default Template.</source>
+          <target state="translated">Gibt 'Standardvorlage' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Control Default Template - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No.</source>
+          <target state="translated">Gibt 'Nr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3899263789 - Control 145090533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Card - Control Lines_Ctrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2432614007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Templates</source>
+          <target state="translated">Mängellistenvorlagen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2432614007 - Control 739290757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Default Template.</source>
+          <target state="translated">Gibt 'Standardvorlage' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt List - Control Default Template - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2432614007 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt List - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2432614007 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the No.</source>
+          <target state="translated">Gibt 'Nr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt List - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 3280503858 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Base Quantity.</source>
+          <target state="translated">Gibt 'Basiseinheit' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Base Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt 'Beschreibung' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description 2.</source>
+          <target state="translated">Gibt 'Beschreiung 2' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 3522988966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Task No.</source>
+          <target state="translated">Gibt 'Aufgabennr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Task No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Type.</source>
+          <target state="translated">Gibt 'Art' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Control 1708449288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Unit Price (LCY).</source>
+          <target state="translated">Gibt 'VK-Preis (MW)' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Control Unit Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Action 444232105 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indent left</source>
+          <target state="translated">Nach links einrücken</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Action Indent left - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Action 444232105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indent left</source>
+          <target state="translated">Nach links einrücken</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Action Indent left - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Action 137628648 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indent right</source>
+          <target state="translated">Nach rechts einrücken</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Action Indent right - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 880662797 - Action 137628648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indent right</source>
+          <target state="translated">Nach rechts einrücken</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Tmplt Subp - Action Indent right - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 918426058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dependency Matrix Template</source>
           <target state="translated">Rechenvorschrift Vorlage</target>
@@ -130077,6 +131013,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Action1117300065 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 3879257801 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiencies</source>
+          <target state="translated">Mängellisten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 3879257801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiencies</source>
+          <target state="translated">Mängellisten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency List - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4178348180 - Action 879626873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Receipt Books</source>
           <target state="translated">Wareneingangsbücher</target>
@@ -132081,6 +133029,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Countries/Regions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1971843485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Tasks</source>
+          <target state="translated">Mängellistenaufgaben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency Tasks - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1971843485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Tasks</source>
+          <target state="translated">Mängellistenaufgaben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency Tasks - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1754716017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Templates</source>
+          <target state="translated">Mängellistenvorlagen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency Template List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4178348180 - Action 1754716017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Templates</source>
+          <target state="translated">Mängellistenvorlagen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Deficiency Template List - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4178348180 - Action 4019653096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entry/Exit Points</source>
           <target state="translated">Häfen</target>
@@ -132776,6 +133748,30 @@
           <target state="translated">Gibt an, ob Barcodes mit der BE-Code App erstellt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Create Barcodes with BE-Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 2035640898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency Management</source>
+          <target state="translated">Mängellistenverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Deficiency Management - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 931866881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Default Deficiency Account.</source>
+          <target state="translated">Gibt 'Standard Mängelkonto' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Default Deficiency Account - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 4235626483 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number-series for Deficiencies .</source>
+          <target state="translated">Gibt die Nummernserie für Mängellisten an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Deficiency Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1821077777 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number-series for Deficiency Templates.</source>
+          <target state="translated">Gibt die Nummernserie für Mängellistenvorlagen an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Deficiency Templ. Nos. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 495199604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI</source>
@@ -219465,6 +220461,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Control Vendor/Customer No. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1189321734 - Action 3610178918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency &amp;Lists</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Deficiency &amp;Lists - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1189321734 - Action 3610178918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency &amp;Lists</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Deficiency &amp;Lists - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1189321734 - Action 1357300824 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction &amp;Lists</source>
           <target state="translated">Mängel&amp;listen</target>
@@ -219494,6 +220502,24 @@
           <target state="translated">&amp;Wareneingang errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action &amp;Wareneingang errichten - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1189321734 - Action 2036402103 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create &amp;Deficiency List</source>
+          <target state="translated">&amp;Mängelliste errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Create &amp;Deficiency List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1189321734 - Action 2036402103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create &amp;Deficiency List</source>
+          <target state="translated">&amp;Mängelliste errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Create &amp;Deficiency List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1189321734 - Action 2036402103 - Method 1377591017 - NamedType 1915120546" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to create deficiency lists?</source>
+          <target state="translated">Sollen wirklich Mängellisten erstellt werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book Card - Action Create &amp;Deficiency List - Method OnAction - NamedType CreateDeficiencyListsQst</note>
         </trans-unit>
         <trans-unit id="Page 1189321734 - Action 3566965237 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create &amp;Sanction List</source>
@@ -219656,6 +220682,18 @@
           <target state="translated">Gibt 'Kreditor-/Debitornr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book List - Control Vendor/Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 829591136 - Action 3610178918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency &amp;Lists</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book List - Action Deficiency &amp;Lists - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 829591136 - Action 3610178918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deficiency &amp;Lists</source>
+          <target state="translated">Mängelliste</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Receipt Book List - Action Deficiency &amp;Lists - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 829591136 - Action 1357300824 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction &amp;Lists</source>
@@ -273357,6 +274395,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Def Condition - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 15040694 - Control 1368223338 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+          <source>Specifies the Deficiency Template No.</source>
+          <target state="translated">Gibt 'Mängellisten Vorlagennr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Deficiency Tmplt No - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 15040694 - Control 3136417947 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Specifies the Sanction Template No.</source>
           <target state="translated">Gibt 'Sanktion Vorlagennr.' an.</target>
@@ -293492,6 +294536,12 @@
           <target state="translated">Standard-Kondition</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Vendor Ext - Field BET FN Def Condition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2135938426 - Field 1368223338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Deficiency Template No.</source>
+          <target state="translated">Mängellisten Vorlagennr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Vendor Ext - Field BET FN Deficiency Tmplt No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2135938426 - Field 520149996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
           <source>EDI Partner Code</source>
