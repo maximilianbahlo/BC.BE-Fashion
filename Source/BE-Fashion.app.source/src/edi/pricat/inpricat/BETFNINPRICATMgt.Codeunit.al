@@ -1249,9 +1249,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
-        //FashionSetup_LT.Get();
-        //FashionSetup_LT.TestField("EDI EAN Items allowed");
-
         if INPRICATLine_PT."EAN existing" then
             //Updatefkt. für Artikel- und zugerordnete Artikelinformationen..
             UpdateItemInformation(INPRICATLine_PT)

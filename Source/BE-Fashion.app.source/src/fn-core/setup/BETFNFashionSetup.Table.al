@@ -738,6 +738,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI EAN Items allowed';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#18559 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.2';
         }
         field(600; "Process Chain Nos."; Code[20])
         {

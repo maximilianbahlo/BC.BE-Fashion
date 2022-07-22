@@ -799,10 +799,16 @@ page 5079200 "BET FN Fashion Setup"
                 group(EDI)
                 {
                     Caption = 'EDI';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18559 Pending removal - group will be removed in future updates';
+                    ObsoleteTag = '20.2';
                     field("EDI EAN Items allowed"; Rec."EDI EAN Items allowed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if EDI EAN Items are allowed.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#18559 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.2';
                     }
                 }
                 group("Advice / Ship Difference")
