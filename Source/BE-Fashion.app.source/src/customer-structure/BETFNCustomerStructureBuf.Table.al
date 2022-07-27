@@ -11,6 +11,7 @@ table 5407529 "BET FN Customer Structure Buf"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Customer Structure Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

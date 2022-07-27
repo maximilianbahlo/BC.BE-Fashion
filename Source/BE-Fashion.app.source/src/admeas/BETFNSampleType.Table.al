@@ -9,6 +9,7 @@ table 5138718 "BET FN Sample Type"
     Caption = 'Sample Type';
     DrillDownPageID = "BET FN Sample Type";
     LookupPageID = "BET FN Sample Type";
+    DataClassification = CustomerContent;
 
     fields
     {

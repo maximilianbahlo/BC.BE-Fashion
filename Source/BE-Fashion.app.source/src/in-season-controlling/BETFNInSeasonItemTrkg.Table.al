@@ -9,6 +9,7 @@ table 5407605 "BET FN In Season Item Trkg"
     //                        - DataPerCompany wieder aktiviert
 
     Caption = 'In-Season Item Tracking';
+    DataClassification = CustomerContent;
 
     fields
     {

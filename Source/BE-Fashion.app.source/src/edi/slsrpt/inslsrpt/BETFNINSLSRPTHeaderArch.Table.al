@@ -15,6 +15,7 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
     Caption = 'IN SLSRPT Header Archive';
     DrillDownPageID = "BET FN IN SLSRPT Archive List";
     LookupPageID = "BET FN IN SLSRPT Archive List";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5407520 "BET FN Item Search"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Item Search';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5079460 "BET FN IN SLSRPT Header"
     Caption = 'IN SLSRPT Header';
     DrillDownPageID = "BET FN IN SLSRPT List";
     LookupPageID = "BET FN IN SLSRPT List";
+    DataClassification = CustomerContent;
 
     fields
     {

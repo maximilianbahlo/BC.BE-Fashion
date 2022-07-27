@@ -5,6 +5,7 @@
 table 5407677 "BET FN MDE Process"
 {
     Caption = 'MDE Process';
+    DataClassification = CustomerContent;
 
     fields
     {

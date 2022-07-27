@@ -17,6 +17,7 @@ table 5407700 "BET FN EDI Partner"
     Caption = 'EDI Partner';
     DrillDownPageID = "BET FN EDI Partner List";
     LookupPageID = "BET FN EDI Partner List";
+    DataClassification = CustomerContent;
 
     fields
     {

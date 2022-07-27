@@ -12,6 +12,7 @@ table 5407654 "BET FN Logistic Correction Ln"
     // beterna MTH 15.08.18 div. Optimierungen #1186
 
     Caption = 'Logistic Correction Line';
+    DataClassification = CustomerContent;
 
     fields
     {

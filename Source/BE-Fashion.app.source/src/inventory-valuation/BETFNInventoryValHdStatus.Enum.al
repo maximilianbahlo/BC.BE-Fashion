@@ -13,7 +13,7 @@ enum 5594081 "BET FN Inventory Val Hd Status"
     {
         Caption = 'Open';
     }
-    
+
     /// <summary>
     /// Released.
     /// </summary>

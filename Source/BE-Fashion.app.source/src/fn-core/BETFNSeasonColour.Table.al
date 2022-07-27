@@ -10,6 +10,7 @@ table 5079405 "BET FN Season Colour"
     Caption = 'Season Colour';
     DrillDownPageID = "BET FN Season Colours";
     LookupPageID = "BET FN Season Colours";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -5,6 +5,7 @@
 table 5232712 "BET FN Shipping Agent Trkg No"
 {
     Caption = 'Shipping Agent Tracking No.';
+    DataClassification = CustomerContent;
 
     fields
     {

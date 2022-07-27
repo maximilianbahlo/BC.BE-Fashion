@@ -50,8 +50,8 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                     INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, FromImport_G);
                 end;
             else begin
-                Error(MessageTypeNotAllowedErr);
-            end;
+                    Error(MessageTypeNotAllowedErr);
+                end;
         end;
     end;
 

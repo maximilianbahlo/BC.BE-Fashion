@@ -13,6 +13,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
     Caption = 'Post. Order Correction Header';
     DrillDownPageID = "BET FN Posted Order Cor Lt";
     LookupPageID = "BET FN Posted Order Cor Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

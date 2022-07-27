@@ -11,6 +11,7 @@ table 5138677 "BET FN Model Procedure Tasks"
     Caption = 'Model Procedur Taks';
     DrillDownPageID = "BET FN Model Procedure Tasks";
     LookupPageID = "BET FN Model Procedure Tasks";
+    DataClassification = CustomerContent;
 
     fields
     {

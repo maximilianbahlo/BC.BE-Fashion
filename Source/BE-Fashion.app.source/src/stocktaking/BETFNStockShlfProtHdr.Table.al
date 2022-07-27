@@ -9,6 +9,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
 
     Caption = 'Stockt. Shelf Protocol Header';
     LookupPageID = "BET FN Stock Shlf Prot Hdr Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

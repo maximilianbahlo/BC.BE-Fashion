@@ -572,8 +572,8 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
                 BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'fax', TempSalHeader_GTT."From Fax. No.");         // maxLength: 30 - Fax number of address owner. No required data format.
             if TempSalHeader_GTT."From Email" <> '' then
                 BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'email', TempSalHeader_GTT."From Email");            // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
-                                                                                                                                 //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
-                                                                                                                                 //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
+                                                                                                              //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
+                                                                                                              //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
             BETFNShpgAgtLblMgt.EndNode(Buffer_PTT, 'collectionRequestAddress');
             BETFNShpgAgtLblMgt.EndNode(Buffer_PTT, 'pickup');
         end;

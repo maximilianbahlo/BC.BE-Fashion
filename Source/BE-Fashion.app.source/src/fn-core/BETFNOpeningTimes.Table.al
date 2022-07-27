@@ -8,6 +8,7 @@ table 5079265 "BET FN Opening Times"
     DataCaptionFields = "Location Code";
     DrillDownPageID = "BET FN Opening Times";
     LookupPageID = "BET FN Opening Times";
+    DataClassification = CustomerContent;
 
     fields
     {

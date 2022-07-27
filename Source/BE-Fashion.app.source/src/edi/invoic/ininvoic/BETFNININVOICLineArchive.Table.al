@@ -8,6 +8,7 @@ table 5079478 "BET FN IN INVOIC Line Archive"
     // beterna BL 16.03.2017 : OnDelete Trigger (#891)
 
     Caption = 'IN INVOIC Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -6,6 +6,7 @@ table 5594114 "BET FN Restacking Outbound"
     Caption = 'Restacking outbound Quantity';
     DrillDownPageId = "BET FN Restacking Outbound";
     LookupPageId = "BET FN Restacking Outbound";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -105,11 +106,11 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Qty. to distribute (calc.)';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
         }
         field(50; "Colour Description"; Text[100])
         {
-            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
@@ -117,28 +118,28 @@ table 5594114 "BET FN Restacking Outbound"
         }
         field(51; "Item Description"; Text[100])
         {
-            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(52; "From-Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("From-Location Code")));
             Caption = 'From-Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(53; "From-Location Address"; Text[100])
         {
-            CalcFormula = lookup (Location.Address where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.Address where(Code = field("From-Location Code")));
             Caption = 'From-Location Address';
             Editable = false;
             FieldClass = FlowField;
         }
         field(54; "From-Location City"; Text[100])
         {
-            CalcFormula = lookup (Location.City where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.City where(Code = field("From-Location Code")));
             Caption = 'From-Location City';
             Editable = false;
             FieldClass = FlowField;
@@ -148,7 +149,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Inventory';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
         }
         field(102; "Sales Rate Colour From-Loc."; Decimal)
@@ -156,7 +157,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Sales Rate Colour From-Loc.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(103; "First Receipt Date"; Date)
@@ -170,7 +171,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Qty. Central Whse.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(105; "No. of Weeks First Reeipt"; Integer)
@@ -185,7 +186,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Qty. in Transfer (out)';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
         }
         field(109; "Modified manually"; Boolean)
@@ -204,21 +205,21 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Gross Sales Price';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(202; "Direct Unit Cost"; Decimal)
         {
             BlankZero = true;
             Caption = 'Direct Unit Cost';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(203; "Sales Margin"; Decimal)
         {
             BlankZero = true;
             Caption = 'Sales Margin';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(209; "Cust. Price Group"; Code[10])
         {
@@ -242,13 +243,13 @@ table 5594114 "BET FN Restacking Outbound"
         field(302; "Outbound Qty."; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
                                                                           "From-Location Code" = field("From-Location Code"),
                                                                           "To Ignore" = const(false),
                                                                           "Item No." = field("Item No."),
                                                                           Colour = field(Colour)));
             Caption = 'Outbound Qty.';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
         }
@@ -263,7 +264,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Qty. to distribute';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
 
             trigger OnValidate()
@@ -295,7 +296,7 @@ table 5594114 "BET FN Restacking Outbound"
         }
         field(307; "First To-Location"; Code[10])
         {
-            CalcFormula = lookup ("BET FN Restacking Inbound"."To-Location Code" where("Document No." = field("Document No."),
+            CalcFormula = lookup("BET FN Restacking Inbound"."To-Location Code" where("Document No." = field("Document No."),
                                                                                        "From-Location Code" = field("From-Location Code"),
                                                                                        "Item No." = field("Item No."),
                                                                                        Colour = field(Colour)));
@@ -306,7 +307,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(308; "No. of To-Locations"; Integer)
         {
             BlankZero = true;
-            CalcFormula = count ("BET FN Restacking Inbound" where("Document No." = field("Document No."),
+            CalcFormula = count("BET FN Restacking Inbound" where("Document No." = field("Document No."),
                                                                    "From-Location Code" = field("From-Location Code"),
                                                                    Colour = field(Colour),
                                                                    "Item No." = field("Item No.")));
@@ -319,7 +320,7 @@ table 5594114 "BET FN Restacking Outbound"
             BlankZero = true;
             Caption = 'Sales Margin Percentage';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
     }
 

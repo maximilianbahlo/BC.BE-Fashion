@@ -9,6 +9,7 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
     Caption = 'EDI Item Partner Hierarchy Conversion';
     DrillDownPageID = "BET FN EDI Ptnr ItemHrchy Conv";
     LookupPageID = "BET FN EDI Ptnr ItemHrchy Conv";
+    DataClassification = CustomerContent;
 
     fields
     {

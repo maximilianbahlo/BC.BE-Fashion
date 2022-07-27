@@ -9,6 +9,7 @@ table 5232721 "BET FN Shipping Agt Own Authn"
     Caption = 'Shipping Agent Label Own Authentication';
     DrillDownPageID = "BET FN Shpg Agt Own Authn";
     LookupPageID = "BET FN Shpg Agt Own Authn";
+    DataClassification = CustomerContent;
 
     fields
     {

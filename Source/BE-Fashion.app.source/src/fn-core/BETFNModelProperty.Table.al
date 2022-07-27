@@ -11,6 +11,7 @@ table 5138680 "BET FN Model Property"
     Caption = 'Model Property';
     DrillDownPageID = "BET FN Model Property";
     LookupPageID = "BET FN Model Property";
+    DataClassification = CustomerContent;
 
     fields
     {

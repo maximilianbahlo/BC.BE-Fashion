@@ -7,6 +7,7 @@ table 5079417 "BET FN Correction Entry Item"
     // BEDAV USC 31.05.12 Field 200 Descirption eingefügt
 
     Caption = 'Correction Entry Item';
+    DataClassification = CustomerContent;
 
     fields
     {

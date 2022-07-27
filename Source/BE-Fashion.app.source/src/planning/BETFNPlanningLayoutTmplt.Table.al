@@ -7,6 +7,7 @@ table 5138639 "BET FN Planning Layout Tmplt"
     Caption = 'Planning Layout Template';
     DrillDownPageID = "BET FN Planning Layout Tmplts";
     LookupPageID = "BET FN Planning Layout Tmplts";
+    DataClassification = CustomerContent;
 
     fields
     {

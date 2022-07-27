@@ -5,6 +5,7 @@
 table 5138656 "BET FN Scenario"
 {
     Caption = 'Scenario';
+    DataClassification = CustomerContent;
 
     fields
     {

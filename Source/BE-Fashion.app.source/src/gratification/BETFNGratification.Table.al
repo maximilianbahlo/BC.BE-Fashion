@@ -8,6 +8,7 @@ table 5079246 "BET FN Gratification"
 
     Caption = 'Gratification';
     DataCaptionFields = Type, "No.";
+    DataClassification = CustomerContent;
 
     fields
     {

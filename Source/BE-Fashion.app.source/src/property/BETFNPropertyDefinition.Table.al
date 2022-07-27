@@ -9,6 +9,7 @@ table 5138683 "BET FN Property Definition"
     Caption = 'Property Definitions';
     DrillDownPageID = "BET FN Property Definition";
     LookupPageID = "BET FN Property Definition";
+    DataClassification = CustomerContent;
 
     fields
     {

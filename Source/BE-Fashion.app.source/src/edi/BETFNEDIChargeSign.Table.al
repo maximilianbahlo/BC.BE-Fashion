@@ -7,6 +7,7 @@ table 5407725 "BET FN EDI Charge Sign"
     Caption = 'EDI Charge Sign';
     DrillDownPageID = "BET FN EDI Charge Signs";
     LookupPageID = "BET FN EDI Charge Signs";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5138673 "BET FN Colour Position Text"
     Caption = 'Colour Position Text';
     DrillDownPageID = "BET FN Colour Position Text";
     LookupPageID = "BET FN Colour Position Text";
+    DataClassification = CustomerContent;
 
     fields
     {

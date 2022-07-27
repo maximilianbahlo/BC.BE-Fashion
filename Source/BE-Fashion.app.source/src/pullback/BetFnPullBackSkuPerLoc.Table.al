@@ -4,6 +4,7 @@
 table 5594103 "BET FN Pull Back SKU per Loc."
 {
     Caption = 'Pull Back SKU per Location';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -144,7 +145,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
         }
         field(19; "Size Sequence"; Integer)
         {
@@ -153,21 +154,21 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         }
         field(20; "From Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("From Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("From Location Code")));
             Caption = 'From Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(21; "To Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("To Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("To Location Code")));
             Caption = 'To Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(22; "Colour Description"; Text[50])
         {
-            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Text';
             Editable = false;
@@ -175,7 +176,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         }
         field(23; "Item Description"; Text[100])
         {
-            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;

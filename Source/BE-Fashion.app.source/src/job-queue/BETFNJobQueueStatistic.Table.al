@@ -7,6 +7,7 @@ table 5079231 "BET FN Job Queue Statistic"
     // BEDAV CLI 29.08.16 Fkt. JobQueueStatSetFields --> TODO von Merge
 
     Caption = 'Job Queue Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

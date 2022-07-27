@@ -10,6 +10,7 @@ table 5079455 "BET FN OUT PRICAT Line"
     Caption = 'OUT PRICAT Line';
     DrillDownPageID = "BET FN OUT PRICAT Subpage";
     LookupPageID = "BET FN OUT PRICAT Subpage";
+    DataClassification = CustomerContent;
 
     fields
     {

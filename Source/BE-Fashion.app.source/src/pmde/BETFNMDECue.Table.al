@@ -4,6 +4,7 @@
 /// </summary>
 table 5407685 "BET FN MDE Cue"
 {
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079208 "BET FN Sizes Assigned"
     DataCaptionFields = "Size Run", Size;
     DrillDownPageID = "BET FN Sizes Assigned";
     LookupPageID = "BET FN Sizes Assigned";
+    DataClassification = CustomerContent;
 
     fields
     {

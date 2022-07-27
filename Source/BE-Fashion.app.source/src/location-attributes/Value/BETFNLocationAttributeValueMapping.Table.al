@@ -1,26 +1,31 @@
 table 5079270 "BET FN Loc Attr Value Mapping"
 {
     Caption = 'Location Attribute Value Mapping';
+    DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Table ID"; Integer)
         {
             Caption = 'Table ID';
+            DataClassification = CustomerContent;
         }
         field(2; Code; Code[10])
         {
             Caption = 'No.';
+            DataClassification = CustomerContent;
         }
         field(3; "Location Attribute ID"; Integer)
         {
             Caption = 'Location Attribute ID';
             TableRelation = "BET FN Location Attribute";
+            DataClassification = CustomerContent;
         }
         field(4; "Location Attribute Value ID"; Integer)
         {
             Caption = 'Location Attribute Value ID';
             TableRelation = "BET FN Loc Attr Value".ID;
+            DataClassification = CustomerContent;
         }
     }
 

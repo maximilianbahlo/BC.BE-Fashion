@@ -13,6 +13,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     Caption = 'Notification Template Header';
     DrillDownPageID = "BET FN Notification Tmplt View";
     LookupPageID = "BET FN Notification Tmplt View";
+    DataClassification = CustomerContent;
 
     fields
     {

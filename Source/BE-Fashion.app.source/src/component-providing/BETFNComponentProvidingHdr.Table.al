@@ -9,6 +9,7 @@ table 5407832 "BET FN Component Providing Hdr"
     Caption = 'Component Providing Header';
     DrillDownPageID = "BET FN Component Providing Lt";
     LookupPageID = "BET FN Component Providing Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

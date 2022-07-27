@@ -7,6 +7,7 @@ table 5407523 "BET FN Item Variant Stats Buf"
     // BEDAV USC 17.07.14
 
     Caption = 'Item Variants';
+    DataClassification = CustomerContent;
 
     fields
     {

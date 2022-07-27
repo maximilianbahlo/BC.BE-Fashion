@@ -7,6 +7,7 @@ table 5138647 "BET FN Planning Document D Ref"
     Caption = 'Planning Doc. Date Reference';
     DrillDownPageID = "BET FN Planning Document D Ref";
     LookupPageID = "BET FN Planning Document D Ref";
+    DataClassification = CustomerContent;
 
     fields
     {

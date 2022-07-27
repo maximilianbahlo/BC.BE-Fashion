@@ -12,6 +12,7 @@ table 5079309 "BET FN Posting Order Cor Ln"
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Post. Order Correction Line';
+    DataClassification = CustomerContent;
 
     fields
     {

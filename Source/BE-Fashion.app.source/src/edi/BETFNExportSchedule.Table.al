@@ -7,6 +7,7 @@ table 5407708 "BET FN Export Schedule"
     Caption = 'Export Schedule';
     DrillDownPageID = "BET FN Export Schedule List";
     LookupPageID = "BET FN Export Schedule List";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5079445 "BET FN EDI Colour Conversion"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'EDI Colour Conversion';
+    DataClassification = CustomerContent;
 
     fields
     {

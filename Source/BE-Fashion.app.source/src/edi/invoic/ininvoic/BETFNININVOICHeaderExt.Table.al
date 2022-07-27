@@ -8,6 +8,7 @@ table 5079495 "BET FN IN INVOIC Header Ext"
     //                   wegen Größenlimit ausgelagert aus IN INVOIC Header
 
     Caption = 'IN INVOIC Header Extension';
+    DataClassification = CustomerContent;
 
     fields
     {

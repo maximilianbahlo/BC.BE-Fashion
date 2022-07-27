@@ -6,6 +6,7 @@ table 5594118 "BET FN Restacking To-Loc."
     Caption = 'Restacking To-Location';
     DrillDownPageId = "BET FN Restacking To-Locations";
     LookupPageId = "BET FN Restacking To-Locations";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -22,7 +23,7 @@ table 5594118 "BET FN Restacking To-Loc."
             Caption = 'To-Location Code';
             DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = Location.Code where("BET FN Attached to Company" = filter(<>''));
+            TableRelation = Location.Code where("BET FN Attached to Company" = filter(<> ''));
 
             trigger OnValidate()
             var
@@ -38,13 +39,13 @@ table 5594118 "BET FN Restacking To-Loc."
                                 Location_LT.TestField("BET FN Location Price Group");
                                 "Customer Price Group" := Location_LT."BET FN Location Price Group";
                             end;
-                        // Location_LT."BET FN Type"::"Whole Sale":
-                        //     begin
-                        //         /*
-                        //         Location_LT.TestField("Sales Price Group Purch. Order");
-                        //         "Customer Price Group" := Location_LT."Sales Price Group Purch. Order";
-                        //         */
-                        //     end;
+                    // Location_LT."BET FN Type"::"Whole Sale":
+                    //     begin
+                    //         /*
+                    //         Location_LT.TestField("Sales Price Group Purch. Order");
+                    //         "Customer Price Group" := Location_LT."Sales Price Group Purch. Order";
+                    //         */
+                    //     end;
                     end;
                     Name := Location_LT.Name;
                     Address := Location_LT.Address;
@@ -80,7 +81,7 @@ table 5594118 "BET FN Restacking To-Loc."
         }
         field(300; "Attached to Company"; Text[30])
         {
-            CalcFormula = lookup (Location."BET FN Attached to Company" where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location."BET FN Attached to Company" where(Code = field("To-Location Code")));
             Caption = 'Attached to Company';
             Editable = false;
             FieldClass = FlowField;
@@ -91,9 +92,9 @@ table 5594118 "BET FN Restacking To-Loc."
             BlankZero = true;
             Caption = 'Max. inbound Qty.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
-            
+
             trigger OnValidate()
             begin
                 CheckMinMax();
@@ -104,7 +105,7 @@ table 5594118 "BET FN Restacking To-Loc."
             BlankZero = true;
             Caption = 'Max. Qty. per Colour';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(303; "Min. inbound Qty."; Decimal)
@@ -112,7 +113,7 @@ table 5594118 "BET FN Restacking To-Loc."
             BlankZero = true;
             Caption = 'Min. inbound Qty.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
 
             trigger OnValidate()
@@ -123,10 +124,10 @@ table 5594118 "BET FN Restacking To-Loc."
         field(304; "Inbound Qty."; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
                                                                           "To-Location Code" = field("To-Location Code")));
             Caption = 'Inbound Qty.';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
         }

@@ -7,6 +7,7 @@ table 5232611 "BET FN Notif Temp Rcpt Assgd"
     Caption = 'Notification Template Receip. assigned';
     DrillDownPageID = "BET FN Notif Temp Rcpt Assgd";
     LookupPageID = "BET FN Notif Temp Rcpt Assgd";
+    DataClassification = CustomerContent;
 
     fields
     {

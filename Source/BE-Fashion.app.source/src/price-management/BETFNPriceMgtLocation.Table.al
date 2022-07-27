@@ -8,6 +8,7 @@ table 5079279 "BET FN Price Mgt Location"
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Price Management Location';
+    DataClassification = CustomerContent;
 
     fields
     {

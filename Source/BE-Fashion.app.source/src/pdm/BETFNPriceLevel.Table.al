@@ -9,6 +9,7 @@ table 5138721 "BET FN Price Level"
     Caption = 'Price Level';
     DrillDownPageID = "BET FN Price Level";
     LookupPageID = "BET FN Price Level";
+    DataClassification = CustomerContent;
 
     fields
     {

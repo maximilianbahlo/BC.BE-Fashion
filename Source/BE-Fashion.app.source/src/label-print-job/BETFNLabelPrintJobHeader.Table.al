@@ -7,6 +7,7 @@ table 5079320 "BET FN Label Print Job Header"
     Caption = 'Label Print Job Header';
     DrillDownPageID = "BET FN Label Print Jobs";
     LookupPageID = "BET FN Label Print Jobs";
+    DataClassification = CustomerContent;
 
     fields
     {

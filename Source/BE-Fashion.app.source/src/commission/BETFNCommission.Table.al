@@ -8,6 +8,7 @@ table 5079326 "BET FN Commission"
 
     Caption = 'Commission';
     LookupPageID = "BET FN Commission List";
+    DataClassification = CustomerContent;
 
     fields
     {

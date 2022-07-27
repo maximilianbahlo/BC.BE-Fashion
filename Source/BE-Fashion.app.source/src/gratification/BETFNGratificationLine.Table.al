@@ -10,6 +10,7 @@ table 5079248 "BET FN Gratification Line"
     DataCaptionFields = "Document No.";
     DrillDownPageID = "BET FN Gratification Lns Subp";
     LookupPageID = "BET FN Gratification Lns Subp";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
     // HB LW 28.01.2014 Upgrade R2 gemerget
 
     Caption = 'OUT INVOIC Header Extension';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     Caption = 'Admeas. Prod. Recording Header';
     DrillDownPageID = "BET FN Admeas Prod Rcdg Lt";
     LookupPageID = "BET FN Admeas Prod Rcdg Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

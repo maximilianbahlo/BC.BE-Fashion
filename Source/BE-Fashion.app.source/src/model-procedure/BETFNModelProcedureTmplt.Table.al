@@ -9,6 +9,7 @@ table 5138675 "BET FN Model Procedure Tmplt"
     Caption = 'Model Procedur Template';
     DrillDownPageID = "BET FN Model Procedure Tmplt";
     LookupPageID = "BET FN Model Procedure Tmplt";
+    DataClassification = CustomerContent;
 
     fields
     {

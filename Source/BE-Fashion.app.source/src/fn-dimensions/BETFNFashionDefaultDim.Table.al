@@ -7,6 +7,7 @@ table 5079368 "BET FN Fashion Default Dim"
     // BEDAV BSF 12.03.2015 - Funktion "FashDimCaptions" geändert; neue Funktionen "FashDimCapDescr" und "BuildString"
 
     Caption = 'Default Dimension';
+    DataClassification = CustomerContent;
 
     fields
     {

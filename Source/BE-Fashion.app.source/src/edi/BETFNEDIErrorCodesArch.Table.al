@@ -10,6 +10,7 @@ table 5407706 "BET FN EDI Error Codes  Arch"
     Caption = 'EDI Error Codes Assigned Archive';
     DrillDownPageID = "BET FN EDI Error Codes  Arch";
     LookupPageID = "BET FN EDI Error Codes  Arch";
+    DataClassification = CustomerContent;
 
     fields
     {

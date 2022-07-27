@@ -12,6 +12,7 @@ table 5079483 "BET FN IN DESADV Header Arch"
     Caption = 'IN DESADV Header Archive';
     DrillDownPageID = "BET FN IN DESADV Archive List";
     LookupPageID = "BET FN IN DESADV Archive List";
+    DataClassification = CustomerContent;
 
     fields
     {

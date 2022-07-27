@@ -11,6 +11,7 @@ table 5079202 "BET FN Matrix Buffer"
     // Beterna ROP 26.06.18 - #1139, Option "Line Type" erweitert ("Reference Size")
 
     Caption = 'Matrix Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

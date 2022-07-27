@@ -6,6 +6,7 @@ table 5594117 "BET FN Restacking Inbound"
     Caption = 'Restacking inbound Quantity';
     DrillDownPageId = "BET FN Restacking Inbound";
     LookupPageId = "BET FN Restacking Inbound";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -75,7 +76,7 @@ table 5594117 "BET FN Restacking Inbound"
         }
         field(22; "Item Description"; Text[100])
         {
-            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -94,7 +95,7 @@ table 5594117 "BET FN Restacking Inbound"
         }
         field(33; "Colour Description"; Text[100])
         {
-            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
@@ -105,7 +106,7 @@ table 5594117 "BET FN Restacking Inbound"
             BlankZero = true;
             Caption = 'Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
 
             trigger OnValidate()
             begin
@@ -118,46 +119,46 @@ table 5594117 "BET FN Restacking Inbound"
             BlankZero = true;
             Caption = 'Quantity (calc.)';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
         }
         field(52; "From-Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("From-Location Code")));
             Caption = 'From-Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(53; "From-Location Address"; Text[100])
         {
-            CalcFormula = lookup (Location.Address where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.Address where(Code = field("From-Location Code")));
             Caption = 'From-Location Address';
             Editable = false;
             FieldClass = FlowField;
         }
         field(54; "From-Location City"; Text[100])
         {
-            CalcFormula = lookup (Location.City where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location.City where(Code = field("From-Location Code")));
             Caption = 'From-Location City';
             Editable = false;
             FieldClass = FlowField;
         }
         field(62; "To-Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("To-Location Code")));
             Caption = 'To-Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(63; "To-Location Address"; Text[100])
         {
-            CalcFormula = lookup (Location.Address where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.Address where(Code = field("To-Location Code")));
             Caption = 'To-Location Address';
             Editable = false;
             FieldClass = FlowField;
         }
         field(64; "To-Location City"; Text[100])
         {
-            CalcFormula = lookup (Location.City where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.City where(Code = field("To-Location Code")));
             Caption = 'To-Location City';
             Editable = false;
             FieldClass = FlowField;
@@ -187,11 +188,11 @@ table 5594117 "BET FN Restacking Inbound"
                     if "Add. To-Location Code" = "From-Location Code" then
                         Error(InboundLocation_Err);
                     RestackingInboundQuantity_LT.SetCurrentKey("From-Location Code", "Item No.", Colour);
-                    RestackingInboundQuantity_LT.SetRange("Document No."      , "Document No.");
+                    RestackingInboundQuantity_LT.SetRange("Document No.", "Document No.");
                     RestackingInboundQuantity_LT.SetRange("From-Location Code", "From-Location Code");
-                    RestackingInboundQuantity_LT.SetRange("To-Location Code"  , "Add. To-Location Code");
-                    RestackingInboundQuantity_LT.SetRange("Item No."          , "Item No.");
-                    RestackingInboundQuantity_LT.SetRange(Colour              , Colour);
+                    RestackingInboundQuantity_LT.SetRange("To-Location Code", "Add. To-Location Code");
+                    RestackingInboundQuantity_LT.SetRange("Item No.", "Item No.");
+                    RestackingInboundQuantity_LT.SetRange(Colour, Colour);
                     if not RestackingInboundQuantity_LT.IsEmpty then
                         Error(InboundLocationExists_Err, "Add. To-Location Code", "Item No.", Colour, "From-Location Code");
                 end;
@@ -204,7 +205,7 @@ table 5594117 "BET FN Restacking Inbound"
         }
         field(103; "Split Qty. for No. of Location"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Inbound" where("Document No." = field("Document No."),
+            CalcFormula = count("BET FN Restacking Inbound" where("Document No." = field("Document No."),
                                                                    "Split Line No." = field("Split Line No."),
                                                                    "To Ignore" = const(false)));
             Caption = 'Split Qty. for No. of Location';
@@ -227,9 +228,12 @@ table 5594117 "BET FN Restacking Inbound"
             begin
                 if not "To Ignore" then begin
                     case true of
-                        "To Ignore" = xRec."To Ignore": DiffSplitCount_L := 0;
-                        "To Ignore" and (xRec."To Ignore" = false): DiffSplitCount_L := -1;
-                        ("To Ignore" = false) and xRec."To Ignore": DiffSplitCount_L := 1;
+                        "To Ignore" = xRec."To Ignore":
+                            DiffSplitCount_L := 0;
+                        "To Ignore" and (xRec."To Ignore" = false):
+                            DiffSplitCount_L := -1;
+                        ("To Ignore" = false) and xRec."To Ignore":
+                            DiffSplitCount_L := 1;
                     end;
                     Validate(Quantity, GetSplitQty(DiffSplitCount_L));
                 end else begin
@@ -242,7 +246,7 @@ table 5594117 "BET FN Restacking Inbound"
         }
         field(111; "Item Category"; Code[20])
         {
-            CalcFormula = lookup (Item."Item Category Code" where("No." = field("Item No.")));
+            CalcFormula = lookup(Item."Item Category Code" where("No." = field("Item No.")));
             Caption = 'Item Category';
             Editable = false;
             FieldClass = FlowField;
@@ -277,9 +281,9 @@ table 5594117 "BET FN Restacking Inbound"
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         DeleteNotAllowed_Err: Label 'You can not delete %1 %2 because %3 is present.', Comment = '%1 = Rec.TableCaption; %2 = Rec.GetPosition; %3 = RestackingScanRequest_LT.TableCaption';
     begin
-        RestackingScanRequest_LT.SetRange("Document No."      , "Document No.");
+        RestackingScanRequest_LT.SetRange("Document No.", "Document No.");
         RestackingScanRequest_LT.SetRange("From Location Code", "From-Location Code");
-        RestackingScanRequest_LT.SetRange("To Location Code"  , "To-Location Code");
+        RestackingScanRequest_LT.SetRange("To Location Code", "To-Location Code");
         if not RestackingScanRequest_LT.IsEmpty then
             Error(DeleteNotAllowed_Err, TableCaption, GetPosition(), RestackingScanRequest_LT.TableCaption);
 
@@ -318,16 +322,19 @@ table 5594117 "BET FN Restacking Inbound"
         DiffSplitCount_L: Integer;
     begin
         RestackingInboundQuantity_LT.Reset();
-        RestackingInboundQuantity_LT.SetRange("Document No."  , "Document No.");
+        RestackingInboundQuantity_LT.SetRange("Document No.", "Document No.");
         RestackingInboundQuantity_LT.SetRange("Split Line No.", "Split Line No.");
         RestackingInboundQuantity_LT.SetRange("To Ignore", false);
         RestackingInboundQuantity_LT.SetFilter("Line No.", '<>%1', "Line No.");
         if RestackingInboundQuantity_LT.FindSet(true) then
             repeat
                 case true of
-                    "To Ignore" = xRec."To Ignore"            : DiffSplitCount_L := 0;
-                    "To Ignore" and (xRec."To Ignore" = false): DiffSplitCount_L := -1;
-                    ("To Ignore" = false) and xRec."To Ignore": DiffSplitCount_L := 1;
+                    "To Ignore" = xRec."To Ignore":
+                        DiffSplitCount_L := 0;
+                    "To Ignore" and (xRec."To Ignore" = false):
+                        DiffSplitCount_L := -1;
+                    ("To Ignore" = false) and xRec."To Ignore":
+                        DiffSplitCount_L := 1;
                 end;
                 RestackingInboundQuantity_LT.Validate(Quantity, RestackingInboundQuantity_LT.GetSplitQty(DiffSplitCount_L));
                 RestackingInboundQuantity_LT.Modify();

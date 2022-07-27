@@ -10,6 +10,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
     Caption = 'Planning Entry (DWH)';
     DrillDownPageID = "BET FN Planning Entries DWH";
     LookupPageID = "BET FN Planning Entries DWH";
+    DataClassification = CustomerContent;
 
     fields
     {

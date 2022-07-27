@@ -6,6 +6,7 @@ table 5594104 "BET FN Pull Back Scan Request"
     Caption = 'Pull Back Scan Request';
     DrillDownPageId = "BET FN Pull Back Scan Req.s";
     LookupPageId = "BET FN Pull Back Scan Req.s";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -123,14 +124,14 @@ table 5594104 "BET FN Pull Back Scan Request"
         }
         field(20; "From Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("From Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("From Location Code")));
             Caption = 'From Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(21; "To Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("To Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("To Location Code")));
             Caption = 'To Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -140,7 +141,7 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Quantity Calculated';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Description = 'tmp';
         }
         field(101; "Quantity Picked"; Decimal)
@@ -148,7 +149,7 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Quantity Picked';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Description = 'tmp';
         }
         field(102; "Inventory Quantity"; Decimal)
@@ -156,7 +157,7 @@ table 5594104 "BET FN Pull Back Scan Request"
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Description = 'tmp';
         }
         // beterna CLI 10.11.21 Tabelle nicht vorhanden...

@@ -5,6 +5,7 @@
 table 5232722 "BET FN Fashion Document"
 {
     Caption = 'External Document';
+    DataClassification = CustomerContent;
 
     fields
     {

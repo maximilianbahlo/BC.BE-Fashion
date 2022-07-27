@@ -9,6 +9,7 @@ table 5232580 "BET FN Fashion Cue"
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Caption = 'Fashion Cue';
+    DataClassification = CustomerContent;
 
     fields
     {

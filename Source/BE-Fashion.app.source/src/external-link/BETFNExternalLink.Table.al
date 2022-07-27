@@ -8,6 +8,7 @@ table 5407840 "BET FN External Link"
 
     Caption = 'External Link';
     LookupPageID = "BET FN External Links";
+    DataClassification = CustomerContent;
 
     fields
     {

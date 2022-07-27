@@ -5,6 +5,7 @@
 table 5138663 "BET FN Prod BOM Size Mtx"
 {
     Caption = 'Production BOM Size Matrix';
+    DataClassification = CustomerContent;
 
     fields
     {

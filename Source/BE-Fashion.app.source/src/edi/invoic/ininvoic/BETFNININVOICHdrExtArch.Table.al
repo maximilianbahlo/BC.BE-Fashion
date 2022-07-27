@@ -8,6 +8,7 @@ table 5079496 "BET FN IN INVOIC Hdr Ext Arch"
     //                   wegen Größenlimit ausgelagert aus IN INVOIC Header Archive
 
     Caption = 'IN INVOIC Header Extension Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

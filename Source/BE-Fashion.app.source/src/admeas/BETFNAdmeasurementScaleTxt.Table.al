@@ -9,6 +9,7 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Admeasurement Scale Text';
+    DataClassification = CustomerContent;
 
     fields
     {

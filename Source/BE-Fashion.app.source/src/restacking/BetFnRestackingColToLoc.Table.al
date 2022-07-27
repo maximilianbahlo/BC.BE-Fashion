@@ -6,6 +6,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
     Caption = 'Restacking Colour To-Location';
     DrillDownPageId = "BET FN Restacking Col. To-Loca";
     LookupPageId = "BET FN Restacking Col. To-Loca";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -102,7 +103,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
         }
         field(50; "Colour Description"; Text[100])
         {
-            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
@@ -110,28 +111,28 @@ table 5594119 "BET FN Restacking Col. To-Loc."
         }
         field(51; "Item Description"; Text[100])
         {
-            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(52; "To-Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("To-Location Code")));
             Caption = 'To-Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(53; "To-Location Address"; Text[100])
         {
-            CalcFormula = lookup (Location.Address where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.Address where(Code = field("To-Location Code")));
             Caption = 'To-Location Address';
             Editable = false;
             FieldClass = FlowField;
         }
         field(54; "To-Location City"; Text[100])
         {
-            CalcFormula = lookup (Location.City where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location.City where(Code = field("To-Location Code")));
             Caption = 'To-Location City';
             Editable = false;
             FieldClass = FlowField;
@@ -141,7 +142,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             BlankZero = true;
             Caption = 'Inventory';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
         }
         field(103; "First Receipt Date"; Date)
@@ -155,7 +156,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             BlankZero = true;
             Caption = 'Qty. Central Whse.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(105; "No. of Weeks First Receipt"; Integer)
@@ -176,21 +177,21 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             BlankZero = true;
             Caption = 'Gross Sales Price';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(202; "Direct Unit Cost"; Decimal)
         {
             BlankZero = true;
             Caption = 'Direct Unit Cost';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(203; "Sales Margin"; Decimal)
         {
             BlankZero = true;
             Caption = 'Sales Margin';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
         }
         field(209; "Cust. Price Group"; Code[10])
         {
@@ -216,7 +217,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             BlankZero = true;
             Caption = 'Sales Rate Colour To-Loc.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 2:2;
+            DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(303; Sequence; Integer)
@@ -228,12 +229,12 @@ table 5594119 "BET FN Restacking Col. To-Loc."
         field(304; "Qty. to distribute"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
                                                                           "To-Location Code" = field("To-Location Code"),
                                                                           "Item No." = field("Item No."),
                                                                           Colour = field(Colour)));
             Caption = 'Qty. to distribute';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
             MinValue = 0;

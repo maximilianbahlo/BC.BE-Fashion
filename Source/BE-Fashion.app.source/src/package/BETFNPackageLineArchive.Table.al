@@ -8,6 +8,7 @@ table 5079424 "BET FN Package Line Archive"
     // BEDAV USC 22.11.16 fehlende Felder von Package Line angelegt
 
     Caption = 'Package Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

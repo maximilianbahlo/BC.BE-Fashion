@@ -900,7 +900,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackToLocation_LT: Record "BET FN Restacking To-Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CalcTransferQuantities_Qst: Label 'Do you want to calculate the transfer quantities?';
-        NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment  = '%1 = RestackToLocation_LT.TableCaption';
+        NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment = '%1 = RestackToLocation_LT.TableCaption';
         CalcRestacking_Lbl: Label 'Calculate restacking...\';
         NoColourPerlOcationLines_Err: Label 'No lines %1 existing!';
         LineNo_L: Integer;
@@ -1141,7 +1141,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                   false,                                                 // IsICSale_P
                                   StartDate_P,                                           // StartDate_P
                                   EndDate_P,                                             // EndDate_P
-                                  // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
+                                                                                         // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
                                   '',     // Kreditor Nr.
                                   '',     // Externe PO ID
                                   '',     // Reservierungsnummer LVS

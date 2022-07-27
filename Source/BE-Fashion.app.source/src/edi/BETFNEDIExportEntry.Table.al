@@ -10,6 +10,7 @@ table 5407709 "BET FN EDI Export Entry"
     // beterna SKe 09.04.2019 Korrektur Captions, Textvariablen.
 
     Caption = 'EDI Export Entry';
+    DataClassification = CustomerContent;
 
     fields
     {

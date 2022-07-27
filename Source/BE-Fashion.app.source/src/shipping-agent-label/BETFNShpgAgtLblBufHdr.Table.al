@@ -10,6 +10,7 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
 
     Caption = 'Shipping Agent Label Buffer Header';
     TableType = Temporary;
+    DataClassification = CustomerContent;
 
     fields
     {

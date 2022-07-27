@@ -15,6 +15,7 @@ table 5079214 "BET FN Vendor Colour"
     Caption = 'Vendor Colours';
     DrillDownPageID = "BET FN Vendor Colours";
     LookupPageID = "BET FN Vendor Colours";
+    DataClassification = CustomerContent;
 
     fields
     {

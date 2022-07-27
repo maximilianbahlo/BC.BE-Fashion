@@ -9,6 +9,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
     Caption = 'Posted Document Commission Line';
     DrillDownPageID = "BET FN Posted Doc Comm Lns";
     LookupPageID = "BET FN Posted Doc Comm Lns";
+    DataClassification = CustomerContent;
 
     fields
     {

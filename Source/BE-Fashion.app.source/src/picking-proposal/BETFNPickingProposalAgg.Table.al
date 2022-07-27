@@ -7,6 +7,7 @@ table 5232716 "BET FN Picking Proposal Agg"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Picking Proposal Aggregation';
+    DataClassification = CustomerContent;
 
     fields
     {

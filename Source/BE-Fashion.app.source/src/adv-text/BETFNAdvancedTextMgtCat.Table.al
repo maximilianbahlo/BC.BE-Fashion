@@ -9,6 +9,7 @@ table 5232603 "BET FN Advanced Text Mgt Cat"
     Caption = 'Text Management Category';
     DrillDownPageID = "BET FN Advanced Text Mgt Cats";
     LookupPageID = "BET FN Advanced Text Mgt Cats";
+    DataClassification = CustomerContent;
 
     fields
     {

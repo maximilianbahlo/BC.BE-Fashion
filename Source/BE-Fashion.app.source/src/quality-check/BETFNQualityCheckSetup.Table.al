@@ -8,6 +8,7 @@ table 5407592 "BET FN Quality Check Setup"
     //                      alle Posting Group-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'Quality Check Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

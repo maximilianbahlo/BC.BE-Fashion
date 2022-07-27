@@ -8,6 +8,7 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
 
     Caption = 'EDI Product Group Conversion';
     DrillDownPageID = "BET FN EDI Ptnr Prod Gr Convs";
+    DataClassification = CustomerContent;
 
     fields
     {

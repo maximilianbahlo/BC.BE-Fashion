@@ -9,6 +9,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
     // beterna FD 25.07.17  - DecimalPlaces bei Differenzfeldern 1:1 (von 2:2)
 
     Caption = 'Admeas. Prod. Development Line';
+    DataClassification = CustomerContent;
 
     fields
     {

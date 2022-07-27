@@ -7,6 +7,7 @@ table 5138648 "BET FN Planning Type"
     Caption = 'Planning Type';
     DrillDownPageID = "BET FN Planning Type";
     LookupPageID = "BET FN Planning Type";
+    DataClassification = CustomerContent;
 
     fields
     {

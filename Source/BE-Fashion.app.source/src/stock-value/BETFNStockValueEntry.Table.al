@@ -16,6 +16,7 @@ table 5232589 "BET FN Stock Value Entry"
     Caption = 'Stock Value Entry';
     DrillDownPageID = "BET FN Stock Value Entries";
     LookupPageID = "BET FN Stock Value Entries";
+    DataClassification = CustomerContent;
 
     fields
     {

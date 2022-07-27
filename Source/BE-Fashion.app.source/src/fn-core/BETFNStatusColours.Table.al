@@ -9,6 +9,7 @@ table 5138731 "BET FN Status Colours"
     Caption = 'Status Colours';
     DrillDownPageID = "BET FN Status Colours";
     LookupPageID = "BET FN Status Colours";
+    DataClassification = CustomerContent;
 
     fields
     {

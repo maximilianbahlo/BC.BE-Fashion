@@ -7,6 +7,7 @@ table 5079430 "BET FN Type Of Send Document"
     Caption = 'Type of Document Sending';
     DrillDownPageID = "BET FN Type Of Send Documents";
     LookupPageID = "BET FN Type Of Send Documents";
+    DataClassification = CustomerContent;
 
     fields
     {

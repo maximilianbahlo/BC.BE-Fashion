@@ -1,6 +1,7 @@
 table 5079273 "BET FN Loc Attr Translation"
 {
     Caption = 'Location Attribute Translation';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -9,16 +10,19 @@ table 5079273 "BET FN Loc Attr Translation"
             Caption = 'Attribute ID';
             NotBlank = true;
             TableRelation = "BET FN Location Attribute";
+            DataClassification = CustomerContent;
         }
         field(2; "Language Code"; Code[10])
         {
             Caption = 'Language Code';
             NotBlank = true;
             TableRelation = Language;
+            DataClassification = CustomerContent;
         }
         field(3; Name; Text[250])
         {
             Caption = 'Name';
+            DataClassification = CustomerContent;
         }
     }
 

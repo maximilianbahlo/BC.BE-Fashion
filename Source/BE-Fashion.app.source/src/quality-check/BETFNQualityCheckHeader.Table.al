@@ -11,6 +11,7 @@ table 5407590 "BET FN Quality Check Header"
 
     Caption = 'Quality Check Header';
     DataCaptionFields = "No.", "Order No.", "Item No.";
+    DataClassification = CustomerContent;
 
     fields
     {

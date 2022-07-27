@@ -9,6 +9,7 @@ table 5079408 "BET FN Location Group"
     Caption = 'Location Group';
     DrillDownPageID = "BET FN Location Group";
     LookupPageID = "BET FN Location Group";
+    DataClassification = CustomerContent;
 
     fields
     {

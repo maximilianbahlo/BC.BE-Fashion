@@ -7,6 +7,7 @@ table 5232667 "BET FN Shipping Agent Serv Opt"
     Caption = 'Shipping Agent Service Option';
     DrillDownPageID = "BET FN Shipping Agt Serv Opts";
     LookupPageID = "BET FN Shipping Agt Serv Opts";
+    DataClassification = CustomerContent;
 
     fields
     {

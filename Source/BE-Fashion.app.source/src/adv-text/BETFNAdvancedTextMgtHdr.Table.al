@@ -10,6 +10,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     Caption = 'Text Management Header';
     DrillDownPageID = "BET FN Advanced Text Mgt Lt";
     LookupPageID = "BET FN Advanced Text Mgt Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

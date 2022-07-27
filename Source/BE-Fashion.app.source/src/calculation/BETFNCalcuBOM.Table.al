@@ -8,6 +8,7 @@ table 5138670 "BET FN Calcu BOM"
     // beterna CLI 09.12.2018 - Feld 31 Product Group Code im Zuge Upgrade auf BC130 gelöscht
 
     Caption = 'Calculation BOM';
+    DataClassification = CustomerContent;
 
     fields
     {

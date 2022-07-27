@@ -7,6 +7,7 @@ table 5232605 "BET FN Intercompany Setup"
     // BEDAV THK 28.02.17 - Feld 11
 
     Caption = 'IC Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5407720 "BET FN IN INVRPT Line Archive"
     //                         OnDelete
 
     Caption = 'IN INVRPT Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

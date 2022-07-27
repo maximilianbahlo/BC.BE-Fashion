@@ -4,6 +4,7 @@
 /// </summary>
 table 5407731 "BET FN Admeas Prod Rec Txt"
 {
+    DataClassification = CustomerContent;
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
 

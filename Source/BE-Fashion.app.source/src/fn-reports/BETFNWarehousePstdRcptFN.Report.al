@@ -504,7 +504,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
-                
+
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Create Barcodes with BE-Code" then begin
                     BETCODFunctions.SetHeight(5); //adjust inches if size in rdlc changes

@@ -11,6 +11,7 @@ table 5407723 "BET FN IN ORDERS Line Archive"
     //                         OnDelete
 
     Caption = 'IN ORDERS Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

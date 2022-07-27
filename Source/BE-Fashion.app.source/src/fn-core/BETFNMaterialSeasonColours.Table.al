@@ -8,6 +8,7 @@ table 5138704 "BET FN Material Season Colours"
     DataCaptionFields = "Material Code";
     DrillDownPageID = "BET FN Material Season Colours";
     LookupPageID = "BET FN Material Season Colours";
+    DataClassification = CustomerContent;
 
     fields
     {

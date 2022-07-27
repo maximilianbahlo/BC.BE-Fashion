@@ -9,6 +9,7 @@ table 5407728 "BET FN Factories Assigned"
     Caption = 'Factories assigned';
     DrillDownPageID = "BET FN Factories Assigned";
     LookupPageID = "BET FN Factories Assigned";
+    DataClassification = CustomerContent;
 
     fields
     {

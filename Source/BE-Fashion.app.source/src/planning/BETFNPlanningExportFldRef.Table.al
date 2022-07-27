@@ -5,6 +5,7 @@
 table 5138640 "BET FN Planning Export Fld Ref"
 {
     Caption = 'Planning Export Fieldreference';
+    DataClassification = CustomerContent;
 
     fields
     {

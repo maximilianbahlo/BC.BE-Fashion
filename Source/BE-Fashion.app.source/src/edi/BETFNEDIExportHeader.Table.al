@@ -10,6 +10,7 @@ table 5407711 "BET FN EDI Export Header"
     Caption = 'EDI Export Header';
     DrillDownPageID = "BET FN EDI Export List";
     LookupPageID = "BET FN EDI Export List";
+    DataClassification = CustomerContent;
 
     fields
     {

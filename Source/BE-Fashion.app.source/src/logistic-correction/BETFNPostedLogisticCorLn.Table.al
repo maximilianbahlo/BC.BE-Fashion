@@ -9,6 +9,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Posted Logistic Correction Line';
+    DataClassification = CustomerContent;
 
     fields
     {

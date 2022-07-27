@@ -13,6 +13,7 @@ table 5079415 "BET FN Package Header"
     Caption = 'Package Header';
     DrillDownPageID = "BET FN Package List";
     LookupPageID = "BET FN Package List";
+    DataClassification = CustomerContent;
 
     fields
     {

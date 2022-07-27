@@ -13,6 +13,7 @@ table 5079375 "BET FN NOS Proposal Line"
     Caption = 'NOS Proposal Line';
     DrillDownPageID = "BET FN NOS Proposal Line List";
     LookupPageID = "BET FN NOS Proposal Line List";
+    DataClassification = CustomerContent;
 
     fields
     {

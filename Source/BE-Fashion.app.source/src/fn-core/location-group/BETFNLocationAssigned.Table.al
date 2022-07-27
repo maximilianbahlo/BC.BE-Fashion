@@ -5,6 +5,7 @@
 table 5079409 "BET FN Location Assigned"
 {
     Caption = 'Location assigned';
+    DataClassification = CustomerContent;
 
     fields
     {

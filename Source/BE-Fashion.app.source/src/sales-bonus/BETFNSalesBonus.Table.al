@@ -7,6 +7,7 @@ table 5079347 "BET FN Sales Bonus"
     Caption = 'Sales Bonus Codes';
     DrillDownPageID = "BET FN Sales Bonus";
     LookupPageID = "BET FN Sales Bonus";
+    DataClassification = CustomerContent;
 
     fields
     {

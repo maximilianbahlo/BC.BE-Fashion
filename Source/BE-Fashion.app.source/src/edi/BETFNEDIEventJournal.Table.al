@@ -9,6 +9,7 @@ table 5079487 "BET FN EDI Event Journal"
     Caption = 'EDI Event Journal';
     DrillDownPageID = "BET FN EDI Event Journal";
     LookupPageID = "BET FN EDI Event Journal";
+    DataClassification = CustomerContent;
 
     fields
     {

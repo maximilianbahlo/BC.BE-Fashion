@@ -9,6 +9,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
     //                         OnDelete Trigger (#891)
 
     Caption = 'IN ORDRSP Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

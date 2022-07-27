@@ -273,7 +273,7 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'LevelOfDetails', 'ALL_CHECK_POINTS');        // Checkpoint Detail Indicator ALL_CHECK_POINTS oder LAST_CHECK_POINT_ONLY
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'PiecesEnabled', 'S');                        // Pieces Indicator B=Both Piece and Shipment/S=Shipment Details Only/P=Piece Details Only
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'EstimatedDeliveryDateEnabled', '1');         // 1=EDD requested/0=EDD not requested (Estimated Delivery Date is not always returned
-                                                                                                                  // and is subject to the scans by the DHL Operations team)
+                                                                                               // and is subject to the scans by the DHL Operations team)
         BETFNShpgAgtLblMgt.EndNode(Buffer_PTT, 'dhl:TrackingRequest');
         BETFNShpgAgtLblMgt.EndNode(Buffer_PTT, 'trackingRequest');
         BETFNShpgAgtLblMgt.EndNode(Buffer_PTT, 'trac:trackShipmentRequest');

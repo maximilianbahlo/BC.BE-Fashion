@@ -10,6 +10,7 @@ table 5079237 "BET FN Agents Assigned"
     Caption = 'Agents Assigned';
     DrillDownPageID = "BET FN Agents Assigned List";
     LookupPageID = "BET FN Agents Assigned List";
+    DataClassification = CustomerContent;
 
     fields
     {

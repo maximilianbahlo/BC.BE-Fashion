@@ -12,6 +12,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
     Caption = 'Collective Invoice List Header';
     DrillDownPageID = "BET FN Collective Inv Lt Lt";
     LookupPageID = "BET FN Collective Inv Lt Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

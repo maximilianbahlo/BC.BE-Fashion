@@ -9,6 +9,7 @@ table 5138674 "BET FN Colour Position Mtx Txt"
     Caption = 'Colour Position Matrix Text';
     DrillDownPageID = "BET FN Colour Position Mtx Txt";
     LookupPageID = "BET FN Colour Position Mtx Txt";
+    DataClassification = CustomerContent;
 
     fields
     {

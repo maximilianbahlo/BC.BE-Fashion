@@ -5,7 +5,7 @@
 codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 {
     Access = Internal;
-    
+
     trigger OnRun()
     var
         ModeUnknownErr: Label 'Interface "DHL Versenden": Mode %1 unknown.', Comment = '%1';

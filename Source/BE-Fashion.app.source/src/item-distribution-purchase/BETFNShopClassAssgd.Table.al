@@ -9,6 +9,7 @@ table 5079314 "BET FN Shop Class Assgd"
     Caption = 'Shop Classes Assigned';
     DrillDownPageID = "BET FN Shop Class Assgd";
     LookupPageID = "BET FN Shop Class Assgd";
+    DataClassification = CustomerContent;
 
     fields
     {

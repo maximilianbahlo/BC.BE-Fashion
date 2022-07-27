@@ -5,6 +5,7 @@
 table 5079341 "BET FN Fashion Ansis View Txt"
 {
     Caption = 'Item Analysis View Text';
+    DataClassification = CustomerContent;
 
     fields
     {

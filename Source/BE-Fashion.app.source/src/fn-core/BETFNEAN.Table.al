@@ -21,6 +21,7 @@ table 5079220 "BET FN EAN"
     DataCaptionFields = "Code", "Item No.";
     DrillDownPageID = "BET FN EAN List";
     LookupPageID = "BET FN EAN List";
+    DataClassification = CustomerContent;
 
     fields
     {

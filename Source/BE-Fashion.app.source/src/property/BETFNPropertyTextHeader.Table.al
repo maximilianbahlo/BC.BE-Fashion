@@ -7,6 +7,7 @@ table 5138684 "BET FN Property Text Header"
     Caption = 'Property Text Header';
     DrillDownPageID = "BET FN Property Text Header";
     LookupPageID = "BET FN Property Text Header";
+    DataClassification = CustomerContent;
 
     fields
     {

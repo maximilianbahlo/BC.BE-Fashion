@@ -4,6 +4,7 @@
 /// </summary>
 table 5138651 "BET FN Reference Value Cube"
 {
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5138652 "BET FN Planning Statistic"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Planning Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

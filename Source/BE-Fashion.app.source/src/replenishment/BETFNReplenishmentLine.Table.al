@@ -10,6 +10,7 @@ table 5079397 "BET FN Replenishment Line"
     // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Replenishment Line';
+    DataClassification = CustomerContent;
 
     fields
     {

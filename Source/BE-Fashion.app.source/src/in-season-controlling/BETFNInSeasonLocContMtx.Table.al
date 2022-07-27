@@ -8,6 +8,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
     //                         - Sec.-Key "Branch Sales Rate,Location Code" hinzugefügt
 
     Caption = 'In-Season Loc. Cont. Matrix';
+    DataClassification = CustomerContent;
 
     fields
     {

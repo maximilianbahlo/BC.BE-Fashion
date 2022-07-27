@@ -9,6 +9,7 @@ table 5079475 "BET FN IN INVOIC Header"
     Caption = 'IN INVOIC Header';
     DrillDownPageID = "BET FN IN INVOIC List";
     LookupPageID = "BET FN IN INVOIC List";
+    DataClassification = CustomerContent;
 
     fields
     {

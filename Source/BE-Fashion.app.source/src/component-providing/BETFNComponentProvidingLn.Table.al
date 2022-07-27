@@ -9,6 +9,7 @@ table 5407833 "BET FN Component Providing Ln"
     Caption = 'Component Providing Line';
     DrillDownPageID = "BET FN Component Providing Lns";
     LookupPageID = "BET FN Component Providing Lns";
+    DataClassification = CustomerContent;
 
     fields
     {

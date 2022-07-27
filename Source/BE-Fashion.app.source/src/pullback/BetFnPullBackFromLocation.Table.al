@@ -4,6 +4,7 @@
 table 5594102 "BET FN Pull Back From Location"
 {
     Caption = 'Pull Back From Location';
+    DataClassification = CustomerContent;
 
     fields
     {

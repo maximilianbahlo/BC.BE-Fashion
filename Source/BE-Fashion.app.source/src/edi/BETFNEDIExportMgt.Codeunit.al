@@ -274,126 +274,126 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 end;
             EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT":
                 begin
-                case SourceType_P of
-                    Database::"Sales Header":
-                        begin
-                            if not SalesHeader_LT.Get(SourceSubtype_P, SourceNo_P) then
-                                exit(false);
+                    case SourceType_P of
+                        Database::"Sales Header":
+                            begin
+                                if not SalesHeader_LT.Get(SourceSubtype_P, SourceNo_P) then
+                                    exit(false);
 
-                            if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
-                                (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Order) then
-                                exit(false);
+                                if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
+                                    (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Order) then
+                                    exit(false);
 
-                            if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
-                                (SalesHeader_LT.Status <> SalesHeader_LT.Status::Released) then
-                                exit(false);
+                                if (SalesHeader_LT."Document Type" <> SalesHeader_LT."Document Type"::Quote) and
+                                    (SalesHeader_LT.Status <> SalesHeader_LT.Status::Released) then
+                                    exit(false);
 
-                            if SalesHeader_LT."Sell-to Customer No." = '' then
-                                exit(false);
+                                if SalesHeader_LT."Sell-to Customer No." = '' then
+                                    exit(false);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
+                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LT."Sell-to Customer No.", 0);
 
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
+                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                if not EDIPartner_LT."Create OUT PRICAT" then begin
+                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                RecRef_L.GetTable(SalesHeader_LT);
+                                if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                exit(true);
                             end;
+                        Database::"Sales Header Archive":
+                            begin
+                                SalesHeaderArchive_LT.Reset();
+                                SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
+                                SalesHeaderArchive_LT.SetRange("Document Type", SourceSubtype_P);
+                                SalesHeaderArchive_LT.SetRange("No.", SourceNo_P);
+                                SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
+                                if not SalesHeaderArchive_LT.FindLast() then
+                                    exit(false);
 
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
+                                if SalesHeaderArchive_LT."Sell-to Customer No." = '' then
+                                    exit(false);
+
+                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeaderArchive_LT."Sell-to Customer No.", 0);
+
+                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                if not EDIPartner_LT."Create OUT PRICAT" then begin
+                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                exit(true);
                             end;
+                        Database::"Posted Whse. Shipment Header":
+                            begin
+                                if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                                    exit(false);
 
-                            RecRef_L.GetTable(SalesHeader_LT);
-                            if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
+                                if not (PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line") then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                                    exit(false);
+
+                                if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                                    exit(false);
+
+                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+
+                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                if not EDIPartner_LT."Create OUT PRICAT" then begin
+                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                RecRef_L.GetTable(PostedWhseShipmentHeader_LT); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
+                                if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                exit(true);
                             end;
+                        Database::"Sales Shipment Header":
+                            begin
+                                if not SalesShipmentHeader_LT.Get(SourceNo_P) then
+                                    exit(false);
 
-                            exit(true);
-                        end;
-                    Database::"Sales Header Archive":
-                        begin
-                            SalesHeaderArchive_LT.Reset();
-                            SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
-                            SalesHeaderArchive_LT.SetRange("Document Type", SourceSubtype_P);
-                            SalesHeaderArchive_LT.SetRange("No.", SourceNo_P);
-                            SalesHeaderArchive_LT.SetRange("BET FN Last Archived Version", true); //BEDAV BL 02.01.2017
-                            if not SalesHeaderArchive_LT.FindLast() then
-                                exit(false);
+                                if SalesShipmentHeader_LT."Sell-to Customer No." = '' then
+                                    exit(false);
 
-                            if SalesHeaderArchive_LT."Sell-to Customer No." = '' then
-                                exit(false);
+                                EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesShipmentHeader_LT."Sell-to Customer No.", 0);
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeaderArchive_LT."Sell-to Customer No.", 0);
+                                if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
+                                    ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
 
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
+                                if not EDIPartner_LT."Create OUT PRICAT" then begin
+                                    ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
+                                    exit(false);
+                                end;
+
+                                exit(true);
                             end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    Database::"Posted Whse. Shipment Header":
-                        begin
-                            if not PostedWhseShipmentHeader_LT.Get(SourceNo_P) then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
-                                exit(false);
-
-                            if not (PostedWhseShipmentHeader_LT."BET FN Source Type" = Database::"Sales Line") then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
-                                exit(false);
-
-                            if PostedWhseShipmentHeader_LT."BET FN Destination No" = '' then //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."BET FN Destination No", 0); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            RecRef_L.GetTable(PostedWhseShipmentHeader_LT); //BEDAV BL 23.12.2016 statt PostedWhseReceiptHeader_LT
-                            if not OUTPRICATMgt_LT.CheckCreateOUTPRICATOnOrderType(RecRef_L) and not IsManualCall_P then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistForErr, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    Database::"Sales Shipment Header":
-                        begin
-                            if not SalesShipmentHeader_LT.Get(SourceNo_P) then
-                                exit(false);
-
-                            if SalesShipmentHeader_LT."Sell-to Customer No." = '' then
-                                exit(false);
-
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesShipmentHeader_LT."Sell-to Customer No.", 0);
-
-                            if not EDIPartner_LT.Get(EDIPartnerCode_L) then begin
-                                ErrorText_P := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            if not EDIPartner_LT."Create OUT PRICAT" then begin
-                                ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT PRICAT"), EDIPartnerCode_L);
-                                exit(false);
-                            end;
-
-                            exit(true);
-                        end;
-                    else
-                        exit(false);
-                end;
+                        else
+                            exit(false);
+                    end;
                 end;
             EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP":
                 begin

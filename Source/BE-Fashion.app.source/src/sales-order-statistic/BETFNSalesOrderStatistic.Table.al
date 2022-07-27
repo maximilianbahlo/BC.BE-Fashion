@@ -10,6 +10,7 @@ table 5079411 "BET FN Sales Order Statistic"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Sales Order Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

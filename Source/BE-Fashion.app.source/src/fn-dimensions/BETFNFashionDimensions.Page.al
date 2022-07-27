@@ -150,8 +150,8 @@ page 5079387 "BET FN Fashion Dimensions"
                                     Clear(Dim10_GP);
                                 end
                             else begin
-                                Error(CodeNotAllocatedErr, Rec.Code);
-                            end;
+                                    Error(CodeNotAllocatedErr, Rec.Code);
+                                end;
                         end;
                     end;
                 }

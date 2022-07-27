@@ -13,6 +13,7 @@ table 5079313 "BET FN Availability Matrix Ln"
 
     Caption = 'Availability Matrix Line';
     DataCaptionFields = "Item No.";
+    DataClassification = CustomerContent;
 
     fields
     {

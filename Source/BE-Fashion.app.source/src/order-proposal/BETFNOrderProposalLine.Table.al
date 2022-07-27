@@ -15,6 +15,7 @@ table 5232711 "BET FN Order Proposal Line"
     Caption = 'Order Proposal Line';
     DrillDownPageID = "BET FN Order Proposal Lines";
     LookupPageID = "BET FN Order Proposal Lines";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5079457 "BET FN IN Orders Line"
     // BEDAV BL 06.05.2016 : neue Felder 108 + 109
 
     Caption = 'IN ORDERS Line';
+    DataClassification = CustomerContent;
 
     fields
     {

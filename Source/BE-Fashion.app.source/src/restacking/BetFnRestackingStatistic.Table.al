@@ -4,6 +4,7 @@
 table 5594116 "BET FN Restacking Statistic"
 {
     Caption = 'Restacking Quantity Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -37,7 +38,7 @@ table 5594116 "BET FN Restacking Statistic"
             BlankZero = true;
             Caption = 'Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
 
             trigger OnValidate()
             begin
@@ -49,7 +50,7 @@ table 5594116 "BET FN Restacking Statistic"
             BlankZero = true;
             Caption = 'Location Inventory old';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
 
             trigger OnValidate()
@@ -62,7 +63,7 @@ table 5594116 "BET FN Restacking Statistic"
             BlankZero = true;
             Caption = 'Location Inventory new';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
         }
         field(100; Grouping; Option)

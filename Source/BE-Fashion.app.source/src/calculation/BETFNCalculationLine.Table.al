@@ -8,6 +8,7 @@ table 5138667 "BET FN Calculation Line"
     // SKe 24.08.2021 - #15228 rename Sales Type/Sales Code to Applies-to.
 
     Caption = 'Calculation Line';
+    DataClassification = CustomerContent;
 
     fields
     {

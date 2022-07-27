@@ -7,6 +7,7 @@ table 5407522 "BET FN Related Sales Order Buf"
     // BEDAV USC 17.07.14
 
     Caption = 'Related Sales Orders';
+    DataClassification = CustomerContent;
 
     fields
     {

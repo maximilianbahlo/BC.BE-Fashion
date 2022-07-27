@@ -8,6 +8,7 @@ table 5079235 "BET FN Rounded Prices Header"
     DataCaptionFields = "Code";
     DrillDownPageID = "BET FN Rounded Prices List";
     LookupPageID = "BET FN Rounded Prices List";
+    DataClassification = CustomerContent;
 
     fields
     {

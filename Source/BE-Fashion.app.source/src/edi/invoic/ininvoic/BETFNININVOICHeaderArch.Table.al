@@ -11,6 +11,7 @@ table 5079477 "BET FN IN INVOIC Header Arch"
     Caption = 'IN INVOIC Header Archive';
     DrillDownPageID = "BET FN IN INVOIC Archive List";
     LookupPageID = "BET FN IN INVOIC Archive List";
+    DataClassification = CustomerContent;
 
     fields
     {

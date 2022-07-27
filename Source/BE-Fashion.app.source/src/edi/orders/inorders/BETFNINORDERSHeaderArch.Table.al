@@ -15,6 +15,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
     Caption = 'IN ORDERS Header Archive';
     DrillDownPageID = "BET FN IN ORDERS List";
     LookupPageID = "BET FN IN ORDERS List";
+    DataClassification = CustomerContent;
 
     fields
     {

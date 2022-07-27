@@ -8,6 +8,7 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
     DrillDownPageID = "BET FN Regd Whse Activ Rqsts";
     LookupPageID = "BET FN Regd Whse Activ Rqsts";
     PasteIsValid = false;
+    DataClassification = CustomerContent;
 
     fields
     {

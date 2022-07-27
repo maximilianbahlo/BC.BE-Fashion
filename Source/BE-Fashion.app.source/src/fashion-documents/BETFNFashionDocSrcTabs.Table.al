@@ -5,6 +5,7 @@
 table 5232724 "BET FN Fashion Doc Src Tabs"
 {
     Caption = 'External Document Source Tables';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -4,6 +4,7 @@
 /// </summary>
 table 5138653 "BET FN Planning Ent Info Temp"
 {
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5138711 "BET FN Collection Delivery Tms"
     Caption = 'Collection Delivery Terms';
     DrillDownPageID = "BET FN Collection Delivery Tms";
     LookupPageID = "BET FN Collection Delivery Tms";
+    DataClassification = CustomerContent;
 
     fields
     {

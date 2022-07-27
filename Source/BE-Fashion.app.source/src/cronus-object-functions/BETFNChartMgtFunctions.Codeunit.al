@@ -314,16 +314,16 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
             MeasureName_P := Format(JsonTokenMeasureName_L);
             DeleteChars(MeasureName_P);
         end;
-        
+
         if JsonObject_P.get('XValueString', JsonTokenXValueString_L) then begin
             XValueString_P := Format(JsonTokenXValueString_L);
             DeleteChars(XValueString_P);
         end;
-        
-        if JsonObject_P.Get('YValues',JsonTokenYValue_L) then begin
+
+        if JsonObject_P.Get('YValues', JsonTokenYValue_L) then begin
             YValueString_L := Format(JsonTokenYValue_L);
             DeleteChars(YValueString_L);
-            if Evaluate(YValue_L,YValueString_L) then
+            if Evaluate(YValue_L, YValueString_L) then
                 YValue_P := YValue_L;
         end;
     end;

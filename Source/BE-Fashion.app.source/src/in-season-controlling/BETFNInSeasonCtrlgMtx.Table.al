@@ -31,6 +31,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
     // beterna CLI 09.07.2019 #1318 Feld 116 "Last Order No." erweitert (Code10 > Code20)
 
     Caption = 'In-Season Controlling Matrix';
+    DataClassification = CustomerContent;
 
     fields
     {

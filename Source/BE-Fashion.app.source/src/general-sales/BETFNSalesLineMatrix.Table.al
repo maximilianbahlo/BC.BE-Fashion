@@ -13,6 +13,7 @@ table 5079331 "BET FN Sales Line Matrix"
     DataCaptionFields = "Document Type", "Document No.";
     DrillDownPageID = "BET FN Sales Line Matrix";
     LookupPageID = "BET FN Sales Line Matrix";
+    DataClassification = CustomerContent;
 
     fields
     {

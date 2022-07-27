@@ -11,6 +11,7 @@ table 5079336 "BET FN Document Commission Ln"
     Caption = 'Document Commission Line';
     DrillDownPageID = "BET FN Document Commission Lns";
     LookupPageID = "BET FN Document Commission Lns";
+    DataClassification = CustomerContent;
 
     fields
     {

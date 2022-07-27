@@ -10,6 +10,7 @@ table 5079255 "BET FN Supplier Condition"
     Caption = 'Supply Condition';
     DrillDownPageID = "BET FN Supplier Conditions";
     LookupPageID = "BET FN Supplier Conditions";
+    DataClassification = CustomerContent;
 
     fields
     {

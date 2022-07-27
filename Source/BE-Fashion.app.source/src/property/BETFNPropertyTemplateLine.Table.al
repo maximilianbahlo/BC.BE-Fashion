@@ -5,6 +5,7 @@
 table 5138687 "BET FN Property Template Line"
 {
     Caption = 'Property Template Line';
+    DataClassification = CustomerContent;
 
     fields
     {

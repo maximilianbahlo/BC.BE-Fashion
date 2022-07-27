@@ -1,6 +1,7 @@
 table 5079271 "BET FN Loc Attr Value Select"
 {
     Caption = 'Location Attribute Value Selection';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -8,6 +9,7 @@ table 5079271 "BET FN Loc Attr Value Select"
         {
             Caption = 'Attribute Name';
             NotBlank = true;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -23,6 +25,7 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(2; Value; Text[250])
         {
             Caption = 'Value';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -62,26 +65,32 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(3; "Attribute ID"; Integer)
         {
             Caption = 'Attribute ID';
+            DataClassification = CustomerContent;
         }
         field(6; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            DataClassification = CustomerContent;
         }
         field(7; "Attribute Type"; Enum "BET FN Loc Attr Field Type")
         {
             Caption = 'Attribute Type';
+            DataClassification = CustomerContent;
         }
         field(8; "Inherited-From Table ID"; Integer)
         {
             Caption = 'Inherited-From Table ID';
+            DataClassification = CustomerContent;
         }
         field(9; "Inherited-From Key Value"; Code[20])
         {
             Caption = 'Inherited-From Key Value';
+            DataClassification = CustomerContent;
         }
         field(10; "Inheritance Level"; Integer)
         {
             Caption = 'Inheritance Level';
+            DataClassification = CustomerContent;
         }
     }
 

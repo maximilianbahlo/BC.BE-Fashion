@@ -7,6 +7,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
     Caption = 'Planning Document Level Buffer';
     DrillDownPageID = "BET FN Planning Doc Lvl Buf";
     LookupPageID = "BET FN Planning Doc Lvl Buf";
+    DataClassification = CustomerContent;
 
     fields
     {

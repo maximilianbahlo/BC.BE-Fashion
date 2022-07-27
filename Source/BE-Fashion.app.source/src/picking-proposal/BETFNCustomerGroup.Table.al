@@ -7,6 +7,7 @@ table 5079267 "BET FN Customer Group"
     Caption = 'Customer Group';
     DrillDownPageID = "BET FN Customer Group List";
     LookupPageID = "BET FN Customer Group List";
+    DataClassification = CustomerContent;
 
     fields
     {

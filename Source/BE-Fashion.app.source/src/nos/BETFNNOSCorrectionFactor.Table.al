@@ -14,6 +14,7 @@ table 5079399 "BET FN NOS Correction Factor"
     Caption = 'NOS Correction Factor';
     DrillDownPageID = "BET FN NOS Correction Factor";
     LookupPageID = "BET FN NOS Correction Factor";
+    DataClassification = CustomerContent;
 
     fields
     {

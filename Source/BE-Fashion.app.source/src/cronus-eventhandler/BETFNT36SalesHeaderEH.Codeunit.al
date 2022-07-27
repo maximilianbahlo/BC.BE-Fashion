@@ -16,7 +16,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
     end;
-    
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var

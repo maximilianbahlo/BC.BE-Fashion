@@ -10,6 +10,7 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
     Caption = 'Stockt. Shelf Protocol Entry';
     DrillDownPageID = "BET FN Stock Shlf Prot Ent";
     LookupPageID = "BET FN Stock Shlf Prot Ent";
+    DataClassification = CustomerContent;
 
     fields
     {

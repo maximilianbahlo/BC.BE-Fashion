@@ -16,6 +16,7 @@ table 5079418 "BET FN Advice Header"
     Caption = 'Advice Header';
     DrillDownPageID = "BET FN Advice List";
     LookupPageID = "BET FN Advice List";
+    DataClassification = CustomerContent;
 
     fields
     {

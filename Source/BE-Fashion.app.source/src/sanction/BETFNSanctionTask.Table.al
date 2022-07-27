@@ -10,6 +10,7 @@ table 5407669 "BET FN Sanction Task"
     ObsoleteState = Pending;
     ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Task';
     ObsoleteTag = '20.2';
+    DataClassification = CustomerContent;
 
     fields
     {

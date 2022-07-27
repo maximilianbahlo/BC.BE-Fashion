@@ -9,6 +9,7 @@ table 5407716 "BET FN Customer Block Reason"
     Caption = 'Customer Block Reason';
     DrillDownPageID = "BET FN Customer Block Reasons";
     LookupPageID = "BET FN Customer Block Reasons";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -5,6 +5,7 @@
 table 5407699 "BET FN Posted Whse Add Cst"
 {
     Caption = 'Posted Whse. Additional Costs';
+    DataClassification = CustomerContent;
 
     fields
     {

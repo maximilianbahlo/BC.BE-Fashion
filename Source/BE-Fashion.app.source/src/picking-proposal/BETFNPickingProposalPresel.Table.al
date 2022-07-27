@@ -8,6 +8,7 @@ table 5232718 "BET FN Picking Proposal Presel"
     // beterna MTH 26.09.18 Kundengruppe
 
     Caption = 'Picking Proposal Preselection';
+    DataClassification = CustomerContent;
 
     fields
     {

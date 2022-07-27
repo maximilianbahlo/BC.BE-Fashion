@@ -24,6 +24,7 @@ table 5079216 "BET FN Colours Assigned"
     DataCaptionFields = "Item No.", "Colour Code";
     DrillDownPageID = "BET FN Assigned Colours";
     LookupPageID = "BET FN Assigned Colours";
+    DataClassification = CustomerContent;
 
     fields
     {

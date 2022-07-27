@@ -7,6 +7,7 @@ table 5407672 "BET FN Transport Medium"
     Caption = 'Transport Medium';
     DrillDownPageID = 5407675;
     LookupPageID = 5407675;
+    DataClassification = CustomerContent;
 
     fields
     {

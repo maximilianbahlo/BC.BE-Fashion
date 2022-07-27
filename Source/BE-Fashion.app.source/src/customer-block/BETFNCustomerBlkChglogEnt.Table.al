@@ -7,6 +7,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     Caption = 'Customer Block Changelog Entry';
     DrillDownPageID = "BET FN Cust Blk Chglog Entrs";
     LookupPageID = "BET FN Cust Blk Chglog Entrs";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5138708 "BET FN Collection Header"
     Caption = 'Collection Header';
     DrillDownPageID = "BET FN Collections List";
     LookupPageID = "BET FN Collections List";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -17,6 +17,7 @@ table 5079211 "BET FN Lot Header"
     DataCaptionFields = "Item No.", "Lot Code";
     DrillDownPageID = "BET FN Lot List";
     LookupPageID = "BET FN Lot List";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5079335 "BET FN Consignment Invoice Ent"
     Caption = 'Consignment Invoice Entry';
     DrillDownPageID = "BET FN Consignment Invoice Ent";
     LookupPageID = "BET FN Consignment Invoice Ent";
+    DataClassification = CustomerContent;
 
     fields
     {

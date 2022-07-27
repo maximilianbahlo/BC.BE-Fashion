@@ -8,6 +8,7 @@ table 5407827 "BET FN Document Footer Setup"
 
     Caption = 'Document Footer Setup';
     Description = 'beterna LS 05.06.2018';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -3,6 +3,7 @@ table 5079225 "BET FN Loc Attr Value"
     Caption = 'Location Attribute Value';
     DataCaptionFields = Value;
     LookupPageID = "BET FN Loc Attr Values";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -11,11 +12,13 @@ table 5079225 "BET FN Loc Attr Value"
             Caption = 'Attribute ID';
             NotBlank = true;
             TableRelation = "BET FN Location Attribute".ID WHERE(Blocked = CONST(false));
+            DataClassification = CustomerContent;
         }
         field(2; ID; Integer)
         {
             AutoIncrement = true;
             Caption = 'ID';
+            DataClassification = CustomerContent;
         }
         field(3; "Attribute Name"; Text[250])
         {
@@ -26,6 +29,7 @@ table 5079225 "BET FN Loc Attr Value"
         field(4; Value; Text[250])
         {
             Caption = 'Value';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -57,6 +61,7 @@ table 5079225 "BET FN Loc Attr Value"
         {
             BlankZero = true;
             Caption = 'Numeric Value';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -71,6 +76,7 @@ table 5079225 "BET FN Loc Attr Value"
         field(11; "Date Value"; Date)
         {
             Caption = 'Date Value';
+            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
@@ -84,6 +90,7 @@ table 5079225 "BET FN Loc Attr Value"
         field(13; "Code Value"; Code[20])
         {
             Caption = 'Code Value';
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -99,6 +106,7 @@ table 5079225 "BET FN Loc Attr Value"
         field(20; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            DataClassification = CustomerContent;
         }
     }
 

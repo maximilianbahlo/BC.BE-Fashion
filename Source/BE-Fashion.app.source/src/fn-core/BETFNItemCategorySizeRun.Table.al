@@ -10,6 +10,7 @@ table 5079209 "BET FN Item Category Size Run"
     DataCaptionFields = "Item Category Code", "Size Run";
     DrillDownPageID = "BET FN Item Category Size Runs";
     LookupPageID = "BET FN Item Category Size Runs";
+    DataClassification = CustomerContent;
 
     fields
     {

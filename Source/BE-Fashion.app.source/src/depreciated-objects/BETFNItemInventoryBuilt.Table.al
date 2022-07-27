@@ -6,6 +6,7 @@ table 5407530 "BET FN Item Inventory Built"
 {
     Caption = 'Item Inventory Built';
     Description = 'FN,INV';
+    DataClassification = CustomerContent;
 
     fields
     {

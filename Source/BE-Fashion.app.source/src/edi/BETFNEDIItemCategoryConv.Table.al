@@ -8,6 +8,7 @@ table 5079443 "BET FN EDI Item Category Conv"
     // beterna CLI 09.12.2018 - Feld 33 Product Group Code im Zuge Upgrade auf BC130 gelöscht, Code angepasst
 
     Caption = 'EDI Item Category Conversion';
+    DataClassification = CustomerContent;
 
     fields
     {

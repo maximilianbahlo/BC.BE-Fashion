@@ -10,6 +10,7 @@ table 5079245 "BET FN Label Type"
     DataCaptionFields = "Code";
     DrillDownPageID = "BET FN Label Type";
     LookupPageID = "BET FN Label Type";
+    DataClassification = CustomerContent;
 
     fields
     {

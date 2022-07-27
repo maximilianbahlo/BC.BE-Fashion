@@ -9,6 +9,7 @@ table 5138707 "BET FN Collection Themes"
     Caption = 'Theme';
     DrillDownPageID = "BET FN Collection Themes";
     LookupPageID = "BET FN Collection Themes";
+    DataClassification = CustomerContent;
 
     fields
     {

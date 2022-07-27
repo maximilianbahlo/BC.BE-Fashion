@@ -7,6 +7,7 @@ table 5079269 "BET FN Warehouse Add Cst"
     Caption = 'Whse. Additional Costs';
     DrillDownPageID = "BET FN Warehouse Add Cst";
     LookupPageID = "BET FN Warehouse Add Cst";
+    DataClassification = CustomerContent;
 
     fields
     {

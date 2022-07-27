@@ -10,6 +10,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
     Caption = 'Fashion Statistic Entries';
     DrillDownPageID = "BET FN Fashion Statistic Entrs";
     LookupPageID = "BET FN Fashion Statistic Entrs";
+    DataClassification = CustomerContent;
 
     fields
     {

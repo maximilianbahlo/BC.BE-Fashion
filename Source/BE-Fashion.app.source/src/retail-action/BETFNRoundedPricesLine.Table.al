@@ -6,6 +6,7 @@ table 5079236 "BET FN Rounded Prices Line"
 {
     Caption = 'Rounded Prices Line';
     DataCaptionFields = "Rounded Price Code";
+    DataClassification = CustomerContent;
 
     fields
     {

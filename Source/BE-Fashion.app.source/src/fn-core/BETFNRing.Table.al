@@ -7,6 +7,7 @@ table 5079238 "BET FN Ring"
     Caption = 'Ring';
     DrillDownPageID = "BET FN Ring List";
     LookupPageID = "BET FN Ring List";
+    DataClassification = CustomerContent;
 
     fields
     {

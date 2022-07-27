@@ -12,6 +12,7 @@ table 5138688 "BET FN Process Chain Header"
     Caption = 'Process Chain Header';
     DrillDownPageID = "BET FN Process Chain List";
     LookupPageID = "BET FN Process Chain List";
+    DataClassification = CustomerContent;
 
     fields
     {

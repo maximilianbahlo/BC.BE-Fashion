@@ -8,6 +8,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     DrillDownPageID = 5407711;
     LookupPageID = 5407711;
     PasteIsValid = false;
+    DataClassification = CustomerContent;
 
     fields
     {

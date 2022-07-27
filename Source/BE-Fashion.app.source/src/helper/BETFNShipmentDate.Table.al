@@ -7,6 +7,7 @@ table 5079406 "BET FN Shipment Date"
     Caption = 'Shipment Date';
     DrillDownPageID = "BET FN Shipment Dates";
     LookupPageID = "BET FN Shipment Dates";
+    DataClassification = CustomerContent;
 
     fields
     {

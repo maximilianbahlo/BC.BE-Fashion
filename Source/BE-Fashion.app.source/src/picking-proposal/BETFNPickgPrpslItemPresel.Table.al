@@ -9,6 +9,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     Caption = 'Picking Proposal Item Preselection';
     DrillDownPageID = "BET FN Pickg Prpsl Item Presel";
     LookupPageID = "BET FN Pickg Prpsl Item Presel";
+    DataClassification = CustomerContent;
 
     fields
     {

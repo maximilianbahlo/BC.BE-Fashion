@@ -11,6 +11,7 @@ table 5079416 "BET FN Package Line"
     Caption = 'Package Line';
     DrillDownPageID = "BET FN Package Line List";
     LookupPageID = "BET FN Package Line List";
+    DataClassification = CustomerContent;
 
     fields
     {

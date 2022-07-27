@@ -9,6 +9,7 @@ table 5079467 "BET FN OUT INVRPT Header"
     Caption = 'OUT INVRPT Header';
     DrillDownPageID = "BET FN OUT INVRPT List";
     LookupPageID = "BET FN OUT INVRPT List";
+    DataClassification = CustomerContent;
 
     fields
     {

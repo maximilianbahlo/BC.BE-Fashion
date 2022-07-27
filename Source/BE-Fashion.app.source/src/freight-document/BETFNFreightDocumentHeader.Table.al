@@ -9,6 +9,7 @@ table 5079332 "BET FN Freight Document Header"
     Caption = 'Freight Document Header';
     DrillDownPageID = "BET FN Freight Documents";
     LookupPageID = "BET FN Freight Documents";
+    DataClassification = CustomerContent;
 
     fields
     {

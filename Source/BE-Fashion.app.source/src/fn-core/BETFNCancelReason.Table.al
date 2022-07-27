@@ -7,6 +7,7 @@ table 5079404 "BET FN Cancel Reason"
     Caption = 'Cancel Reason';
     DrillDownPageID = "BET FN Cancel Reason";
     LookupPageID = "BET FN Cancel Reason";
+    DataClassification = CustomerContent;
 
     fields
     {

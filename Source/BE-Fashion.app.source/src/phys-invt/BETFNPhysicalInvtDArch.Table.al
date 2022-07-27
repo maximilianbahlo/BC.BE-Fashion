@@ -15,6 +15,7 @@ table 5407532 "BET FN Physical Invt D Arch"
     //                                       - FN-Code in COD5079433 ausgelagert
 
     Caption = 'Phys. Inventory Date Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -5,6 +5,7 @@
 table 5079492 "BET FN VERPAC Line"
 {
     Caption = 'VERPAC Line';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5079241 "BET FN Price Classification"
     DataCaptionFields = "Code";
     DrillDownPageID = "BET FN Price Classification";
     LookupPageID = "BET FN Price Classification";
+    DataClassification = CustomerContent;
 
     fields
     {

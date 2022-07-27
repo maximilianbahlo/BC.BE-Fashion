@@ -7,6 +7,7 @@ table 5079219 "BET FN Event Subscription Buf"
     // beterna ZN SKe 29.03.2017 erstellt für DEV.
 
     Caption = 'Event Subscription Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

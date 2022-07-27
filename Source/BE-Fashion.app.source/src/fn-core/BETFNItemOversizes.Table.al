@@ -8,6 +8,7 @@ table 5079223 "BET FN Item Oversizes"
     DataCaptionFields = "Item No.", "Size Run";
     DrillDownPageID = "BET FN Item Oversizes";
     LookupPageID = "BET FN Item Oversizes";
+    DataClassification = CustomerContent;
 
     fields
     {

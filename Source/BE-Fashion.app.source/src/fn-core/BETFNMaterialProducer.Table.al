@@ -5,6 +5,7 @@
 table 5138705 "BET FN Material Producer"
 {
     Caption = 'Material Producer';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -15,6 +15,7 @@ table 5079410 "BET FN Purchase Order Stats"
     // beterna USC 28.04.2017 in Fkt. CreateLinesWithQuery im in Fkts.-aufruf CalcQtyInWhseReceipt PurchaseOrderStatisticFilter_PT durch PurchaseOrderStatisticTemp_PT ersetzt (#903)
 
     Caption = 'Purchase Order Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

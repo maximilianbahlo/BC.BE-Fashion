@@ -11,6 +11,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     // beterna FD 21.08.17  - Formatierung
 
     Caption = 'Admeasurement Scale Line';
+    DataClassification = CustomerContent;
 
     fields
     {

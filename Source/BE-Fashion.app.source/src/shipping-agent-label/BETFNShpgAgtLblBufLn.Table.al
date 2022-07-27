@@ -6,6 +6,7 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
 {
     Caption = 'Shipping Agent Label Buffer Line';
     TableType = Temporary;
+    DataClassification = CustomerContent;
 
     fields
     {

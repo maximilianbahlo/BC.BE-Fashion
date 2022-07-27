@@ -7,6 +7,7 @@ table 5138712 "BET FN Ingredient Content"
     Caption = 'Ingredient Content';
     DrillDownPageID = "BET FN Ingredient Content";
     LookupPageID = "BET FN Ingredient Content";
+    DataClassification = CustomerContent;
 
     fields
     {

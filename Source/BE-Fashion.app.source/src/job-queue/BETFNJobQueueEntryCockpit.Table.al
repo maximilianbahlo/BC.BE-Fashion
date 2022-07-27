@@ -5,6 +5,7 @@
 table 5079441 "BET FN Job Queue Entry Cockpit"
 {
     Caption = 'Job Queue Entry Cockpit';
+    DataClassification = CustomerContent;
 
     fields
     {

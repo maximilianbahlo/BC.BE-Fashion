@@ -9,6 +9,7 @@ table 5407703 "BET FN EDI Error Codes"
     Caption = 'EDI Error Codes';
     DrillDownPageID = "BET FN EDI Error Codes";
     LookupPageID = "BET FN EDI Error Codes";
+    DataClassification = CustomerContent;
 
     fields
     {

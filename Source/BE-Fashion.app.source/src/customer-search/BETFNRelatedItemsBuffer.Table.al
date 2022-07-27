@@ -9,6 +9,7 @@ table 5407527 "BET FN Related Items Buffer"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Related Items';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -15,6 +15,7 @@ table 5079201 "BET FN Identification Card"
     DataCaptionFields = "No.";
     DrillDownPageID = "BET FN Identification Nos Lt";
     LookupPageID = "BET FN Identification Nos Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

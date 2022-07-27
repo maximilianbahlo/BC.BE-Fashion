@@ -491,13 +491,13 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
             BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'v11:ShipmentServiceOptions');
             if TempSalHeader_GTT."To Email" <> '' then begin
                 BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'v11:Notification');                                 // Quantum View Notification
-                                                                                                                                 // 5 - QV In-transit Notification
-                                                                                                                                 // 6 - QV Ship Notification
-                                                                                                                                 // 7 - QV Exception Notification
-                                                                                                                                 // 8 - QV Delivery Notification
-                                                                                                                                 // 2 - Return Notification or Label Creation Notification
-                                                                                                                                 // 012 - Alternate Delivery Location Notification
-                                                                                                                                 // 013 - UAP Shipper Notification
+                                                                                                              // 5 - QV In-transit Notification
+                                                                                                              // 6 - QV Ship Notification
+                                                                                                              // 7 - QV Exception Notification
+                                                                                                              // 8 - QV Delivery Notification
+                                                                                                              // 2 - Return Notification or Label Creation Notification
+                                                                                                              // 012 - Alternate Delivery Location Notification
+                                                                                                              // 013 - UAP Shipper Notification
                 BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'v11:NotificationCode', '6');
 
                 BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'v11:EMail');

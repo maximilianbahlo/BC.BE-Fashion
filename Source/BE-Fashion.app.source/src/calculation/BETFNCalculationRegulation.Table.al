@@ -8,6 +8,7 @@ table 5079391 "BET FN Calculation Regulation"
     Caption = 'Calculation Regulation';
     DrillDownPageID = "BET FN Calculation Rgltn Lt";
     LookupPageID = "BET FN Calculation Rgltn Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

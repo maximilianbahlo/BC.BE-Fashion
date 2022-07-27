@@ -622,6 +622,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'Location Category Code';
             TableRelation = "BET FN Location Attr Category";
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var

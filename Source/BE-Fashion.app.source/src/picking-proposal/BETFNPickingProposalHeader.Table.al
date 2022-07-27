@@ -10,6 +10,7 @@ table 5232714 "BET FN Picking Proposal Header"
     Caption = 'Picking Proposal Header';
     DrillDownPageID = "BET FN Picking Proposal List";
     LookupPageID = "BET FN Picking Proposal List";
+    DataClassification = CustomerContent;
 
     fields
     {

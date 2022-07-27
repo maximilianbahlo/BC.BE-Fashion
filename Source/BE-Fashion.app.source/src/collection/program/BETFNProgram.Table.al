@@ -10,6 +10,7 @@ table 5079228 "BET FN Program"
     DataCaptionFields = "Code";
     DrillDownPageID = "BET FN Program";
     LookupPageID = "BET FN Program";
+    DataClassification = CustomerContent;
 
     fields
     {

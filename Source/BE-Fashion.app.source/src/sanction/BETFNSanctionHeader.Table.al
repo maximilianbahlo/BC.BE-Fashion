@@ -12,6 +12,7 @@ table 5407665 "BET FN Sanction Header"
     ObsoleteState = Pending;
     ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Header';
     ObsoleteTag = '20.2';
+    DataClassification = CustomerContent;
 
     fields
     {

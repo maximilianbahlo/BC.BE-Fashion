@@ -8,7 +8,7 @@ page 5594127 "BET FN Last Receipt Date"
     UsageCategory = Lists;
     SourceTable = "BET FN Last Receipt Date";
     Caption = 'Last Receipt Date';
-    
+
     layout
     {
         area(Content)

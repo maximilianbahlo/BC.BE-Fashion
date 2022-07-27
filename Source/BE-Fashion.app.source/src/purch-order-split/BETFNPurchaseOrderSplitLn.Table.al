@@ -7,6 +7,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Purchase Order Split Line';
+    DataClassification = CustomerContent;
 
     fields
     {

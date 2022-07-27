@@ -9,6 +9,7 @@ table 5079205 "BET FN Size Runs Total"
     Caption = 'Size Runs Total';
     DataCaptionFields = "Code";
     LookupPageID = "BET FN Size Run List";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5138636 "BET FN Financial Year"
     Caption = 'Financial Year';
     DrillDownPageID = "BET FN Financial Year";
     LookupPageID = "BET FN Financial Year";
+    DataClassification = CustomerContent;
 
     fields
     {

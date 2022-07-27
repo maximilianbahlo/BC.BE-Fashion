@@ -55,6 +55,7 @@ table 5079200 "BET FN Fashion Setup"
 
     Caption = 'BE-Fashion Setup';
     DataCaptionFields = "Key";
+    DataClassification = CustomerContent;
 
     fields
     {

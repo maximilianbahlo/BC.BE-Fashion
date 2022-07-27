@@ -12,6 +12,7 @@ table 5079257 "BET FN Retail Action Assigned"
     Caption = 'Retail Action Assigned';
     DrillDownPageID = "BET FN Retail Actions";
     LookupPageID = "BET FN Retail Actions";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
     DataCaptionFields = "No.";
     DrillDownPageID = "BET FN Stock Depr Item Cat Prd";
     LookupPageID = "BET FN Stock Depr Item Cat Prd";
+    DataClassification = CustomerContent;
 
     fields
     {

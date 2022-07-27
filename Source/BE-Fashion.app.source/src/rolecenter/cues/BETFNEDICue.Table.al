@@ -7,6 +7,7 @@ table 5079491 "BET FN EDI Cue"
     // beterna USC 07.03.18 - Feld 5407700 EDI Export Cont. To Export Filter ergänzt um Has Error = No
 
     Caption = 'EDI Cue';
+    DataClassification = CustomerContent;
 
     fields
     {

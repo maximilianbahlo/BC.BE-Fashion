@@ -9,6 +9,7 @@ table 5079388 "BET FN Sales Zone"
     Caption = 'Sales Zone';
     DrillDownPageID = "BET FN Sales Zone";
     LookupPageID = "BET FN Sales Zone";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -14,7 +14,7 @@ enum 5594082 "BET FN Invt Val Hd Aging Type"
     {
         Caption = 'Season';
     }
-    
+
     /// <summary>
     /// Last Receipt Date.
     /// </summary>
@@ -22,7 +22,7 @@ enum 5594082 "BET FN Invt Val Hd Aging Type"
     {
         Caption = 'Last Receipt Date';
     }
-    
+
     /// <summary>
     /// First Receipt Date.
     /// </summary>

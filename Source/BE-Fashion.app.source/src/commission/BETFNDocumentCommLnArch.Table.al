@@ -7,6 +7,7 @@ table 5079337 "BET FN Document Comm Ln Arch"
     Caption = 'Doc. Commission Line Archiv';
     DrillDownPageID = "BET FN Document Comm Lns Arch";
     LookupPageID = "BET FN Document Comm Lns Arch";
+    DataClassification = CustomerContent;
 
     fields
     {

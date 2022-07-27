@@ -12,6 +12,7 @@ table 5232609 "BET FN Control Line"
     // beterna USC 05.07.17 Fktn. "CreateURL", "RunURL" aus CU Master Data Mgt. in diese Tabelle übernommen, entsprechende Aufrufe korrigiert (#953)
 
     Caption = 'Control Line';
+    DataClassification = CustomerContent;
 
     fields
     {

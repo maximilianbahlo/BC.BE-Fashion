@@ -11,6 +11,7 @@ table 5138714 "BET FN Washing Labels Assigned"
     Caption = 'Assigned Washing Labels';
     DrillDownPageID = "BET FN Assigned Washing Labels";
     LookupPageID = "BET FN Assigned Washing Labels";
+    DataClassification = CustomerContent;
 
     fields
     {

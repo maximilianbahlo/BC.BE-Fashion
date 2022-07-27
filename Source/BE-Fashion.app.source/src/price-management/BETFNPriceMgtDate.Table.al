@@ -12,6 +12,7 @@ table 5079264 "BET FN Price Mgt Date"
     Caption = 'Price Management Date';
     DrillDownPageID = "BET FN Price Mgt Dates";
     LookupPageID = "BET FN Price Mgt Dates";
+    DataClassification = CustomerContent;
 
     fields
     {

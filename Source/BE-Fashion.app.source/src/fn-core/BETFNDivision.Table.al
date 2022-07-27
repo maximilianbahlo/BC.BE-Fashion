@@ -10,6 +10,7 @@ table 5079224 "BET FN Division"
     Caption = 'Division';
     DrillDownPageID = "BET FN Division";
     LookupPageID = "BET FN Division";
+    DataClassification = CustomerContent;
 
     fields
     {

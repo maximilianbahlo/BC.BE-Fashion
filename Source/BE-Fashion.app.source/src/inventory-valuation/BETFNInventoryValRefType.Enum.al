@@ -14,7 +14,7 @@ enum 5594080 "BET FN Inventory Val Ref Type"
     {
         Caption = 'Division';
     }
-    
+
     /// <summary>
     /// Main Waregroup.
     /// </summary>
@@ -22,7 +22,7 @@ enum 5594080 "BET FN Inventory Val Ref Type"
     {
         Caption = 'Main Waregroup';
     }
-    
+
     /// <summary>
     /// Item Category.
     /// </summary>
@@ -30,7 +30,7 @@ enum 5594080 "BET FN Inventory Val Ref Type"
     {
         Caption = 'Item Category';
     }
-    
+
     /// <summary>
     /// Item.
     /// </summary>
@@ -38,7 +38,7 @@ enum 5594080 "BET FN Inventory Val Ref Type"
     {
         Caption = 'Item';
     }
-    
+
     /// <summary>
     /// Item Colour.
     /// </summary>

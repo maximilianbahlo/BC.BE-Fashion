@@ -7,6 +7,7 @@ table 5138717 "BET FN Property Groups"
     Caption = 'Property Groups';
     DrillDownPageID = "BET FN Property Groups";
     LookupPageID = "BET FN Property Groups";
+    DataClassification = CustomerContent;
 
     fields
     {

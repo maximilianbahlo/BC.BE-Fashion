@@ -8,6 +8,7 @@ table 5407591 "BET FN Quality Check Line"
     // BEDAV DAN 21.10.16 #766 Item Description von 30 auf 50 geändert
 
     Caption = 'Quality Check Line';
+    DataClassification = CustomerContent;
 
     fields
     {

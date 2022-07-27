@@ -11,6 +11,7 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
     Caption = 'NOS Default Quantities to Replenish';
     DrillDownPageID = "BET FN NOS Sales Ent To Rplnsh";
     LookupPageID = "BET FN NOS Sales Ent To Rplnsh";
+    DataClassification = CustomerContent;
 
     fields
     {

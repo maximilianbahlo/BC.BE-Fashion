@@ -9,6 +9,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Model Procedur Template Line';
+    DataClassification = CustomerContent;
 
     fields
     {

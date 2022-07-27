@@ -13,6 +13,7 @@ table 5079262 "BET FN Order Correction Line"
     //                      - Anp. Finden der Ersatzvariante
 
     Caption = 'Order Correction Line';
+    DataClassification = CustomerContent;
 
     fields
     {

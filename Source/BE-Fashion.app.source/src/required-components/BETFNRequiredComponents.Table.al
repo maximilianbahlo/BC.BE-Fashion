@@ -9,6 +9,7 @@ table 5138710 "BET FN Required Components"
     // beterna CLI 09.12.2018 - Feld 15 Product Group Code im Zuge Upgrade auf BC130 gelöscht, Code gelöscht
 
     Caption = 'Required Components for Manufactoring';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5407732 "BET FN Campaign Location Sched"
 
     Caption = 'Campaign Location Schedule';
     LookupPageID = "BET FN Campaign Location Sched";
+    DataClassification = CustomerContent;
 
     fields
     {

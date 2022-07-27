@@ -7,6 +7,7 @@ table 5407704 "BET FN EDI Error Codes Setup"
     // BEDAV BL 05.04.2016 : Error Codes für IN ORDERS eingefügt
 
     Caption = 'EDI Error Codes Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

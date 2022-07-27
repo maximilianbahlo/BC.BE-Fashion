@@ -7,6 +7,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
     Caption = 'Deficiency Template Header';
     DrillDownPageID = "BET FN Deficiency Tmplt List";
     LookupPageID = "BET FN Deficiency Tmplt List";
+    DataClassification = CustomerContent;
 
     fields
     {

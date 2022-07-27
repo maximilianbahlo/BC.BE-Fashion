@@ -11,6 +11,7 @@ table 5138699 "BET FN Model Status Mtx Items"
     DrillDownPageID = "Item List";
     LookupPageID = "Item List";
     Permissions =;
+    DataClassification = CustomerContent;
 
     fields
     {

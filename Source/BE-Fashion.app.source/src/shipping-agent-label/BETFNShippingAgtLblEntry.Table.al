@@ -9,6 +9,7 @@ table 5079233 "BET FN Shipping Agt Lbl Entry"
     DrillDownPageID = "BET FN Shipping Agt Lbl Entry";
     LookupPageID = "BET FN Shipping Agt Lbl Entry";
     DataPerCompany = true;
+    DataClassification = CustomerContent;
 
     fields
     {

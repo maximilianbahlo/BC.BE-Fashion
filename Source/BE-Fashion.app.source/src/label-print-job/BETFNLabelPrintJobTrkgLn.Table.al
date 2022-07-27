@@ -4,6 +4,7 @@
 /// </summary>
 table 5079322 "BET FN Label Print Job Trkg Ln"
 {
+    DataClassification = CustomerContent;
 
     fields
     {

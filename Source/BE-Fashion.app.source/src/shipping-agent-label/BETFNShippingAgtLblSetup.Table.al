@@ -9,6 +9,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
     // beterna bsf 01.10.2018 - neue Option "Interface Type"::"DHL Express"
 
     Caption = 'Shipping Agent Label Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -11,6 +11,7 @@ table 5079242 "BET FN Posted Grat Hdr"
     DataCaptionFields = "No.", Description;
     DrillDownPageID = "BET FN Posted Gratification Lt";
     LookupPageID = "BET FN Posted Gratification Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5232604 "BET FN Adv Txt Mgt Tab Cat"
     Caption = 'Text Management Table Categories assigned';
     DrillDownPageID = "BET FN Adv Txt Mgt Tabs Assgd";
     LookupPageID = "BET FN Adv Txt Mgt Tabs Assgd";
+    DataClassification = CustomerContent;
 
     fields
     {

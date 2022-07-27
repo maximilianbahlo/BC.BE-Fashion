@@ -9,6 +9,7 @@ table 5232608 "BET FN Control Line Co Setup"
 
     Caption = 'Control Line Company Setup';
     DataPerCompany = false;
+    DataClassification = CustomerContent;
 
     fields
     {

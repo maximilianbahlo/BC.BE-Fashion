@@ -9,6 +9,7 @@ table 5232664 "BET FN RECADV Diff IN Qty Rsn"
     Caption = 'RECADV Diff. in Qty. Reason';
     DrillDownPageID = "BET FN RECADV Diff IN Qty Rsn";
     LookupPageID = "BET FN RECADV Diff IN Qty Rsn";
+    DataClassification = CustomerContent;
 
     fields
     {

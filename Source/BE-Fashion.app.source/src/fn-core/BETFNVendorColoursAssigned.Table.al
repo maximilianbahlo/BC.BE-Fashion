@@ -8,6 +8,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
 
     Caption = 'Vendor Colours Assigned';
     LookupPageID = "BET FN Vendor Colours Assigned";
+    DataClassification = CustomerContent;
 
     fields
     {

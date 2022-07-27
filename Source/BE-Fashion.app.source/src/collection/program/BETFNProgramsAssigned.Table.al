@@ -8,6 +8,7 @@ table 5079229 "BET FN Programs Assigned"
     DataCaptionFields = "Vendor No.", Brand;
     DrillDownPageID = "BET FN Programs Assigned";
     LookupPageID = "BET FN Programs Assigned";
+    DataClassification = CustomerContent;
 
     fields
     {

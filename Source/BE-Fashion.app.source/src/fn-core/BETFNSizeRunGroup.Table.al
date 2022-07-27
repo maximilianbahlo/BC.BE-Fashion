@@ -7,6 +7,7 @@ table 5079213 "BET FN Size Run Group"
     Caption = 'Size Run Group';
     DrillDownPageID = "BET FN Size Run Groups";
     LookupPageID = "BET FN Size Run Groups";
+    DataClassification = CustomerContent;
 
     fields
     {

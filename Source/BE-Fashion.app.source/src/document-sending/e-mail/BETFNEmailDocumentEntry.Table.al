@@ -8,6 +8,7 @@ table 5079422 "BET FN Email Document Entry"
     Caption = 'Email Document Entry';
     DrillDownPageID = "BET FN Email Document Entries";
     LookupPageID = "BET FN Email Document Entries";
+    DataClassification = CustomerContent;
 
     fields
     {

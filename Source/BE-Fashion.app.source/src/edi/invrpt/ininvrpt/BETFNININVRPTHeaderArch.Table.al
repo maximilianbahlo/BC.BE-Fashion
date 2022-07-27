@@ -12,6 +12,7 @@ table 5407719 "BET FN IN INVRPT Header Arch"
     Caption = 'IN INVRPT Header';
     DrillDownPageID = "BET FN IN INVRPT Archive List";
     LookupPageID = "BET FN IN INVRPT Archive List";
+    DataClassification = CustomerContent;
 
     fields
     {

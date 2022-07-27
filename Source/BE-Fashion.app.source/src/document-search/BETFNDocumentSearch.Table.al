@@ -7,6 +7,7 @@ table 5407524 "BET FN Document Search"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Document Search';
+    DataClassification = CustomerContent;
 
     fields
     {

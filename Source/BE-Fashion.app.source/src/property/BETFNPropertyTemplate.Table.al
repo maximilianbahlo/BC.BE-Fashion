@@ -7,6 +7,7 @@ table 5138686 "BET FN Property Template"
     Caption = 'Property Template';
     DrillDownPageID = "BET FN Property Template";
     LookupPageID = "BET FN Property Template";
+    DataClassification = CustomerContent;
 
     fields
     {

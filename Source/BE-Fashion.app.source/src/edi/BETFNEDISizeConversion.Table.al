@@ -9,6 +9,7 @@ table 5079444 "BET FN EDI Size Conversion"
     Caption = 'EDI Size Conversion';
     DrillDownPageID = "BET FN EDI Size Conversion";
     LookupPageID = "BET FN EDI Size Conversion";
+    DataClassification = CustomerContent;
 
     fields
     {

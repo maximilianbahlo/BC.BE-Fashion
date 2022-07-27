@@ -7,6 +7,7 @@ table 5407540 "BET FN Transfer Order Stats"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Transfer Order Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

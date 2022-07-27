@@ -11,6 +11,7 @@ table 5407831 "BET FN Purchase Component Line"
     Caption = 'Purchase Component Line';
     DrillDownPageID = "BET FN Purchase Comp Lns Lt";
     LookupPageID = "BET FN Purchase Comp Lns Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

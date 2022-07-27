@@ -7,6 +7,7 @@ table 5138657 "BET FN Scenario Dimension"
     Caption = 'Scenario Dimension';
     DrillDownPageID = "BET FN Scenario Dimension";
     LookupPageID = "BET FN Scenario Dimension";
+    DataClassification = CustomerContent;
 
     fields
     {

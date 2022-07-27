@@ -8,6 +8,7 @@ table 5138685 "BET FN Property Text Line"
     DataCaptionFields = "Text Code";
     DrillDownPageID = "BET FN Property Text Line";
     LookupPageID = "BET FN Property Text Line";
+    DataClassification = CustomerContent;
 
     fields
     {

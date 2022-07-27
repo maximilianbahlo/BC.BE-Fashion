@@ -5,6 +5,7 @@
 table 5079321 "BET FN Label Print Job Line"
 {
     Caption = 'Label Print Job Line';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -304,9 +304,9 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:PpFranking', 'false');                                   // Gibt an, ob das PP-Flag gesetzt ist oder nicht
         BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'typ:Customer');
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:Name1', TempSalHeader_GTT."From Name");                  // Absender Information
-                                                                                                                                  //ValueNode(Buffer_PTT,'typ:Name2','SalHeader_GTT."From Name 2"');
+                                                                                                               //ValueNode(Buffer_PTT,'typ:Name2','SalHeader_GTT."From Name 2"');
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:Street', TempSalHeader_GTT."From Address");              // Absender Adresse (Strasse und Hausnummer)
-                                                                                                                                  //ValueNode(Buffer_PTT,'typ:POBox','');
+                                                                                                               //ValueNode(Buffer_PTT,'typ:POBox','');
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:ZIP', TempSalHeader_GTT."From Post Code");
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:City', TempSalHeader_GTT."From City");
         BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:Country', TempSalHeader_GTT."From Country/Region Code");
@@ -345,12 +345,12 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
             BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'typ:Item');
 
             BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:ItemID', TempSalLine_GTT."Package No.");     // ID vergeben durch Kunden auf Ebene Adressträger, wird in Response unverändert zurückgegeben
-                                                                                                                          //ValueNode(Buffer_PTT,'typ:ItemNumber','');                                // Sendungsnummer
-                                                                                                                          //ValueNode(Buffer_PTT,'typ:IdentCode',);                                   // Wird nur von Post-internen Systemen verwendet
+                                                                                                       //ValueNode(Buffer_PTT,'typ:ItemNumber','');                                // Sendungsnummer
+                                                                                                       //ValueNode(Buffer_PTT,'typ:IdentCode',);                                   // Wird nur von Post-internen Systemen verwendet
             BETFNShpgAgtLblMgt.StartNode(Buffer_PTT, 'typ:Recipient');                                        // Angaben zum Empfänger
-                                                                                                                                 //            ValueNode(Buffer_PTT,'typ:PostIdent',);
-                                                                                                                                 //            ValueNode(Buffer_PTT,'typ:Title',);
-                                                                                                                                 //            ValueNode(Buffer_PTT,'typ:PersonallyAddressed',);                         // Wenn auf False gesetzt, werden auf dem Adressträger zuerst die Firma und anschliessend der Empfänger angegeben.Bei True umgekehrt. Default True.
+                                                                                                              //            ValueNode(Buffer_PTT,'typ:PostIdent',);
+                                                                                                              //            ValueNode(Buffer_PTT,'typ:Title',);
+                                                                                                              //            ValueNode(Buffer_PTT,'typ:PersonallyAddressed',);                         // Wenn auf False gesetzt, werden auf dem Adressträger zuerst die Firma und anschliessend der Empfänger angegeben.Bei True umgekehrt. Default True.
             BETFNShpgAgtLblMgt.ValueNode(Buffer_PTT, 'typ:Name1', TempSalHeader_GTT."To Name");
             //            ValueNode(Buffer_PTT,'typ:FirstName',);
             //            ValueNode(Buffer_PTT,'typ:Name2',);

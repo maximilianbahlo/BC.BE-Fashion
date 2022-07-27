@@ -9,6 +9,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     Caption = 'Temp. Phys. Inventory Deviances';
+    DataClassification = CustomerContent;
 
     fields
     {

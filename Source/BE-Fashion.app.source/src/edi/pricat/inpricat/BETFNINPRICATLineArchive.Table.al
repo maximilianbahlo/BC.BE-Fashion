@@ -11,6 +11,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
     Caption = 'IN PRICAT Line Archive';
     DrillDownPageID = "BET FN IN PRICAT Line Archive";
     LookupPageID = "BET FN IN PRICAT Line Archive";
+    DataClassification = CustomerContent;
 
     fields
     {

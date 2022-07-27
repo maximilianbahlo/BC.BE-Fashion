@@ -8,6 +8,7 @@ table 5079293 "BET FN Distribution Entry"
 
     Caption = 'Distribution Entry';
     DataCaptionFields = "Allocation Type", "Distribution No.";
+    DataClassification = CustomerContent;
 
     fields
     {

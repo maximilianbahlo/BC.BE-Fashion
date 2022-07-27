@@ -8,6 +8,7 @@ table 5079476 "BET FN IN INVOIC Line"
 
     Caption = 'IN INVOIC Line';
     DrillDownPageID = "BET FN IN INVOIC Lines";
+    DataClassification = CustomerContent;
 
     fields
     {

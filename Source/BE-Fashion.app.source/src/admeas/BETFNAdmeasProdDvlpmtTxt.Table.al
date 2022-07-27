@@ -9,6 +9,7 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Admeas. Prod. Development Text';
+    DataClassification = CustomerContent;
 
     fields
     {

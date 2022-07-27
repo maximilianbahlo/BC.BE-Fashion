@@ -5,6 +5,7 @@
 table 5079449 "BET FN EDI Brand Conversion"
 {
     Caption = 'EDI Brand Conversion';
+    DataClassification = CustomerContent;
 
     fields
     {

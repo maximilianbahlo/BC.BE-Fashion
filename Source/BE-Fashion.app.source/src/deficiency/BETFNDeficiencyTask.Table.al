@@ -7,6 +7,7 @@ table 5594094 "BET FN Deficiency Task"
     Caption = 'Deficiency Task';
     DrillDownPageID = "BET FN Deficiency Task";
     LookupPageID = "BET FN Deficiency Task";
+    DataClassification = CustomerContent;
 
     fields
     {

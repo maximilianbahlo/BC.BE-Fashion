@@ -7,6 +7,7 @@ table 5079494 "BET FN Freight Doc Ln Arch"
     // BLOCK Start Field 1000 for Archive
 
     Caption = 'Freight Document Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     // beterna FD 25.07.17  - Toleranz
 
     Caption = 'Admeas. Prod. Recording Line';
+    DataClassification = CustomerContent;
 
     fields
     {

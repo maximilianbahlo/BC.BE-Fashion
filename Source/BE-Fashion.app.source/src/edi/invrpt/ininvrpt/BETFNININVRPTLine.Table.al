@@ -7,6 +7,7 @@ table 5079466 "BET FN IN INVRPT Line"
     // BEDAV BL 10.01.2017 : Feld ID von "Manual Archived" von ID 5407700 zu ID 10005 geändert
 
     Caption = 'IN INVRPT Line';
+    DataClassification = CustomerContent;
 
     fields
     {

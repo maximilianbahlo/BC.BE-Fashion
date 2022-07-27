@@ -5,6 +5,7 @@
 table 5079446 "BET FN EDI Season Conversion"
 {
     Caption = 'EDI Season Conversion';
+    DataClassification = CustomerContent;
 
     fields
     {

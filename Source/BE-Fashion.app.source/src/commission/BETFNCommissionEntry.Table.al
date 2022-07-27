@@ -14,6 +14,7 @@ table 5079324 "BET FN Commission Entry"
     Caption = 'Commission Entry';
     DrillDownPageID = "BET FN Commission Entries";
     LookupPageID = "BET FN Commission Entries";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -12,6 +12,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
     Caption = 'Posted Price Management';
     DrillDownPageID = "BET FN Posted Price Mgt Lt";
     LookupPageID = "BET FN Posted Price Mgt Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -7,6 +7,7 @@ table 5407698 "BET FN Shipping Unit"
     Caption = 'Shipping Unit';
     DrillDownPageID = "BET FN Shipping Units";
     LookupPageID = "BET FN Shipping Units";
+    DataClassification = CustomerContent;
 
     fields
     {

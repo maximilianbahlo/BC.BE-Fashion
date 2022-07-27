@@ -7,6 +7,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     Caption = 'Assigned Attachment Types';
     DrillDownPageID = "BET FN Fashion Doc Typ Assgd";
     LookupPageID = "BET FN Fashion Doc Typ Assgd";
+    DataClassification = CustomerContent;
 
     fields
     {

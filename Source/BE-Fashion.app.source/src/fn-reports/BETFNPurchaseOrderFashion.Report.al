@@ -2014,7 +2014,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 PurchPostPrepmt.CalcVATAmountLines("Purchase Header", TempPrepmtPurchLine, TempPrepmtVATAmountLine, 0);
                 if TempPrepmtVATAmountLine.FindSet() then
                     repeat
-                            TempPrePmtVATAmountLineDeduct := TempPrepmtVATAmountLine;
+                        TempPrePmtVATAmountLineDeduct := TempPrepmtVATAmountLine;
                         if TempPrePmtVATAmountLineDeduct.Find() then begin
                             TempPrepmtVATAmountLine."VAT Base" := TempPrepmtVATAmountLine."VAT Base" - TempPrePmtVATAmountLineDeduct."VAT Base";
                             TempPrepmtVATAmountLine."VAT Amount" := TempPrepmtVATAmountLine."VAT Amount" - TempPrePmtVATAmountLineDeduct."VAT Amount";

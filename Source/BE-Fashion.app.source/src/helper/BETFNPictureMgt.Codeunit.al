@@ -47,7 +47,7 @@ codeunit 5079206 "BET FN Picture Mgt"
                         if TenantMedia.Content.HasValue then begin
                             TenantMedia.Content.CreateInStream(PictureInStream);
                             TempBlob.CreateOutStream(PictureOutStream);
-                            CopyStream(PictureOutStream,PictureInStream);
+                            CopyStream(PictureOutStream, PictureInStream);
                             TempBlob.ToFieldRef(FieldRefPicture);
                         end;
                     end else
@@ -57,7 +57,7 @@ codeunit 5079206 "BET FN Picture Mgt"
                             if TenantMedia.Content.HasValue then begin
                                 TenantMedia.Content.CreateInStream(PictureInStream);
                                 TempBlob.CreateOutStream(PictureOutStream);
-                                CopyStream(PictureOutStream,PictureInStream);
+                                CopyStream(PictureOutStream, PictureInStream);
                                 TempBlob.ToFieldRef(FieldRefPicture);
                             end;
                         end;

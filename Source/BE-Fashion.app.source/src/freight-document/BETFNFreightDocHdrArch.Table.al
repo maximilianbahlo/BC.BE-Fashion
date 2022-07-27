@@ -9,6 +9,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
     Caption = 'Freight Document Header Archive';
     DrillDownPageID = "BET FN Freight Document Archs";
     LookupPageID = "BET FN Freight Document Archs";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -364,7 +365,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         field(1003; "All Lines are posted"; Boolean)
         {
 
-            CalcFormula = -Exist("BET FN Freight Doc Ln Arch" WHERE("Document No." = FIELD("No."),
+            CalcFormula = - Exist("BET FN Freight Doc Ln Arch" WHERE("Document No." = FIELD("No."),
                                                                     "Logistic Document posted" = CONST(false)));
             Caption = 'All Lines are posted';
             Description = 'FF, beterna CLI 19.05.21';

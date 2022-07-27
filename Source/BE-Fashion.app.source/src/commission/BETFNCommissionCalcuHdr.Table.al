@@ -13,6 +13,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
     Caption = 'Commission Calculation Header';
     DrillDownPageID = "BET FN Commission Calcu Lt";
     LookupPageID = "BET FN Commission Calcu Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

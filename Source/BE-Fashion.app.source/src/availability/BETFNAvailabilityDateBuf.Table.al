@@ -5,6 +5,7 @@
 table 5079307 "BET FN Availability Date Buf"
 {
     Caption = 'Date Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

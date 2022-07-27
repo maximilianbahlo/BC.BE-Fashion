@@ -6,6 +6,7 @@ table 5594121 "BET FN Last Receipt Date"
     Caption = 'Last Receipt Date';
     DrillDownPageId = "BET FN Last Receipt Date";
     LookupPageId = "BET FN Last Receipt Date";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -41,7 +42,7 @@ table 5594121 "BET FN Last Receipt Date"
         {
             Caption = 'Last Receipt Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
         }
         field(7; "Item Ledger Entry No."; Integer)
         {

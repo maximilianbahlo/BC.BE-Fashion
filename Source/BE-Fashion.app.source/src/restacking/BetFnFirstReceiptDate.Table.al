@@ -6,6 +6,7 @@ table 5594120 "BET FN First Receipt Date"
     Caption = 'First Receipt Date';
     DrillDownPageId = "BET FN First Receipt Date";
     LookupPageId = "BET FN First Receipt Date";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -37,7 +38,7 @@ table 5594120 "BET FN First Receipt Date"
             BlankZero = true;
             Caption = 'Quantity';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:5;
+            DecimalPlaces = 0 : 5;
         }
         field(6; "Swimming Goods Whse."; Boolean)
         {

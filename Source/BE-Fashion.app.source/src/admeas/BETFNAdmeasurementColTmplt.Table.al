@@ -7,6 +7,7 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
     Caption = 'Admeas. Column Template';
     DrillDownPageID = "BET FN Admeasurement Col Tmplt";
     LookupPageID = "BET FN Admeasurement Col Tmplt";
+    DataClassification = CustomerContent;
 
     fields
     {

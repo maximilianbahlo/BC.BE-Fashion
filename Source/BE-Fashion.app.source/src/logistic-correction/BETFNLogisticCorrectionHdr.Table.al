@@ -12,6 +12,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     Caption = 'Logistic Correction Header';
     DrillDownPageID = "BET FN Logistic Corrections";
     LookupPageID = "BET FN Logistic Corrections";
+    DataClassification = CustomerContent;
 
     fields
     {

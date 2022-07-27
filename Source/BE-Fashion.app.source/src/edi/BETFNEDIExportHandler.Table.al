@@ -9,6 +9,7 @@ table 5407710 "BET FN EDI Export Handler"
     Caption = 'EDI Export Handler';
     DrillDownPageID = "BET FN EDI Export Handler List";
     LookupPageID = "BET FN EDI Export Handler List";
+    DataClassification = CustomerContent;
 
     fields
     {

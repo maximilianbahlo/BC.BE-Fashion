@@ -281,7 +281,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
         ItemNo_L: Code[20];
         Loop_L: Integer;
         ReceiptDate_Lbl: Label 'Receipt Date';
-        String_Txt: Label '%1 %2 %3', Comment = '%1 = Caption_L, %2 = Groups_L, %3 = Description_L'; 
+        String_Txt: Label '%1 %2 %3', Comment = '%1 = Caption_L, %2 = Groups_L, %3 = Description_L';
     begin
         ItemNo_L := InventoryValBuffer_PQ.Item_No_2;
         if ItemNo_L = '' then

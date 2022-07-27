@@ -4,6 +4,7 @@
 table 5594112 "BET FN Restacking Item Colour"
 {
     Caption = 'Restacking Item Colour';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -77,14 +78,14 @@ table 5594112 "BET FN Restacking Item Colour"
         }
         field(11; "Item Description"; Text[100])
         {
-            CalcFormula = lookup (Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(12; "Colour Description"; Text[100])
         {
-            CalcFormula = lookup ("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
@@ -99,7 +100,7 @@ table 5594112 "BET FN Restacking Item Colour"
         }
         field(14; Season; Code[10])
         {
-            CalcFormula = lookup ("BET FN Season Colour"."Season Code" where("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Season Colour"."Season Code" where("Item No." = field("Item No."),
                                                                       "Colour Code" = field(Colour)));
             Caption = 'Season';
             Editable = false;
@@ -107,7 +108,7 @@ table 5594112 "BET FN Restacking Item Colour"
         }
         field(15; "Keep in Stock Qty. existing"; Boolean)
         {
-            CalcFormula = exist ("BET FN Keep In Stock Qties" where("Item No." = field("Item No."),
+            CalcFormula = exist("BET FN Keep In Stock Qties" where("Item No." = field("Item No."),
                                                                   Colour = field(Colour)));
             Caption = 'Keep in Stock Qty. existing';
             Editable = false;
@@ -116,10 +117,10 @@ table 5594112 "BET FN Restacking Item Colour"
         field(16; "Keep in Stock Qty."; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Keep In Stock Qties"."Keep in Stock Quantity" where("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Keep In Stock Qties"."Keep in Stock Quantity" where("Item No." = field("Item No."),
                                                                                          Colour = field(Colour)));
             Caption = 'Keep in Stock Qty.';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
         }

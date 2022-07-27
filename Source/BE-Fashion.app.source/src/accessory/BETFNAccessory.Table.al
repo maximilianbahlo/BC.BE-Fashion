@@ -13,6 +13,7 @@ table 5138701 "BET FN Accessory"
     Caption = 'Accessories';
     DrillDownPageID = "BET FN Accessory";
     LookupPageID = "BET FN Accessory";
+    DataClassification = CustomerContent;
 
     fields
     {

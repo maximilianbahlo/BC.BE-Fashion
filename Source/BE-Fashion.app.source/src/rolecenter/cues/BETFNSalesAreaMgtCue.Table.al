@@ -7,6 +7,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
     // BEDAV USC 13.07.16 Tabelle angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)
 
     Caption = 'Sales Area Managment Cue';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -140,7 +141,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(121; "No. of Loc. Scan not started"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(false)));
             Caption = 'Loc. Scan not started';
             Editable = false;
@@ -148,7 +149,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(122; "No. of Loc. Scan startnot fin"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(false)));
             Caption = 'Loc. Scan started and not finished';
@@ -157,7 +158,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(123; "No. of Loc. Scan finished"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(true),
                                                                         "Document Finished" = const(false)));
@@ -167,7 +168,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(124; "Rest. No of L Scan not starte"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(false)));
             Caption = 'Loc. Scan not started';
             Editable = false;
@@ -175,7 +176,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(125; "Rest. No of L Scan start nfin"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(false)));
             Caption = 'Loc. Scan started and not finished';
@@ -184,7 +185,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(126; "Rest. No of L Scan finished"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(true),
                                                                         "Document finished" = const(false)));
@@ -194,42 +195,42 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(127; "Open Pull Back Documents"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Header" where(Status = const(Open)));
+            CalcFormula = count("BET FN Pull Back Header" where(Status = const(Open)));
             Caption = 'Open Pull Back Documents';
             Editable = false;
             FieldClass = FlowField;
         }
         field(128; "Pull Back Documents To Release"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Header" where(Status = const("SKU per Location calculated")));
+            CalcFormula = count("BET FN Pull Back Header" where(Status = const("SKU per Location calculated")));
             Caption = 'Pull Back Documents To Release';
             Editable = false;
             FieldClass = FlowField;
         }
         field(129; "Open Restackings"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Header" where(Status = const(Open)));
+            CalcFormula = count("BET FN Restacking Header" where(Status = const(Open)));
             Caption = 'Open Restackings';
-             Editable = false;
+            Editable = false;
             FieldClass = FlowField;
         }
         field(130; "Restackings To Release"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Header" where(Status = const("Inbound Qty. calc.")));
+            CalcFormula = count("BET FN Restacking Header" where(Status = const("Inbound Qty. calc.")));
             Caption = 'Restackings To Release';
             Editable = false;
             FieldClass = FlowField;
         }
         field(131; "Pull Backs in Progress"; Integer)
         {
-            CalcFormula = count ("BET FN Pull Back Header" where(Status = const(Scan)));
+            CalcFormula = count("BET FN Pull Back Header" where(Status = const(Scan)));
             Caption = 'Pull Backs in Progress';
             Editable = false;
             FieldClass = FlowField;
         }
         field(132; "Restackings in Progress"; Integer)
         {
-            CalcFormula = count ("BET FN Restacking Header" where(Status = const(Released)));
+            CalcFormula = count("BET FN Restacking Header" where(Status = const(Released)));
             Caption = 'Restackings in Progress';
             Editable = false;
             FieldClass = FlowField;

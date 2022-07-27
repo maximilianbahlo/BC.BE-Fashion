@@ -9,7 +9,7 @@ page 5407724 "BET FN MDE Session Information"
     PageType = Card;
     SourceTable = Session;
     UsageCategory = None;
-    
+
     layout
     {
         area(content)

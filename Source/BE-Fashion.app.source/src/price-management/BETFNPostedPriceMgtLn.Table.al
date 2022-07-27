@@ -15,6 +15,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Posted Price Management Line';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5407691 "BET FN Receipt Difference Buf"
     // beterna KWE 09.05.19 - Code-Isolierung: InputDialog ausgelagert
 
     Caption = 'Receipt Difference';
+    DataClassification = CustomerContent;
 
     fields
     {

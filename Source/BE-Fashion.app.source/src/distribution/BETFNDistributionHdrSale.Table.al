@@ -15,6 +15,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
     DataCaptionFields = "Allocation Type", "No.", "Item No.", "Item Description";
     DrillDownPageID = "BET FN Distribution Order List";
     LookupPageID = "BET FN Distribution Order List";
+    DataClassification = CustomerContent;
 
     fields
     {

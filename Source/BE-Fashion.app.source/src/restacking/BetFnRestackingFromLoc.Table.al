@@ -4,6 +4,7 @@
 table 5594113 "BET FN Restacking From-Loc."
 {
     Caption = 'Restacking From-Location';
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -40,9 +41,9 @@ table 5594113 "BET FN Restacking From-Loc."
                                 Location_LT.TestField("BET FN Location Price Group");
                                 "Customer Price Group" := Location_LT."BET FN Location Price Group";
                             end;
-                        // Location_LT."BET FN Type"::"Whole Sale":
-                        //     begin
-                        //     end;
+                    // Location_LT."BET FN Type"::"Whole Sale":
+                    //     begin
+                    //     end;
                     end;
 
                     Name := Location_LT.Name;
@@ -83,7 +84,7 @@ table 5594113 "BET FN Restacking From-Loc."
         }
         field(300; "Attached to Company"; Text[30])
         {
-            CalcFormula = lookup (Location."BET FN Attached to Company" where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location."BET FN Attached to Company" where(Code = field("From-Location Code")));
             Caption = 'Attached to Company';
             Editable = false;
             FieldClass = FlowField;
@@ -94,7 +95,7 @@ table 5594113 "BET FN Restacking From-Loc."
             BlankZero = true;
             Caption = 'Max. outbound Qty.';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(302; "Sales Qty. last 10 Days"; Decimal)
@@ -102,7 +103,7 @@ table 5594113 "BET FN Restacking From-Loc."
             BlankZero = true;
             Caption = 'Sales Qty. last 10 Days';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(303; "Sales Qty. last 20 Days"; Decimal)
@@ -110,7 +111,7 @@ table 5594113 "BET FN Restacking From-Loc."
             BlankZero = true;
             Caption = 'Sales Qty. last 20 Days';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(304; "Sales Qty. last 30 Days"; Decimal)
@@ -118,7 +119,7 @@ table 5594113 "BET FN Restacking From-Loc."
             BlankZero = true;
             Caption = 'Sales Qty. last 30 Days';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
         field(305; "Sales Margin last 30 Days"; Decimal)
@@ -126,26 +127,26 @@ table 5594113 "BET FN Restacking From-Loc."
             BlankZero = true;
             Caption = 'Sales Margin last 30 Days';
             DataClassification = CustomerContent;
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
         }
         field(306; "Outbound Qty."; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Restacking Outbound"."Qty. to distribute" where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Restacking Outbound"."Qty. to distribute" where("Document No." = field("Document No."),
                                                                                        "From-Location Code" = field("From-Location Code"),
                                                                                        "To Ignore" = const(false)));
             Caption = 'Outbound Qty.';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             FieldClass = FlowField;
         }
         field(307; "Outbound Qty. (calc.)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum ("BET FN Restacking Outbound"."Outbound Qty. (calc.)" where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Restacking Outbound"."Outbound Qty. (calc.)" where("Document No." = field("Document No."),
                                                                                           "From-Location Code" = field("From-Location Code"),
                                                                                           "To Ignore" = const(false)));
             Caption = 'Outbound Qty. (calc.)';
-            DecimalPlaces = 0:2;
+            DecimalPlaces = 0 : 2;
             FieldClass = FlowField;
         }
         field(308; "Calculation Date"; Date)

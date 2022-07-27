@@ -7,6 +7,7 @@ table 5138641 "BET FN Planning Level"
     Caption = 'Planning Level';
     DrillDownPageID = "BET FN Planning Levels List";
     LookupPageID = "BET FN Planning Levels List";
+    DataClassification = CustomerContent;
 
     fields
     {

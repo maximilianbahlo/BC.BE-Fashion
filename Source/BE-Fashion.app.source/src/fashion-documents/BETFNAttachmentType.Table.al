@@ -9,6 +9,7 @@ table 5138719 "BET FN Attachment Type"
     Caption = 'Attachment Type';
     DrillDownPageID = "BET FN Attachment Type";
     LookupPageID = "BET FN Attachment Type";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
     Caption = 'Admeas. Column Template Line';
     DrillDownPageID = "BET FN Admeas Col Tmplt Ln";
     LookupPageID = "BET FN Admeas Col Tmplt Ln";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -13,6 +13,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
     // beterna USC 03.07.17 OptionCaption ENU vom Feld Source Document Type korrigiert (#948)
 
     Caption = 'Order Correction Entry';
+    DataClassification = CustomerContent;
 
     fields
     {

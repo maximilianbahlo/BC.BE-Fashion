@@ -9,6 +9,7 @@ table 5138706 "BET FN Material Classification"
     Caption = 'Material Class';
     DrillDownPageID = "BET FN Material Classification";
     LookupPageID = "BET FN Material Classification";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -4,6 +4,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     Caption = 'Location Attribute';
     DataCaptionFields = Name;
     LookupPageID = "BET FN Locations Attributes";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -12,11 +13,13 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
             AutoIncrement = true;
             Caption = 'ID';
             NotBlank = true;
+            DataClassification = CustomerContent;
         }
         field(2; Name; Text[250])
         {
             Caption = 'Name';
             NotBlank = true;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -36,11 +39,13 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         field(6; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            DataClassification = CustomerContent;
         }
         field(7; Type; Enum "BET FN Loc Attr Field Type")
         {
             Caption = 'Type';
             InitValue = Text;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var

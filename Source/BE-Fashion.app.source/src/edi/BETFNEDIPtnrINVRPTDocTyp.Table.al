@@ -7,6 +7,7 @@ table 5407726 "BET FN EDI Ptnr INVRPT Doc Typ"
     Caption = 'EDI PARTNER INVRPT Doc. Type';
     DrillDownPageID = "BET FN EDI Ptnr INVRPT Doc Typ";
     LookupPageID = "BET FN EDI Ptnr INVRPT Doc Typ";
+    DataClassification = CustomerContent;
 
     fields
     {

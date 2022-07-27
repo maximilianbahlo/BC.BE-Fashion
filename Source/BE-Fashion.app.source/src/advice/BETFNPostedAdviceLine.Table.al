@@ -10,6 +10,7 @@ table 5079420 "BET FN Posted Advice Line"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Posted Advice Line';
+    DataClassification = CustomerContent;
 
     fields
     {

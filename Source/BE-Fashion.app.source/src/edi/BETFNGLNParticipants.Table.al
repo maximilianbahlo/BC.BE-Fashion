@@ -9,6 +9,7 @@ table 5407702 "BET FN GLN Participants"
     Caption = 'GLN Participants';
     DrillDownPageID = "BET FN GLN Participants";
     LookupPageID = "BET FN GLN Participants";
+    DataClassification = CustomerContent;
 
     fields
     {

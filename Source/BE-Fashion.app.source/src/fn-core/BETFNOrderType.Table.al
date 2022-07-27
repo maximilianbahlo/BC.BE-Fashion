@@ -9,6 +9,7 @@ table 5079204 "BET FN Order Type"
     Caption = 'Order Type';
     DrillDownPageID = "BET FN Order Types";
     LookupPageID = "BET FN Order Types";
+    DataClassification = CustomerContent;
 
     fields
     {

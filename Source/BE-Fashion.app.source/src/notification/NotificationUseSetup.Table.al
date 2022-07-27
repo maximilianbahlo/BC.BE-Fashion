@@ -13,6 +13,7 @@ table 5232612 "BET FN Notification Use Setup"
     Caption = 'Notification Use Setup';
     DrillDownPageID = "BET FN Notif Use Setup View";
     LookupPageID = "BET FN Notif Use Setup View";
+    DataClassification = CustomerContent;
 
     fields
     {

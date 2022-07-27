@@ -8,6 +8,7 @@ table 5079240 "BET FN Price Class Rngs"
     DataCaptionFields = "Price Class Code";
     DrillDownPageID = "BET FN Price Class Rngs";
     LookupPageID = "BET FN Price Class Rngs";
+    DataClassification = CustomerContent;
 
     fields
     {

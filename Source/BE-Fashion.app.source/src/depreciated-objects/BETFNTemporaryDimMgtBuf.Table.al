@@ -7,6 +7,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
     // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Temp DimMgm Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

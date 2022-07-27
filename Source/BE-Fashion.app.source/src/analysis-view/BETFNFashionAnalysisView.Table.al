@@ -5,6 +5,7 @@
 table 5079342 "BET FN Fashion Analysis View"
 {
     Caption = 'Item Analysis View';
+    DataClassification = CustomerContent;
 
     fields
     {

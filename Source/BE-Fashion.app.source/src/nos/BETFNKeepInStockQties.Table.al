@@ -14,6 +14,7 @@ table 5079395 "BET FN Keep In Stock Qties"
     Caption = 'Keep in Stock Quantities';
     DrillDownPageID = "BET FN Keep In Stock Qties";
     LookupPageID = "BET FN Keep In Stock Qties";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -9,6 +9,7 @@ table 5079373 "BET FN Replenishment Locations"
     Caption = 'Replenishment Locations';
     DrillDownPageID = "BET FN Replenishment Locations";
     LookupPageID = "BET FN Replenishment Locations";
+    DataClassification = CustomerContent;
 
     fields
     {

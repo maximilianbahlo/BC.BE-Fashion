@@ -14,6 +14,7 @@ table 5079261 "BET FN Order Correction Header"
     Caption = 'Order Correction Header';
     DrillDownPageID = "BET FN Order Correction List";
     LookupPageID = "BET FN Order Correction List";
+    DataClassification = CustomerContent;
 
     fields
     {

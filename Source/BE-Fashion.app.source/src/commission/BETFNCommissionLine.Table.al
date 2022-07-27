@@ -9,6 +9,7 @@ table 5079325 "BET FN Commission Line"
     Caption = 'Commission Code Line';
     DrillDownPageID = "BET FN Commission Lines";
     LookupPageID = "BET FN Commission Lines";
+    DataClassification = CustomerContent;
 
     fields
     {

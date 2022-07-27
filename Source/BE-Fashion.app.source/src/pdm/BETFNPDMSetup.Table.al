@@ -9,6 +9,7 @@ table 5138661 "BET FN PDM Setup"
     // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'PDM Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

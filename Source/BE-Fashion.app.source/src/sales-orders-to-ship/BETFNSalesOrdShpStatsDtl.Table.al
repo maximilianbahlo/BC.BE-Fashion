@@ -8,6 +8,7 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'SalesOrdersToShipStatiDetail';
+    DataClassification = CustomerContent;
 
     fields
     {

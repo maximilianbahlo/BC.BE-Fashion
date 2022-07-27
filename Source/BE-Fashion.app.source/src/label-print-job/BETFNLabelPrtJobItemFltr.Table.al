@@ -5,6 +5,7 @@
 table 5079323 "BET FN Label Prt Job Item Fltr"
 {
     Caption = 'Label Print Job Item Filter';
+    DataClassification = CustomerContent;
 
     fields
     {

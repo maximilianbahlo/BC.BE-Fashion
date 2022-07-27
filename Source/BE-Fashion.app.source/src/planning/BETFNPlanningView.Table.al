@@ -5,6 +5,7 @@
 table 5138649 "BET FN Planning View"
 {
     DrillDownPageID = "BET FN Model Card";
+    DataClassification = CustomerContent;
 
     fields
     {

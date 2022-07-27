@@ -5,6 +5,7 @@
 table 5407724 "BET FN IN SLSRPT Statistic Ent"
 {
     Caption = 'IN SLSRPT Statistic Entry';
+    DataClassification = CustomerContent;
 
     fields
     {

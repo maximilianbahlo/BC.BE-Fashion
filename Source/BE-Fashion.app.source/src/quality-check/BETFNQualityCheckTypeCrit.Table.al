@@ -7,6 +7,7 @@ table 5407594 "BET FN Quality Check Type Crit"
     Caption = 'Quality Check Type Criteria';
     DrillDownPageID = "BET FN Quality Check Typ Crits";
     LookupPageID = "BET FN Quality Check Typ Crits";
+    DataClassification = CustomerContent;
 
     fields
     {

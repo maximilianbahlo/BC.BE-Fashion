@@ -8,6 +8,7 @@ table 5407512 "BET FN User Chart Period Setup"
 
     Caption = 'User Chart Period Setup';
     LookupPageID = "Account Schedule Chart List";
+    DataClassification = CustomerContent;
 
     fields
     {

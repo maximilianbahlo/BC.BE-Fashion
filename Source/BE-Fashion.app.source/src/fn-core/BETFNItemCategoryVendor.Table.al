@@ -10,6 +10,7 @@ table 5079250 "BET FN Item Category Vendor"
     DataCaptionFields = "Item Category Code";
     DrillDownPageID = "BET FN Item Category Vendor";
     LookupPageID = "BET FN Item Category Vendor";
+    DataClassification = CustomerContent;
 
     fields
     {

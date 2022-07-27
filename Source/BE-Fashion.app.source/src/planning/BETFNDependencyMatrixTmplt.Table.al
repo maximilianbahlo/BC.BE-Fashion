@@ -8,6 +8,7 @@ table 5138655 "BET FN Dependency Matrix Tmplt"
     DrillDownPageID = "BET FN Dependency Mtx Tmplts";
     LookupPageID = "BET FN Dependency Mtx Tmplts";
     PasteIsValid = true;
+    DataClassification = CustomerContent;
 
     fields
     {

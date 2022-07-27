@@ -18,6 +18,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     Caption = 'Admeas. Prod. Development';
     DrillDownPageID = "BET FN Admeas Prod Dvlpmt Lt";
     LookupPageID = "BET FN Admeas Prod Dvlpmt Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

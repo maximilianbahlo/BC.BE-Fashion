@@ -9,6 +9,7 @@ table 5079458 "BET FN OUT ORDERS Header"
     Caption = 'OUT ORDERS Header';
     DrillDownPageID = "BET FN OUT ORDERS List";
     LookupPageID = "BET FN OUT ORDERS List";
+    DataClassification = CustomerContent;
 
     fields
     {

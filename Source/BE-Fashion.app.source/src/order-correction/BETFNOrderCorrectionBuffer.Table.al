@@ -8,6 +8,7 @@ table 5079254 "BET FN Order Correction Buffer"
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Order Correction Buffer';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -10,6 +10,7 @@ table 5079277 "BET FN Branch Ranking"
     DataCaptionFields = "Code";
     DrillDownPageID = "BET FN Branch Ranking";
     LookupPageID = "BET FN Branch Ranking";
+    DataClassification = CustomerContent;
 
     fields
     {

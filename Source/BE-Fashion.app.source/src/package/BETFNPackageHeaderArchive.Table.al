@@ -13,6 +13,7 @@ table 5079423 "BET FN Package Header Archive"
     Caption = 'Package Header Archive';
     DrillDownPageID = "BET FN Package Archive List";
     LookupPageID = "BET FN Package Archive List";
+    DataClassification = CustomerContent;
 
     fields
     {

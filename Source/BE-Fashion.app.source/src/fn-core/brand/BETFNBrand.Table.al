@@ -9,6 +9,7 @@ table 5079226 "BET FN Brand"
     Caption = 'Brand Code';
     DrillDownPageID = "BET FN Brands List";
     LookupPageID = "BET FN Brands List";
+    DataClassification = CustomerContent;
 
     fields
     {

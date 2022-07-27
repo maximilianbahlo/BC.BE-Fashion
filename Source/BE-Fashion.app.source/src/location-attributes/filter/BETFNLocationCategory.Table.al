@@ -2,6 +2,7 @@ table 5079274 "BET FN Location Attr Category"
 {
     Caption = 'Location Attribute Category';
     LookupPageID = "BET FN Loc Attr Categories";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -9,11 +10,13 @@ table 5079274 "BET FN Location Attr Category"
         {
             Caption = 'Code';
             NotBlank = true;
+            DataClassification = CustomerContent;
         }
         field(2; "Parent Category"; Code[20])
         {
             Caption = 'Parent Category';
             TableRelation = "BET FN Location Attr Category";
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -34,24 +37,29 @@ table 5079274 "BET FN Location Attr Category"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
+            DataClassification = CustomerContent;
         }
         field(9; Indentation; Integer)
         {
             Caption = 'Indentation';
             MinValue = 0;
+            DataClassification = CustomerContent;
         }
         field(10; "Presentation Order"; Integer)
         {
             Caption = 'Presentation Order';
+            DataClassification = CustomerContent;
         }
         field(11; "Has Children"; Boolean)
         {
             Caption = 'Has Children';
+            DataClassification = CustomerContent;
         }
         field(12; "Last Modified Date Time"; DateTime)
         {
             Caption = 'Last Modified Date Time';
             Editable = false;
+            DataClassification = CustomerContent;
         }
         // field(8000; Id; Guid)
         // {

@@ -9,6 +9,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
     Caption = 'Picking Proposal Batch Setup';
     DrillDownPageID = "BET FN PickgPrpsl Bat Setup Lt";
     LookupPageID = "BET FN PickgPrpsl Bat Setup Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -12,6 +12,7 @@ table 5079396 "BET FN Replenishment Header"
     Caption = 'Replenishment Header';
     DrillDownPageID = "BET FN Replenishment List";
     LookupPageID = "BET FN Replenishment List";
+    DataClassification = CustomerContent;
 
     fields
     {

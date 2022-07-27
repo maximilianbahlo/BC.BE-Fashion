@@ -39,6 +39,7 @@ table 5079403 "BET FN Print Matrix Container"
     // beterna CLI 05.11.2018 #1087 Fields 401..440, Fkt. GetPrintSize, Anp. Fkt. SetSizes
 
     Caption = 'Print Matrix Container';
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -12,6 +12,7 @@ table 5232532 "BET FN IN REMADV Header"
     Caption = 'IN REMADV Header';
     DrillDownPageID = "BET FN IN REMADV List";
     LookupPageID = "BET FN IN REMADV List";
+    DataClassification = CustomerContent;
 
     fields
     {

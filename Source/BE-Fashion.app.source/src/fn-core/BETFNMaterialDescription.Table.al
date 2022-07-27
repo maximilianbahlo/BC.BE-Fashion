@@ -8,6 +8,7 @@ table 5138703 "BET FN Material Description"
     // BEDAV THK 10.05.16 - Feld 1: Schreibfehler in Caption korrigiert
 
     Caption = 'Material Description';
+    DataClassification = CustomerContent;
 
     fields
     {

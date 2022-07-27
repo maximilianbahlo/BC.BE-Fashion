@@ -7,6 +7,7 @@ table 5407683 "BET FN Picking Carriage Line"
     Caption = 'Picking Carriage Line';
     DrillDownPageID = "BET FN Picking Carriage Lines";
     LookupPageID = "BET FN Picking Carriage Lines";
+    DataClassification = CustomerContent;
 
     fields
     {

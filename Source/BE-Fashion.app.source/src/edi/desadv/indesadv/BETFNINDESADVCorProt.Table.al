@@ -5,6 +5,7 @@
 table 5079490 "BET FN IN DESADV Cor Prot"
 {
     Caption = 'IN DESADV Correction Protocol';
+    DataClassification = CustomerContent;
 
     fields
     {

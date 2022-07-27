@@ -7,7 +7,7 @@ codeunit 5079221 "BET FN Whse Crt Src Doc Advc"
     // FN Codeunit analog zu codeunit 5750 "Whse.-Create Source Document"
     // Codeunit enthält Avis-Funktionalität, die für die Cronus-Herkunftstabellen für Wareneingänge oder Warenausgänge in der genannten
     // Codeunit analog implementiert ist.
-    
+
     // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
     trigger OnRun()

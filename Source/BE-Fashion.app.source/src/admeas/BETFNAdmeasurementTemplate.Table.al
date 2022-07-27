@@ -11,6 +11,7 @@ table 5138697 "BET FN Admeasurement Template"
     Caption = 'Admeasurement Template';
     DrillDownPageID = "BET FN Admeasurement Tmplt Lt";
     LookupPageID = "BET FN Admeasurement Tmplt Lt";
+    DataClassification = CustomerContent;
 
     fields
     {

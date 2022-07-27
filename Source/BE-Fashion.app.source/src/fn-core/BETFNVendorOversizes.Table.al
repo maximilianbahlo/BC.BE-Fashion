@@ -8,6 +8,7 @@ table 5079222 "BET FN Vendor Oversizes"
     DataCaptionFields = "Vendor No.", "Size Run";
     DrillDownPageID = "BET FN Vendor Oversizes";
     LookupPageID = "BET FN Vendor Oversizes";
+    DataClassification = CustomerContent;
 
     fields
     {

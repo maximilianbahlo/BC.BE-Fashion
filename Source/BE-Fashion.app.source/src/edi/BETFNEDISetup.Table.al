@@ -14,6 +14,7 @@ table 5079440 "BET FN EDI Setup"
     // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 
     Caption = 'EDI Setup';
+    DataClassification = CustomerContent;
 
     fields
     {

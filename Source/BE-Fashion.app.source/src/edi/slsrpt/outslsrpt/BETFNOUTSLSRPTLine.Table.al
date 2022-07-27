@@ -6,6 +6,7 @@ table 5079463 "BET FN OUT SLSRPT Line"
 {
     Caption = 'OUT SLSRPT Line';
     LookupPageID = "BET FN OUT SLSRPT Subpage";
+    DataClassification = CustomerContent;
 
     fields
     {

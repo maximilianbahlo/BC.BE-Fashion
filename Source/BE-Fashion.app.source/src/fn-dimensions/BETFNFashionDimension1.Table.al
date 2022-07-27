@@ -7,6 +7,7 @@ table 5079357 "BET FN Fashion Dimension 1"
     Caption = 'Fashion Dimension 1';
     DrillDownPageID = "BET FN Fashion Dimension 1";
     LookupPageID = "BET FN Fashion Dimension 1";
+    DataClassification = CustomerContent;
 
     fields
     {

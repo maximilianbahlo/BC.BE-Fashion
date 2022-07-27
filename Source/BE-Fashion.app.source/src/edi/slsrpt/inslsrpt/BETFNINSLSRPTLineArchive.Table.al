@@ -9,6 +9,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
     //                         OnDelete Trigger
 
     Caption = 'IN SLSRPT Line Archive';
+    DataClassification = CustomerContent;
 
     fields
     {

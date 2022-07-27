@@ -5,6 +5,7 @@
 table 5079232 "BET FN Job Queue Stats Fld No"
 {
     Caption = 'Job Queue Statistic';
+    DataClassification = CustomerContent;
 
     fields
     {

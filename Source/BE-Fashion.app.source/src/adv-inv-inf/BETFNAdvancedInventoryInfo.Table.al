@@ -9,6 +9,7 @@ table 5079282 "BET FN Advanced Inventory Info"
     Caption = 'Advanced Inventory Information';
     DrillDownPageID = "BET FN Advanced Inventory Info";
     LookupPageID = "BET FN Advanced Inventory Info";
+    DataClassification = CustomerContent;
 
     fields
     {

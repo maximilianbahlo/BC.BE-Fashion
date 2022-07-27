@@ -13,6 +13,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
     Caption = 'Reg. Inv. Restacking Lines';
     DrillDownPageID = "BET FN Regd Invt Rstkg Lns";
     LookupPageID = "BET FN Regd Invt Rstkg Lns";
+    DataClassification = CustomerContent;
 
     fields
     {

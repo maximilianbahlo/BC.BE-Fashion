@@ -7,6 +7,7 @@ table 5232655 "BET FN Zone Assigned"
     Caption = 'Zone assigned';
     DrillDownPageID = "BET FN Zone Assigned";
     LookupPageID = "BET FN Zone Assigned";
+    DataClassification = CustomerContent;
 
     fields
     {

@@ -8,6 +8,7 @@ table 5407836 "BET FN Shipping Agt Trkg Buf"
 
     Caption = 'Shipping Agent Label Tracking Buffer';
     TableType = Temporary;
+    DataClassification = CustomerContent;
 
     fields
     {

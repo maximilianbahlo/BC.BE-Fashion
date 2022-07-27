@@ -6,6 +6,7 @@ table 5594115 "BET FN Restacking Scan Request"
     Caption = 'Restacking Scan Request';
     DrillDownPageId = "BET FN Restacking Scan Reqs.";
     LookupPageId = "BET FN Restacking Scan Reqs.";
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -143,7 +144,7 @@ table 5594115 "BET FN Restacking Scan Request"
         }
         field(100; "From Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("From Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("From Location Code")));
             Caption = 'From Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -152,7 +153,7 @@ table 5594115 "BET FN Restacking Scan Request"
         }
         field(110; "To Location Name"; Text[100])
         {
-            CalcFormula = lookup (Location.Name where(Code = field("To Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("To Location Code")));
             Caption = 'To Location Name';
             Editable = false;
             FieldClass = FlowField;
