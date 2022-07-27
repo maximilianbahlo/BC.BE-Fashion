@@ -158,7 +158,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
         }
         addlast(factboxes)
         {
-            part(LocationAttributesFactbox; "BET FN Location Attr Factbox")
+            part("BET FN Location Attr Factbox"; "BET FN Location Attr Factbox")
             {
                 ApplicationArea = Basic, Suite;
             }
@@ -182,7 +182,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 RunPageLink = "Location Code" = FIELD(Code);
             }
             #region [location-attributes]
-            group(Attributes)
+            group("BET FN Location Attributes")
             {
                 Image = NewWarehouse;
 
@@ -199,7 +199,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                     begin
                         PAGE.RunModal(PAGE::"BET FN Loc Attr Value Editor", Rec);
                         CurrPage.SaveRecord();
-                        CurrPage.LocationAttributesFactbox.PAGE.LoadlocationAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadlocationAttributesData(Rec.Code);
                     end;
                 }
                 action("BET FN Location Attribute Categories")
@@ -285,7 +285,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
     }
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
     end;
 
 

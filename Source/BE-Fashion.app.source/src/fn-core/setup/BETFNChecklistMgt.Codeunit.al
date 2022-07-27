@@ -85,7 +85,7 @@ codeunit 5079291 "BET FN Checklist Mgt"
     begin
         // Warehouse Setup
         GuidedExperience.InsertManualSetup(WarehouseSetupTitleTxt, WarehouseSetupShortTitleTxt, WarehouseSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN BE Warehouse Setup", ManualSetupCategory::"BE-Fashion", WarehouseSetupKeywordsTxt);
+      Page::"BET FN BE Warehouse Setup", ManualSetupCategory::"BET FN BE-Fashion", WarehouseSetupKeywordsTxt);
 
         // User Chart Period Setup - has no page
         //     GuidedExperience.InsertManualSetup(CompanyTitleTxt, CompanyShortTitleTxt, CompanyDescriptionTxt, 3, ObjectType::Page,
@@ -93,59 +93,59 @@ codeunit 5079291 "BET FN Checklist Mgt"
 
         // Commission Setup
         GuidedExperience.InsertManualSetup(CommissionSetupTitleTxt, CommissionSetupShortTitleTxt, CommissionSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Commission Setup", ManualSetupCategory::"BE-Fashion", CommissionSetupKeywordsTxt);
+      Page::"BET FN Commission Setup", ManualSetupCategory::"BET FN BE-Fashion", CommissionSetupKeywordsTxt);
 
         // Providing Setup
         GuidedExperience.InsertManualSetup(ProvidingSetupTitleTxt, ProvidingSetupShortTitleTxt, ProvidingSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Providing Setup", ManualSetupCategory::"BE-Fashion", ProvidingSetupKeywordsTxt);
+      Page::"BET FN Providing Setup", ManualSetupCategory::"BET FN BE-Fashion", ProvidingSetupKeywordsTxt);
 
         // Control Line Co Setup
         GuidedExperience.InsertManualSetup(ControlLineCoTitleTxt, ControlLineCoShortTitleTxt, ControlLineCoDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Control Line Co Setup", ManualSetupCategory::"BE-Fashion", ControlLineCoKeywordsTxt);
+      Page::"BET FN Control Line Co Setup", ManualSetupCategory::"BET FN BE-Fashion", ControlLineCoKeywordsTxt);
 
         // EDI Error Codes Setup
         GuidedExperience.InsertManualSetup(EDIErrorCodesSetupTitleTxt, EDIErrorCodesSetupShortTitleTxt, EDIErrorCodesSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN EDI Error Codes Setup", ManualSetupCategory::"BE-Fashion", EDIErrorCodesSetupKeywordsTxt);
+      Page::"BET FN EDI Error Codes Setup", ManualSetupCategory::"BET FN BE-Fashion", EDIErrorCodesSetupKeywordsTxt);
 
         // EDI Setup
         GuidedExperience.InsertManualSetup(EDISetupTitleTxt, EDISetupShortTitleTxt, EDISetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN EDI Setup", ManualSetupCategory::"BE-Fashion", EDISetupKeywordsTxt);
+      Page::"BET FN EDI Setup", ManualSetupCategory::"BET FN BE-Fashion", EDISetupKeywordsTxt);
 
         // Document Footer Setup
         GuidedExperience.InsertManualSetup(DocumentFooterSetupTitleTxt, DocumentFooterSetupShortTitleTxt, DocumentFooterSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Document Foo Setup Lt", ManualSetupCategory::"BE-Fashion", DocumentFooterSetupKeywordsTxt);
+      Page::"BET FN Document Foo Setup Lt", ManualSetupCategory::"BET FN BE-Fashion", DocumentFooterSetupKeywordsTxt);
 
         // Fashion Setup
         GuidedExperience.InsertManualSetup(FashionSetupTitleTxt, FashionSetupShortTitleTxt, FashionSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Fashion Setup", ManualSetupCategory::"BE-Fashion", FashionSetupKeywordsTxt);
+      Page::"BET FN Fashion Setup", ManualSetupCategory::"BET FN BE-Fashion", FashionSetupKeywordsTxt);
 
         // Print Container Setup
         GuidedExperience.InsertManualSetup(PrintContainerSetupTitleTxt, PrintContainerSetupShortTitleTxt, PrintContainerSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Print Container Setup", ManualSetupCategory::"BE-Fashion", PrintContainerSetupKeywordsTxt);
+      Page::"BET FN Print Container Setup", ManualSetupCategory::"BET FN BE-Fashion", PrintContainerSetupKeywordsTxt);
 
         // Intercompany Setup
         GuidedExperience.InsertManualSetup(IntercompanySetupTitleTxt, IntercompanySetupShortTitleTxt, IntercompanySetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Intercompany Setup FN", ManualSetupCategory::"BE-Fashion", IntercompanySetupKeywordsTxt);
+      Page::"BET FN Intercompany Setup FN", ManualSetupCategory::"BET FN BE-Fashion", IntercompanySetupKeywordsTxt);
 
         // Notification Use Setup
         GuidedExperience.InsertManualSetup(NotificationUseSetupTitleTxt, NotificationUseSetupTitleTxt, NotificationUseSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Notif Use Setup View", ManualSetupCategory::"BE-Fashion", NotificationUseSetupKeywordsTxt);
+      Page::"BET FN Notif Use Setup View", ManualSetupCategory::"BET FN BE-Fashion", NotificationUseSetupKeywordsTxt);
 
         // PDM Setup
         GuidedExperience.InsertManualSetup(PDMSetupTitleTxt, PDMSetupShortTitleTxt, PDMSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN PDM Setup", ManualSetupCategory::"BE-Fashion", PDMSetupKeywordsTxt);
+      Page::"BET FN PDM Setup", ManualSetupCategory::"BET FN BE-Fashion", PDMSetupKeywordsTxt);
 
         // Picking Prpsl Bat Setup
         GuidedExperience.InsertManualSetup(PickingPrpslBatSetupTitleTxt, PickingPrpslBatSetupShortTitleTxt, PickingPrpslBatSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN PickgPrpsl Bat Setup Lt", ManualSetupCategory::"BE-Fashion", PickingPrpslBatSetupKeywordsTxt);
+      Page::"BET FN PickgPrpsl Bat Setup Lt", ManualSetupCategory::"BET FN BE-Fashion", PickingPrpslBatSetupKeywordsTxt);
 
         // Planning Setup
         GuidedExperience.InsertManualSetup(PlanningSetupTitleTxt, PlanningSetupShortTitleTxt, PlanningSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Planning Setup", ManualSetupCategory::"BE-Fashion", PlanningSetupKeywordsTxt);
+      Page::"BET FN Planning Setup", ManualSetupCategory::"BET FN BE-Fashion", PlanningSetupKeywordsTxt);
 
         // Quality Check Setup
         GuidedExperience.InsertManualSetup(QualityCheckSetupTitleTxt, QualityCheckSetupTitleTxt, QualityCheckSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Quality Check Setup", ManualSetupCategory::"BE-Fashion", QualityCheckSetupKeywordsTxt);
+      Page::"BET FN Quality Check Setup", ManualSetupCategory::"BET FN BE-Fashion", QualityCheckSetupKeywordsTxt);
     end;
 
 }

@@ -22,7 +22,7 @@ page 5079408 "BET FN Loc Attr Category Card"
                     trigger OnValidate()
                     begin
                         if (xRec.Code <> '') and (xRec.Code <> Rec.Code) then
-                            CurrPage.Attributes.PAGE.SaveAttributes(Rec.Code);
+                            CurrPage."BET FN Loc Category Attributes".PAGE.SaveAttributes(Rec.Code);
                     end;
                 }
                 field(Description; Rec.Description)
@@ -42,7 +42,7 @@ page 5079408 "BET FN Loc Attr Category Card"
                     end;
                 }
             }
-            part(Attributes; "BET FN Loc Category Attributes")
+            part("BET FN Loc Category Attributes"; "BET FN Loc Category Attributes")
             {
                 ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
@@ -79,26 +79,26 @@ page 5079408 "BET FN Loc Attr Category Card"
     trigger OnAfterGetRecord()
     begin
         if Rec.Code <> '' then
-            CurrPage.Attributes.PAGE.LoadAttributes(Rec.Code);
+            CurrPage."BET FN Loc Category Attributes".PAGE.LoadAttributes(Rec.Code);
 
         CanDelete := not Rec.HasChildren();
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        CurrPage.Attributes.PAGE.SetLocationCategoryCode(Rec.Code);
+        CurrPage."BET FN Loc Category Attributes".PAGE.SetLocationCategoryCode(Rec.Code);
     end;
 
     trigger OnOpenPage()
     begin
         if Rec.Code <> '' then
-            CurrPage.Attributes.PAGE.LoadAttributes(Rec.Code);
+            CurrPage."BET FN Loc Category Attributes".PAGE.LoadAttributes(Rec.Code);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
         if Rec.Code <> '' then
-            CurrPage.Attributes.PAGE.SaveAttributes(Rec.Code);
+            CurrPage."BET FN Loc Category Attributes".PAGE.SaveAttributes(Rec.Code);
 
         LocationCategoryManagement.CheckPresentationOrder();
     end;
@@ -110,8 +110,8 @@ page 5079408 "BET FN Loc Attr Category Card"
 
     local procedure PersistCategoryAttributes()
     begin
-        CurrPage.Attributes.PAGE.SaveAttributes(Rec.Code);
-        CurrPage.Attributes.PAGE.LoadAttributes(Rec.Code);
+        CurrPage."BET FN Loc Category Attributes".PAGE.SaveAttributes(Rec.Code);
+        CurrPage."BET FN Loc Category Attributes".PAGE.LoadAttributes(Rec.Code);
         CurrPage.Update(true);
     end;
 }

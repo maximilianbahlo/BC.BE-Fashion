@@ -900,6 +900,22 @@ page 5079200 "BET FN Fashion Setup"
                         Tooltip = 'Specifies which price list is used for new sales prices by the price management.';
                     }
                 }
+                group(Migration)
+                {
+                    Caption = 'Migration';
+                    Visible = false;
+                    Editable = false;
+                    field("Company Start ID No. Series"; Rec."Company Start ID No. Series")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Company Start ID No. Series.';
+                        Visible = false;
+                        Editable = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = 'Pending removal - table field unused';
+                        ObsoleteTag = '20.2';
+                    }
+                }
                 group("BE-Code")
                 {
                     Caption = 'BE-Code';

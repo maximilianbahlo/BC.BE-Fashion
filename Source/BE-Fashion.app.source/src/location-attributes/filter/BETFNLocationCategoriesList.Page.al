@@ -31,7 +31,7 @@ page 5079403 "BET FN Loc Attr Categories"
                     trigger OnValidate()
                     begin
                         CurrPage.Update(false);
-                        CurrPage.LocationAttributesFactbox.PAGE.LoadCategoryAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadCategoryAttributesData(Rec.Code);
                     end;
                 }
                 field(Description; Rec.Description)
@@ -43,7 +43,7 @@ page 5079403 "BET FN Loc Attr Categories"
         }
         area(factboxes)
         {
-            part(LocationAttributesFactbox; "BET FN Location Attr Factbox")
+            part("BET FN Location Attr Factbox"; "BET FN Location Attr Factbox")
             {
                 ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
@@ -77,7 +77,7 @@ page 5079403 "BET FN Loc Attr Categories"
     trigger OnAfterGetCurrRecord()
     begin
         StyleTxt := Rec.GetStyleText();
-        CurrPage.LocationAttributesFactbox.PAGE.LoadCategoryAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".PAGE.LoadCategoryAttributesData(Rec.Code);
     end;
 
     trigger OnAfterGetRecord()

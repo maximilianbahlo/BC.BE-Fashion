@@ -344,7 +344,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 }
             }
             #region [location-attributes]
-            group("Location Attribute")
+            group("BET FN Location Attribute")
             {
                 Caption = 'Location Attribute';
                 field("BET FN Location Category Code"; Rec."BET FN Location Category Code")
@@ -354,7 +354,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
                     end;
                 }
             }
@@ -363,7 +363,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
         #region [location-attributes]
         addlast(factboxes)
         {
-            part(LocationAttributesFactbox; "BET FN Location Attr Factbox")
+            part("BET FN Location Attr Factbox"; "BET FN Location Attr Factbox")
             {
                 ApplicationArea = Basic, Suite;
 
@@ -449,7 +449,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 begin
                     PAGE.RunModal(PAGE::"Item Attribute Value Editor", Rec);
                     CurrPage.SaveRecord();
-                    CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+                    CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
                 end;
             }
             action("BET FN Location Attribute Categories")
@@ -470,7 +470,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
     #region [location-attributes]
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.LocationAttributesFactbox.PAGE.LoadLocationAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
     end;
     #endregion [location-attributes]
 }
