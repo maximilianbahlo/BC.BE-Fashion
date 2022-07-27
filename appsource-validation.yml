@@ -11,6 +11,9 @@ pool:
   demands:
     Agent.ComputerName -equals BETLPZSRV01
 
+workspace:
+  clean: all
+
 steps:
 - task: UniversalPackages@0
   displayName: 'download previous package'
