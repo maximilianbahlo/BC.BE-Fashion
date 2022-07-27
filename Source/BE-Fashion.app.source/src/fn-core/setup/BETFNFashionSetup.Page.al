@@ -802,10 +802,12 @@ page 5079200 "BET FN Fashion Setup"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#18559 Pending removal - group will be removed in future updates';
                     ObsoleteTag = '20.2';
+                    Visible = false;
                     field("EDI EAN Items allowed"; Rec."EDI EAN Items allowed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if EDI EAN Items are allowed.';
+                        Visible = false;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#18559 Pending removal - field will be removed in future updates';
                         ObsoleteTag = '20.2';
