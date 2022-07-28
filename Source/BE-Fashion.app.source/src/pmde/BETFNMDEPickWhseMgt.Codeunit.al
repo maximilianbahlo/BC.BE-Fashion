@@ -82,6 +82,10 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if IsHandled then
             exit(ErrorText = '');
 
+        OnBeforeHandleScanFieldValidatePickWhseActivity_v2(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText, IsHandled);
+        if IsHandled then
+            exit(ErrorText = '');
+
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
@@ -1659,8 +1663,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     begin
     end;
 
+    [Obsolete('Wrong Parameterlenght Value', '20.1')]
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text[50]; var ErrorText: Text; var IsHandled: Boolean)
+    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity_v2(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text[50]; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 
