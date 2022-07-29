@@ -1176,7 +1176,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                     '',     // Aufmachung
                                     ''      // Alt/Neu
                                     );
+            OnAfterGetInventoryQty(RestFromLoc_PT."From-Location Code", BETFNRestackingItemColour, StartDate_P, EndDate_P, Return);
         until BETFNRestackingItemColour.Next() = 0;
+
         if Return > 0 then   //Retouren
             Return := 0;
     end;
@@ -1750,6 +1752,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Item_LT.SetRange("BET FN Colour Filter", ColourCode_P);
         Item_LT.CalcFields(Inventory);
         exit(Item_LT.Inventory);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetInventoryQty(var RestFromLoc_P: Code[10]; var BETFNRestackingItemColour_PT: Record "BET FN Restacking Item Colour"; var StartDate_P: Date; var EndDate_P: Date; var Return: Decimal)
+    begin
     end;
 }
 
