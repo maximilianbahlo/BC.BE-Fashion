@@ -498,6 +498,18 @@ page 5079307 "BET FN Whole Sale Availability"
         CompName_G := '';
     end;
 
+    procedure SetItemNoFilter(ItemNo_P: Code[100])
+    begin
+        if ItemNo_P <> '' then
+            ItemNoFilter := ItemNo_P;
+    end;
+
+    procedure SetItemColour(ItemColour_P: Code[35])
+    begin
+        if ItemColour_P <> '' then
+            ItemColour_G := ItemColour_P;
+    end;
+
     procedure GetNextLocation(ForwardBack_P: Option Forward,Back)
     var
         Location_LT: Record Location;
