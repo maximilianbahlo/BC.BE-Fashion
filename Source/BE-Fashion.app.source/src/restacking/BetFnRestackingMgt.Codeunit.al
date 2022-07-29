@@ -1125,8 +1125,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure GetSalesQty(RestFromLoc_PT: Record "BET FN Restacking From-Loc."; StartDate_P: Date; EndDate_P: Date) Return: Decimal
     var
         ValueEntry_LT: Record "Value Entry";
+        BETFNRestackingItemColour: Record "BET FN Restacking Item Colour";
     begin
-        // Abverkaufszahlen
         RestFromLoc_PT.CalcFields("Attached to Company");
         Return := GetInventoryQty(RestFromLoc_PT."Attached to Company",                  // CompanyName_P
                                   '',                                                    // ItemNo_P
@@ -1150,6 +1150,33 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                   ''      // Alt/Neu
                                   );
 
+        BETFNRestackingItemColour.Reset();
+        BETFNRestackingItemColour.SetRange("Document No.", RestFromLoc_PT."Document No.");
+        BETFNRestackingItemColour.FindSet(false, false);
+        // Abverkaufszahlen
+        repeat
+            Return += GetInventoryQty(RestFromLoc_PT."Attached to Company",                  // CompanyName_P
+                                    BETFNRestackingItemColour."Item No.",                   // ItemNo_P
+                                    '',                                                    // VariantCode_P
+                                    BETFNRestackingItemColour.Colour,                      // ColourCode_P
+                                    '',                                                    // SizeRun_P
+                                    '',                                                    // Size_P
+                                    RestFromLoc_PT."From-Location Code",                   // LocationCode_P
+                                    true,                                                  // SetItemLederEntryTypeFilter_P
+                                    Format(ValueEntry_LT."Item Ledger Entry Type"::Sale),  // ItemLederEntryTypeFilter_P
+                                    false,                                                 // SetIsICSaleFilter_P
+                                    false,                                                 // IsICSale_P
+                                    StartDate_P,                                           // StartDate_P
+                                    EndDate_P,                                             // EndDate_P
+                                                                                           // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
+                                    '',     // Kreditor Nr.
+                                    '',     // Externe PO ID
+                                    '',     // Reservierungsnummer LVS
+                                    '',     // Qualität Artikel
+                                    '',     // Aufmachung
+                                    ''      // Alt/Neu
+                                    );
+        until BETFNRestackingItemColour.Next() = 0;
         if Return > 0 then   //Retouren
             Return := 0;
     end;
