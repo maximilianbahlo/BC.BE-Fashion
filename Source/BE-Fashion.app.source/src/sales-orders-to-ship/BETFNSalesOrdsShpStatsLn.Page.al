@@ -477,7 +477,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats"; var WhsShipLine_LT: Record "Warehouse Shipment Line"; PackageLine_LT: Record "BET FN Package Line")
+    local procedure OnBeforeInsertTempSOToShipStat(var SalesHeader_LT: Record "Sales Header"; var SalesLine_LT: Record "Sales Line"; var TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats"; var WhsShipLine_LT: Record "Warehouse Shipment Line"; var PackageLine_LT: Record "BET FN Package Line")
     begin
 
     end;
