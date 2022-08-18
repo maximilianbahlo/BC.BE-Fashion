@@ -183,12 +183,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 SourceFashionSetup_LT."Purch. Reorder Order Type":
                     SalesHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
             end;
+            OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader_LT, SourcePurchHeader_LT, ICInboxTransaction_PT);
             SalesHeader_LT.Modify();
 
             SourcePurchHeader_LT."BET FN Intercompany Dest Co" := CompanyName();
             SourcePurchHeader_LT."BET FN Intercompany Dest Subt" := SalesHeader_LT."Document Type".AsInteger();
             SourcePurchHeader_LT."BET FN Intercompany Dest No" := SalesHeader_LT."No.";
-            OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader_LT, SourcePurchHeader_LT, ICInboxTransaction_PT);
             SourcePurchHeader_LT.Modify();
         end;
 
