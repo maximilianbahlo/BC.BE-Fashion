@@ -43,5 +43,13 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
         ICInboxTransaction_PT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
           ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
     end;
+
+    procedure CopyFieldsInBox2HandledInbox(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
+    begin
+        HandledICInboxTrans."BET FN Warehouse Receipt No" := InboxTransaction."BET FN Warehouse Receipt No";
+        HandledICInboxTrans."BET FN Delete Sales Order No" := InboxTransaction."BET FN Delete Sales Order No";
+        HandledICInboxTrans."BET FN Delete Purchase Ord No" := InboxTransaction."BET FN Delete Purchase Ord No";
+        HandledICInboxTrans."BET FN Undo Return Shipment No" := InboxTransaction."BET FN Undo Return Shipment No";
+    end;
 }
 
