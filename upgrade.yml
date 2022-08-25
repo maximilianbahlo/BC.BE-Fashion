@@ -5,11 +5,21 @@ pool:
   demands:
     Agent.ComputerName -equals $(ComputerName)
 
+workspace:
+  clean: all
+
 steps:
 - checkout: self
   displayName: Checkout current repo
-- checkout: git://BC.DevToolkit/BC.DevToolkit
-  displayName: Checkout BC.DevToolkit
+- task: UniversalPackages@0
+  displayName: Get DevToolkit
+  inputs:
+    command: 'download'
+    downloadDirectory: '$(System.DefaultWorkingDirectory)\BC.DevToolkit'
+    feedsToUse: 'internal'
+    vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+    vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
+    vstsPackageVersion: '*'
 - task: DeleteFiles@1
   displayName: 'Delete old repo in source container'
   inputs:
@@ -19,14 +29,14 @@ steps:
 - task: CopyFiles@2
   displayName: 'Copy sources to source container'
   inputs:
-    SourceFolder: '$(Build.SourcesDirectory)\$(Build.Repository.Name)'
+    SourceFolder: '$(Build.SourcesDirectory)'
     Contents: '**'
     TargetFolder: '$(BaseFolder)\$(SourceProjectName)\data\dynamics\Source\'
     OverWrite: true
 - task: PowerShell@2
   displayName: 'Compose down project'
   inputs:
-    filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+    filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
     arguments: '-BaseFolder $(BaseFolder)'
     errorActionPreference: 'continue'
     ignoreLASTEXITCODE: true
@@ -88,7 +98,7 @@ steps:
 - task: PowerShell@2
   displayName: 'New Upgrade Container' 
   inputs:
-    filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+    filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
     arguments: >-
                 -BaseFolder "$(BaseFolder)"
                 -ArtifactVersion $(ArtifactVersion)
@@ -127,6 +137,23 @@ steps:
     Contents: '**'
     TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
     OverWrite: true
+- task: DownloadPackage@1
+  displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
+  inputs:
+    packageType: 'nuget'
+    feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
+    view: '$(BCAppLicensingView)'
+    definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
+    version: 'latest'
+    downloadPath: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\nuget'
+- task: CopyFiles@2
+  displayName: 'Copy \nuget apps to .alpackages'
+  inputs:
+    SourceFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\nuget'
+    Contents: |
+      **\BE-terna_*.app
+    TargetFolder: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
+    flattenFolders: true
 - task: UniversalPackages@0
   displayName: 'Get BC.BE-Code'
   inputs:
