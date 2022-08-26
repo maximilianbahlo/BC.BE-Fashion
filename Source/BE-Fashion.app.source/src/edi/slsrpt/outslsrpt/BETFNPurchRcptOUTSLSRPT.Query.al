@@ -66,7 +66,7 @@ query 5407709 "BET FN Purch Rcpt OUT SLSRPT"
                 filter(LineNo_Filter; "Line No.")
                 {
                 }
-                filter(CurrencyCode_Filter; "Currency Code")
+                filter(CurrencyCode_Filter; "BET FN Currency Code Normal")  // "Currency Code" is a FlowField
                 {
                 }
                 filter(CompleteinInvoice_Filter; "BET FN Complete In Invoice")

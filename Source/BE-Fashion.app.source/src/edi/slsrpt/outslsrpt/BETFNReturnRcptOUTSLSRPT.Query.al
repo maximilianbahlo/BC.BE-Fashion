@@ -63,7 +63,7 @@ query 5407710 "BET FN Return Rcpt OUT SLSRPT"
                 filter(LineNo_Filter; "Line No.")
                 {
                 }
-                filter(CurrencyCode_Filter; "Currency Code")
+                filter(CurrencyCode_Filter; "BET FN Currency Code Normal")  // "Currency Code" is a FlowField
                 {
                 }
                 filter(CompleteinCrMemo_Filter; "BET FN Complete In Cr Memo")
