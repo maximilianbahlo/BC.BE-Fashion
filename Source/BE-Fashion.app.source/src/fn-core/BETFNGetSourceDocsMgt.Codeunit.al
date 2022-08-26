@@ -177,6 +177,8 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader_PT."BET FN Weight" := AdviceHeader_LT.Weight;
         WarehouseReceiptHeader_PT."BET FN Customers Regn No" := AdviceHeader_LT."Customs Registration No.";
         WarehouseReceiptHeader_PT."BET FN Transport Method" := AdviceHeader_LT."Transport Method";
+
+        OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(AdviceHeader_LT, WarehouseReceiptHeader_PT);
     end;
 
     /// <summary>
@@ -210,5 +212,10 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader_PT."BET FN Destination No" := TransferHeader_LT."Transfer-to Code";
         WarehouseReceiptHeader_PT."BET FN Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
         WarehouseReceiptHeader_PT."BET FN Expected Receipt Date" := TransferHeader_LT."Receipt Date";
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader: Record "BET FN Advice Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
     end;
 }
