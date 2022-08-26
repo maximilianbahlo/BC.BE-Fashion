@@ -503,6 +503,9 @@ table 5079479 "BET FN OUT INVOIC Header"
         key(Key4; "File created")
         {
         }
+        key(Key5; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

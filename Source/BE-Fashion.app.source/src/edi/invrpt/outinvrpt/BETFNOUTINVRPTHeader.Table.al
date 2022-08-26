@@ -234,6 +234,9 @@ table 5079467 "BET FN OUT INVRPT Header"
         key(Key3; "File created")
         {
         }
+        key(Key4; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

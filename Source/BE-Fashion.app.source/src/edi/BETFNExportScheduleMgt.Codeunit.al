@@ -121,6 +121,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             CalcSLSRPTEntriyList_LQ.SetRange(Brand_Filter, EDIExportHeader_PT.Brand);
 
         CalcSLSRPTEntriyList_LQ.Open();
+
+        NextLineNo_L := 10000;  // mit Zeilennr. 10000 beginnen, nicht mit 0
+
         while CalcSLSRPTEntriyList_LQ.Read() do begin
             EDIExportEntry_LT.Get(CalcSLSRPTEntriyList_LQ.EntryNo);
 
@@ -343,15 +346,11 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             CalcSLSRPTEntriyList_LQ.SetRange(Brand_Filter, EDIExportHeader_PT.Brand);
 
         CalcSLSRPTEntriyList_LQ.Open();
+
+        NextLineNo_L := 10000;
+
         while CalcSLSRPTEntriyList_LQ.Read() do begin
             EDIExportEntry_LT.Get(CalcSLSRPTEntriyList_LQ.EntryNo);
-
-            EDIExportLine_LT.Reset();
-            EDIExportLine_LT.SetRange("Document No.", EDIExportHeader_PT."No.");
-            if EDIExportLine_LT.FindLast() then
-                NextLineNo_L := EDIExportLine_LT."Line No." + 10000
-            else
-                NextLineNo_L := 10000;
 
             EDIExportLine_LT.Init();
 

@@ -153,6 +153,9 @@ table 5079485 "BET FN OUT DESADV Header"
         key(Key4; "File created")
         {
         }
+        key(Key5; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

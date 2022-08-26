@@ -568,8 +568,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportHandler_PT."Has Error" := false;
 
         EDIExportLine_LT.Reset();
+        EDIExportLine_LT.SetCurrentKey("Document No.", EAN, Quantity);
         EDIExportLine_LT.SetRange("Document No.", EDIExportHeader_PT."No.");
-        if EDIExportLine_LT.FindSet() then begin
+
+        if not EDIExportLine_LT.IsEmpty() then begin
             Parameter_L := EDIExportHeader_PT.Brand;
 
             // GLN Empfänger überprüfen !!
@@ -605,47 +607,50 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTSLSRPTHeader_LT.FieldCaption("ID Sender"));
             end;
 
+            EDIExportLine_LT.FilterGroup(-1);
+            EDIExportLine_LT.SetRange(EAN, '');
+            EDIExportLine_LT.SetRange(Quantity, 0);
+            EDIExportLine_LT.FilterGroup(0);
 
-            repeat
-                /*
-                // EAN Prüfen, ob gefüllt !!
-                if EDIExportLine_LT.EAN = '' then begin
-                  EDIExportHandler_PT."Has Error" := true;
-                  ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION(EAN));
-                  EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
-                end;
-                */
+            if EDIExportLine_LT.FindSet(false, false) then
+                repeat
+                    // EAN Prüfen, ob gefüllt !!
+                    if EDIExportLine_LT.EAN = '' then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDIExportLine_LT."Document No.", EDIExportLine_LT."Line No.", EDIExportLine_LT.FieldCaption(EAN));
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIExportLine_LT.FieldCaption(EAN));
+                    end;
 
-                // EAN darf nicht mit 2* beginnen
-                /*
-                if CopyStr(EDIExportLine_LT.EAN,1,1) = '2' then begin
-                  EDIExportHandler_PT."Has Error" := true;
-                  ErrorText_L := Text004_L;
-                  EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
-                end;
-                */
-
-                // VK-Menge prüfen !!
-                if EDIExportLine_LT.Quantity = 0 then begin
+                    // EAN darf nicht mit 2* beginnen
+                    /*
+                    if CopyStr(EDIExportLine_LT.EAN,1,1) = '2' then begin
                     EDIExportHandler_PT."Has Error" := true;
-                    ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDIExportLine_LT."Document No.", EDIExportLine_LT."Line No.", EDIExportLine_LT.FieldCaption(Quantity));
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIExportLine_LT.FieldCaption(Quantity));
+                    ErrorText_L := Text004_L;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
+                    end;
+                    */
+
+                    // VK-Menge prüfen !!
+                    if EDIExportLine_LT.Quantity = 0 then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDIExportLine_LT."Document No.", EDIExportLine_LT."Line No.", EDIExportLine_LT.FieldCaption(Quantity));
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIExportLine_LT.FieldCaption(Quantity));
+                    end;
+
+                // erz. VK prüfen !!
+                /*
+                if EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
                 end;
+                */
 
-            // erz. VK prüfen !!
-            /*
-            if EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
-              EDIExportHandler_PT."Has Error" := true;
-              ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
-              EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                  EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
-            end;
-            */
-
-            until EDIExportLine_LT.Next() = 0;
+                until EDIExportLine_LT.Next() = 0;
         end else begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",

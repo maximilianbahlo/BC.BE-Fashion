@@ -215,6 +215,9 @@ table 5079462 "BET FN OUT SLSRPT Header"
         key(Key4; "Source No.", "Source Type")
         {
         }
+        key(Key5; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

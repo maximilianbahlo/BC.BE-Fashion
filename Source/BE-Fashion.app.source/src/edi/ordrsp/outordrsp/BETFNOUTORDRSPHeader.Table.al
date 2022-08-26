@@ -141,6 +141,9 @@ table 5079473 "BET FN OUT ORDRSP Header"
         key(Key3; "File created")
         {
         }
+        key(Key4; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

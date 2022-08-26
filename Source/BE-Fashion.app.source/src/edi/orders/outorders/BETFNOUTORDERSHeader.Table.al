@@ -312,7 +312,7 @@ table 5079458 "BET FN OUT ORDERS Header"
         key(Key4; "File created")
         {
         }
-        key(Key5; "Export Entry No.")
+        key(Key5; "Export Entry No.", "File created")
         {
         }
     }

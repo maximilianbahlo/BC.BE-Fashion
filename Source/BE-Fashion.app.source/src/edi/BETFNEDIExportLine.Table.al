@@ -154,6 +154,9 @@ table 5407712 "BET FN EDI Export Line"
         {
             Clustered = true;
         }
+        key(Key2; "Document No.", EAN, Quantity)
+        {
+        }
     }
 
     fieldgroups

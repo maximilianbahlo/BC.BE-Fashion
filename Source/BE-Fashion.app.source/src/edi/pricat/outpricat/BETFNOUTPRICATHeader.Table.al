@@ -139,6 +139,9 @@ table 5079454 "BET FN OUT PRICAT Header"
         key(Key4; "File created")
         {
         }
+        key(Key5; "Export Entry No.", "File created")
+        {
+        }
     }
 
     fieldgroups

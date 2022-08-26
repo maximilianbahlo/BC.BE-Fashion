@@ -726,8 +726,10 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportHandler_PT."Has Error" := false;
 
         EDISLSRPTExportLine_LT.Reset();
+        EDISLSRPTExportLine_LT.SetCurrentKey("Document No.", EAN, Quantity);
         EDISLSRPTExportLine_LT.SetRange("Document No.", EDIExportHeader_PT."No.");
-        if EDISLSRPTExportLine_LT.FindSet() then begin
+
+        if not EDISLSRPTExportLine_LT.IsEmpty() then begin
             Parameter_L := EDIExportHeader_PT.Brand;
 
             //beterna TSC 22.08.2017...
@@ -821,26 +823,29 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVRPTHeader_LT.FieldCaption("ID Sender"));
             end;
 
+            EDISLSRPTExportLine_LT.FilterGroup(-1);
+            EDISLSRPTExportLine_LT.SetRange(EAN, '');
+            EDISLSRPTExportLine_LT.SetRange(Quantity, 0);
+            EDISLSRPTExportLine_LT.FilterGroup(0);
 
-            repeat
+            if EDISLSRPTExportLine_LT.FindSet(false, false) then
+                repeat
+                    // EAN Prüfen, ob gefüllt !!
+                    if EDISLSRPTExportLine_LT.EAN = '' then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(EAN));
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(EAN));
+                    end;
 
-                // EAN Prüfen, ob gefüllt !!
-                if EDISLSRPTExportLine_LT.EAN = '' then begin
-                    EDIExportHandler_PT."Has Error" := true;
-                    ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(EAN));
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(EAN));
-                end;
-
-                // VK-Menge prüfen !!
-                if EDISLSRPTExportLine_LT.Quantity = 0 then begin
-                    EDIExportHandler_PT."Has Error" := true;
-                    ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(Quantity));
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(Quantity));
-                end;
-
-            until EDISLSRPTExportLine_LT.Next() = 0;
+                    // VK-Menge prüfen !!
+                    if EDISLSRPTExportLine_LT.Quantity = 0 then begin
+                        EDIExportHandler_PT."Has Error" := true;
+                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(Quantity));
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(Quantity));
+                    end;
+                until EDISLSRPTExportLine_LT.Next() = 0;
         end else begin
             EDIExportHandler_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
