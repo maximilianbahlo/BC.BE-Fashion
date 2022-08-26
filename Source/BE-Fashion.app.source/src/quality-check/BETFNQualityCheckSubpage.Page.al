@@ -54,6 +54,10 @@ page 5232672 "BET FN Quality Check Subpage"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Blob.';
                     Editable = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Media in list is not supported.';
+                    ObsoleteTag = '20.4';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
@@ -194,10 +198,5 @@ page 5232672 "BET FN Quality Check Subpage"
             }
         }
     }
-
-    trigger OnAfterGetRecord()
-    begin
-        Rec.CalcFields("Colour Picture")
-    end;
 }
 
