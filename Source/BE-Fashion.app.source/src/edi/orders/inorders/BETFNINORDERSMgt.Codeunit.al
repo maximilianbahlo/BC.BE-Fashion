@@ -227,6 +227,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         Commit();
 
+        TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInORDERS(TempINORDERSHeader_LTT, true); // BEDAV BL 07.04.2016
     end;
 

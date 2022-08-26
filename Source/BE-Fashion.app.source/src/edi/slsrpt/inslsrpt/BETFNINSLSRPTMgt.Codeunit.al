@@ -192,6 +192,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         Commit();
 
+        TempINSLSRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);
     end;
 

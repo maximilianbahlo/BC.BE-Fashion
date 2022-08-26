@@ -386,6 +386,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         Commit();
 
+        TempININVOICHeaderTemp_LTT.Reset(); // hier alle importierten Datensätze verarbeiten, nicht nur den letzten
         BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
     end;
 

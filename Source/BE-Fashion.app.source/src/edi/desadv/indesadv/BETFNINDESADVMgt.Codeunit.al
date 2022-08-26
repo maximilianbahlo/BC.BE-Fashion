@@ -238,6 +238,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         Commit();
 
+        TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
     end;
 

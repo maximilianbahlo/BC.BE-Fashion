@@ -194,6 +194,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         Commit();
 
+        TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInInvrpt(TempININVRPTHeader_LTT, TRUE);
     end;
 

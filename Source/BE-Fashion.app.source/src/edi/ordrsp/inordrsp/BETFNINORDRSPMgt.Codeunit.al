@@ -207,6 +207,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         Commit();
 
+        TempINORDRSPHeaderTemp_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);
     end;
 
