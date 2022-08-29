@@ -297311,13 +297311,13 @@
         </trans-unit>
         <trans-unit id="Enum 3647522986 - EnumValue 3629146278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ironing</source>
-          <target state="translated">Büglen</target>
+          <target state="translated">Bügeln</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Washing Type - EnumValue Ironing - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3647522986 - EnumValue 3909632784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Misc</source>
-          <target state="translated">Sonst.</target>
+          <target state="translated">Sonstiges</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Washing Type - EnumValue Misc - Property Caption</note>
         </trans-unit>
