@@ -1714,6 +1714,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinContent.SetRange("Variant Code", BETFNMDEProcess."Variant Code");
         BinContent.SetFilter("Block Movement", '<>%1&<>%2', BinContent."Block Movement"::All, BinContent."Block Movement"::Outbound);
         BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");//beterna SFI 22.06.20 nicht WA Lagerplatz anzeigen
+        OnBeforeBinContentFindOnSetFirstCurBin(BETFNMDEProcess, BinContent);
         if BinContent.FindSet() then begin
             BETFNMDEProcess."First Bin allready ass." := BinContent."Bin Code";
             BinContent.CalcFields("BET FN Bin Description");
@@ -1965,6 +1966,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBinContentFindOnSetFirstCurBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var BinContent: Record "Bin Content")
+    begin
+    end;
     #endregion Events
 }
 
