@@ -10,28 +10,24 @@ pool:
   timeoutInMinutes: 180 # Mins before job is automatically canceled, 0 = infinte
   cancelTimeoutInMinutes: 30 # Wait for confirm cancel agent
 
+workspace:
+  clean: all
+
 steps:
   - checkout: self
-    displayName: Checkout current repo
-  - checkout: git://BC.DevToolkit/BC.DevToolkit
-    displayName: Checkout BC.DevToolkit
-  - task: PowerShell@2
-    displayName: 'Compose down project'
+  - task: UniversalPackages@0
+    displayName: Get DevToolkit
     inputs:
-      filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
-      arguments: '-BaseFolder $(Agent.BuildDirectory)'
-      errorActionPreference: 'continue'
-      ignoreLASTEXITCODE: true
-  - task: DeleteFiles@1
-    displayName: 'Remove project'
-    inputs:
-      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)'
-      Contents: '*'
-      RemoveSourceFolder: true
+      command: 'download'
+      downloadDirectory: '$(System.DefaultWorkingDirectory)\BC.DevToolkit'
+      feedsToUse: 'internal'
+      vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+      vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
+      vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'InstallNavContainer' 
     inputs:
-      filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+      filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
       arguments: >-
                   -BaseFolder "$(Agent.BuildDirectory)\"
                   -ArtifactVersion $(ArtifactVersion)
@@ -57,58 +53,22 @@ steps:
                   -SQLMemoryLimit $(SQLMemoryLimit)
                   -PW $(PW)
       errorActionPreference: 'continue'
-  - task: DeleteFiles@1
-    displayName: 'Delete Source Directory'
-    inputs:
-      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
-      Contents: '*'
   - task: CopyFiles@2
     displayName: 'Copy sources to container'
     inputs:
-      SourceFolder: '$(Build.SourcesDirectory)\$(Build.Repository.Name)'
+      SourceFolder: '$(Build.SourcesDirectory)'
       Contents: '**'
       TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\'
       OverWrite: true
-  - task: DownloadPackage@1
-    displayName: 'Get BC.BE AppSource Licensing'
-    inputs:
-      packageType: 'nuget'
-      feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
-      view: '$(BCAppLicensingView)'
-      definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
-      version: 'latest'
-      downloadPath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\nuget'
-  - task: CopyFiles@2
-    displayName: 'Copy nuget apps'
-    inputs:
-      SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\nuget'
-      Contents: |
-        **\BE-terna_*.app
-      TargetFolder: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
-      flattenFolders: true
   - task: UniversalPackages@0
-    displayName: 'Get BC.BE-Code'
+    displayName: 'Get BE-Fashion'
     inputs:
       command: 'download'
-      downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
+      downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\source'
       feedsToUse: 'internal'
-      vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
-      vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
+      vstsFeed: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
+      vstsFeedPackage: 'b628d072-982c-4431-b387-1acca1e7838a'
       vstsPackageVersion: '*'
-  - task: UniversalPackages@0
-    displayName: 'Get BC.Controladdins'
-    inputs:
-      command: 'download'
-      downloadDirectory: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\'
-      feedsToUse: 'internal'
-      vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
-      vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
-      vstsPackageVersion: '*'
-  - task: PowerShell@2
-    displayName: 'Update app.jsons'
-    inputs:
-      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\$(Build.Repository.Name)\AppJsonHandler.ps1'
-      arguments: '-ProjectsDirectoryPath $(Agent.BuildDirectory) -ProjectName $(ProjectName) -RepositoryName $(Build.Repository.Name) -BuildID $(Build.BuildId) -ALPackagesDir "$(Agent.BuildDirectory)\$(ProjectName)\data\dynamics\Source\"'
   - task: PowerShell@2
     displayName: 'Publish dependency-test (published apps)'
     inputs:
@@ -121,13 +81,6 @@ steps:
     inputs:
       filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
       arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-test2.json" -SkipUninstall'
-      errorActionPreference: 'continue'
-      ignoreLASTEXITCODE: true
-  - task: PowerShell@2
-    displayName: 'Publish dependency-build'
-    inputs:
-      filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Publish-AllApps.ps1'
-      arguments: '-dependencyJSON "BC.BE-Fashion\Source\dependency-build.json" -SkipUninstall'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
   - task: PowerShell@2
@@ -146,8 +99,9 @@ steps:
       testRunTitle: 'BE-Fashion Tests'
   - task: PowerShell@2
     displayName: 'Compose down project'
+    condition: always()
     inputs:
-      filePath: '$(Build.Repository.LocalPath)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+      filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
       arguments: '-BaseFolder $(Agent.BuildDirectory)'
       errorActionPreference: 'continue'
       ignoreLASTEXITCODE: true
