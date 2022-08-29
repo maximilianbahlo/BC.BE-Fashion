@@ -286,9 +286,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT.Size := SalesLine_PT."BET FN Size";
                     PickingProposalLine_LT."Source Quantity" := SalesLine_PT."Outstanding Quantity";
 
-                    SalesLine_PT.CalcFields("BET FN Outstanding Qty In Whse");
-                    PickingProposalLine_LT."Outst. Qty. in Whse. Shipment" := SalesLine_PT."BET FN Outstanding Qty In Whse";
-                    PickingProposalLine_LT."Qty. not allocated" := SalesLine_PT."Outstanding Quantity" - SalesLine_PT."BET FN Outstanding Qty In Whse"
+                    SalesLine_PT.CalcFields("Whse. Outstanding Qty.");
+                    PickingProposalLine_LT."Outst. Qty. in Whse. Shipment" := SalesLine_PT."Whse. Outstanding Qty.";
+                    PickingProposalLine_LT."Qty. not allocated" := SalesLine_PT."Outstanding Quantity" - SalesLine_PT."Whse. Outstanding Qty."
                                                                     - QuantityToAllocate_L;
 
                     PickingProposalLine_LT."Amount (LCY) not allocated" := PickingProposalLine_LT."Qty. not allocated" * DecimalBuffer_L;

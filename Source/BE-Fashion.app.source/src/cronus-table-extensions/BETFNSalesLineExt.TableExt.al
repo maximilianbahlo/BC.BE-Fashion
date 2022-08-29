@@ -468,8 +468,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     // ...BEDAV USC 17.11.14
                     */
 
-                    CalcFields("BET FN Outstanding Qty In Whse");
-                    Validate("BET FN Canceled Quantity", "BET FN Canceled Quantity" + "Outstanding Quantity" - "BET FN Outstanding Qty In Whse");
+                    CalcFields("Whse. Outstanding Qty.");
+                    Validate("BET FN Canceled Quantity", "BET FN Canceled Quantity" + "Outstanding Quantity" - "Whse. Outstanding Qty.");
                     //...BEDAV LT 20.04.15
                 end else
                     Validate("BET FN Canceled Quantity", 0);
@@ -549,6 +549,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteTag = '20.2';
+            ObsoleteReason = 'replaced with cronus field #19783';
+            ObsoleteState = Pending;
         }
         field(5079384; "BET FN Outstd Qty In Whse Base"; Decimal)
         {

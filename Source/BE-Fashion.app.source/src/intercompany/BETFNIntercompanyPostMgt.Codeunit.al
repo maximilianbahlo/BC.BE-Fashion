@@ -496,23 +496,23 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     end;
             end;
         end else begin
-            SalesLine_LT.CalcFields("BET FN Outstanding Qty In Whse");
+            SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
 
             case ChangedFieldNo_P of
                 NewPurchLine_PT.FieldNo(Quantity):
                     begin
-                        if (NewPurchLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."BET FN Outstanding Qty In Whse") < 0) or
-                            (Abs(NewPurchLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."BET FN Outstanding Qty In Whse"))
+                        if (NewPurchLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
+                            (Abs(NewPurchLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
                         then
                             NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                                SalesLine_LT.FieldCaption("BET FN Outstanding Qty In Whse"), NewPurchLine_PT."BET FN Intercompany Dest Co"));
+                                SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), NewPurchLine_PT."BET FN Intercompany Dest Co"));
                     end;
                 0: // delete
                     begin
                         // BEDAV USC 06.07.15...
                         // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                            (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
+                            (SalesLine_LT."Whse. Outstanding Qty." <> 0)
                         then
                             // ...BEDAV USC 06.07.15
                             Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
@@ -521,7 +521,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         // BEDAV USC 06.07.15...
                         // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                            (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0)
+                            (SalesLine_LT."Whse. Outstanding Qty." <> 0)
                         then begin
                             // ...BEDAV USC 06.07.15
                             Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
@@ -2379,29 +2379,29 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     end;
             end;
         end else begin
-            SalesLine_LT.CalcFields("BET FN Outstanding Qty In Whse");
+            SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
 
             case ChangedFieldNo_P of
                 NewSalesLine_PT.FieldNo(Quantity):
                     begin
-                        if (NewSalesLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."BET FN Outstanding Qty In Whse") < 0) or
-                            (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."BET FN Outstanding Qty In Whse"))
+                        if (NewSalesLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
+                            (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
                         then
                             NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                                SalesLine_LT.FieldCaption("BET FN Outstanding Qty In Whse"), CompanyName()));
+                                SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
                     end;
                 0:// delete
                     begin
                         // beterna IC TB 04.09.17 ...
                         //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then
+                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then
                             // ... beterna IC TB 04.09.17
                             Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
                 else begin
                         // beterna IC TB 04.09.17 ...
                         //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
-                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."BET FN Outstanding Qty In Whse" <> 0) then begin
+                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then begin
                             // ... beterna IC TB 04.09.17
                             Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
                             Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());

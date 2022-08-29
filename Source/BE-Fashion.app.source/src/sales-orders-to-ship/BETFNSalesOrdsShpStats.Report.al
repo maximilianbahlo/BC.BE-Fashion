@@ -217,9 +217,9 @@ report 5079412 "BET FN Sales Ords Shp Stats"
             repeat
 
                 if SalesLine_LT.Quantity <> 0 then begin
-                    SalesLine_LT.CalcFields("BET FN Outstanding Qty In Whse");
+                    SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
                     OrderAmountAllocated_G := OrderAmountAllocated_G +
-                      ((SalesLine_LT."Line Amount" / SalesLine_LT.Quantity) * SalesLine_LT."BET FN Outstanding Qty In Whse");
+                      ((SalesLine_LT."Line Amount" / SalesLine_LT.Quantity) * SalesLine_LT."Whse. Outstanding Qty.");
 
                     AmountShipped_G := AmountShipped_G +
                                         (Round((SalesLine_LT."Line Amount" / SalesLine_LT.Quantity) * SalesLine_LT."Quantity Shipped"));

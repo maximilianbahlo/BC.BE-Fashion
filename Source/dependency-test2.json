@@ -4,7 +4,7 @@
         "Name":  "System Application Test Library",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
         "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1
@@ -14,7 +14,7 @@
         "Name":  "Tests-TestLibraries",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
         "AppFile":  "C:\\Applications.DE\\Microsoft_Tests-TestLibraries_*.app",
 		"NavAppSyncMode": "Add",
         "RunUpgrade": 1

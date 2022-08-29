@@ -4,44 +4,49 @@
         "Name":  "Permissions Mock",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
 		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
+        "RunUpgrade": 1,
+        "AppFile":  "C:\\Applications\\testframework\\TestLibraries\\permissions mock\\Microsoft_Permissions Mock.app"		       
     },
     {
         "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
         "Name":  "Any",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
 		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
+        "RunUpgrade": 1,
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Any\\Microsoft_Any.app"
     },
     {
         "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
         "Name":  "Library Assert",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
 		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
+        "RunUpgrade": 1,
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Assert\\Microsoft_Library Assert.app"
     },
 	{
         "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
         "Name":  "Library Variable Storage",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
 		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
+        "RunUpgrade": 1,
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app"
     },
 	{
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
         "Name":  "Test Runner",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
-        "Scope":  "Tenant",
+        "Scope":  "Global",
 		"NavAppSyncMode": "Add",
-        "RunUpgrade": 1
+        "RunUpgrade": 1,
+        "AppFile":  "C:\\Applications\\TestFramework\\TestRunner\\Microsoft_Test Runner.app"
     }
 ]
