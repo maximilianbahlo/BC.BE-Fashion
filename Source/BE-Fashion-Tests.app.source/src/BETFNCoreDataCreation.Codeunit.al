@@ -103,9 +103,7 @@ codeunit 92002 "BET FN Core Data Creation"
         Contact: Record Contact;
         Customer: Record Customer;
         MarketingSetup: Record "Marketing Setup";
-        SalespersonPurchaser: Record "Salesperson/Purchaser";
         LibraryMarketing: Codeunit "Library - Marketing";
-        LibrarySales: Codeunit "Library - Sales";
     begin
         // beterna SKe 05.02.2020
         // [FEATURE] [Contact] [Customer]
@@ -119,12 +117,9 @@ codeunit 92002 "BET FN Core Data Creation"
         MarketingSetup."Bus. Rel. Code for Customers" := BusinessRelation.Code;
         MarketingSetup.Modify();
 
-        // [GIVEN] Create new person contact
-        LibrarySales.CreateSalesperson(SalespersonPurchaser);
-        LibraryMarketing.CreatePersonContact(Contact);
-
+        // [GIVEN] Create new company contact
         // [WHEN] Create new customer from contact
-        LibraryMarketing.CreateCustomerFromContact(Customer, Contact);
+        LibraryMarketing.CreateContactWithCustomer(Contact, Customer);
 
         // [THEN] Contact for Customer No. exists
         Contact.Reset();
