@@ -71,16 +71,16 @@ steps:
       vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'Call FastBuild2.ps1'
-    condition: eq(variables['ArtifactVersion'], '')
+    condition: eq(variables['IsInsider'], 'false')
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
       arguments: '-ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PowerShell@2
-    displayName: 'Call FastBuild2.ps1'
-    condition: ne(variables['ArtifactVersion'], '')
+    displayName: 'Call FastBuild2.ps1 insider'
+    condition: eq(variables['IsInsider'], 'true')
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
-      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
+      arguments: '-ArtifactSelect "NextMajor" -ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     condition: ne(variables['Build.Reason'], 'PullRequest')
