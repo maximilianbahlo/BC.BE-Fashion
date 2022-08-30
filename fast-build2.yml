@@ -61,7 +61,7 @@ steps:
       vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
       vstsPackageVersion: '$(BCControladdinsVersion)' 
   - task: UniversalPackages@0
-    displayName: 'Download FastBuild UniversalPackage.ps1'
+    displayName: 'Download FastBuild UniversalPackage'
     inputs:
       command: 'download'
       downloadDirectory: '$(System.DefaultWorkingDirectory)'
@@ -71,9 +71,16 @@ steps:
       vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'Call FastBuild2.ps1'
+    condition: eq(variables['ArtifactVersion'], '')
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
       arguments: '-ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
+  - task: PowerShell@2
+    displayName: 'Call FastBuild2.ps1'
+    condition: ne(variables['ArtifactVersion'], '')
+    inputs:
+      filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
+      arguments: '-ArtifactVersion $(ArtifactVersion) -ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     condition: ne(variables['Build.Reason'], 'PullRequest')
