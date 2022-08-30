@@ -184,7 +184,7 @@ page 5079338 "BET FN IN SLSRPT Stat Ent List"
                 }
                 field("Cancel Time"; Rec."Cancel Time")
                 {
-                    ToolTip = 'Specifies the value of the Canceled (Time()) field.';
+                    ToolTip = 'Specifies the value of the Canceled (Time) field.';
                     ApplicationArea = All;
                 }
             }
