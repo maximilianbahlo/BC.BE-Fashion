@@ -45,26 +45,32 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     procedure InitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean)
     var
-        TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
-        ReplenishmentLine_LT: Record "BET FN Replenishment Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         TempInvQtyReplenishmentLocBuffer_LTT: Record "BET FN NOS Sales Ent To Rplnsh" temporary;
+        ReplenishmentLine_LT: Record "BET FN Replenishment Line";
+        TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
         TransitLocation_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        InventoryQty_L: Decimal;
-        QtyInTransit_L: Decimal;
-        QtyTransferOrder_L: Decimal;
-        PurchaseOrderQty_L: Decimal;
-        InventoryQtyReplFromLoc_L: Decimal;
-        QtyInReplacment_L: Decimal;
+        IsHandled: Boolean;
         AvailQty_L: Decimal;
         CorrFactor_L: Decimal;
+        InventoryQty_L: Decimal;
+        InventoryQtyReplFromLoc_L: Decimal;
         KeepinStockQtySurcharge_L: Decimal;
-        QtyNotReplLastDoc_L: Decimal;
+        PurchaseOrderQty_L: Decimal;
         Qty_L: Decimal;
+        QtyInReplacment_L: Decimal;
+        QtyInTransit_L: Decimal;
+        QtyNotReplLastDoc_L: Decimal;
+        QtyTransferOrder_L: Decimal;
         CalculateReplacementProposalQst: Label 'Would you like to calculate the replacement proposal?';
         CalculateValuesLbl: Label 'Calculate Values';
     begin
+        IsHandled := false;
+        OnBeforeInitProcessing(ReplenishmentHeader_PT, AskConfirm_P, IsHandled);
+        if IsHandled then
+            exit;
+
         ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
 
         if AskConfirm_P then
@@ -1155,6 +1161,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                                                 var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line";
                                                                 var ColoursAssigned_PT: Record "BET FN Colours Assigned";
                                                                 var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean; var IsHandled: Boolean);
     begin
     end;
 }
