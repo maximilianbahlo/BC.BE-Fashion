@@ -71,7 +71,7 @@ steps:
       vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'Call FastBuild2.ps1'
-    condition: eq(variables['IsInsider'], ' ')
+    condition: eq(variables['IsInsider'], '')
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
       arguments: '-ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
