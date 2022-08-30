@@ -204,6 +204,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                     begin
                         Clear(SOToShipStat_LP);
                         SOToShipStat_LP.CreateLines(Rec);
+                        SOToShipStat_LP.CalcValues();
                         SOToShipStat_LP.RunModal();
                     end;
                 }
