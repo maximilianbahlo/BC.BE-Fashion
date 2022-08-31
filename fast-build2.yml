@@ -80,7 +80,7 @@ steps:
     condition: eq(variables['IsInsider'], 'true')
     inputs:
       filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
-      arguments: '-ArtifactSelect "NextMajor" -ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
+      arguments: '-SasToken "$(SasToken)" -ArtifactSelect "$(ArtifactSelect)" -ArtifactCountry "$(ArtifactCountry)" -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
     condition: ne(variables['Build.Reason'], 'PullRequest')
@@ -89,7 +89,7 @@ steps:
       publishLocation: 'pipeline'
   - task: UniversalPackages@0
     displayName: 'Publish main UniversalPackage'
-    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'))
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'), eq(variables['IsInsider'], ''))
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
@@ -100,12 +100,23 @@ steps:
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
   - task: UniversalPackages@0
     displayName: 'Publish release UniversalPackage'
-    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'))
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
     inputs:
       command: 'publish'
       publishDirectory: '$(Build.ArtifactStagingDirectory)'
       feedsToUsePublish: 'internal'
       vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
       vstsFeedPackagePublish: 'bc.be-fashion-release'
+      versionOption: 'custom'
+      versionPublish: '$(PackageVersion).$(Build.BuildId)'
+  - task: UniversalPackages@0
+    displayName: 'Publish insider UniversalPackage'
+    condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'), eq(variables['IsInsider'], 'true'))
+    inputs:
+      command: 'publish'
+      publishDirectory: '$(Build.ArtifactStagingDirectory)'
+      feedsToUsePublish: 'internal'
+      vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
+      vstsFeedPackagePublish: 'bc.be-fashion-insider'
       versionOption: 'custom'
       versionPublish: '$(PackageVersion).$(Build.BuildId)'
