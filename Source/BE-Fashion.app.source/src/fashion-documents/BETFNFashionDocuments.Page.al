@@ -302,13 +302,11 @@ page 5138707 "BET FN Fashion Documents"
 
     procedure ManageColumns(RecRef: RecordRef)
     var
-        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        NoExternalDocsFoundForTable: Label 'No record was found in table "%1 %2" for source table "%3 %4".', Comment = '%1 = BETFNFashionDocSrcTabs.RecordId.TableNo, %2 = BETFNFashionDocSrcTabs.TableCaption, %3 = RecRef.Number, %4 = RecRef.Name';
     begin
-        BETFNFashionDocTypAssgd.Reset();
-        BETFNFashionDocTypAssgd.SetRange("Source Table", RecRef.Number());
-
-        BETFNFashionDocSrcTabs.Get(RecRef.Number());
+        if not BETFNFashionDocSrcTabs.Get(RecRef.Number()) then
+            error(NoExternalDocsFoundForTable, BETFNFashionDocSrcTabs.RecordId.TableNo, BETFNFashionDocSrcTabs.TableCaption, RecRef.Number, RecRef.Name);
         ColourVisible := BETFNFashionDocSrcTabs."Show Colour Code";
         OutputSequenceVisible := BETFNFashionDocSrcTabs."Show Output Sequence";
     end;
