@@ -44,6 +44,11 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeasurement Code.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(true);
+                    end;
                 }
                 field("Admeasurement Description"; Rec."Admeasurement Description")
                 {
@@ -109,78 +114,91 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 8.';
                     CaptionClass = Name[8];
+                    Editable = "Gradin Size 8Editable";
                 }
                 field("Gradin Size 9"; Rec."Gradin Size 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 9.';
                     CaptionClass = Name[9];
+                    Editable = "Gradin Size 9Editable";
                 }
                 field("Gradin Size 10"; Rec."Gradin Size 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 10.';
                     CaptionClass = Name[10];
+                    Editable = "Gradin Size 10Editable";
                 }
                 field("Gradin Size 11"; Rec."Gradin Size 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 11.';
                     CaptionClass = Name[11];
+                    Editable = "Gradin Size 11Editable";
                 }
                 field("Gradin Size 12"; Rec."Gradin Size 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 12.';
                     CaptionClass = Name[12];
+                    Editable = "Gradin Size 12Editable";
                 }
                 field("Gradin Size 13"; Rec."Gradin Size 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 13.';
                     CaptionClass = Name[13];
+                    Editable = "Gradin Size 13Editable";
                 }
                 field("Gradin Size 14"; Rec."Gradin Size 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 14.';
                     CaptionClass = Name[14];
+                    Editable = "Gradin Size 14Editable";
                 }
                 field("Gradin Size 15"; Rec."Gradin Size 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 15.';
                     CaptionClass = Name[15];
+                    Editable = "Gradin Size 15Editable";
                 }
                 field("Gradin Size 16"; Rec."Gradin Size 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 16.';
                     CaptionClass = Name[16];
+                    Editable = "Gradin Size 16Editable";
                 }
                 field("Gradin Size 17"; Rec."Gradin Size 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 17.';
                     CaptionClass = Name[17];
+                    Editable = "Gradin Size 17Editable";
                 }
                 field("Gradin Size 18"; Rec."Gradin Size 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 18.';
                     CaptionClass = Name[18];
+                    Editable = "Gradin Size 18Editable";
                 }
                 field("Gradin Size 19"; Rec."Gradin Size 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 19.';
                     CaptionClass = Name[19];
+                    Editable = "Gradin Size 19Editable";
                 }
                 field("Gradin Size 20"; Rec."Gradin Size 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Gradin Size 20.';
                     CaptionClass = Name[20];
+                    Editable = "Gradin Size 20Editable";
                 }
             }
         }
@@ -200,17 +218,43 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         GradinSize5OnFormat();
         GradinSize6OnFormat();
         GradinSize7OnFormat();
+        GradinSize8OnFormat();
+        GradinSize9OnFormat();
+        GradinSize10OnFormat();
+        GradinSize11OnFormat();
+        GradinSize12OnFormat();
+        GradinSize13OnFormat();
+        GradinSize14OnFormat();
+        GradinSize15OnFormat();
+        GradinSize16OnFormat();
+        GradinSize17OnFormat();
+        GradinSize18OnFormat();
+        GradinSize19OnFormat();
+        GradinSize20OnFormat();
     end;
 
     trigger OnInit()
     begin
-        "Gradin Size 7Editable" := true;
-        "Gradin Size 6Editable" := true;
-        "Gradin Size 5Editable" := true;
-        "Gradin Size 4Editable" := true;
-        "Gradin Size 3Editable" := true;
-        "Gradin Size 2Editable" := true;
-        "Gradin Size 1Editable" := true;
+        "Gradin Size 1Editable" := false;
+        "Gradin Size 2Editable" := false;
+        "Gradin Size 3Editable" := false;
+        "Gradin Size 4Editable" := false;
+        "Gradin Size 5Editable" := false;
+        "Gradin Size 6Editable" := false;
+        "Gradin Size 7Editable" := false;
+        "Gradin Size 8Editable" := false;
+        "Gradin Size 9Editable" := false;
+        "Gradin Size 10Editable" := false;
+        "Gradin Size 11Editable" := false;
+        "Gradin Size 12Editable" := false;
+        "Gradin Size 13Editable" := false;
+        "Gradin Size 14Editable" := false;
+        "Gradin Size 15Editable" := false;
+        "Gradin Size 16Editable" := false;
+        "Gradin Size 17Editable" := false;
+        "Gradin Size 18Editable" := false;
+        "Gradin Size 19Editable" := false;
+        "Gradin Size 20Editable" := false;
     end;
 
     var
@@ -229,66 +273,93 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         "Gradin Size 6Editable": Boolean;
         [InDataSet]
         "Gradin Size 7Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 8Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 9Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 10Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 11Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 12Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 13Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 14Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 15Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 16Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 17Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 18Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 19Editable": Boolean;
+        [InDataSet]
+        "Gradin Size 20Editable": Boolean;
 
-    procedure ShowCaption(LP_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln")
+    procedure ShowCaption(BETFNAdmeasurementTmpltLn_PT: Record "BET FN Admeasurement Tmplt Ln")
     var
         AdmeasurementTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
-        RecRef_LRR: RecordRef;
-        FieldIndex_L: Integer;
-        i: Integer;
+        RecReference: RecordRef;
+        FieldReference: Integer;
+        Counter: Integer;
     begin
         Clear(Name);
-        if (LP_AdmeasurementTemplateLine."Gradin Size Run" = '') then
+        if (BETFNAdmeasurementTmpltLn_PT."Gradin Size Run" = '') then
             exit;
-        i := 0;
+        Counter := 0;
 
         // beterna FD 26.06.17...
         AdmeasurementTemplateLineSize_LT.Reset();
-        AdmeasurementTemplateLineSize_LT.SetRange("Template Name", LP_AdmeasurementTemplateLine."Template Name");
+        AdmeasurementTemplateLineSize_LT.SetRange("Template Name", BETFNAdmeasurementTmpltLn_PT."Template Name");
         AdmeasurementTemplateLineSize_LT.SetRange("Line Type", AdmeasurementTemplateLineSize_LT."Line Type"::Size);
         if not AdmeasurementTemplateLineSize_LT.FindFirst() then
             exit;
 
-        RecRef_LRR.GetTable(AdmeasurementTemplateLineSize_LT);
-        for FieldIndex_L := AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 1") to AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 20") do begin
-            i += 1;
-            if Format(RecRef_LRR.Field(FieldIndex_L)) <> '' then
-                Name[i] := '11,' + AdmeasurementTemplateLineSize_LT."Gradin Size Run" + ',' + Format(i) + ',' + Format(RecRef_LRR.Field(FieldIndex_L))
+        RecReference.GetTable(AdmeasurementTemplateLineSize_LT);
+        for FieldReference := AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 1") to AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 20") do begin
+            Counter += 1;
+            if Format(RecReference.Field(FieldReference)) <> '' then
+                Name[Counter] := '11,' + ConvertStr(AdmeasurementTemplateLineSize_LT."Gradin Size Run", ',', '.') + ',' + Format(Counter) + ',' + Format(RecReference.Field(FieldReference))
             else
-                Name[i] := ' ';
+                Name[Counter] := ' ';
         end;
         // ...beterna FD 26.06.17
     end;
 
-    procedure FieldEditable(LP_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln"; L_CurrFieldNo: Integer): Boolean
+    procedure FieldEditable(BETFNAdmeasurementTmpltLn_PT: Record "BET FN Admeasurement Tmplt Ln"; CurrFieldNo_P: Integer): Boolean
     var
-        LT_SizesAssigned: Record "BET FN Sizes Assigned";
-        L_RecRef: RecordRef;
-        L_FieldRef: FieldRef;
-        L_Value: Code[10];
+        AdmeasurementTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
+        RecReference: RecordRef;
+        FieldReference: FieldRef;
+        GradinReferenceSize: Code[10];
+        AdmeasurementTmpltLnSize: Code[10];
     begin
-        if (LP_AdmeasurementTemplateLine."Gradin Size Run" = '') or
-         (LP_AdmeasurementTemplateLine."Gradin Reference Size" = '')
-        then
-            exit(true);
+        BETFNAdmeasurementTmpltLn_PT.SetRecFilter();
+        Clear(RecReference);
+        RecReference.GetTable(BETFNAdmeasurementTmpltLn_PT);
+        FieldReference := RecReference.Field(301);
+        GradinReferenceSize := FieldReference.Value();
 
-        LP_AdmeasurementTemplateLine.SetRecFilter();
-        Clear(L_RecRef);
-        L_RecRef.GetTable(LP_AdmeasurementTemplateLine);
-        L_FieldRef := L_RecRef.Field(301);
-        L_Value := L_Fieldref.Value();
+        AdmeasurementTemplateLineSize_LT.Reset();
+        AdmeasurementTemplateLineSize_LT.SetRange("Template Name", BETFNAdmeasurementTmpltLn_PT."Template Name");
+        AdmeasurementTemplateLineSize_LT.SetRange("Line Type", AdmeasurementTemplateLineSize_LT."Line Type"::Size);
+        if not AdmeasurementTemplateLineSize_LT.FindFirst() then
+            exit(false);
 
-        LT_SizesAssigned.Reset();
-        LT_SizesAssigned.SetCurrentKey("Size Run", Sequence);
-        LT_SizesAssigned.SetRange("Size Run", LP_AdmeasurementTemplateLine."Gradin Size Run");
-        LT_SizesAssigned.Find('-');
-        if L_CurrFieldNo - 100 > 0 then
-            LT_SizesAssigned.Next((L_CurrFieldNo - 100));
-        if L_Value = LT_SizesAssigned.Size then
-            exit(false)
-        else
-            exit(true);
-        exit(true);
+        Clear(RecReference);
+        RecReference.GetTable(AdmeasurementTemplateLineSize_LT);
+        FieldReference := RecReference.Field(CurrFieldNo_P);
+        AdmeasurementTmpltLnSize := FieldReference.Value();
+        if AdmeasurementTmpltLnSize <> '' then
+            if GradinReferenceSize = AdmeasurementTmpltLnSize then
+                exit(false)
+            else
+                exit(true);
+        exit(false);
     end;
 
     local procedure GradinSize1OnFormat()
@@ -324,5 +395,70 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
     local procedure GradinSize7OnFormat()
     begin
         "Gradin Size 7Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 7"));
+    end;
+
+    local procedure GradinSize8OnFormat()
+    begin
+        "Gradin Size 8Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 8"));
+    end;
+
+    local procedure GradinSize9OnFormat()
+    begin
+        "Gradin Size 9Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 9"));
+    end;
+
+    local procedure GradinSize10OnFormat()
+    begin
+        "Gradin Size 10Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 10"));
+    end;
+
+    local procedure GradinSize11OnFormat()
+    begin
+        "Gradin Size 11Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 11"));
+    end;
+
+    local procedure GradinSize12OnFormat()
+    begin
+        "Gradin Size 12Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 12"));
+    end;
+
+    local procedure GradinSize13OnFormat()
+    begin
+        "Gradin Size 13Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 13"));
+    end;
+
+    local procedure GradinSize14OnFormat()
+    begin
+        "Gradin Size 14Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 14"));
+    end;
+
+    local procedure GradinSize15OnFormat()
+    begin
+        "Gradin Size 15Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 15"));
+    end;
+
+    local procedure GradinSize16OnFormat()
+    begin
+        "Gradin Size 16Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 16"));
+    end;
+
+    local procedure GradinSize17OnFormat()
+    begin
+        "Gradin Size 17Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 17"));
+    end;
+
+    local procedure GradinSize18OnFormat()
+    begin
+        "Gradin Size 18Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 18"));
+    end;
+
+    local procedure GradinSize19OnFormat()
+    begin
+        "Gradin Size 19Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 19"));
+    end;
+
+    local procedure GradinSize20OnFormat()
+    begin
+        "Gradin Size 20Editable" := FieldEditable(Rec, Rec.FieldNo("Gradin Size 20"));
     end;
 }
