@@ -129747,6 +129747,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1932313237 - Method 2986994368 - NamedType 2885287240" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No record was found in table "%1 %2" for source table "%3 %4".</source>
+          <target state="translated">In Tabelle "%1 %2" wurde kein Datensatz für Herkunftstabelle "%3 %4" gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = BETFNFashionDocSrcTabs.RecordId.TableNo, %2 = BETFNFashionDocSrcTabs.TableCaption, %3 = RecRef.Number, %4 = RecRef.Name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Method ManageColumns - NamedType NoExternalDocsFoundForTable</note>
+        </trans-unit>
         <trans-unit id="Page 1932313237 - Control 113792163 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type for the external document.</source>
           <target state="translated">Gibt den Dateianhangstyp für das Externe Dokument an.</target>
@@ -157428,7 +157434,6 @@
         <trans-unit id="Page 3044125875 - Control 1103717485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Canceled (Time) field.</source>
           <target state="translated">Gibt 'Storniert (Zeit)' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Stat Ent List - Control Cancel Time - Property ToolTip</note>
         </trans-unit>
