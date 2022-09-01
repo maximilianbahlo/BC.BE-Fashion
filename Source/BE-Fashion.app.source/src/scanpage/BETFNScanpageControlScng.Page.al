@@ -1168,6 +1168,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ModeWeight_G := true;
                     Hint_G := WeightExpectedTxt;
                     ClearValues(3);
+                    OnScanCodeWeightBeforeExit();
                     exit;
                 end else
                     ClearValues(2);
@@ -1568,6 +1569,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         BETFNValueAddedServAssLt_LP.Run();
     end;
 
+    procedure SetInput(ExternalInput: Text)
+    begin
+        Input_G := ExternalInput;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt")
     begin
@@ -1580,6 +1586,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnEvaluateInputOnAfterSetHintWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    procedure OnScanCodeWeightBeforeExit()
     begin
     end;
 }
