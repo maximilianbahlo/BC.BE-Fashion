@@ -49,28 +49,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
     {
         area(processing)
         {
-            group(Action_Lines)
-            {
-                Caption = 'Line';
-                Image = Line;
-                action("&Größenverbrauch")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sizes &Consumption';
-                    Tooltip = 'Sizes &Consumption';
-                    Image = ConsumptionJournal;
-
-                    trigger OnAction()
-                    var
-                        ProdBOMMatrixConsumption_LP: Page "BET FN Prod BOM Consump Mtx";
-                    begin
-                        if BomNo_G = '' then
-                            exit;
-                        ProdBOMMatrixConsumption_LP.SetHeaderInfos(BomNo_G, Rec."Item No.", Rec."Colour Code");
-                        ProdBOMMatrixConsumption_LP.RunModal();
-                    end;
-                }
-            }
             group(Action_Functions)
             {
                 Caption = '&Functions';

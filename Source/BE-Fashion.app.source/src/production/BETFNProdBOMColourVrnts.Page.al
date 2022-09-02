@@ -131,6 +131,28 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                         ProdBOMMatrixSize_LP.RunModal();
                     end;
                 }
+                action("&Größenverbrauch")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sizes Consumption';
+                    Tooltip = 'Sizes Consumption';
+                    Image = ConsumptionJournal;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        ProdBOMMatrixConsumption_LP: Page "BET FN Prod BOM Consump Mtx";
+                        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                    begin
+                        if Rec."No." = '' then
+                            exit;
+                        CurrPage.SubPage.Page.GetRecord(BETFNColoursAssigned);
+                        ProdBOMMatrixConsumption_LP.SetHeaderInfos(Rec."No.", BETFNColoursAssigned."Item No.", BETFNColoursAssigned."Colour Code");
+                        ProdBOMMatrixConsumption_LP.RunModal();
+                    end;
+                }
             }
         }
         area(processing)
