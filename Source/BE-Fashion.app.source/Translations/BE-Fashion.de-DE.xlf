@@ -211749,6 +211749,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour Vrnts - Action &amp;Colour Matrix - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2885263457 - Action 1944059969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sizes Consumption</source>
+          <target state="translated">Größenverbrauch</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour Vrnts - Action &amp;Größenverbrauch - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2885263457 - Action 1944059969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sizes Consumption</source>
+          <target state="translated">Größenverbrauch</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour Vrnts - Action &amp;Größenverbrauch - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2885263457 - Action 3222352518 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prod. &amp;BOM (Details)</source>
           <target state="translated">&amp;Detailsstückliste</target>
@@ -211874,24 +211886,6 @@
           <target state="translated">Wollen Sie den Verbrauch auf ALLE anderen Farben kopieren?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action Copy quantities to &amp;all colours - Method OnAction - NamedType CopyConsumptionToAllOtherColoursQst</note>
-        </trans-unit>
-        <trans-unit id="Page 102501912 - Action 1488183504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line</source>
-          <target state="translated">Auftrag</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action Action_Lines - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 102501912 - Action 1944059969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sizes &amp;Consumption</source>
-          <target state="translated">&amp;Größenverbrauch</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action &amp;Größenverbrauch - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 102501912 - Action 1944059969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sizes &amp;Consumption</source>
-          <target state="translated">&amp;Größenverbrauch</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action &amp;Größenverbrauch - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2802296390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prod. BOM Consumption Matrix</source>
