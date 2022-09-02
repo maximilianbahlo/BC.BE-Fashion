@@ -12,5 +12,14 @@ codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
         // [cronus-object-functions] Inventurterminverwaltung aktualisieren.
         PhysInvtOrderFinishFcts_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", 'OnBeforeCheckOrderLine', '', false, false)]
+    local procedure OnBeforeCheckOrderLine(PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var Item: Record Item; var IsHandled: Boolean)
+    var
+        PhysInvtOrderFinishFcts_LC: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
+    begin
+        // [cronus-object-functions] Allow Phys. Inventory Order Lines without recording
+        PhysInvtOrderFinishFcts_LC.CheckPhysInventoryOrderLine(PhysInvtOrderHeader,PhysInvtOrderLine,Item,IsHandled);
+    end;
 }
 
