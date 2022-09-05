@@ -292,39 +292,67 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 group("BET FN 2 Step Picking")
                 {
                     Caption = '2 Step Picking';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#19865 Pending removal - group will be removed in future updates';
+                    ObsoleteTag = '20.4';
                     field("BET FN 2MP Allowed"; Rec."BET FN 2MP Allowed")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies if 2-Step-Multipicking is allowed.';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                     field("BET FN 2MP Sales Ord Max Lns"; Rec."BET FN 2MP Sales Ord Max Lns")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of sales order lines.';
                         Editable = Rec."BET FN 2MP Allowed";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                     field("BET FN 2MP Sales Ord Max Qty"; Rec."BET FN 2MP Sales Ord Max Qty")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum quantity in a sales order.';
                         Editable = Rec."BET FN 2MP Allowed";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                     field("BET FN 2MP Sales Ord Max SKU"; Rec."BET FN 2MP Sales Ord Max SKU")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of SKUs in a sales order.';
                         Editable = Rec."BET FN 2MP Allowed";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                     field("BET FN 2MP Max No Of Sales Ord"; Rec."BET FN 2MP Max No Of Sales Ord")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the maximum number of sales orders.';
                         Editable = Rec."BET FN 2MP Allowed";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                     field("BET FN 2MP Pick From Zone"; Rec."BET FN 2MP Pick From Zone")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies zone code where the items are picked from.';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                        ObsoleteTag = '20.4';
                     }
                 }
             }

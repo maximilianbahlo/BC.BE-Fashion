@@ -509,6 +509,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multipicking allowed';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
 
             trigger OnValidate()
             begin
@@ -526,30 +529,45 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. Lines';
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         field(5232697; "BET FN 2MP Sales Ord Max Qty"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. Qty';
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         field(5232698; "BET FN 2MP Sales Ord Max SKU"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. SKU Q';
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         field(5232699; "BET FN 2MP Max No Of Sales Ord"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. max. No. of S. O';
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         field(5232700; "BET FN 2MP Pick From Zone"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. Pick from Zone';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD(Code));
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         #endregion FN WHS Multipicking 2 Step
         field(5232701; "BET FN Trans With Inv Cr Memo"; Boolean)

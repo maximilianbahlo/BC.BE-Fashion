@@ -127,6 +127,10 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if 2-Step-Multipicking is allowed.';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
+                ObsoleteTag = '20.4';
             }
             field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
