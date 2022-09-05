@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
-/// Modules: 
+/// Modules: [intercompany]
 /// </summary>
 codeunit 5079449 "BET FN Purchase Post Prt Funcs"
 {
@@ -13,6 +13,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
     begin
     end;
 
+    [Obsolete('#18569', '20.4')]
     procedure PurchPostPrint_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
@@ -38,6 +39,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         IsHandled_P := true;
     end;
 
+    [Obsolete('#18569', '20.4')]
     procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean)
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
@@ -55,6 +57,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
             PurchasePostFunctions_LC.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
+    [Obsolete('#18569', '20.4')]
     procedure GetReport_FN(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
@@ -85,6 +88,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         IsHandled_P := true;
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure ConfirmPost_FN(var PurchHeader: Record "Purchase Header"): Boolean
     var
         Selection: Integer;
@@ -120,6 +124,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         exit(true);
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure AskConfirmIC_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean): Boolean
     var
         PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
@@ -140,6 +145,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         exit(true);
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure PrintReceive_FN(PurchHeader: Record "Purchase Header")
     var
         PurchRcptHeader: Record "Purch. Rcpt. Header";
@@ -151,6 +157,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         PurchRcptHeader.PrintRecords(false);
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure PrintInvoice_FN(PurchHeader: Record "Purchase Header")
     var
         PurchInvHeader: Record "Purch. Inv. Header";
@@ -165,6 +172,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         PurchInvHeader.PrintRecords(false);
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure PrintShip_FN(PurchHeader: Record "Purchase Header")
     var
         ReturnShptHeader: Record "Return Shipment Header";
@@ -176,6 +184,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
         ReturnShptHeader.PrintRecords(false);
     end;
 
+    [Obsolete('#18569', '20.4')]
     local procedure PrintCrMemo_FN(PurchHeader: Record "Purchase Header")
     var
         PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
@@ -188,6 +197,34 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
             PurchCrMemoHdr."No." := PurchHeader."Last Posting No.";
         PurchCrMemoHdr.SetRecFilter();
         PurchCrMemoHdr.PrintRecords(false);
+    end;
+
+    procedure SetPostingFlagsForICPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    var
+        PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
+    begin
+        // [intercompany]
+        if PurchaseHeader."Buy-from IC Partner Code" <> '' then begin
+            IsHandled := true;
+            if not Confirm(PostAndPrintQst, false, PurchaseHeader."Document Type") then
+                exit;
+
+            PurchaseHeader.Ship := true;
+            PurchaseHeader.Invoice := false;
+        end
+    end;
+
+    /// <summary>
+    /// Call codeunit 90 without commits
+    /// </summary>
+    /// <param name="PurchHeader"></param>
+    /// <param name="IsHandled"></param>
+    procedure RunPurchPostWithSuppressCommit(var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    var
+        BETFNFunctions: Codeunit "BET FN Functions";
+    begin
+        IsHandled := true;
+        BETFNFunctions.CallPurchPostWithSupressedCommit(PurchHeader);
     end;
 }
 

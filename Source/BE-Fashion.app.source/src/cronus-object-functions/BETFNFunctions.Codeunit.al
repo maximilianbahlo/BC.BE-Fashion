@@ -26,6 +26,7 @@ codeunit 5079431 "BET FN Functions"
         PurchPost_LC.Run(PurchaseHeader_PT);
     end;
 
+    [Obsolete('#18569', '20.4')]
     procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 15.03.19

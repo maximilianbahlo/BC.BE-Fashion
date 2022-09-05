@@ -47,6 +47,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if ItemLedgerEntry_PT.IsTemporary then
             exit;
 
+        if ItemLedgerEntry_PT."Location Code" = '' then
+            exit;
+
         if ItemLedgerEntry_PT.Quantity <> 0 then begin
             Location_LT.Get(ItemLedgerEntry_PT."Location Code");
             if Location_LT."BET FN Shop"

@@ -4,22 +4,25 @@
 /// </summary>
 codeunit 5407765 "BET FN C92PurchPostPrintEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeConfirmPost', '', false, false)]
-    local procedure OnBeforeConfirmPost(var PurchaseHeader: Record "Purchase Header"; var HideDialog: Boolean; var IsHandled: Boolean)
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeSelectPostReturnOrderOption', '', false, false)]
+    local procedure OnBeforeSelectPostReturnOrderOption(var PurchaseHeader: Record "Purchase Header"; DefaultOption: Integer; var Result: Boolean; var IsHandled: Boolean)
     var
-        PurchPostPrintFunctions_LC: Codeunit "BET FN Purchase Post Prt Funcs";
+        BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
     begin
-        // [cronus-object-functions] FN Funktion zum Aufruf von codeunit 90 "Sales-Post" ohne commit.
-        PurchPostPrintFunctions_LC.PurchPostPrint_FN(PurchaseHeader, HideDialog, IsHandled);
+        // [cronus-object-functions] set posting flags if purchase order has an ic partner code
+        BETFNPurchasePostPrtFuncs.SetPostingFlagsForICPurchaseOrder(PurchaseHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeGetReport', '', false, false)]
-    local procedure OnBeforeGetReport(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeRunPurchPost', '', false, false)]
+    local procedure RunPurchPost(var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
-        PurchPostPrintFunctions_LC: Codeunit "BET FN Purchase Post Prt Funcs";
+        BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
     begin
-        // [cronus-object-functions] Ersetzt codeunit 92 "Purch.-Post + Print" GetReport() zum setzen der Commits vor Belegdruck.
-        PurchPostPrintFunctions_LC.GetReport_FN(PurchaseHeader, IsHandled);
+        // [cronus-object-functions] Call codeunit 90 withou commits
+        BETFNPurchasePostPrtFuncs.RunPurchPostWithSuppressCommit(PurchHeader, IsHandled);
     end;
+
+
 }
 
