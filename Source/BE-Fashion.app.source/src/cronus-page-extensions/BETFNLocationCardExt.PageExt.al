@@ -148,6 +148,10 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ranking Base.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#19270 Pending removal - field will be removed in future updates';
+                    ObsoleteTag = '20.4';
                 }
                 field("BET FN Ranking"; Rec."BET FN Ranking")
                 {

@@ -82,6 +82,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Ranking Base';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#19270 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '20.4';
         }
         field(5079245; "BET FN Ranking"; Integer)
         {
@@ -131,7 +134,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                             TransLocation_LT."Use As In-Transit" := true;
                             TransLocation_LT."BET FN Deliver With IN Transt" := false;
                             TransLocation_LT."BET FN Shop" := false;
-                            TransLocation_LT."BET FN Ranking Base" := 0;
                             TransLocation_LT."BET FN Ranking" := 0;
                             TransLocation_LT.Insert();
                         end;

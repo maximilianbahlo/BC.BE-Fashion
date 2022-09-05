@@ -996,7 +996,6 @@ codeunit 5079287 "BET FN Demo Create Data"
             TransLocation."Use As In-Transit" := true;
             TransLocation."BET FN Deliver With IN Transt" := false;
             TransLocation."BET FN Shop" := false;
-            TransLocation."BET FN Ranking Base" := 0;
             TransLocation."BET FN Ranking" := 0;
             TransLocation.Modify();
 
