@@ -6,6 +6,11 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
 {
     layout
     {
+        modify("Buy-from Vendor No.")
+        {
+            Importance = Standard;
+        }
+        
         addafter("Responsibility Center")
         {
             field("BET FN Freight Charge"; Rec."BET FN Freight Charge")

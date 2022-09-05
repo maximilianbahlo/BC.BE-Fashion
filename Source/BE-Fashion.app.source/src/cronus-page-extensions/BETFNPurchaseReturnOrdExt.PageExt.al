@@ -6,6 +6,11 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
 {
     layout
     {
+        modify("Buy-from Vendor No.")
+        {
+            Importance = Standard;
+        }
+        
         addafter("Foreign Trade")
         {
             group("BET FN Item")

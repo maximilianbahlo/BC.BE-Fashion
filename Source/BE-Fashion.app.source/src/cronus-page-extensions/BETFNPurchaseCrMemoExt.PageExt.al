@@ -6,6 +6,11 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
 {
     layout
     {
+        modify("Buy-from Vendor No.")
+        {
+            Importance = Standard;
+        }
+        
         addafter("Payment Terms Code")
         {
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
