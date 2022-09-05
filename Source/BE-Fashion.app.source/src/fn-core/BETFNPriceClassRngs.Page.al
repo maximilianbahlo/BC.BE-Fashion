@@ -28,6 +28,7 @@ page 5079241 "BET FN Price Class Rngs"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Area.';
+                    Visible = false;
                 }
                 field("From Price"; Rec."From Price")
                 {
