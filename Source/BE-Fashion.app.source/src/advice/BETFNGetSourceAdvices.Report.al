@@ -41,7 +41,6 @@ report 5079201 "BET FN Get Source Advices"
                                 GetSourceDocuments_LR.SetHideDialog(true);
                                 GetSourceDocuments_LR.SetSuppressCommit(true);
                                 GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
-                                GetSourceDocuments_LR.CreateReceiptHeader();
                                 GetSourceDocuments_LR.GetLastReceiptHeader(WhseReceiptHeader);
                                 ActivitiesCreated := ActivitiesCreated + 1;
                                 WhseHeaderCreated := true;

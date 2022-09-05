@@ -215,9 +215,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN DESADV");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN DESADV");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
                 // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
@@ -1107,7 +1107,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     GetSourceDocuments_LR.SetHideDialog(true);
                     GetSourceDocuments_LR.SetSuppressCommit(true);
                     GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
-                    GetSourceDocuments_LR.CreateReceiptHeader();
                     GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
 
 
