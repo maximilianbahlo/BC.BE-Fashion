@@ -1143,9 +1143,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Description2StyleExpr_G := Rec."Line Type" = Rec."Line Type"::Space;
         LotCountEditable_G := (Rec."Lot Code" <> '') and (Rec."Line Type" = Rec."Line Type"::Quantity);
 
-        RecRef_LRR.GetTable(Rec);
-        PictureMgt_LC.GetColourPicture(RecRef_LRR);
-        RecRef_LRR.SetTable(Rec);
     end;
 
     trigger OnClosePage()
