@@ -122,7 +122,8 @@ table 5232582 "BET FN PDM Cue"
         field(106; "Model Procedure Tasks open"; Integer)
         {
             CalcFormula = Count("BET FN Model Procedure Line" WHERE("Item No." = FILTER(<> ''),
-                                                              Status = CONST(Finished)));
+                                                              Status = CONST(Open),
+                                                              Responsibility = field("Salesperson Filter")));
             Caption = 'Model Procedure Tasks - Open';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -154,6 +155,12 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Models - Production';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(110; "Salesperson Filter"; Code[20])
+        {
+            Editable = false;
+            TableRelation = "Salesperson/Purchaser".Code;
+            FieldClass = FlowFilter;
         }
     }
 

@@ -188,6 +188,8 @@ page 5232619 "BET FN PDM Activities"
     }
 
     trigger OnOpenPage()
+    var
+        UserSetup: Record "User Setup";
     begin
         Rec.Reset();
         if not Rec.Get() then begin
@@ -196,6 +198,9 @@ page 5232619 "BET FN PDM Activities"
         end;
 
         Rec.SetFilter("Overdue Date Filter", '<%1', WorkDate());
+        if UserSetup.get(UserId) then
+            if UserSetup."Salespers./Purch. Code" <> '' then
+                Rec.SetFilter("Salesperson Filter", '%1', UserSetup."Salespers./Purch. Code");
     end;
 }
 
