@@ -162,10 +162,29 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     /// <param name="AssemblyLine_PT"></param>
     /// <param name="ItemJournalLine_PT"></param>
     procedure FillFNFieldsInPostItemConsumption(var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        Item: Record Item;
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        ItemJournalLine_PT.Validate("Item No.", AssemblyLine_PT."No.");
-        ItemJournalLine_PT.Validate("Variant Code", AssemblyLine_PT."Variant Code");
-
+        ItemJournalLine_PT.TestField("Item No.", AssemblyLine_PT."No.");
+        ItemJournalLine_PT.TestField("Variant Code", AssemblyLine_PT."Variant Code");
+        ItemJournalLine_PT."BET FN Colour" := AssemblyLine_PT."BET FN Colour";
+        ItemJournalLine_PT."BET FN Size Run" := AssemblyLine_PT."BET FN Size Run";
+        ItemJournalLine_PT."BET FN Size" := AssemblyLine_PT."BET FN Size";
+        ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
+        ItemJournalLine_PT."BET FN EAN Code" := AssemblyLine_PT."BET FN EAN Code";
+        if Item.Get(AssemblyLine_PT."No.") then begin
+            ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
+            ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
+            ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+            ItemJournalLine_PT."BET FN Vendor Item No" := Item."Vendor Item No.";
+            ItemJournalLine_PT."BET FN Vendor No" := Item."Vendor No.";
+        end;
+        if ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" = '' then begin
+            SalesReceivablesSetup.Get();
+            ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := SalesReceivablesSetup."VAT Bus. Posting Gr. (Price)";
+        end;
+        ItemJournalLine_PT."BET FN Source Document No" := AssemblyLine_PT."Document No.";
     end;
 
     /// <summary>
@@ -174,10 +193,29 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     /// <param name="ItemJournalLine_PT"></param>
     /// <param name="AssemblyHeader_PT"></param>
     procedure FillFNFieldsInPostItemOutput(var ItemJournalLine_PT: Record "Item Journal Line"; var AssemblyHeader_PT: Record "Assembly Header")
+    var
+        Item: Record Item;
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        ItemJournalLine_PT.Validate("Item No.", AssemblyHeader_PT."Item No.");
-        ItemJournalLine_PT.Validate("Variant Code", AssemblyHeader_PT."Variant Code");
-
+        ItemJournalLine_PT.TestField("Item No.", AssemblyHeader_PT."Item No.");
+        ItemJournalLine_PT.TestField("Variant Code", AssemblyHeader_PT."Variant Code");
+        ItemJournalLine_PT."BET FN Colour" := AssemblyHeader_PT."BET FN Colour";
+        ItemJournalLine_PT."BET FN Size Run" := AssemblyHeader_PT."BET FN Size Run";
+        ItemJournalLine_PT."BET FN Size" := AssemblyHeader_PT."BET FN Size";
+        ItemJournalLine_PT."BET FN Identification Nos Type" := ItemJournalLine_PT."BET FN Identification Nos Type"::EAN;
+        ItemJournalLine_PT."BET FN EAN Code" := AssemblyHeader_PT."BET FN EAN Code";
+        if Item.Get(AssemblyHeader_PT."Item No.") then begin
+            ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
+            ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
+            ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+            ItemJournalLine_PT."BET FN Vendor Item No" := Item."Vendor Item No.";
+            ItemJournalLine_PT."BET FN Vendor No" := Item."Vendor No.";
+        end;
+        if ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" = '' then begin
+            SalesReceivablesSetup.Get();
+            ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := SalesReceivablesSetup."VAT Bus. Posting Gr. (Price)";
+        end;
+        ItemJournalLine_PT."BET FN Source Document No" := AssemblyHeader_PT."No.";
     end;
 
     /// <summary>
