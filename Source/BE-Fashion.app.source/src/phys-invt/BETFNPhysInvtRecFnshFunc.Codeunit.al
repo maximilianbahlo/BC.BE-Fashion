@@ -42,6 +42,8 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
     begin
         // beterna SKe 19.07.2019
         // FN Felder füllen
+        // Check Phys. Invt. Order Line
+        CheckPhysInvtOrderLine(PhysInvtOrderLine_PT);
         // Neuberechnung der Sollmenge in den Zeilen
         if not PhysInvtOrderLine_PT.EmptyLine() then begin
             PhysInvtOrderLine_PT.TestField("Item No.");
@@ -73,6 +75,38 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
                 PhysInvtOrderLine_PT."Pos. Qty. (Base)" := PhysInvtOrderLine_PT."Quantity (Base)"
             else
                 PhysInvtOrderLine_PT."Neg. Qty. (Base)" := PhysInvtOrderLine_PT."Quantity (Base)";
+    end;
+
+    procedure CheckPhysInvtOrderLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        // The inventory order does not have a release function, so there may be invalid values in the lines.
+        // For this reason, everything that is relevant later in the posting must be checked here.
+        // Some of the tests are also included in the posting, but that is too late for the user because the recording would then have to be deleted again
+        if PhysInvtOrderLine."BET FN Identification Nos Type" <> PhysInvtOrderLine."BET FN Identification Nos Type"::Default then begin
+            PhysInvtOrderLine.TestField("Variant Code");
+            PhysInvtOrderLine.TestField("BET FN Colour");
+            PhysInvtOrderLine.TestField("BET FN Size Run");
+            PhysInvtOrderLine.TestField("BET FN Size");
+            ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
+        end;
+    end;
+
+    procedure CheckPhysInvtRecordLine(PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        // The inventory order does not have a release function, so there may be invalid values in the lines.
+        // For this reason, everything that is relevant later in the posting must be checked here.
+        // Some of the tests are also included in the posting, but that is too late for the user because the recording would then have to be deleted again
+        if PhysInvtRecordLine."BET FN Identification Nos Type" <> PhysInvtRecordLine."BET FN Identification Nos Type"::Default then begin
+            PhysInvtRecordLine.TestField("Variant Code");
+            PhysInvtRecordLine.TestField("BET FN Colour");
+            PhysInvtRecordLine.TestField("BET FN Size Run");
+            PhysInvtRecordLine.TestField("BET FN Size");
+            ItemVariant.Get(PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code");
+        end;
     end;
 }
 

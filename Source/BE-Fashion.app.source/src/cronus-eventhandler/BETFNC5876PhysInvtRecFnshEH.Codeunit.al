@@ -21,5 +21,14 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
         // [cronus-object-functions] Neuberechnung der Sollmenge in den Zeilen.
         PhysInvtRecFinishFunct_LC.FillFNFieldsInPhysInvtOrderLine(PhysInvtOrderLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", 'OnBeforeGetSamePhysInvtOrderLine', '', false, false)]
+    local procedure OnBeforeGetSamePhysInvtOrderLine_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var NoOfOrderLines: Integer; var ErrorText: Text; var IsHandled: Boolean)
+    var
+        PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
+    begin
+        // [cronus-object-functions] Check FN Fields
+        PhysInvtRecFinishFunct_LC.CheckPhysInvtRecordLine(PhysInvtRecordLine);
+    end;
 }
 
