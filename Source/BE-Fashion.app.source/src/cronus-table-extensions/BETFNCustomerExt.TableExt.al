@@ -261,6 +261,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 if "BET FN Head Establishment No" <> '' then begin
                     Customer_LT.Reset();
                     Customer_LT.SetRange("BET FN Head Establishment No", "No.");
+                    Customer_LT.SetFilter("No.", '<>%1', "No.");
                     if not Customer_LT.IsEmpty() then begin
                         Customer_LT.FindFirst();
                         Error(CustomerMustNotBeHeadEstablishmentErr, "No.", Customer_LT."No.");
@@ -270,9 +271,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 // KS BEDAV SF 14.03.16 Struktur...
                 CustomerStructureMgt_LC.SetDCAddress(Rec);
 
-                Customer_LT.Get("BET FN Head Establishment No");
-                if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
-                    Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
+                if Customer_LT.Get("BET FN Head Establishment No") then // if No is empty
+                    if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
+                        Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
                 // ...KS BEDAV SF 14.03.16 Struktur
             end;
         }
