@@ -48,6 +48,11 @@ page 5079272 "BET FN Fashion Documents Setup"
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.SaveRecord();
+                        end;
                     }
                     field("No. of Assigned Att. Types"; Rec."No. of Assigned Att. Types")
                     {
