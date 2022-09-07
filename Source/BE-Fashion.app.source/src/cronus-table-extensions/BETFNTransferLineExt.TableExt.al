@@ -362,6 +362,15 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'Source Subline No.';
             Editable = false;
         }
+        #region [item-request]
+        field(5079200; "BET FN Cancel Reason Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Cancel Reason Code';
+            TableRelation = "BET FN Cancel Reason";
+        }
+        #endregion [item-request]
+
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {

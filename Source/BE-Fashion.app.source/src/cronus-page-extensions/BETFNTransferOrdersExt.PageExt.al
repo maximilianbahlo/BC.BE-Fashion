@@ -45,6 +45,13 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
                 Editable = false;
+                Visible = false;
+            }
+            field("BET FN Source Type2"; Rec."BET FN Source Type2")
+            {
+                ToolTip = 'Specifies the Source Type.';
+                ApplicationArea = All;
+                Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {

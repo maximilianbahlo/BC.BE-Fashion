@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5705 "TransferOrder-Post Receipt".
-/// Modules: [cronus-object-functions] [innercompany]
+/// Modules: [cronus-object-functions] [innercompany] [item-request]
 /// </summary>
 codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
 {
@@ -43,5 +43,15 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
         // [innercompany] Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
         InnercompanyPostingMgt_LC.CheckPostItemReceipt(TransferReceiptHeader, IsHandled);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnAfterTransLineUpdateQtyReceived', '', false, false)]
+    local procedure OnAfterTransLineUpdateQtyReceived(var TransferLine: Record "Transfer Line"; CommitIsSuppressed: Boolean);
+    var
+        BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
+    begin
+        // [item-request] Update "quantity received" on item request line.
+        BETFNItemRequestProcess.UpdateItemRequestOnTransferReceipt(TransferLine);
+    end;
+
 }
 

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5740 "Transfer Header".
-/// Modules: [cronus-object-functions] [general-whs] 
+/// Modules: [cronus-object-functions] [general-whs]
 /// </summary>
 codeunit 5407844 "BET FN T5740TransferHeaderEH"
 {
@@ -84,5 +84,6 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
         // [cronus-object-functions] Check if transfer header should be deleted.
         TransferHeaderFunctions_LC.CheckIfShouldDeleteTransferOrder(TransferLine, ShouldDelete, IsHandled);
     end;
+
 }
 

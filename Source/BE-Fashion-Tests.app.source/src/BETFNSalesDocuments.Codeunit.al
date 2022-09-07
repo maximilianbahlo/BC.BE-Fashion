@@ -75,7 +75,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
 
-        // [GIVEN] Ativate "Archive Orders in Sales & Receivables Setup.
+        // [GIVEN] Activate "Archive Orders in Sales & Receivables Setup.
         SalesReceivablesSetup.Get();
         SalesReceivablesSetup."Archive Orders" := TRUE;
         SalesReceivablesSetup.Modify();

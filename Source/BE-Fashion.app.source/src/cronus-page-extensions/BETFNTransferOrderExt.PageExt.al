@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules: [item-request]
 /// </summary>
 pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 {
@@ -22,12 +22,26 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
                 Editable = false;
+                Visible = false;
+            }
+            field("BET FN Source Type2"; Rec."BET FN Source Type2")
+            {
+                ToolTip = 'Specifies the Source Type.';
+                ApplicationArea = All;
+                Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';
                 Editable = false;
+
+                trigger OnDrillDown()
+                var
+                    BETFNTransferHeaderFunctions: Codeunit "BET FN Transfer Header Funcs";
+                begin
+                    BETFNTransferHeaderFunctions.DrillDownSourceNo(Rec."BET FN Source No", Rec."BET FN Source Type2");
+                end;
             }
             group("BET FN Fast Entry")
             {
@@ -260,6 +274,38 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 end;
             }
         }
+        addlast("processing")
+        {
+            group("BET FN Item Request")
+            {
+                Caption = 'Item Request';
+                action("BET FN Reject Item Request")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reject and forward';
+                    ToolTip = 'Reject this transfer order and forward it to the next location. A new transfer order will be created and linked to the item request.';
+                    Image = Cancel;
+                    Visible = RejectItemRequestTransferOrderVisible;
+
+                    trigger OnAction()
+                    begin
+                        RejectItemRequestTransferOrderAndForward();
+                    end;
+                }
+                action("BET FN Reject Item Request Def")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reject definitively';
+                    ToolTip = 'Reject this transfer order definitively. Do not forward the request to the next location. The Outstanding Qty. will be cancelled on the item request.';
+                    Image = Cancel;
+
+                    trigger OnAction()
+                    begin
+                        RejectItemRequestTransferOrderDefinitively();
+                    end;
+                }
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
@@ -267,17 +313,15 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         Rec.SetRange("No.");
         if Rec."No." <> xRec."No." then
             Cancel_G := false;
+
+        // [item-request]
+        ShowRejectItemRequestTransferOrder();
     end;
 
-    /// <summary>
-    /// Check if BE-Fashion is licensed.
-    /// </summary>
-    local procedure CheckLicence(): Boolean;
-    var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    trigger OnOpenPage()
     begin
-        // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
+        // [item-request]
+        ShowRejectItemRequestTransferOrder();
     end;
 
     var
@@ -291,4 +335,41 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
         ItemNo2_G: Code[20];
+        RejectItemRequestTransferOrderVisible: Boolean;
+
+
+    /// <summary>
+    /// Check if BE-Fashion is licensed.
+    /// </summary>
+    local procedure CheckLicence(): Boolean;
+    var
+        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    begin
+        // [licensing]
+        BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
+    #region [item-request]
+    local procedure RejectItemRequestTransferOrderAndForward()
+    var
+        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+    begin
+        RejectTransferOrderMgt.Run(Rec);
+    end;
+
+    local procedure RejectItemRequestTransferOrderDefinitively()
+    var
+        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+    begin
+        RejectTransferOrderMgt.SetCancelTransferOrderDefinitively(true);
+        RejectTransferOrderMgt.Run(Rec);
+    end;
+
+    local procedure ShowRejectItemRequestTransferOrder()
+    var
+        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+    begin
+        RejectTransferOrderMgt.ShowRejectTransferRequest(Rec, RejectItemRequestTransferOrderVisible);
+    end;
+    #endregion [item-request]
 }

@@ -802,6 +802,12 @@ page 5079316 "BET FN Inventory Matrix"
         CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
         CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec, ShowInventory_G, ShowSale_G, ShowPurchase_G, ShowSalesOrder_G,
                                                           ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
+
+    end;
+
+    procedure GetSubform(): Page "BET FN Inventory Matrix Subp"
+    begin
+        exit(CurrPage.SubForm.Page);
     end;
 
     procedure SetItemNoFilter(ItemNo_P: Code[20])

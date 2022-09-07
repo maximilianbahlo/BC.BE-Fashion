@@ -95,6 +95,14 @@ table 5079234 "BET FN Store Mgt Cue"
             FieldClass = FlowField;
             BlankZero = true;
         }
+        field(59; "Price Management - Open"; Integer)
+        {
+            CalcFormula = Count("BET FN Price Mgt Header" where(Status = filter(Open)));
+            Caption = 'Price Management - Open';
+            Editable = false;
+            FieldClass = FlowField;
+            BlankZero = true;
+        }
         field(60; "Label Print Jobs - Open"; Integer)
         {
             CalcFormula = Count("BET FN Label Print Job Header" where(Status = const(Open)));
@@ -114,6 +122,40 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order),
                                                        "Location Code" = FIELD("Location Filter")));
             Caption = 'Purchase Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(70; "Item Request To Ship"; Integer)
+        {
+            CalcFormula = Count("Transfer Header" where("BET FN Source Type2" = const("Item Request"),
+                                                        "Transfer-from Code" = field("Location Filter"),
+                                                        "BET FN Outstanding Quantity" = filter(> 0),
+                                                        Status = filter(Released)));
+            Caption = 'Item Request To Ship';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(71; "Received not informed"; Integer)
+        {
+            CalcFormula = Count("BET FN Item Request Header" where("Last Receipt Date" = filter(<> ''),
+                                                                "Contact informed" = filter(false)));
+            Caption = 'Received not informed';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(72; "Canceled not informed"; Integer)
+        {
+            CalcFormula = Count("BET FN Item Request Header" where(Canceled = filter(true),
+                                                                "Contact informed" = filter(false)));
+            Caption = 'Canceled not informed';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(73; "Open Scan Check Phys. Inv. Rec"; Integer)
+        {
+            CalcFormula = Count("Phys. Invt. Record Header" where(Status = filter(Open),
+                                                                "Location Code" = field("Location Filter")));
+            Caption = 'Open Scan Check Phys. Inv. Rec';
             Editable = false;
             FieldClass = FlowField;
         }

@@ -2,7 +2,7 @@
 /// [sales-bonus]
 /// Modules: 
 /// </summary>
-enum 5079229 "BET FN Sales Bonus Type"
+enum 5079234 "BET FN Sales Bonus Type"
 {
     Extensible = true;
     AssignmentCompatibility = true;

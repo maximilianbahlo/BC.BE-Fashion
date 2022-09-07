@@ -165,6 +165,12 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Caption = 'Source Type';
             Editable = false;
         }
+        field(5079200; "BET FN Source Type2"; Enum "BET FN Trans Order Source Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+            Editable = false;
+        }
         field(5407542; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;

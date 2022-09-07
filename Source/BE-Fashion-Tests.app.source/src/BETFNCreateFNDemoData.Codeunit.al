@@ -1206,6 +1206,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
         BETFNEDISetup: REcord "BET FN EDI Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
     begin
         // beterna SKe 18.12.2019
         // Create FN No. Series
@@ -1653,6 +1654,13 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNEDISetup."OUT INVRPT-Nos." := 'OUTINVRPT';
 
         BETFNEDISetup.Modify();
+
+        // [item-request]
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ITEMREQUEST', 'Artikel Anfrage', true, false, 'IR0001', 'IR9999');
+        BETFNItemRequestSetup."Item Request Nos." := 'ITEMREQUEST';
+        BETFNItemRequestSetup.Modify();
+
     end;
 
     procedure SetupAdviceProcess()

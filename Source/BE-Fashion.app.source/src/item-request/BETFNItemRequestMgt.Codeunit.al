@@ -1,0 +1,452 @@
+/// <summary>
+/// [item-request]
+/// Modules: 
+/// </summary>
+codeunit 5079295 "BET FN Item Request Mgt"
+{
+    var
+        OpenMatrix: Boolean;
+
+    /// <summary>
+    /// Opens the Item Search Page and creates a new Item Request Line.
+    /// </summary>
+    /// /// <param name="BETFNItemRequestLine">The selected Item Request Line</param>
+    procedure CallItemSearch(var BETFNItemRequestLine: Record "BET FN Item Request Line")
+    var
+        BETFNItemSearchPage: Page "BET FN Item Search";
+        BETFNItemSearch: Record "BET FN Item Search";
+        DocumentNo: Code[20];
+    begin
+        DocumentNo := BETFNItemRequestLine."Document No.";
+
+        BETFNItemSearchPage.SetTableView(BETFNItemSearch);
+        BETFNItemSearchPage.SetRecord(BETFNItemSearch);
+        BETFNItemSearchPage.LookupMode(true);
+        if BETFNItemSearchPage.RunModal() = Action::LookupOK then begin
+            BETFNItemSearchPage.GetRecord(BETFNItemSearch);
+            CreateItemRequestLineFromItemSearch(BETFNItemSearch, DocumentNo);
+        end;
+    end;
+    /// <summary>
+    /// Opens a Matrix in modal mode and saves the selected records in the Item Request lines.
+    /// </summary>
+    /// <param name="BETFNItemRequestLine">The selected Item Request Line</param>
+    /// <param name="ItemNo">The number of the item</param>
+    procedure OpenMatrixFromItemRequestLine(var BETFNItemRequestLine: Record "BET FN Item Request Line"; ItemNo: Code[20])
+    var
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
+        TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix";
+    begin
+        BETFNItemRequestSetup.Get();
+        Clear(BETFNGenericMatrixPage);
+
+        BETFNGenericMatrixPage.LookupMode(true);
+        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", ItemNo, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Colour, WorkDate());
+        BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestLine."Document No.");
+
+        if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then begin
+            TempBETFNGenericMatrixSaveSelection.DeleteAll();
+            BETFNGenericMatrixPage.InsertSelectionInItemRequest(BETFNItemRequestLine."Document No.");
+        end;
+    end;
+
+    /// <summary>
+    /// Opens a Matrix in modal mode and saves the selected records in the Item Request lines.
+    /// </summary>
+    /// <param name="BETFNItemRequestHeader">The selected Item Request Header</param>
+    procedure OpenMatrixFromItemRequestHeader(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    var
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
+    begin
+        BETFNItemRequestSetup.Get();
+        Clear(BETFNGenericMatrixPage);
+
+        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", BETFNItemRequestHeader."Item No.", BETFNItemRequestHeader."Size Run", BETFNItemRequestHeader.Colour, WorkDate());
+        BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestHeader."No.");
+
+        BETFNGenericMatrixPage.LookupMode(true);
+        if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then begin
+            BETFNGenericMatrixPage.InsertSelectionInItemRequest(BETFNItemRequestHeader."No.");
+        end;
+    end;
+
+    procedure SearchContact(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    var
+        SearchCustomer: Record "BET FN Customer Search" temporary;
+        SearchCustomerPage: Page "BET FN Customer Search";
+    begin
+        SearchCustomer.Reset();
+        SearchCustomerPage.SetRecord(SearchCustomer);
+        SearchCustomerPage.SetTableView(SearchCustomer);
+        SearchCustomerPage.LookupMode(true);
+        if SearchCustomerPage.RunModal = Action::LookupOK then begin
+            SearchCustomerPage.GetRecord(SearchCustomer);
+            BETFNItemRequestHeader.Validate("Contact No.", SearchCustomer."Customer No.");
+        end;
+    end;
+
+    procedure RefreshCustomerData(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    begin
+        BETFNItemRequestHeader.TestField("Contact No.");
+        BETFNItemRequestHeader.Validate("Contact No.");
+    end;
+
+    // -------------------------------------- Item Scanning --------------------------------------
+
+    procedure CreateItemRequestFromScanfield(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
+    begin
+        if Barcode = '' then
+            exit;
+        BETFNItemRequestHeader.TestStatusOpen();
+        InsertEANFromBarcodeToItemRequest(Barcode, BETFNItemRequestHeader, IsCancel);
+    end;
+
+    procedure InsertEANFromBarcodeToItemRequest(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
+    var
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNIdentCard: Record "BET FN Identification Card";
+        BETFNIdentNoMgt: Codeunit "BET FN Identification No Mgt";
+        SourceTable: Integer;
+        ItemNo: Code[20];
+        VariantCode: Code[10];
+        NextLineNo: Integer;
+        CancellationNotPossibleErr: Label 'Cancelation not possible.';
+        NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+    begin
+        BETFNItemRequestHeader.TestStatusOpen();
+
+        SourceTable := CheckBarcode(Barcode, ItemNo, VariantCode);
+        if SourceTable = 0 then
+            Error(NoMasterDataFoundErr, Barcode);
+
+        BETFNItemRequestLine.Reset();
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+
+        BETFNItemRequestLine.SetRange(Type, BETFNItemRequestLine.Type::Item);
+        BETFNItemRequestLine.SetRange("Item No.", ItemNo);
+        BETFNItemRequestLine.SetRange("Variant Code", VariantCode);
+
+        BETFNItemRequestLine.LockTable();
+        if BETFNItemRequestLine.Find('-') then begin
+            if not IsCancel then begin
+                if not OpenMatrix then
+                    BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + 1);
+            end else begin
+                if (SourceTable = Database::"BET FN Identification Card") then begin
+                    BETFNIdentCard.Get(Barcode);
+                    BETFNIdentNoMgt.ReduceReservationEntry(BETFNItemRequestLine, BETFNIdentCard);
+                end;
+                if BETFNItemRequestLine.Quantity > 0 then
+                    BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity - 1)
+                else
+                    Error(CancellationNotPossibleErr);
+            end;
+            BETFNItemRequestLine.Modify();
+
+            if BETFNItemRequestLine.Quantity = 0 then
+                BETFNItemRequestLine.Delete(true);
+
+            if (BETFNItemRequestLine."Item No." <> '') and OpenMatrix then begin
+                Commit();
+                OpenMatrixFromItemRequestLine(BETFNItemRequestLine, ItemNo);
+            end;
+        end else begin
+            if IsCancel then
+                Error(CancellationNotPossibleErr);
+
+            BETFNItemRequestLine.Reset();
+            BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+            BETFNItemRequestLine.LockTable();
+            if BETFNItemRequestLine.Find('+') then
+                NextLineNo := BETFNItemRequestLine."Line No." + 10000
+            else
+                NextLineNo := 10000;
+
+            BETFNItemRequestLine.Init();
+            BETFNItemRequestLine."Document No." := BETFNItemRequestHeader."No.";
+            BETFNItemRequestLine."Line No." := NextLineNo;
+
+            BETFNItemRequestLine.Validate(Type, BETFNItemRequestLine.Type::Item);
+            BETFNItemRequestLine.Validate("Item No.", ItemNo);
+            BETFNItemRequestLine.Validate("Variant Code", VariantCode);
+            if SourceTable = Database::"BET FN EAN" then
+                BETFNItemRequestLine."EAN-Code" := Barcode;
+            if not OpenMatrix then
+                BETFNItemRequestLine.Validate(Quantity, 1);
+
+            BETFNItemRequestLine.Insert(true);
+
+            if OpenMatrix then begin
+                Commit();
+                OpenMatrixFromItemRequestLine(BETFNItemRequestLine, ItemNo);
+            end;
+        end;
+        if not OpenMatrix and (SourceTable = Database::"BET FN Identification Card") then begin
+            if (BETFNItemRequestLine.Quantity <> 0) and not IsCancel then begin
+                BETFNIdentCard.Get(Barcode);
+                BETFNIdentNoMgt.InsertReservationEntry(BETFNItemRequestLine, BETFNIdentCard, 1);
+            end;
+        end;
+        Barcode := '';
+    end;
+
+    procedure CheckBarcode(Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]): Integer
+    var
+        EAN_LT: Record "BET FN EAN";
+        IdentCard_LT: Record "BET FN Identification Card";
+    begin
+        ItemNo := '';
+        VariantCode := '';
+
+        if Barcode = '' then
+            exit(0);
+
+        if EAN_LT.Get(Barcode) then begin
+            ItemNo := EAN_LT."Item No.";
+            VariantCode := EAN_LT."Variant Code";
+            exit(Database::"BET FN EAN");
+        end;
+
+        if IdentCard_LT.Get(Barcode) then begin
+            ItemNo := IdentCard_LT."Item No.";
+            VariantCode := IdentCard_LT."Variant Code";
+            exit(Database::"BET FN Identification Card");
+        end;
+
+        exit(0);
+    end;
+
+    procedure SetOpenMatrix(IsOpenMatrix: Boolean)
+    begin
+        OpenMatrix := IsOpenMatrix;
+    end;
+
+    procedure GetLastScanInformation(BETFNItemRequestHeader: Record "BET FN Item Request Header"; EANCode: Code[20]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50];
+                                    var LastScanSize: Code[10]; var LastScanSizeRun: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20];
+                                    var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
+    var
+        EAN: Record "BET FN EAN";
+        BETFNIdentCard: Record "BET FN Identification Card";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+        ItemNo: Code[20];
+        VariantCode: Code[10];
+        SourceTable: Integer;
+    begin
+        SourceTable := BETFNBarcodeScanMgt.CheckBarcode(EANCode, ItemNo, VariantCode);
+        if SourceTable = 0 then
+            exit;
+
+        case SourceTable of
+            Database::"BET FN EAN":
+                begin
+                    EAN.Get(EANCode);
+                    LastScanItemNo := EAN."Item No.";
+                    LastScanItemDescription := EAN.Description;
+                    LastScanSizeRun := EAN."Size Run";
+                    LastScanSize := EAN.Size;
+                    LastScanColour := EAN."Colour Code";
+
+                    LastEAN := EAN.Code;
+                end;
+            Database::"BET FN Identification Card":
+                begin
+                    BETFNIdentCard.Get(EANCode);
+                    LastScanItemNo := BETFNIdentCard."Item No.";
+                    LastScanItemDescription := BETFNIdentCard.Description;
+                    LastScanSize := BETFNIdentCard.Size;
+                    LastScanColour := BETFNIdentCard.Colour;
+                    LastEAN := BETFNIdentCard."No.";
+                end;
+        end;
+        BETFNColoursAssigned.Get(LastScanItemNo, LastScanColour);
+
+        LastScanColourText := BETFNColoursAssigned."Colour Description";
+
+        BETFNItemRequestLine.Reset();
+
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+
+        BETFNItemRequestLine.SetRange(Type, BETFNItemRequestLine.Type::Item);
+        BETFNItemRequestLine.SetRange("Item No.", ItemNo);
+        BETFNItemRequestLine.SetRange("Variant Code", VariantCode);
+        BETFNItemRequestLine.CalcSums(Quantity);
+        QtyScannedLastSKU := BETFNItemRequestLine.Quantity;
+
+        BETFNItemRequestLine.SetRange("Item No.");
+        BETFNItemRequestLine.SetRange("Variant Code");
+        BETFNItemRequestLine.CalcSums(Quantity);
+        QtyTotalScanned := BETFNItemRequestLine.Quantity;
+    end;
+    // -------------------------------------- Archive Mgt. --------------------------------------
+
+    /// <summary>
+    /// Archive the item request document.
+    /// </summary>
+    /// <param name="BETFNItemRequestHeader">The document to be archived</param>
+    procedure ArchiveItemRequest(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    var
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+    begin
+        BETFNItemRequestSetup.Get();
+        if BETFNItemRequestSetup."Archive Document" = true then begin
+            ArchiveItemRequestDocument(BETFNItemRequestHeader);
+        end
+    end;
+
+    /// <summary>
+    /// Archive the item request document.
+    /// </summary>
+    /// <param name="BETFNItemRequestHeader">The document to be archived</param>
+    procedure ArchiveItemRequestDocument(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    var
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNItemRequestHeaderArchive: Record "BET FN Item Request Head Arch";
+        BETFNItemRequestLineArchive: Record "BET FN Item Request Line Arch";
+        RecordLinkManagement: Codeunit "Record Link Management";
+    begin
+        // Archive Header
+        BETFNItemRequestHeaderArchive.Init();
+        BETFNItemRequestHeaderArchive.TransferFields(BETFNItemRequestHeader);
+        BETFNItemRequestHeaderArchive."Archived By" := UserId();
+        BETFNItemRequestHeaderArchive."Date Archived" := WorkDate();
+        BETFNItemRequestHeaderArchive."Time Archived" := Time();
+        BETFNItemRequestHeaderArchive."Version No." := GetNextVersionNo(BETFNItemRequestHeader."No.", BETFNItemRequestHeader."Doc. No. Occurrence");
+
+        RecordLinkManagement.CopyLinks(BETFNItemRequestHeader, BETFNItemRequestHeaderArchive);
+        BETFNItemRequestHeaderArchive.Insert();
+
+        // Archive Lines
+        BETFNItemRequestLine.Reset();
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+        if BETFNItemRequestLine.FindSet() then begin
+            repeat
+                BETFNItemRequestLineArchive.Init();
+                BETFNItemRequestLineArchive.TransferFields(BETFNItemRequestLine);
+                BETFNItemRequestLineArchive."Doc. No. Occurrence" := BETFNItemRequestHeader."Doc. No. Occurrence";
+                BETFNItemRequestLineArchive."Version No." := BETFNItemRequestHeaderArchive."Version No.";
+                RecordLinkManagement.CopyLinks(BETFNItemRequestLine, BETFNItemRequestLineArchive);
+                BETFNItemRequestLineArchive.Insert();
+            until BETFNItemRequestLine.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Get the next version for the archived document of the Item Request.
+    /// </summary>
+    /// <param name="DocNo">The number of the document.</param>
+    /// <param name="DocNoOccurrence">The number of the document occurence.</param>
+    /// <returns>The version number</returns>
+    procedure GetNextVersionNo(DocNo: Code[20]; DocNoOccurrence: Integer) VersionNo: Integer
+    var
+        BETFNItemRequestHeadArch: Record "BET FN Item Request Head Arch";
+    begin
+        BETFNItemRequestHeadArch.LockTable();
+        BETFNItemRequestHeadArch.SetRange("No.", DocNo);
+        BETFNItemRequestHeadArch.SetRange("Doc. No. Occurrence", DocNoOccurrence);
+        if BETFNItemRequestHeadArch.FindLast() then
+            exit(BETFNItemRequestHeadArch."Version No." + 1);
+        exit(1);
+    end;
+
+    /// <summary>
+    /// Get the next occurrence no. for the archived document of the Item Request.
+    /// </summary>
+    /// <param name="DocNo">The number of the document.</param>
+    /// <returns>The occurence number</returns>
+    procedure GetNextOccurrenceNo(DocNo: Code[20]) OccurenceNo: Integer
+    var
+        BETFNItemRequestHeaderArchive: Record "BET FN Item Request Head Arch";
+    begin
+        BETFNItemRequestHeaderArchive.LockTable();
+        BETFNItemRequestHeaderArchive.SetRange("No.", DocNo);
+        if BETFNItemRequestHeaderArchive.FindLast() then
+            exit(BETFNItemRequestHeaderArchive."Doc. No. Occurrence" + 1);
+        exit(1);
+    end;
+
+    procedure CreateDeleteItemRequestsJobQueue()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+    begin
+        JobQueueEntry.Init();
+        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Rec Item Requests");
+        JobQueueEntry.Insert();
+    end;
+
+    local procedure CreateItemRequestLineFromItemSearch(var BETFNItemSearch: Record "BET FN Item Search"; DocumentNo: Code[20])
+    var
+        ItemRequestHeader: Record "BET FN Item Request Header";
+        ItemRequestLine: Record "BET FN Item Request Line";
+        FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
+        NextLineNo: Integer;
+    begin
+        if (BETFNItemSearch."Item No." = '') then
+            exit;
+
+        ItemRequestHeader.Get(DocumentNo);
+        NextLineNo := GetNextItemRequestLineNo(ItemRequestHeader."No.");
+
+        ItemRequestLine.Init();
+        ItemRequestLine."Document No." := ItemRequestHeader."No.";
+        ItemRequestLine."Line No." := NextLineNo;
+        ItemRequestLine.Validate("Item No.", BETFNItemSearch."Item No.");
+        ItemRequestLine.Insert();
+    end;
+
+    procedure CreateItemRequestFromItemSearchSelection(var BETFNItemSearch: Record "BET FN Item Search"; DocumentNo: Code[20])
+    var
+        ItemRequestPage: Page "BET FN Item Request";
+        ItemRequestHeader: Record "BET FN Item Request Header";
+        ItemRequestLine: Record "BET FN Item Request Line";
+        FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
+        NextLineNo: Integer;
+    begin
+        if (BETFNItemSearch.IsEmpty()) then
+            Error(FindItemsFirstErr);
+
+        CreateItemRequestHeader(ItemRequestHeader, DocumentNo);
+        NextLineNo := GetNextItemRequestLineNo(ItemRequestHeader."No.");
+
+        if BETFNItemSearch.FindSet() then begin
+            repeat
+                Clear(ItemRequestLine);
+                ItemRequestLine.Init();
+                ItemRequestLine."Document No." := ItemRequestHeader."No.";
+                ItemRequestLine."Line No." := NextLineNo;
+                NextLineNo += 10000;
+                ItemRequestLine.Validate("Item No.", BETFNItemSearch."Item No.");
+                ItemRequestLine.Insert();
+            until BETFNItemSearch.Next() = 0;
+        end;
+
+        ItemRequestPage.SetRecord(ItemRequestHeader);
+        ItemRequestPage.Run();
+    end;
+
+    local procedure GetNextItemRequestLineNo(DocumentNo: Code[20]): Integer
+    var
+        ItemRequestLine: Record "BET FN Item Request Line";
+    begin
+        ItemRequestLine.Reset();
+        ItemRequestLine.SetRange("Document No.", DocumentNo);
+        ItemRequestLine.LockTable();
+        if not ItemRequestLine.FindLast() then
+            exit(10000)
+        else
+            exit(ItemRequestLine."Line No." + 10000);
+    end;
+
+    local procedure CreateItemRequestHeader(var ItemRequestHeader: Record "BET FN Item Request Header"; DocumentNo: Code[20])
+    begin
+        ItemRequestHeader.Init();
+        ItemRequestHeader.Validate("No.");
+        ItemRequestHeader.Insert(true);
+    end;
+
+}

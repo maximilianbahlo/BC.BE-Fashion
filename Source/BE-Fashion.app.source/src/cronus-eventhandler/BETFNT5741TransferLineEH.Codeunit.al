@@ -98,5 +98,6 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         // [cronus-object-functions] Create FN dimensions.
         DimensionMgtFunctions_LC.CreateTransferLineDim(TransferLine, FieldNo, TableID, No);
     end;
+
 }
 

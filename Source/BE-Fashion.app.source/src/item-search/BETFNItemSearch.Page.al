@@ -541,6 +541,23 @@ page 5407520 "BET FN Item Search"
                     RelatedSalesOrders_LP.RunModal();
                 end;
             }
+            #region [item-request]
+            action(CreateItemRequestSelection)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Item Request (Selection)';
+                Tooltip = 'Create an Item Request based on the found items.';
+                Image = CreateDocument;
+
+                trigger OnAction()
+                var
+                    BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+                begin
+                    CurrPage.SetSelectionFilter(Rec);
+                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(Rec, '');
+                end;
+            }
+            #endregion [item-request]
         }
         area(processing)
         {

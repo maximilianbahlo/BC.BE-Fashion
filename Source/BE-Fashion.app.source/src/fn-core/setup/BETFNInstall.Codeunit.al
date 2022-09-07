@@ -27,6 +27,7 @@ codeunit 5079258 "BET FN Install"
     begin
         // Do work needed the first time this extension is ever installed for this tenant.
         InsertSetups();
+        InsertJobQueues();
     end;
 
     local procedure HandleReinstall();
@@ -46,6 +47,7 @@ codeunit 5079258 "BET FN Install"
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
         BETFNShippingAgtLblSetup: Record "BET FN Shipping Agt Lbl Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         Company: Record Company;
     begin
 
@@ -107,7 +109,23 @@ codeunit 5079258 "BET FN Install"
                         BETFNShippingAgtLblSetup.Init();
                         BETFNShippingAgtLblSetup.Insert();
                     end;
+
+                // [item-request]
+                if BETFNItemRequestSetup.ChangeCompany(Company.Name) then
+                    if not BETFNItemRequestSetup.Get() then begin
+                        BETFNItemRequestSetup.Init();
+                        BETFNItemRequestSetup.Insert();
+                    end;
+
             until Company.Next() = 0;
         end;
+    end;
+
+    local procedure InsertJobQueues()
+    var
+        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+    begin
+        // [item-request]
+        BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue();
     end;
 }

@@ -1458,7 +1458,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InventoryMatrixFilter_LT: Record "BET FN Inventory Matrix";
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Invt Mtx Rstkg";
     begin
-        //Fashion BEDAV FLB 31.01.06
+        //Fashion BEDAV FLB 31.01.06 
         CreateInventoryMatrix_LC.SetDefaultFilterOnMatrix(Item_PT, InventoryMatrixFilter_LT, CalcSales_P, CalcPurch_P);
         NoOfSizes_G := CreateInventoryMatrix_LC.StartTempCreation(InventoryMatrixFilter_LT, Rec);
         SetLineFilter();

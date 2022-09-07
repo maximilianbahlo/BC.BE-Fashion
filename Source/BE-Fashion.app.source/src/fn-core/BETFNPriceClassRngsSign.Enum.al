@@ -2,7 +2,7 @@
 /// [fn-core]
 /// Modules: 
 /// </summary>
-enum 5079230 "BET FN Price Class Rngs Sign"
+enum 5079232 "BET FN Price Class Rngs Sign"
 {
     Extensible = true;
     AssignmentCompatibility = true;

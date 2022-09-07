@@ -1,0 +1,11 @@
+/// <summary>
+/// [item-request]
+/// Modules: 
+/// </summary>
+enum 5079229 "BET FN Trans Order Source Type"
+{
+    Extensible = true;
+    value(0; None) { Caption = ''; }
+    value(1; "Item Request") { Caption = 'Item Request'; }
+
+}

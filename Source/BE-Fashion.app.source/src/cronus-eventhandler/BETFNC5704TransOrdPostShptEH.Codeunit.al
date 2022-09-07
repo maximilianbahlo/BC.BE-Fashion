@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5704 "TransferOrder-Post Shipment".
-/// Modules: [cronus-object-functions] [innercompany]
+/// Modules: [cronus-object-functions] [innercompany] [item-request]
 /// </summary>
 codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
 {
@@ -51,6 +51,15 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     begin
         // [innercompany] Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
         InnercompanyPostingMgt_LC.CheckPostItemShipment(TransferShipmentHeader, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnAfterTransLineModify', '', false, false)]
+    local procedure OnAfterTransLineModify(var TransferLine: Record "Transfer Line")
+    var
+        BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
+    begin
+        // [item-request] Update "Quantity Shipped" on item request line
+        BETFNItemRequestProcess.UpdateItemRequestOnTransferShipment(TransferLine);
     end;
 }
 

@@ -72,14 +72,32 @@ page 5232607 "BET FN Store Manager Activs"
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
+                field("Item Request To Ship"; Rec."Item Request To Ship")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
+                    DrillDownPageID = "Transfer Orders";
+                }
+                field("Received not informed"; Rec."Received not informed")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
+                    DrillDownPageID = "BET FN Item Requests";
+                }
+                field("Canceled not informed"; Rec."Canceled not informed")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
+                    DrillDownPageID = "BET FN Item Requests";
+                }
             }
             cuegroup("Price Management/Restacking")
             {
-                Caption = 'Price Management/Restacking';
                 field("Price Management - Posted"; Rec."Price Management - Posted")
                 {
-                    Tooltip = 'Specifies the value of the Price Management - Posted field.';
                     ApplicationArea = All;
+                    Caption = 'Price Mgt. - Posted';
+                    Tooltip = 'Specifies how many prices are posted.';
                     DrillDownPageID = "BET FN Posted Price Mgt Lt";
                 }
             }

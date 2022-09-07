@@ -341,6 +341,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
     begin
         // Sales & Receivables Setup
         SalesReceivablesSetup.Get();
@@ -814,7 +815,14 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNPDMSetup."Admeasurement Scale Nos." := 'MASSTAB';
         BETFNPDMSetup."Prod. Admeasurement Scale Nos." := 'MASSTAB';
 
-        BETFNPDMSetup.Modify()
+        BETFNPDMSetup.Modify();
+
+        // [item-request]
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ITEMREQUEST', 'Artikelanfrage', true, false, 'IR0001', 'IR9999');
+        BETFNItemRequestSetup."Item Request Nos." := 'ITEMREQUEST';
+
+        BETFNItemRequestSetup.Modify();
     end;
 
     procedure SetupAdviceProcess()

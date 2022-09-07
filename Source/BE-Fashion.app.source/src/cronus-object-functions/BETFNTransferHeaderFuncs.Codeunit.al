@@ -120,6 +120,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         // BEDAV CZ 22.04.15
         // BEDAV SF 30.05.16...
         TransferShipmentHeader_PT."BET FN Source Type" := TransferHeader_PT."BET FN Source Type";
+        TransferShipmentHeader_PT."BET FN Source Type2" := TransferHeader_PT."BET FN Source Type2";
         TransferShipmentHeader_PT."BET FN Source Subtype" := TransferHeader_PT."BET FN Source Subtype";
         TransferShipmentHeader_PT."BET FN Source No" := TransferHeader_PT."BET FN Source No";
 
@@ -133,6 +134,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         // BEDAV CZ 22.04.15
         //BEDAV SF 30.05.16...
         TransferReceiptHeader_PT."BET FN Source Type" := TransferHeader_PT."BET FN Source Type";
+        TransferReceiptHeader_PT."BET FN Source Type2" := TransferHeader_PT."BET FN Source Type2";
         TransferReceiptHeader_PT."BET FN Source Subtype" := TransferHeader_PT."BET FN Source Subtype";
         TransferReceiptHeader_PT."BET FN Source No" := TransferHeader_PT."BET FN Source No";
 
@@ -410,6 +412,32 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             until TransferLine.Next() = 0;
 
         ShouldDelete := true;
+    end;
+
+    procedure DrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type")
+    var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        IsHandled: Boolean;
+    begin
+        case SourceType of
+            SourceType::"Item Request":
+                begin
+                    BETFNItemRequestHeader.Reset();
+                    BETFNItemRequestHeader.SetRange("No.", SourceNo);
+                    Page.Run(0, BETFNItemRequestHeader);
+                end;
+            else begin
+                    IsHandled := false;
+                    OnElseDrillDownSourceNo(SourceNo, SourceType, IsHandled);
+                    if IsHandled then
+                        exit;
+                end;
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseDrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type"; var IsHandled: Boolean)
+    begin
     end;
 }
 

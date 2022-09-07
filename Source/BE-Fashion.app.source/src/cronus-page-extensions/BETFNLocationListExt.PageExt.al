@@ -292,37 +292,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
         CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
     end;
 
-
-    // TODO not needed?
-    // trigger OnFindRecord(Which: Text): Boolean
-    // var
-    //     Found: Boolean;
-    // begin
-    //     if RunOnTempRec then begin
-    //         TempLocationFilteredFromAttributes.Copy(Rec);
-    //         Found := TempLocationFilteredFromAttributes.Find(Which);
-    //         if Found then
-    //             Rec := TempLocationFilteredFromAttributes;
-    //         exit(Found);
-    //     end;
-    //     exit(Rec.Find(Which));
-    // end;
-
-    // TODO not needed?
-    // trigger OnNextRecord(Steps: Integer): Integer
-    // var
-    //     ResultSteps: Integer;
-    // begin
-    //     if RunOnTempRec then begin
-    //         TempLocationFilteredFromAttributes.Copy(Rec);
-    //         ResultSteps := TempLocationFilteredFromAttributes.Next(Steps);
-    //         if ResultSteps <> 0 then
-    //             Rec := TempLocationFilteredFromAttributes;
-    //         exit(ResultSteps);
-    //     end;
-    //     exit(Rec.Next(Steps));
-    // end;
-
     var
         TempFilterLocationAttributesBuffer: Record "BET FN Loc Attr Filter Buffer" temporary;
         TempLocationFilteredFromAttributes: Record Location temporary;
@@ -342,27 +311,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
         Rec.FilterGroup(0);
         Rec.SetRange(Code);
     end;
-
-    // TODO not needed?
-    // procedure SetTempFilteredLocationRec(var Location: Record Location)
-    // begin
-    //     TempLocationFilteredFromAttributes.Reset();
-    //     TempLocationFilteredFromAttributes.DeleteAll();
-
-    //     TempLocationFilteredFromPickLocation.Reset();
-    //     TempLocationFilteredFromPickLocation.DeleteAll();
-
-    //     RunOnTempRec := true;
-    //     RunOnPickLocation := true;
-
-    //     if Location.FindSet() then
-    //         repeat
-    //             TempLocationFilteredFromAttributes := Location;
-    //             TempLocationFilteredFromAttributes.Insert();
-    //             TempLocationFilteredFromPickLocation := Location;
-    //             TempLocationFilteredFromPickLocation.Insert();
-    //         until Location.Next() = 0;
-    // end;
 
     local procedure RestoreTempLocationFilteredFromAttributes()
     begin

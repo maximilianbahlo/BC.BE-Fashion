@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-page-extensions]
-/// Modules: 
+/// Modules:
 /// </summary>
 pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order Subform"
 {
@@ -79,6 +79,11 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transfer Gross Sales Price (LCY).';
                 Editable = false;
+            }
+            field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Cancel Reason Code field.';
             }
         }
 

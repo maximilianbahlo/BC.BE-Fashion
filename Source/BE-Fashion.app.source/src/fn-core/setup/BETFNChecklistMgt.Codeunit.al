@@ -1,3 +1,8 @@
+/// <summary>
+/// Codeunits registers all manual setups and wizards.
+/// [fn-core]
+/// Modules: [item-request]
+/// </summary>
 codeunit 5079291 "BET FN Checklist Mgt"
 {
 
@@ -78,6 +83,11 @@ codeunit 5079291 "BET FN Checklist Mgt"
         QualityCheckSetupDescriptionTxt: Label 'Make general quality check settings.';
         QualityCheckSetupKeywordsTxt: Label 'Quality Check';
 
+        ItemRequestSetupShortTitleTxt: Label 'Item Request';
+        ItemRequestSetupTitleTxt: Label 'Item Request Setup';
+        ItemRequestSetupDescriptionTxt: Label 'Make general item request settings.';
+        ItemRequestSetupKeywordsTxt: Label 'Item Request';
+
 
     procedure RegisterManualSetups()
     var
@@ -143,9 +153,13 @@ codeunit 5079291 "BET FN Checklist Mgt"
         GuidedExperience.InsertManualSetup(PlanningSetupTitleTxt, PlanningSetupShortTitleTxt, PlanningSetupDescriptionTxt, 3, ObjectType::Page,
       Page::"BET FN Planning Setup", ManualSetupCategory::"BET FN BE-Fashion", PlanningSetupKeywordsTxt);
 
-        // Quality Check Setup
-        GuidedExperience.InsertManualSetup(QualityCheckSetupTitleTxt, QualityCheckSetupTitleTxt, QualityCheckSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Quality Check Setup", ManualSetupCategory::"BET FN BE-Fashion", QualityCheckSetupKeywordsTxt);
-    end;
+        //TODO getting error
+        //   // Quality Check Setup
+        //   GuidedExperience.InsertManualSetup(QualityCheckSetupTitleTxt, QualityCheckSetupShortTitleTxt, QualityCheckSetupDescriptionTxt, 3, ObjectType::Page,
+        // Page::"BET FN Quality Check Setup", ManualSetupCategory::"BE-Fashion", QualityCheckSetupKeywordsTxt);
 
+        //   // [item-request] Quality Check Setup
+        //   GuidedExperience.InsertManualSetup(ItemRequestSetupTitleTxt, ItemRequestSetupShortTitleTxt, ItemRequestSetupDescriptionTxt, 3, ObjectType::Page,
+        // Page::"BET FN Item Request Setup", ManualSetupCategory::"BE-Fashion", ItemRequestSetupKeywordsTxt);
+    end;
 }
