@@ -86,54 +86,59 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionCodeLine_LT: Record "BET FN Commission Line";
         Found_L: Boolean;
         MinAmtFilterUpperValue_L: Decimal;
+        IsHandled: Boolean;
     begin
-        if CommEntry_PT."Commission Code" = '' then begin
-            CommCalcLine_PT."Commission %" := CommEntry_PT."Commission %";
-            CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
-        end else begin
-            CommissionCode_LT.Get(CommEntry_PT."Commission Code");
+        IsHandled := false;
+        OnBeforeFindCommission_CalcCommissionFromCommEntry(CommEntry_PT, CommCalcLine_PT, DocAmtinclVAT_LCY_P, DocAmtLCY_P, IsHandled);
+        if not IsHandled then begin
+            if CommEntry_PT."Commission Code" = '' then begin
+                CommCalcLine_PT."Commission %" := CommEntry_PT."Commission %";
+                CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
+            end else begin
+                CommissionCode_LT.Get(CommEntry_PT."Commission Code");
 
-            CommissionCodeLine_LT.Reset();
-            CommissionCodeLine_LT.SetRange("Commission Code", CommissionCode_LT.Code);
-            CommissionCodeLine_LT.SetFilter("Maximum Line Discount %", '%1..', CommCalcLine_PT."Discount %");
+                CommissionCodeLine_LT.Reset();
+                CommissionCodeLine_LT.SetRange("Commission Code", CommissionCode_LT.Code);
+                CommissionCodeLine_LT.SetFilter("Maximum Line Discount %", '%1..', CommCalcLine_PT."Discount %");
 
-            case CommissionCode_LT.Type of
-                CommissionCode_LT.Type::"Gross Turnover":
-                    begin
-                        CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount Including VAT (LCY)";
+                case CommissionCode_LT.Type of
+                    CommissionCode_LT.Type::"Gross Turnover":
+                        begin
+                            CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount Including VAT (LCY)";
 
-                        if CommCalcLine_PT."Source Document Type" in [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo", CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] then
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, -DocAmtinclVAT_LCY_P)
-                        else
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, DocAmtinclVAT_LCY_P);
+                            if CommCalcLine_PT."Source Document Type" in [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo", CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] then
+                                CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, -DocAmtinclVAT_LCY_P)
+                            else
+                                CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, DocAmtinclVAT_LCY_P);
 
-                    end;
-                CommissionCode_LT.Type::"Net Turnover":
-                    begin
-                        CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
+                        end;
+                    CommissionCode_LT.Type::"Net Turnover":
+                        begin
+                            CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
 
-                        if CommCalcLine_PT."Source Document Type" in [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo", CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] then
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, -DocAmtLCY_P)
-                        else
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, DocAmtLCY_P);
+                            if CommCalcLine_PT."Source Document Type" in [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo", CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] then
+                                CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, -DocAmtLCY_P)
+                            else
+                                CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, DocAmtLCY_P);
 
-                    end;
+                        end;
+                end;
+
+                Found_L := not CommissionCodeLine_LT.IsEmpty();
+
+                if Found_L then begin
+                    MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GetRangeMax("Minimum Amount (Document)");
+
+                    repeat
+                        CommissionCodeLine_LT.FindFirst();
+
+                        CommCalcLine_PT."Commission %" := CommissionCodeLine_LT."Commission %";
+                        CommissionCodeLine_LT.SetFilter("Minimum Amount (Document)", '>%1&<=%2', CommissionCodeLine_LT."Minimum Amount (Document)", MinAmtFilterUpperValue_L);
+                    until CommissionCodeLine_LT.IsEmpty();
+
+                end else
+                    CommCalcLine_PT."Commission %" := 0;
             end;
-
-            Found_L := not CommissionCodeLine_LT.IsEmpty();
-
-            if Found_L then begin
-                MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GetRangeMax("Minimum Amount (Document)");
-
-                repeat
-                    CommissionCodeLine_LT.FindFirst();
-
-                    CommCalcLine_PT."Commission %" := CommissionCodeLine_LT."Commission %";
-                    CommissionCodeLine_LT.SetFilter("Minimum Amount (Document)", '>%1&<=%2', CommissionCodeLine_LT."Minimum Amount (Document)", MinAmtFilterUpperValue_L);
-                until CommissionCodeLine_LT.IsEmpty();
-
-            end else
-                CommCalcLine_PT."Commission %" := 0;
         end;
 
         CommCalcLine_PT."No Commission % found" := CommCalcLine_PT."Commission %" = 0;    // beterna MTH 08.03.18
@@ -984,10 +989,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         if DocumentCommissionLine_LT.FindSet() then begin
             case ChangedFieldName of
                 PurchaseLine_PT.FieldCaption("BET FN Commission Code"):
-                repeat
-                    DocumentCommissionLine_LT.Validate("Commission Code", PurchaseLine_PT."BET FN Commission Code");
-                    DocumentCommissionLine_LT.Modify();
-                until DocumentCommissionLine_LT.Next() = 0;
+                    repeat
+                        DocumentCommissionLine_LT.Validate("Commission Code", PurchaseLine_PT."BET FN Commission Code");
+                        DocumentCommissionLine_LT.Modify();
+                    until DocumentCommissionLine_LT.Next() = 0;
             end;
         end;
     end;
@@ -1827,6 +1832,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindCommission_CalcCommissionFromCommEntry(BETFNCommissionEntry: Record "BET FN Commission Entry"; var BETFNCommissionCalcuLn: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal; var IsHandled: Boolean)
     begin
     end;
 }
