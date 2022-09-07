@@ -153,13 +153,12 @@ codeunit 5079291 "BET FN Checklist Mgt"
         GuidedExperience.InsertManualSetup(PlanningSetupTitleTxt, PlanningSetupShortTitleTxt, PlanningSetupDescriptionTxt, 3, ObjectType::Page,
       Page::"BET FN Planning Setup", ManualSetupCategory::"BET FN BE-Fashion", PlanningSetupKeywordsTxt);
 
-        //TODO getting error
-        //   // Quality Check Setup
-        //   GuidedExperience.InsertManualSetup(QualityCheckSetupTitleTxt, QualityCheckSetupShortTitleTxt, QualityCheckSetupDescriptionTxt, 3, ObjectType::Page,
-        // Page::"BET FN Quality Check Setup", ManualSetupCategory::"BE-Fashion", QualityCheckSetupKeywordsTxt);
+        // Quality Check Setup
+        GuidedExperience.InsertManualSetup(QualityCheckSetupTitleTxt, QualityCheckSetupShortTitleTxt, QualityCheckSetupDescriptionTxt, 3, ObjectType::Page,
+      Page::"BET FN Quality Check Setup", ManualSetupCategory::"BET FN BE-Fashion", QualityCheckSetupKeywordsTxt);
 
-        //   // [item-request] Quality Check Setup
-        //   GuidedExperience.InsertManualSetup(ItemRequestSetupTitleTxt, ItemRequestSetupShortTitleTxt, ItemRequestSetupDescriptionTxt, 3, ObjectType::Page,
-        // Page::"BET FN Item Request Setup", ManualSetupCategory::"BE-Fashion", ItemRequestSetupKeywordsTxt);
+        // [item-request] Item Request Setup
+        GuidedExperience.InsertManualSetup(ItemRequestSetupTitleTxt, ItemRequestSetupShortTitleTxt, ItemRequestSetupDescriptionTxt, 3, ObjectType::Page,
+      Page::"BET FN Item Request Setup", ManualSetupCategory::"BET FN BE-Fashion", ItemRequestSetupKeywordsTxt);
     end;
 }
