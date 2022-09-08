@@ -174,7 +174,6 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             var
                 Contact: Record Contact;
-                ContactNotAssignedErr: Label 'Contact %1 is not assigned to a Customer. A new Customer must be created.';
             begin
                 TestField(Status, Status::Open);
 

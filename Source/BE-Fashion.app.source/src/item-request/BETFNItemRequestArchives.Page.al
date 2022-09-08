@@ -50,7 +50,7 @@ page 5232655 "BET FN Item Request Archives"
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the status of the customer order archives.';
+                    ToolTip = 'Specifies the status.';
                     StyleExpr = Style;
                 }
                 field("Archived By"; Rec."Archived By")

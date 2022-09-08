@@ -54,10 +54,10 @@ page 5232652 "BET FN Item Req Arch Subpage"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the size of the item.';
                 }
-                field(VariantCode; Rec."Variant Code")
+                field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the variantCode of the item.';
+                    ToolTip = 'Specifies the variant Code of the item.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
@@ -73,10 +73,10 @@ page 5232652 "BET FN Item Req Arch Subpage"
                     ToolTip = 'Specifies the quantity of the item.';
                     DecimalPlaces = 0 : 0;
                 }
-                field(UnitPrice; Rec."Unit Price")
+                field("Unit Price"; Rec."Unit Price")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the unitPrice of the item.';
+                    ToolTip = 'Specifies the unit Price of the item.';
                 }
                 field("Line Amount"; Rec."Line Amount")
                 {
@@ -107,14 +107,14 @@ page 5232652 "BET FN Item Req Arch Subpage"
                 field(ExpectedReceiptDate; Rec."Expected Receipt Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the expectedReceiptDate of the line.';
+                    ToolTip = 'Specifies the expected Receipt Date of the line.';
                     Style = StrongAccent;
                     StyleExpr = true;
                 }
                 field(EANCode; Rec."EAN-Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the EANCode of the line.';
+                    ToolTip = 'Specifies the EAN Code of the line.';
                     Visible = false;
                 }
                 field(TransferFromCode; Rec."Transfer-from Code")
@@ -137,25 +137,25 @@ page 5232652 "BET FN Item Req Arch Subpage"
                 field(TargetType; Rec."Target Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the targetType of the line.';
+                    ToolTip = 'Specifies the Target Type of the line.';
                     Visible = false;
                 }
                 field(TargetSubtype; Rec."Target Subtype")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the targetSubtype of the line.';
+                    ToolTip = 'Specifies the Target Subtype of the line.';
                     Visible = false;
                 }
                 field(TargetNo; Rec."Target No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the targetNo of the line.';
+                    ToolTip = 'Specifies the target No of the line.';
                     Visible = false;
                 }
                 field(TargetLineNo; Rec."Target Line No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the targetLineNo of the line.';
+                    ToolTip = 'Specifies the target Line No of the line.';
                     Visible = false;
                 }
             }

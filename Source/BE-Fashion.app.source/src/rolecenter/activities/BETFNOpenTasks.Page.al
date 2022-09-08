@@ -48,7 +48,7 @@ page 5232574 "BET FN Open Tasks"
                 {
                     ApplicationArea = All;
                     Visible = Rec."Price Management - Open" > 0;
-                    Caption = 'Price Mgt. - Posted';
+                    Caption = 'Price Mgt. - Open';
                     Tooltip = 'Specifies how many prices are open.';
                     DrillDownPageID = "BET FN Price Mgt";
                 }

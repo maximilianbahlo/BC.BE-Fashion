@@ -47,7 +47,7 @@ page 5232591 "BET FN Item Request"
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.';
+                    ToolTip = 'Specifies the status of the document';
                     Importance = Promoted;
                     Style = "None";
                     StyleExpr = StatusStyleTxt;
