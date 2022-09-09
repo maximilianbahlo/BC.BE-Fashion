@@ -303,6 +303,20 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     RunObject = Page "BET FN Price Mgt List";
                     ToolTip = 'Price Managements';
                 }
+                action("Restacking List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Restackings';
+                    Tooltip = 'Restackings';
+                    RunObject = Page "BET FN Restacking List";
+                }
+                action("Pull Back List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Pull Backs';
+                    Tooltip = 'Pull Backs';
+                    RunObject = Page "BET FN Pull Back List";
+                }
                 action("EAN List")
                 {
                     ApplicationArea = All;
