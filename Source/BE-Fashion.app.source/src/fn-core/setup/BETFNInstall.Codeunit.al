@@ -126,6 +126,6 @@ codeunit 5079258 "BET FN Install"
         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
     begin
         // [item-request]
-        BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue();
+        // BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue(); #20158 hotfix
     end;
 }
