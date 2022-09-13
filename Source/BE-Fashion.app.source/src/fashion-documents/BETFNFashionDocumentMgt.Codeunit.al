@@ -54,10 +54,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         PictureInStream: InStream;
         PictureName: Text;
     begin
-        BETFNFashionDocument := CreateDocument(RecRef);
         TempBlob.CreateInStream(PictureInStream);
 
         if Camera.GetPicture(PictureInStream, PictureName) then begin
+            BETFNFashionDocument := CreateDocument(RecRef);
             BETFNFashionDocument.Media.ImportStream(PictureInStream, PictureName, 'image/jpeg');
             BETFNFashionDocument.Description := PictureName;
             BETFNFashionDocument."Storage Pointer" := '';
