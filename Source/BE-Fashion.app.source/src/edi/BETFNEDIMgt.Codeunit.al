@@ -264,9 +264,9 @@ codeunit 5079459 "BET FN EDI Mgt"
                 end;
             // BEDAV BL 06.04.2016
             else begin
-                    ErrorText_P := NoValidInputErr;
-                    exit(false);
-                end;
+                ErrorText_P := NoValidInputErr;
+                exit(false);
+            end;
 
         end;
 
@@ -419,9 +419,9 @@ codeunit 5079459 "BET FN EDI Mgt"
             2:
                 Multiplicator_L := 100;
             else begin
-                    Multiplicator_L := 100;
-                    DecLength_L := DecLength_L + 1;
-                end;
+                Multiplicator_L := 100;
+                DecLength_L := DecLength_L + 1;
+            end;
         end;
 
         exit(CopyStr(Format(InternalPrice_P * Multiplicator_L, 0, 1), 1,
@@ -465,9 +465,9 @@ codeunit 5079459 "BET FN EDI Mgt"
             3:
                 Multiplicator_L := 1000;
             else begin
-                    Multiplicator_L := 1000;
-                    DecLength_L := DecLength_L + 1;
-                end;
+                Multiplicator_L := 1000;
+                DecLength_L := DecLength_L + 1;
+            end;
         end;
 
         exit(CopyStr(Format(InternalWeight_P * Multiplicator_L, 0, 1), 1,
@@ -987,7 +987,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNEDIStorage := BETFNEDISetup."Storage Provider";
     end;
 
-    procedure GetInternalParticipantNo(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text[80]): Boolean
+    procedure GetInternalParticipantNo(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];
@@ -1033,7 +1033,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    procedure GetInternalParticipantNo2(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text[80]): Boolean
+    procedure GetInternalParticipantNo2(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];
