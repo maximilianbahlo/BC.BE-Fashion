@@ -4,13 +4,13 @@ pageextension 5079263 "BET FN Posted Trans Rcpt Ext" extends "Posted Transfer Re
     {
         addafter("Posting Date")
         {
-            field("Source Type"; Rec."BET FN Source Type2")
+            field("BET FN Source Type"; Rec."BET FN Source Type2")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source Type.';
                 Editable = false;
             }
-            field("Source No"; Rec."BET FN Source No")
+            field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Source No.';

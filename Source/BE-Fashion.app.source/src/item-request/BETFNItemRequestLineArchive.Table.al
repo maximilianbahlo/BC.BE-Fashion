@@ -118,6 +118,7 @@ table 5079290 "BET FN Item Request Line Arch"
         }
         field(19; "Quantity In Transfer Orders"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity In Transfer Orders';
             DecimalPlaces = 0 : 5;
@@ -200,10 +201,12 @@ table 5079290 "BET FN Item Request Line Arch"
         field(100; "Version No."; Integer)
         {
             Caption = 'Version No.';
+            DataClassification = CustomerContent;
         }
         field(101; "Doc. No. Occurrence"; Integer)
         {
             Caption = 'Doc. No. Occurrence';
+            DataClassification = CustomerContent;
         }
     }
 

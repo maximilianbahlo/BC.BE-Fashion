@@ -171,10 +171,12 @@ table 5079289 "BET FN Item Request Head Arch"
         field(200; "Time Archived"; Time)
         {
             Caption = 'Time Archived';
+            DataClassification = EndUserIdentifiableInformation;
         }
         field(201; "Date Archived"; Date)
         {
             Caption = 'Date Archived';
+            DataClassification = EndUserIdentifiableInformation;
         }
         field(202; "Archived By"; Code[50])
         {
@@ -186,10 +188,12 @@ table 5079289 "BET FN Item Request Head Arch"
         field(203; "Version No."; Integer)
         {
             Caption = 'Version No.';
+            DataClassification = SystemMetadata;
         }
         field(204; "Doc. No. Occurrence"; Integer)
         {
             Caption = 'Doc. No. Occurrence';
+            DataClassification = SystemMetadata;
         }
         field(300; "No. of Archived Versions"; Integer)
         {
