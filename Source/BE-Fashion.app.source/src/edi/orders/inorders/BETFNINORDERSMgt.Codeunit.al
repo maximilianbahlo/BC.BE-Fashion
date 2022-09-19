@@ -1001,12 +1001,12 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetEDIParticipantInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[20]; var IsHandled: Boolean)
+    local procedure OnBeforeGetEDIParticipantInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[20]; var IsHandled: Boolean)
+    local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }
