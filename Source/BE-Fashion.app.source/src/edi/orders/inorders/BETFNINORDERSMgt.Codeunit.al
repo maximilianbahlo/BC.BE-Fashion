@@ -204,9 +204,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             INORDERSHeader_LT.Modify();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDERS");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDERS");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDERS Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
                 // Fashion BEDAV YB 30.11.16 ...
                 if not HideDialog_G then
@@ -348,7 +348,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIPartnerBlockedErr: Label 'EDI Partner %1 is blocked for processing IN ORDERS.', Comment = '%1';
         EmptyOrNotFoundErr: Label '%1 in %2 %3 is empty or cannot be found.', Comment = '%1, %2, %3';
         NotValidErr: Label '%1 %2 is not valid', Comment = '%1 %2';
-        CannotBeEmptyErr: Label '%1 cannot be empty, if %2 is empty.', Comment = '%1 %2';
     begin
         EDISetup_LT.Get();
 
@@ -383,58 +382,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //GLN Käufer - - muss gefunden werden, darüber wird EDI Partner ermittelt
-        if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Customer", 1, Parameter_L, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
-            INORDERSHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
-        end else begin
-            Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
-            if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
-                INORDERSHeader_PT."Has Error" := true;
-        end;
+        GetEDIParticipantCustomerGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT, Parameter_L);
 
         //GLN Rechnungsempfänger
-        if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then begin
-            if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter_L, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
-                INORDERSHeader_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
-            end else begin
-                Customer_LT.Get(INORDERSHeader_PT."Bill-to Customer No.");
-                if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, true, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
-                    INORDERSHeader_PT."Has Error" := true;
-            end;
-        end;
+        GetEDIParticipantInvoiceGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT, Parameter_L);
 
         //GLN Warenempfänger
-        if INORDERSHeader_PT."GLN Consignee" <> '' then begin
-            if EDIMgt_LC.GetInternalParticipantNo2(INORDERSHeader_PT."GLN Consignee", 3, Parameter_L, INORDERSHeader_PT."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
-                INORDERSHeader_PT."Ship-to Code" := CodeBuffer_L
-            else begin
-                INORDERSHeader_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Consignee"));
-            end;
-        end else begin
-            //BEDAV BL 31.01.2017...
-            if INORDERSHeader_PT."Consignee Name" = '' then begin
-                INORDERSHeader_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader_PT.FieldCaption("Consignee Name"), INORDERSHeader_PT.FieldCaption("GLN Consignee"));
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Consignee Name"));
-            end;
-            if INORDERSHeader_PT."Consignee Address" = '' then begin
-                INORDERSHeader_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader_PT.FieldCaption("Consignee Address"), INORDERSHeader_PT.FieldCaption("GLN Consignee"));
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Consignee Address"));
-            end;
-            if INORDERSHeader_PT."Consignee City" = '' then begin
-                INORDERSHeader_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader_PT.FieldCaption("Consignee City"), INORDERSHeader_PT.FieldCaption("GLN Consignee"));
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Consignee City"));
-            end;
-            if INORDERSHeader_PT."Consignee Post Code" = '' then begin
-                INORDERSHeader_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader_PT.FieldCaption("Consignee Post Code"), INORDERSHeader_PT.FieldCaption("GLN Consignee"));
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Consignee Post Code"));
-            end;
-        end;
+        GetPArticipantConsigneeGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Parameter_L, CodeBuffer_L);
         //...BEDAV BL 31.01.2017
 
         //Auftragsart - über EDIPartner --> EDI Partner IN ORDER Order Types
@@ -906,6 +860,111 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesLine_LT.Insert(true);
     end;
 
+    /// <summary>
+    /// Get Sell-to Customer from GLN Buyer
+    /// </summary>
+    /// <param name="INORDERSHeader_PT"></param>
+    /// <param name="EDIErrorCodesSetup_LT"></param>
+    /// <param name="Customer"></param>
+    /// <param name="Parameter"></param>
+    local procedure GetEDIParticipantCustomerGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
+    var
+        IsHandled: Boolean;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ErrorText_L: Text;
+    begin
+        IsHandled := false;
+        OnBeforeGetEDIParticipantCustomerGLN(INORDERSHeader_PT, Customer, Parameter, IsHandled);
+        if IsHandled then
+            exit;
+
+        if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Customer", 1, Parameter, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
+            INORDERSHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
+        end else begin
+            Customer.Get(INORDERSHeader_PT."Sell-to Customer No.");
+            if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, false, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
+                INORDERSHeader_PT."Has Error" := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Get Bill-to Customer INORDER from GLN Invoice Recipient
+    /// </summary>
+    /// <param name="INORDERSHeader_PT"></param>
+    /// <param name="EDIErrorCodesSetup"></param>
+    /// <param name="Customer"></param>
+    /// <param name="Parameter"></param>
+    local procedure GetEDIParticipantInvoiceGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
+    var
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ErrorText_L: Text;
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetEDIParticipantInvoiceGLN(INORDERSHeader_PT, Customer, Parameter, IsHandled);
+        if IsHandled then
+            exit;
+        if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then begin
+            if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
+                INORDERSHeader_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
+            end else begin
+                Customer.Get(INORDERSHeader_PT."Bill-to Customer No.");
+                if not EDIMgt_LC.CheckCustomerForOrderImport(Customer, true, Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0) then //BEDAV BL 02.01.2017 statt: "IN ORDERS Line", "Document No."
+                    INORDERSHeader_PT."Has Error" := true;
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// Get Ship-to Code from GLN Consignee
+    /// </summary>
+    /// <param name="INORDERSHeader"></param>
+    /// <param name="EDIErrorCodesSetup"></param>
+    /// <param name="Parameter"></param>
+    /// <param name="CodeBuffer_L"></param>
+    local procedure GetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Parameter: Code[10]; var CodeBuffer_L: Code[10])
+    var
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        CannotBeEmptyErr: Label '%1 cannot be empty, if %2 is empty.', Comment = '%1 %2';
+        ErrorText_L: Text;
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetPArticipantConsigneeGLN(INORDERSHeader, Parameter, IsHandled);
+        If IsHandled then
+            exit;
+        if INORDERSHeader."GLN Consignee" <> '' then begin
+            if EDIMgt_LC.GetInternalParticipantNo2(INORDERSHeader."GLN Consignee", 3, Parameter, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
+                INORDERSHeader."Ship-to Code" := CodeBuffer_L
+            else begin
+                INORDERSHeader."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader.FieldCaption("GLN Consignee"));
+            end;
+        end else begin
+            //BEDAV BL 31.01.2017...
+            if INORDERSHeader."Consignee Name" = '' then begin
+                INORDERSHeader."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader.FieldCaption("Consignee Name"), INORDERSHeader.FieldCaption("GLN Consignee"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."Default Error Code", ErrorText_L, INORDERSHeader.FieldCaption("Consignee Name"));
+            end;
+            if INORDERSHeader."Consignee Address" = '' then begin
+                INORDERSHeader."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader.FieldCaption("Consignee Address"), INORDERSHeader.FieldCaption("GLN Consignee"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."Default Error Code", ErrorText_L, INORDERSHeader.FieldCaption("Consignee Address"));
+            end;
+            if INORDERSHeader."Consignee City" = '' then begin
+                INORDERSHeader."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader.FieldCaption("Consignee City"), INORDERSHeader.FieldCaption("GLN Consignee"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."Default Error Code", ErrorText_L, INORDERSHeader.FieldCaption("Consignee City"));
+            end;
+            if INORDERSHeader."Consignee Post Code" = '' then begin
+                INORDERSHeader."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEmptyErr, INORDERSHeader.FieldCaption("Consignee Post Code"), INORDERSHeader.FieldCaption("GLN Consignee"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader."No.", 0, EDIErrorCodesSetup."Default Error Code", ErrorText_L, INORDERSHeader.FieldCaption("Consignee Post Code"));
+            end;
+        end;
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
@@ -934,5 +993,20 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             InOrdersLine_PT.EAN := EAN_LT.Code;
             InOrdersLine_PT.Modify();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEDIParticipantCustomerGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEDIParticipantInvoiceGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Customer: Record Customer; var Parameter: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 }
