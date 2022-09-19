@@ -86,6 +86,9 @@ codeunit 5079298 "BET FN Item Request Process"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
+        If TransferLine."BET FN Source No" = '' then
+            exit;
+
         BETFNItemRequestLine.LockTable();
         BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No");
         BETFNItemRequestLine."Quantity Received" := BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received";
@@ -107,6 +110,9 @@ codeunit 5079298 "BET FN Item Request Process"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin
+        If TransferLine."BET FN Source No" = '' then
+            exit;
+
         BETFNItemRequestLine.LockTable();
         BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No");
         BETFNItemRequestLine."Quantity Shipped" := BETFNItemRequestLine."Quantity Shipped" + TransferLine."Quantity Shipped";
