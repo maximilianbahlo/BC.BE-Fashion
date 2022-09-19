@@ -40997,7 +40997,7 @@
         </trans-unit>
         <trans-unit id="Table 391622340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Setup</source>
-          <target state="translated">Artikelanforderung Einstellung</target>
+          <target state="translated">Artikelanforderung Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Setup - Property Caption</note>
         </trans-unit>
@@ -89903,7 +89903,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 1875919325" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Setup</source>
-          <target state="translated">Artikelanforderung Einstellung</target>
+          <target state="translated">Artikelanforderung Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType ItemRequestSetupTitleTxt</note>
         </trans-unit>
@@ -93251,7 +93251,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 2689046858 - NamedType 2280314154" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating Document</source>
-          <target state="translated">Errichte Beleg</target>
+          <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CreateSalesOrderFromINORDERS - NamedType CreatingDocumentTxt</note>
         </trans-unit>
@@ -93341,7 +93341,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1064146806 - Method 1557165161 - NamedType 2280314154" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating Document</source>
-          <target state="translated">Errichte Beleg</target>
+          <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDRSP Mgt - Method CreatePurchOrderFromINORDRSP - NamedType CreatingDocumentTxt</note>
         </trans-unit>
@@ -98081,7 +98081,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3319494071 - Method 1392988876 - NamedType 3428528774" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Documents</source>
-          <target state="translated">Errichte Belege</target>
+          <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Replenishment Mgt - Method CreateDocuments - NamedType CreateDocumentsLbl</note>
         </trans-unit>
@@ -120846,7 +120846,6 @@
         <trans-unit id="Page 2596684678 - Control 3461376646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deficiency Template No.</source>
           <target state="translated">Vorlagennr.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Deficiency Card - Control Deficiency Template No. - Property Caption</note>
         </trans-unit>
@@ -159883,7 +159882,6 @@
         <trans-unit id="Page 3044125875 - Control 1103717485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Canceled (Time) field.</source>
           <target state="translated">Gibt 'Storniert (Zeit)' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Stat Ent List - Control Cancel Time - Property ToolTip</note>
         </trans-unit>
@@ -169004,7 +169002,6 @@
         <trans-unit id="Page 1877309369 - Control 2389980689 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EAN Code of the line.</source>
           <target state="translated">Gibt 'EAN Code' an</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Req Arch Subpage - Control EANCode - Property ToolTip</note>
         </trans-unit>
@@ -169425,7 +169422,6 @@
         <trans-unit id="Page 3021069017 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the status of the document</source>
           <target state="translated">Gibt den Status des Belegs an</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Request - Control Status - Property ToolTip</note>
         </trans-unit>
@@ -169882,7 +169878,6 @@
         <trans-unit id="Page 440922866 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the status.</source>
           <target state="translated">Gibt 'Status' an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Request Archives - Control Status - Property ToolTip</note>
         </trans-unit>
@@ -169924,7 +169919,7 @@
         </trans-unit>
         <trans-unit id="Page 391622340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Setup</source>
-          <target state="translated">Artikelanforderung Einstellung</target>
+          <target state="translated">Artikelanforderung Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Request Setup - Property Caption</note>
         </trans-unit>
@@ -170333,7 +170328,6 @@
         <trans-unit id="Page 685324624 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the status of the document</source>
           <target state="translated">Gibt den Status des Belegs an</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Requests - Control Status - Property ToolTip</note>
         </trans-unit>
@@ -170363,7 +170357,7 @@
         </trans-unit>
         <trans-unit id="Page 685324624 - Action 1514883969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Setup</source>
-          <target state="translated">Artikelanforderung Einstellung</target>
+          <target state="translated">Artikelanforderung Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Requests - Action Setup - Property Caption</note>
         </trans-unit>
@@ -180611,7 +180605,7 @@
         </trans-unit>
         <trans-unit id="Page 296816164 - Action 2152136348 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create new item request.</source>
-          <target state="translated">Erstelle eine neue Artikelanforderung</target>
+          <target state="translated">Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Action New Item Request - Property ToolTip</note>
         </trans-unit>
@@ -180635,7 +180629,7 @@
         </trans-unit>
         <trans-unit id="Page 296816164 - Action 1159500462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Tasks</source>
-          <target state="translated">Öffne Aufgaben</target>
+          <target state="translated">Offene Aufgaben</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Action Open Tasks - Property Caption</note>
         </trans-unit>
@@ -226745,13 +226739,13 @@
         </trans-unit>
         <trans-unit id="Page 2274898573 - Action 2681640132 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Documents</source>
-          <target state="translated">Errichte Belege</target>
+          <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment - Action Create Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2274898573 - Action 2681640132 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Documents</source>
-          <target state="translated">Errichte Belege</target>
+          <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment - Action Create Documents - Property Caption</note>
         </trans-unit>
@@ -253517,7 +253511,7 @@
         </trans-unit>
         <trans-unit id="Report 1425338452 - ReportDataItem 3993128796 - Method 72583909 - NamedType 403904853" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Document Lines:</source>
-          <target state="translated">Errichte Belegzeilen:</target>
+          <target state="translated">Belegzeilen errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Create Grat Ent - ReportDataItem Contact - Method OnPreDataItem - NamedType CreateDocLinesLbl</note>
         </trans-unit>
@@ -300803,7 +300797,7 @@
         </trans-unit>
         <trans-unit id="Profile 1715096033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Mobile Store Manager</source>
-          <target state="translated">BE-Fashion mobile Filialleitung</target>
+          <target state="translated">mobile Store Manager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Mobile Storemanager - Property Caption</note>
         </trans-unit>
