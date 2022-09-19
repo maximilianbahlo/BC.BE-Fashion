@@ -50,7 +50,13 @@ table 5079216 "BET FN Colours Assigned"
                 Colour_LT: Record "BET FN Colour";
                 StatisticColour_LT: Record "BET FN Statistic Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeColourCodeOnValidate(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 // beterna DAN 17.11.17 Kreditorfarben..
                 Item_LT.Get("Item No.");
                 FashionSetup_LT.Get();
@@ -122,7 +128,12 @@ table 5079216 "BET FN Colours Assigned"
                 Vendor_LT: Record Vendor;
                 VendorColours_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeStatisticColourCodeOnValidate(Rec, IsHandled);
+                if IsHandled then
+                    exit;
 
                 //beterna MTH 15.02.17...
                 Item_GT.Get("Item No.");
@@ -402,6 +413,16 @@ table 5079216 "BET FN Colours Assigned"
         // Height_L := 25;
         // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
         // ... beterna KWE 12.10.21 disabled
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStatisticColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean);
+    begin
     end;
 }
 
