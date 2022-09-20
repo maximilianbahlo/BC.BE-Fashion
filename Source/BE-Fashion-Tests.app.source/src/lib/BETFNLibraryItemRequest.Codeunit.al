@@ -28,6 +28,7 @@ codeunit 92033 "BET FN Library - Item Request"
         BETFNLocationGroup.Insert();
 
         for i := 1 to NoLocationAssigned do begin
+            Clear(Location);
             LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
             BETFNLocationAssigned.Init();
             BETFNLocationAssigned."Location Code" := Location.Code;
@@ -70,7 +71,7 @@ codeunit 92033 "BET FN Library - Item Request"
         // mandatory fields
         Clear(BETFNItemRequestHeader);
         BETFNItemRequestHeader.Init();
-        BETFNItemRequestHeader.Validate("No.");
+        BETFNItemRequestHeader."No." := '';
         BETFNItemRequestHeader.Insert(true);
 
         LibrarySales.CreateSalesperson(Salesperson);
@@ -110,7 +111,6 @@ codeunit 92033 "BET FN Library - Item Request"
         Counter: Integer;
         Quantity: Integer;
     begin
-        Clear(BETFNItemRequestLine);
         BETFNItemRequestLine.Reset();
         if BETFNItemRequestLine.FindLast() then
             NextLineNo := BETFNItemRequestLine."Line No." + 10000
@@ -120,6 +120,7 @@ codeunit 92033 "BET FN Library - Item Request"
         for Counter := 1 to LinesAmount do begin
             Quantity := LibraryRandom.RandIntInRange(10, 20);
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+            BETFNLocationAssigned.Reset();
             BETFNLocationAssigned.SetRange("Location Group Code", LocationGroupCodeGlobal);
             BETFNLocationAssigned.FindSet();
             repeat

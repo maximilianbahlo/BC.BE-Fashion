@@ -104,7 +104,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         InsertEANFromBarcodeToItemRequest(Barcode, BETFNItemRequestHeader, IsCancel);
     end;
 
-    procedure InsertEANFromBarcodeToItemRequest(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
+    local procedure InsertEANFromBarcodeToItemRequest(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNIdentCard: Record "BET FN Identification Card";
@@ -193,7 +193,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         Barcode := '';
     end;
 
-    procedure CheckBarcode(Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]): Integer
+    local procedure CheckBarcode(Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]): Integer
     var
         EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
@@ -341,7 +341,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="DocNo">The number of the document.</param>
     /// <param name="DocNoOccurrence">The number of the document occurence.</param>
     /// <returns>The version number</returns>
-    procedure GetNextVersionNo(DocNo: Code[20]; DocNoOccurrence: Integer) VersionNo: Integer
+    local procedure GetNextVersionNo(DocNo: Code[20]; DocNoOccurrence: Integer) VersionNo: Integer
     var
         BETFNItemRequestHeadArch: Record "BET FN Item Request Head Arch";
     begin

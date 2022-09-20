@@ -184,7 +184,11 @@ table 5079305 "BET FN Product Planning"
         // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
         // beterna CLI 09.12.2018 Parameter ProdGroupCode_P gelöscht, Variable ProdGroup_LT gelöscht
         Found_L := false;
-        Season_LT.Get(SeasCode_P);
+        if not Season_LT.Get(SeasCode_P) then begin
+            FullAvailabDate := 0D;
+            PlanningCode_P := '';
+            exit;
+        end;
         Plan_LT.Reset();
 
         if CompanyName_G <> '' then

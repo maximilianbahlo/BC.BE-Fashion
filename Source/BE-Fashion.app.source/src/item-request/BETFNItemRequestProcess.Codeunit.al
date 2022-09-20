@@ -86,20 +86,20 @@ codeunit 5079298 "BET FN Item Request Process"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
-        If TransferLine."BET FN Source No" = '' then
+        If TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
         BETFNItemRequestLine.LockTable();
-        BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No");
-        BETFNItemRequestLine."Quantity Received" := BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received";
-        BETFNItemRequestLine.Modify();
+        if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then begin
+            BETFNItemRequestLine."Quantity Received" := BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received";
+            BETFNItemRequestLine.Modify();
 
-        TransferHeader.Get(TransferLine."Document No.");
-        BETFNItemRequestHeader.LockTable();
-        BETFNItemRequestHeader.Get(TransferLine."BET FN Source No");
-        BETFNItemRequestHeader."Last Receipt Date" := TransferHeader."Posting Date";
-        BETFNItemRequestHeader.Modify();
-        Commit();
+            TransferHeader.Get(TransferLine."Document No.");
+            BETFNItemRequestHeader.LockTable();
+            BETFNItemRequestHeader.Get(TransferLine."BET FN Source No");
+            BETFNItemRequestHeader."Last Receipt Date" := TransferHeader."Posting Date";
+            BETFNItemRequestHeader.Modify();
+        end;
     end;
 
     /// <summary>
@@ -110,14 +110,15 @@ codeunit 5079298 "BET FN Item Request Process"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin
-        If TransferLine."BET FN Source No" = '' then
+        If TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
         BETFNItemRequestLine.LockTable();
-        BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No");
-        BETFNItemRequestLine."Quantity Shipped" := BETFNItemRequestLine."Quantity Shipped" + TransferLine."Quantity Shipped";
-        BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine."Outstanding Quantity" - TransferLine."Quantity Shipped";
-        BETFNItemRequestLine.Modify();
+        if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then begin
+            BETFNItemRequestLine."Quantity Shipped" := BETFNItemRequestLine."Quantity Shipped" + TransferLine."Quantity Shipped";
+            BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine."Outstanding Quantity" - TransferLine."Quantity Shipped";
+            BETFNItemRequestLine.Modify();
+        end;
     end;
 
     local procedure CheckOutstandingQuantities(BETFNItemRequestHeader: Record "BET FN Item Request Header")

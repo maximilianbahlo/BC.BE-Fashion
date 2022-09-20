@@ -648,6 +648,9 @@ codeunit 92032 "BET FN Item Request"
 
         BETFNHelpersSetup.EnableCompleteWhseShipment();
 
+        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        BETFNHelpersSetup.DeleteItemJournalLines();
+
         // Create Location Group.
         BETFNLibraryItemRequest.CreateLocationGroup(BETFNLocationGroup, 5);
 
