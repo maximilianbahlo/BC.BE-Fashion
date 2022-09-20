@@ -934,7 +934,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         If IsHandled then
             exit;
         if INORDERSHeader."GLN Consignee" <> '' then begin
-            if EDIMgt_LC.GetInternalParticipantNo2(INORDERSHeader."GLN Consignee", 3, Parameter, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
+            if EDIMgt_LC.GetInternalParticipantNo3(INORDERSHeader."GLN Consignee", 3, Parameter, INORDERSHeader."Sell-to Customer No.", CodeBuffer_L, ErrorText_L) then
                 INORDERSHeader."Ship-to Code" := CodeBuffer_L
             else begin
                 INORDERSHeader."Has Error" := true;

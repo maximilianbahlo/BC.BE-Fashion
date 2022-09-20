@@ -1033,7 +1033,52 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(true);
     end;
 
-    procedure GetInternalParticipantNo2(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
+    [Obsolete('Wrong Parameterlenght Error Text, use GetInternalParticipantNo3 instead', 'v20.4')]
+    procedure GetInternalParticipantNo2(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text[80]): Boolean
+    var
+        GLNParticipants_LT: Record "BET FN GLN Participants";
+        Parameter_L: Code[10];
+        CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
+        NoInternalParticipantNoForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
+    begin
+        //BEDAV BL 03.05.2016
+        //Finden der Ship-to Address
+        //Für das Finden der Ship-to Adress muss die SourceNo vorgeben sein
+
+        ErrorText_P := '';
+        InternalParticipantNo2_P := '';
+
+        Parameter_L := Parameter_P;
+
+        GLNParticipants_LT.Reset();
+        GLNParticipants_LT.SetRange(GLN, GLN_P);
+        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        GLNParticipants_LT.SetRange("Source No.", InternalParticipantNo_P);
+
+        if Parameter_L <> '' then
+            GLNParticipants_LT.SetFilter("Parameter 1", '%1|%2', '', Parameter_L);
+
+        if GLNParticipants_LT.FindFirst() and
+           (GLNParticipants_LT.Next() = 0)
+        then begin
+            InternalParticipantNo2_P := GLNParticipants_LT."Source No. 2"; //Lief. an Adresse füllen
+            Parameter_P := GLNParticipants_LT."Parameter 1";
+        end else
+            if not GLNParticipants_LT.IsEmpty() then begin
+                InternalParticipantNo_P := '';
+                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+
+        if (InternalParticipantNo2_P = '') then begin
+            ErrorText_P := StrSubstNo(NoInternalParticipantNoForGlnErr, GLN_P, SourceType_P);
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    procedure GetInternalParticipantNo3(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var InternalParticipantNo2_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];
