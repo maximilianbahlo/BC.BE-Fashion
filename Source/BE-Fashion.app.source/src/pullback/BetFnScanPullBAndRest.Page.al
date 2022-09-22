@@ -96,6 +96,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                                     RestackingScanRequestOnBeforeRunModal(RestackingScanRequest_LT);
                                     if Page.RunModal(0, RestackingScanRequest_LT) = Action::LookupOK then begin
                                         SourceDocumentNo_G := RestackingScanRequest_LT."Sub Document No.";
+                                        OnBeforeValidateSourcDocumentNo(RestackingScanRequest_LT);
                                         ValidateSourcDocumentNo();
                                     end;
                                 end;
@@ -376,6 +377,11 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     [IntegrationEvent(false, false)]
     local procedure RestackingScanRequestOnBeforeRunModal(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateSourcDocumentNo(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request");
     begin
     end;
 }
