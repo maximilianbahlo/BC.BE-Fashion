@@ -41,8 +41,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if IsHandled_L then
             exit;
 
-        // Demo Ske 3
-
         if not ConfirmDialog(HideDialog_L, PurchOrdLbl, PurchaseHeader_PT."No.") then
             exit;
 
