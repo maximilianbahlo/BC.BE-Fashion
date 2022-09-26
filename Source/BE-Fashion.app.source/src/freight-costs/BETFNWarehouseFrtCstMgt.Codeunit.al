@@ -438,6 +438,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         TotalVolume_L: Decimal;
         TotalFreightCost_L: Decimal;
         FindShippingCosts_L: Boolean;
+        IsHandled: Boolean;
     begin
         //Aktuell wird beim Warenausgang die Frachttabelle zusätzlich von den Paketen gefüllt. Im Projekt kann das auch geb. WA umgestellt werden
         case Type_P of
@@ -479,13 +480,16 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
                                         //Fracht auch mit 0 eintragen, falls kein Wert in der Einrichtung gefunden
                                         NextLineNo_L += 10000;
+                                        IsHandled := false;
 
-                                        case GetShipmentperCalcTypes_LQ.Type_of_Calculation of
-                                            GetShipmentperCalcTypes_LQ.Type_of_Calculation::Weight:
-                                                GetDescriptions(Customer_LT."Language Code", Format(NoOfPackages_L), Format(TotalWeight_L), GetShipmentperCalcTypes_LQ, Description_L);
-                                            GetShipmentperCalcTypes_LQ.Type_of_Calculation::Volume:
-                                                GetDescriptions(Customer_LT."Language Code", Format(NoOfPackages_L), Format(TotalVolume_L), GetShipmentperCalcTypes_LQ, Description_L);
-                                        end;
+                                        OnBeforeGetDescriptions(Type_P, WhseDocument_P, IsHandled);
+                                        If not IsHandled then
+                                            case GetShipmentperCalcTypes_LQ.Type_of_Calculation of
+                                                GetShipmentperCalcTypes_LQ.Type_of_Calculation::Weight:
+                                                    GetDescriptions(Customer_LT."Language Code", Format(NoOfPackages_L), Format(TotalWeight_L), GetShipmentperCalcTypes_LQ, Description_L);
+                                                GetShipmentperCalcTypes_LQ.Type_of_Calculation::Volume:
+                                                    GetDescriptions(Customer_LT."Language Code", Format(NoOfPackages_L), Format(TotalVolume_L), GetShipmentperCalcTypes_LQ, Description_L);
+                                            end;
 
                                         InsertWhseFreightCost(GetShipmentperCalcTypes_LQ.Shipment_No,       //WA Nr.
                                                               NextLineNo_L,                                 //Zeilennr.
@@ -702,15 +706,15 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                         Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
                 end;
             else begin
-                    case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
-                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
-                            Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
-                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
-                            Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
-                        GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
-                            Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
-                    end;
+                case GetShipmentperCalcTypes_PQ.Type_of_Calculation of
+                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::Weight:
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageWeightEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::Volume:
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageVolumeEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+                    GetShipmentperCalcTypes_PQ.Type_of_Calculation::"No. of Shipping Units":
+                        Description_P := CopyStr(StrSubstNo(CostsForPackageShippingUnitEnUsLbl, TextParameter1_P, TextParameter2_P), 1, MaxStrLen(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
                 end;
+            end;
         end;
     end;
 
@@ -760,6 +764,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                     PostWhsShipHeader_PTT.Insert();
                 end;
             until SalesLine_LT.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDescriptions(Type_P: Integer; WhseDocument_P: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 }
 
