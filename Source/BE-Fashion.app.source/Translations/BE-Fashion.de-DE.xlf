@@ -91785,6 +91785,18 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo2 - NamedType NoInternalParticipantNoForGlnErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - Method 2116983944 - NamedType 1096309239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not find internal Participant No for GLN %1 and Type %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo3 - NamedType CouldNotFindInternalParticipantNoErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - Method 2116983944 - NamedType 4246805885" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For GLN %1 there is no internal Participant No. for %2.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method GetInternalParticipantNo3 - NamedType NoInternalParticipantNoForGlnErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2911429831 - Method 3209911193 - NamedType 496123853" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to archive the document?</source>
           <target state="translated">Wollen Sie die Informationen wirklich manuell archivieren?</target>
@@ -93237,12 +93249,6 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CheckINORDERSHeader - NamedType NotValidErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2031166913 - Method 3037469085 - NamedType 491057770" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 cannot be empty, if %2 is empty.</source>
-          <target state="translated">%1 muss gefüllt sein, wenn %2 leer ist.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CheckINORDERSHeader - NamedType CannotBeEmptyErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 989685110 - NamedType 4114321298" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 %2 not valid.</source>
           <target state="translated">%1 %2 hat kein gültiges Format.</target>
@@ -93254,6 +93260,12 @@
           <target state="translated">Beleg errichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CreateSalesOrderFromINORDERS - NamedType CreatingDocumentTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2031166913 - Method 3405115183 - NamedType 491057770" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 cannot be empty, if %2 is empty.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method GetPArticipantConsigneeGLN - NamedType CannotBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 1031681391 - NamedType 932931509" size-unit="char" translate="yes" xml:space="preserve">
           <source>Could not be opened.</source>
@@ -216069,6 +216081,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action Copy quantities to &amp;all colours - Method OnAction - NamedType CopyConsumptionToAllOtherColoursQst</note>
         </trans-unit>
+        <trans-unit id="Page 102501912 - Action 1488183504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action Action_Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 102501912 - Action 1944059969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sizes &amp;Consumption</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action &amp;Größenverbrauch - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 102501912 - Action 1944059969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sizes &amp;Consumption</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Prod BOM Colour VrntsS - Action &amp;Größenverbrauch - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2802296390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Prod. BOM Consumption Matrix</source>
           <target state="translated">Modellstückliste Größenverbrauch</target>
@@ -234647,7 +234677,7 @@
         </trans-unit>
         <trans-unit id="Page 1960009779 - Control 245426702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamtmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp Stats Ln - Control Total - Property Caption</note>
         </trans-unit>
@@ -234671,7 +234701,7 @@
         </trans-unit>
         <trans-unit id="Page 1960009779 - Control 818103074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
-          <target state="translated">Gesamtbetrag</target>
+          <target state="translated">Gesamtmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp Stats Ln - Control Control1906726501 - Property Caption</note>
         </trans-unit>
