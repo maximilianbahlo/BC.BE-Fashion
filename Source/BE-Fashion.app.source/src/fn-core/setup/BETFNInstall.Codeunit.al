@@ -103,13 +103,6 @@ codeunit 5079258 "BET FN Install"
                         BETFNQualityCheckSetup.Insert();
                     end;
 
-                // [shipping-agent-label]
-                if BETFNShippingAgtLblSetup.ChangeCompany(Company.Name) then
-                    if not BETFNShippingAgtLblSetup.Get() then begin
-                        BETFNShippingAgtLblSetup.Init();
-                        BETFNShippingAgtLblSetup.Insert();
-                    end;
-
                 // [item-request]
                 if BETFNItemRequestSetup.ChangeCompany(Company.Name) then
                     if not BETFNItemRequestSetup.Get() then begin

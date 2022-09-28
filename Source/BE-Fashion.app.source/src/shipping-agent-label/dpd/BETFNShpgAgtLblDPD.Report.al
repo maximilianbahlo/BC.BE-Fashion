@@ -8,6 +8,9 @@ report 5232729 "BET FN Shpg Agt Lbl DPD"
     UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelDPD.rdlc';
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     dataset
     {

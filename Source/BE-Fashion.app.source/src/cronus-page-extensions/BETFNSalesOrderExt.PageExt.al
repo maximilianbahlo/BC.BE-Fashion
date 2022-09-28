@@ -218,7 +218,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         // addlast("Foreign Trade")
         // {
-        //     field("Language Code"; Rec."Language Code")
+        //     field("BET FN Language Code"; Rec."Language Code")
         //     {
         //         ApplicationArea = All;
         //         Tooltip = 'Specifies the Language Code.';
@@ -888,11 +888,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         // addafter("Request Approval")
         // {
-        //     group("Credit Card")
+        //     group("BET FN Credit Card")
         //     {
         //         Caption = 'Credit Card';
         //         Image = AuthorizeCreditCard;
-        //         action(Authorize)
+        //         action("BET FN Authorize")
         //         {
         //    ApplicationArea = All;
         //             Caption = 'Authorize';
@@ -904,7 +904,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         //                 //BEDAV HW 06.09.16 statt Authorize;
         //             end;
         //         }
-        //         action("Void A&uthorize")
+        //         action("BET FN Void A&uthorize")
         //         {
         //    ApplicationArea = All;
         //             Caption = 'Void A&uthorize';
@@ -989,6 +989,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     PromotedOnly = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var

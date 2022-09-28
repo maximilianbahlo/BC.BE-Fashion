@@ -6,6 +6,9 @@
 enum 5079213 "BET FN Shpg Agt Lbl PrtTyp PDF"
 {
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     /// <summary>
     /// Windows defined program.

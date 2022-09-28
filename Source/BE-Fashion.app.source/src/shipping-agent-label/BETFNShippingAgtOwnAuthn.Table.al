@@ -10,6 +10,9 @@ table 5232721 "BET FN Shipping Agt Own Authn"
     DrillDownPageID = "BET FN Shpg Agt Own Authn";
     LookupPageID = "BET FN Shpg Agt Own Authn";
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     fields
     {

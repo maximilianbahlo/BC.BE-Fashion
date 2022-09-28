@@ -10,6 +10,9 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
 
     Caption = 'Shipping Agent Label Setup';
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     fields
     {

@@ -578,36 +578,27 @@ table 5079415 "BET FN Package Header"
         // ...Fashion FL 29.03.16
     end;
 
-    procedure PrintShippingAgentLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean)
+    procedure PrintShippingAgentLabel(PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean)
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ShippingAgent_LT: Record "Shipping Agent";
-        ShipAgLabelMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+        BETSALShipAgServSetup: Record "BET SAL Ship. Ag. Serv. Setup";
+        BETSALShipLabelPrintMgt: Codeunit "BET SAL Ship. Label Print Mgt.";
+        RecordVariant: Variant;
     begin
-        // Fashion FL 29.03.16...
-        Clear(ShipAgLabelMgt_LC);
-
-        if PackageHeader_PT."No." = '' then
+        if PackageHeader."No." = '' then
             exit;
 
-        if not WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.") then
-            Clear(WarehouseShipmentHeader_LT);
+        CLEAR(BETSALShipAgServSetup);
 
-        if not ShippingAgent_LT.Get(WarehouseShipmentHeader_LT."Shipping Agent Code") then
-            Clear(ShippingAgent_LT);
+        BETSALShipAgServSetup.Reset();
+        BETSALShipAgServSetup.SetRange("Shipping Agent Code", PackageHeader."Shipping Agent Code");
+        BETSALShipAgServSetup.SetRange("Shipping Agent Service Code", PackageHeader."Shipping Agent Service Code");
 
-        case ShippingAgent_LT."BET FN Interface Type" of
-            ShippingAgent_LT."BET FN Interface Type"::"DPD Cloud",
-          ShippingAgent_LT."BET FN Interface Type"::"DHL Intraship",
-          ShippingAgent_LT."BET FN Interface Type"::UPS,
-          ShippingAgent_LT."BET FN Interface Type"::"DHL Shipping",
-          ShippingAgent_LT."BET FN Interface Type"::GLS,
-          ShippingAgent_LT."BET FN Interface Type"::"Swiss Post":         // beterna YB 04.09.17
-                ShipAgLabelMgt_LC.CreateShipment_Package(PackageHeader_PT, true);
-            ShippingAgent_LT."BET FN Interface Type"::Default:
-                PrintDefaultLabel(PackageHeader_PT, CheckPackageHeader_P);
+        if not BETSALShipAgServSetup.FindFirst() or (BETSALShipAgServSetup."Shipping Label Type" = BETSALShipAgServSetup."Shipping Label Type"::Default) then
+            PrintDefaultLabel(PackageHeader, CheckPackageHeader)
+        else begin
+            RecordVariant := PackageHeader;
+            BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
         end;
-        // ...Fashion FL 29.03.16
     end;
 
     procedure PackageWeightCheck(PackageHeader_PT: Record "BET FN Package Header")
@@ -702,6 +693,7 @@ table 5079415 "BET FN Package Header"
             until PackageHeader_LT.Next() = 0;
     end;
 
+    [Obsolete('Pending Removal', '20.2')]
     procedure GetShippingAgentPackageType(PackageHeader_PT: Record "BET FN Package Header"; var InterfaceType_P: Enum "BET FN Shipping Agent")
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";

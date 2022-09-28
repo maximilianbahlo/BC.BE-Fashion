@@ -306,21 +306,21 @@ page 5232602 "BET FN Purchaser Role Center"
                 RunObject = Page "BET FN Component Providing Lt";
                 ToolTip = 'Component Providings';
             }
-            action("Models")
+            action(Models)
             {
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = Page "BET FN Model List";
                 ToolTip = 'Models';
             }
-            action("Items")
+            action(Items)
             {
                 ApplicationArea = All;
                 Caption = 'Items';
                 RunObject = Page "Item List";
                 ToolTip = 'Items';
             }
-            action("Ingredients")
+            action(Ingredients)
             {
                 ApplicationArea = All;
                 Caption = 'Ingredients';
@@ -488,6 +488,9 @@ page 5232602 "BET FN Purchaser Role Center"
                     Image = Setup;
                     RunObject = Page "BET FN Shipping Agt Serv Opts";
                     ToolTip = 'Shipping Agent Service Options';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
                 }
             }
             group("Control Lines")

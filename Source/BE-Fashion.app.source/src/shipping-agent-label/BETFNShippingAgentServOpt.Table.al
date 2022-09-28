@@ -8,6 +8,9 @@ table 5232667 "BET FN Shipping Agent Serv Opt"
     DrillDownPageID = "BET FN Shipping Agt Serv Opts";
     LookupPageID = "BET FN Shipping Agt Serv Opts";
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     fields
     {

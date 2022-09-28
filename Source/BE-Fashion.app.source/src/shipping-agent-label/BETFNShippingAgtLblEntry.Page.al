@@ -14,6 +14,9 @@ page 5079416 "BET FN Shipping Agt Lbl Entry"
     PageType = List;
     SourceTable = "BET FN Shipping Agt Lbl Entry";
     UsageCategory = Lists;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

@@ -11,6 +11,9 @@ page 5407844 "BET FN Shpg Agt Trkg No Evts"
     Caption = 'Shipping Agent Tracking No. Events';
     PageType = List;
     SourceTable = "BET FN Shipping Agent Trkg Evt";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

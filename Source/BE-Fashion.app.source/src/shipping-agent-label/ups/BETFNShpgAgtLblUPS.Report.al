@@ -10,6 +10,9 @@ report 5232728 "BET FN Shpg Agt Lbl UPS"
     RDLCLayout = 'layout/ShipAgentLabelUPS.rdlc';
     Caption = 'UPS Shipping Label';
     UseRequestPage = false;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     dataset
     {

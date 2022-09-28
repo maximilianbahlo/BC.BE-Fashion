@@ -688,6 +688,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending Removal';
+            ObsoleteTag = '20.2';
         }
         #endregion [shipping-agent-label]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])

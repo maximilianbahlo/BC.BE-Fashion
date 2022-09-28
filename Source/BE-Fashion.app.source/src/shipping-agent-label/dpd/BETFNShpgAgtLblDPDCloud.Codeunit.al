@@ -5,6 +5,9 @@
 codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
 {
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     // Die Adresse des Versender ist in den Stammdaten eines DPD Cloud Accounts (Cloud User ID) hinterlegt und kann nicht
     // aktiv beim Aufruf von setOrder() übermittelt werden. Es wird lediglich die Adresse des Empfängers übermittelt.

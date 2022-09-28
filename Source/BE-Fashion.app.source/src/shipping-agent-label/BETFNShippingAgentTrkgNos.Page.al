@@ -9,6 +9,9 @@ page 5407843 "BET FN Shipping Agent Trkg Nos"
     Caption = 'Shipping Agent Tracking Nos.';
     PageType = List;
     SourceTable = "BET FN Shipping Agent Trkg No";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

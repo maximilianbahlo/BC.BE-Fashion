@@ -4,6 +4,10 @@
 /// </summary>
 codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
+
     trigger OnRun()
     var
         InterfaceModeUnknownErr: Label 'Interface "General": Mode %1 unknown.', Comment = '%1';

@@ -5,6 +5,9 @@
 codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
 {
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     // Post CH erforderliche Einstellungen:
     // - webserviceBarcode Benutzer

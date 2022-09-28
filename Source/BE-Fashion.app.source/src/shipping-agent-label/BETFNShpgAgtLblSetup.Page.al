@@ -13,6 +13,9 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
     PageType = List;
     SourceTable = "BET FN Shipping Agt Lbl Setup";
     UsageCategory = Administration;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

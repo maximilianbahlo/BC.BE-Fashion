@@ -9,6 +9,10 @@ report 5232727 "BET FN Shpg Agt Lbl DHL"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelDHL.rdlc';
 
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
+
     dataset
     {
     }

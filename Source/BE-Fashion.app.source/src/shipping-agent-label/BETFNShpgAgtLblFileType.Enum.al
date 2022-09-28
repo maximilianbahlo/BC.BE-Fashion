@@ -6,6 +6,9 @@
 enum 5079211 "BET FN Shpg Agt Lbl File Type"
 {
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     /// <summary>
     /// File type PDF.

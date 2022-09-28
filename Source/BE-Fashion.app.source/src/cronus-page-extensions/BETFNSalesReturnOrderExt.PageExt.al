@@ -67,6 +67,9 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Tracking ID.';
                 Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending Removal';
+                ObsoleteTag = '20.2';
             }
         }
 
@@ -332,12 +335,15 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
                     trigger OnAction()
                     var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+                        BETSALShipLabelPrintMgt: Codeunit "BET SAL Ship. Label Print Mgt.";
+                        RecordVariant: Variant;
                     begin
                         // [licensing]
                         CheckLicence();
 
-                        SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
+                        RecordVariant := Rec;
+                        BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
+                        Rec := RecordVariant;
                     end;
                 }
             }
@@ -345,7 +351,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addlast("&Return Order")
         {
-            action(BETFNExtDocsNew)
+            action(BETFNBETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -367,7 +373,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(BETFNExtDocs)
+            action(BETFNBETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

@@ -5,6 +5,9 @@
 codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 {
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     // SERVICE-URL´s
     // * /Ship       - Sendung anlegen

@@ -9,6 +9,9 @@ page 5079434 "BET FN Shpg Agt Lbl URL"
     Caption = 'Shipping Agent Label URL';
     PageType = List;
     SourceTable = "BET FN Shpg Agt Lbl URL";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

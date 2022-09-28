@@ -8,6 +8,9 @@ report 5232730 "BET FN Shpg Agt Lbl GLS"
     UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelGLS.rdlc';
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     dataset
     {

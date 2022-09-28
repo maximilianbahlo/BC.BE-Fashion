@@ -4,6 +4,10 @@
 /// </summary>
 pageextension 5407866 "BET FN Printer Selections Ext" extends "Printer Selections"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending Removal';
+    ObsoleteTag = '20.2';
+
     layout
     {
         addafter("Printer Name")
@@ -12,6 +16,9 @@ pageextension 5407866 "BET FN Printer Selections Ext" extends "Printer Selection
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Printer Path.';
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending Removal';
+                ObsoleteTag = '20.2';
             }
         }
     }

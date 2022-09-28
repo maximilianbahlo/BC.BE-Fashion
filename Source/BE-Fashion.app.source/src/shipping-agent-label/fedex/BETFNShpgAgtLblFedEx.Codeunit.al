@@ -9,6 +9,9 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     // beterna BS AH 2021-01-05 Erweiterung Filename um Referenzen
     // beterna BS BC 08.02.21 - Tausendertrennzeichen
     // beterna BS BC 16.02.21 - YOUR_PACKAGING statt FEDEX_BOX
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     trigger OnRun()
     var

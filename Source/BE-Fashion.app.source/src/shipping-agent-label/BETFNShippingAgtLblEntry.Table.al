@@ -10,6 +10,9 @@ table 5079233 "BET FN Shipping Agt Lbl Entry"
     LookupPageID = "BET FN Shipping Agt Lbl Entry";
     DataPerCompany = true;
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     fields
     {
@@ -42,7 +45,7 @@ table 5079233 "BET FN Shipping Agt Lbl Entry"
             DataClassification = CustomerContent;
             Caption = 'HTTP Status Code';
         }
-        field(6; "Successful"; Boolean)
+        field(6; Successful; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Successful';

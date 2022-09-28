@@ -21,11 +21,14 @@ tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
             Caption = 'Resource No.';
             TableRelation = Resource;
         }
-        #region [shipping-agent-label]
+        #region [shipping-agent-label]    
         field(5079207; "BET FN Interface Type"; Enum "BET FN Shipping Agent")
         {
             DataClassification = CustomerContent;
             Caption = 'Interface Type';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal';
+            ObsoleteTag = '20.2';
         }
         #endregion [shipping-agent-label]
     }

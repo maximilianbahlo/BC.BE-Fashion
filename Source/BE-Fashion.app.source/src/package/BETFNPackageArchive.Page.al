@@ -294,9 +294,12 @@ page 5232567 "BET FN Package Archive"
 
                     trigger OnAction()
                     var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+                        BETSALShipLabelPrintMgt: Codeunit "BET SAL Ship. Label Print Mgt.";
+                        RecordVariant: Variant;
                     begin
-                        SalMgt_LC.GetLabel_PackageArchive(Rec, true);
+                        RecordVariant := Rec;
+                        BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
+                        Rec := RecordVariant;
                     end;
                 }
             }

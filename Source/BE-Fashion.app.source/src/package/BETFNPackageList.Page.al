@@ -248,6 +248,9 @@ page 5232552 "BET FN Package List"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -265,6 +268,9 @@ page 5232552 "BET FN Package List"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -283,6 +289,9 @@ page 5232552 "BET FN Package List"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -297,6 +306,9 @@ page 5232552 "BET FN Package List"
                     Caption = 'Update Tracking Status';
                     Tooltip = 'Update Tracking Status';
                     Image = ItemTracking;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -316,6 +328,9 @@ page 5232552 "BET FN Package List"
                                   "Source Document" = CONST(Package),
                                   "Source No." = FIELD("No.");
                     RunPageView = SORTING("Tracking-ID", "Source No.", "Shipping Agent Code", "Source Document");
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
                 }
             }
         }

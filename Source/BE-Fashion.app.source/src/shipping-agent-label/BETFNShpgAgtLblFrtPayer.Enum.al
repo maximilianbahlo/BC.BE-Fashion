@@ -6,6 +6,9 @@
 enum 5079210 "BET FN Shpg Agt Lbl Frt Payer"
 {
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     /// <summary>
     /// Bill-to shipper.

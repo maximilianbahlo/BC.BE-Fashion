@@ -557,6 +557,9 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '20.2';
 
                 trigger OnAction()
                 var

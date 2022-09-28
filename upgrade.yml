@@ -172,6 +172,15 @@ steps:
     vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
     vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
     vstsPackageVersion: '$(BCControladdinsVersion)'
+  - task: UniversalPackages@0
+    displayName: 'Get Shipping-Labels'
+    inputs:
+      command: 'download'
+      downloadDirectory: '$(BaseFolder)\$(ProjectName)\data\dynamics\Source\'
+      feedsToUse: 'internal'
+      vstsFeed: '321ee7f4-bfd4-4670-85e8-f67d0be3b91e/d92c7235-6151-47a6-a2ad-a029b856340c'
+      vstsFeedPackage: '936badef-36d5-4243-996a-b68351d1e143'
+      vstsPackageVersion: '$(ShippingLabelsVersion)'
 - task: PowerShell@2
   displayName: 'Restore source database as Dynamics2'
   inputs:

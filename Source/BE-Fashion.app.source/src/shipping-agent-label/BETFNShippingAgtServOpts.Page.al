@@ -11,6 +11,9 @@ page 5232696 "BET FN Shipping Agt Serv Opts"
     Caption = 'Shipping Agent Service Options';
     PageType = List;
     SourceTable = "BET FN Shipping Agent Serv Opt";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

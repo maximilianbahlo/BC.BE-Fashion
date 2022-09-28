@@ -7,6 +7,9 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
     Caption = 'Shipping Agent Label Buffer Line';
     TableType = Temporary;
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     fields
     {

@@ -82,6 +82,9 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Tracking ID.';
                 Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending Removal';
+                ObsoleteTag = '20.2';
             }
         }
 
@@ -112,6 +115,9 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -127,7 +133,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
 
         addlast("&Return Order")
         {
-            action(BETFNExtDocsNew)
+            action(BETFNBETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -146,7 +152,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(BETFNExtDocs)
+            action(BETFNBETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';

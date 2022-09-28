@@ -9,6 +9,9 @@ page 5232726 "BET FN Shpg Agt Own Authn"
     Caption = 'Shipping Agent Label Own Authentication';
     PageType = List;
     SourceTable = "BET FN Shipping Agt Own Authn";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

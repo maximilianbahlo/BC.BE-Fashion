@@ -5,6 +5,9 @@
 codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 {
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     trigger OnRun()
     var

@@ -5,6 +5,9 @@
 codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 {
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     // Die Adresse des Versender ist in den Stammdaten eines DPD Core Accounts (Cloud User ID) hinterlegt und kann nicht
     // aktiv beim Aufruf von setOrder() übermittelt werden. Es wird lediglich die Adresse des Empfängers übermittelt.

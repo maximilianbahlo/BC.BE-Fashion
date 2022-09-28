@@ -355,6 +355,9 @@ page 5232550 "BET FN Package"
                     PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var
@@ -372,6 +375,9 @@ page 5232550 "BET FN Package"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
 
                     trigger OnAction()
                     var

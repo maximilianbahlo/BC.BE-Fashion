@@ -9,6 +9,9 @@ page 5232695 "BET FN Assigned Incoterms"
     Caption = 'Assigned Incoterms';
     PageType = List;
     SourceTable = "BET FN Assigned Incoterm";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '20.2';
 
     layout
     {

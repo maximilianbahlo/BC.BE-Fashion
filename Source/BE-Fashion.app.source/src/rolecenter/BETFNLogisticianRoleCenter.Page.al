@@ -314,7 +314,7 @@ page 5232603 "BET FN Logistician Role Center"
                 RunObject = Page "BET FN Freight Documents";
                 ToolTip = 'Freight Documents';
             }
-            action("Models2")
+            action(Models2)
             {
                 ApplicationArea = All;
                 Caption = 'Models';
@@ -578,6 +578,9 @@ page 5232603 "BET FN Logistician Role Center"
                     Image = Setup;
                     RunObject = Page "BET FN Shipping Agt Serv Opts";
                     ToolTip = 'Shipping Agent Service Options';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
                 }
                 action("Picking Proposal Batch Setups")
                 {
