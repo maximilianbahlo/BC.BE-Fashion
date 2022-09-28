@@ -1,4 +1,4 @@
-pageextension 5079270 "BET FN Ship. Label Setup Ext." extends "BET SAL Shipping Label Setup"
+pageextension 5079270 "BET FN Ship Label Setup Ext" extends "BET SAL Shipping Label Setup"
 {
     layout
     {

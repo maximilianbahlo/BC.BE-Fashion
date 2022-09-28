@@ -1,4 +1,4 @@
-codeunit 5079308 "BET FN Pack. Hdr. Source Type" implements "BET SAL Source Type Handler"
+codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type Handler"
 {
     procedure FillLabelDataFromRecord(var RecordVariant: Variant; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var ShippingAgentServices: Record "Shipping Agent Services"; var ShipmentDate: Date): Boolean
     var

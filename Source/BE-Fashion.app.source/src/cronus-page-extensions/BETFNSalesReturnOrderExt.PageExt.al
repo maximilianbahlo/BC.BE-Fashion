@@ -351,7 +351,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addlast("&Return Order")
         {
-            action(BETFNBETFNExtDocsNew)
+            action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
@@ -373,7 +373,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
-            action(BETFNBETFNExtDocs)
+            action(BETFNExtDocs)
             {
                 ApplicationArea = All;
                 Caption = '&External Documents';
