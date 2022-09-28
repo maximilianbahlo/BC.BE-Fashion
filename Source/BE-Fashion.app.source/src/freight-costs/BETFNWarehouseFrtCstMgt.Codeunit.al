@@ -389,7 +389,14 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         ShipmentMethod_LT: Record "Shipment Method";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        IsHandled: Boolean;
+        CalculateFreightCosts: Boolean;
     begin
+        OnBeforeToCalculateFreightCosts(Type_P, WhseDocument_P, CalculateFreightCosts, IsHandled);
+        if IsHandled then
+            exit(CalculateFreightCosts);
+
+
         case Type_P of
             Database::"Posted Whse. Shipment Header":
                 begin
@@ -770,5 +777,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     local procedure OnBeforeGetDescriptions(Type_P: Integer; WhseDocument_P: Code[20]; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeToCalculateFreightCosts(Type_P: Integer; WhseDocument_P: Code[20]; var CalculateFreightCosts: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
