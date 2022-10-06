@@ -5,6 +5,10 @@
 /// </summary>
 codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc Storage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Unknown Stor. Ex"';
+    ObsoleteTag = '20.4';
+
     var
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
 

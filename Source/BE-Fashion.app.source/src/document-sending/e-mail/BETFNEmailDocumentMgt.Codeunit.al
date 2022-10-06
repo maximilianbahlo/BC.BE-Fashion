@@ -57,11 +57,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     SourceNo := SalesCrMemoHeader."No.";
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseGetSourceRecord(SourceType, SourceSystemId, TableCaption, SourceNo);
-                    if not IsHandled then
-                        Error(TypeIsNotDefinedErr, SourceType);
-                end;
+                IsHandled := false;
+                OnElseGetSourceRecord(SourceType, SourceSystemId, TableCaption, SourceNo);
+                if not IsHandled then
+                    Error(TypeIsNotDefinedErr, SourceType);
+            end;
         end;
 
         if not Confirm(SendEmailQst, true, TableCaption, SourceNo) then
@@ -239,13 +239,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     exit(true);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseCheckSendEmailNecessary(SourceType, SourceSystemId, Result, IsHandled);
-                    if IsHandled then
-                        exit(Result)
-                    else
-                        exit(false);
-                end;
+                IsHandled := false;
+                OnElseCheckSendEmailNecessary(SourceType, SourceSystemId, Result, IsHandled);
+                if IsHandled then
+                    exit(Result)
+                else
+                    exit(false);
+            end;
         end;
 
         exit(false);
@@ -503,18 +503,16 @@ codeunit 5079207 "BET FN Email Document Mgt"
     var
         ReportSelection: Record "Report Selections";
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        Base64Convert: Codeunit "Base64 Convert";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         InStream: InStream;
-        OutStream: OutStream;
     begin
         TempReportSelections.TestField("BET FN Email Attachment Type");
         // Upload report to FNDoc interface
         TempBlob.CreateInStream(InStream);
         BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(Database::"BET FN Email Document Entry", BETFNEmailDocumentEntry.SystemId);
         BETFNFashionDocument.Validate("Attachment Type", TempReportSelections."BET FN Email Attachment Type");
-        BETFNFashionDocument.Modify();
-        BETFNFashionDocumentMgt.UploadBase64(BETFNFashionDocument, Base64Convert.ToBase64(InStream), FileName);
+
+        BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, FileName);
     end;
 
     [IntegrationEvent(false, false)]

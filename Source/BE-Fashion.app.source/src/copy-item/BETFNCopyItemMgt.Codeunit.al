@@ -42,7 +42,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
-            BETFNFashionDocumentMgt.CopyDocuments(
+            BETFNFashionDocumentMgt.CopyDocumentsEx(
                 Database::Item, SourceItem.SystemId,
                 Database::Item, TargetItem.SystemId,
                 false
@@ -209,7 +209,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
-            BETFNFashionDocumentMgt.CopyDocuments(
+            BETFNFashionDocumentMgt.CopyDocumentsEx(
                 Database::"BET FN Colours Assigned", BETFNColoursAssigned.SystemId,
                 Database::"BET FN Colours Assigned", BETFNColoursAssigned2.SystemId,
                 false

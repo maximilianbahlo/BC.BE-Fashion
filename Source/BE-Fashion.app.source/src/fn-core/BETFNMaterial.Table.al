@@ -30,7 +30,7 @@ table 5138681 "BET FN Material"
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
-        field(3; "Function"; Text[80])
+        field(3; Function; Text[80])
         {
             DataClassification = CustomerContent;
             Caption = 'Function';
@@ -93,7 +93,7 @@ table 5138681 "BET FN Material"
         // PDM
         // [fashion-documents] ...
         RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocuments(RecRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
         // ...[fashion-documents]
 
         //BEDAV FD 01.02.17...

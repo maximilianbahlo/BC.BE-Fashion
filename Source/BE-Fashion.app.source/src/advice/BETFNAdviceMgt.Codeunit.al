@@ -148,7 +148,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
             //Ext.Dokumente kopieren
             Clear(BETFNFashionDocumentMgt);
-            BETFNFashionDocumentMgt.CopyDocuments(Database::"Posted Whse. Receipt Header",
+            BETFNFashionDocumentMgt.CopyDocumentsEx(Database::"Posted Whse. Receipt Header",
                 PostedWhseReceiptHeader.SystemId,
                 Database::"BET FN Advice Header",
                 BETFNAdviceHeader.SystemId,
@@ -980,7 +980,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         //Ext.Dokumente kopieren
         Clear(BETFNFashionDocumentMgt);
-        BETFNFashionDocumentMgt.CopyDocuments(Database::"BET FN Advice Header",
+        BETFNFashionDocumentMgt.CopyDocumentsEx(Database::"BET FN Advice Header",
             AdviceHeader.SystemId,
             Database::"BET FN Posted Advice Header",
             BETFNPostedAdviceHeader.SystemId,

@@ -52,6 +52,16 @@ page 5079201 "BET FN Fashion Documents Pics"
                     Tooltip = 'Specifies the Storage Type.';
                     Editable = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by field Storage Type Ex';
+                    ObsoleteTag = '20.4';
+                }
+                field("Storage Type Ex"; Rec."Storage Type Ex")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Storage Type field.';
+                    Editable = false;
+                    Visible = false;
                 }
                 field("Storage Pointer"; Rec."Storage Pointer")
                 {
@@ -152,7 +162,30 @@ page 5079201 "BET FN Fashion Documents Pics"
                     BETFNFashionDocumentMgt.EditDocuments(RecRef);
                 end;
             }
-            action("Open")
+            action(Open)
+            {
+                ApplicationArea = All;
+                Caption = 'Open';
+                Ellipsis = true;
+                Image = Export;
+                ShortCutKey = 'Shift+Ctrl+L';
+                ToolTip = 'Open file.';
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by action Open Ex';
+                ObsoleteTag = '20.4';
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.OpenFile(Rec);
+                end;
+            }
+            action("Open Ex")
             {
                 ApplicationArea = All;
                 Caption = 'Open';
@@ -168,17 +201,12 @@ page 5079201 "BET FN Fashion Documents Pics"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.OpenFile(Rec);
+                    BETFNFashionDocumentMgt.OpenFileEx(Rec);
                 end;
             }
+
         }
     }
-
-
-    trigger OnAfterGetCurrRecord()
-    begin
-        StoragePointerVisible := (Rec."Storage Type" = Rec."Storage Type"::URL);
-    end;
 
     trigger OnInit()
     begin
@@ -197,7 +225,6 @@ page 5079201 "BET FN Fashion Documents Pics"
     var
         SourceRef: RecordRef;
         SourceRefInitialized: Boolean;
-        StoragePointerVisible: Boolean;
         ColourVisible: Boolean;
 
     procedure SetShowColour(ShowColour: Boolean)

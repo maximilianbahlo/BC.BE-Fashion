@@ -43,6 +43,15 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the storage type of the file.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Storage Type Ex';
+                    ObsoleteTag = '20.4';
+                }
+                field("Storage Type Ex"; Rec."Storage Type Ex")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Storage Type field.';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {
@@ -108,12 +117,30 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 Caption = 'Check Connection';
                 ToolTip = 'Check Connection';
                 Image = AboutNav;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by action CheckConnectionEx';
+                ObsoleteTag = '20.4';
 
                 trigger OnAction()
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
                     BETFNFashionDocumentMgt.CheckConnection(Rec);
+                end;
+            }
+            action(CheckConnectionEx)
+            {
+                ApplicationArea = All;
+                Caption = 'Check Connection';
+                ToolTip = 'Check Connection';
+                Image = AboutNav;
+
+                trigger OnAction()
+                var
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    BETFNFashionDocumentMgt.CheckConnectionEx(Rec);
                 end;
             }
         }

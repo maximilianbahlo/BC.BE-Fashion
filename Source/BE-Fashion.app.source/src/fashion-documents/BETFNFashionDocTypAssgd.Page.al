@@ -43,6 +43,14 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the storage type of the file.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'replaced by field "Storage Type Ex"';
+                    ObsoleteTag = '20.4';
+                }
+                field("Storage Type Ex"; Rec."Storage Type Ex")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Storage Type field.';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {

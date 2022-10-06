@@ -64,7 +64,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             BETFNFashionDocument."File Name" := PictureName;
             BETFNFashionDocument."Original File Name" := PictureName;
             // TODO: Storage type by assigned type
-            BETFNFashionDocument."Storage Type" := BETFNFashionDocument."Storage Type"::Database;
+            BETFNFashionDocument."Storage Type Ex" := BETFNFashionDocument."Storage Type Ex"::Database;
             BETFNFashionDocument.Modify(true);
         end;
     end;
@@ -77,6 +77,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="DestinationTableNo">The Target table id.</param>
     /// <param name="DestinationSystemId">The SystemId of the target table.</param>
     /// <param name="DeleteSourceDocuments">Delete fashion documents of source table (cut and paste).</param>
+    [Obsolete('replace by procedure CopyDocumentsEx', '20.4')]
     procedure CopyDocuments(SourceTableNo: Integer; SourceSystemId: Guid; DestinationTableNo: Integer; DestinationSystemId: Guid; DeleteSourceDocuments: Boolean)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
@@ -104,6 +105,37 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
                     if DeleteSourceDocuments then
                         RemoveDocument(BETFNFashionDocument, false);
+                end;
+            until BETFNFashionDocument.Next() = 0;
+    end;
+
+    procedure CopyDocumentsEx(SourceTableNo: Integer; SourceSystemId: Guid; DestinationTableNo: Integer; DestinationSystemId: Guid; DeleteSourceDocuments: Boolean)
+    var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        BETFNFashionDocumentInsert: Record "BET FN Fashion Document";
+    begin
+        BETFNFashionDocument.Reset();
+        BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
+        BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
+        BETFNFashionDocument.SetRange("Source SystemId", SourceSystemId);
+        if BETFNFashionDocument.FindSet(true, false) then
+            repeat
+                // Check if destination record already exists
+                BETFNFashionDocumentInsert.Reset();
+                BETFNFashionDocumentInsert.SetCurrentKey("Source Table", "Source SystemId");
+                BETFNFashionDocumentInsert.SetRange("Source Table", DestinationTableNo);
+                BETFNFashionDocumentInsert.SetRange("Source SystemId", DestinationSystemId);
+                BETFNFashionDocumentInsert.SetRange("File Name", BETFNFashionDocument."File Name");
+                if BETFNFashionDocumentInsert.IsEmpty() then begin
+
+                    BETFNFashionDocumentInsert.Init();
+                    BETFNFashionDocumentInsert.TransferFields(BETFNFashionDocument);
+                    BETFNFashionDocumentInsert."Source Table" := DestinationTableNo;
+                    BETFNFashionDocumentInsert."Source SystemId" := DestinationSystemId;
+                    BETFNFashionDocumentInsert.Insert();
+
+                    if DeleteSourceDocuments then
+                        RemoveDocumentEx(BETFNFashionDocument, false);
                 end;
             until BETFNFashionDocument.Next() = 0;
     end;
@@ -158,6 +190,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="BETFNFashionDocument">The fashion document that will be deleted.</param>
     /// <param name="Prompt">True will ask for confirmation. false otherwise.</param>
     /// <returns>True if deletion was successful. false otherwise.</returns>
+    [Obsolete('replaced by procedure RemoveDocumentEx', '20.4')]
     procedure RemoveDocument(var BETFNFashionDocument: Record "BET FN Fashion Document"; Prompt: Boolean): Boolean
     var
         RemoveQst: Label 'Do you want to remove %1?', Comment = '%1';
@@ -182,11 +215,36 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         end
     end;
 
+    procedure RemoveDocumentEx(var BETFNFashionDocument: Record "BET FN Fashion Document"; Prompt: Boolean): Boolean
+    var
+        RemoveQst: Label 'Do you want to remove %1?', Comment = '%1';
+        Remove: Boolean;
+    begin
+        BETFNFashionDocument.TestField("Delete Not Allowed", false);
+        Remove := true;
+
+        if Prompt then
+            if not Confirm(RemoveQst, false, BETFNFashionDocument.TableCaption()) then
+                Remove := false;
+
+        if Remove then begin
+            if BETFNFashionDocument."Default Picture" and not CalledFromItemDelete_G then
+                DeleteMediaOnSourceTable(BETFNFashionDocument);
+
+            // delete remotefile
+            DeleteFileEx(BETFNFashionDocument, true);
+
+            BETFNFashionDocument.Delete(true);
+            exit(true);
+        end
+    end;
+
     /// <summary>
     /// Delete all fashion documents for a RecRef.
     /// </summary>
     /// <param name="RecRef">The RecRef of the source table.</param>
     /// <param name="ShowWarning">True will ask for confirmation.</param>
+    [Obsolete('replaced by procedure RemoveDocumentsEx', '20.4')]
     procedure RemoveDocuments(RecRef: RecordRef; ShowWarning: Boolean)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
@@ -205,6 +263,34 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             BETFNFashionDocument.FindSet(true, false);
             repeat
                 if not RemoveDocument(BETFNFashionDocument, false) then
+                    Error(DocumentDeletionErr);
+            until BETFNFashionDocument.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Delete all fashion documents for a RecRef.
+    /// </summary>
+    /// <param name="RecRef">The RecRef of the source table.</param>
+    /// <param name="ShowWarning">True will ask for confirmation.</param>    
+    procedure RemoveDocumentsEx(RecRef: RecordRef; ShowWarning: Boolean)
+    var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
+        DeleteRecordAndAttachmentsQst: Label 'External Document found. Delete Record and Attachments?';
+        ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
+        DocumentDeletionErr: Label 'Error while deleting the external document.';
+    begin
+        BETFNFashionDocument.SetRange("Source Table", RecRef.Number());
+        BETFNFashionDocument.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+
+        if not BETFNFashionDocument.IsEmpty() then begin
+            if ShowWarning then
+                if not Confirm(DeleteRecordAndAttachmentsQst, false) then
+                    Error(ExistingDocumentsErr);
+
+            BETFNFashionDocument.FindSet(true, false);
+            repeat
+                if not RemoveDocumentEx(BETFNFashionDocument, false) then
                     Error(DocumentDeletionErr);
             until BETFNFashionDocument.Next() = 0;
         end;
@@ -359,6 +445,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         end;
     end;
 
+    [Obsolete('Replaced by procedure CreateThumbnailEx', '20.4')]
     procedure CreateThumbnail(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -380,6 +467,33 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             Clear(BETFNFashionDocument.Media);
     end;
 
+    procedure CreateThumbnailEx(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
+        TempBlob: Codeunit "Temp Blob";
+        ResponseInStream: InStream;
+    begin
+        BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
+        if not BETFNFashionDocTypAssgd."Create thumbnail" then
+            exit;
+
+        if BETFNFashionDocTypAssgd."Storage Type Ex" = BETFNFashionDocTypAssgd."Storage Type Ex"::Database then
+            exit;
+
+        FetchFileFromRemoteEx(BETFNFashionDocument, TempBlob);
+
+        TempBlob.CreateInStream(ResponseInStream);
+        BETFNFashionDocument.Media.ImportStream(ResponseInStream, BETFNFashionDocument.Description);
+        if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) then
+            BETFNTenantMediaMgt.ShrinkTenantMediaSet(BETFNFashionDocument.Media.MediaId())
+        else
+            Clear(BETFNFashionDocument.Media);
+
+        BETFNFashionDocument.Modify();
+    end;
+
+    [Obsolete('Replaced by procedure OpenFileEx', '20.4')]
     procedure OpenFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
@@ -388,6 +502,15 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.OpenFile(BETFNFashionDocument);
     end;
 
+    procedure OpenFileEx(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.OpenFile(BETFNFashionDocument);
+    end;
+
+    [Obsolete('Replaced by procedure UploadFileEx', '20.4')]
     procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
@@ -396,6 +519,15 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.UploadFile(BETFNFashionDocument);
     end;
 
+    procedure UploadFileEx(var BETFNFashionDocument: Record "BET FN Fashion Document")
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.UploadFile(BETFNFashionDocument);
+    end;
+
+    [Obsolete('Replaced by procedure UploadBase64Ex', '20.4')]
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
@@ -404,6 +536,23 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.UploadBase64(BETFNFashionDocument, Data, FileName);
     end;
 
+    procedure UploadBase64Ex(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.UploadBase64(BETFNFashionDocument, Data, FileName);
+    end;
+
+    procedure UploadFromStream(var BETFNFashionDocument: Record "BET FN Fashion Document"; DataInStream: InStream; FileName: Text)
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.UploadFromStream(BETFNFashionDocument, DataInStream, FileName);
+    end;
+
+    [Obsolete('Replaced by procedure FetchFileFromRemoteEx', '20.4')]
     procedure FetchFileFromRemote(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
@@ -412,6 +561,15 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.FetchFileFromRemote(BETFNFashionDocument, TempBlob);
     end;
 
+    procedure FetchFileFromRemoteEx(var BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.FetchFileFromRemote(BETFNFashionDocument, TempBlob);
+    end;
+
+    [Obsolete('Replaced by procedure DeleteFileEx', '20.4')]
     procedure DeleteFile(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
     var
         BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage";
@@ -420,6 +578,15 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.DeleteFile(BETFNFashionDocument, ThrowError);
     end;
 
+    procedure DeleteFileEx(BETFNFashionDocument: Record "BET FN Fashion Document"; ThrowError: Boolean)
+    var
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        GetHandlerEx(BETFNFashionDocStorage, BETFNFashionDocument);
+        BETFNFashionDocStorage.DeleteFile(BETFNFashionDocument, ThrowError);
+    end;
+
+    [Obsolete('Replaced by procedure CheckConnectionEx', '20.4')]
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
     var
         TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary;
@@ -430,9 +597,25 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocStorage.CheckConnection(BETFNFashionDocTypAssgd);
     end;
 
+    procedure CheckConnectionEx(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
+    var
+        TempBETFNFashionDocument: Record "BET FN Fashion Document" temporary;
+        BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex";
+    begin
+        TempBETFNFashionDocument."Storage Type Ex" := BETFNFashionDocTypAssgd."Storage Type Ex";
+        GetHandlerEx(BETFNFashionDocStorage, TempBETFNFashionDocument);
+        BETFNFashionDocStorage.CheckConnection(BETFNFashionDocTypAssgd);
+    end;
+
+    [Obsolete('replaced by procedure GetHandlerEx', '20.4')]
     local procedure GetHandler(var BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage"; BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocStorage := BETFNFashionDocument."Storage Type";
+    end;
+
+    local procedure GetHandlerEx(var BETFNFashionDocStorage: Interface "BET FN Fashion Doc Storage Ex"; BETFNFashionDocument: Record "BET FN Fashion Document")
+    begin
+        BETFNFashionDocStorage := BETFNFashionDocument."Storage Type Ex";
     end;
 
     #endregion

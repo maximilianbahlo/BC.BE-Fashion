@@ -5,6 +5,10 @@
 /// </summary>
 codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Storage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc URL Storage Ex"';
+    ObsoleteTag = '20.4';
+
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin
         BETFNFashionDocument.TestField("Storage Pointer");

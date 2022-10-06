@@ -43,6 +43,9 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'replaced by field "Storage Type Ex"';
+            ObsoleteTag = '20.4';
 
             trigger OnValidate()
             var
@@ -85,7 +88,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             Caption = 'Delete Storage File';
             InitValue = true;
         }
-        field(13; "Timeout"; Integer)
+        field(13; Timeout; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Timeout';
@@ -130,6 +133,24 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
                     Rec."Az Shared Key" := '';
             end;
         }
+        field(19; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Type';
+
+            trigger OnValidate()
+            var
+                BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+                RecRef: RecordRef;
+            begin
+                if Rec."Storage Type Ex" = Rec."Storage Type Ex"::"Azure Blob Storage" then
+                    if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
+                        RecRef.Open(Rec."Source Table");
+                        Rec."Az Storage Directory" := LowerCase(RecRef.Caption());
+                    end;
+            end;
+        }
+
     }
 
     keys

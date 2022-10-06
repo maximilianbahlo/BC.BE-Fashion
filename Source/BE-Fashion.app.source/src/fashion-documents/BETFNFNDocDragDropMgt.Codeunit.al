@@ -14,12 +14,8 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        Base64Convert: Codeunit "Base64 Convert";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        TempBlob: Codeunit "Temp Blob";
         BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
-        InStream: InStream;
-        OutStream: OutStream;
         ChooseAttachmentCnfrm: Label 'Please choose an attachment type in the next window.';
     begin
         if RecRef.Number = 0 then
@@ -29,7 +25,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
             exit;
 
         BETFNFashionDocTypAssgd.FilterGroup(2);
-        BETFNFashionDocTypAssgd.SetRange("Source Table", BETFNFashionDocument."Source Table");
+        BETFNFashionDocTypAssgd.SetRange("Source Table", RecRef.Number());
         BETFNFashionDocTypAssgd.FilterGroup(0);
         BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrm;
         BETFNFashionDocTypAssgdPage.Editable := false;
@@ -43,10 +39,7 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocument := BETFNFashionDocumentMgt.CreateDocument(RecRef);
         BETFNFashionDocument.Validate("Attachment Type", BETFNFashionDocTypAssgd."Attachment Type");
 
-        TempBlob.CreateOutStream(OutStream);
-        Base64Convert.FromBase64(Data, OutStream);
-        BETFNFashionDocumentMgt.UploadBase64(BETFNFashionDocument, Data, FileName);
-        BETFNFashionDocumentMgt.CreateThumbnail(BETFNFashionDocument);
+        BETFNFashionDocumentMgt.UploadBase64Ex(BETFNFashionDocument, Data, FileName);
+        BETFNFashionDocumentMgt.CreateThumbnailEx(BETFNFashionDocument);
     end;
-
 }

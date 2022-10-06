@@ -5,6 +5,10 @@
 /// </summary>
 codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc Storage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Az Blob Stor. Ex"';
+    ObsoleteTag = '20.4';
+
     var
         BlobStorageBaseUrlLbl: Label 'https://%1.blob.core.windows.net', Comment = '%1 = Storage Account Name', Locked = true;
 

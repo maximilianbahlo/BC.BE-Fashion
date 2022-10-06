@@ -9,6 +9,10 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
     DefaultImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
     UnknownValueImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Unknown Storage";
 
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by enum "BET FN FN Doc Stg Provider Ex"';
+    ObsoleteTag = '20.4';
+
     /// <summary>
     /// The default fashion document storage provider (store files in database).
     /// </summary>

@@ -77,7 +77,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         BETFNWhsePostShptFuncs.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
 
         // [fashion-documents] Externe Dokumente kopieren.
-        BETFNFashionDocumentMgt.CopyDocuments(Database::"Warehouse Shipment Header",
+        BETFNFashionDocumentMgt.CopyDocumentsEx(Database::"Warehouse Shipment Header",
             WarehouseShipmentHeader.SystemId,
             Database::"Posted Whse. Shipment Header",
             PostedWhseShipmentHeader.SystemId,

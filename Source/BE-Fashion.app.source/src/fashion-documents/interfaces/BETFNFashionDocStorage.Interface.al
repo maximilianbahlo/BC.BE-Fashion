@@ -5,6 +5,9 @@
 /// </summary>
 interface "BET FN Fashion Doc Storage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by interface "BET FN Fashion Doc Storage Ex"';
+    ObsoleteTag = '20.4';
 
     /// <summary>
     /// Fetches a media file from a remote destination.

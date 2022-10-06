@@ -5,6 +5,10 @@
 /// </summary>
 codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc Storage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc DB Storage Ex"';
+    ObsoleteTag = '20.4';
+
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
         FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';

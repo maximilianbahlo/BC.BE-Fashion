@@ -25,7 +25,16 @@ table 5232722 "BET FN Fashion Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'replaced by field "Storage Type Ex"';
+            ObsoleteTag = '20.4';
         }
+        field(29; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Type';
+        }
+
         field(5; "Storage Pointer"; Text[2048])
         {
             DataClassification = CustomerContent;
@@ -41,7 +50,7 @@ table 5232722 "BET FN Fashion Document"
             begin
                 if Rec."Attachment Type" = '' then
                     Error(StorageTypeEmptyErr);
-                if Rec."Storage Type" = Rec."Storage Type"::"Database" then
+                if Rec."Storage Type Ex" = Rec."Storage Type Ex"::"Database" then
                     Error(StorageTypeErr);
             end;
         }
@@ -148,7 +157,7 @@ table 5232722 "BET FN Fashion Document"
                         Rec.TestField("Attachment Type");
                         BETFNFashionDocTypAssgd.Get(Rec."Source Table", Rec."Attachment Type");
                         if BETFNFashionDocTypAssgd."Create thumbnail" then
-                            BETFNFashionDocumentMgt.CreateThumbnail(Rec)
+                            BETFNFashionDocumentMgt.CreateThumbnailEx(Rec)
                         else
                             Error(MissingThumbnailErr);
                     end;
@@ -195,14 +204,14 @@ table 5232722 "BET FN Fashion Document"
                     BETFNFashionDocTypAssgd2.Get(Rec."Source Table", Rec."Attachment Type");
 
                     // embedded cannot be used with a storage pointer
-                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type" = BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
+                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd2."Storage Type Ex" = BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                         Error(FileuploadSupportBlobOnlyErr);
 
                     // external cannot be used with a mediaset
-                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type" <> BETFNFashionDocTypAssgd2."Storage Type"::"Database") then
+                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd2."Storage Type Ex" <> BETFNFashionDocTypAssgd2."Storage Type Ex"::"Database") then
                         Error(EmbeddedFileExistsErr);
 
-                    Rec."Storage Type" := BETFNFashionDocTypAssgd2."Storage Type";
+                    Rec."Storage Type Ex" := BETFNFashionDocTypAssgd2."Storage Type Ex";
                 end;
 
                 "Use for Factbox Scrolling" := false;
@@ -327,9 +336,9 @@ table 5232722 "BET FN Fashion Document"
     var
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        if (Rec."Storage Type" in [Rec."Storage Type"::URL, Rec."Storage Type"::"Azure Blob Storage"]) and
+        if (Rec."Storage Type Ex" in [Rec."Storage Type Ex"::URL, Rec."Storage Type Ex"::"Azure Blob Storage"]) and
             (xRec."Storage Pointer" <> Rec."Storage Pointer") and (Rec."Storage Pointer" <> '') then
-            BETFNFashionDocumentMgt.CreateThumbnail(Rec);
+            BETFNFashionDocumentMgt.CreateThumbnailEx(Rec);
     end;
 
     trigger OnInsert()
