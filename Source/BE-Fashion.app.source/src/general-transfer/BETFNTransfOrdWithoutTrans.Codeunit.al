@@ -416,6 +416,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         ItemJnlLine_GT."BET FN VAT Bus Posting Gr Pr" := TransferLine_PT."BET FN VAT Bus Posting Gr Pr";
         ItemJnlLine_GT."BET FN VAT Prod Posting Group" := TransferLine_PT."BET FN VAT Prod Posting Group";
         ItemJnlLine_GT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";
+
+        OnAfterCreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT, ItemJnlLine_GT);
     end;
 
     local procedure PostItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
@@ -1044,6 +1046,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             CreateItemJnlLine(TransferLine_PT, TransShptHeader_GT, TransShptLine_LT); // create dummy journal line
             PostWhseJnlLineForReceipt(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G, TempWhseSplitSpecification_GT);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line"; var ItemJournalLine: Record "Item Journal Line")
+    begin
     end;
 
 }
