@@ -91529,7 +91529,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3571816070 - Method 568954888 - NamedType 442673395" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to az container %1 successfull.</source>
-          <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
+          <target state="translated">Verbindung zu az container %1 erfolgreich. %2</target>
           <note from="Developer" annotates="general" priority="2">%1: name of container</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Az Blob Storage - Method CreateConnectionSuccesfullNotification - NamedType ContainerFound</note>
         </trans-unit>
@@ -92231,7 +92231,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 592841862 - Method 568954888 - NamedType 442673395" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to az container %1 successfull.</source>
-          <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
+          <target state="translated">Verbindung zu az container %1 erfolgreich.</target>
           <note from="Developer" annotates="general" priority="2">%1: name of container</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Storage - Method CreateConnectionSuccesfullNotification - NamedType ContainerFound</note>
         </trans-unit>

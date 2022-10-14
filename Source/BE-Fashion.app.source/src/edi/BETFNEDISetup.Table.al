@@ -112,7 +112,7 @@ table 5079440 "BET FN EDI Setup"
         field(52; "ABS Shared Access Signature"; Text[1024])
         {
             DataClassification = CustomerContent;
-            Caption = 'ABS Shared Access Signature Import';
+            Caption = 'ABS SAS-token';
             ExtendedDatatype = Masked;
 
             trigger OnValidate()
@@ -178,6 +178,18 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'ABS Storage Container Export Archive Test';
+        }
+        field(53; "ABS Shared Access Sign. Test"; Text[1024])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'ABS SAS-token test';
+            ExtendedDatatype = Masked;
+
+            trigger OnValidate()
+            begin
+                if (Rec."ABS Shared Key Test" <> '') and (xRec."ABS Shared Access Sign. Test" <> Rec."ABS Shared Access Sign. Test") and (Rec."ABS Shared Access Sign. Test" <> '') then
+                    Rec."ABS Shared Key Test" := '';
+            end;
         }
         #endregion
         field(74; "Days Tolerance Delivery"; Integer)

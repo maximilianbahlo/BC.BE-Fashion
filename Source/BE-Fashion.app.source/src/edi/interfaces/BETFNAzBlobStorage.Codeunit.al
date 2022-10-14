@@ -481,9 +481,17 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         GetEDISetup();
         GetFashionSetup();
         if BETFNFashionSetup."Test Database" then begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
+            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
+            if BETFNEDISetup."ABS Shared Access Sign. Test" = '' then begin
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
+            end else
+                Authorization := CreateAccountSAS(BETFNEDISetup."ABS Shared Access Sign. Test");
         end else begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
+            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
+            if BETFNEDISetup."ABS Shared Access Signature" = '' then begin
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
+            end else
+                Authorization := CreateAccountSAS(BETFNEDISetup."ABS Shared Access Signature");
         end;
         exit(Authorization);
     end;
@@ -666,6 +674,25 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
                 i := i + 1;
             until ContainerContent.Next() = 0;
         end;
+    end;
+
+    /// <summary>
+    /// Creates an account SAS (Shared Access Signature) for authorizing HTTP request to Azure Storage Services.
+    /// </summary>
+    /// <param name="URL">The URL to connect a ABS via SAS</param>
+    /// <returns>An account SAS authorization.</returns>
+    procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
+    var
+        StorageServiceAuth: codeunit "BET FN Stor Serv Auth SAS URL";
+        List: List of [Text];
+        Query: Text;
+    begin
+        // Get Query
+        List := URL.Split('?');
+        Query := List.Get(2);
+
+        StorageServiceAuth.SetQuery(Query);
+        exit(StorageServiceAuth);
     end;
 
 }
