@@ -107,7 +107,7 @@ table 5138701 "BET FN Accessory"
 
         // PDM
         RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocuments(RecRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
     end;
 
     trigger OnRename()

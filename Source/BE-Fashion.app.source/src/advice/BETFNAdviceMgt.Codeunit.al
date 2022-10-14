@@ -1041,7 +1041,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if not AdviceLine_LT.IsEmpty() then
             AdviceLine_LT.DeleteAll();
         RecordRef_LRR.GetTable(AdviceHeader_PT);
-        FashionDocumentMgt_LC.RemoveDocuments(RecordRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocumentsEx(RecordRef_LRR, false);
         AdviceHeader_PT.Delete();
 
         OnAfterFinishAdvice(AdviceHeader_PT);

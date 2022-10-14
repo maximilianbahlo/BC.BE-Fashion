@@ -494,7 +494,7 @@ codeunit 5079410 "BET FN Item Functions"
         RecRef_LRR.GetTable(Item_PT);
         FashionDocumentMgt_LC.SetCalledFromItemDelete(true);
         //BEDAV DAN 06.12.16
-        FashionDocumentMgt_LC.RemoveDocuments(RecRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
         // ...[fashion-documents]
         Calculation_LT.Reset();
         Calculation_LT.SetCurrentKey("Item No.");

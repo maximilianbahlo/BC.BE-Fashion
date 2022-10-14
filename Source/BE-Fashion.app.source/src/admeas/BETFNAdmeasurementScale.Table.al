@@ -192,7 +192,7 @@ table 5138689 "BET FN Admeasurement Scale"
             AdmScaleText_GT.DeleteAll();
 
         RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocuments(RecRef_LRR, false);
+        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
 
         // beterna FD 23.06.17...
         if "Active Version" then begin
