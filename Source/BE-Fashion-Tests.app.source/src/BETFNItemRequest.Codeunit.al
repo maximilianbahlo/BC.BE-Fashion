@@ -7,6 +7,7 @@ codeunit 92032 "BET FN Item Request"
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNLibraryItemRequest: Codeunit "BET FN Library - Item Request";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         StrMenuHandlerChoice: Integer;
         IsInitialized: Boolean;
         ItemRequestSetupRead: Boolean;
@@ -635,6 +636,10 @@ codeunit 92032 "BET FN Item Request"
     begin
         if IsInitialized then
             exit;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

@@ -18,6 +18,7 @@ codeunit 92017 "BET FN Warehouse"
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryPurchase: Codeunit "Library - Purchase";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
 
     trigger OnRun()
@@ -287,6 +288,9 @@ codeunit 92017 "BET FN Warehouse"
         // [FEATURE] [Sales]
         // [SCENARIO] Forbid cronus whse shipment posting codeunit (5673). #24
 
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
         // [GIVEN] Setup FN demonstration data.
         Initialize();
         LibrarySales.SetStockoutWarning(false);
@@ -301,6 +305,10 @@ codeunit 92017 "BET FN Warehouse"
         // [THEN] Throw error because codeunit is not allowed.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         ASSERTERROR BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+
+        // teardown
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
     [Test]
@@ -365,12 +373,17 @@ codeunit 92017 "BET FN Warehouse"
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
         IF isInitialized THEN
             EXIT;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

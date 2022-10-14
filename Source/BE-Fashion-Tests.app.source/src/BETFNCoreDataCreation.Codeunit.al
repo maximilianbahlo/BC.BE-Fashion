@@ -97,29 +97,31 @@ codeunit 92002 "BET FN Core Data Creation"
     end;
 
     [Test]
+    [HandlerFunctions('CustomerCreatedMsgHandler')]
     procedure CreateContactAndCustomer()
     var
-        BusinessRelation: Record "Business Relation";
         Contact: Record Contact;
         Customer: Record Customer;
-        MarketingSetup: Record "Marketing Setup";
+        CustomerTempl: Record "Customer Templ.";
         LibraryMarketing: Codeunit "Library - Marketing";
+        LibrarySales: Codeunit "Library - Sales";
+        LibraryTemplates: Codeunit "Library - Templates";
     begin
-        // beterna SKe 05.02.2020
+        // beterna SKe 12.10.2020
         // [FEATURE] [Contact] [Customer]
         // [SCENARIO] Create contact and customer and check FN fields
 
         // [GIVEN] Setup demonstration data.
         Initialize();
 
-        LibraryMarketing.CreateBusinessRelation(BusinessRelation);
-        MarketingSetup.Get();
-        MarketingSetup."Bus. Rel. Code for Customers" := BusinessRelation.Code;
-        MarketingSetup.Modify();
+        // [GIVEN] Create person contact
+        LibraryMarketing.CreatePersonContact(Contact);
 
-        // [GIVEN] Create new company contact
-        // [WHEN] Create new customer from contact
-        LibraryMarketing.CreateContactWithCustomer(Contact, Customer);
+        // [GIVEN] Create customer template
+        LibraryTemplates.CreateCustomerTemplate(CustomerTempl);
+
+        // [WHEN] Create new customer based on contact and customer template
+        Customer.Get(Contact.CreateCustomerFromTemplate(CustomerTempl.Code));
 
         // [THEN] Contact for Customer No. exists
         Contact.Reset();
@@ -1109,6 +1111,13 @@ codeunit 92002 "BET FN Core Data Creation"
         BETFNLibraryInventory.CreateColour(BETFNColour);
         BETFNLibraryInventory.CreateSeason(BETFNSeason);
         BETFNLibraryInventory.CreateBrand(BETFNBrand);
+    end;
+
+    [MessageHandler]
+    procedure CustomerCreatedMsgHandler(Msg: Text[1024])
+    begin
+        // The Customer record has been created
+        ;
     end;
 
     #endregion [core-data-creation]

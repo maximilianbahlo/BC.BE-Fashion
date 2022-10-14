@@ -13,6 +13,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibrarySales: Codeunit "Library - Sales";
         isInitialized: Boolean;
 
@@ -805,6 +806,10 @@ codeunit 92039 "BET FN Invoiced Quantity"
         // Lazy Setup.
         IF isInitialized THEN
             EXIT;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

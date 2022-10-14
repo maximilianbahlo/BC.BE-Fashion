@@ -14,6 +14,7 @@ codeunit 92020 "BET FN Transfer Customer"
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
 
@@ -1500,6 +1501,10 @@ codeunit 92020 "BET FN Transfer Customer"
 
         if isInitialized then
             exit;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

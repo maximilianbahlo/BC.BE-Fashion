@@ -145,6 +145,10 @@ codeunit 92018 "BET FN Package"
         IF isInitialized THEN
             EXIT;
 
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
@@ -176,6 +180,7 @@ codeunit 92018 "BET FN Package"
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryPackage: Codeunit "BET FN Library - Package";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
 
 }

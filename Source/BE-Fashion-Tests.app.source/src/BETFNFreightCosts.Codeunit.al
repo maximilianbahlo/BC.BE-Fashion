@@ -15,6 +15,7 @@ codeunit 92026 "BET FN Freight Costs"
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNLibraryFreightCosts: Codeunit "BET FN Library - Freight Costs";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         isInitialized: Boolean;
 
     [Test]
@@ -296,6 +297,10 @@ codeunit 92026 "BET FN Freight Costs"
 
         if isInitialized then
             exit;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

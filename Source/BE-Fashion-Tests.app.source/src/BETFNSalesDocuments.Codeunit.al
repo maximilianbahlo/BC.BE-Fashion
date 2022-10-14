@@ -2398,9 +2398,10 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
         // Post first warehouse shipment
-        BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
+        // BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
+        BETFNLibrarySales.ClearQtyToShipInWarehouseDocument(SalesHeader."No."); // init with zero
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 10000, false);
 
         // get first posted warehouse shipment no.
         PostedWhseShipmentLine.Reset();
@@ -2786,6 +2787,10 @@ codeunit 92003 "BET FN Sales Documents"
 
         IF isInitialized THEN
             EXIT;
+
+        // use v16 price calculation
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();

@@ -679,6 +679,25 @@ codeunit 92000 "BET FN Library - Sales"
         UNTIL WarehouseShipmentLine.Next() = 0;
     end;
 
+
+    /// <summary>
+    /// Set qty to ship to zero for all warehouse shipment lines
+    /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    procedure ClearQtyToShipInWarehouseDocument(DocumentNo: Code[20])
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        WarehouseShipmentLine.FindSet();
+        REPEAT
+            WarehouseShipmentLine.Validate("Qty. to Ship", 0);
+            WarehouseShipmentLine.Modify();
+        UNTIL WarehouseShipmentLine.Next() = 0;
+    end;
+
     /// <summary>
     /// Create Fashion Sales Credit Memo.
     /// </summary>

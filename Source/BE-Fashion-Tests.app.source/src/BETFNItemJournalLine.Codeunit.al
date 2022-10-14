@@ -19,39 +19,6 @@ codeunit 92030 "BET FN Item Journal Line"
 
 
     [Test]
-    procedure CheckDirectUnitCostInItemJnlLineV15()
-    var
-        Item: Record Item;
-        ItemJournalLine: Record "Item Journal Line";
-        ItemVariant: Record "Item Variant";
-        BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
-        UnitCost: Decimal;
-    begin
-        // beterna SKe 07.07.2021
-        // [FEATURE] [price-calculation]
-        // [SCENARIO] Check GetAverageUnitCostForItemJnlLine() --> avg unit cost is zero. 
-        // [SCENARIO] Return item with no existing avg unit cost and check that purchase price is used.
-
-        Initialize();
-
-        // [GIVEN] Create item with variant
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-
-        // [WHEN] Create item journal line
-        ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::"Positive Adjmt.";
-        ItemJournalLine."Item No." := Item."No.";
-        ItemJournalLine."Variant Code" := ItemVariant."Code";
-        ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."Location Code" := '01';
-        ItemJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        ItemJournalLine."Posting Date" := WorkDate();
-
-        // [THEN] Purchase price must be used as unit cost
-        BETFNKeyDataCalculateMgt.GetAverageUnitCostForItemJnlLine(ItemJournalLine, 0, UnitCost);
-        Assert.AreEqual(UnitCost, Item."Unit Cost", 'wrong unit cost');
-    end;
-
-    [Test]
     procedure CheckDirectUnitCostInItemJnlLineV16()
     var
         Item: Record Item;
