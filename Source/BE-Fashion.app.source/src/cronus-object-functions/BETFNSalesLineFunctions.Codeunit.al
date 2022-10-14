@@ -395,9 +395,14 @@ codeunit 5079401 "BET FN Sales Line Functions"
         OrderType_LT: Record "BET FN Order Type";
         ItemVariant_LT: Record "Item Variant";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+        IsHandled: Boolean;
         AvailQty_L: Decimal;
         AvailableQuantityErr: Label 'Die availaible quantity for item %1 variant %2 is %3.', Comment = '%1, %2, %3';
     begin
+        OnBeforeCheckAvailabilityInSalesOrderLine_FN(SalesLine_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 06.08.2019
         // Check item availability
         // Prüfung auch bei Validierung Zeilen, wenn Notwendig
@@ -963,6 +968,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         if not BETFNOrderType."Check Availability" then
             IsHandled := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckAvailabilityInSalesOrderLine_FN(SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
