@@ -526,7 +526,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             field("BET FN Sales Channel Code"; Rec."BET FN Sales Channel Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Sales Channel Code';
+                ToolTip = 'Specifies the Sales Channel Code.';
             }
         }
     }
