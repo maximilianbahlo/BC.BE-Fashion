@@ -100,47 +100,46 @@ codeunit 5079292 "BET FN Loc Category Mgt"
         LocationCategoryPrevExists: Boolean;
         LocationCategoryNextExists: Boolean;
     begin
-        with LocationCategory do begin
-            if HasChildren() then begin
-                "Presentation Order" := 0;
-                exit;
-            end;
-
-            LocationCategoryPrev.SetRange("Parent Category", "Parent Category");
-            LocationCategoryPrev.SetFilter(Code, '<%1', Code);
-            LocationCategoryPrevExists := LocationCategoryPrev.FindLast();
-            if not LocationCategoryPrevExists then
-                LocationCategoryPrevExists := LocationCategoryPrev.Get("Parent Category")
-            else
-                LocationCategoryPrev.Get(GetLastChildCode(LocationCategoryPrev.Code));
-
-            LocationCategoryNext.SetRange("Parent Category", "Parent Category");
-            LocationCategoryNext.SetFilter(Code, '>%1', Code);
-            LocationCategoryNextExists := LocationCategoryNext.FindFirst();
-            if not LocationCategoryNextExists and LocationCategoryPrevExists then begin
-                LocationCategoryNext.Reset();
-                LocationCategoryNext.SetCurrentKey("Presentation Order");
-                LocationCategoryNext.SetFilter(Code, '<>%1', Code);
-                LocationCategoryNext.SetFilter("Presentation Order", '>%1', LocationCategoryPrev."Presentation Order");
-                LocationCategoryNextExists := LocationCategoryNext.FindFirst();
-            end;
-
-            case true of
-                not LocationCategoryPrevExists and not LocationCategoryNextExists:
-                    "Presentation Order" := 10000;
-                not LocationCategoryPrevExists and LocationCategoryNextExists:
-                    "Presentation Order" := LocationCategoryNext."Presentation Order" div 2;
-                LocationCategoryPrevExists and not LocationCategoryNextExists:
-                    "Presentation Order" := LocationCategoryPrev."Presentation Order" + 10000;
-                LocationCategoryPrevExists and LocationCategoryNextExists:
-                    "Presentation Order" := (LocationCategoryPrev."Presentation Order" + LocationCategoryNext."Presentation Order") div 2;
-            end;
-
-            LocationCategorySearch.SetRange("Presentation Order", "Presentation Order");
-            LocationCategorySearch.SetFilter(Code, '<>%1', Code);
-            if not LocationCategorySearch.IsEmpty() then
-                "Presentation Order" := 0;
+        if LocationCategory.HasChildren() then begin
+            LocationCategory."Presentation Order" := 0;
+            exit;
         end;
+
+        LocationCategoryPrev.SetRange("Parent Category", LocationCategory."Parent Category");
+        LocationCategoryPrev.SetFilter(Code, '<%1', LocationCategory.Code);
+        LocationCategoryPrevExists := LocationCategoryPrev.FindLast();
+        if not LocationCategoryPrevExists then
+            LocationCategoryPrevExists := LocationCategoryPrev.Get(LocationCategory."Parent Category")
+        else
+            LocationCategoryPrev.Get(GetLastChildCode(LocationCategoryPrev.Code));
+
+        LocationCategoryNext.SetRange("Parent Category", LocationCategory."Parent Category");
+        LocationCategoryNext.SetFilter(Code, '>%1', LocationCategory.Code);
+        LocationCategoryNextExists := LocationCategoryNext.FindFirst();
+        if not LocationCategoryNextExists and LocationCategoryPrevExists then begin
+            LocationCategoryNext.Reset();
+            LocationCategoryNext.SetCurrentKey("Presentation Order");
+            LocationCategoryNext.SetFilter(Code, '<>%1', LocationCategory.Code);
+            LocationCategoryNext.SetFilter("Presentation Order", '>%1', LocationCategoryPrev."Presentation Order");
+            LocationCategoryNextExists := LocationCategoryNext.FindFirst();
+        end;
+
+        case true of
+            not LocationCategoryPrevExists and not LocationCategoryNextExists:
+                LocationCategory."Presentation Order" := 10000;
+            not LocationCategoryPrevExists and LocationCategoryNextExists:
+                LocationCategory."Presentation Order" := LocationCategoryNext."Presentation Order" div 2;
+            LocationCategoryPrevExists and not LocationCategoryNextExists:
+                LocationCategory."Presentation Order" := LocationCategoryPrev."Presentation Order" + 10000;
+            LocationCategoryPrevExists and LocationCategoryNextExists:
+                LocationCategory."Presentation Order" := (LocationCategoryPrev."Presentation Order" + LocationCategoryNext."Presentation Order") div 2;
+        end;
+
+        LocationCategorySearch.SetRange("Presentation Order", LocationCategory."Presentation Order");
+        LocationCategorySearch.SetFilter(Code, '<>%1', LocationCategory.Code);
+        if not LocationCategorySearch.IsEmpty() then
+            LocationCategory."Presentation Order" := 0;
+
     end;
 
     procedure CheckPresentationOrder()
