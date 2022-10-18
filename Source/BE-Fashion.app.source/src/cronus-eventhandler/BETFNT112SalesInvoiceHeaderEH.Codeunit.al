@@ -26,7 +26,7 @@ codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
         if not Rec.IsTemporary() then begin
             if RunTrigger then begin
                 // [email]
-                BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Invoice Header", Rec.SystemId, false);
+                BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Invoice Header", Rec.SystemId, false, "BET FN Email Doc. Entry Type"::Default);
             end;
         end;
     end;

@@ -374,6 +374,130 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 UpdateSalesLines(FieldCaption("BET FN Order Type Variable"), false);
             end;
         }
+        #region [receiving-address]
+        field(5079280; "BET FN Receiving Location Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Location Code';
+            TableRelation = Location;
+
+            trigger OnValidate()
+            var
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+            begin
+                TestStatusOpen();
+                BETFNSalesHeaderFunctions.FillReceivingAddressFromLocation(Rec);
+            end;
+        }
+        field(5079281; "BET FN Receiving Name"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name';
+        }
+        field(5079282; "BET FN Receiving Name 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name 2';
+        }
+        field(5079283; "BET FN Receiving Address"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address';
+        }
+        field(5079284; "BET FN Receiving Address 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address 2';
+        }
+        field(5079285; "BET FN Receiving City"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving City';
+            TableRelation = if ("BET FN Rec. Country/Region" = const('')) "Post Code".City
+            else
+            if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Rec. Country/Region"));
+
+            ValidateTableRelation = false;
+
+            trigger OnLookup()
+            var
+                PostCode: Record "Post Code";
+            begin
+                PostCode.LookupPostCode("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region");
+            end;
+
+            trigger OnValidate()
+            var
+                PostCode: Record "Post Code";
+            begin
+                PostCode.ValidateCity("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region", (CurrFieldNo <> 0) and GuiAllowed);
+            end;
+        }
+        field(5079286; "BET FN Receiving Contact"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Contact';
+        }
+        field(5079287; "BET FN Receiving Post Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Post Code';
+            TableRelation = if ("BET FN Rec. Country/Region" = const('')) "Post Code"
+            else
+            if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Rec. Country/Region"));
+
+            ValidateTableRelation = false;
+
+            trigger OnLookup()
+            var
+                PostCode: Record "Post Code";
+            begin
+                PostCode.LookupPostCode("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region");
+            end;
+
+            trigger OnValidate()
+            var
+                PostCode: Record "Post Code";
+            begin
+                PostCode.ValidatePostCode("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region", (CurrFieldNo <> 0) and GuiAllowed);
+            end;
+        }
+        field(5079288; "BET FN Receiving County"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '5,1,' + "BET FN Rec. Country/Region";
+            Caption = 'Receiving County';
+        }
+        field(5079289; "BET FN Rec. Country/Region"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Country/Region Code';
+            TableRelation = "Country/Region";
+
+            trigger OnValidate()
+            var
+                PostCode: Record "Post Code";
+            begin
+                PostCode.CheckClearPostCodeCityCounty("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region", xRec."BET FN Rec. Country/Region");
+            end;
+        }
+        #endregion [receiving-address]
+        field(5079290; "BET FN Sales Channel Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Sales Channel';
+            TableRelation = "BET FN Sales Channel";
+
+            trigger OnValidate()
+            begin
+                CreateDim(
+                    Database::Customer, "Bill-to Customer No.",
+                    Database::"Salesperson/Purchaser", "Salesperson Code",
+                    Database::Campaign, "Campaign No.",
+                    Database::"Responsibility Center", "Responsibility Center",
+                    Database::"Customer Templ.", "Bill-to Customer Templ. Code");
+            end;
+        }
         field(5079360; "BET FN Created From Commission"; Boolean)
         {
             DataClassification = CustomerContent;

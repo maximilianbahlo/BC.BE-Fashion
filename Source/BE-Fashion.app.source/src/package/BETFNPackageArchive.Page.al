@@ -94,6 +94,30 @@ page 5232567 "BET FN Package Archive"
                         Editable = false;
                         Importance = Additional;
                     }
+                    field("Package Received"; Rec."Package Received")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies if the package was received.';
+                        Editable = false;
+                    }
+                    field("Package Received Date"; Rec."Package Received Date")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the date the package was received.';
+                        Editable = false;
+                    }
+                    field("Package Claimed"; Rec."Package Claimed")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies if the package was claimed.';
+                        Editable = false;
+                    }
+                    field("Package Claimed Date"; Rec."Package Claimed Date")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the date the package was claimed.';
+                        Editable = false;
+                    }
                 }
                 group(Control5079231)
                 {
@@ -241,6 +265,71 @@ page 5232567 "BET FN Package Archive"
                     Tooltip = 'Specifies the Shipping Agent Service Description';
                 }
             }
+            group("Receiving Address")
+            {
+                Caption = 'Receiving Address';
+
+                field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Location Code.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name 2.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address 2.';
+                    Editable = false;
+                }
+                field("BET FN Receiving City"; Rec."BET FN Receiving City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving City.';
+                    Editable = false;
+                }
+                field("BET FN Receiving County"; Rec."BET FN Receiving County")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving County.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Post Code.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Country/Region.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Contact.';
+                    Editable = false;
+                }
+            }
         }
         area(factboxes)
         {
@@ -259,6 +348,31 @@ page 5232567 "BET FN Package Archive"
 
     actions
     {
+        area(Processing)
+        {
+            group(PackageScan)
+            {
+                Caption = 'Package Scan';
+                action("Send Package received mail")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Send package received mail';
+                    ToolTip = 'Send an e-mail to the consignee of the package after it has been received, to inform them that it can be claimed.';
+                    Image = SendMail;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                    begin
+                        BETFNPackageScanMgt.SendMailReceiveForPackageArchive(Rec, true);
+                    end;
+                }
+            }
+        }
+
         area(navigation)
         {
             group(Package)

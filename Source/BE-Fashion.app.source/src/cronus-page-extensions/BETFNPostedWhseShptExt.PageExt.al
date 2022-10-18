@@ -92,6 +92,62 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                     Editable = false;
                 }
             }
+            group("BET FN Receiver Address")
+            {
+                Caption = 'Receiving Address';
+                Editable = false;
+
+                field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Location Code.';
+                }
+                field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Name.';
+                }
+                field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Name 2.';
+                }
+                field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Address.';
+                }
+                field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Address 2.';
+                }
+                field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Contact.';
+                }
+                field("BET FN Receiving Posting Code"; Rec."BET FN Receiving Post Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Post Code.';
+                }
+                field("BET FN Receiving City"; Rec."BET FN Receiving City")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving City.';
+                }
+                field("BET FN Receiving County"; Rec."BET FN Receiving County")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving County.';
+                }
+                field("BET FN Receiving Cntry Rgn Code"; Rec."BET FN Rec. Country/Region")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiving Country/Region Code.';
+                }
+            }
             group("BET FN Prepayment")
             {
                 Caption = 'Prepayment';

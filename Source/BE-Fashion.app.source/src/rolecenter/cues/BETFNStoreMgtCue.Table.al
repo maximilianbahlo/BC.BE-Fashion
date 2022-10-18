@@ -125,6 +125,23 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(63; "Packages In Transit To Store"; Integer)
+        {
+            CalcFormula = Count("BET FN Package Header Archive" where("Package Received" = const(false),
+                                                                      "BET FN Receiving Location Code" = field("Location Filter")));
+            Caption = 'Packages in transit to Store';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(64; "Packages to be Claimed"; Integer)
+        {
+            CalcFormula = Count("BET FN Package Header Archive" where("Package Received" = const(true),
+                                                                      "Package Claimed" = const(false),
+                                                                      "BET FN Receiving Location Code" = field("Location Filter")));
+            Caption = 'Packages to be Claimed';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(70; "Item Request To Ship"; Integer)
         {
             CalcFormula = Count("Transfer Header" where("BET FN Source Type2" = const("Item Request"),

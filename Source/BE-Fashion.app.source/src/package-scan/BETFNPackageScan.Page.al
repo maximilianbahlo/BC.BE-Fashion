@@ -1,0 +1,137 @@
+/// <summary>
+/// [package-scan]
+/// Modules: 
+/// </summary>
+page 5232575 "BET FN Package Scan"
+{
+    Caption = 'Package Scan';
+    PageType = Card;
+    SourceTable = "BET FN Package Scan Header";
+    InsertAllowed = false;
+
+    layout
+    {
+        area(content)
+        {
+            group("Scan Input")
+            {
+                Caption = 'Scan Input';
+
+                usercontrol("BET FN ScanField"; "BET ADD ScanField")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnReady()
+                    var
+                        Caption: Label 'Input';
+                    begin
+                        CurrPage."BET FN ScanField".Caption(Caption);
+                        CurrPage."BET FN ScanField".Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    var
+                        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                        PackageNo: Code[20];
+                    begin
+                        Rec.Modify(true);
+                        PackageNo := Value;
+
+                        BETFNPackageScanMgt.InsertPackageFromScanfield(PackageNo, Rec, Cancel);
+
+                        Cancel := false;
+                        CurrPage.Update(false);
+                    end;
+                }
+                field(Cancel; Cancel)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Cancel';
+                    ToolTip = 'Specifies if the next scanned package will be cancelled.';
+                }
+            }
+            part(Packages; "BET FN Package Scan Sub")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                SubPageLink = "Document No." = field("No."), "Document Type" = field("Document Type");
+            }
+            group("Internal Information")
+            {
+                Caption = 'Internal Information';
+                Visible = not MinimizedView;
+
+                field("Document Type"; Rec."Document Type")
+                {
+                    ToolTip = 'Specifies the value of the Document Type field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Created Date"; Rec."Created Date")
+                {
+                    ToolTip = 'Specifies the value of the Created Date field.';
+                    ApplicationArea = All;
+                }
+                field("Created Time"; Rec."Created Time")
+                {
+                    ToolTip = 'Specifies the value of the Created Time field.';
+                    ApplicationArea = All;
+                }
+                field("Created by user"; Rec."Created by user")
+                {
+                    ToolTip = 'Specifies the value of the Created by user field.';
+                    ApplicationArea = All;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(FinishScan)
+            {
+                ApplicationArea = All;
+                Caption = 'Finish Scan';
+                Image = Completed;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ToolTip = 'Finish the scan and process the scanned packages.';
+                Visible = not MinimizedView;
+
+                trigger OnAction()
+                var
+                    BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                begin
+                    BETFNPackageScanMgt.FinishPackageScan(Rec, true);
+                end;
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    var
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
+    begin
+        Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId()));
+    end;
+
+    trigger OnQueryClosePage(CloseAction: Action): Boolean
+    var
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+    begin
+        exit(BETFNPackageScanMgt.CloseScanPage(Rec,MinimizedView));
+    end;
+
+    var
+        Cancel: Boolean;
+        MinimizedView: Boolean;
+
+    procedure SetMinimizedView(NewMinimizedView: Boolean)
+    begin
+        MinimizedView := NewMinimizedView;
+    end;
+}

@@ -21,6 +21,7 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"Item Category");
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::Location);
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"BET FN Brand");
+        DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"BET FN Sales Channel");
     end;
 
     procedure CheckDimValuePostingForTransferOrderPost_FN(TransferHeader_PT: Record "Transfer Header"; TransferLine_PT: Record "Transfer Line"; var IsHandled_P: Boolean)

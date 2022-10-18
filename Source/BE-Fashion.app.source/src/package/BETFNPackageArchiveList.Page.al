@@ -125,6 +125,16 @@ page 5232569 "BET FN Package Archive List"
                     ColumnSpan = 1;
                     RowSpan = 1;
                 }
+                field("Package Received Date"; Rec."Package Received Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the date the package was received.';
+                }
+                field("Package Claimed Date"; Rec."Package Claimed Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the date the package was claimed.';
+                }
             }
         }
         area(factboxes)

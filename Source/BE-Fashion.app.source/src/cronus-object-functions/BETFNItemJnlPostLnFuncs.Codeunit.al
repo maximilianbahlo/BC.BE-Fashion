@@ -211,6 +211,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN Order Season" := ItemJournalLine_PT."BET FN Order Season";
         // BEDAV USC 16.10.15
 
+        ValueEntry_PT."BET FN Ship-to Code" := ItemJournalLine_PT."BET FN Ship-to Code";
+
         ValueEntry_PT."BET FN Campaign No" := ItemLedgerEntry_PT."BET FN Campaign Code";
         ValueEntry_PT."Inventory Posting Group" := ItemLedgerEntry_PT."BET FN Inventory Posting Group";
         ValueEntry_PT."Gen. Prod. Posting Group" := ItemLedgerEntry_PT."BET FN General Prod Post Gr";
@@ -465,6 +467,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Physical Inventory" := ItemJournalLine_PT."Phys. Inventory";
         NewItemLedgEntry_PT."BET FN Is Intercompany Sale" := ItemJournalLine_PT."BET FN Is Intercompany Sale";
         NewItemLedgEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting"; //FN BEDAV 08.02.17
+
+        NewItemLedgEntry_PT."BET FN Ship-to Code" := ItemJournalLine_PT."BET FN Ship-to Code";
     end;
 
     /// <summary>

@@ -677,7 +677,6 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(130; "Freight List Nos."; Code[20])
         {
-
             Caption = 'Freight List Nos.';
             DataClassification = CustomerContent;
             Description = 'Fashion beterna SFI 12.06.18 LL';
@@ -685,10 +684,15 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(131; "Registered Freight List Nos."; Code[20])
         {
-
             Caption = 'Registered Freight List Nos.';
             DataClassification = CustomerContent;
             Description = 'Fashion beterna SFI 12.06.18 LL';
+            TableRelation = "No. Series";
+        }
+        field(140; "Package Scan Nos."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Package Scans';
             TableRelation = "No. Series";
         }
         field(300; "Current Purchase Season"; Code[10])

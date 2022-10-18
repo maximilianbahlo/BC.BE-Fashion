@@ -584,6 +584,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number-series for Packages.';
                 }
+                field("Package Scans"; Rec."Package Scan Nos.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number-series for Package Scans.';
+                }
                 field("NOS Proposal"; Rec."NOS Proposal")
                 {
                     ApplicationArea = All;

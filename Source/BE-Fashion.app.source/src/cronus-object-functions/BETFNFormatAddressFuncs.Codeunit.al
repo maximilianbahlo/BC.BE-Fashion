@@ -57,6 +57,15 @@ codeunit 5079419 "BET FN Format Address Funcs"
               PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
     end;
 
+    procedure PackageReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeader_PT."BET FN Receiving Name", PackageHeader_PT."BET FN Receiving Name 2", PackageHeader_PT."BET FN Receiving Contact", PackageHeader_PT."BET FN Receiving Address", PackageHeader_PT."BET FN Receiving Address 2",
+              PackageHeader_PT."BET FN Receiving City", PackageHeader_PT."BET FN Receiving Post Code", PackageHeader_PT."BET FN Receiving County", PackageHeader_PT."BET FN Rec. Country/Region");
+    end;
+
     procedure PackageArchiveShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -64,6 +73,15 @@ codeunit 5079419 "BET FN Format Address Funcs"
         FormatAddress_LC.FormatAddr(
               AddrArray, PackageHeaderArchive_PT."Ship-to Name", PackageHeaderArchive_PT."Ship-to Name 2", PackageHeaderArchive_PT."Ship-to Contact", PackageHeaderArchive_PT."Ship-to Address", PackageHeaderArchive_PT."Ship-to Address 2",
               PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
+    end;
+
+    procedure PackageArchiveReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeaderArchive_PT."BET FN Receiving Name", PackageHeaderArchive_PT."BET FN Receiving Name 2", PackageHeaderArchive_PT."BET FN Receiving Contact", PackageHeaderArchive_PT."BET FN Receiving Address", PackageHeaderArchive_PT."BET FN Receiving Address 2",
+              PackageHeaderArchive_PT."BET FN Receiving City", PackageHeaderArchive_PT."BET FN Receiving Post Code", PackageHeaderArchive_PT."BET FN Receiving County", PackageHeaderArchive_PT."BET FN Rec. Country/Region");
     end;
 
     procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")

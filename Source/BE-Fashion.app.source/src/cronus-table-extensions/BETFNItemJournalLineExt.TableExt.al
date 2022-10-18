@@ -605,6 +605,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'Contact No.';
             TableRelation = Contact;
         }
+        field(5232640; "BET FN Ship-to Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ship-to Code';
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Source No."));
+        }
         field(5232650; "BET FN Warehouse Source Type"; Integer)
         {
             DataClassification = CustomerContent;

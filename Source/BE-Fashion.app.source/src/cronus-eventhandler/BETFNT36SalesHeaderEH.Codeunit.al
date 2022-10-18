@@ -307,5 +307,14 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         // [value-added-services]
         BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCreateDimTableIDs', '', false, false)]
+    local procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions]
+        BETFNSalesHeaderFunctions.OnAfterCreateDimTableIDs_FN(SalesHeader, CallingFieldNo, TableID, No);
+    end;
 }
 

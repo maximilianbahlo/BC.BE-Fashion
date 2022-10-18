@@ -176,6 +176,18 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [pmde]
         PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20
+
+        // [receiving-address]
+        PostedWhseShipmentHeader_PT."BET FN Receiving Location Code" := WhseShptHeader_PT."BET FN Receiving Location Code";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Name" := WhseShptHeader_PT."BET FN Receiving Name";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Name 2" := WhseShptHeader_PT."BET FN Receiving Name 2";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Address" := WhseShptHeader_PT."BET FN Receiving Address";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Address 2" := WhseShptHeader_PT."BET FN Receiving Address 2";
+        PostedWhseShipmentHeader_PT."BET FN Receiving City" := WhseShptHeader_PT."BET FN Receiving City";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Contact" := WhseShptHeader_PT."BET FN Receiving Contact";
+        PostedWhseShipmentHeader_PT."BET FN Receiving Post Code" := WhseShptHeader_PT."BET FN Receiving Post Code";
+        PostedWhseShipmentHeader_PT."BET FN Receiving County" := WhseShptHeader_PT."BET FN Receiving County";
+        PostedWhseShipmentHeader_PT."BET FN Rec. Country/Region" := WhseShptHeader_PT."BET FN Rec. Country/Region";
     end;
 
     procedure AfterPostWhseShipment_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")

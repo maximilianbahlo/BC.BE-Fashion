@@ -140,6 +140,77 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
         }
+        #region [receiving-address]
+        field(5079280; "BET FN Receiving Location Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Location Code';
+            TableRelation = Location;
+        }
+        field(5079281; "BET FN Receiving Name"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name';
+        }
+        field(5079282; "BET FN Receiving Name 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name 2';
+        }
+        field(5079283; "BET FN Receiving Address"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address';
+        }
+        field(5079284; "BET FN Receiving Address 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address 2';
+        }
+        field(5079285; "BET FN Receiving City"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving City';
+            TableRelation = if ("BET FN Rec. Country/Region" = const('')) "Post Code".City
+            else
+            if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Rec. Country/Region"));
+
+            ValidateTableRelation = false;
+        }
+        field(5079286; "BET FN Receiving Contact"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Contact';
+        }
+        field(5079287; "BET FN Receiving Post Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Post Code';
+            TableRelation = if ("BET FN Rec. Country/Region" = const('')) "Post Code"
+            else
+            if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Rec. Country/Region"));
+
+            ValidateTableRelation = false;
+        }
+        field(5079288; "BET FN Receiving County"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '5,1,' + "BET FN Rec. Country/Region";
+            Caption = 'Receiving County';
+        }
+        field(5079289; "BET FN Rec. Country/Region"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Country/Region Code';
+            TableRelation = "Country/Region";
+        }
+        #endregion [receiving-address]
+        field(5079290; "BET FN Sales Channel Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Sales Channel';
+            TableRelation = "BET FN Sales Channel";
+        }
         field(5079360; "BET FN Created From Commission"; Boolean)
         {
             DataClassification = CustomerContent;

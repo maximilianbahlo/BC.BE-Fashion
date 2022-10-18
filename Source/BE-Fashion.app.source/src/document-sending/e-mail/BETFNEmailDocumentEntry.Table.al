@@ -32,6 +32,12 @@ table 5079422 "BET FN Email Document Entry"
             Caption = 'Source Type';
             Editable = false;
         }
+        field(11; "Entry Type"; Enum "BET FN Email Doc. Entry Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Entry Type';
+            Editable = false;
+        }
         field(13; "Source SystemId"; Guid)
         {
             DataClassification = CustomerContent;

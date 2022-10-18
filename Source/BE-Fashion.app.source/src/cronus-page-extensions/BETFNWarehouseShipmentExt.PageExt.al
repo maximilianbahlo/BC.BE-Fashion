@@ -113,6 +113,71 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     Editable = false;
                 }
             }
+            group("BET FN Receiver Address")
+            {
+                Caption = 'Receiving Address';
+
+                field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Location Code.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name 2.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address 2.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Contact.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Post Code.';
+                    Editable = false;
+                }
+                field("BET FN Receiving City"; Rec."BET FN Receiving City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving City.';
+                    Editable = false;
+                }
+                field("BET FN Receiving County"; Rec."BET FN Receiving County")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving County.';
+                    Editable = false;
+                }
+                field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Country/Region.';
+                    Editable = false;
+                }
+            }
         }
 
         addfirst(Shipping)

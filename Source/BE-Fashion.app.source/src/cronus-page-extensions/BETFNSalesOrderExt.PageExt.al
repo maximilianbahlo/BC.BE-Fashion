@@ -214,6 +214,70 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Tooltip = 'Specifies the Location Code of the Transfer Customer.';
                 }
             }
+            group("BET FN Receiver Address")
+            {
+                Caption = 'Receiving';
+
+                field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Location Code.';
+                }
+                field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Name 2.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Address 2.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving City"; Rec."BET FN Receiving City")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving City.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving County"; Rec."BET FN Receiving County")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving County.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Post Code.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Country/Region.';
+                    Importance = Additional;
+                }
+                field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Receiving Contact.';
+                    Importance = Additional;
+                }
+            }
         }
 
         // addlast("Foreign Trade")
@@ -454,6 +518,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
+            }
+        }
+
+        addafter(Status)
+        {
+            field("BET FN Sales Channel Code"; Rec."BET FN Sales Channel Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Sales Channel Code';
             }
         }
     }

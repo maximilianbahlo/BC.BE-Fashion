@@ -49,6 +49,27 @@ report 5407507 "BET FN Package Label"
             column(ShipToAddr_5_; ShipToAddr[5])
             {
             }
+            column(ShipToAddr_6_; ShipToAddr[6])
+            {
+            }
+            column(ConsigneeAddr_1; ConsigneeAddr[1])
+            {
+            }
+            column(ConsigneeAddr_2; ConsigneeAddr[2])
+            {
+            }
+            column(ConsigneeAddr_3; ConsigneeAddr[3])
+            {
+            }
+            column(ConsigneeAddr_4; ConsigneeAddr[4])
+            {
+            }
+            column(ConsigneeAddr_5; ConsigneeAddr[5])
+            {
+            }
+            column(ConsigneeAddr_6; ConsigneeAddr[6])
+            {
+            }
             column(CustomerNo_G; CustomerNo_G)
             {
             }
@@ -71,9 +92,6 @@ report 5407507 "BET FN Package Label"
             {
             }
             column(CompTextArr_G_2_; CompTextArr_G[2])
-            {
-            }
-            column(ShipToAddr_6_; ShipToAddr[6])
             {
             }
             column(CustomerTextArr_G_1_; CustomerTextArr_G[1])
@@ -101,6 +119,9 @@ report 5407507 "BET FN Package Label"
             {
             }
             column(Absender_Caption; Absender_CaptionLbl)
+            {
+            }
+            column(Consignee_Caption; Consignee_CaptionLbl)
             {
             }
             column(WhseShptNoBarcode; WhseShptNoBarcodeBase64)
@@ -134,7 +155,15 @@ report 5407507 "BET FN Package Label"
                     ShippingAgentText_G := ShippingAgent_LT.Name;
 
                 Clear(ShipToAddr);
-                FormatAddress_LC.PackageShipToAddr_FN(ShipToAddr, "Package Header");
+                FormatAddress_LC.PackageReceivingAddr_FN(ShipToAddr, "Package Header");
+
+                if ShipToAddr[1] <> '' then begin
+                    Clear(ConsigneeAddr);
+                    FormatAddress_LC.PackageShipToAddr_FN(ConsigneeAddr, "Package Header");
+                end else begin
+                    Clear(ShipToAddr);
+                    FormatAddress_LC.PackageShipToAddr_FN(ShipToAddr, "Package Header");
+                end;
 
                 CustomerNo_G := WhseShipmentHeader_GT."BET FN Destination No";
 
@@ -216,6 +245,7 @@ report 5407507 "BET FN Package Label"
         CompTextArr_G: array[2] of Text[50];
         CustomerTextArr_G: array[2] of Text[50];
         CompanyAddr_G: array[8] of Text[50];
+        ConsigneeAddr: array[8] of Text[50];
         PackageNoText_G: Text[30];
         CurrentPackageNo_G: Integer;
         PackageCount_G: Integer;
@@ -229,6 +259,7 @@ report 5407507 "BET FN Package Label"
         WhseShptNoBarcodeBase64: Text;
         PackageNoBarcodeBase64: Text;
         Absender_CaptionLbl: Label 'Sender:';
+        Consignee_CaptionLbl: Label 'Consignee address:';
 
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin

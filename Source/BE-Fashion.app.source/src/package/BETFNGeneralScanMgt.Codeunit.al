@@ -50,6 +50,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WarehouseShipmentHeader_LT.Get(WhsShipmentNo_P);
 
         PackageHeader_PT."Shipment Date" := WarehouseShipmentHeader_LT."Shipment Date";
+        PackageHeader_PT."Ship-to Code" := WarehouseShipmentHeader_LT."BET FN Ship To Code";
         PackageHeader_PT."Ship-to Name" := WarehouseShipmentHeader_LT."BET FN Ship To Name";
         PackageHeader_PT."Ship-to Name 2" := WarehouseShipmentHeader_LT."BET FN Ship To Name 2";
         PackageHeader_PT."Ship-to Address" := WarehouseShipmentHeader_LT."BET FN Ship To Address";
@@ -63,6 +64,17 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_PT."Shipping Agent Code" := WarehouseShipmentHeader_LT."Shipping Agent Code";
         PackageHeader_PT."Shipping Agent Service Code" := WarehouseShipmentHeader_LT."Shipping Agent Service Code";
         PackageHeader_PT."Manual Package" := IsManualPackage_G;
+
+        PackageHeader_PT."BET FN Receiving Location Code" := WarehouseShipmentHeader_LT."BET FN Receiving Location Code";
+        PackageHeader_PT."BET FN Receiving Name" := WarehouseShipmentHeader_LT."BET FN Receiving Name";
+        PackageHeader_PT."BET FN Receiving Name 2" := WarehouseShipmentHeader_LT."BET FN Receiving Name 2";
+        PackageHeader_PT."BET FN Receiving Address" := WarehouseShipmentHeader_LT."BET FN Receiving Address";
+        PackageHeader_PT."BET FN Receiving Address 2" := WarehouseShipmentHeader_LT."BET FN Receiving Address 2";
+        PackageHeader_PT."BET FN Receiving City" := WarehouseShipmentHeader_LT."BET FN Receiving City";
+        PackageHeader_PT."BET FN Receiving Contact" := WarehouseShipmentHeader_LT."BET FN Receiving Contact";
+        PackageHeader_PT."BET FN Receiving Post Code" := WarehouseShipmentHeader_LT."BET FN Receiving Post Code";
+        PackageHeader_PT."BET FN Receiving County" := WarehouseShipmentHeader_LT."BET FN Receiving County";
+        PackageHeader_PT."BET FN Rec. Country/Region" := WarehouseShipmentHeader_LT."BET FN Rec. Country/Region";
 
         OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT, PackageHeader_PT);
     end;

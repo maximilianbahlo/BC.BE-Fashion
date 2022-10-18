@@ -20,6 +20,10 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             {
                 ApplicationArea = All;
             }
+            part("BET FN Package Scan Activities"; "BET FN Package Scan Activities")
+            {
+                ApplicationArea = All;
+            }
             part(Control5079201; "My Vendors")
             {
                 ApplicationArea = All;

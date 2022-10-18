@@ -24,6 +24,10 @@ page 5232600 "BET FN Store Manager Role Ctr"
             {
                 ApplicationArea = All;
             }
+            part("BET FN Package Scan Activities"; "BET FN Package Scan Activities")
+            {
+                ApplicationArea = All;
+            }
             part("My Vendors"; "My Vendors")
             {
                 ApplicationArea = All;

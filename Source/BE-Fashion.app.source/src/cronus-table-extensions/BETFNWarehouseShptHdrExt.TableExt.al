@@ -231,6 +231,60 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             Caption = 'Blocked';
             Editable = false;
         }
+        #region [receiving-address]
+        field(5079280; "BET FN Receiving Location Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Location Code';
+            TableRelation = Location;
+        }
+        field(5079281; "BET FN Receiving Name"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name';
+        }
+        field(5079282; "BET FN Receiving Name 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Name 2';
+        }
+        field(5079283; "BET FN Receiving Address"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address';
+        }
+        field(5079284; "BET FN Receiving Address 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Address 2';
+        }
+        field(5079285; "BET FN Receiving City"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving City';
+        }
+        field(5079286; "BET FN Receiving Contact"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Contact';
+        }
+        field(5079287; "BET FN Receiving Post Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Post Code';
+        }
+        field(5079288; "BET FN Receiving County"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving County';
+        }
+        field(5079289; "BET FN Rec. Country/Region"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Receiving Country/Region Code';
+            TableRelation = "Country/Region";
+        }
+        #endregion [receiving-address]
         field(5079300; "BET FN Prepayment Necessary"; Boolean)
         {
             DataClassification = CustomerContent;

@@ -40,6 +40,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     var
         SalesHeader_LT: Record "Sales Header";
         PaymentMethod_LT: Record "Payment Method";
+        BETFNSalesChannel: Record "BET FN Sales Channel";
     begin
         // beterna CLI 30.07.19
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
@@ -80,6 +81,22 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             WhseShpmtHeader_PT."BET FN Charge Forward" := PaymentMethod_LT."BET FN Is COD";
         end;
         // ...BEDAV FL 24.03.16
+
+        if SalesHeader_LT."BET FN Sales Channel Code" <> '' then begin
+            BETFNSalesChannel.Get(SalesHeader_LT."BET FN Sales Channel Code");
+            if BETFNSalesChannel."Use Receiving Address" then begin
+                WhseShpmtHeader_PT."BET FN Receiving Location Code" := SalesHeader_LT."BET FN Receiving Location Code";
+                WhseShpmtHeader_PT."BET FN Receiving Name" := SalesHeader_LT."BET FN Receiving Name";
+                WhseShpmtHeader_PT."BET FN Receiving Name 2" := SalesHeader_LT."BET FN Receiving Name 2";
+                WhseShpmtHeader_PT."BET FN Receiving Address" := SalesHeader_LT."BET FN Receiving Address";
+                WhseShpmtHeader_PT."BET FN Receiving Address 2" := SalesHeader_LT."BET FN Receiving Address 2";
+                WhseShpmtHeader_PT."BET FN Receiving City" := SalesHeader_LT."BET FN Receiving City";
+                WhseShpmtHeader_PT."BET FN Receiving Contact" := SalesHeader_LT."BET FN Receiving Contact";
+                WhseShpmtHeader_PT."BET FN Receiving Post Code" := SalesHeader_LT."BET FN Receiving Post Code";
+                WhseShpmtHeader_PT."BET FN Receiving County" := SalesHeader_LT."BET FN Receiving County";
+                WhseShpmtHeader_PT."BET FN Rec. Country/Region" := SalesHeader_LT."BET FN Rec. Country/Region";
+            end;
+        end;
 
         OnAfterFillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
     end;

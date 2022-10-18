@@ -86,6 +86,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Valuation Price" := SalesLine_PT."BET FN Gross Sales Price LCY";
         ItemJournalLine_PT."BET FN Label Price LCY" := SalesLine_PT."BET FN Label Price LCY";
         ItemJournalLine_PT."BET FN Is Innercompany Posting" := SalesLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
+
+        ItemJournalLine_PT."BET FN Ship-to Code" := SalesLine_PT."BET FN Ship To Code";
     end;
 
     procedure FillFNFieldsInItemJrnlLineFromPurchLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchLine_PT: Record "Purchase Line")
@@ -199,7 +201,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."Item Category Code" := ValueEntry_PT."BET FN Item Category Code";
         ItemJnlLine_PT."Salespers./Purch. Code" := ValueEntry_PT."Salespers./Purch. Code";
         ItemJnlLine_PT."BET FN Shipment Posted" := ValueEntry_PT."BET FN Shipment Posted";
-
+        ItemJnlLine_PT."BET FN Ship-to Code" := ValueEntry_PT."BET FN Ship-to Code";
     end;
 
     procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")

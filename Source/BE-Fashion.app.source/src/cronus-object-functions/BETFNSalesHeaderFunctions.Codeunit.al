@@ -725,6 +725,64 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader.Modify();
     end;
 
+    /// <summary>
+    /// Clears or fills the receiving address fields of a sales header based on the address fields of the receiving location
+    /// </summary>
+    /// <param name="SalesHeader">The sales header to be modified.</param>
+    procedure FillReceivingAddressFromLocation(var SalesHeader: Record "Sales Header")
+    var
+        Location: Record Location;
+    begin
+        if SalesHeader."BET FN Receiving Location Code" <> '' then begin
+            Location.Get(SalesHeader."BET FN Receiving Location Code");
+
+            SalesHeader."BET FN Receiving Name" := Location.Name;
+            SalesHeader."BET FN Receiving Name 2" := Location."Name 2";
+            SalesHeader."BET FN Receiving Address" := Location.Address;
+            SalesHeader."BET FN Receiving Address 2" := Location."Address 2";
+            SalesHeader."BET FN Receiving City" := Location.City;
+            SalesHeader."BET FN Receiving Contact" := Location.Contact;
+            SalesHeader."BET FN Receiving Post Code" := Location."Post Code";
+            SalesHeader."BET FN Receiving County" := Location.County;
+            SalesHeader."BET FN Rec. Country/Region" := Location."Country/Region Code";
+        end else begin
+            SalesHeader."BET FN Receiving Name" := '';
+            SalesHeader."BET FN Receiving Name 2" := '';
+            SalesHeader."BET FN Receiving Address" := '';
+            SalesHeader."BET FN Receiving Address 2" := '';
+            SalesHeader."BET FN Receiving City" := '';
+            SalesHeader."BET FN Receiving Contact" := '';
+            SalesHeader."BET FN Receiving Post Code" := '';
+            SalesHeader."BET FN Receiving County" := '';
+            SalesHeader."BET FN Rec. Country/Region" := '';
+        end;
+    end;
+
+    /// <summary>
+    /// Adds additional Dimension source table(s) on a Sales Header, called by Subscriber OnAfterCreateDimTableIDs.
+    /// </summary>
+    /// <param name="SalesHeader">Sales Header to create the Dimension Set ID for.</param>
+    /// <param name="CallingFieldNo">CurrFieldNo.</param>
+    /// <param name="TableID">Integer array of relevant table numbers.</param>
+    /// <param name="No">Code array of relevant field values.</param>
+    procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
+    var
+        i: Integer;
+        StopLoop: Boolean;
+    begin
+        i := 6;
+        repeat
+            if TableID[i] = 0 then begin
+                TableID[i] := Database::"BET FN Sales Channel";
+                No[i] := SalesHeader."BET FN Sales Channel Code";
+
+                StopLoop := true;
+            end;
+
+            i += 1;
+        until (i > ArrayLen(TableID)) or StopLoop;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
