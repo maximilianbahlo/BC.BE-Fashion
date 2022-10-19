@@ -78,4 +78,12 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     begin
         GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WarehouseReceiptHeader, OneHeaderCreated, LineCreated, PurchaseLine);
     end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateShptHeader', '', false, false)]
+    local procedure OnPurchaseLineOnAfterCreateShptHeader_RO(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var WhseShptHeader: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request"; WhseHeaderCreated: Boolean)
+    var
+        GetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        GetSourceDocsMgt.FillFNFieldsPurchHeaderOnShipmentHeader(WhseShptHeader, PurchaseHeader);
+    end;
 }

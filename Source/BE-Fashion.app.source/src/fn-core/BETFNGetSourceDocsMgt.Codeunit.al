@@ -214,6 +214,25 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader_PT."BET FN Expected Receipt Date" := TransferHeader_LT."Receipt Date";
     end;
 
+    /// <summary>
+    /// Fill FN Fields on Warehouse Shipment Header from Purch. Return Header
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader"></param>
+    /// <param name="PurchaseHeader"></param>
+    procedure FillFNFieldsPurchHeaderOnShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseHeader: Record "Purchase Header")
+    begin
+        If WarehouseShipmentHeader."BET FN Source Type" <> 0 then
+            exit;
+
+        If PurchaseHeader."Document Type" <> "Purchase Document Type"::"Return Order" then
+            exit;
+
+        WarehouseShipmentHeader."BET FN Source Type" := Database::"Purchase Line";
+        WarehouseShipmentHeader."BET FN Source Subtype" := PurchaseHeader."Document Type".AsInteger();
+        WarehouseShipmentHeader."BET FN Source No" := PurchaseHeader."No.";
+        WarehouseShipmentHeader.Modify();
+    end;
+
     [IntegrationEvent(false, false)]
     procedure OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader: Record "BET FN Advice Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
