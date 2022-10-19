@@ -14,7 +14,25 @@ Param (
 
 #Requires -RunAsAdministrator
 
-$SourcePath = Join-Path $PSScriptRoot "..\"
+$SourcePath = Join-Path -Path "$PSScriptRoot" -ChildPath "..\"
+
+# https://dev.azure.com/BE-terna-Development/BC.BE%20AppSource%20Licensing
+$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-License-Management_*.app")
+if ($ExistingApp) {
+    Remove-Item -Path "$($ExistingApp.FullName)"
+}
+
+# https://dev.azure.com/BE-terna-Development/BC.Controladdins
+$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
+if ($ExistingApp) {
+    Remove-Item -Path "$($ExistingApp.FullName)"
+}
+
+# https://dev.azure.com/BE-terna-Development/BC.BE-Code/
+$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
+if ($ExistingApp) {
+    Remove-Item -Path "$($ExistingApp.FullName)"
+}
 
 # login to azure
 Write-Host "login to azure..." -ForegroundColor Magenta
@@ -24,25 +42,8 @@ az login --allow-no-subscriptions
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
 az extension add --name azure-devops
 
-# Get latest BE-Fashion stack
-
-# https://dev.azure.com/BE-terna-Development/BC.BE%20AppSource%20Licensing
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-License-Management_*.app")
-if($ExistingApp){
-    Remove-Item -Path $ExistingApp.FullName
-}
-
-# https://dev.azure.com/BE-terna-Development/BC.Controladdins
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
-if($ExistingApp){
-    Remove-Item -Path $ExistingApp.FullName
-}
-
-# https://dev.azure.com/BE-terna-Development/BC.BE-Code/
-$ExistingApp = Get-Item -Path (Join-Path $PSScriptRoot "..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
-if($ExistingApp){
-    Remove-Item -Path $ExistingApp.FullName
-}
+# Check for azure cli upgrade
+az upgrade
 
 Write-Host "Get latest BE-Fashion stack..." -ForegroundColor Magenta
 az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "20.5.*" --path $SourcePath
@@ -51,5 +52,5 @@ az artifacts universal download --organization "https://dev.azure.com/BE-terna-D
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
 $confirmation = Read-Host
 if ($confirmation -eq 'y') {
-    . (Join-Path $PSScriptRoot "..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
+    . (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
 }
