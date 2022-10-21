@@ -23,6 +23,9 @@ variables:
   isMain: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
   isRelease: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/releases/')]
 
+workspace:
+ clean: all 
+
 steps:
   - checkout: self
   - task: DownloadPackage@1
