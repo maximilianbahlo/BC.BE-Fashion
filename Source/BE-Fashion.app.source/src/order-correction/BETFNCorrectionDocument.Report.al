@@ -5,7 +5,7 @@
 report 5079261 "BET FN Correction Document"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CorrectionDocument.rdlc';
     Caption = 'Correction Document';
