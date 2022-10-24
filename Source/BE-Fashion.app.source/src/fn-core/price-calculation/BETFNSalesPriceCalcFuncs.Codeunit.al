@@ -146,6 +146,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
             if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.get(SalesLine."Customer Price Group") then begin
                 SalesHeader."Prices Including VAT" := CustomerPriceGroup."Price Includes VAT";
             end;
+
+        SalesHeader.Validate("Currency Code", SalesLine."Currency Code");
+        SalesHeader."Order Date" := SalesLine."Shipment Date";
     end;
 
     /// <summary>
