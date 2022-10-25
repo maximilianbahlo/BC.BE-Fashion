@@ -894,7 +894,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
     end;
 
-    [InternalEvent(false, false)]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalcIsMultiOrder(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsMultiOrder: Boolean)
     begin
     end;
