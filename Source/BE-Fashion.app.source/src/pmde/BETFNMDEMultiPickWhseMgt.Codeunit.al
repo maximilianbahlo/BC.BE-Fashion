@@ -472,7 +472,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 PackageHeader_PT."Picking Container Picture" := PickingCarriageLine_LT.Picture; //reicht das
             end;
 
-            if WarehouseShipmentHeader_LT."BET FN Picking Type" = "BET FN Picking Type"::"One Item Order" then
+            if WarehouseShipmentHeader_LT."BET FN Picking Type" = "BET FN Picking Type"::"One Item Order".AsInteger() then
                 PackageHeader_PT."Shipment No." := '';
 
             PackageHeader_PT.Modify();
@@ -642,7 +642,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         IsMultiOrder_L := (NoOfLines_L <= BEWarehouseSetup_LT."Mulit Order Max.No.Of.Pos.Whse") and
                           (NoOfSumQuantity_L <= BEWarehouseSetup_LT."Mulit Order Max.No.Of.Qty.Whse");
-
+        OnAfterCalcIsMultiOrder(WarehouseShipmentHeader_PT, IsMultiOrder_L);
         if IsMultiOrder_L then begin
             if WarehouseShipmentHeader_PT."BET FN Picking Type" <> WarehouseShipmentHeader_PT."BET FN Picking Type"::"Multi Order" then begin
                 //prüfung ob  Kom existiert, sollte nicht Fehlschlagen da ein WA nicht zurück gesetzt werden kann, wenn Komm Zeilen existieren
@@ -891,6 +891,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnRepackContainerOnBeforeWhseShipPackageInsert(var BETFNPackageHeader: Record "BET FN Package Header")
+    begin
+    end;
+
+    [InternalEvent(false, false)]
+    local procedure OnAfterCalcIsMultiOrder(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsMultiOrder: Boolean)
     begin
     end;
 }
