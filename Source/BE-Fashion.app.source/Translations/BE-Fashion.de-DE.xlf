@@ -17109,9 +17109,15 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 416712970 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS SAS-token test</source>
+          <target state="translated">ABS SAS-Token-Test</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS Shared Access Sign. Test - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1003938795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>ABS Shared Access Signature Import</source>
-          <target state="translated">ABS Shared Access Signature Import</target>
+          <source>ABS SAS-token</source>
+          <target state="needs-adaptation">ABS Shared Access Signature Import</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field ABS Shared Access Signature - Property Caption</note>
         </trans-unit>
@@ -17936,6 +17942,12 @@
           <target state="translated">Lfd. Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2052798168 - Field 149522872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Type</source>
+          <target state="translated">Postenart </target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Email Document Entry - Field Entry Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2052798168 - Field 366987628 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Error Email Sent</source>
@@ -19707,6 +19719,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Storage Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1911337900 - Field 1896120992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Storage Type</source>
+          <target state="translated">Speicherungsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Storage Type Ex - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1911337900 - Field 2554608773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Timeout</source>
           <target state="translated">Timeout</target>
@@ -19886,6 +19904,12 @@
           <target state="translated">Speicherungsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Storage Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 65077076 - Field 1896120992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Storage Type</source>
+          <target state="translated">Speicherungsart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Storage Type Ex - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 3816938409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tracking-ID</source>
@@ -86385,12 +86409,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Packages - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3660867139 - Field 211741633 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Price Management - Open</source>
-          <target state="translated">Preisverwaltung - Offen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Price Management - Open - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 3660867139 - Field 3737023959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Packages in transit to Store</source>
           <target state="translated">Pakete unterwegs zu Filiale</target>
@@ -86402,6 +86420,12 @@
           <target state="translated">Pakete bereit zur Abholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Packages to be Claimed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3660867139 - Field 211741633 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price Management - Open</source>
+          <target state="translated">Preisverwaltung - Offen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Price Management - Open - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3660867139 - Field 1659027766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Management - Posted</source>
@@ -92613,6 +92637,12 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Check Mgt - Method CheckModify - NamedType DependentEntryFoundErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 1867752568 - NamedType 4078670730" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).</source>
+          <target state="translated">Es konnte kein Bild aufgenommen werden. Bitte überprüfen Sie Ihre Geräteeinstellungen und stellen Sie sicher, dass Sie über eine sichere Verbindung (HTTPS) eingeloggt sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method CreateDocumentFromCamera - NamedType CouldNotTakePictureErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 836260392 - NamedType 2839269716" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Files: </source>
           <target state="translated">Importiere Dateien: </target>
@@ -92624,6 +92654,12 @@
           <target state="translated">Möchten Sie %1 entfernen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocument - NamedType RemoveQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 2248347168 - NamedType 2808463212" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to remove %1?</source>
+          <target state="translated">Möchten Sie %1 entfernen?</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocumentEx - NamedType RemoveQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 611412178 - Method 2555696006 - NamedType 3753453589" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document found. Delete Record and Attachments?</source>
@@ -92642,6 +92678,24 @@
           <target state="translated">Fehler beim Löschen des Externen Dokuments.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocuments - NamedType DocumentDeletionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 334553593 - NamedType 3753453589" size-unit="char" translate="yes" xml:space="preserve">
+          <source>External Document found. Delete Record and Attachments?</source>
+          <target state="translated">Externe Dokumente gefunden. Datensatz und Dokumente wirklich löschen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocumentsEx - NamedType DeleteRecordAndAttachmentsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 334553593 - NamedType 2862653686" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancelled due to existing documents.</source>
+          <target state="translated">Abbruch wegen vorhandener Dokumente.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocumentsEx - NamedType ExistingDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 611412178 - Method 334553593 - NamedType 3455016050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error while deleting the external document.</source>
+          <target state="translated">Fehler beim Löschen des Externen Dokuments.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Document Mgt - Method RemoveDocumentsEx - NamedType DocumentDeletionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3967952753 - NamedType 896234604" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation</source>
@@ -92859,6 +92913,54 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Stats Entrs Mgt - Method OnRun - NamedType RecreatePlanningStatisticsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 1516888481 - NamedType 1366899464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 not successfull. %2</source>
+          <target state="translated">Verbindung zum az Container %1 nicht erfolgreich. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container, %2: error message</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method CreateConnectionErrorNotification - NamedType ContainerNotFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 568954888 - NamedType 442673395" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection to az container %1 successfull.</source>
+          <target state="translated">Verbindung zum az Container %1 erfolgreich.</target>
+          <note from="Developer" annotates="general" priority="2">%1: name of container</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method CreateConnectionSuccesfullNotification - NamedType ContainerFound</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 4193334241 - NamedType 28698063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The file %1 cannot be deleted.</source>
+          <target state="translated">Die Datei %1 kann nicht gelöscht werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = storage pointer</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method DeleteFile - NamedType CannotDeleteErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 1860743483 - NamedType 2067320407" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Missing '%1' or '%2' in External Document Setup.</source>
+          <target state="translated">'%1' oder '%2' fehlen in Externe Dokumente Einrichtung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method InitializeABSClient - NamedType MissingKeysErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 1860743483 - NamedType 3306718952" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please use either '%1' or '%2' in External Document Setup</source>
+          <target state="translated">Bitte nutzen Sie entweder '%1' oder '%2' in der Externen Dokumente Einrichtung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method InitializeABSClient - NamedType DoubleKeysErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 2221265558 - NamedType 2456773564" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download file</source>
+          <target state="translated">Datei herunterladen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method OpenFile - NamedType DialogTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 2986995277 - NamedType 1894034762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A document is already assigned. A new document cannot be uploaded.</source>
+          <target state="translated">Die Datei kann nicht hochgeladen werden, da diesem Externen Dokument bereits eine Datei zugeordnet ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method ThrowErrorIfStoragePointerNotEmpty - NamedType PointerNotEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 220862438 - Method 1139572727 - NamedType 464428880" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a file to upload</source>
+          <target state="translated">Datei für Upload auswählen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Az Blob Stor. Ex - Method UploadFile - NamedType SelectPictureTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 592841862 - Method 1516888481 - NamedType 1366899464" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to az container %1 not successfull. %2</source>
           <target state="translated">Verbindung zu az container %1 nicht erfolgreich. %2</target>
@@ -92925,6 +93027,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Database Storage - Method UploadFile - NamedType SelectPictureTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3644338835 - Method 4126200004 - NamedType 1149730663" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File is embedded and cannot be downloaded from remote</source>
+          <target state="translated">Die Datei ist eingebettet und kann nicht heruntergeladen werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc DB Storage Ex - Method FetchFileFromRemote - NamedType FileEmbeddedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3644338835 - Method 2221265558 - NamedType 2456773564" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download zip file</source>
+          <target state="translated">ZIP-Datei herunterladen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc DB Storage Ex - Method OpenFile - NamedType DialogTitleTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3644338835 - Method 1139572727 - NamedType 464428880" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a file to upload</source>
+          <target state="translated">Datei für Upload auswählen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc DB Storage Ex - Method UploadFile - NamedType SelectPictureTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3705627814 - NamedType 2510853505" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value assigned for %1. Please assign a new value in %2.</source>
+          <target state="translated">Ungültiger Wert für %1 zugewiesen. Bitte einen neuen Wert in %2 zuweisen.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Interface name, %2 = Setup table name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc Unknown Stor. Ex - NamedType InvalidValueErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1697244870 - NamedType 2510853505" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invalid value assigned for %1. Please assign a new value in %2.</source>
           <target state="translated">Ungültiger Wert für %1 zugewiesen. Bitte einen neuen Wert in %2 zuweisen.</target>
@@ -92972,6 +93098,48 @@
           <target state="translated">Dateien, auf die über eine URL verwiesen wird, können nicht hochgeladen werden. Bitte geben Sie stattdessen eine URL in das Feld %1 ein.</target>
           <note from="Developer" annotates="general" priority="2">%1: Storage pointer</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage - Method UploadFile - NamedType CannotUploadMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 2056288796 - NamedType 778628962" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http GET Error.</source>
+          <target state="translated">Http GET-Fehler.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method CheckConnection - NamedType HttpResponseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 2056288796 - NamedType 2197075555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http status: %1.</source>
+          <target state="translated">HTTP-Status: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method CheckConnection - NamedType HttpStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 2056288796 - NamedType 470548677" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Connection successful</source>
+          <target state="translated">Die Verbindungsüberprüfung ist erfolgreich.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method CheckConnection - NamedType Sucessfull</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 4193334241 - NamedType 28698063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The file %1 cannot be deleted.</source>
+          <target state="translated">Die Datei %1 kann nicht gelöscht werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = storage pointer</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method DeleteFile - NamedType CannotDeleteErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 4126200004 - NamedType 778628962" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http GET Error.</source>
+          <target state="translated">Http GET-Fehler.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method FetchFileFromRemote - NamedType HttpResponseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 4126200004 - NamedType 2197075555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Http status: %1.</source>
+          <target state="translated">HTTP-Status: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method FetchFileFromRemote - NamedType HttpStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1758908056 - Method 1139572727 - NamedType 3390346205" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Files referenced via a URL cannot be uploaded. Please insert a URL in the field %1 instead.</source>
+          <target state="translated">Dateien, auf die über eine URL verwiesen wird, können nicht hochgeladen werden. Bitte geben Sie stattdessen eine URL in das Feld %1 ein.</target>
+          <note from="Developer" annotates="general" priority="2">%1: Storage pointer</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN FN Doc URL Storage Ex - Method UploadFile - NamedType CannotUploadMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1646361192 - Method 2106125587 - NamedType 230381468" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please choose an attachment type in the next window.</source>
@@ -96891,82 +97059,82 @@
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN OUT SLSRPT Mgt - Method InitializeOutSlsrptEntry - NamedType InitializeVendorTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 163470936 - Method 2854572363 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 434274144 - Method 2854572363 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
           <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält kein gültiges Paketkopf-Record.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Ar. S. Type - Method CheckPackageHeaderArchive - NamedType RecordVariantIsNotAValidRecordErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method CheckPackageHeaderArchive - NamedType RecordVariantIsNotAValidRecordErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 163470936 - Method 2854572363 - NamedType 4005287459" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 434274144 - Method 2854572363 - NamedType 4005287459" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 '%2' is not allowed for shipping labels.</source>
-          <target state="translated">%1 '%2' ist nicht erlaubt für Versandlabel.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 field name, %2 current document type</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Ar. S. Type - Method CheckPackageHeaderArchive - NamedType PackageHeaderArchiveHasIncorrectTypeErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method CheckPackageHeaderArchive - NamedType PackageHeaderArchiveHasIncorrectTypeErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 163470936 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 434274144 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
           <source>The posted source document '%1' of posted warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Geb. Herkunftsdokument '%1' des Geb. Warenausgangs '%2' ist ungültig.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Ar. S. Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Ar S Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 1922131437 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 1922131437 - NamedType 851381518" size-unit="char" translate="yes" xml:space="preserve">
           <source>The parameter RecordVariant does not contain a vaild Package Header Record.</source>
-          <target state="translated">Der Parameter RecordVariant enthält kein gültiges Paketkopf-Record.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method CheckPackageHeader - NamedType RecordVariantIsNotAValidRecordErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method CheckPackageHeader - NamedType RecordVariantIsNotAValidRecordErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 1922131437 - NamedType 696653029" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 1922131437 - NamedType 696653029" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 '%2' is not allowed for shipping labels.</source>
-          <target state="translated">%1 '%2' ist nicht erlaubt für Versandlabel.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 field name, %2 current document type</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method CheckPackageHeader - NamedType PackageHeaderHasIncorrectTypeErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method CheckPackageHeader - NamedType PackageHeaderHasIncorrectTypeErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 2327490482 - NamedType 3172811853" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3172811853" size-unit="char" translate="yes" xml:space="preserve">
           <source>The purchase header has document type '%1' but only '%2' and '%3' are allowed for shipping label creation.</source>
-          <target state="translated">Der Einkaufskopf hat Dokumentenart = '%1', aber nur für '%2' und '%3'. </target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 current document type, %2 return order, %3 credit memo</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidDocumentTypeErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidDocumentTypeErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 2327490482 - NamedType 3864838688" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3864838688" size-unit="char" translate="yes" xml:space="preserve">
           <source>Return Order</source>
           <target state="translated">Reklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType ReturnOrderTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType ReturnOrderTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 2327490482 - NamedType 3292298585" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 3292298585" size-unit="char" translate="yes" xml:space="preserve">
           <source>Credit Memo</source>
           <target state="translated">Gutschrift</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType CreditMemoTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType CreditMemoTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3887741499 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 693747179 - Method 2327490482 - NamedType 4069356194" size-unit="char" translate="yes" xml:space="preserve">
           <source>The source document '%1' of warehouse shipment '%2' is invalid.</source>
-          <target state="translated">Das Herkunftsdokument '%1' des Warenausgangs '%2' ist ungültig.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 source type, %2 warehouse shipment no.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack. Hdr. Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pack Hdr Source Type - Method GetAddressDateFromWhseShpmtHeader - NamedType InvalidSourceDocumentErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 280715424 - NamedType 3794945912" size-unit="char" translate="yes" xml:space="preserve">
           <source>Receiving Location of the package (%1) does not match that of the current document (%2).</source>
           <target state="translated">Annahme Lagerort des Pakets (%1) stimmt nicht mit Lagerort dieses Belegs (%2) überein.</target>
-          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Developer" annotates="general" priority="2">%1: Receiving Location Code, %2: Current Location Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method CheckScannedPackage - NamedType LocationMismatchErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 280715424 - NamedType 3497319792" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 is already marked as having been received.</source>
           <target state="translated">Paket %1 ist bereist als angenommen gekennzeichnet.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method CheckScannedPackage - NamedType AlreadyReceivedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 280715424 - NamedType 2780523540" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 is already marked as having been claimed</source>
           <target state="translated">Paket %1 ist bereits als abgeholt gekennzeichnet.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method CheckScannedPackage - NamedType AlreadyClaimedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 2029301961" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to finish the scan and process %1 package(s)?</source>
           <target state="translated">Wollen Sie den Paket Scan abschließen und %1 Paket(e) verarbeiten?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package Count</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method FinishPackageScan - NamedType ConfirmFinishQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 1857732403" size-unit="char" translate="yes" xml:space="preserve">
@@ -96990,31 +97158,31 @@
         <trans-unit id="Codeunit 1616692610 - Method 3821463266 - NamedType 3168113472" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no posted package %1.</source>
           <target state="translated">Es gibt kein gebuchtes Paket %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertPackageFromScanfield - NamedType PackageNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3821463266 - NamedType 2807985217" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 was already scanned.</source>
           <target state="translated">Paket %1 wurde bereits gescannt.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertPackageFromScanfield - NamedType PackageScannedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3821463266 - NamedType 3732338414" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 was not scanned yet and cannot be cancelled.</source>
           <target state="translated">Paket %1 wurde noch nicht gescannt und kann nicht storniert werden.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertPackageFromScanfield - NamedType CancellationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 2178797503 - NamedType 1864466263" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 has not been received yet.</source>
           <target state="translated">Paket %1 wurde noch nicht angenommen.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method SendMailReceiveForPackageArchive - NamedType PackageNotReceivedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 2178797503 - NamedType 3109694040" size-unit="char" translate="yes" xml:space="preserve">
           <source>Package %1 was claimed already.</source>
           <target state="translated">Paket %1 wurde bereits abgeholt.</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Developer" annotates="general" priority="2">%1: Package ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method SendMailReceiveForPackageArchive - NamedType PackageClaimedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 2178797503 - NamedType 3359871277" size-unit="char" translate="yes" xml:space="preserve">
@@ -129550,8 +129718,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import Archive - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 292278334 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the ABS Shared Access Signature field.</source>
-          <target state="translated">Gibt 'ABS Shared Access Signature' an.</target>
+          <source>Specifies the SAS-Token (account level).</source>
+          <target state="needs-adaptation">Gibt 'ABS Shared Access Signature' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature - Property ToolTip</note>
         </trans-unit>
@@ -129566,6 +129734,12 @@
           <target state="translated">Azure Blob Storage Testsystem</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Test System - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 416712970 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the SAS-Token (account level) for the test system.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1439038044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
@@ -132423,6 +132597,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Storage Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1911337900 - Control 1896120992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Storage Type field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Storage Type Ex - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1911337900 - Control 2554608773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the duration in milliseconds to wait before the request times out.</source>
           <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
@@ -132537,6 +132717,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Storage Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1932313237 - Control 1896120992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Storage Type field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Control Storage Type Ex - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1932313237 - Control 577209412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates the time at which the data record was created.</source>
           <target state="translated">Gibt den Zeitpunkt an, zu dem der Datensatz erstellt wurde.</target>
@@ -132579,6 +132765,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Delete - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 3487267384 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete external document.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Delete Ex - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 3487267384 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete</source>
+          <target state="translated">Löschen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Delete Ex - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1932313237 - Action 841080877 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a new external document.</source>
           <target state="translated">Erstellen Sie ein neues Externes Dokument.</target>
@@ -132603,6 +132801,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Open - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 3891938427 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open file.</source>
+          <target state="translated">Datei öffnen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 3891938427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action OpenEx - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1932313237 - Action 3051446377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activate the camera on the device.</source>
           <target state="translated">Aktiviert die Kamera auf dem Gerät.</target>
@@ -132626,6 +132836,18 @@
           <target state="translated">Importieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 2098751380 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload a file.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File Ex - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1932313237 - Action 2098751380 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Upload</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents - Action Upload File Ex - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 753667950 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
           <source>New,Process,Report,Attachment</source>
@@ -132681,6 +132903,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Control Storage Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 753667950 - Control 1896120992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Storage Type field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Control Storage Type Ex - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 753667950 - Control 577209412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates the time at which the data record was created.</source>
           <target state="translated">Gibt den Zeitpunkt an, zu dem der Datensatz erstellt wurde.</target>
@@ -132728,6 +132956,18 @@
           <target state="translated">Öffnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Action Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 753667950 - Action 1407821427 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open file.</source>
+          <target state="translated">Datei öffnen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Action Open Ex - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 753667950 - Action 1407821427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Pics - Action Open Ex - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2101958712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Documents Setup</source>
@@ -138399,6 +138639,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Storage Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 1896120992 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Storage Type field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Storage Type Ex - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3013698149 - Control 2554608773 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sets the duration in milliseconds to wait before the request times out.</source>
           <target state="translated">Legt die Dauer in Millisekunden fest, die gewartet werden soll, bevor der Request abgelaufen ist.</target>
@@ -138416,6 +138662,18 @@
           <target state="translated">Verbindung prüfen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Action CheckConnection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Action 3917886815 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Connection</source>
+          <target state="translated">Verbindung prüfen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Action CheckConnectionEx - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Action 3917886815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Connection</source>
+          <target state="translated">Verbindung prüfen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Action CheckConnectionEx - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 579679959 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>File Upload</source>
@@ -275475,66 +275733,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN E-Mail Confirmation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 1947724440 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Language Code.</source>
-          <target state="translated">Gibt 'Sprachcode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Language Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 2373913989 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Order Type (variable).</source>
-          <target state="translated">Gibt 'Auftragsart (variabel)' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Order Type Variable - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 4183664607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Payment Terms Description.</source>
-          <target state="translated">Gibt 'Zlg.-Bedingung Beschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Payment Terms Desc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 777085226 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Component Providing Date.</source>
-          <target state="translated">Gibt 'Komponenten Bereitstellungsdatum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Component Providing D - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 3374413095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Expected Receipt Date.</source>
-          <target state="translated">Gibt 'Erw. Wareneingangsdatum' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Expected Receipt Date - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 967157389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Lead Time Calculation.</source>
-          <target state="translated">Gibt 'Lieferzeit' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Lead Time Calculation - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 2530175341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the "Shipment Date Ex Work".</source>
-          <target state="translated">Gibt das "Warenausgangsdatum ab Werk" an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Shipment Date Ex Work - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 3346175057 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Payment Method Description.</source>
-          <target state="translated">Gibt 'Zahlungsform Beschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Payment Method Desc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 748664351 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Shipment Method Description.</source>
-          <target state="translated">Gibt 'Lieferbedingung Beschreibung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Shipment Method Desc - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1131956313 - Control 1304748130 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
-          <source>Specifies the Pay-to Vendor No.</source>
-          <target state="translated">Gibt 'Zahlung an Kred.-Nr.' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Control BET FN Pay-to Vendor No. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Control 1381819996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Assignment</source>
           <target state="translated">Zuordnung</target>
@@ -279303,29 +279501,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BET FN Create Shipping Label - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 2434734830 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+        <trans-unit id="PageExtension 73301075 - Action 1101333899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Open the list of attached external documents.</source>
           <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNBETFNExtDocs - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNExtDocs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 2434734830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+        <trans-unit id="PageExtension 73301075 - Action 1101333899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>&amp;External Documents</source>
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNBETFNExtDocs - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNExtDocs - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 4166615090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+        <trans-unit id="PageExtension 73301075 - Action 716614135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Open the list of attached external documents.</source>
           <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNBETFNExtDocsNew - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNExtDocsNew - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 73301075 - Action 4166615090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
+        <trans-unit id="PageExtension 73301075 - Action 716614135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>&amp;External Documents</source>
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNBETFNExtDocsNew - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Ord Lt Ext - Action BETFNExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 73301075 - Control 3792008981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 942220850">
           <source>Specifies the Last Tracking ID.</source>
@@ -279453,29 +279651,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BET FN Create Shipping Label - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 2434734830 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+        <trans-unit id="PageExtension 1948985826 - Action 1101333899 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Open the list of attached external documents.</source>
           <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNBETFNExtDocs - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNExtDocs - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 2434734830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+        <trans-unit id="PageExtension 1948985826 - Action 1101333899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>&amp;External Documents</source>
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNBETFNExtDocs - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNExtDocs - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 4166615090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+        <trans-unit id="PageExtension 1948985826 - Action 716614135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Open the list of attached external documents.</source>
           <target state="translated">Öffnet die Liste zugeordneter Externer Dokumente.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNBETFNExtDocsNew - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNExtDocsNew - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1948985826 - Action 4166615090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
+        <trans-unit id="PageExtension 1948985826 - Action 716614135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>&amp;External Documents</source>
           <target state="translated">&amp;Externe Dokumente</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNBETFNExtDocsNew - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Return Order Ext - Action BETFNExtDocsNew - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1948985826 - Control 899270867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1598289728">
           <source>Specifies the type of the return order.</source>
@@ -279759,6 +279957,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Salespersons Purchasers - Action BET FN Model Status Matrix - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 284741483 - Control 2952946116 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
+          <source>Specifies the value of the Export Document Attachment Type Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship Label Setup Ext - Control BET FN Exp. D. Att. Type Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 284741483 - Control 364524697 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
+          <source>Specifies the value of the Label Attachment Type Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship Label Setup Ext - Control BET FN Label Att. Type Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 284741483 - Control 3772090778 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
+          <source>Specifies the value of the Return Label Attachment Type Code field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship Label Setup Ext - Control BET FN Ret. L. Att. Type Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2260503591 - Control 334548706 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1187003046">
           <source>Specifies the Name 2.</source>
           <target state="translated">Gibt 'Absender Name 2' an.</target>
@@ -279812,24 +280028,6 @@
           <target state="translated">Gibt die Herkunftsnr. für die Herkunftsadresse an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship To Address List - Control BET FN Src Shp To Addr Cust No - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 459238939 - Control 2952946116 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
-          <source>Specifies the value of the Export Document Attachment Type Code field.</source>
-          <target state="translated">Gibt den Wert des Feldes 'Exportdokument Anhangstypencode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship. Label Setup Ext. - Control BET FN Exp. D. Att. Type Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 459238939 - Control 364524697 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
-          <source>Specifies the value of the Label Attachment Type Code field.</source>
-          <target state="translated">Gibt den Wert des Feldes 'Label Anhangstypencode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship. Label Setup Ext. - Control BET FN Label Att. Type Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 459238939 - Control 3772090778 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 270261442">
-          <source>Specifies the value of the Return Label Attachment Type Code field.</source>
-          <target state="translated">Gibt den Wert des Feldes 'Retourenlabel Anhangstypencode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Ship. Label Setup Ext. - Control BET FN Ret. L. Att. Type Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3866968106 - Control 1880605904 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Specifies if the freight will be calculated.</source>
@@ -299853,6 +300051,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Salesperson Purchr Ext - Field BET FN Regular Branch - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 284741483 - Field 2952946116 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
+          <source>Export Document Attachment Type Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship Label Setup Ext - Field BET FN Exp. D. Att. Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 284741483 - Field 364524697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
+          <source>Label Attachment Type Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship Label Setup Ext - Field BET FN Label Att. Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 284741483 - Field 3772090778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
+          <source>Return Label Attachment Type Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship Label Setup Ext - Field BET FN Ret. L. Att. Type Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2260503591 - Field 1880425774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1187003046">
           <source>Distribution Center</source>
           <target state="translated">Zentrallager</target>
@@ -299876,24 +300092,6 @@
           <target state="translated">Herkunft Lief.-an-Adr.Debitorennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship To Address Ext - Field BET FN Src Shp To Addr Cust No - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 459238939 - Field 2952946116 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
-          <source>Export Document Attachment Type Code</source>
-          <target state="translated">Exportdokument Anhangstypencode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship. Label Setup Ext. - Field BET FN Exp. D. Att. Type Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 459238939 - Field 364524697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
-          <source>Label Attachment Type Code</source>
-          <target state="translated">Label Anhangstypencode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship. Label Setup Ext. - Field BET FN Label Att. Type Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 459238939 - Field 3772090778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 270261442">
-          <source>Return Label Attachment Type Code</source>
-          <target state="translated">Retourenlabel Anhangstypencode</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Ship. Label Setup Ext. - Field BET FN Ret. L. Att. Type Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3266935831 - Field 1880605904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3470333905">
           <source>Calculate Freight</source>
@@ -303375,6 +303573,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN FN Doc Stg Provider - EnumValue URL - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3997433177 - EnumValue 3500612037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Azure Blob Storage</source>
+          <target state="translated">Azure Blob Storage</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN FN Doc Stg Provider Ex - EnumValue Azure Blob Storage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3997433177 - EnumValue 1077084127 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Database</source>
+          <target state="translated">Datenbank</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN FN Doc Stg Provider Ex - EnumValue Database - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3997433177 - EnumValue 3003898253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>URL</source>
+          <target state="translated">URL</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN FN Doc Stg Provider Ex - EnumValue URL - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 3226856502 - EnumValue 2336152139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Availability</source>
           <target state="translated">Verfügbarkeit</target>
@@ -304155,24 +304371,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Prod Order Src Type Ext - EnumValue BET FN Item Group - Property Caption</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 3260919340 - EnumValue 334256255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
-          <source>Package Header</source>
-          <target state="translated">Paketkopf</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue Package Header - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 3260919340 - EnumValue 135934865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
-          <source>Package Header Archive</source>
-          <target state="translated">Paketkopf Archiv</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue Package Header Archive - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 2774623357 - EnumValue 1932313237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 149599118">
-          <source>Fashion Documents</source>
-          <target state="translated">Externe Dokumente</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Save Label Type Ext. - EnumValue BET FN Fashion Documents - Property Caption</note>
-        </trans-unit>
         <trans-unit id="EnumExtension 3665079878 - EnumValue 3068318314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1788069285">
           <source>Package Received</source>
           <target state="translated">Paket angenommen</target>
@@ -304184,6 +304382,24 @@
           <target state="translated">Pack.Rec.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Report Sel. Usage Ext. - EnumValue BET FN Pack.Rec. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3260919340 - EnumValue 571664850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
+          <source>Package Header</source>
+          <target state="translated">Paketkopf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue BET FN Package Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3260919340 - EnumValue 3014351984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1882766692">
+          <source>Package Header Archive</source>
+          <target state="translated">Paketkopf Archiv</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN SAL Source Type - EnumValue BET FN Package Header Archive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3725018335 - EnumValue 1932313237 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 149599118">
+          <source>External Documents</source>
+          <target state="translated">Externe Dokumente</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Save Label Type Ext - EnumValue BET FN Fashion Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3873175588 - EnumValue 1799743097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3120898174">
           <source>Advice</source>

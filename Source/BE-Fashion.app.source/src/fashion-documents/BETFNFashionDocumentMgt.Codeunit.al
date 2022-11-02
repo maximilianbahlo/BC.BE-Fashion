@@ -53,6 +53,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         TempBlob: Codeunit "Temp Blob";
         PictureInStream: InStream;
         PictureName: Text;
+        CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
     begin
         TempBlob.CreateInStream(PictureInStream);
 
@@ -66,7 +67,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             // TODO: Storage type by assigned type
             BETFNFashionDocument."Storage Type Ex" := BETFNFashionDocument."Storage Type Ex"::Database;
             BETFNFashionDocument.Modify(true);
-        end;
+        end else
+            Error(CouldNotTakePictureErr);
     end;
 
     /// <summary>
