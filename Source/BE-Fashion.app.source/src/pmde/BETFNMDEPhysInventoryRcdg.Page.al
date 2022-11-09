@@ -121,11 +121,13 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 Image = Warehouse;
                 Promoted = true;
                 PromotedCategory = Process;
-                ToolTip = 'Choose manual Location';
+                ToolTip = 'Select manual Location';
 
                 trigger OnAction()
                 begin
                     SelectLocation(Rec);
+                    if (Rec."Location Code" <> '') and (Rec."Location Code" <> xRec."Location Code") then
+                        LocationScan(Rec, Rec."Location Code");
                 end;
             }
             action("Select Phys. Inventory Order")
@@ -135,11 +137,13 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 Image = PhysicalInventory;
                 Promoted = true;
                 PromotedCategory = Process;
-                ToolTip = 'Select manuel Phys. Inventory Order';
+                ToolTip = 'Select manual Phys. Inventory Order';
 
                 trigger OnAction()
                 begin
                     SelectPhysInvtOrder(Rec);
+                    if (Rec."Phys. Inventory Order No." <> '') and (Rec."Phys. Inventory Order No." <> xRec."Phys. Inventory Order No.") then
+                        PhysInventoryScan(Rec, Rec."Phys. Inventory Order No.");
                 end;
             }
             action("Select Phys. Inventory Recording")
@@ -149,11 +153,13 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 Image = PhysicalInventoryLedger;
                 Promoted = true;
                 PromotedCategory = Process;
-                ToolTip = 'Select manuel Phys. Inventory Recording';
+                ToolTip = 'Select manual Phys. Inventory Recording';
 
                 trigger OnAction()
                 begin
                     SelectPhysInvtRec(Rec);
+                    if (Rec."Phys. Inventory Recording No." <> 0) and (Rec."Phys. Inventory Recording No." <> xRec."Phys. Inventory Recording No.") then
+                        RecordingScan(Rec, format(Rec."Phys. Inventory Recording No."));
                 end;
             }
             action("Insert Quantity")
@@ -163,7 +169,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 Image = Calculate;
                 Promoted = true;
                 PromotedCategory = Process;
-                ToolTip = 'manuel Insert Quantity';
+                ToolTip = 'Select manual Insert Quantity';
 
                 trigger OnAction()
                 begin
@@ -209,17 +215,15 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         InventoryOrderLbl: Label 'Phys. Inventory Order';
         newRecordingLbl: Label 'New Recording';
         ItemLbl: Label 'Item';
+        ChooseLocationLbl: Label 'Choose Location';
 
     local procedure InitializeButton()
-    var
-        ChooseLocationLbl: Label 'Choose Location';
-        WarehouseReceiptLbl: Label 'Whse. Receipt';
     begin
         //Anzeige je Nach Status
-        if TempMDEProcess_GTT."Location Code" <> '' then begin
+        if Rec."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
 
-            CurrPage.BETADDButton.Text(WarehouseReceiptLbl);
+            CurrPage.BETADDButton.Text(InventoryOrderLbl);
         end else begin
             ScanState_G := ScanState_G::Location;
 
@@ -249,17 +253,14 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     end;
 
     local procedure InitializeScanField()
-    var
-        ChooseWarehouseReceiptLbl: Label 'Choose Whse. Receipt';
-        LocationLbl: Label 'Location';
     begin
         //Anzeige je Nach Status
-        if TempMDEProcess_GTT."Location Code" <> '' then begin
+        if Rec."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
-            CurrPage.BETFNScanField.Caption(ChooseWarehouseReceiptLbl);
+            CurrPage.BETFNScanField.Caption(InventoryOrderLbl);
         end else begin
             ScanState_G := ScanState_G::Location;
-            CurrPage.BETFNScanField.Caption(LocationLbl);
+            CurrPage.BETFNScanField.Caption(ChooseLocationLbl);
         end;
         CurrPage.BETFNScanField.Create();
         Cancel_G := false;
@@ -360,8 +361,12 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
         ErrorMessage_L: Text;
+        Value2: Integer;
     begin
-        if MDEPhysInventoryMgt_LC.PhysInvRecordingCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
+        if not Evaluate(Value2, Value_P) then
+            Value2 := 0;
+
+        if MDEPhysInventoryMgt_LC.PhysInvRecordingCodeIsValid(MDEProcess_PT, Value2, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(newRecordingLbl);
 
@@ -398,7 +403,8 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEPhysInventoryMgt_LC.CreateNewPhysInvtRecording(MDEProcess_PT);
         CurrPage.BETADDToggleSwitch.State(false);
         Cancel_G := false;
-        ScanState_G := ScanState_G::Item
+        ScanState_G := ScanState_G::Item;
+        CurrPage.BETFNScanField.Caption(ItemLbl);
     end;
 
     local procedure SelectLocation(var MDEProcess_PT: Record "BET FN MDE Process")

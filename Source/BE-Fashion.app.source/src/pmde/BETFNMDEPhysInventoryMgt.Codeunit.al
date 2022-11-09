@@ -102,7 +102,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
-    procedure PhysInvRecordingCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
+    procedure PhysInvRecordingCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Integer; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
         PhysInvNotFoundTxt: Label '%1 (%2) was not found.', Comment = '%1 %2';
@@ -128,7 +128,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        //WarehouseEmployee_LT.SetRange(Default,true);
+        WarehouseEmployee_LT.SetRange(Default, true);
         if WarehouseEmployee_LT.FindFirst() then begin
             if WarehouseEmployee_LT.Count = 1 then begin
                 if Location_LT.Get(WarehouseEmployee_LT."Location Code") then
@@ -379,11 +379,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure CreateNewPhysInvtRecording(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
-        CreatePhysInvRecQst: Label 'Do you really want to cretae a new Phys. Inventory Recording?', Comment = '%1';
     begin
-        if not Confirm(CreatePhysInvRecQst) then
-            exit;
-
         MDEProcess_PT.TestField("Location Code");
         MDEProcess_PT.TestField("Phys. Inventory Order No.");
         PhysInvtRecordHeader_LT.Init();
