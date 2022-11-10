@@ -33,28 +33,11 @@ page 5407707 "BET FN MDE Phys Invt Activ"
                         ApplicationArea = All;
                         Caption = 'Warehouse Phys. Inventory';
                         RunObject = Page "BET FN MDE Phys Inventory Bin";
-                        RunPageMode = View;
+                        RunPageMode = Edit;
                         ToolTip = 'Starts a Warehouse Bin Inventory.';
                         Image = TileReport;
                     }
                 }
-            }
-        }
-    }
-
-    actions
-    {
-        area(processing)
-        {
-            action(Picking)
-            {
-                ApplicationArea = All;
-                Caption = 'Picking';
-                ToolTip = 'Specifies the Picking.';
-                Image = FaultDefault;
-                Promoted = true;
-                PromotedCategory = Process;
-                RunObject = Page "BET FN MDE Pick Whse Activity";
             }
         }
     }

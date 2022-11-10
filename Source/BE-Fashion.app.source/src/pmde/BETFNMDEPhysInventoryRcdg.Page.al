@@ -222,11 +222,9 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         //Anzeige je Nach Status
         if Rec."Location Code" <> '' then begin
             ScanState_G := ScanState_G::"Phys.Inventory";
-
             CurrPage.BETADDButton.Text(InventoryOrderLbl);
         end else begin
             ScanState_G := ScanState_G::Location;
-
             CurrPage.BETADDButton.Text(ChooseLocationLbl);
         end;
         Cancel_G := false;
@@ -263,6 +261,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             CurrPage.BETFNScanField.Caption(ChooseLocationLbl);
         end;
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
         Cancel_G := false;
     end;
 

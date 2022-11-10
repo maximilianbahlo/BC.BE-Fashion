@@ -6,7 +6,10 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 {
     Caption = 'Physical Inventory';
     DataCaptionExpression = BinLbl;
-    Editable = false;
+    //Editable = false;
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = true;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
@@ -67,64 +70,69 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Location in the Process.';
+                Editable = false;
             }
             field("Zone Code"; Rec."Zone Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Zone in the Location.';
+                Editable = false;
             }
             field("Bin Code"; Rec."Bin Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Bin in the Location.';
+                Editable = false;
             }
             field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Item Number.';
+                Editable = false;
             }
             field(Colour; Rec.Colour)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Colour of the Item.';
+                Editable = false;
             }
             field("Size Run"; Rec."Size Run")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Size Run of the Item.';
+                Editable = false;
             }
             field(Size; Rec.Size)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Size from the Item.';
+                Editable = false;
             }
             field(Quantity; Rec.Quantity)
             {
                 ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
-                Editable = false;
+                Editable = true;
                 ToolTip = 'Specifies the quantity for recording. Start with Quantity =1.';
 
-                trigger OnAssistEdit()
+                trigger OnValidate()
+                var
+                    ValidateQtyErr: Label 'Quantity input is only possible via Numpad.';
                 begin
-                    SetScanFactor();
+                    Error(ValidateQtyErr);
                 end;
 
-                trigger OnDrillDown()
+                trigger OnLookup(var Text: Text): Boolean
                 begin
-                    SetScanFactor();
+                    SetQuantity(Rec);
                 end;
             }
             field("Total Quantity Expected"; Rec."Total Quantity Expected")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the expected Quantity of the SKU.';
-            }
-            field("Total Quantity"; Rec."Total Quantity")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the total scanned quantity.';
+                Editable = false;
             }
         }
     }
@@ -143,8 +151,13 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ToolTip = 'Show all assigned Location of warehouse employee.';
 
                 trigger OnAction()
+                var
+                    xBETFNMDEProcess: Record "BET FN MDE Process";
                 begin
+                    xBETFNMDEProcess := Rec;
                     SelectLocation(Rec);
+                    if (Rec."Location Code" <> '') and (Rec."Location Code" <> xBETFNMDEProcess."Location Code") then
+                        LocationScan(Rec, Rec."Location Code");
                 end;
             }
             action("Insert Quantity")
@@ -215,8 +228,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         ScanState_G: Option Bin,Item,Location;
         BinLbl: Label 'Bin';
         Cancel_G: Boolean;
-        DeactivateScan_G: Boolean;
-        ConfirmBeforeCloseQst: Label 'The Invetory was not registered.\Do you really want to close, because the Scan results will be  lost.';
+        ConfirmBeforeCloseQst: Label 'The Invetory was not registered.\Do you really want to close, because the Scan results will be lost.';
         CanceldbyUserErr: Label 'Canceld by User.';
 
     local procedure InitializeButton()
@@ -225,13 +237,11 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         ChooseLocationLbl: Label 'Choose Location';
     begin
         //Anzeige je Nach Status
-        if TempMDEProcess_GTT."Location Code" <> '' then begin
+        if Rec."Location Code" <> '' then begin
             ScanState_G := ScanState_G::Bin;
-
             CurrPage.BETADDButton.Text(RegisterLbl);
         end else begin
             ScanState_G := ScanState_G::Location;
-
             CurrPage.BETADDButton.Text(ChooseLocationLbl);
         end;
         Cancel_G := false;
@@ -259,18 +269,15 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         LocationLbl: Label 'Location';
     begin
         //Anzeige je Nach Status
-        if TempMDEProcess_GTT."Location Code" <> '' then begin
+        if Rec."Location Code" <> '' then begin
             ScanState_G := ScanState_G::Bin;
-
             CurrPage.BETFNScanField.Caption(BinLbl);
-            CurrPage.BETFNScanField.Focus();
         end else begin
             ScanState_G := ScanState_G::Location;
-
             CurrPage.BETFNScanField.Caption(LocationLbl);
-            CurrPage.BETFNScanField.Focus();
         end;
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
         Cancel_G := false;
     end;
 
@@ -421,9 +428,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
-        DeactivateScan_G := true;
         TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
-        DeactivateScan_G := false;
         UpdateTotals(TempMDEProcess_GTT);
     end;
 
