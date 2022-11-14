@@ -16,6 +16,7 @@ page 5079304 "BET FN BE-Fashion Contact"
                 Caption = 'Standard Banner';
                 Editable = false;
                 Visible = TopBannerVisible;
+
                 field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
                 {
                     ApplicationArea = All;
@@ -23,14 +24,23 @@ page 5079304 "BET FN BE-Fashion Contact"
                     ShowCaption = false;
                 }
             }
-            group(Control11)
+            group("Contact Information")
             {
-                Visible = true;
+                Editable = false;
                 ShowCaption = false;
-                group("Contact Information")
+
+                field(TestPeriod; TestPeriodLbl)
                 {
-                    Caption = 'The test period has ended. Do you have questions or need more information?';
-                    InstructionalText = 'Contact us by phone or email. We will reply to you within the next 2 working days.';
+                    ApplicationArea = Basic, Suite;
+                    Editable = false;
+                    ShowCaption = false;
+                    Style = Strong;
+                }
+                field(Contact; ContactLbl)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Editable = false;
+                    ShowCaption = false;
                 }
                 field(EmailAdress; EmailAdressLbl)
                 {
@@ -89,6 +99,8 @@ page 5079304 "BET FN BE-Fashion Contact"
         EmailAdressLbl: Label 'be-fashion-info@be-terna.com';
         EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com';
         UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
+        TestPeriodLbl: Label 'The test period has ended. Do you have questions or need more information?';
+        ContactLbl: Label 'Contact us by phone or email. We will reply to you within the next 2 working days.';
         MediaRepositoryDone: Record "Media Repository";
         MediaRepositoryStandard: Record "Media Repository";
         MediaResourcesDone: Record "Media Resources";
