@@ -386,9 +386,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Caption = 'Item Card';
                     Tooltip = 'Item Card';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
                     RunObject = Page "BET FN Model Card";
                     RunPageLink = "No." = FIELD("Item No.");
                 }

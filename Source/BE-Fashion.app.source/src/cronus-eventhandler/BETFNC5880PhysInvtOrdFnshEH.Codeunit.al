@@ -19,7 +19,16 @@ codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
         PhysInvtOrderFinishFcts_LC: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
     begin
         // [cronus-object-functions] Allow Phys. Inventory Order Lines without recording
-        PhysInvtOrderFinishFcts_LC.CheckPhysInventoryOrderLine(PhysInvtOrderHeader,PhysInvtOrderLine,Item,IsHandled);
+        PhysInvtOrderFinishFcts_LC.CheckPhysInventoryOrderLine(PhysInvtOrderHeader, PhysInvtOrderLine, Item, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", 'OnCodeOnAfterSetFilters', '', false, false)]
+    local procedure OnCodeOnAfterSetFilters(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        BETFNPhysInvtOrdFnshFuncs: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
+    begin
+        // Sets "On Recording Lines" true on all Order Lines to solve the testfield
+        BETFNPhysInvtOrdFnshFuncs.OnAfterSetFilters(PhysInvtOrderLine);
     end;
 }
 

@@ -29,41 +29,46 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
 
     procedure CheckPhysInventoryOrderLine(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; var Item_PT: Record Item; var IsHandled_P: Boolean);
     var
-      PhysInvtOrderLine2_LT: Record "Phys. Invt. Order Line";
-      ErrorText_L: Text[250];
+        PhysInvtOrderLine2_LT: Record "Phys. Invt. Order Line";
+        ErrorText_L: Text[250];
     begin
-      // beterna CLI 20.05.2021
-      // Allow Phys. Inventory Order Lines without recording --> Code copied and modified from COD5880 "Phys. Invt. Order Finish" Procedure "CheckOrderLine"
-      CheckLine_FN(PhysInvtOrderLine_PT);
-      Item_PT.Get(PhysInvtOrderLine_PT."Item No.");
-      Item_PT.TestField(Blocked, false);
+        // beterna CLI 20.05.2021
+        // Allow Phys. Inventory Order Lines without recording --> Code copied and modified from COD5880 "Phys. Invt. Order Finish" Procedure "CheckOrderLine"
+        CheckLine_FN(PhysInvtOrderLine_PT);
+        Item_PT.Get(PhysInvtOrderLine_PT."Item No.");
+        Item_PT.TestField(Blocked, false);
 
-      IsHandled_P := false;
-      OnBeforeGetSamePhysInvtOrderLine_FN(PhysInvtOrderLine_PT,PhysInvtOrderHeader_PT,IsHandled_P,PhysInvtOrderLine2_LT);
-      if not IsHandled_P then
-        if PhysInvtOrderHeader_PT.GetSamePhysInvtOrderLine(
-          PhysInvtOrderLine_PT, ErrorText_L, PhysInvtOrderLine2_LT) > 1
-        then
-          Error(ErrorText_L);
-      IsHandled_P := true;
+        IsHandled_P := false;
+        OnBeforeGetSamePhysInvtOrderLine_FN(PhysInvtOrderLine_PT, PhysInvtOrderHeader_PT, IsHandled_P, PhysInvtOrderLine2_LT);
+        if not IsHandled_P then
+            if PhysInvtOrderHeader_PT.GetSamePhysInvtOrderLine(
+              PhysInvtOrderLine_PT, ErrorText_L, PhysInvtOrderLine2_LT) > 1
+            then
+                Error(ErrorText_L);
+        IsHandled_P := true;
     end;
 
     local procedure CheckLine_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line");
     begin
-      // beterna CLI 20.05.2021
-      // Allow Phys. Inventory Order Lines without recording
-      PhysInvtOrderLine_PT.TestField("Item No.");
-      PhysInvtOrderLine_PT.TestField("Qty. Exp. Calculated", true);
-      PhysInvtOrderLine_PT.TestQtyExpected;
+        // beterna CLI 20.05.2021
+        // Allow Phys. Inventory Order Lines without recording
+        PhysInvtOrderLine_PT.TestField("Item No.");
+        PhysInvtOrderLine_PT.TestField("Qty. Exp. Calculated", true);
+        PhysInvtOrderLine_PT.TestQtyExpected;
 
-      IF PhysInvtOrderLine_PT."On Recording Lines" THEN
-        PhysInvtOrderLine_PT.TestQtyRecorded;
+        IF PhysInvtOrderLine_PT."On Recording Lines" THEN
+            PhysInvtOrderLine_PT.TestQtyRecorded;
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSamePhysInvtOrderLine_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var IsHandled: Boolean; var PhysInvtOrderLine2: Record "Phys. Invt. Order Line")
     begin
-      // beterna CLI 20.05.2021
+        // beterna CLI 20.05.2021
+    end;
+
+    procedure OnAfterSetFilters(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
+        PhysInvtOrderLine.ModifyAll("On Recording Lines", true);
     end;
 }
 

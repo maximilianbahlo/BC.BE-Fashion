@@ -8,7 +8,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     DataCaptionExpression = RecordingLbl;
     DeleteAllowed = false;
     InsertAllowed = false;
-    ModifyAllowed = false;
+    ModifyAllowed = true;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
@@ -69,43 +69,62 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current Location.';
+                Editable = false;
             }
             field("Phys. Inventory Order No."; Rec."Phys. Inventory Order No.")
             {
                 ApplicationArea = All;
                 Caption = 'Order No.';
                 ToolTip = 'Specifies the current inventory order number.';
+                Editable = false;
             }
             field("Phys. Inventory Recording No."; Rec."Phys. Inventory Recording No.")
             {
                 ApplicationArea = All;
                 Caption = 'Recording No.';
                 ToolTip = 'Specifies the current recording no.';
+                Editable = false;
             }
             field("Item No."; Rec."Item No.")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current item number.';
+                Editable = false;
             }
             field(Colour; Rec.Colour)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current colour of the current Item.';
+                Editable = false;
             }
             field("Size Run"; Rec."Size Run")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current size run.';
+                Editable = false;
             }
             field(Size; Rec.Size)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current size.';
+                Editable = false;
             }
             field(Quantity; Rec.Quantity)
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the current quantity.';
+
+                trigger OnValidate()
+                var
+                    ValidateQtyErr: Label 'Quantity input is only possible via Numpad.';
+                begin
+                    Error(ValidateQtyErr);
+                end;
+
+                trigger OnLookup(var Text: Text): Boolean
+                begin
+                    SetQuantity(Rec);
+                end;
             }
         }
     }

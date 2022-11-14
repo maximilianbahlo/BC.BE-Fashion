@@ -6,7 +6,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 {
     Caption = 'Physical Inventory';
     DataCaptionExpression = BinLbl;
-    //Editable = false;
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = true;

@@ -24,7 +24,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
                         ApplicationArea = All;
                         Caption = 'Phys. Inventory Recording';
                         RunObject = Page "BET FN MDE Phys Inventory Rcdg";
-                        RunPageMode = View;
+                        RunPageMode = Edit;
                         ToolTip = 'Start the Inventory Recording Proccess without Bin.';
                         Image = TileReport;
                     }
