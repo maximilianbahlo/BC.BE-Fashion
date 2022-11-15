@@ -796,6 +796,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             VERPACLine_LT."Source Subtype" := 0;
             VERPACLine_LT."Source No." := PackageHeaderArchive_PT."No.";
 
+            OnCreateVERPACOnBeforeDtlVPackLnInsert(VERPACLine_LT, PackageHeaderArchive_PT);
             VERPACLine_LT.Insert();
 
         until PackageHeaderArchive_PT.Next() = 0;
@@ -942,5 +943,10 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateVERPACOnBeforeDtlVPackLnInsert(var BETFNVERPACLine: Record "BET FN VERPAC Line"; var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive")
+    begin
     end;
 }
