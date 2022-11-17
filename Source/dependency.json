@@ -58,5 +58,16 @@
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 1
+    },
+    {
+        "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
+        "Name":  "BE-Fashion Tests",
+        "Publisher":  "BE-terna",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "",
+		"SourceDir": "BC.BE-Fashion\\Source\\BE-Fashion-Tests.app.source",
+		"NavAppSyncMode": "Add",
+		"UseDevEndpoint": 1
     }
 ]
