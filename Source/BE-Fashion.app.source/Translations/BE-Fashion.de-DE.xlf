@@ -96099,12 +96099,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Phys Inventory Mgt - Method CreateMDEScanBuffer - NamedType CantCancelErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3853089843 - Method 2034654358 - NamedType 862536551" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you really want to cretae a new Phys. Inventory Recording?</source>
-          <target state="translated">Möchten Sie wirklich eine neue Inventurerfassung erstellen?</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Phys Inventory Mgt - Method CreateNewPhysInvtRecording - NamedType CreatePhysInvRecQst</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3853089843 - Method 2181071888 - NamedType 1550123095" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity must be 0 or 1 for serial no. tracking.</source>
           <target state="translated">Menge darf für Seriennr.-Verfolgung nur 0 oder 1 sein.</target>
@@ -109167,6 +109161,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 1341770390" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact us by phone or email. We will reply to you within the next 2 working days.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType ContactLbl</note>
+        </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 4251469320" size-unit="char" translate="yes" xml:space="preserve">
           <source>be-fashion-info@be-terna.com</source>
           <target state="translated">be-fashion-info@be-terna.com</target>
@@ -109185,23 +109185,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType PhoneNoLbl</note>
         </trans-unit>
+        <trans-unit id="Page 463509775 - NamedType 292275739" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The test period has ended. Do you have questions or need more information?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType TestPeriodLbl</note>
+        </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 267657989" size-unit="char" translate="yes" xml:space="preserve">
           <source>https://www.be-terna.com/de/industrien/fashion</source>
           <target state="translated">https://www.be-terna.com/de/industrien/fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType UrlTxt</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - Control 4058819640 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Contact us by phone or email. We will reply to you within the next 2 working days.</source>
-          <target state="translated">Kontaktieren Sie uns telefonisch oder per E-Mail. Wir werden Ihnen innerhalb der nächsten 2 Werktage antworten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property InstructionalText</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - Control 4058819640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The test period has ended. Do you have questions or need more information?</source>
-          <target state="translated">Die Testphase ist beendet. Haben Sie Fragen oder benötigen Sie weitere Informationen?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - Control 1121962313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Standard Banner</source>
@@ -179044,8 +179038,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType CanceldbyUserErr</note>
         </trans-unit>
         <trans-unit id="Page 459468534 - NamedType 3895352469" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Invetory was not registered.\Do you really want to close, because the Scan results will be  lost.</source>
-          <target state="translated">Die Inventur wurde nicht registriert.\Wirklich schließen, die Scanergebnisse gehen verloren.</target>
+          <source>The Invetory was not registered.\Do you really want to close, because the Scan results will be lost.</source>
+          <target state="translated">Die Inventur wurde nicht registriert. Möchten Sie die Seite wirklich schließen? Die Scanergebnisse gehen verloren.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType ConfirmBeforeCloseQst</note>
         </trans-unit>
@@ -179133,6 +179128,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Control Quantity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 459468534 - Control 2704404533 - Method 2126772001 - NamedType 273698993" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity input is only possible via Numpad.</source>
+          <target state="translated">Die Mengeneingabe ist nur mit dem Numpad möglich.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Control Quantity - Method OnValidate - NamedType ValidateQtyErr</note>
+        </trans-unit>
         <trans-unit id="Page 459468534 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Size from the Item.</source>
           <target state="translated">Gibt die Größe des Artikels an.</target>
@@ -179144,12 +179145,6 @@
           <target state="translated">Gibt den Größengang des Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Control Size Run - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 459468534 - Control 346344467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the total scanned quantity.</source>
-          <target state="translated">Gibt die gescannte Gesamtmenge an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - Control Total Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 459468534 - Control 3699881985 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the expected Quantity of the SKU.</source>
@@ -179223,6 +179218,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3729455775 - NamedType 4168285974" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose Location</source>
+          <target state="translated">Lagerort auswählen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - NamedType ChooseLocationLbl</note>
+        </trans-unit>
         <trans-unit id="Page 3729455775 - NamedType 4262576314" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phys. Inventory Order</source>
           <target state="translated">Inventurauftrag</target>
@@ -179252,30 +179253,6 @@
           <target state="translated">Erfassung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - NamedType RecordingLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3729455775 - Method 3795392058 - NamedType 4168285974" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose Location</source>
-          <target state="translated">Lagerort auswählen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeButton - NamedType ChooseLocationLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3729455775 - Method 3795392058 - NamedType 2353077229" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. Receipt</source>
-          <target state="translated">Bestellungen erstellen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeButton - NamedType WarehouseReceiptLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3729455775 - Method 2228586775 - NamedType 1879321210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose Whse. Receipt</source>
-          <target state="translated">Wareneingang auswählen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeScanField - NamedType ChooseWarehouseReceiptLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 3729455775 - Method 2228586775 - NamedType 3629245473" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Location</source>
-          <target state="translated">Lagerort</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Method InitializeScanField - NamedType LocationLbl</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Method 3341693812 - NamedType 44179640" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
@@ -179331,6 +179308,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Control Quantity - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3729455775 - Control 2704404533 - Method 2126772001 - NamedType 273698993" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity input is only possible via Numpad.</source>
+          <target state="translated">Die Mengeneingabe ist nur mit dem Numpad möglich.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Control Quantity - Method OnValidate - NamedType ValidateQtyErr</note>
+        </trans-unit>
         <trans-unit id="Page 3729455775 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current size.</source>
           <target state="translated">Gibt die aktuelle Größe an.</target>
@@ -179356,8 +179339,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Scan Result - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Action 4234426136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>manuel Insert Quantity</source>
-          <target state="translated">manuelle Mengeneingabe</target>
+          <source>Select manual Insert Quantity</source>
+          <target state="translated">Manuelle Mengeneingabe</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Insert Quantity - Property ToolTip</note>
         </trans-unit>
@@ -179368,8 +179352,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Insert Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Action 2085121119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose manual Location</source>
-          <target state="translated">Lagerort manuell auswählen.</target>
+          <source>Select manual Location</source>
+          <target state="translated">Lagerort manuell auswählen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Select Location - Property ToolTip</note>
         </trans-unit>
@@ -179380,8 +179365,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Select Location - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Action 3438960572 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select manuel Phys. Inventory Order</source>
+          <source>Select manual Phys. Inventory Order</source>
           <target state="translated">Inventurauftrag manuell auswählen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Select Phys. Inventory Order - Property ToolTip</note>
         </trans-unit>
@@ -179392,8 +179378,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Select Phys. Inventory Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3729455775 - Action 3559852029 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select manuel Phys. Inventory Recording</source>
+          <source>Select manual Phys. Inventory Recording</source>
           <target state="translated">Inventurerfassung manuell auswählen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Rcdg - Action Select Phys. Inventory Recording - Property ToolTip</note>
         </trans-unit>
@@ -179438,18 +179425,6 @@
           <target state="translated">Lagerplatzinventur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Warehouse Phys. Inventory - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3072380179 - Action 488496403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Picking.</source>
-          <target state="translated">Gibt 'Kommissionierung' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Picking - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3072380179 - Action 488496403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Picking</source>
-          <target state="translated">Kommissionierung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Picking - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 555366667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ADCS Scans</source>
