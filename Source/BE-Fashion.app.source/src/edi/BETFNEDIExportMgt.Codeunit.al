@@ -56,7 +56,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeSendSalesHeaderAsEDI(SalesHeader_LT, IsHandled);
+        If IsHandled then
+            exit;
         // BEDAV BL 18.03.2016
         // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
         // OUT PRICAT
@@ -1713,5 +1717,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
 
         exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSendSalesHeaderAsEDI(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
     end;
 }
