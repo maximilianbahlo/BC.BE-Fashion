@@ -1524,15 +1524,16 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreatePurchInvFromComDoc(var CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
+        Agent_LT: Record "BET FN Agent";
         CommissionLine_LT: Record "BET FN Commission Calcu Ln";
+        CommissionSetup_LT: Record "BET FN Commission Setup";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        Agent_LT: Record "BET FN Agent";
-        CommissionSetup_LT: Record "BET FN Commission Setup";
+        DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
-        DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
+        IsHandled: Boolean;
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
         CreatePurchaseLinesTxt: Label 'Create Purchase Lines ...';
@@ -1601,8 +1602,12 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommCalculationHeader_PT.Status := CommCalculationHeader_PT.Status::"in Invoice/Credit Memo";
         CommCalculationHeader_PT.Modify();
 
-        Clear(ReleasePurchDoc_LC);
-        ReleasePurchDoc_LC.PerformManualRelease(PurchaseHeader_LT);
+        IsHandled := false;
+        OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader_PT, PurchaseHeader_LT, IsHandled);
+        if not IsHandled then begin
+            Clear(ReleasePurchDoc_LC);
+            ReleasePurchDoc_LC.PerformManualRelease(PurchaseHeader_LT);
+        end;
 
         DialogManagement_LC.CloseDialog();
 
@@ -1837,6 +1842,13 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindCommission_CalcCommissionFromCommEntry(BETFNCommissionEntry: Record "BET FN Commission Entry"; var BETFNCommissionCalcuLn: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader: Record "BET FN Commission Calcu Hdr";
+                                                                         PurchaseHeader: Record "Purchase Header";
+                                                                         var IsHandled: Boolean);
     begin
     end;
 }
