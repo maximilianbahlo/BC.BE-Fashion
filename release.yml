@@ -6,11 +6,19 @@ pool:
     Agent.Name -equals $(AgentName)
 
 steps:
-- checkout: git://BC.DevToolkit/BC.DevToolkit
+- task: UniversalPackages@0
+  displayName: Get DevToolkit
+  inputs:
+    command: 'download'
+    downloadDirectory: '$(Agent.BuildDirectory)\BC.DevToolkit'
+    feedsToUse: 'internal'
+    vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+    vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
+    vstsPackageVersion: '*'
 - task: PowerShell@2
   displayName: 'Compose down project'
   inputs:
-    filePath: '$(Build.Repository.LocalPath)\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+    filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\Remove-ExistingNavContainer.ps1'
     arguments: '-BaseFolder $(BaseFolder)'
     errorActionPreference: 'continue'
     ignoreLASTEXITCODE: true
@@ -23,7 +31,7 @@ steps:
 - task: PowerShell@2
   displayName: 'InstallNavContainer' 
   inputs:
-    filePath: '$(Build.Repository.LocalPath)\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
+    filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\InstallNavContainer.ps1'
     arguments: >-
                 -BaseFolder "$(BaseFolder)\"
                 -ArtifactVersion $(ArtifactVersion)
