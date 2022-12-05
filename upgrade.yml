@@ -36,7 +36,7 @@ steps:
 - task: PowerShell@2
   displayName: 'Compose down project'
   inputs:
-    filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+    filePath: '$(System.DefaultWorkingDirectory)\BC.DevToolkit\Pipeline\Remove-ExistingNavContainer.ps1'
     arguments: '-BaseFolder $(BaseFolder)'
     errorActionPreference: 'continue'
     ignoreLASTEXITCODE: true
