@@ -16,6 +16,7 @@ codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
 
         BETSALRequestLog.TestField("Source Record ID");
         RecordRef := BETSALRequestLog."Source Record ID".GetRecord();
+        RecordRef.Find('=');
 
         if BETSALRequestShippingLabel."Shipping Label".HasValue() then begin
             BETSALRequestShippingLabel.CalcFields("Shipping Label");
