@@ -79,8 +79,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 var
                     WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
                 begin
+                    CurrPage.SaveRecord();
                     WarehouseReceiptFunctions_LC.GetSourceDocument_FN(Rec, PurchOrder_G);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }
