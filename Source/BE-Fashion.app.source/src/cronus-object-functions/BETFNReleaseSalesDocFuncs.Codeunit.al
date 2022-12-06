@@ -56,8 +56,13 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
     var
         SalesLine_LT: Record "Sales Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
         NoXForDocumentNoErr: Label 'No %5 for Document No. %1 Line No. %2 (Item No. %3, Variant %4).', Comment = '%1 %2 %3 %4 %5';
     begin
+        OnBeforeCheckPriceExists_FN(SalesHeader_PT, IsHandled, SkipCheckReleaseRestrictions);
+        if IsHandled then
+            exit;
+
         // beterna SKe 21.05.2019 - aus COD414
         // Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten
         if SalesHeader_PT."BET FN Created From Commission" then
@@ -192,5 +197,18 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         if ShouldSetStatusPrepayment then
             ReleaseSalesDocument.CalcAndUpdateVATOnLines(SalesHeader, SalesLineDummy);
     end;
+
+    procedure SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictionsParam: Boolean)
+    begin
+        SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPriceExists_FN(SalesHeader_PT: Record "Sales Header"; var IsHandled: Boolean; SkipCheckReleaseRestriction: Boolean)
+    begin
+    end;
+
+    var
+        SkipCheckReleaseRestrictions: Boolean;
 }
 

@@ -6,7 +6,7 @@
 codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeReleaseSalesDoc', '', false, false)]
-    local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
@@ -23,9 +23,11 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC.CheckExistsNotExplodeCombiItems_FN(SalesHeader);
 
         // [cronus-object-functions] Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten.
+        ReleaseSalesDocumentFcts_LC.SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictions);
         ReleaseSalesDocumentFcts_LC.CheckPriceExists_FN(SalesHeader);
 
         // [cronus-object-functions] Reklamation, Gutschrift: prüfen ob alle Verkaufszeilen einen Reklagrund enthalten.
+        SalesPostFunctions_LC.SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictions);
         SalesPostFunctions_LC.CheckReturnReason_FN(SalesHeader);
 
         // [intercompany] Prüfungen.

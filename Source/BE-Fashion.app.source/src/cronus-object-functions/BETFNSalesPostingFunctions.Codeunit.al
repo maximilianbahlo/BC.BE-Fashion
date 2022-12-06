@@ -461,6 +461,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if not FashionSetup."Check Sales Doc. Ret. Reason" then
             exit;
 
+        if SkipCheckReleaseRestrictions then
+            exit;
+
         SalesLine.Reset();
         SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
@@ -710,15 +713,17 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
     end;
 
-
-
-
-
-
+    procedure SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictionsParam: Boolean)
+    begin
+        SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesCrMemo_FNBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header")
     begin
     end;
+
+    var
+        SkipCheckReleaseRestrictions: Boolean;
 }
 
