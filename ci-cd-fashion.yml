@@ -10,12 +10,17 @@ resources:
   pipelines:
   - pipeline: controladdins-release-21-0
     project: BC.Controladdins
-    source: Release-21.0-FastBuild
+    source: Release-21.0-FastBuild2
     branch: releases/21-0
     trigger: true
   - pipeline: be-code-release-21-0
     project: BC.BE-Code
-    source: Release-21.0-FastBuild
+    source: Release-21.0-FastBuild2
+    branch: releases/21-0
+    trigger: true
+  - pipeline: shipping-labels-release-21-0
+    project: BC.Shipping-Labels
+    source: Release-21.0-FastBuild2
     branch: releases/21-0
     trigger: true
 
