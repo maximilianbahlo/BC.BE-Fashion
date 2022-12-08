@@ -1,0 +1,120 @@
+trigger:
+- users/ske/new-pipeline
+
+resources:
+  repositories:
+  - repository: Pipeline-Templates
+    type: git
+    name: BC.BE-Fashion/Pipeline-Templates
+    ref: main
+  pipelines:
+  - pipeline: controladdins-release-20-0
+    project: BC.Controladdins
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
+    trigger: true
+  - pipeline: be-code-release-20-0
+    project: BC.BE-Code
+    source: Release-20.0-FastBuild
+    branch: releases/20-0
+    trigger: true
+
+pool:
+  name: BC.BE-Fashion
+  demands:
+    Agent.ComputerName -equals BETLPZSRV01
+  timeoutInMinutes: 180
+  cancelTimeoutInMinutes: 30
+
+extends:
+  template: template.yml@Pipeline-Templates
+  parameters:
+    AdditionalFastBuildParams: "-EnableAppSourceCop"
+    AppSourceCountries: "de"
+    ArtifactCountry: "de"
+    ArtifactSelect: "Latest"
+    IsInsider: false
+    RunPublishPackagesStage: false
+    RunAppSourceValidationStage: false
+    RunRunTestsStage: false
+    downloadUniversalPackages:
+    - task: DownloadPackage@1
+      displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
+      inputs:
+        packageType: 'nuget'
+        feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
+        view: 'BC20'
+        definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
+        version: '20.1.0.39472'
+        downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+    - task: CopyFiles@2
+      displayName: 'Copy \nuget apps to .alpackages'
+      inputs:
+        SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+        Contents: |
+          **\BE-terna_*.app
+        TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
+        flattenFolders: true
+    - task: UniversalPackages@0
+      displayName: 'Download Shipping-Labels to .alpackages'
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+        feedsToUse: 'internal'
+        vstsFeed: '321ee7f4-bfd4-4670-85e8-f67d0be3b91e/d92c7235-6151-47a6-a2ad-a029b856340c'
+        vstsFeedPackage: '936badef-36d5-4243-996a-b68351d1e143'
+        vstsPackageVersion: '20.*'
+    - task: UniversalPackages@0
+      displayName: 'Download BC.BE-Code to .alpackages'
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+        feedsToUse: 'internal'
+        vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
+        vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
+        vstsPackageVersion: '20.*'
+    - task: UniversalPackages@0
+      displayName: 'Download BC.Controladdins to .alpackages'
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
+        feedsToUse: 'internal'
+        vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
+        vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
+        vstsPackageVersion: '20.*' 
+    deployToProdJobs:
+      - job: DeploymentProd
+        displayName: Deployment prod system
+        steps:
+        - script: echo deploy-prod
+    deployToTestJobs:
+      - deployment: DeploymentTest
+        displayName: 'Deploy to test system'
+        # creates an environment if it doesn't exist
+        environment: 'main-cloud'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+              - task: DownloadPipelineArtifact@2
+                displayName: 'Get compiled apps'
+                inputs:
+                  buildType: 'current'
+                  artifactName: 'compiled-apps'
+                  targetPath: '$(System.ArtifactsDirectory)'
+              - task: DeleteFiles@1
+                displayName: 'Clear deployment dir'
+                inputs:
+                  SourceFolder: 'D:\Apps\main-cloud\data\deployment\'
+                  Contents: '*.app'
+              - task: CopyFiles@2
+                displayName: 'Copy apps to deployment dir'
+                inputs:
+                  SourceFolder: '$(System.ArtifactsDirectory)'
+                  Contents: '*.app'
+                  TargetFolder: 'D:\Apps\main-cloud\data\deployment\'
+              - task: PowerShell@2
+                displayName: 'Deploy-Apps.ps1'
+                inputs:
+                  filePath: 'D:\Apps\main-cloud\links\Deploy-Apps.ps1'
+                  arguments: '-SyncMode "Add" -SkipTestApps'
