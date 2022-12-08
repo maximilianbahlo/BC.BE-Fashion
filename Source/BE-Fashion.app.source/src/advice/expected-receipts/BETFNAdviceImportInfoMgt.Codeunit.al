@@ -16,7 +16,12 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         LocationFilter_L: Text;
         ExpectedReceiptDateFilter_L: Text;
         BuyFromVendorNoFilter_L: Text;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateAndShowBuffer(AdviceInformationBufferMDE_PT, ShowFilterPage_P, IsHandled);
+        if IsHandled then
+            exit;
+
         AdviceInformationBufferMDE_PT.DeleteAll();
 
         // Page öffnen um die Filter anzuzeigen...
@@ -306,5 +311,10 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
     local procedure ShowAdviceInfo(ShowFilterPage_P: Boolean);
     begin
         CreateAndShowBufferForPurchaseOrdersAndAdvices(ShowFilterPage_P);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateAndShowBuffer(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE" temporary; ShowFilterPage_P: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
