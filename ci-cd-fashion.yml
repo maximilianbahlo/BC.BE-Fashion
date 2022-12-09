@@ -40,8 +40,8 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: false
-    RunRunTestsStage: false
+    RunAppSourceValidationStage: true
+    RunRunTestsStage: true
     downloadUniversalPackages:
     - task: DownloadPackage@1
       displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
