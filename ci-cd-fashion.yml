@@ -39,7 +39,7 @@ extends:
     ArtifactCountry: "de"
     ArtifactSelect: "Latest"
     IsInsider: false
-    RunPublishPackagesStage: false
+    RunPublishPackagesStage: true
     RunAppSourceValidationStage: false
     RunRunTestsStage: false
     downloadUniversalPackages:
