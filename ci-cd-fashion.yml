@@ -24,6 +24,16 @@ resources:
     branch: releases/21-0
     trigger: true
 
+variables:
+- name: MajorVersion
+  value: 21                 # manual setting
+- name: MinorVersion
+  value: 0                  # manual setting
+- name: isMain
+  value: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+- name: isRelease
+  value: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/releases/')]
+
 pool:
   name: BC.BE-Fashion
   demands:
@@ -43,6 +53,7 @@ extends:
     RunAppSourceValidationStage: false
     RunRunTestsStage: false
     downloadUniversalPackages:
+
     - task: DownloadPackage@1
       displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
       inputs:
@@ -68,7 +79,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '321ee7f4-bfd4-4670-85e8-f67d0be3b91e/d92c7235-6151-47a6-a2ad-a029b856340c'
         vstsFeedPackage: '936badef-36d5-4243-996a-b68351d1e143'
-        vstsPackageVersion: '21.*'
+        vstsPackageVersion: '$(MajorVersion).*'
     - task: UniversalPackages@0
       displayName: 'Download BC.BE-Code to .alpackages'
       inputs:
@@ -77,7 +88,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
         vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
-        vstsPackageVersion: '21.*'
+        vstsPackageVersion: '$(MajorVersion).*'
     - task: UniversalPackages@0
       displayName: 'Download BC.Controladdins to .alpackages'
       inputs:
@@ -86,7 +97,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
         vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
-        vstsPackageVersion: '21.*'
+        vstsPackageVersion: '$(MajorVersion).*'
     publishUniversalPackages:
     - task: UniversalPackages@0
       displayName: 'Publish main UniversalPackage'
@@ -98,7 +109,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-main'
         versionOption: 'custom'
-        versionPublish: '$(JobPackageVersion).$(Build.BuildId)'
+        versionPublish: '$(MajorVersion).$(MinorVersion).$(Build.BuildId)'
     - task: UniversalPackages@0
       displayName: 'Publish release UniversalPackage'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
@@ -109,7 +120,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-release'
         versionOption: 'custom'
-        versionPublish: '$(JobPackageVersion).$(Build.BuildId)'
+        versionPublish: '$(MajorVersion).$(MinorVersion).$(Build.BuildId)'
     - task: UniversalPackages@0
       displayName: 'Publish insider UniversalPackage'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'), eq(variables['IsInsider'], 'true'))
@@ -120,7 +131,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-insider'
         versionOption: 'custom'
-        versionPublish: '$(JobPackageVersion).$(Build.BuildId)'
+        versionPublish: '$(MajorVersion).$(MinorVersion).$(Build.BuildId)'
     deployToProdJobs:
       - job: DeploymentProd
         displayName: Deployment prod system
