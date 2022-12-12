@@ -343,8 +343,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         BETFNMDEPickWhseMgt.InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
-        UpdateXpansionControls();
         ClearPutBox();
+        UpdateXpansionControls();
     end;
 
     local procedure InitializeScanField()
@@ -424,12 +424,12 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         DeactivateScan_G := true;
         TempBETFNMDEProcess.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan_G := false;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure UpdateXpansionControls()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEPickWhseMgt.GetPutBoxLabelPickSingleOrder(TempBETFNMDEProcess));
-        CurrPage.BETFNScanField.Enable();
         CurrPage.BETFNScanField.Focus();
     end;
 
