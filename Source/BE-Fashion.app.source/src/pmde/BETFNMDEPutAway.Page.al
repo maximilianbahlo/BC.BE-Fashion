@@ -231,8 +231,8 @@ page 5407676 "BET FN MDE Put Away"
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
 
         end;
-        UpdateXpansionControlls();
         ClearPutBox();
+        UpdateXpansionControlls();
         DeactivateScan := false;
     end;
 
@@ -256,6 +256,7 @@ page 5407676 "BET FN MDE Put Away"
             exit;
         TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
         ClearPutBox();
+        UpdateXpansionControlls();
     end;
 
     /// <summary>
@@ -282,7 +283,6 @@ page 5407676 "BET FN MDE Put Away"
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
         end;
-        CurrPage.BETFNScanField.Focus();
     end;
 
     /// <summary>
@@ -318,6 +318,7 @@ page 5407676 "BET FN MDE Put Away"
         DeactivateScan := true;
         TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
+        UpdateXpansionControlls();
     end;
 
 }
