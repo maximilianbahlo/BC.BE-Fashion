@@ -171,6 +171,7 @@ page 5407678 "BET FN MDE Free Put Away"
         }
     }
 
+
     var
         WarehouseEmployee: Record "Warehouse Employee";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
@@ -303,8 +304,10 @@ page 5407678 "BET FN MDE Free Put Away"
         DeactivateScan := true;
         TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
-        CurrPage.BETFNScanField.Focus();
+        UpdateXpansionControls();
     end;
+
+
 
 }
 

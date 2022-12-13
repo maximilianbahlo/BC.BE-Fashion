@@ -280,7 +280,7 @@ page 5407677 "BET FN MDE Free Take"
         DeactivateScan := true;
         TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
-        CurrPage.BETFNScanField.Focus();
+        UpdateXpansionControls();
     end;
 
     #region Scan
