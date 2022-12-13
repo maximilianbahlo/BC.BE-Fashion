@@ -536,8 +536,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Caption = 'Create Item';
                 Tooltip = 'Create Item';
                 Image = NewItemNonStock;
-                Promoted = true;
-                PromotedIsBig = true;
                 trigger OnAction()
                 begin
                     // [licensing]
@@ -554,8 +552,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Ellipsis = true;
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+M';
-                Promoted = true;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -572,8 +568,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Caption = 'Activate cancel';
                 Tooltip = 'Activate cancel';
                 Image = CancelLine;
-                Promoted = true;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -589,8 +583,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Caption = 'Deactivate cancel';
                 Tooltip = 'Deactivate cancel';
                 Image = CancelLine;
-                Promoted = true;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin

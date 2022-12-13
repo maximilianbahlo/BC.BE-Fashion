@@ -78,10 +78,6 @@ page 5407523 "BET FN Related Sales Orders"
                     Caption = 'Show Document';
                     Tooltip = 'Show Document';
                     Image = Document;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin

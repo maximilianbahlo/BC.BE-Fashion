@@ -74,10 +74,6 @@ page 5407528 "BET FN Reld Sales Ords FactB"
                 Caption = 'Show Document';
                 Tooltip = 'Show Document';
                 Image = Document;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
