@@ -228,8 +228,8 @@ page 5407678 "BET FN MDE Free Put Away"
             if not BETFNMDEFreeMovementMgt.HandleScanFieldValidateFreePutAway(TempBETFNMDEProcess, Value, ErrorText) then
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
 
-            UpdateXpansionControls();
             ClearPutBox();
+            UpdateXpansionControls();
             DeactivateScan := false;
         end;
 
@@ -252,6 +252,7 @@ page 5407678 "BET FN MDE Free Put Away"
     begin
         TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
         ClearPutBox();
+        UpdateXpansionControls();
     end;
 
     /// <summary>
@@ -302,6 +303,7 @@ page 5407678 "BET FN MDE Free Put Away"
         DeactivateScan := true;
         TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
+        CurrPage.BETFNScanField.Focus();
     end;
 
 }

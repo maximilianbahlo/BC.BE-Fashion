@@ -395,6 +395,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
         ClearPutBox();
+        UpdateXpansionControls();
     end;
 
     local procedure ClearPutBox()
@@ -430,6 +431,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     local procedure UpdateXpansionControls()
     begin
         CurrPage.BETFNScanField.Caption(BETFNMDEPickWhseMgt.GetPutBoxLabelPickSingleOrder(TempBETFNMDEProcess));
+        CurrPage.BETADDToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
         CurrPage.BETFNScanField.Focus();
     end;
 

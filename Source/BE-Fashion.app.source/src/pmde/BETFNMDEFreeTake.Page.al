@@ -232,6 +232,7 @@ page 5407677 "BET FN MDE Free Take"
     begin
         TempBETFNMDEProcess."Is Cancel" := Value;
         ClearPutBox();
+        UpdateXpansionControls();
     end;
 
     /// <summary>
@@ -279,6 +280,7 @@ page 5407677 "BET FN MDE Free Take"
         DeactivateScan := true;
         TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
+        CurrPage.BETFNScanField.Focus();
     end;
 
     #region Scan
