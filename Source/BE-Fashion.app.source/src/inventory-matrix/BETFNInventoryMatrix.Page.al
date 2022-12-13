@@ -574,9 +574,12 @@ page 5079316 "BET FN Inventory Matrix"
                     }
                 }
             }
-            part(SubForm; "BET FN Inventory Matrix Subp")
+            group(AvailLines)
             {
-                ApplicationArea = All;
+                part(SubForm; "BET FN Inventory Matrix Subp")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
         area(factboxes)
