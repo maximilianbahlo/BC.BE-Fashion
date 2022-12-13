@@ -57,10 +57,6 @@ page 5594131 "BET FN Avg. Picking Chart"
                 ApplicationArea = All;
                 Caption = 'Refresh';
                 Image = Refresh;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Refresh.';
 
                 trigger OnAction()

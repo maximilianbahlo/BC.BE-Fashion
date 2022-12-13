@@ -111,9 +111,6 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 Caption = '&Quality Check';
                 ToolTip = 'Quality Check.';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'Ctrl+Q';
 
                 trigger OnAction()

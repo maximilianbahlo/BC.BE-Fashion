@@ -100,10 +100,6 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 Caption = 'Whse. Receipt';
                 ToolTip = 'Whse. Receipt.';
                 Image = Receipt;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "Warehouse Receipt";
                 RunPageLink = "No." = field("No.");
             }

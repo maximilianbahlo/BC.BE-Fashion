@@ -98,9 +98,6 @@ page 5407521 "BET FN Item Search EAN FactBox"
                 Caption = 'EAN Card';
                 Tooltip = 'EAN Card';
                 Image = Card;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category5;
 
                 trigger OnAction()
                 var

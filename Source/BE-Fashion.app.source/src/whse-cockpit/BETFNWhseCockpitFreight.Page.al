@@ -111,10 +111,6 @@ page 5594078 "BET FN Whse. Cockpit Freight"
                 Caption = 'Freight Document';
                 ToolTip = 'Freight Document.';
                 Image = Shipment;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Freight Document";
                 RunPageLink = "No." = field("No.");
             }

@@ -146,8 +146,6 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 Caption = 'Matri&x Input';
                 Tooltip = 'Matrix Input';
                 Image = CalculateLines;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Alt+M';
 
                 trigger OnAction()

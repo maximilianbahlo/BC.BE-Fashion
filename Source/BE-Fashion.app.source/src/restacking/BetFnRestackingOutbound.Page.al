@@ -194,10 +194,6 @@ page 5594115 "BET FN Restacking Outbound"
             {
                 Caption = 'Show with inventory';
                 Image = "Filter";
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = not ShowOnlyRelevantLines_G;
                 ApplicationArea = All;
                 ToolTip = 'Show with inventory.';
@@ -211,10 +207,6 @@ page 5594115 "BET FN Restacking Outbound"
             {
                 Caption = 'Show all lines';
                 Image = ClearFilter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowOnlyRelevantLines_G;
                 ApplicationArea = All;
                 ToolTip = 'Show all lines.';

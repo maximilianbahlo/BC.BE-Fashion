@@ -126,10 +126,6 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 Caption = 'Advice';
                 ToolTip = 'Advice.';
                 Image = "Order";
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Advice";
                 RunPageLink = "No." = field("No.");
             }

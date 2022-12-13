@@ -256,9 +256,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Allocatable Detail';
                     Tooltip = 'Allocatable Detail';
                     Image = View;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
                     RunObject = Page "BET FN Picking Proposal Lines";
                     RunPageLink = "Document No." = FIELD("Document No.");
                 }
@@ -273,9 +270,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Allocation Proposal';
                     Tooltip = 'Allocation Proposal';
                     Image = AutofillQtyToHandle;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -288,9 +282,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Reset Allocation Proposal';
                     Tooltip = 'Reset Allocation Proposal';
                     Image = DeleteQtyToHandle;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -303,9 +294,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Create Warehouse Shipments';
                     Tooltip = 'Create Warehouse Shipments';
                     Image = NewWarehouseShipment;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -323,9 +311,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Sales Order Lines';
                     Tooltip = 'Sales Order Lines';
                     Image = SourceDocLine;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -338,9 +323,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Allocable Detail';
                     Tooltip = 'Allocable Detail';
                     Image = View;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin

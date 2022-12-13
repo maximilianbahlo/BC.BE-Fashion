@@ -198,8 +198,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 Caption = '&Source Document';
                 ToolTip = 'Source Document.';
                 Image = SourceDocLine;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -212,8 +210,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 Caption = 'Open Document';
                 ToolTip = 'Open Document.';
                 Image = Document;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Warehouse Shipment";
                 RunPageLink = "No." = field("No.");
                 ShortCutKey = 'Ctrl+W';

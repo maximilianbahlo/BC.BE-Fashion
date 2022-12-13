@@ -207,8 +207,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Tooltip = 'Open the sales line matrix.';
                     Image = CalculateLines;
                     ShortCutKey = 'Alt+M';
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -240,8 +238,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Caption = 'Activate cancel';
                     Tooltip = 'Activate cancel';
                     Image = CancelLine;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -272,8 +268,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Caption = 'Change Commission %';
                     Tooltip = 'Change Commission %';
                     Image = Percentage;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -289,8 +283,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Caption = 'Change Warehouse Shipment Dates';
                     Tooltip = 'Change Warehouse Shipment Dates';
                     Image = ChangeDates;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -306,8 +298,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Caption = 'Distribution Shipment Dates';
                     Tooltip = 'Distribution Shipment Dates';
                     Image = Track;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin

@@ -99,9 +99,6 @@ page 5594119 "BET FN Restacking To-Locations"
             {
                 Caption = 'Update sales rate && sequence';
                 Image = UpdateDescription;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Update sales rate && sequence.';
 

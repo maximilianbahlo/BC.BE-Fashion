@@ -110,8 +110,6 @@ page 5079248 "BET FN Gratification Lns Subp"
                 Caption = 'Detail Lines';
                 Tooltip = 'Detail Lines';
                 Image = EntriesList;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Gratification Dtl Lns";
                 RunPageLink = "Document No." = FIELD("Document No."),
                               "Contact No." = FIELD("Contact No.");
@@ -122,9 +120,6 @@ page 5079248 "BET FN Gratification Lns Subp"
                 Caption = 'Recalc Gratification';
                 Tooltip = 'Recalc Gratification';
                 Image = Recalculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var

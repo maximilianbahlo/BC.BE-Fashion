@@ -8,7 +8,6 @@ page 5232646 "BET FN Item Request Subpage"
     Caption = 'Line';
     PageType = ListPart;
     SourceTable = "BET FN Item Request Line";
-    PromotedActionCategories = 'New,Process,Report,Navigate,Action';
 
     layout
     {
@@ -272,9 +271,6 @@ page 5232646 "BET FN Item Request Subpage"
                 Caption = 'Item Search';
                 ToolTip = 'Search items with many filter options and insert it into the request lines.';
                 Image = Find;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category4;
 
                 trigger OnAction()
                 var
@@ -289,9 +285,6 @@ page 5232646 "BET FN Item Request Subpage"
                 Caption = 'Open Matrix';
                 Tooltip = 'Open a Matrix to find the right item.';
                 Image = ItemTrackingLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -307,9 +300,6 @@ page 5232646 "BET FN Item Request Subpage"
                 ToolTip = 'View transfer order.';
                 Caption = 'Transfer Order';
                 Image = TransferOrder;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category4;
 
                 RunObject = Page "Transfer Orders";
                 RunPageLink = "BET FN Source No" = field("Document No.");
@@ -322,9 +312,6 @@ page 5232646 "BET FN Item Request Subpage"
                     Caption = 'Cancel Outst. Quantities';
                     Tooltip = 'Cancel Outst. Quantities';
                     Image = CancelLine;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
 
                     trigger OnAction()
                     var
@@ -339,9 +326,6 @@ page 5232646 "BET FN Item Request Subpage"
                     Caption = 'Disable Cancellation';
                     Tooltip = 'Disable Cancellation';
                     Image = Stop;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
 
                     trigger OnAction()
                     var

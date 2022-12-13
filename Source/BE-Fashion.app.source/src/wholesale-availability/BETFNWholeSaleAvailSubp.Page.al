@@ -414,8 +414,6 @@ page 5079308 "BET FN Whole Sale Avail Subp"
                 Caption = 'Document Open';
                 Tooltip = 'Open Document';
                 Image = Document;
-                Promoted = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var

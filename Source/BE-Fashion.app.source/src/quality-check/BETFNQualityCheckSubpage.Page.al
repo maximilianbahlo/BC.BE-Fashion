@@ -188,9 +188,6 @@ page 5232672 "BET FN Quality Check Subpage"
                     Caption = 'Co&mments';
                     Tooltip = 'Co&mments';
                     Image = ViewComments;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Quality Check Comments";
                     RunPageLink = "No." = FIELD("Document No."),
                                   "Document Line No." = FIELD("Line No.");

@@ -71,8 +71,6 @@ page 5407669 "BET FN Sanction Template Subp"
                 Caption = 'Indent left';
                 Tooltip = 'Indent left';
                 Image = Indent;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -85,9 +83,6 @@ page 5407669 "BET FN Sanction Template Subp"
                 Caption = 'Indent right';
                 Tooltip = 'Indent right';
                 Image = Indent;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin

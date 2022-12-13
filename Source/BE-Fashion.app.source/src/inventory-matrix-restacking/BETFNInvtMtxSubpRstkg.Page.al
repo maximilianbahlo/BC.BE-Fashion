@@ -1198,10 +1198,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 Caption = 'Collect Shipments';
                 Tooltip = 'Collect Shipments';
                 Image = Add;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -1214,10 +1210,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 Caption = 'Split receipt';
                 Tooltip = 'Split receipt';
                 Image = Delivery;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -1230,10 +1222,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 Caption = 'Cancel';
                 Tooltip = 'Cancel';
                 Image = Cancel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin

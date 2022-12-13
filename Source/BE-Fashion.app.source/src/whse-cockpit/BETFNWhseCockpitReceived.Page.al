@@ -77,10 +77,6 @@ page 5594076 "BET FN Whse. Cockpit Received"
                 Caption = 'New Receipt Book';
                 ToolTip = 'New Receipt Book.';
                 Image = NewDocument;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Receipt Book Card";
                 RunPageMode = Create;
             }
@@ -90,9 +86,6 @@ page 5594076 "BET FN Whse. Cockpit Received"
                 Caption = 'Open Receipt Book';
                 ToolTip = 'Open Receipt Book.';
                 Image = Receipt;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -106,9 +99,6 @@ page 5594076 "BET FN Whse. Cockpit Received"
                 Caption = 'Source Document';
                 ToolTip = 'Source Document.';
                 Image = "Order";
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin

@@ -6,7 +6,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
 {
     PageType = RoleCenter;
     UsageCategory = None;
-    PromotedActionCategories = 'New,Process,Report,Release,Posting,Print,Navigate,Archive';
 
     layout
     {

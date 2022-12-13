@@ -254,9 +254,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Allocation Proposal';
                     Tooltip = 'Allocation Proposal';
                     Image = AutofillQtyToHandle;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -269,9 +266,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Reset Allocation Proposal';
                     Tooltip = 'Reset Allocation Proposal';
                     Image = DeleteQtyToHandle;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -284,9 +278,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Create Warehouse Shipments';
                     Tooltip = 'Create Warehouse Shipments';
                     Image = NewWarehouseShipment;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -304,7 +295,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Sales Order Lines';
                     Tooltip = 'Sales Order Lines';
                     Image = SourceDocLine;
-                    Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
 
@@ -319,9 +309,6 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Allocable Detail';
                     Tooltip = 'Allocable Detail';
                     Image = View;
-                    Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
 
                     trigger OnAction()
                     begin

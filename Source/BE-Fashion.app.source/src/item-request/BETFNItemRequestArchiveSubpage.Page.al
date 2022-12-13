@@ -7,7 +7,6 @@ page 5232652 "BET FN Item Req Arch Subpage"
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
-    PromotedActionCategories = 'New,Process,Report,Navigate,Action';
     SourceTable = "BET FN Item Request Line Arch";
 
     layout
@@ -178,9 +177,6 @@ page 5232652 "BET FN Item Req Arch Subpage"
                     ToolTip = 'View transfer orders.';
                     Caption = 'Transfer Orders';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Transfer Orders";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
@@ -192,9 +188,6 @@ page 5232652 "BET FN Item Req Arch Subpage"
                     ToolTip = 'View posted transfer shipments.';
                     Caption = 'Posted Transfer Shipments';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Posted Transfer Shipments";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
@@ -206,9 +199,6 @@ page 5232652 "BET FN Item Req Arch Subpage"
                     ToolTip = 'View posted transfer receipts.';
                     Caption = 'Posted Transfer Receipts';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Posted Transfer Receipts";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),

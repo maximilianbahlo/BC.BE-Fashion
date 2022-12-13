@@ -104,7 +104,6 @@ page 5079333 "BET FN Freight Document Subp"
                 Caption = 'Open Source Document';
                 Tooltip = 'Open Source Document';
                 Image = OpenWorksheet;
-                Promoted = true;
 
                 trigger OnAction()
                 var
@@ -119,8 +118,6 @@ page 5079333 "BET FN Freight Document Subp"
                 Caption = 'Open Logistic Document';
                 Tooltip = 'Open Logistic Document';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var

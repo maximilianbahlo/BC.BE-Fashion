@@ -207,10 +207,6 @@ page 5594082 "BET FN Inventory Val. Sub"
             {
                 Caption = 'Value Entries';
                 Image = Entries;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "Value Entries";
                 RunPageLink = "Item No." = field("Item No."),
                               "Variant Code" = field(filter("Variant Code")),

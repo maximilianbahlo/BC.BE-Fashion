@@ -62,10 +62,6 @@ page 5232603 "BET FN Logistician Role Center"
                     ApplicationArea = All;
                     Caption = 'Warehouse Cockpit';
                     Image = WarehouseSetup;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
                     RunObject = Page "BET FN Whse. Cockpit";
                     ToolTip = 'Warehouse Cockpit';
                 }

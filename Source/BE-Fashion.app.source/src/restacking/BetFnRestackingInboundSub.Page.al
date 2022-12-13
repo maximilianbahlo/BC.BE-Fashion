@@ -141,10 +141,6 @@ page 5594123 "BET FN Restacking Inbound Sub"
             {
                 Caption = 'Split Quantity';
                 Image = Splitlines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ApplicationArea = All;
                 ToolTip = 'Split Quantity.';
 
@@ -160,10 +156,6 @@ page 5594123 "BET FN Restacking Inbound Sub"
             {
                 Caption = 'Change To-Location';
                 Image = UpdateShipment;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ApplicationArea = All;
                 ToolTip = 'Change To-Location.';
 

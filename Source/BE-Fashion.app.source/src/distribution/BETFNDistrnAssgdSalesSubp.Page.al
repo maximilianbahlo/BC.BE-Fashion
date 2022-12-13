@@ -100,8 +100,6 @@ page 5079297 "BET FN Distrn Assgd Sales Subp"
                 Caption = 'Sales Order';
                 Tooltip = 'Sales Order';
                 Image = View;
-                Promoted = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
