@@ -130,6 +130,11 @@ page 5232650 "BET FN BE Warehouse Setup"
                     ToolTip = 'Show Errors during MDE Process as confirm message';
                     ApplicationArea = All;
                 }
+                field("MDE Disable Sound Feedback"; Rec."MDE Disable Sound Feedback")
+                {
+                    ToolTip = 'Specifies that a sound feedback should appear after scanning.';
+                    ApplicationArea = All;
+                }
                 group(Single)
                 {
                     Caption = 'Single';

@@ -257,17 +257,18 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                         BETFNMDEScannedValue::EAN:
                             ScanEAN(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, ErrorOption_G, Value);
                         else begin
-                                if Value <> '' then begin
-                                    ClearPutBox();
-                                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
-                                end;
+                            if Value <> '' then begin
+                                ClearPutBox();
+                                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
                             end;
+                        end;
                     end;
                 end;
                 if HasError_L then begin
                     ClearPutBox();
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
-                end;
+                end else
+                    PlaySound(Enum::"BET ADD AudioType"::Success, '');
             end;
         end else begin
             PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
@@ -313,8 +314,10 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         ChooseLocationErr: Label 'Select Location.';
         ChooseWhseReceiptErr: Label 'Wareneingang muss angegeben werden.';
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if MDEGeneralMgt_LC.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         case ErrorOption_G of
             ErrorOption_G::"Ungültiger Wert":

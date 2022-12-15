@@ -190,7 +190,9 @@ page 5407723 "BET FN MDE Package Information"
         if (not DeactivateScan_G) then begin
             if Value <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value) then
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
+                else
+                    PlaySound(Enum::"BET ADD AudioType"::Success, '');
             end;
         end else begin
             PlaySound(Enum::"BET ADD AudioType"::Error, '');
@@ -207,8 +209,10 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if MDEGeneralMgt_GC.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;

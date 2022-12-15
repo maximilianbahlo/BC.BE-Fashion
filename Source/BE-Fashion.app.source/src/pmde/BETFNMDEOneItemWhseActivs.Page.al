@@ -322,7 +322,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             then begin
                 PlaySound(enum::"BET ADD AudioType"::ErrorScan, ErrorText);
                 exit;
-            end;
+            end else
+                PlaySound(enum::"BET ADD AudioType"::Success, '');
         end;
 
         UpdateXpansionControls();
@@ -339,9 +340,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
-
+        if MDEGeneralMgt_GC.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;

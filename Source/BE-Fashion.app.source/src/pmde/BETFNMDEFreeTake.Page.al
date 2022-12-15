@@ -206,7 +206,9 @@ page 5407677 "BET FN MDE Free Take"
         if (not DeactivateScan) then begin
             DeactivateScan := true;
             if not BETFNMDEFreeMovementMgt.HandleScanFieldValidateFreeTake(TempBETFNMDEProcess, Value, ErrorText) then
-                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText)
+            else
+                PlaySound(Enum::"BET ADD AudioType"::Success, '');
 
             UpdateXpansionControls();
             ClearPutBox();
@@ -250,8 +252,10 @@ page 5407677 "BET FN MDE Free Take"
     /// <param name="Message">The message to display during the sound.</param>
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
     begin
-        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message <> '' then begin
             DeactivateScan := true;

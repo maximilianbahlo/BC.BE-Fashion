@@ -1201,6 +1201,14 @@ codeunit 5407666 "BET FN MDE General Mgt"
         Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
     end;
 
+    procedure PlaySound(): Boolean;
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+    begin
+        BETFNBEWarehouseSetup.Get();
+        exit(NOT BETFNBEWarehouseSetup."MDE Disable Sound Feedback");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWhatIsScanned(Value: Code[20]; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
     begin

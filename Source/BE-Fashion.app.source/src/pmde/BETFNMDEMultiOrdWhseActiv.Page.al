@@ -359,7 +359,8 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             if not BETFNMDEMultiPickWhseMgt.HandleScanFieldValidatePickMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader, Value, ErrorText) then begin
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
                 exit;
-            end;
+            end else
+                PlaySound(Enum::"BET ADD AudioType"::Success, '');
             DeactivateScan_G := false;
         end;
 
@@ -376,8 +377,10 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;

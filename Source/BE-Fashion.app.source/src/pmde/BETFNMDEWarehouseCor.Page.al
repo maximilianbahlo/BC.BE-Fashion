@@ -381,9 +381,13 @@ page 5407716 "BET FN MDE Warehouse Cor"
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType")
+    var
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50);
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50);
+        end;
     end;
 
     local procedure BinScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)

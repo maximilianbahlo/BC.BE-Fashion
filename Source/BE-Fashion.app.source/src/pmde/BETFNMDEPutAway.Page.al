@@ -228,7 +228,9 @@ page 5407676 "BET FN MDE Put Away"
         if (not DeactivateScan) then begin
             DeactivateScan := true;
             if not BETFNMDEPutAwayMgt.HandleScanFieldValidate(TempBETFNMDEProcess, Value, ErrorText) then
-                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText)
+            else
+                PlaySound(Enum::"BET ADD AudioType"::Success, '');
 
         end;
         ClearPutBox();
@@ -276,8 +278,10 @@ page 5407676 "BET FN MDE Put Away"
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message <> '' then begin
             DeactivateScan := true;

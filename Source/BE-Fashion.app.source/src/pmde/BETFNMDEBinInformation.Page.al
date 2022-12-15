@@ -156,7 +156,9 @@ page 5407721 "BET FN MDE Bin Information"
         if (not DeactivateScan_G) then begin
             if Value_P <> '' then begin
                 if not MDEGeneralMgt_GC.LookUpBin(LocationCode_G, Bin_GT, Value_P) then
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P));
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value_P))
+                else
+                    PlaySound(Enum::"BET ADD AudioType"::Success, '');
                 Bin_GT.CalcFields("BET FN No Of Bin Contents");
             end;
         end else begin
@@ -172,8 +174,10 @@ page 5407721 "BET FN MDE Bin Information"
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if MDEGeneralMgt_GC.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;

@@ -205,6 +205,11 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'MDE 2 Ste Pick - max. Docs shown';
             InitValue = 10;
         }
+        field(512; "MDE Disable Sound Feedback"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'MDE Disable Sound Feedback';
+        }
         field(800; "Scan Code Weight"; Code[20])
         {
             DataClassification = CustomerContent;

@@ -203,7 +203,8 @@ page 5407720 "BET FN MDE SKU Information"
                 if HasError_L then begin
                     ClearPutBox();
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
-                end;
+                end else
+                    PlaySound(Enum::"BET ADD AudioType"::Success, '');
             end else begin
                 PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
             end;
@@ -219,8 +220,10 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if MDEGeneralMgt_GC.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         case ErrorOption_G of
             ErrorOption_G::"Ungültiger Wert":
