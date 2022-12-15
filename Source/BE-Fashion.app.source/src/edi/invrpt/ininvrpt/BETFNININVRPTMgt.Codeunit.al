@@ -1004,6 +1004,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_PT."Document No." := ININVRPTHeader_PT."No.";
         ItemJournalLine_PT."Document Line No." := ININVRPTLine_PT."Line No.";
         ItemJournalLine_PT.Validate(Quantity, Quantity_P);
+        
+        OnAfterCreateItemJournalLine(ININVRPTHeader_PT, ININVRPTLine_PT, JournalTemplateName_P, JournalBatchName_P, LineNo_P, EntryType_P, PostingDate_P, Quantity_P, LocationCode_P, ToLocationCode_P, ItemJournalLine_PT);
     end;
 
     procedure ProcessTransitTransfer(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
@@ -1721,5 +1723,10 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             ININVRPTLine_LT.EAN := EAN_LT.Code;
             ININVRPTLine_LT.Modify();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Option Transfer,PositiveAdj,NegativeAdj; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
+    begin
     end;
 }
