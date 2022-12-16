@@ -60,7 +60,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPSLS';
         ConstKeyLine_L := 'ORTSLS';
-
+        OnAfterSetConstKeyVariables(ConstKeyInformation_L, ConstKeyHeader_L, ConstKeyLine_L);
         EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -1652,5 +1652,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 INSLSRPTLine_PT."No Unit Price" := SetNoUnitPrice_P;
                 INSLSRPTLine_PT.Modify();
             until INSLSRPTLine_PT.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetConstKeyVariables(var ConstKeyInformation: Text[6]; var ConstKeyHeader: Text[6]; var ConstKeyLine: Text[6])
+    begin
     end;
 }
