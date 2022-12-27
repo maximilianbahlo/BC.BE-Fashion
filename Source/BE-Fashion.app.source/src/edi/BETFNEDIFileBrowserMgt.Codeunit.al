@@ -119,7 +119,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
         BETFNEDIMgt.GetHandler(BETFNEDIStorage);
         ImportFileList := BETFNEDIStorage.ReadFile(FullFileName);
-
+        OnGetFileInformationOnAfterReadFileImpList(ImportFileList);
         if ImportFileList.Count() > 0 then begin
             Line := ImportFileList.Get(1);
             BETFNEDIMgt.RemoveBOM(Line);
@@ -216,5 +216,10 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FullFileName, true, ErrorText, BETFNEDIMgt.GetEdiMessageType(MessageType));
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetFileInformationOnAfterReadFileImpList(var ImportFileList: List of [Text])
+    begin
     end;
 }
