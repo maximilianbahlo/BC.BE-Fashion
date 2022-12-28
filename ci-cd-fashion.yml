@@ -32,7 +32,7 @@ pool:
   cancelTimeoutInMinutes: 30
 
 extends:
-  template: template.yml@Pipeline-Templates
+  template: CI-CD.yml@Pipeline-Templates
   parameters:
     AdditionalFastBuildParams: "-EnableAppSourceCop"
     AppSourceCountries: "de"
@@ -121,14 +121,9 @@ extends:
         vstsFeedPackagePublish: 'bc.be-fashion-insider'
         versionOption: 'custom'
         versionPublish: '21.0.$(Build.BuildId)'
-    deployToProdJobs:
-      - job: DeploymentProd
-        displayName: Deployment prod system
-        steps:
-        - script: echo deploy-prod
-    deployToTestJobs:
-      - deployment: DeploymentTest
-        displayName: 'Deploy to test system'
+    deployToQAJobs:
+      - deployment: DeploymentQA
+        displayName: 'Deploy to QA system'
         # creates an environment if it doesn't exist
         environment: 'main-cloud'
         strategy:
