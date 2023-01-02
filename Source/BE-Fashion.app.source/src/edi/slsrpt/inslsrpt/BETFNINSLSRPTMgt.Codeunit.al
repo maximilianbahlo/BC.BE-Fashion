@@ -766,12 +766,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure GetINSLSRPTCalculation(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; EDIPartner_PT: Record "BET FN EDI Partner"): Boolean
     var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NotDefinedErr: Label '%1 not defined', Comment = '%1';
     begin
-        EDIErrorCodesSetup_LT.Get();
 
         Clear(INSLSRPTLine_PT."SLSRPT Price Type");
         Clear(INSLSRPTLine_PT."SLSRPT Price Calculation %");
@@ -781,24 +777,18 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_PT."SLSRPT Price Calculation %" := EDIPartner_PT."SLSRPT Price Calculation %";
 
         case INSLSRPTLine_PT."SLSRPT Price Type" of
-            // INSLSRPTLine_PT."SLSRPT Price Type"::"Customer Price Group":
-            //     begin
-            //     end;
+            INSLSRPTLine_PT."SLSRPT Price Type"::"Customer Price Group":
+                begin
+                    CheckSLSRPTLineCustPriceGroup(INSLSRPTHeader_PT, INSLSRPTLine_PT);
+                end;
             INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
                 begin
-                    if INSLSRPTLine_PT."SLSRPT Price Calculation %" = 0 then begin
-                        INSLSRPTLine_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Calculation %"));
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                    end;
+                    if INSLSRPTLine_PT."SLSRPT Price Calculation %" = 0 then
+                        INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Calculation %")));
                 end;
-            else begin
-                    INSLSRPTLine_PT."Has Error" := true;
-                    ErrorText_L := StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Type"));
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end;
+            else
+                INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Type")));
+
         end;
 
         exit(not INSLSRPTLine_PT."Has Error");
@@ -1652,6 +1642,23 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 INSLSRPTLine_PT."No Unit Price" := SetNoUnitPrice_P;
                 INSLSRPTLine_PT.Modify();
             until INSLSRPTLine_PT.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Check Customer Price Group can be found for INSLSRPT Line Price Calculation
+    /// </summary>
+    /// <param name="INSLSRPTHeader"></param>
+    /// <param name="INSLSRPTLine"></param>
+    procedure CheckSLSRPTLineCustPriceGroup(INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line")
+    var
+        Customer: Record Customer;
+        CustPriceGrErr: Label 'Cust. Price Group is empty on Customer %1', Comment = '%1 is Customer No. of Bill to Customer of SLSRPT Header';
+    begin
+        If not Customer.Get(INSLSRPTHeader."Bill-to Customer No.") then
+            INSLSRPTLine.WriteError(INSLSRPTHeader.FieldCaption("Bill-to Customer No."));
+
+        if Customer."Customer Price Group" = '' then
+            INSLSRPTLine.WriteError(StrSubstNo(CustPriceGrErr, Customer."No."));
     end;
 
     [IntegrationEvent(false, false)]

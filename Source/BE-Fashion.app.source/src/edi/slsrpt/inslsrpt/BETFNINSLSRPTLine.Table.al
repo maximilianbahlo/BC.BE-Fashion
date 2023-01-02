@@ -323,6 +323,7 @@ table 5079461 "BET FN IN SLSRPT Line"
 
     var
         INSLSRPTHeader_GT: Record "BET FN IN SLSRPT Header";
+        BETFNINSLSRPTLineHelper: Codeunit "BET FN INSLSRPT Line Helper";
 
     procedure GetCurrencyCode(): Code[10]
     begin
@@ -331,5 +332,15 @@ table 5079461 "BET FN IN SLSRPT Line"
         if INSLSRPTHeader_GT.Get("Document No.") then
             exit(INSLSRPTHeader_GT."Currency Code (internal)");
         exit('');
+    end;
+
+    /// <summary>
+    /// Write Error on INSLSRPT Line
+    /// </summary>
+    /// <param name="INSLSRPTLine"></param>
+    /// <param name="ErrorText"></param>
+    procedure WriteError(ErrorText: Text)
+    begin
+        BETFNINSLSRPTLineHelper.WriteError(Rec, ErrorText);
     end;
 }
