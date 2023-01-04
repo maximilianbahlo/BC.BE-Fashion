@@ -581,6 +581,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT.Validate("Qty. (Phys. Inventory)", PhysInventoryQty_P);
         WarehouseJournalLine_LT."Registering No. Series" := WarehouseJournalBatch_LT."Registering No. Series";
         WarehouseJournalLine_LT."Whse. Document Type" := WarehouseJournalLine_LT."Whse. Document Type"::"Whse. Phys. Inventory";
+        OnBeforeInsertWhseJnlLineBeforeRegister(WarehouseJournalLine_LT);
         WarehouseJournalLine_LT.Insert(true);
 
         Clear(WhseJnlRegisterBatch_LC);
@@ -683,6 +684,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT."Serial No." := PhysInvtRecordLine_PT."Serial No.";
         MDEProcess_PT."Lot No." := PhysInvtRecordLine_PT."Lot No.";
         MDEProcess_PT.Quantity := PhysInvtRecordLine_PT.Quantity;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertWhseJnlLineBeforeRegister(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    begin
     end;
 }
 
