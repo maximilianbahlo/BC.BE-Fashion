@@ -189,7 +189,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             }
         }
 
-        addafter(Correct)
+        addafter("&Invoice")
         {
             group("BET FN EDI")
             {
