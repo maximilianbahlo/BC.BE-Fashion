@@ -69,17 +69,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Caption = 'Source Doc. No.';
             DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = IF ("Source Doc. Type" = const("Purch. Invoice")) "Purchase Header"."No." where("Document Type" = const(Invoice))
+            TableRelation = if ("Source Doc. Type" = const("Purch. Invoice")) "Purchase Header"."No." where("Document Type" = const(Invoice))
             else
-            IF ("Source Doc. Type" = const("Purch. Cr. Memo")) "Purchase Header"."No." where("Document Type" = const("Credit Memo"))
+            if ("Source Doc. Type" = const("Purch. Cr. Memo")) "Purchase Header"."No." where("Document Type" = const("Credit Memo"))
             else
-            IF ("Source Doc. Type" = const("Sales Invoice")) "Sales Header"."No." where("Document Type" = const(Invoice))
+            if ("Source Doc. Type" = const("Sales Invoice")) "Sales Header"."No." where("Document Type" = const(Invoice))
             else
-            IF ("Source Doc. Type" = const("Sales Cr. Memo")) "Sales Header"."No." where("Document Type" = const("Credit Memo"))
+            if ("Source Doc. Type" = const("Sales Cr. Memo")) "Sales Header"."No." where("Document Type" = const("Credit Memo"))
             else
-            IF ("Source Doc. Type" = const("Sales Order")) "Sales Header"."No." where("Document Type" = const(Order))
+            if ("Source Doc. Type" = const("Sales Order")) "Sales Header"."No." where("Document Type" = const(Order))
             else
-            IF ("Source Doc. Type" = const("Purch. Order")) "Purchase Header"."No." where("Document Type" = const(Order));
+            if ("Source Doc. Type" = const("Purch. Order")) "Purchase Header"."No." where("Document Type" = const(Order));
             ValidateTableRelation = true;
         }
         field(102; "Location Code"; Code[10])

@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
 {
-    // Fashion NOT (Benachrichtigung)
+    // Fashion not (Benachrichtigung)
     // 
     // BEDAV FL 24.04.15 RunJobQueueManually
     // BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen

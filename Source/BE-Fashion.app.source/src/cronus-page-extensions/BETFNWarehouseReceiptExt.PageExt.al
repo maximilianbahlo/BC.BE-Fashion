@@ -464,7 +464,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         Location_LT: Record Location;
     begin
         IsBinMandantory_G := (Location_P <> '') and
-                             Location_LT.get(Location_P) and
+                             Location_LT.Get(Location_P) and
                              Location_LT."Bin Mandatory";
         CurrPage.Update(false);
     end;
@@ -479,7 +479,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     var
         Location_LT: Record Location;
     begin
-        if Location_LT.get(Location_P) then
+        if Location_LT.Get(Location_P) then
             CreateAdviceAllowed_G := (not IsSourceAdvice_G and (Location_LT."BET FN Advice Def Target Loc" <> '') and Location_LT."BET FN Advice Location")
         else
             CreateAdviceAllowed_G := false;

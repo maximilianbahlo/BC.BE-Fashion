@@ -1042,13 +1042,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 Item_LT: Record Item;
                 FashionSetup_LT: Record "BET FN Fashion Setup";
-                FNValidate_L: Boolean;
                 PurchHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-                Text5079201_G: label 'Attention! Item No. %1 is connected with Vendor %2 Vendor Item %3.';
-                Text5079202_G: label 'Vendor Item No. of Item No. %1 is %2,  not %3.';
-                Text5079203_G: label 'Vendor Item No. is used by %1 another Vendor.';
-
+                FNValidate_L: Boolean;
+                WrongVendorItemNoErr: Label 'Vendor Item No. of Item No. %1 is %2, not %3.', Comment = '%1: Item no., %2: Vendor item no., %3: Vendor item no.';
+                VendorItemNoAlreadyUsedMsg: label 'Vendor Item No. %1 is used by another Vendor.', Comment = '%1: Vendor item no.';
             begin
                 // Fashion...
 
@@ -1074,7 +1072,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         if "No." <> '' then begin
                             Item_LT.Get("No.");
                             if "BET FN Vendor Item No." <> Item_LT."Vendor Item No." then
-                                Error(Text5079202_G, "No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No.");
+                                Error(WrongVendorItemNoErr, "No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No.");
                         end;
                         Item_LT.SetCurrentKey("Vendor Item No.");
                         Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No.");
@@ -1104,7 +1102,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                             if CurrFieldNo = FieldNo("BET FN Vendor Item No.") then begin
                                 Item_LT.SetRange(Item_LT."Vendor No.");
                                 if not Item_LT.IsEmpty() then
-                                    Message(Text5079203_G, Item_LT.Count());
+                                    Message(VendorItemNoAlreadyUsedMsg, Item_LT.Count());
                             end;
                             PurchaseLineFunctions_LC.InitRecord_FN(Rec, PurchHeader_LT);
                         end;
@@ -1461,7 +1459,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
     local procedure GetItem_BETFN(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then
-            Item_PT.get(ItemNo_P);
+            Item_PT.Get(ItemNo_P);
     end;
 
     local procedure GetPurchHeader_BETFN(var PurchHeader_PT: Record "Purchase Header"; PurchaseLine_PT: Record "Purchase Line")

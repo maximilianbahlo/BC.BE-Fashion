@@ -27,7 +27,7 @@ page 5079406 "BET FN Loc Attr Filter Phone"
 
                     trigger OnAssistEdit()
                     begin
-                        Rec.ValueAssistEdit;
+                        Rec.ValueAssistEdit();
                     end;
                 }
             }

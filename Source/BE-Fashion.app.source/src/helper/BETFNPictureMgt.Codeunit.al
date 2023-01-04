@@ -10,6 +10,8 @@ codeunit 5079206 "BET FN Picture Mgt"
 
     procedure GetColourPicture(var RecordRef: RecordRef)
     var
+        TenantMedia: Record "Tenant Media";
+        TenantMediaSet: Record "Tenant Media Set";
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         TempBlob: Codeunit "Temp Blob";
@@ -18,8 +20,6 @@ codeunit 5079206 "BET FN Picture Mgt"
         FieldRefPicture: FieldRef;
         PictureInStream: InStream;
         PictureOutStream: OutStream;
-        TenantMedia: Record "Tenant Media";
-        TenantMediaSet: Record "Tenant Media Set";
         Index: Integer;
     begin
         case RecordRef.Number() of

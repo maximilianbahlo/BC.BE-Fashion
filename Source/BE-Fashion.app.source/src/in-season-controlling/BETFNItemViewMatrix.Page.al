@@ -595,7 +595,7 @@ page 5232687 "BET FN Item View Matrix"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Gross Sales Price.';
                     BlankZero = true;
-                    Editable = NOT NewGrSalesPriceEdit_G;
+                    Editable = not NewGrSalesPriceEdit_G;
                     Style = Attention;
                     StyleExpr = true;
 

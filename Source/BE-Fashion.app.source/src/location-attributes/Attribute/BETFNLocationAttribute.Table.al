@@ -85,7 +85,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         LocationAttributeValue: Record "BET FN Loc Attr Value";
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
-        if HasBeenUsed then
+        if HasBeenUsed() then
             if not Confirm(DeleteUsedAttributeQst) then
                 Error('');
 
@@ -97,7 +97,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         LocationAttributeValue: Record "BET FN Loc Attr Value";
     begin
         LocationAttributeValue.SetRange("Attribute ID", xRec.ID);
-        if LocationAttributeValue.FindSet then
+        if LocationAttributeValue.FindSet() then
             repeat
                 LocationAttributeValue.Rename(ID, LocationAttributeValue.ID);
             until LocationAttributeValue.Next() = 0;
@@ -223,7 +223,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
             end;
 
         if Type = Type::Option then
-            PAGE.Run(PAGE::"BET FN Loc Attr Values", LocationAttributeValue);
+            Page.Run(Page::"BET FN Loc Attr Values", LocationAttributeValue);
     end;
 
     /// <summary>

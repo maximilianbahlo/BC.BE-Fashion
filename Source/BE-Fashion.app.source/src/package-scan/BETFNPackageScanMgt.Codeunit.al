@@ -315,7 +315,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         Clear(CustomerNo);
         Clear(SendToAddress);
 
-        IF PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then begin
+        if PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then begin
             case PostedWhseShipmentHeader."BET FN Destination Type" of
                 PostedWhseShipmentHeader."BET FN Destination Type"::Customer:
                     begin
@@ -357,7 +357,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     var
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
     begin
-        IF BETFNPackageScanHeader."No." = '' then
+        if BETFNPackageScanHeader."No." = '' then
             exit(true);
 
         BETFNPackageScanLine.Reset();

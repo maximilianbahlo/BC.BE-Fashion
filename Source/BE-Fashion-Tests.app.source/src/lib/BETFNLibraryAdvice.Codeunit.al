@@ -15,11 +15,11 @@ codeunit 92015 "BET FN Library - Advice"
     begin
         // beterna JZw 05.07.2019
         // Lagerort anlegen
-        LibraryWarehouse.CreateLocationWMS(Location2, FALSE, FALSE, FALSE, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, true, false);
 
         // Zugehöriger Avis-Lagerort anlegen.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE);
-        Location."BET FN Advice Location" := TRUE;
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false);
+        Location."BET FN Advice Location" := true;
         Location."BET FN Advice Def Target Loc" := Location2.Code;
         Location.Modify();
     end;
@@ -30,7 +30,7 @@ codeunit 92015 "BET FN Library - Advice"
     begin
         // beterna JZw 05.07.2019
         // Kreditor anlegen mit Avis Lagerort.
-        Vendor.get(BETFNLibraryPurchase.CreateVendorNo());
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
         CreateLocationCodeWithAdivce(Location);
         Vendor."Location Code" := Location.Code;
         Vendor.Modify();

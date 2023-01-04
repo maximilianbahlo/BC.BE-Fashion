@@ -23,7 +23,7 @@ codeunit 92033 "BET FN Library - Item Request"
         i: Integer;
     begin
         BETFNLocationGroup.Init();
-        LocationGroupCode := LibraryUtility.GenerateRandomCode(BETFNLocationGroup.FieldNo(Code), DATABASE::"BET FN Location Group");
+        LocationGroupCode := LibraryUtility.GenerateRandomCode(BETFNLocationGroup.FieldNo(Code), Database::"BET FN Location Group");
         BETFNLocationGroup.Code := LocationGroupCode;
         BETFNLocationGroup.Insert();
 
@@ -130,7 +130,7 @@ codeunit 92033 "BET FN Library - Item Request"
                 ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
                 ItemJournalLine.Validate("BET FN Valuation Price", 1);
                 ItemJournalLine.Modify();
-                CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+                CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
             until BETFNLocationAssigned.Next() = 0;
 
             // Fill the Lines on the item request
@@ -530,7 +530,7 @@ codeunit 92033 "BET FN Library - Item Request"
     begin
         if CancelReasonNecessary then begin
             BETFNCancelReason.Init();
-            BETFNCancelReason.Code := LibraryUtility.GenerateRandomCode(BETFNCancelReason.FieldNo(Code), DATABASE::"BET FN Cancel Reason");
+            BETFNCancelReason.Code := LibraryUtility.GenerateRandomCode(BETFNCancelReason.FieldNo(Code), Database::"BET FN Cancel Reason");
             BETFNCancelReason.Description := 'Test Reason';
             BETFNCancelReason.Insert();
 

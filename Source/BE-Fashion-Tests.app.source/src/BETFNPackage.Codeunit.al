@@ -24,9 +24,9 @@ codeunit 92018 "BET FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales.SetStockoutWarning(FALSE);
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -60,9 +60,9 @@ codeunit 92018 "BET FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales.SetStockoutWarning(FALSE);
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -97,9 +97,9 @@ codeunit 92018 "BET FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales.SetStockoutWarning(FALSE);
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -142,8 +142,8 @@ codeunit 92018 "BET FN Package"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // use v16 price calculation
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -166,9 +166,9 @@ codeunit 92018 "BET FN Package"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdatePurchasesPayablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        isInitialized := true;
         Commit();
     end;
 

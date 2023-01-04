@@ -24,7 +24,7 @@ report 5079202 "BET FN Add Seq To Item Vrnt"
     }
     trigger OnPreReport()
     begin
-        "Item Variant".setfilter("BET FN Sequence", '%1', 0);
+        "Item Variant".SetFilter("BET FN Sequence", '%1', 0);
         Dia.Open(AddSequenceLbl);
     end;
 

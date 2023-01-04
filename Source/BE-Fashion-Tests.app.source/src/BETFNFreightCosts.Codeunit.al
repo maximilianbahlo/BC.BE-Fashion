@@ -155,7 +155,7 @@ codeunit 92026 "BET FN Freight Costs"
     local procedure AddShipmentMethodToSalesOrder(var SalesHeader: Record "Sales Header"; var ShipmentMethod: Record "Shipment Method");
     begin
         BETFNLibraryFreightCosts.CreateShipmentMethod(ShipmentMethod);
-        SalesHeader.VALIDATE("Shipment Method Code", ShipmentMethod.Code);
+        SalesHeader.Validate("Shipment Method Code", ShipmentMethod.Code);
         SalesHeader.Modify();
     end;
 
@@ -322,8 +322,8 @@ codeunit 92026 "BET FN Freight Costs"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
         isInitialized := true;
         Commit();
     end;

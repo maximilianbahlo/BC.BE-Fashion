@@ -410,10 +410,10 @@ table 5407540 "BET FN Transfer Order Stats"
         TransferOrderStatistic_LQ.SetFilter(Transfer_to_Code_Filter, TransferOrderStatisticFilter_PT.GetFilter("Transfer-to Code Filter"));
         TransferOrderStatistic_LQ.SetFilter(Status_Filter, TransferOrderStatisticFilter_PT.GetFilter("Status Filter"));
         TransferOrderStatistic_LQ.SetFilter(ItemNo_Filter, TransferOrderStatisticFilter_PT.GetFilter("Item No. Filter"));
-        //!!TransferOrderStatistic_LQ.setfilter(ItemNo_2_Filter,
+        //!!TransferOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,
         TransferOrderStatistic_LQ.SetFilter(Colour_Filter, TransferOrderStatisticFilter_PT.GetFilter("Colour Filter"));
         TransferOrderStatistic_LQ.SetFilter(Size_Run_Filter, TransferOrderStatisticFilter_PT.GetFilter("Size Run Filter"));
-        //!!TransferOrderStatistic_LQ.setfilter(Season_Filter,
+        //!!TransferOrderStatistic_LQ.SetFilter(Season_Filter,
         TransferOrderStatistic_LQ.SetFilter(Shipment_Date_Filter, TransferOrderStatisticFilter_PT.GetFilter("Shipment Date Filter"));
         TransferOrderStatistic_LQ.SetFilter(Receipt_Date_Filter, TransferOrderStatisticFilter_PT.GetFilter("Receipt Date Filter"));
         TransferOrderStatistic_LQ.Open();

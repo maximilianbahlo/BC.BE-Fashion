@@ -335,9 +335,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create purchase order and receive
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
 
         // [WHEN] Create new purchase invoice and add all purchase receipt lines
         BETFNLibraryPurchase.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
@@ -347,14 +347,14 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindSet();
-        REPEAT
+        repeat
             PurchRcptLine.Reset();
             PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
-            PurchRcptLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
-            PurchRcptLine.TESTFIELD("BET FN Quantity In Invoice", PurchaseLine.Quantity);
-        UNTIL PurchaseLine.Next() = 0;
+            PurchRcptLine.TestField("BET FN Complete In Invoice", true);
+            PurchRcptLine.TestField("BET FN Quantity In Invoice", PurchaseLine.Quantity);
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
@@ -373,9 +373,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
+        LibrarySales.PostSalesDocument(SalesHeader, true, false); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
@@ -391,14 +391,14 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
-        REPEAT
+        repeat
             ReturnReceiptLine.Reset();
             ReturnReceiptLine.SetRange("Return Order No.", SalesLine."Document No.");
             ReturnReceiptLine.SetRange("Return Order Line No.", SalesLine."Line No.");
             ReturnReceiptLine.FindFirst();
-            ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", TRUE);
-            ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
-        UNTIL SalesLine.Next() = 0;
+            ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", true);
+            ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", SalesLine.Quantity);
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
@@ -417,9 +417,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create purchase return order and ship
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseReturnOrder_FN(PurchaseHeader, Location.Code, '');
-        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
 
         // [GIVEN] Create new purchase credit memo and add all return shipment lines
         BETFNLibraryPurchase.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2, PurchaseHeader);
@@ -436,15 +436,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine.SetRange("Return Shipment No.", ReturnShipmentLine."Document No.");
         PurchaseLine.SetRange("Return Shipment Line No.", ReturnShipmentLine."Line No.");
         PurchaseLine.FindFirst();
-        PurchaseLine.DELETE(TRUE);
+        PurchaseLine.Delete(true);
 
         // [THEN] Purchase receipt line is not complete in purchase invoice "BET FN Quantity In Invoice" is zero.
         ReturnShipmentLine.Reset();
         ReturnShipmentLine.SetRange("Return Order No.", PurchaseHeader."No.");
         ReturnShipmentLine.SetRange("Return Order Line No.", 10000);
         ReturnShipmentLine.FindFirst();
-        ReturnShipmentLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
-        ReturnShipmentLine.TESTFIELD("BET FN Quantity In Cr Memo", 0);
+        ReturnShipmentLine.TestField("BET FN Complete In Cr Memo", false);
+        ReturnShipmentLine.TestField("BET FN Quantity In Cr Memo", 0);
     end;
 
     [Test]
@@ -466,9 +466,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         // [WHEN] Create sales invoice and add all shipment lines.
         SalesHeader2.SetHideValidationDialog(true);
@@ -476,7 +476,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment.SetSalesHeader(SalesHeader2);
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
-        IF NOT SalesShipmentLine.ISEMPTY THEN
+        if not SalesShipmentLine.ISEMPTY THEN
             SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
         // [THEN] Sales shipment line is complete in invoice.
@@ -484,14 +484,14 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
-        REPEAT
+        repeat
             SalesShipmentLine.Reset();
             SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
             SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
             SalesShipmentLine.FindFirst();
-            SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
-            SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
-        UNTIL SalesLine.Next() = 0;
+            SalesShipmentLine.TestField("BET FN Complete In Invoice", true);
+            SalesShipmentLine.TestField("BET FN Quantity In Invoice", SalesLine.Quantity);
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
@@ -510,9 +510,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create purchase order and receive
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
 
         // [GIVEN] Create new purchase invoice and add all purchase receipt lines
         BETFNLibraryPurchase.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
@@ -529,15 +529,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine.SetRange("Receipt No.", PurchRcptLine."Document No.");
         PurchaseLine.SetRange("Receipt Line No.", PurchRcptLine."Line No.");
         PurchaseLine.FindFirst();
-        PurchaseLine.DELETE(TRUE);
+        PurchaseLine.Delete(true);
 
         // [THEN] Purchase receipt line is not complete in purchase invoice "BET FN Quantity In Invoice" is zero.
         PurchRcptLine.Reset();
         PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
         PurchRcptLine.SetRange("Order Line No.", 10000);
         PurchRcptLine.FindFirst();
-        PurchRcptLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        PurchRcptLine.TESTFIELD("BET FN Quantity In Invoice", 0);
+        PurchRcptLine.TestField("BET FN Complete In Invoice", false);
+        PurchRcptLine.TestField("BET FN Quantity In Invoice", 0);
     end;
 
     [Test]
@@ -556,9 +556,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
+        LibrarySales.PostSalesDocument(SalesHeader, true, false); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
@@ -579,15 +579,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
         SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
         SalesLine.FindFirst();
-        SalesLine.DELETE(TRUE);
+        SalesLine.Delete(true);
 
         // [THEN] Return receipt line is not "BET FN Complete in Cr Memo" and "BET FN Quantity in Cr Memo" is zero.
         ReturnReceiptLine.Reset();
         ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
         ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
         ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", 0);
+        ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", false);
+        ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", 0);
     end;
 
     [Test]
@@ -607,9 +607,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create purchase return order and ship
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseReturnOrder_FN(PurchaseHeader, Location.Code, '');
-        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
 
         // [WHEN] Create new purchase credit memo and add all return shipment lines
         BETFNLibraryPurchase.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2, PurchaseHeader);
@@ -619,14 +619,14 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindSet();
-        REPEAT
+        repeat
             ReturnShipmentLine.Reset();
             ReturnShipmentLine.SetRange("Return Order No.", PurchaseLine."Document No.");
             ReturnShipmentLine.SetRange("Return Order Line No.", PurchaseLine."Line No.");
             ReturnShipmentLine.FindFirst();
-            ReturnShipmentLine.TESTFIELD("BET FN Complete In Cr Memo", TRUE);
-            ReturnShipmentLine.TESTFIELD("BET FN Quantity In Cr Memo", PurchaseLine.Quantity);
-        UNTIL PurchaseLine.Next() = 0;
+            ReturnShipmentLine.TestField("BET FN Complete In Cr Memo", true);
+            ReturnShipmentLine.TestField("BET FN Quantity In Cr Memo", PurchaseLine.Quantity);
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
@@ -645,9 +645,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
+        LibrarySales.PostSalesDocument(SalesHeader, true, false); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
@@ -669,15 +669,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
         SalesLine.FindFirst();
         SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
-        SalesLine.MODIFY(TRUE);
+        SalesLine.Modify(true);
 
         // [THEN] Return receipt line "BET FN Quantity in Cr Memo" is updated to sales line quantity.
         ReturnReceiptLine.Reset();
         ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
         ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
         ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
+        ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", false);
+        ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", SalesLine.Quantity);
     end;
 
     [Test]
@@ -699,9 +699,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         // [GIVEN] Create sales invoice and add all shipment lines.
         SalesHeader2.SetHideValidationDialog(true);
@@ -724,15 +724,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Shipment Line No.", SalesShipmentLine."Line No.");
         SalesLine.FindFirst();
         SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
-        SalesLine.MODIFY(TRUE);
+        SalesLine.Modify(true);
 
         // [THEN] Sales shipment line quantity is updated.
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
         SalesShipmentLine.SetRange("Order Line No.", 10000);
         SalesShipmentLine.FindFirst();
-        SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
+        SalesShipmentLine.TestField("BET FN Complete In Invoice", false);
+        SalesShipmentLine.TestField("BET FN Quantity In Invoice", SalesLine.Quantity);
     end;
 
     [Test]
@@ -754,9 +754,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         // [GIVEN] Create sales invoice and add all shipment lines.
         SalesHeader2.SetHideValidationDialog(true);
@@ -778,15 +778,15 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesLine.SetRange("Shipment No.", SalesShipmentLine."Document No.");
         SalesLine.SetRange("Shipment Line No.", SalesShipmentLine."Line No.");
         SalesLine.FindFirst();
-        SalesLine.DELETE(TRUE);
+        SalesLine.Delete(true);
 
         // [THEN] Sales shipment line is not "BET FN Complete in Invoice" and "BET FN Quantity in Invoice" is zero.
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Order No.", SalesHeader."No.");
         SalesShipmentLine.SetRange("Order Line No.", 10000);
         SalesShipmentLine.FindFirst();
-        SalesShipmentLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShipmentLine.TESTFIELD("BET FN Quantity In Invoice", 0);
+        SalesShipmentLine.TestField("BET FN Complete In Invoice", false);
+        SalesShipmentLine.TestField("BET FN Quantity In Invoice", 0);
     end;
 
 
@@ -804,8 +804,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // use v16 price calculation
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -831,9 +831,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdatePurchasesPayablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        isInitialized := true;
         Commit();
     end;
 

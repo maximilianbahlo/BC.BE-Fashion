@@ -590,8 +590,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="BETFNMDEScannedValue">The scanned value.</param>
     procedure ProcessEANScanFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value")
     var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         ItemVariant: Record "Item Variant";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         IsHandled: Boolean;
     begin
         OnBeforeProcessEANScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue, IsHandled);
@@ -1302,7 +1302,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // RegisteredWhseActivityLine_LT.SetRange("Variant Code",ItemVariant_LT.Code);
         // RegisteredWhseActivityLine_LT.SetRange("Bin Code",MDEProcess_PTT."Bin Code");
         // RegisteredWhseActivityLine_LT.SetFilter(Quantity,'>=%1',MDEProcess_PTT.Quantity);
-        // RegisteredWhseActivityLine_LT.FindSet(TRUE,false);
+        // RegisteredWhseActivityLine_LT.FindSet(true,false);
         //
         // repeat
         //  if (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity then begin
@@ -1484,7 +1484,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess."Last Bin Scanned" := TempBETFNMDEProcess."Bin Code";
         TempBETFNMDEProcess."Las Container No. For Pick" := TempBETFNMDEProcess."Container No.";
 
-        Location.get(TempBETFNMDEProcess."Location Code");
+        Location.Get(TempBETFNMDEProcess."Location Code");
         if Location."Directed Put-away and Pick" then
             Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Last Bin Scanned");
 

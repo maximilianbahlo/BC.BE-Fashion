@@ -82,7 +82,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceLinewithOutstQty_LQ: Query "BET FN Advc Line W Outst Qty";
         NextCounter_L: Integer;
         CreateView_Qst: Label 'Should an overview of the expected warehouse receipts be calculated?';
-        Get_Lbl: Label 'Get %1...';
+        Get_Lbl: Label 'Get %1...', Comment = '%1: Purchase line table caption';
     begin
         // Überlegung anstatt der Repeat Until auf dem REcord dies auf ein Querry umzustellen --> dies ist performanter, jedoch können dann individuelle Filter des Anwenders nicht dynamisch auf den Query übernommen werden!!!
 

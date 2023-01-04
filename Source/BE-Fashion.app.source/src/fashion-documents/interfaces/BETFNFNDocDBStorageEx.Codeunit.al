@@ -7,10 +7,10 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
 {
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var
-        FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';
         TenantMedia: Record "Tenant Media";
         InStream: InStream;
         OutStream: OutStream;
+        FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';
     begin
         if BETFNFashionDocument.Media.Count() <= 0 then
             Error(FileEmbeddedErr);

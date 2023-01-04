@@ -1439,7 +1439,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        Enabled = NOT ShowInternalInfo;
+                        Enabled = not ShowInternalInfo;
                         ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()

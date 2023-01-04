@@ -566,7 +566,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     end;
 
                     SalesLine2_LT.LockTable();
-                    SalesLine2_LT.get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                    SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
 
                     case OrderCorrectionLine_PT.Type of
                         OrderCorrectionLine_PT.Type::Substitute,
@@ -1034,7 +1034,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     /// </summary>
     /// <param name="SalesHeader_PT">The sales header.</param>
     /// <returns>True if corrected. False otherwise.</returns>
-    procedure CheckCorrectedSalesHeaderForRelease(VAR SalesHeader_PT: Record "Sales Header"): Boolean
+    procedure CheckCorrectedSalesHeaderForRelease(var SalesHeader_PT: Record "Sales Header"): Boolean
     begin
         //nach erfolgter Korrektur prüfen, ob VK Auftrag freigebgeben werden darf 
         SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Order);
@@ -1048,7 +1048,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     /// </summary>
     /// <param name="SalesHeader_PT">The sales header.</param>
     /// <returns>True if sales line is not empty. False otherwise.</returns>
-    procedure CheckQuantityCorrectedSalesOrder(VAR SalesHeader_PT: Record "Sales Header"): Boolean
+    procedure CheckQuantityCorrectedSalesOrder(var SalesHeader_PT: Record "Sales Header"): Boolean
     var
         SalesLine_LT: Record "Sales Line";
     begin

@@ -35,12 +35,10 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     var
         TempPriceListLine: Record "Price List Line" temporary;
         PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
-        AmountType: Enum "Price Amount Type";
-        FoundPrice: Boolean;
-        // BE-Fashion ..
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
-    // .. BE-Fashion 
+        AmountType: Enum "Price Amount Type";
+        FoundPrice: Boolean;
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Discount) then
             exit;
@@ -70,13 +68,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     var
         TempPriceListLine: Record "Price List Line" temporary;
         PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
+        BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
         AmountType: Enum "Price Amount Type";
         FoundLines: Boolean;
         FoundPrice: Boolean;
-        // BE-Fashion ..
         FoundSurcharge: Boolean;
-        BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
-    // .. BE-Fashion
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Price) then
             exit;

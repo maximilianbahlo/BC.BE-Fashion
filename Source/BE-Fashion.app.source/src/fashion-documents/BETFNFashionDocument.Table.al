@@ -243,7 +243,7 @@ table 5232722 "BET FN Fashion Document"
             begin
                 // Colours assigned must be used with media fields
                 BETFNFashionDocSrcTabs.Get("Source Table");
-                BETFNFashionDocSrcTabs.Testfield("Use Media on Source Table", true);
+                BETFNFashionDocSrcTabs.TestField("Use Media on Source Table", true);
 
                 if "Show in Colours Assigned" then begin
                     if not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId()) then

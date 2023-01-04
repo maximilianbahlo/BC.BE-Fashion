@@ -34,7 +34,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
             exit;
 
         if PickingCarriageHeader_PT.Status in [PickingCarriageHeader_PT.Status::"Picking Complete", PickingCarriageHeader_PT.Status::Pack] then
-            error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
+            Error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
 
         PickingCarriageHeader_PT.TestField(Type, PickingCarriageHeader_PT.Type::"One Item Order");
         PickingCarriageHeader_PT.CalcFields("No. Of Container");
@@ -65,7 +65,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                     WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                 end;
             else
-                error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
+                Error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren

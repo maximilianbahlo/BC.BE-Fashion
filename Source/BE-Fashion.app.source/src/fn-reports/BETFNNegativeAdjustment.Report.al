@@ -142,6 +142,7 @@ report 5079383 "BET FN Negative Adjustment"
     }
 
     var
+        Item_GT: Record Item;
         Single_Identno_CaptionLbl: Label 'Single Identno.';
         CostCaptionLbl: Label 'Cost';
         Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
@@ -151,6 +152,5 @@ report 5079383 "BET FN Negative Adjustment"
         List_of_Negative_Adjmt_CaptionLbl: Label 'List of Negative Adjmt.';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         TotalCaptionLbl: Label 'Total';
-        Item_GT: Record Item;
 }
 

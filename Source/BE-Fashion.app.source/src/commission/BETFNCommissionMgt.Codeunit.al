@@ -665,7 +665,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         case ChangedFieldName of
             SalesLine_PT.FieldName("BET FN Commission Code"):
                 begin
-                    DocumentCommissionLine_LT.Reset;
+                    DocumentCommissionLine_LT.Reset();
                     DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
                     DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
                     DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
@@ -674,7 +674,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     if DocumentCommissionLine_LT.FindSet(true, false) then begin
                         repeat
                             DocumentCommissionLine_LT.Validate("Commission Code", SalesLine_PT."BET FN Commission Code");
-                            DocumentCommissionLine_LT.Modify;
+                            DocumentCommissionLine_LT.Modify();
                         until DocumentCommissionLine_LT.Next() = 0;
                     end;
                 end;

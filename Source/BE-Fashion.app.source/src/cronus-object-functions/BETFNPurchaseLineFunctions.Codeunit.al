@@ -817,8 +817,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         // beterna SKe 16.01.2020
         // Perform FN checks
         if (PurchLine_PT.Type = PurchLine_PT.Type::Item) and CheckItemExists_FN(PurchLine_PT) then begin
-            PurchHeader_LT.get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
-            Item_LT.get(PurchLine_PT."No.");
+            PurchHeader_LT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
+            Item_LT.Get(PurchLine_PT."No.");
             if Item_LT."Vendor No." <> '' then
                 if CurrentFieldNo_P = PurchLine_PT.FieldNo(PurchLine_PT."No.") then
                     if Item_LT."Vendor No." <> PurchHeader_LT."Buy-from Vendor No." then
@@ -1017,7 +1017,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
         // beterna SKe 21.01.2020
         // Calc "Amount (LCY)"
-        PurchHeader_LT.get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+        PurchHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
         Currency_LT.InitRoundingPrecision();
         if PurchHeader_LT."Currency Code" <> '' then
             PurchaseLine_PT."BET FN Amount LCY" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLine_PT.GetDate(), PurchaseLine_PT."Currency Code", PurchaseLine_PT.Amount,
@@ -1215,7 +1215,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
             DiscountAmountPerQty := 0;
             OverheadRateFCY := 0;
-            PurchHeader_LT.get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+            PurchHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
 
             if PurchaseLine_PT."VAT Calculation Type" = PurchaseLine_PT."VAT Calculation Type"::"Full VAT" then
                 PurchaseLine_PT."Unit Cost" := 0

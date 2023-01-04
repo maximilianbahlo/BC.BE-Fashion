@@ -103,8 +103,8 @@ page 5594130 "BET FN Daily Picking Chart"
         SelectedChartDefinition_GT.Reset();
         if CodeunitID_P <> 0 then
             SelectedChartDefinition_GT.SetRange("Code Unit ID", CodeunitID_P);
-        if not SelectedChartDefinition_GT.findfirst() then begin
-            SelectedChartDefinition_GT.init();
+        if not SelectedChartDefinition_GT.FindFirst() then begin
+            SelectedChartDefinition_GT.Init();
             SelectedChartDefinition_GT."Code Unit ID" := Codeunit::"BET FN Pick Per Day Chart Mgt.";
             SelectedChartDefinition_GT."Chart Name" := PicksPerPeriodNameTxt_Lbl;
             SelectedChartDefinition_GT.Enabled := true;

@@ -1555,7 +1555,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     WarehouseShipmentLine_LT.Reset();
                     WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
                     WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
-                    if WarehouseShipmentLine_LT.FindFirst then;
+                    if WarehouseShipmentLine_LT.FindFirst() then;
 
                     ValueAddedServicesAssigned_LT.Reset();
                     ValueAddedServicesAssigned_LT.FilterGroup(4);

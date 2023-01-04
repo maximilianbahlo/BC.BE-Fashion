@@ -72,25 +72,25 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Size Run';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
-            IF ("Item No." = filter(= '')) "BET FN Size Runs Total";
+            if ("Item No." = filter(= '')) "BET FN Size Runs Total";
         }
         field(7; Size; Code[10])
         {
             Caption = 'Size';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
+            TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
-            IF ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
+            if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
         }
         field(8; Colour; Code[35])
         {
             Caption = 'Colour';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
-            IF ("Item No." = filter(= '')) "BET FN Colour";
+            if ("Item No." = filter(= '')) "BET FN Colour";
         }
         field(9; Brand; Code[10])
         {

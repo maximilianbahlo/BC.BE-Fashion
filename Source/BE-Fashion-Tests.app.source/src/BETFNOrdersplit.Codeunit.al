@@ -37,7 +37,7 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create purchase order and assign comments
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Attach purch. comment to header and first line
@@ -47,13 +47,13 @@ codeunit 92043 "BET FN Order Split"
 
         // [WHEN] Create split order
         BETFNPurchaseOrderSptMgt.CallOrderSplit(PurchaseHeader);
-        PurchaseLine.validate(Quantity, 50);
-        PurchaseLine.modify(true);
+        PurchaseLine.Validate(Quantity, 50);
+        PurchaseLine.Modify(true);
 
         BETFNLibraryPurchase.GetPurchaseOrderSplitLine(BETFNPurchaseOrderSplitLn, PurchaseLine, LineType::"Quantity for Split Order");
         BETFNPurchaseOrderSptMgt.SaveValueFromMatrix(BETFNPurchaseOrderSplitLn, PurchaseLine."Variant Code", 25);
 
-        BETFNPurchaseOrderSptHdr.get(BETFNPurchaseOrderSplitLn."Document No.");
+        BETFNPurchaseOrderSptHdr.Get(BETFNPurchaseOrderSplitLn."Document No.");
         BETFNPurchaseOrderSptMgt.CreateOrderFromOrderSplitDocument(BETFNPurchaseOrderSptHdr);
 
         // [THEN] Purchase comment lines exist on new purchase order
@@ -89,7 +89,7 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create a purchase order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Set quantity = 100 in all purchase lines.
@@ -136,7 +136,7 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create a purchase order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // Set quantity = 100 in all purchase lines.
@@ -186,7 +186,7 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create a purchase order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // Set quantity = 100 in all purchase lines.
@@ -238,11 +238,11 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create a purchase order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         BETFNLibraryPurchase.AddShippingAgentToPurchaseOrder(PurchaseHeader, ShippingAgent, ShippingAgentServices);
         LibraryERM.CreateCountryRegion(CountryRegion);
-        PurchaseHeader.validate("BET FN Shipping Cntry Rgn Code", CountryRegion.Code);
+        PurchaseHeader.Validate("BET FN Shipping Cntry Rgn Code", CountryRegion.Code);
         PurchaseHeader.Modify();
 
         // [WHEN] Create split order.
@@ -298,7 +298,7 @@ codeunit 92043 "BET FN Order Split"
         Initialize();
 
         // [GIVEN] Create a purchase order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Create item with 40 variants and add to purchase order
@@ -349,8 +349,8 @@ codeunit 92043 "BET FN Order Split"
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
         PurchaseLine.FindSet();
         repeat
-            PurchaseLine.validate(Quantity, Quantity);
-            PurchaseLine.modify(true);
+            PurchaseLine.Validate(Quantity, Quantity);
+            PurchaseLine.Modify(true);
         until PurchaseLine.Next() = 0;
     end;
 
@@ -401,8 +401,8 @@ codeunit 92043 "BET FN Order Split"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -424,9 +424,9 @@ codeunit 92043 "BET FN Order Split"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdatePurchasesPayablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        isInitialized := true;
         Commit();
     end;
 

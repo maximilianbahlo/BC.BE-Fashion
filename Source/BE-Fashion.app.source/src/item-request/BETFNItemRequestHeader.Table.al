@@ -18,8 +18,8 @@ table 5079283 "BET FN Item Request Header"
 
             trigger OnValidate()
             var
-                NoSeriesMgt: Codeunit NoSeriesManagement;
                 BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+                NoSeriesMgt: Codeunit NoSeriesManagement;
             begin
                 TestStatusOpen();
 
@@ -78,8 +78,8 @@ table 5079283 "BET FN Item Request Header"
 
             trigger OnValidate()
             var
-                NoSeriesManagement: Codeunit NoSeriesManagement;
                 BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+                NoSeriesManagement: Codeunit NoSeriesManagement;
             begin
                 TestStatusOpen();
 
@@ -391,11 +391,11 @@ table 5079283 "BET FN Item Request Header"
 
     trigger OnDelete()
     var
-        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNTransferOrderRejections: Record "BET FN Trans Order Rejection";
         TransferLine: Record "Transfer Line";
-        TransferLinesExistErr: Label 'You are not allowed to delete the item request because transfer lines existing for the item request %1.';
+        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+        TransferLinesExistErr: Label 'You are not allowed to delete the item request because transfer lines existing for the item request %1.', Comment = '%1: Item request';
     begin
         // There must be no more transfer orders
         TransferLine.Reset();
@@ -425,13 +425,13 @@ table 5079283 "BET FN Item Request Header"
 
     trigger OnInsert()
     var
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        NoSeriesMgt: Codeunit NoSeriesManagement;
     begin
         if "No." = '' then begin
             BETFNItemRequestSetup.Get();
-            BETFNItemRequestSetup.Testfield("Item Request Nos.");
-            NoSeriesMgt.InitSeries(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series", WorkDate, "No.", "No. Series");
+            BETFNItemRequestSetup.TestField("Item Request Nos.");
+            NoSeriesMgt.InitSeries(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
         InitRecord();
     end;
@@ -450,7 +450,7 @@ table 5079283 "BET FN Item Request Header"
         WhseEmployee: Record "Warehouse Employee";
         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
         Notification: Notification;
-        NoDefaultLocationMsg: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        NoDefaultLocationMsg: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1: employee';
     begin
         BETFNItemRequestSetup.Get();
         "Order Date" := WorkDate();
@@ -471,7 +471,7 @@ table 5079283 "BET FN Item Request Header"
     end;
 
     procedure UpdateItemRequestLines(ChangedFieldName: Text[100]; AskQuestion: Boolean)
-    VAR
+    var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin
 

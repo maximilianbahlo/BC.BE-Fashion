@@ -48,11 +48,11 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         ItemEntryRelationCreated: Boolean;
         CreateInvoice_G: Boolean;
         SuppressCommit: Boolean;
-        Text000: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
-        Text001: Label 'There is nothing to post.';
-        Text002: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
-        Text003: Label 'Number of put-away activities created: %3.', Comment = '%1 %2 %3';
-        Text004: Label 'is not within your range of allowed posting dates';
+        SourceDocumentNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
+        NothingToPostErr: Label 'There is nothing to post.';
+        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
+        NoOfPutAwayActCreatedMsg: Label 'Number of put-away activities created: %3.', Comment = '%1 %2 %3';
+        IsNotWithinRangeErr: Label 'is not within your range of allowed posting dates';
 
     local procedure "Code"()
     var
@@ -77,7 +77,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 OnAfterCheckWhseRcptLine(WhseRcptLine);
             until WhseRcptLine.Next() = 0
         else
-            Error(Text001);
+            Error(NothingToPostErr);
 
         CounterSourceDocOK := 0;
         CounterSourceDocTotal := 0;
@@ -188,7 +188,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
             exit;
 
         if WhseRqst."Document Status" <> WhseRqst."Document Status"::Released then
-            Error(Text000, WhseRcptLine."Source Document", WhseRcptLine."Source No.");
+            Error(SourceDocumentNotReleasedErr, WhseRcptLine."Source Document", WhseRcptLine."Source No.");
     end;
 
 
@@ -240,7 +240,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         GenJnlCheckLine: Codeunit "Gen. Jnl.-Check Line";
     begin
         if GenJnlCheckLine.DateNotAllowed(WhseRcptHeader."Posting Date") then
-            WhseRcptHeader.FieldError(WhseRcptHeader."Posting Date", Text004);
+            WhseRcptHeader.FieldError(WhseRcptHeader."Posting Date", IsNotWithinRangeErr);
     end;
 
     local procedure InitSourceDocumentHeader()
@@ -781,9 +781,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     var
         MessageText: Text[250];
     begin
-        MessageText := Text002;
+        MessageText := NoOfSourceDocsPostedMsg;
         if CounterPutAways > 0 then
-            MessageText := MessageText + '\\' + Text003;
+            MessageText := MessageText + '\\' + NoOfPutAwayActCreatedMsg;
 
         OnGetResultMessageOnBeforeMessage(CounterPutAways, MessageText);
         Message(MessageText, CounterSourceDocOK, CounterSourceDocTotal, CounterPutAways);
@@ -857,9 +857,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                         WhseSourceCreateDocument.SetQuantity(TempPostedWhseRcptLine2, Database::"Posted Whse. Receipt Line", RemQtyToHandleBase);
                         OnCreatePutAwayDocOnBeforeCreatePutAwayRun(TempPostedWhseRcptLine2, CreatePutAway);
                         CreatePutAway.Run(TempPostedWhseRcptLine2);
-                    until TempPostedWhseRcptLine.Next = 0;
+                    until TempPostedWhseRcptLine.Next() = 0;
             end;
-        until PostedWhseRcptLine.Next = 0;
+        until PostedWhseRcptLine.Next() = 0;
 
         if GetFirstPutAwayDocument(WhseActivHeader) then
             repeat

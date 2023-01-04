@@ -73,7 +73,7 @@ codeunit 92030 "BET FN Item Journal Line"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Create item with variant
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -114,7 +114,7 @@ codeunit 92030 "BET FN Item Journal Line"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"BET FN BE-Fashion");
 
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Create item with variant with sales price 10
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -154,7 +154,7 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceType);
         PriceListLine.SetRange(Status, PriceStatus);
-        PriceListLine.setrange("Asset Type", PriceAssetType);
+        PriceListLine.SetRange("Asset Type", PriceAssetType);
         PriceListLine.SetRange("Asset No.", AssetNo);
         if VariantCode <> '' then
             PriceListLine.SetRange("Source Type", SourceType);
@@ -179,8 +179,8 @@ codeunit 92030 "BET FN Item Journal Line"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId());
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -205,9 +205,9 @@ codeunit 92030 "BET FN Item Journal Line"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 

@@ -384,7 +384,7 @@ table 5079410 "BET FN Purchase Order Stats"
         //PurchaseOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,PurchaseOrderStatisticFilter_PT.GetFilter("Item No. 2 Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Colour_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Colour Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Size_Run_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Size Run Filter"));
-        //!!PurchaseOrderStatistic_LQ.setfilter(Season_Filter,
+        //!!PurchaseOrderStatistic_LQ.SetFilter(Season_Filter,
         PurchaseOrderStatistic_LQ.SetFilter(Brand_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Brand Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Expected_Receipt_Date_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Exp. Whs. Receipt Date Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Location_Code_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Location Code Filter"));

@@ -76,12 +76,12 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
 
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
     var
+        MyNotification: Notification;
         Client: HttpClient;
         Response: HttpResponseMessage;
-        HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
-        HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
-        Sucessfull: Label 'Connection successful';
-        MyNotification: Notification;
+        HttpResponseErr: Label 'Http GET Error.';
+        HttpStatusErr: Label 'Http status: %1.', Comment = '%1: HTTP status';
+        SucessfulMsg: Label 'Connection successful';
     begin
         if not Client.Get('https://www.be-terna.com', Response) then
             Error(HttpResponseErr);
@@ -89,7 +89,7 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
         if not Response.IsSuccessStatusCode() then
             Error(HttpStatusErr, Response.HttpStatusCode());
 
-        MyNotification.Message(Sucessfull);
+        MyNotification.Message(SucessfulMsg);
         MyNotification.Send();
     end;
 }

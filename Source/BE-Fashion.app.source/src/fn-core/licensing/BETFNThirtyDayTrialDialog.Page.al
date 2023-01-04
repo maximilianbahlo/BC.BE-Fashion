@@ -75,11 +75,13 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'I accept the Terms & Conditions';
+                    ToolTip = 'Check this box to accept the Terms & Conditions.';
                 }
                 field(CreateDemoDataCheckBox; CreateDemoDataCheckBoxValue)
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Create demo data';
+                    ToolTip = 'Create demo data.';
                 }
             }
         }
@@ -130,7 +132,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
                 trigger OnAction()
                 begin
-                    StartTrialAction;
+                    StartTrialAction();
                 end;
             }
         }
@@ -139,13 +141,13 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     trigger OnOpenPage()
     begin
         Step := Step::Start;
-        EnableControls;
+        EnableControls();
         OnIsRunningPreview(IsPreview);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     begin
-        if CloseAction = ACTION::OK then
+        if CloseAction = Action::OK then
             if not TrialWizardCompleted then
                 if not Confirm(AbortTrialQst, false) then
                     Error('');
@@ -171,13 +173,13 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
     local procedure EnableControls()
     begin
-        ResetControls;
+        ResetControls();
 
         case Step of
             Step::Start:
-                ShowStartStep;
+                ShowStartStep();
             Step::Finish:
-                ShowFinalStep;
+                ShowFinalStep();
         end;
     end;
 
@@ -188,7 +190,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
         else
             Step := Step + 1;
 
-        EnableControls;
+        EnableControls();
     end;
 
     local procedure ShowStartStep()
@@ -215,7 +217,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     local procedure StartTrialAction()
     begin
         TrialWizardCompleted := true;
-        CurrPage.Close;
+        CurrPage.Close();
     end;
 
     procedure Confirmed(): Boolean

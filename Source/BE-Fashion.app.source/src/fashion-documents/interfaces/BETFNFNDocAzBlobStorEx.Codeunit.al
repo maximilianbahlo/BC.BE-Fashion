@@ -122,8 +122,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
-        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
         MyNotification: Notification;
+        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         if not BETFNFashionDocTypAssgd."Delete Storage File" then
@@ -155,8 +155,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
-        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.';
-        DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup';
+        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
+        DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
@@ -258,18 +258,18 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     local procedure CreateConnectionErrorNotification(FieldCaption: Text; ErrorText: Text)
     var
         SPNotification: Notification;
-        ContainerNotFound: Label 'Connection to az container %1 not successfull. %2', Comment = '%1: name of container, %2: error message';
+        ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFound, FieldCaption, ErrorText);
+        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText);
         SPNotification.Send();
     end;
 
     local procedure CreateConnectionSuccesfullNotification(FieldCaption: Text)
     var
         SPNotification: Notification;
-        ContainerFound: Label 'Connection to az container %1 successfull.', Comment = '%1: name of container';
+        ContainerFoundMsg: Label 'Connection to az container %1 successful.', Comment = '%1: name of container';
     begin
-        SPNotification.Message := StrSubstNo(ContainerFound, FieldCaption);
+        SPNotification.Message := StrSubstNo(ContainerFoundMsg, FieldCaption);
         SPNotification.Send();
     end;
 

@@ -212,7 +212,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         // beterna SKe 30.04.2019
         // Ehemals PostWarehouse_FN() aus CU 22: Buchen einer zugehörigen Warehouse Journal Line aus Item Journal Line
         BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT.Testfield("Fashion Whse. Entry Posting");
+        BEWarehouseSetup_LT.TestField("Fashion Whse. Entry Posting");
 
         ItemLedgerEntry_LT.Get(ItemLedgEntryNo_P);
 

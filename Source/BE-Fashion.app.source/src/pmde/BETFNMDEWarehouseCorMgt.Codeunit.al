@@ -173,7 +173,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         end;
 
         // if not CONFIRM(Text002_L,false,MDEProcess2_PT.Quantity,EntryTypeText_L) then
-        //  Exit(FALSE);
+        //  Exit(false);
 
         MDEProcess_PT.TestField("Location Code");
         MDEProcess_PT.TestField("Item No.");

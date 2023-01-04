@@ -369,7 +369,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListLine: Record "Price List Line";
         NextLineNo: Integer;
     begin
-        BETFNFashionSetup.Testfield("Retail Price Group");
+        BETFNFashionSetup.TestField("Retail Price Group");
         CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group");
 
         // Sales price

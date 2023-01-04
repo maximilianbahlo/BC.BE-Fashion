@@ -58,13 +58,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
-        Text000: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
-        Text001: Label 'There is nothing to post.';
-        Text003: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
-        Text004: Label 'Ship lines have been posted.';
-        Text005: Label 'Some ship lines remain.';
-        Text006: Label '%1, %2 %3: you cannot ship more than have been picked for the item tracking lines.', Comment = '%1 %2 %3';
-        Text007: Label 'is not within your range of allowed posting dates';
+        SourceDocNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
+        NothingToPostErr: Label 'There is nothing to post.';
+        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
+        ShipLinesPostedMsg: Label 'Ship lines have been posted.';
+        ShipLinesRemainMsg: Label 'Some ship lines remain.';
+        YouCannotShipMoreThanPickedErr: Label '%1, %2 %3: you cannot ship more than have been picked for the item tracking lines.', Comment = '%1 %2 %3';
+        NotWithinRangeErr: Label 'is not within your range of allowed posting dates';
 
     local procedure "Code"()
     begin
@@ -96,7 +96,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 OnAfterCheckWhseShptLine(WhseShptLine);
             until WhseShptLine.Next() = 0
         else
-            Error(Text001);
+            Error(NothingToPostErr);
 
         CounterSourceDocOK := 0;
         CounterSourceDocTotal := 0;
@@ -203,7 +203,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             exit;
 
         if WhseRqst."Document Status" <> WhseRqst."Document Status"::Released then
-            Error(Text000, WhseShptLine."Source Document", WhseShptLine."Source No.");
+            Error(SourceDocNotReleasedErr, WhseShptLine."Source Document", WhseShptLine."Source No.");
     end;
 
     local procedure GetSourceDocument()
@@ -255,7 +255,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         GenJnlCheckLine: Codeunit "Gen. Jnl.-Check Line";
     begin
         if GenJnlCheckLine.DateNotAllowed(WhseShptHeader."Posting Date") then
-            WhseShptHeader.FieldError(WhseShptHeader."Posting Date", Text007);
+            WhseShptHeader.FieldError(WhseShptHeader."Posting Date", NotWithinRangeErr);
     end;
 
     local procedure InitSourceDocumentHeader()
@@ -792,11 +792,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         MessageText: Text[250];
         IsHandled: Boolean;
     begin
-        MessageText := Text003;
+        MessageText := NoOfSourceDocsPostedMsg;
         if CounterSourceDocOK > 0 then
-            MessageText := MessageText + '\\' + Text004;
+            MessageText := MessageText + '\\' + ShipLinesPostedMsg;
         if CounterSourceDocOK < CounterSourceDocTotal then
-            MessageText := MessageText + '\\' + Text005;
+            MessageText := MessageText + '\\' + ShipLinesRemainMsg;
         IsHandled := false;
         OnGetResultMessageOnBeforeShowMessage(CounterSourceDocOK, CounterSourceDocTotal, IsHandled);
         if not IsHandled then
@@ -841,12 +841,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     if WhseItemTrkgLine.Find('-') then
                         repeat
                             QtyPickedBase := QtyPickedBase + WhseItemTrkgLine."Qty. Registered (Base)";
-                        until WhseItemTrkgLine.Next = 0;
+                        until WhseItemTrkgLine.Next() = 0;
                     if QtyPickedBase < Abs(ReservationEntry."Qty. to Handle (Base)") then
-                        Error(Text006,
+                        Error(YouCannotShipMoreThanPickedErr,
                           WhseShptLine."No.", WhseShptLine.FieldCaption("Line No."), WhseShptLine."Line No.");
                 end;
-            until ReservationEntry.Next = 0;
+            until ReservationEntry.Next() = 0;
     end;
 
     local procedure CheckShippingAdviceComplete()
@@ -983,7 +983,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 if ModifyLine then
                     SalesLine.Modify();
                 OnHandleSalesLineOnAfterSalesLineModify(SalesLine, ModifyLine);
-            until SalesLine.Next = 0;
+            until SalesLine.Next() = 0;
         // end;
 
         OnAfterHandleSalesLine(WhseShptLine, SalesHeader, Invoice);

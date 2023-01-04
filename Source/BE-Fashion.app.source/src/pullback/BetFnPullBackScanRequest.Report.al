@@ -411,6 +411,8 @@ report 5594102 "BET FN Pull Back Scan Request"
         Item_GT: Record Item;
         ItemCategory_GT: Record "Item Category";
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
+        BETCODFunctions: Codeunit "BET COD Functions";
+        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
         Copy_Lbl: Label 'COPY';
         ReturnAllSizesOfItemColour_Txt: Label 'Return ALL sizes of the item colour!';
         OnlyPrintedSizes_Txt: Label 'Only printed sizes!';
@@ -447,13 +449,11 @@ report 5594102 "BET FN Pull Back Scan Request"
         Page_Lbl: Label 'Page';
         TotalQty_Lbl: Label 'Total Quantity:';
         Of_Lbl: Label 'of';
-        DoNotPostInBC_Lbl: Label 'DO NOT POST IN BUSINESS CENTRAL!';
+        DoNotPostInBC_Lbl: Label 'DO not POST IN BUSINESS CENTRAL!';
         NextLineNo_G: Integer;
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
         PrintSizes_G: Boolean;
         FirstSize_G: Boolean;
-        BETCODFunctions: Codeunit "BET COD Functions";
-        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
 }
 

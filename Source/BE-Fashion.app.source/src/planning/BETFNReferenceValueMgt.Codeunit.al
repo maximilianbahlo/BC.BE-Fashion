@@ -835,7 +835,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         /*
         //### Belege ohne Datumsebene mit berückstichtigen:
         PlanDocLevel_LT.reset;
-        PlanDocLevel_LT.setrange("Planning Document No.", PlanDoc_RT."No.");
+        PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_RT."No.");
         if PlanDocLevel_LT.findfirst and PlanDocLevel_LT."Activate Date Level" then begin
           PlanCube_LT.SetRange("First Month", true);
         end else begin

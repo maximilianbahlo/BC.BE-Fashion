@@ -7,7 +7,7 @@ codeunit 5079249 "BET FN Lib. Utility"
     end;
 
     var
-        KeyNotFoundError: Label 'Field "%1" must be part of the primary key in the Table "%2".';
+        KeyNotFoundErr: Label 'Field "%1" must be part of the primary key in the Table "%2".', Comment = '%1: field, %2: table';
 
     // Dependencies of BETFNLibERM.Codeunit.al
 
@@ -23,10 +23,10 @@ codeunit 5079249 "BET FN Lib. Utility"
 
         repeat
             if FieldRef.Length < 10 then
-                FieldRef.SetRange(CopyStr(GenerateGUID, 10 - FieldRef.Length + 1)) // Cut characters on the left side.
+                FieldRef.SetRange(CopyStr(GenerateGUID(), 10 - FieldRef.Length + 1)) // Cut characters on the left side.
             else
-                FieldRef.SetRange(GenerateGUID);
-        until RecRef.IsEmpty;
+                FieldRef.SetRange(GenerateGUID());
+        until RecRef.IsEmpty();
 
         exit(FieldRef.GetFilter)
     end;
@@ -47,7 +47,7 @@ codeunit 5079249 "BET FN Lib. Utility"
             CreateNoSeriesLine(NoSeriesLine, NoSeries.Code, '', '');
         end;
 
-        exit(NoSeriesMgt.GetNextNo(NoSeries.Code, WorkDate, true));
+        exit(NoSeriesMgt.GetNextNo(NoSeries.Code, WorkDate(), true));
     end;
 
     procedure GetEmptyGuid(): Guid
@@ -103,7 +103,7 @@ codeunit 5079249 "BET FN Lib. Utility"
         end;
         if not LineNumberFound then begin
             FieldRef := RecRef2.Field(FieldNo);
-            Error(StrSubstNo(KeyNotFoundError, FieldRef.Name, RecRef2.Name));
+            Error(StrSubstNo(KeyNotFoundErr, FieldRef.Name, RecRef2.Name));
         end;
 
         if RecRef2.FindLast() then begin

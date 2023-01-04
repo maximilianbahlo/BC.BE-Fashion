@@ -13,8 +13,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// /// <param name="BETFNItemRequestLine">The selected Item Request Line</param>
     procedure CallItemSearch(var BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
-        BETFNItemSearchPage: Page "BET FN Item Search";
         BETFNItemSearch: Record "BET FN Item Search";
+        BETFNItemSearchPage: Page "BET FN Item Search";
         DocumentNo: Code[20];
     begin
         DocumentNo := BETFNItemRequestLine."Document No.";
@@ -35,8 +35,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     procedure OpenMatrixFromItemRequestLine(var BETFNItemRequestLine: Record "BET FN Item Request Line"; ItemNo: Code[20])
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-        BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
         TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix";
+        BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
     begin
         BETFNItemRequestSetup.Get();
         Clear(BETFNGenericMatrixPage);
@@ -75,16 +75,16 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     procedure SearchContact(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
-        SearchCustomer: Record "BET FN Customer Search" temporary;
+        TempBETFNCustomerSearch: Record "BET FN Customer Search" temporary;
         SearchCustomerPage: Page "BET FN Customer Search";
     begin
-        SearchCustomer.Reset();
-        SearchCustomerPage.SetRecord(SearchCustomer);
-        SearchCustomerPage.SetTableView(SearchCustomer);
+        TempBETFNCustomerSearch.Reset();
+        SearchCustomerPage.SetRecord(TempBETFNCustomerSearch);
+        SearchCustomerPage.SetTableView(TempBETFNCustomerSearch);
         SearchCustomerPage.LookupMode(true);
-        if SearchCustomerPage.RunModal = Action::LookupOK then begin
-            SearchCustomerPage.GetRecord(SearchCustomer);
-            BETFNItemRequestHeader.Validate("Contact No.", SearchCustomer."Customer No.");
+        if SearchCustomerPage.RunModal() = Action::LookupOK then begin
+            SearchCustomerPage.GetRecord(TempBETFNCustomerSearch);
+            BETFNItemRequestHeader.Validate("Contact No.", TempBETFNCustomerSearch."Customer No.");
         end;
     end;
 
@@ -401,9 +401,9 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     procedure CreateItemRequestFromItemSearchSelection(var BETFNItemSearch: Record "BET FN Item Search"; DocumentNo: Code[20])
     var
-        ItemRequestPage: Page "BET FN Item Request";
         ItemRequestHeader: Record "BET FN Item Request Header";
         ItemRequestLine: Record "BET FN Item Request Line";
+        ItemRequestPage: Page "BET FN Item Request";
         FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
         NextLineNo: Integer;
     begin

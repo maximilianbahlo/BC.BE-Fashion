@@ -37,12 +37,12 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        RecRef_LTR: RecordRef;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportFileList: List of [Text];
         StartTime: Time;
         ErrorResponse: Text[250];
         WriteStatus: Boolean;
-        RecRef_LTR: RecordRef;
         FileName_L: Text;
         FullFileName: Text;
         Line_L: Text;

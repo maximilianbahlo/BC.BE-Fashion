@@ -979,7 +979,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ItemJournalLine_LT.Insert(true);
 
                 ItemJournalLine_LT.Validate("Entry Type", ItemJournalLine_LT."Entry Type"::Transfer);
-                ItemJournalLine_LT.Validate("Posting Date", WorkDate);
+                ItemJournalLine_LT.Validate("Posting Date", WorkDate());
                 ItemJournalLine_LT.Validate("Item No.", ScanCheckLine_LT."Item No.");
                 ItemJournalLine_LT.Validate("Variant Code", ScanCheckLine_LT."Variant Code");
                 if ScanCheckLine_LT."Qty. Difference" > 0 then begin
@@ -990,7 +990,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     ItemJournalLine_LT.Validate("New Location Code", ScanCheckLine_LT."Location Code");
                 end;
                 ItemJournalLine_LT.Validate(Quantity, Abs(ScanCheckLine_LT."Qty. Difference"));
-                ItemJournalLine_LT.Validate("Posting Date", WorkDate);
+                ItemJournalLine_LT.Validate("Posting Date", WorkDate());
                 ItemJournalLine_LT.Validate("Document No.", ScanCheckHeader_PT."Document No.");
                 ItemJournalLine_LT."BET FN Source Document No" := ScanCheckHeader_PT."Source No.";
                 //ItemJournalLine_LT.Validate("Gen. Bus. Posting Group",FashionSetup_LT."Gen. Bus. Posting Group Tr. Di");
@@ -1069,7 +1069,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             end;
                             WarehouseReceiptLine_LT.Modify();
                         end;
-                    until (WarehouseReceiptLine_LT.Next = 0) or (QtyToAssign_L <= 0);
+                    until (WarehouseReceiptLine_LT.Next() = 0) or (QtyToAssign_L <= 0);
                     //Erhöhe Menge auf der letzen Zeile
                     if QtyToAssign_L > 0 then begin
                         WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.");
@@ -1116,7 +1116,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         // ScanCheckLine_LT.SetRange("Line Type",ScanCheckLine_LT."Line Type"::SKU);
         // ScanCheckLine_LT.SetFilter("Qty. Recorded",'<>%1',0);
         // ScanCheckLine_LT.SetRange("Line processed",false);
-        // if ScanCheckLine_LT.FindSet(TRUE,false) then begin
+        // if ScanCheckLine_LT.FindSet(true,false) then begin
         //  CLEAR(DialogMgt_LC);
         //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.COUNT,Text002_L);
         //  repeat

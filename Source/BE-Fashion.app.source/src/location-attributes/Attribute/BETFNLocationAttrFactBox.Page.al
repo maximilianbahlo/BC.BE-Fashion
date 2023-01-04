@@ -35,14 +35,14 @@ page 5079339 "BET FN Location Attr Factbox"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Attribute';
                     ToolTip = 'Specifies the name of the location attribute.';
-                    Visible = NOT TranslatedValuesVisible;
+                    Visible = not TranslatedValuesVisible;
                 }
                 field(RawValue; Rec.Value)
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Value';
                     ToolTip = 'Specifies the value of the location attribute.';
-                    Visible = NOT TranslatedValuesVisible;
+                    Visible = not TranslatedValuesVisible;
                 }
             }
         }
@@ -69,7 +69,7 @@ page 5079339 "BET FN Location Attr Factbox"
                         exit;
                     if not Location.Get(ContextValue) then
                         exit;
-                    PAGE.RunModal(PAGE::"BET FN Loc Attr Value Editor", Location);
+                    Page.RunModal(Page::"BET FN Loc Attr Value Editor", Location);
                     CurrPage.SaveRecord();
                     LoadlocationAttributesData(ContextValue);
                 end;
@@ -80,7 +80,7 @@ page 5079339 "BET FN Location Attr Factbox"
     trigger OnOpenPage()
     begin
         Rec.SetAutoCalcFields("Attribute Name");
-        TranslatedValuesVisible := ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone;
+        TranslatedValuesVisible := ClientTypeManagement.GetCurrentClientType() <> ClientType::Phone;
         IsVisible := true;
         if LocationAttrCode <> '' then begin
             LoadLocationAttributesData(LocationAttrCode);

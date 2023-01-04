@@ -100,11 +100,11 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         NotificationUseSetup_LT.TestField("Page No. to Show Rec in NAV");
 
         if NotificationUseSetup_LT."Typ of Sending" in [NotificationUseSetup_LT."Typ of Sending"::"Internal NOT",
-                                                        NotificationUseSetup_LT."Typ of Sending"::"Internal NOT & E-Mail"] then
+                                                        NotificationUseSetup_LT."Typ of Sending"::"Internal not & E-Mail"] then
             CreateNotification(NotificationUseSetup_LT, RecRef_P, AdditionalText_PTT);
 
         if NotificationUseSetup_LT."Typ of Sending" in [NotificationUseSetup_LT."Typ of Sending"::"E-Mail",
-                                                        NotificationUseSetup_LT."Typ of Sending"::"Internal NOT & E-Mail"] then
+                                                        NotificationUseSetup_LT."Typ of Sending"::"Internal not & E-Mail"] then
             CreateSMTPMail(NotificationUseSetup_LT, RecRef_P, AdditionalText_PTT);
     end;
 

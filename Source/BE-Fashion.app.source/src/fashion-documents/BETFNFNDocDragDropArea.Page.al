@@ -43,8 +43,8 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     }
 
     var
-        RecRef: RecordRef;
         BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
+        RecRef: RecordRef;
 
     procedure SetRecRef(RecRef2: RecordRef)
     begin

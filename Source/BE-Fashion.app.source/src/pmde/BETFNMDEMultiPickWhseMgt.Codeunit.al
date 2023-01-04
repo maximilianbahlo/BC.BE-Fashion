@@ -736,7 +736,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if WarehouseShipmentNo_P <> '' then
             ContainerPackageLine_LT.SetRange("Shipment No.", WarehouseShipmentNo_P);
 
-        if ContainerPackageLine_LT.FindSet then begin
+        if ContainerPackageLine_LT.FindSet() then begin
             repeat
                 WhseShipPackageLine_LT.Init();
                 WhseShipPackageLine_LT.TransferFields(ContainerPackageLine_LT);
@@ -744,8 +744,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 //    WAPackageLine_LT."Picked from User" := KLTPackageLine_LT."Create from User";
                 //    WAPackageLine_LT."Picked at Date" := KLTPackageLine_LT."Create at Date";
                 //    WAPackageLine_LT."Picked at Time" := KLTPackageLine_LT."Create at Time";
-                WhseShipPackageLine_LT."Create from User" := UserId;
-                WhseShipPackageLine_LT."Create at Date" := WorkDate;
+                WhseShipPackageLine_LT."Create from User" := UserId();
+                WhseShipPackageLine_LT."Create at Date" := WorkDate();
                 WhseShipPackageLine_LT."Create at Time" := Time;
                 WhseShipPackageLine_LT.Insert();
 

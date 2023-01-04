@@ -562,7 +562,7 @@ page 5138680 "BET FN Colour Position Matrix"
             repeat
                 I += 1;
                 ColourPosDescArray[I] := BETFNColourPosition.Description;
-            until (BETFNColourPosition.Next = 0) or (I >= 10);
+            until (BETFNColourPosition.Next() = 0) or (I >= 10);
     end;
 
     /// <summary>

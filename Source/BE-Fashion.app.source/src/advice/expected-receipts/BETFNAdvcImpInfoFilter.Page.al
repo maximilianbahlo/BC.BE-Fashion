@@ -19,20 +19,23 @@ page 5079411 "BET FN Advc Imp Info Filter"
             {
                 field(LocationFilter_G; LocationFilter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Location Code Filter';
                     TableRelation = Location;
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Location Code Filter.';
                 }
                 field(BuyFromVendorNoFilter_G; BuyFromVendorNoFilter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Buy-from Vendor No. Filter.';
                 }
                 field(ExpectedReceiptDateFilter_G; ExpectedReceiptDateFilter_G)
                 {
-                    Caption = 'Expected Receipt Date Filter';
                     ApplicationArea = All;
+                    Caption = 'Expected Receipt Date Filter';
+                    ToolTip = 'Specifies the Expected Receipt Date Filter.';
 
                     trigger OnValidate()
                     begin

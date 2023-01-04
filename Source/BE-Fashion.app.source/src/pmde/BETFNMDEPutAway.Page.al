@@ -139,8 +139,6 @@ page 5407676 "BET FN MDE Put Away"
                 PromotedCategory = Process;
 
                 trigger OnAction()
-                var
-                    BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
                     if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
                         BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText());
@@ -173,7 +171,7 @@ page 5407676 "BET FN MDE Put Away"
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
-        BETFNMDEScannedValue: ENUM "BET FN MDE Scanned Value";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
         ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1, %2';
         EnterADecimalErr: Label 'Put a decimal number.';
@@ -275,8 +273,6 @@ page 5407676 "BET FN MDE Put Away"
     /// <param name="BETFNAudioType">Audio Type</param>
     /// <param name="Message">Message Text</param>
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
-    var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
         if BETFNMDEGeneralMgt.PlaySound() then begin
             CurrPage.BETFNSoundHandler.Play(BETFNAudioType);

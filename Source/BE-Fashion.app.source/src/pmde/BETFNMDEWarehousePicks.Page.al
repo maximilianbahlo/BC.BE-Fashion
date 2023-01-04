@@ -80,7 +80,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Promoted = true;
                 Scope = Repeater;
                 ToolTip = 'When unselected the picking document is unassigned..';
-                Visible = NOT Assign_G;
+                Visible = not Assign_G;
 
                 trigger OnAction()
                 begin
@@ -96,7 +96,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Promoted = true;
                 Scope = Repeater;
                 ToolTip = 'When Process, the current document is ready to pick.';
-                Visible = NOT Assign_G;
+                Visible = not Assign_G;
 
                 trigger OnAction()
                 begin

@@ -377,7 +377,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 Promoted = true;
                 PromotedCategory = Category4;
                 ToolTip = 'Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.';
-                Visible = NOT IsOfficeAddin;
+                Visible = not IsOfficeAddin;
 
                 trigger OnAction()
                 var
@@ -395,7 +395,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 Promoted = true;
                 PromotedCategory = Category5;
                 ToolTip = 'Find all entries and documents that exist for the document number and posting date on the selected entry or document.';
-                Visible = NOT IsOfficeAddin;
+                Visible = not IsOfficeAddin;
 
                 trigger OnAction()
                 begin

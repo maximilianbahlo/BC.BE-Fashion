@@ -2009,7 +2009,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     //                                          true,
                     //                                          '',
                     //                                          '',
-                    //                                          FALSE);
+                    //                                          false);
                     FashionDocument_LT."Tracking-ID" := SalBufferLine_PT."Response - Tracking-ID";
                     FashionDocument_LT.Modify();
                 end;
@@ -2058,7 +2058,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     //                                          true,
                     //                                          '',
                     //                                          '',
-                    //                                          FALSE);
+                    //                                          false);
                     FashionDocument_LT."Tracking-ID" := SalBufferLine_PT."Response - Tracking-ID";
                     FashionDocument_LT.Modify();
                 end;
@@ -2698,6 +2698,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     var
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
+        Request: BigText;
         HttpClient: HttpClient;
         HttpContent: HttpContent;
         HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
@@ -2706,7 +2707,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         InStream: InStream;
         OutStream: OutStream;
         ResponseText, AuthString : Text;
-        Request: BigText;
         Format1Lbl: Label '%1:%2', Locked = true;
         Format2Lbl: Label 'Basic %1', Locked = true;
         ErrorMsg: Label 'The web service returned an error message:\\Status code: %1\Description: %2', Comment = '%1: value of status code, %2: description';
@@ -2864,7 +2864,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         Line_L := '';
                 end;
                 OutStream_L.WriteText(XmlEncodeSpecialChars(Line_L));
-            //OutStream_L.WRITETEXT(); // Fehler "Unexpected end of file" bei UPS Multipack - auch bei anderen Webservices benötigt ?
+            //OutStream_L.WriteText(); // Fehler "Unexpected end of file" bei UPS Multipack - auch bei anderen Webservices benötigt ?
             until Buffer_PTT.Next() = 0;
 
             TempBlob_LC.CreateInStream(InStream_L);
@@ -3357,7 +3357,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 begin
                     SalBufferHeader_PTT."From Phone" := DelChr(SalBufferHeader_PTT."From Phone", '=', '-,./\|');
                     SalBufferHeader_PTT."To Phone" := DelChr(SalBufferHeader_PTT."To Phone", '=', '-,./\|');
-                    //if CopyStr(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
+                    //if CopyStr(SalBufferHeader_PTT."From Phone" , 1, 1) not in ['0','7']
                 end;
             // beterna BS BA 28.05.20..
             SalBufferHeader_PTT."Interface Type"::FedEx:

@@ -80,11 +80,13 @@ report 5079234 "BET FN Copy Document Transfer"
                 {
                     ApplicationArea = All;
                     Caption = 'Incl. Header';
+                    ToolTip = 'Specifies whether to include Header.';
                 }
                 field(LinesWithQuantity; LinesWithQuantity_G)
                 {
                     ApplicationArea = All;
                     Caption = 'Lines with Quantities';
+                    ToolTip = 'Specifies Lines with Quantities.';
                 }
             }
         }

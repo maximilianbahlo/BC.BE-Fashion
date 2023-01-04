@@ -127,10 +127,10 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     procedure DownloadFile(FullFileName: Text[2048]): Boolean
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
+        ABSOperationResponse: Codeunit "ABS Operation Response";
         StorageContainer: Text;
         StorageAccount: Text;
         Blob: Text;
-        ABSOperationResponse: Codeunit "ABS Operation Response";
     begin
         DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
@@ -189,14 +189,14 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <param name="NameValueBuffer">all files in the storage container</param>
     procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
-        StorageContainer: Text;
-        StorageAccount: Text;
-        StorageBaseURL: Text;
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        Authorization: Interface "Storage Service Authorization";
         ABSBlobClient: Codeunit "ABS Blob Client";
+        Authorization: Interface "Storage Service Authorization";
+        StorageContainer: Text;
+        StorageAccount: Text;
+        StorageBaseURL: Text;
     begin
         DeconstructURI(Path, StorageAccount, StorageContainer);
         ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
@@ -213,15 +213,15 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        TempBlob: Codeunit "Temp Blob";
+        Authorization: Interface "Storage Service Authorization";
         FileInstream: InStream;
         TempBlobOutStream: OutStream;
-        Authorization: Interface "Storage Service Authorization";
         ImportFileList: List of [Text];
         Blob: Text;
         ReadText: Text;
         StorageAccount: Text;
         StorageContainer: Text;
-        TempBlob: Codeunit "Temp Blob";
     begin
         DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         Authorization := GetAuth();
@@ -412,18 +412,18 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     local procedure CreateConnectionErrorNotification(FieldCaption: Text; ErrorText: Text)
     var
         SPNotification: Notification;
-        ContainerNotFound: Label 'Connection to az container %1 not successfull. %2', Comment = '%1: name of container, %2: error message';
+        ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFound, FieldCaption, ErrorText);
+        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText);
         SPNotification.Send();
     end;
 
     local procedure CreateConnectionSuccesfullNotification(FieldCaption: Text)
     var
         SPNotification: Notification;
-        ContainerFound: Label 'Connection to az container %1 successfull.', Comment = '%1: name of container';
+        ContainerFoundMsg: Label 'Connection to az container %1 successful.', Comment = '%1: name of container';
     begin
-        SPNotification.Message := StrSubstNo(ContainerFound, FieldCaption);
+        SPNotification.Message := StrSubstNo(ContainerFoundMsg, FieldCaption);
         SPNotification.Send();
     end;
 
@@ -449,13 +449,13 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 
     local procedure DeconstructURI(URI: Text; var StorageAccount: Text; var StorageContainer: Text; var Blob: Text)
     var
+        TempMatches: Record Matches temporary;
+        TempGroups: Record Groups temporary;
         Regex: Codeunit Regex;
         BlobRegex: Text;
         ContainerRegex: Text;
         StorageAccountRegex: Text;
         BlobUriRegex: Text;
-        TempMatches: Record Matches temporary;
-        TempGroups: Record Groups temporary;
     begin
         // example: https://myaccount.blob.core.windows.net/mycontainer/myblob
         StorageAccountRegex := '[a-z0-9]{3,24}';
@@ -475,8 +475,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     [NonDebuggable]
     local procedure GetAuth(): Interface "Storage Service Authorization"
     var
-        Authorization: Interface "Storage Service Authorization";
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
+        Authorization: Interface "Storage Service Authorization";
     begin
         GetEDISetup();
         GetFashionSetup();
@@ -654,25 +654,25 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 
     local procedure ListBlobs(ABSBlobClient: Codeunit "ABS Blob Client"; StorageBaseURL: Text; var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
+        TempContainerContent: Record "ABS Container Content" temporary;
         ABSOperationResponse: Codeunit "ABS Operation Response";
-        ContainerContent: Record "ABS Container Content" temporary;
         i: Integer;
     begin
-        ABSOperationResponse := ABSBlobClient.ListBlobs(ContainerContent);
+        ABSOperationResponse := ABSBlobClient.ListBlobs(TempContainerContent);
         if (not ABSOperationResponse.IsSuccessful()) then
             Error(ABSOperationResponse.GetError());
 
-        ContainerContent.Reset();
-        if ContainerContent.FindSet() then begin
+        TempContainerContent.Reset();
+        if TempContainerContent.FindSet() then begin
             i := 1;
             repeat
                 NameValueBuffer.Init();
                 NameValueBuffer.ID := i;
-                NameValueBuffer.Name := ContainerContent.Name;
-                NameValueBuffer."Value Long" := StorageBaseURL + '/' + ContainerContent."Full Name";
+                NameValueBuffer.Name := TempContainerContent.Name;
+                NameValueBuffer."Value Long" := StorageBaseURL + '/' + TempContainerContent."Full Name";
                 NameValueBuffer.Insert();
                 i := i + 1;
-            until ContainerContent.Next() = 0;
+            until TempContainerContent.Next() = 0;
         end;
     end;
 

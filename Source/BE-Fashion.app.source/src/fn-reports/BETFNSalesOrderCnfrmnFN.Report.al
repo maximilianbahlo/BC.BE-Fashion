@@ -2350,7 +2350,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        Enabled = NOT ShowInternalInfo;
+                        Enabled = not ShowInternalInfo;
                         ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()

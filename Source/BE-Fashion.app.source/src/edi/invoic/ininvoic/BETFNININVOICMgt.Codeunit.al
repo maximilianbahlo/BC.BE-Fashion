@@ -2142,7 +2142,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         if not (Purchaseline_PT."Document Type" in [Purchaseline_PT."Document Type"::Invoice, Purchaseline_PT."Document Type"::"Credit Memo"]) or (Purchaseline_PT.Type <> Purchaseline_PT.Type::Item) then
             exit;
 
-        PurchaseHeader_LT.get(Purchaseline_PT."Document Type", Purchaseline_PT."Document No.");
+        PurchaseHeader_LT.Get(Purchaseline_PT."Document Type", Purchaseline_PT."Document No.");
         // BEDAV MR FL 28.08.15...
         if PurchaseHeader_LT."BET FN Source Type" <> Database::"BET FN IN INVOIC Header" then
             exit;

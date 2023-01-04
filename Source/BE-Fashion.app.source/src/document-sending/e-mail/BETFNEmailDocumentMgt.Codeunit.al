@@ -411,7 +411,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailAddress: Text[250];
         EmailSubject: Text[250];
         FileName: Text[250];
-        RecPackageDocNamelbl: Label 'Received Package';
+        RecPackageDocNameLbl: Label 'Received Package';
     begin
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
@@ -465,7 +465,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Rec.Package":
                             begin
-                                DocumentName := RecPackageDocNamelbl;
+                                DocumentName := RecPackageDocNameLbl;
                             end;
                         else begin
                             DocumentName := BETFNPackageHeaderArchive.TableCaption();

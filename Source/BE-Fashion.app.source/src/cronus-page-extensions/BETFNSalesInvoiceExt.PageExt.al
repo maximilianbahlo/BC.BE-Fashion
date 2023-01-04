@@ -259,7 +259,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
                 begin
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run;
+                    ExtendedDocumentStatistic_LP.Run();
                 end;
             }
         }

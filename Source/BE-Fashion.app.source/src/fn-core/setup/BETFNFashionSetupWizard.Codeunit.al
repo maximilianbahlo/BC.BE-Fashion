@@ -5,10 +5,10 @@
 codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
     var
-        Info: ModuleInfo;
         BETFNWizardNotif: Notification;
+        Info: ModuleInfo;
         SetupTxt: Label 'Set up BE-Fashion';
-        SetupInstallation: Label 'Do you want to set up BE-Fashion?';
+        SetupInstallationQst: Label 'Do you want to set up BE-Fashion?';
         SetupWizardCounter: Integer;
 
     /// <summary>
@@ -468,7 +468,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             Error(ProcessErr);
         end;
 
-        if RecRef2.FindLast then begin
+        if RecRef2.FindLast() then begin
             FieldRef := RecRef2.Field(FieldNo);
             FieldCount := FieldRef.Value;
         end else

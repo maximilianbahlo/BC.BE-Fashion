@@ -23,9 +23,9 @@ page 5232575 "BET FN Package Scan"
 
                     trigger OnReady()
                     var
-                        Caption: Label 'Input';
+                        CaptionLbl: Label 'Input';
                     begin
-                        CurrPage."BET FN ScanField".Caption(Caption);
+                        CurrPage."BET FN ScanField".Caption(CaptionLbl);
                         CurrPage."BET FN ScanField".Create();
                     end;
 

@@ -400,7 +400,7 @@ report 5079335 "BET FN Create Consignment Inv"
         if InventEntry_LT.Find('-') then
             repeat
                 CreateReturnOrderHeader();
-                Item_LT.get(InventEntry_LT."Item No.");
+                Item_LT.Get(InventEntry_LT."Item No.");
                 RetOrdLine_GT.Reset();
                 RetOrdLine_GT.SetRange("Document Type", RetOrdLine_GT."Document Type"::"Return Order");
                 RetOrdLine_GT.SetRange("Document No.", RetOrdHead_GT."No.");

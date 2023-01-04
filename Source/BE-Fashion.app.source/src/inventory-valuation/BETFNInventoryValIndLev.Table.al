@@ -32,21 +32,21 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
             Caption = 'Source No. 1';
             DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = IF ("Reference Type" = const(Division)) "BET FN Division".Code
+            TableRelation = if ("Reference Type" = const(Division)) "BET FN Division".Code
             else
-            IF ("Reference Type" = const("Main Waregroup")) "BET FN Main Waregroup".Code
+            if ("Reference Type" = const("Main Waregroup")) "BET FN Main Waregroup".Code
             else
-            IF ("Reference Type" = const("Item Category")) "Item Category".Code
+            if ("Reference Type" = const("Item Category")) "Item Category".Code
             else
-            IF ("Reference Type" = const(Item)) Item."No."
+            if ("Reference Type" = const(Item)) Item."No."
             else
-            IF ("Reference Type" = const("Item Colour")) "BET FN Colours Assigned"."Item No.";
+            if ("Reference Type" = const("Item Colour")) "BET FN Colours Assigned"."Item No.";
         }
         field(3; "Source No. 2"; Code[35])
         {
             Caption = 'Source No. 2';
             DataClassification = CustomerContent;
-            TableRelation = IF ("Reference Type" = const("Item Colour")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Source No. 1"));
+            TableRelation = if ("Reference Type" = const("Item Colour")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Source No. 1"));
         }
         field(10; Level; Integer)
         {

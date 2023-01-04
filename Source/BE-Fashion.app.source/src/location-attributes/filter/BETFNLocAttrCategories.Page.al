@@ -31,7 +31,7 @@ page 5079403 "BET FN Loc Attr Categories"
                     trigger OnValidate()
                     begin
                         CurrPage.Update(false);
-                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadCategoryAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".Page.LoadCategoryAttributesData(Rec.Code);
                     end;
                 }
                 field(Description; Rec.Description)
@@ -77,7 +77,7 @@ page 5079403 "BET FN Loc Attr Categories"
     trigger OnAfterGetCurrRecord()
     begin
         StyleTxt := Rec.GetStyleText();
-        CurrPage."BET FN Location Attr Factbox".PAGE.LoadCategoryAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".Page.LoadCategoryAttributesData(Rec.Code);
     end;
 
     trigger OnAfterGetRecord()
@@ -146,7 +146,7 @@ page 5079403 "BET FN Loc Attr Categories"
         More: Boolean;
     begin
         if TempRecRef.IsTemporary then begin
-            RecRef := TempRecRef.Duplicate;
+            RecRef := TempRecRef.Duplicate();
             RecRef.Reset();
         end else
             RecRef.Open(TempRecRef.Number, false, TempRecRef.CurrentCompany);
@@ -157,8 +157,8 @@ page 5079403 "BET FN Loc Attr Categories"
             TempRecRef.Find('-');
             while TempRecRefCount > 0 do begin
                 TempRecRefCount := TempRecRefCount - 1;
-                RecRef.SetPosition(TempRecRef.GetPosition);
-                RecRef.Find;
+                RecRef.SetPosition(TempRecRef.GetPosition());
+                RecRef.Find();
                 FieldRef := RecRef.Field(SelectionFieldID);
                 FirstRecRef := Format(FieldRef.Value);
                 LastRecRef := FirstRecRef;
@@ -167,9 +167,9 @@ page 5079403 "BET FN Loc Attr Categories"
                     if RecRef.Next() = 0 then
                         More := false
                     else begin
-                        SavePos := TempRecRef.GetPosition;
-                        TempRecRef.SetPosition(RecRef.GetPosition);
-                        if not TempRecRef.Find then begin
+                        SavePos := TempRecRef.GetPosition();
+                        TempRecRef.SetPosition(RecRef.GetPosition());
+                        if not TempRecRef.Find() then begin
                             More := false;
                             TempRecRef.SetPosition(SavePos);
                         end else begin
@@ -187,7 +187,7 @@ page 5079403 "BET FN Loc Attr Categories"
                 else
                     SelectionFilter := SelectionFilter + AddQuotes(FirstRecRef) + '..' + AddQuotes(LastRecRef);
                 if TempRecRefCount > 0 then
-                    TempRecRef.Next;
+                    TempRecRef.Next();
             end;
             exit(SelectionFilter);
         end;

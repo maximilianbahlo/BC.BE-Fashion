@@ -16,7 +16,7 @@ table 5079271 "BET FN Loc Attr Value Select"
                 LocationAttribute: Record "BET FN Location Attribute";
             begin
                 FindLocationAttributeCaseInsensitive(LocationAttribute);
-                CheckForDuplicate;
+                CheckForDuplicate();
                 CheckIfBlocked(LocationAttribute);
                 AdjustAttributeName(LocationAttribute);
                 ValidateChangedAttribute(LocationAttribute);
@@ -289,12 +289,12 @@ table 5079271 "BET FN Loc Attr Value Select"
         OnBeforeFindLocationAttributeCaseInsensitive(LocationAttribute, Rec);
 
         LocationAttribute.SetRange(Name, "Attribute Name");
-        if LocationAttribute.FindFirst then
+        if LocationAttribute.FindFirst() then
             exit;
 
         AttributeName := LowerCase("Attribute Name");
         LocationAttribute.SetRange(Name);
-        if LocationAttribute.FindSet then
+        if LocationAttribute.FindSet() then
             repeat
                 if LowerCase(LocationAttribute.Name) = AttributeName then
                     exit;
@@ -307,7 +307,7 @@ table 5079271 "BET FN Loc Attr Value Select"
     begin
         LocationAttributeValue.SetRange("Attribute ID", "Attribute ID");
         LocationAttributeValue.SetRange(Value, Value);
-        exit(LocationAttributeValue.FindFirst);
+        exit(LocationAttributeValue.FindFirst());
     end;
 
     local procedure FindLocationAttributeValueCaseInsensitive(var LocationAttributeValue: Record "BET FN Loc Attr Value"): Boolean
@@ -316,7 +316,7 @@ table 5079271 "BET FN Loc Attr Value Select"
     begin
         LocationAttributeValue.SetRange("Attribute ID", "Attribute ID");
         LocationAttributeValue.SetRange(Value);
-        if LocationAttributeValue.FindSet then begin
+        if LocationAttributeValue.FindSet() then begin
             AttributeValue := LowerCase(Value);
             repeat
                 if LowerCase(LocationAttributeValue.Value) = AttributeValue then
@@ -335,7 +335,7 @@ table 5079271 "BET FN Loc Attr Value Select"
             exit;
         AttributeName := LowerCase("Attribute Name");
         TempLocationAttributeValueSelection.Copy(Rec, true);
-        if TempLocationAttributeValueSelection.FindSet then
+        if TempLocationAttributeValueSelection.FindSet() then
             repeat
                 if TempLocationAttributeValueSelection."Attribute ID" <> "Attribute ID" then
                     if LowerCase(TempLocationAttributeValueSelection."Attribute Name") = AttributeName then
@@ -394,7 +394,7 @@ table 5079271 "BET FN Loc Attr Value Select"
             LocationAttributeValue.SetRange("Numeric Value", ValDecimal);
         end else
             LocationAttributeValue.SetRange(Value, LocationAttributeValueSelection.Value);
-        exit(LocationAttributeValue.FindFirst);
+        exit(LocationAttributeValue.FindFirst());
     end;
 
     procedure GetAttributeValueID(var TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary): Integer

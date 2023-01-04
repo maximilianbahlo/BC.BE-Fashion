@@ -36,11 +36,11 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// </summary>
     procedure CheckLicense()
     var
+        BETLIZModuleMgt: Codeunit "BET LIZ Module Mgt.";
+        BETFNBEFashionContact: Page "BET FN BE-Fashion Contact";
         IsTrialMode: Boolean;
         TrialIsOver: Boolean;
         EulaAcceppted: Boolean;
-        BETLIZModuleMgt: Codeunit "BET LIZ Module Mgt.";
-        BETFNBEFashionContact: Page "BET FN BE-Fashion Contact";
     begin
         if not ShouldShowTermsAndConditions(CompanyName) then
             exit;
@@ -91,9 +91,9 @@ codeunit 5079286 "BET FN License Check Mgt"
         CompanyInformationMgt: Codeunit "Company Information Mgt.";
     begin
         if GuiAllowed then
-            if LicenseAgreement.Get then
-                if LicenseAgreement.GetActive and not LicenseAgreement.Accepted then begin
-                    PAGE.RunModal(PAGE::"Additional Customer Terms");
+            if LicenseAgreement.Get() then
+                if LicenseAgreement.GetActive() and not LicenseAgreement.Accepted then begin
+                    Page.RunModal(Page::"Additional Customer Terms");
                     LicenseAgreement.Get();
                     if not LicenseAgreement.Accepted then
                         Error(PartnerAgreementNotAcceptedErr)
@@ -112,10 +112,10 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     local procedure ShowThirtyDayTrialDialog(): Boolean
     var
-        BETFNThirtyDayTrialDialog: Page "BET FN Thirty Day Trial Dialog";
         RoleCenterNotificationMgt: Codeunit "Role Center Notification Mgt.";
+        BETFNThirtyDayTrialDialog: Page "BET FN Thirty Day Trial Dialog";
     begin
-        BETFNThirtyDayTrialDialog.RunModal;
+        BETFNThirtyDayTrialDialog.RunModal();
 
         if not BETFNThirtyDayTrialDialog.Confirmed() then begin
             if IsEvaluationNotificationClicked() then
@@ -154,16 +154,16 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         RoleCenterNotifications: Record "Role Center Notifications";
     begin
-        exit(RoleCenterNotifications.GetEvaluationNotificationState = RoleCenterNotifications."Evaluation Notification State"::Clicked);
+        exit(RoleCenterNotifications.GetEvaluationNotificationState() = RoleCenterNotifications."Evaluation Notification State"::Clicked);
     end;
 
     local procedure ShowEvaluationNotification(): Boolean
     var
     begin
-        if not IsEvaluationNotificationEnabled then
+        if not IsEvaluationNotificationEnabled() then
             exit(false);
 
-        CreateAndSendEvaluationNotification;
+        CreateAndSendEvaluationNotification();
         exit(true);
     end;
 
@@ -178,15 +178,15 @@ codeunit 5079286 "BET FN License Check Mgt"
         if FashionSetupExisting() then
             exit;
 
-        if not AreNotificationsSupported then
+        if not AreNotificationsSupported() then
             exit(false);
 
-        if ClientTypeManagement.GetCurrentClientType in [CLIENTTYPE::Tablet, CLIENTTYPE::Phone] then
+        if ClientTypeManagement.GetCurrentClientType() in [ClientType::Tablet, ClientType::Phone] then
             exit(false);
 
-        InitializeRoleCenterNotifications;
+        InitializeRoleCenterNotifications();
 
-        if GetEvaluationNotificationState =
+        if GetEvaluationNotificationState() =
            RoleCenterNotifications."BET FN Evaluation Notif State"::Disabled
         then
             exit(false);
@@ -198,18 +198,18 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         RoleCenterNotifications: Record "Role Center Notifications";
     begin
-        if not RoleCenterNotifications.Get(UserSecurityId) then begin
-            RoleCenterNotifications.Init;
-            RoleCenterNotifications."User SID" := UserSecurityId;
-            RoleCenterNotifications."First Session ID" := SessionId;
-            RoleCenterNotifications."Last Session ID" := SessionId;
+        if not RoleCenterNotifications.Get(UserSecurityId()) then begin
+            RoleCenterNotifications.Init();
+            RoleCenterNotifications."User SID" := UserSecurityId();
+            RoleCenterNotifications."First Session ID" := SessionId();
+            RoleCenterNotifications."Last Session ID" := SessionId();
             RoleCenterNotifications."BET FN Evaluation Notif State" := RoleCenterNotifications."BET FN Evaluation Notif State"::Enabled;
-            RoleCenterNotifications.Insert;
+            RoleCenterNotifications.Insert();
         end else
-            if SessionId <> RoleCenterNotifications."Last Session ID" then begin
-                RoleCenterNotifications."Last Session ID" := SessionId;
+            if SessionId() <> RoleCenterNotifications."Last Session ID" then begin
+                RoleCenterNotifications."Last Session ID" := SessionId();
                 RoleCenterNotifications."BET FN Evaluation Notif State" := RoleCenterNotifications."BET FN Evaluation Notif State"::Enabled;
-                RoleCenterNotifications.Modify;
+                RoleCenterNotifications.Modify();
             end;
     end;
 
@@ -217,7 +217,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         RoleCenterNotifications: Record "Role Center Notifications";
     begin
-        if RoleCenterNotifications.Get(UserSecurityId) then
+        if RoleCenterNotifications.Get(UserSecurityId()) then
             exit(RoleCenterNotifications."BET FN Evaluation Notif State");
         exit(RoleCenterNotifications."BET FN Evaluation Notif State"::Disabled);
     end;
@@ -229,10 +229,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         if not GuiAllowed then
             exit(false);
 
-        if not EnvironmentInfo.IsSaaS then
+        if not EnvironmentInfo.IsSaaS() then
             exit(false);
 
-        if EnvironmentInfo.IsSandbox then
+        if EnvironmentInfo.IsSandbox() then
             exit(false);
 
         exit(true);
@@ -243,14 +243,14 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotification: Notification;
         TrialTotalDays: Integer;
     begin
-        TrialTotalDays := GetTrialTotalDays;
-        EvaluationNotification.Id := GetEvaluationNotificationId;
+        TrialTotalDays := GetTrialTotalDays();
+        EvaluationNotification.Id := GetEvaluationNotificationId();
         //EvaluationNotification.Message := StrSubstNo(EvaluationNotificationMsg, TrialTotalDays);
         EvaluationNotification.Message := EvaluationNotificationMsg; // current message is not meant to reference the trial duration
         EvaluationNotification.Scope := NOTIFICATIONSCOPE::LocalScope;
         EvaluationNotification.AddAction(
           EvaluationNotificationLinkTxt, CODEUNIT::"BET FN License Check Mgt", 'EvaluationNotificationAction');
-        EvaluationNotification.Send;
+        EvaluationNotification.Send();
     end;
 
     procedure GetTrialTotalDays(): Integer
@@ -271,7 +271,7 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     procedure EvaluationNotificationAction(EvaluationNotification: Notification)
     begin
-        StartTrialFromCronusRC;
+        StartTrialFromCronusRC();
     end;
 
     /// <summary>
@@ -283,15 +283,15 @@ codeunit 5079286 "BET FN License Check Mgt"
         SessionSetting: SessionSettings;
         CompanyName: Text;
     begin
-        if not (UserPermissions.IsSuper(UserSecurityId)) then begin
-            CreateAndSendEvaluationNotification;
+        if not (UserPermissions.IsSuper(UserSecurityId())) then begin
+            CreateAndSendEvaluationNotification();
             exit;
         end;
 
-        ClickEvaluationNotification;
+        ClickEvaluationNotification();
         Commit();
 
-        DisableEvaluationNotification;
+        DisableEvaluationNotification();
 
         SessionSetting.Init();
         SessionSetting.Company(CompanyName);
@@ -341,9 +341,9 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         RoleCenterNotifications: Record "Role Center Notifications";
     begin
-        if RoleCenterNotifications.Get(UserSecurityId) then begin
+        if RoleCenterNotifications.Get(UserSecurityId()) then begin
             RoleCenterNotifications."BET FN Evaluation Notif State" := NewState;
-            RoleCenterNotifications.Modify;
+            RoleCenterNotifications.Modify();
         end;
     end;
 

@@ -1345,7 +1345,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         //.. beterna CLI 02.11.17
         /*
           Count1_L := InvRestackingLines_LT.COUNT;
-          Window.OPEN(Text50006);
+          Window.Open(Text50006);
         
           PDFSetup_LT.Get();
         
@@ -1378,7 +1378,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
                 InvRestackingLines2_LT.SetFilter("From Location", InvRestackingLines_LT."From Location");
         
                 Clear(PrintItemInfomatrix_LR);
-                PrintItemInfomatrix_LR.SetPDF(TRUE, InvRestackingLines2_LT."From Location");
+                PrintItemInfomatrix_LR.SetPDF(true, InvRestackingLines2_LT."From Location");
                 PrintItemInfomatrix_LR.SetTableView(InvRestackingLines2_LT);
                 PrintItemInfomatrix_LR.USEREQUESTFORM(false);
                 PrintItemInfomatrix_LR.RunModal();

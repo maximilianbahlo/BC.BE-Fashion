@@ -17,10 +17,10 @@ codeunit 5079258 "BET FN Install"
 
         // A 'DataVersion' of 0.0.0.0 indicates a 'fresh/new' install
         if myAppInfo.DataVersion = Version.Create(0, 0, 0, 0) then
-            HandleFreshInstall
+            HandleFreshInstall()
         else
             // If not a fresh install, then we are Re-installing the same version of the extension
-            HandleReinstall;
+            HandleReinstall();
     end;
 
     local procedure HandleFreshInstall();

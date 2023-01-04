@@ -2596,8 +2596,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             SizeRunsAssi_LT.Insert();
           end;
         until OrderLine2_LT.Next() = 0;
-        RR1_GTR.OPEN(Database::"Distribution Line Purchase");
-        RR2_GTR.OPEN(Database::"Distribution Line Purchase");
+        RR1_GTR.Open(Database::"Distribution Line Purchase");
+        RR2_GTR.Open(Database::"Distribution Line Purchase");
          Field_GT.Reset();
         Field_GT.SetRange(TableNo,Database::"Distribution Line Purchase");
         OrderLine2_LT.Reset();
@@ -5801,28 +5801,28 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLine1_GT.SetRange("Line Type",DistributionLine1_GT."Line Type"::Rest);
         if DistributionLine1_GT.Find('-') then
           repeat
-            RR1_GTR.OPEN(Database::"Distribution Line Purchase");
+            RR1_GTR.Open(Database::"Distribution Line Purchase");
             RR1_GTR.GetTable(DistributionLine1_GT);
             DistributionLine_GT.Reset();
             DistributionLine_GT.SetRange("Distribution No.","No.");
             DistributionLine_GT.SetRange("Line Type",DistributionLine_GT."Line Type"::Size);
             DistributionLine_GT.SetRange("Attached to",DistributionLine1_GT."Attached to");
             DistributionLine_GT.Find('-');
-            RR2_GTR.OPEN(Database::"Distribution Line Purchase");
+            RR2_GTR.Open(Database::"Distribution Line Purchase");
             RR2_GTR.GetTable(DistributionLine_GT);
             DistributionLine_GT.Reset();
             DistributionLine_GT.SetRange("Distribution No.","No.");
             DistributionLine_GT.SetRange("Line Type",DistributionLine_GT."Line Type"::Inventory);
             DistributionLine_GT.SetRange("Attached to",DistributionLine1_GT."Attached to");
             DistributionLine_GT.Find('-');
-            RR3_GTR.OPEN(Database::"Distribution Line Purchase");
+            RR3_GTR.Open(Database::"Distribution Line Purchase");
             RR3_GTR.GetTable(DistributionLine_GT);
             DistributionLine_GT.Reset();
             DistributionLine_GT.SetRange("Distribution No.","No.");
             DistributionLine_GT.SetRange("Line Type",DistributionLine_GT."Line Type"::Distribute);
             DistributionLine_GT.SetRange("Attached to",DistributionLine1_GT."Attached to");
             DistributionLine_GT.Find('-');
-            RR4_GTR.OPEN(Database::"Distribution Line Purchase");
+            RR4_GTR.Open(Database::"Distribution Line Purchase");
             RR4_GTR.GetTable(DistributionLine_GT);
             Field_GT.Reset();
             Field_GT.SetRange(TableNo,Database::"Distribution Line Purchase");
@@ -5904,8 +5904,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         // Speichern Verteilung
         DistribHeadPurch2_LT.LOCKTABLE;
         DistribHeadPurch2_LT.Get(DistribHeadPurch_PT."Allocation Type",DistribHeadPurch_PT."No.");
-        RR1_GTR.OPEN(Database::"Distribution Line Purchase");
-        RR2_GTR.OPEN(Database::"Distribution Line Purchase");
+        RR1_GTR.Open(Database::"Distribution Line Purchase");
+        RR2_GTR.Open(Database::"Distribution Line Purchase");
         Field_GT.Reset();
         Field_GT.SetRange(TableNo,Database::"Distribution Line Purchase");
         

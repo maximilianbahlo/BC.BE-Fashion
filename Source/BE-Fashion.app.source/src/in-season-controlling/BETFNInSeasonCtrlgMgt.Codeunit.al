@@ -89,7 +89,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
                         if FirstReceiptDate_LT."First Receipt Date" = ItemLedgerEntry_PT."Posting Date" then begin
                             FirstReceiptDate_LT.Quantity += ItemLedgerEntry_PT.Quantity;
-                            FirstReceiptDate_LT.Modify;
+                            FirstReceiptDate_LT.Modify();
                         end;
 
                         //Letztes WE-Datum
@@ -111,10 +111,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                 LastReceiptDate_LT."Origin Purch. Order No." := ItemLedgerEntry_PT."BET FN Origin Purchase Ord No";
                                 LastReceiptDate_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
                                 LastReceiptDate_LT."Last Receipt Quantity" := ItemLedgerEntry_PT.Quantity;
-                                LastReceiptDate_LT.Modify;
+                                LastReceiptDate_LT.Modify();
                             end else begin
                                 LastReceiptDate_LT."Last Receipt Quantity" += ItemLedgerEntry_PT.Quantity;
-                                LastReceiptDate_LT.Modify;
+                                LastReceiptDate_LT.Modify();
                             end;
                         end;
                     end;

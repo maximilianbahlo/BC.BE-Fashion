@@ -143,8 +143,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
                     trigger OnAction()
                     var
-                        ProdBOMMatrixConsumption_LP: Page "BET FN Prod BOM Consump Mtx";
                         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                        ProdBOMMatrixConsumption_LP: Page "BET FN Prod BOM Consump Mtx";
                     begin
                         if Rec."No." = '' then
                             exit;

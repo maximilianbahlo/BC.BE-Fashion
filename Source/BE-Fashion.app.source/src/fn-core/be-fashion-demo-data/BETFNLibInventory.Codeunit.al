@@ -39,9 +39,9 @@ codeunit 5079289 "BET FN Lib. Inventory"
         NoSeriesCode: Code[20];
     begin
         InventorySetup.Get();
-        NoSeriesCode := LibraryUtility.GetGlobalNoSeriesCode;
+        NoSeriesCode := LibraryUtility.GetGlobalNoSeriesCode();
         if NoSeriesCode <> InventorySetup."Item Nos." then begin
-            InventorySetup.Validate("Item Nos.", LibraryUtility.GetGlobalNoSeriesCode);
+            InventorySetup.Validate("Item Nos.", LibraryUtility.GetGlobalNoSeriesCode());
             InventorySetup.Modify(true);
         end;
     end;
@@ -79,7 +79,7 @@ codeunit 5079289 "BET FN Lib. Inventory"
         Clear(InventoryPostingGroup);
         InventoryPostingGroup.Init();
         InventoryPostingGroup.Validate(Code,
-          LibraryUtility.GenerateRandomCode(InventoryPostingGroup.FieldNo(Code), DATABASE::"Inventory Posting Group"));
+          LibraryUtility.GenerateRandomCode(InventoryPostingGroup.FieldNo(Code), Database::"Inventory Posting Group"));
         InventoryPostingGroup.Validate(Description, InventoryPostingGroup.Code);
         InventoryPostingGroup.Insert(true);
     end;

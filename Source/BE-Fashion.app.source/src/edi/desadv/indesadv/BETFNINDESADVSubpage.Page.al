@@ -390,7 +390,7 @@ page 5079494 "BET FN IN DESADV Subpage"
                         AmountType: Enum "Price Amount Type";
                         PriceType: Enum "Price Type";
                     begin
-                        if Item.get(Rec."Item No. (internal)") then
+                        if Item.Get(Rec."Item No. (internal)") then
                             Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
                     end;
                 }

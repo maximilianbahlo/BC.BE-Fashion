@@ -22,8 +22,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
-        Item.validate(Description, ItemDescription);
-        Item.validate("Description 2", ItemDescription2);
+        Item.Validate(Description, ItemDescription);
+        Item.Validate("Description 2", ItemDescription2);
 
         // Fashion AG posting groups
         Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
@@ -40,10 +40,10 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Item.Validate("Unit Cost", UnitCost);
         Item."Last Direct Cost" := Item."Unit Cost";
         Item."Price Includes VAT" := PriceInclVAT;
-        Item.validate("Base Unit of Measure", UnitOfMeasure);
-        Item.validate("Vendor No.", VendorNo);
-        Item.validate("Vendor Item No.", VendorItemNo);
-        Item.validate("BET FN Ingredient", IsIngredient);
+        Item.Validate("Base Unit of Measure", UnitOfMeasure);
+        Item.Validate("Vendor No.", VendorNo);
+        Item.Validate("Vendor Item No.", VendorItemNo);
+        Item.Validate("BET FN Ingredient", IsIngredient);
         Item.Modify(true);
 
         CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"All Customers", '', Item."No.", WSSalesPrice, WSSalesPrice);
@@ -106,8 +106,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         // Size Run, Sizes
         BETFNSizeRunsAssigned.Init();
-        BETFNSizeRunsAssigned.validate("Size Run", SizeRunCode);
-        BETFNSizeRunsAssigned.validate("Item No.", Item."No.");
+        BETFNSizeRunsAssigned.Validate("Size Run", SizeRunCode);
+        BETFNSizeRunsAssigned.Validate("Item No.", Item."No.");
         BETFNSizeRunsAssigned.Insert(true);
 
         for Counter := 1 to CountMax do begin
@@ -147,8 +147,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         // Size Run, Sizes
         BETFNSizeRunsAssigned.Init();
-        BETFNSizeRunsAssigned.validate("Size Run", SizeRunCode);
-        BETFNSizeRunsAssigned.validate("Item No.", Item."No.");
+        BETFNSizeRunsAssigned.Validate("Size Run", SizeRunCode);
+        BETFNSizeRunsAssigned.Validate("Item No.", Item."No.");
         BETFNSizeRunsAssigned.Insert(true);
 
         for Counter := 1 to CountMax do begin
@@ -182,7 +182,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         for Counter := 1 to CountMax do begin
             Clear(BETFNColour);
-            BETFNColour.setfilter(Code, ColourFilter);
+            BETFNColour.SetFilter(Code, ColourFilter);
             ColourCount := BETFNColour.count;
             if ColourCount <> 0 then begin
                 RandomInt := LibraryRandom.RandIntInRange(1, ColourCount);
@@ -200,19 +200,19 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         case FNDimID of
             1:
-                Item.validate("BET FN FDim1", FNDimCode);
+                Item.Validate("BET FN FDim1", FNDimCode);
             2:
-                Item.validate("BET FN FDim2", FNDimCode);
+                Item.Validate("BET FN FDim2", FNDimCode);
             3:
-                Item.validate("BET FN FDim3", FNDimCode);
+                Item.Validate("BET FN FDim3", FNDimCode);
             4:
-                Item.validate("BET FN FDim4", FNDimCode);
+                Item.Validate("BET FN FDim4", FNDimCode);
             5:
-                Item.validate("BET FN FDim5", FNDimCode);
+                Item.Validate("BET FN FDim5", FNDimCode);
             6:
-                Item.validate("BET FN FDim6", FNDimCode);
+                Item.Validate("BET FN FDim6", FNDimCode);
             7:
-                Item.validate("BET FN FDim7", FNDimCode);
+                Item.Validate("BET FN FDim7", FNDimCode);
         end;
         Item.Modify();
     end;
@@ -251,7 +251,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         TempBLOB.CreateInStream(PictureInStream);
         PictureName := strsubstno('%1_%2_%3.txt', Item."No.", Item.Description, Index);
         Item.Picture.ImportStream(PictureInStream, PictureName);
-        Item.Modify;
+        Item.Modify();
     end;
 
     /// <summary>
@@ -303,8 +303,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     begin
         if not BETFNSizesAssigned.Get(SizeRunCode, SizeCode) then begin
             BETFNSizesAssigned.Init();
-            BETFNSizesAssigned.validate("Size Run", SizeRunCode);
-            BETFNSizesAssigned.validate(Size, SizeCode);
+            BETFNSizesAssigned.Validate("Size Run", SizeRunCode);
+            BETFNSizesAssigned.Validate(Size, SizeCode);
             if Sequence <> 0 then
                 BETFNSizesAssigned.Sequence := Sequence;
             BETFNSizesAssigned.Insert(true);
@@ -342,7 +342,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         if not BETFNColour.Get(ColourCode) then begin
             BETFNColour.Init();
             BETFNColour.Validate(Code, ColourCode);
-            BETFNColour.validate(Description, ColourDescription);
+            BETFNColour.Validate(Description, ColourDescription);
             BETFNColour.Validate("RGB Value", RGBValue);
             BETFNColour.Insert(true);
         end;
@@ -356,7 +356,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         if not BETFNColour.Get(ColourCode) then begin
             BETFNColour.Init();
             BETFNColour.Validate(Code, ColourCode);
-            BETFNColour.validate(Description, ColourDescription);
+            BETFNColour.Validate(Description, ColourDescription);
             BETFNColour.Validate("RGB Value (Red)", RGBValueRed);
             BETFNColour.Validate("RGB Value (Green)", RGBValueGreen);
             BETFNColour.Validate("RGB Value (Blue)", RGBValueBlue);
@@ -433,7 +433,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         TempBLOB.CreateInStream(PictureInStream);
         PictureName := strsubstno('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
         BETFNBrand.Picture2.ImportStream(PictureInStream, PictureName);
-        BETFNBrand.Modify;
+        BETFNBrand.Modify();
     end;
 
     /// <summary>
@@ -904,7 +904,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateCancelReason(var BETFNCancelReason: Record "BET FN Cancel Reason"; CancelReasonCode: Code[10]; Description: Text[50])
     begin
-        if not BETFNCancelReason.get(CancelReasonCode) then begin
+        if not BETFNCancelReason.Get(CancelReasonCode) then begin
             BETFNCancelReason.Init();
             BETFNCancelReason.Validate(Code, CancelReasonCode);
             BETFNCancelReason.Validate(Description, Description);
@@ -948,7 +948,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="Location"></param>
     procedure DisableUnitCostRequired(var Location: Record Location)
     begin
-        Location."BET FN No Check Unit Cost Nec" := TRUE;
+        Location."BET FN No Check Unit Cost Nec" := true;
         Location.Modify();
     end;
 
@@ -960,34 +960,34 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="AdvancedTextMgtLine"></param>
     procedure CreateAdvTextMgtForItem(var Item: Record Item; var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln")
     begin
-        Item."Automatic Ext. Texts" := TRUE;
+        Item."Automatic Ext. Texts" := true;
         Item.Modify();
 
         BETFNAdvancedTextMgtHdr.Init();
         BETFNAdvancedTextMgtHdr."Entry No." := 0;
         BETFNAdvancedTextMgtHdr.Insert(true);
-        BETFNAdvancedTextMgtHdr."Manually Text" := TRUE;
-        BETFNAdvancedTextMgtHdr."Originally Table No." := DATABASE::Item;
-        BETFNAdvancedTextMgtHdr."Source Table" := DATABASE::Item;
+        BETFNAdvancedTextMgtHdr."Manually Text" := true;
+        BETFNAdvancedTextMgtHdr."Originally Table No." := Database::Item;
+        BETFNAdvancedTextMgtHdr."Source Table" := Database::Item;
         BETFNAdvancedTextMgtHdr."Source Field 1" := Item."No.";
         BETFNAdvancedTextMgtHdr."Text Category Code" := 'FNTEST';
-        BETFNAdvancedTextMgtHdr.Validate("All Language Codes", TRUE);
-        BETFNAdvancedTextMgtHdr."Sales Quote" := TRUE;
-        BETFNAdvancedTextMgtHdr."Sales Invoice" := TRUE;
-        BETFNAdvancedTextMgtHdr."Sales Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Sales Credit Memo" := TRUE;
-        BETFNAdvancedTextMgtHdr."Sales Blanket Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Sales Return Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Prepmt. Sales Invoice" := TRUE;
-        BETFNAdvancedTextMgtHdr."Prepmt. Sales Credit Memo" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Quote" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Invoice" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Credit Memo" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Blanket Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Purchase Return Order" := TRUE;
-        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Invoice" := TRUE;
-        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Credit Memo" := TRUE;
+        BETFNAdvancedTextMgtHdr.Validate("All Language Codes", true);
+        BETFNAdvancedTextMgtHdr."Sales Quote" := true;
+        BETFNAdvancedTextMgtHdr."Sales Invoice" := true;
+        BETFNAdvancedTextMgtHdr."Sales Order" := true;
+        BETFNAdvancedTextMgtHdr."Sales Credit Memo" := true;
+        BETFNAdvancedTextMgtHdr."Sales Blanket Order" := true;
+        BETFNAdvancedTextMgtHdr."Sales Return Order" := true;
+        BETFNAdvancedTextMgtHdr."Prepmt. Sales Invoice" := true;
+        BETFNAdvancedTextMgtHdr."Prepmt. Sales Credit Memo" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Quote" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Invoice" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Order" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Credit Memo" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Blanket Order" := true;
+        BETFNAdvancedTextMgtHdr."Purchase Return Order" := true;
+        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Invoice" := true;
+        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Credit Memo" := true;
         BETFNAdvancedTextMgtHdr.Modify();
 
         BETFNAdvancedTextMgtLn.Init();
@@ -1024,8 +1024,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         BETFNEAN.Init();
         BETFNEAN.Validate(Code, StrNumber);
-        BETFNEAN.validate("Item No.", ItemVariant."Item No.");
-        BETFNEAN.validate("Variant Code", ItemVariant.Code);
+        BETFNEAN.Validate("Item No.", ItemVariant."Item No.");
+        BETFNEAN.Validate("Variant Code", ItemVariant.Code);
         BETFNEAN.Insert(true);
     end;
 
@@ -1224,7 +1224,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             Location.Validate(Code, LCode);
             Location.Validate(Name, Name);
             Location.IsInTransit(LCode);
-            Location.insert(true);
+            Location.Insert(true);
         end;
     end;
 
@@ -1237,7 +1237,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNLocationGroup.Init();
             BETFNLocationGroup.Validate(Code, LocationCode);
             BETFNLocationGroup.Validate(Description, Desc);
-            BETFNLocationGroup.insert(true);
+            BETFNLocationGroup.Insert(true);
         end;
     end;
 
@@ -1250,7 +1250,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNLocationAssigned.Init();
             BETFNLocationAssigned.Validate("Location Group Code", LocationGroupCode);
             BETFNLocationAssigned.Validate("Location Code", LocationCode);
-            BETFNLocationAssigned.insert(true);
+            BETFNLocationAssigned.Insert(true);
         end;
     end;
 
@@ -1262,18 +1262,18 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="Desc"></param>
     procedure CreateInvtPostingSetup(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10]; InventoryPostingGroupCode: Code[20]; InventoryAcc: Code[20]; InventoryAccInterim: Code[20]; WIPAcc: Code[20]; MatVarAcc: Code[20]; CapVarAcc: Code[20]; SubVarAcc: Code[20]; CapOverVarAcc: Code[20]; MfgOverVarAcc: Code[20])
     begin
-        if not InventoryPostingSetup.get(LocationCode, InventoryPostingGroupCode) then begin
+        if not InventoryPostingSetup.Get(LocationCode, InventoryPostingGroupCode) then begin
             InventoryPostingSetup.Init();
             InventoryPostingSetup."Location Code" := LocationCode;
             InventoryPostingSetup."Invt. Posting Group Code" := InventoryPostingGroupCode;
-            InventoryPostingSetup.validate("Inventory Account", InventoryAcc);
-            InventoryPostingSetup.validate("Inventory Account (Interim)", InventoryAccInterim);
-            InventoryPostingSetup.validate("WIP Account", WIPAcc);
-            InventoryPostingSetup.validate("Material Variance Account", MatVarAcc);
-            InventoryPostingSetup.validate("Capacity Variance Account", CapVarAcc);
-            InventoryPostingSetup.validate("Subcontracted Variance Account", SubVarAcc);
-            InventoryPostingSetup.validate("Cap. Overhead Variance Account", CapOverVarAcc);
-            InventoryPostingSetup.validate("Mfg. Overhead Variance Account", MfgOverVarAcc);
+            InventoryPostingSetup.Validate("Inventory Account", InventoryAcc);
+            InventoryPostingSetup.Validate("Inventory Account (Interim)", InventoryAccInterim);
+            InventoryPostingSetup.Validate("WIP Account", WIPAcc);
+            InventoryPostingSetup.Validate("Material Variance Account", MatVarAcc);
+            InventoryPostingSetup.Validate("Capacity Variance Account", CapVarAcc);
+            InventoryPostingSetup.Validate("Subcontracted Variance Account", SubVarAcc);
+            InventoryPostingSetup.Validate("Cap. Overhead Variance Account", CapOverVarAcc);
+            InventoryPostingSetup.Validate("Mfg. Overhead Variance Account", MfgOverVarAcc);
             InventoryPostingSetup.Insert();
         end;
     end;
@@ -1313,7 +1313,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     procedure CreateZoneGroup(var BETFNZoneGroup: Record "BET FN Zone Group")
     begin
         BETFNZoneGroup.Init();
-        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FIELDNO(Code), DATABASE::"BET FN Zone Group"));
+        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FIELDNO(Code), Database::"BET FN Zone Group"));
         BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
         BETFNZoneGroup.Insert();
     end;
@@ -1433,7 +1433,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     procedure CreateBrandsAssigned(var BETFNBrandsAssigned: Record "BET FN Brands Assigned"; VendorNo: Code[20]; BrandCode: Code[10])
     begin
         BETFNBrandsAssigned.Init();
-        BETFNBrandsAssigned.validate("Vendor No.", VendorNo);
+        BETFNBrandsAssigned.Validate("Vendor No.", VendorNo);
         BETFNBrandsAssigned.Validate("Brand Code", BrandCode);
         BETFNBrandsAssigned.Insert(true);
     end;

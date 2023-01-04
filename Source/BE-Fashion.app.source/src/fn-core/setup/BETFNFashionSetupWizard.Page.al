@@ -246,7 +246,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 begin
                     StoreBETFNFashionSetup();
                     GuidedExperience.CompleteAssistedSetup(ObjectType::Page, Page::"BET FN Fashion Setup Wizard");
-                    CurrPage.Close;
+                    CurrPage.Close();
                 end;
             }
         }
@@ -278,7 +278,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step5Visible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
-        QuitLabel: Label 'Do you want to exit and lose all progress?';
+        QuitQst: Label 'Do you want to exit and lose all progress?';
         Step: Option Start,Step1,Step2,Step3,Step4,Step5,Final;
 
     trigger OnInit();
@@ -305,9 +305,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
     var
         GuidedExperience: Codeunit "Guided Experience";
     begin
-        if CloseAction = ACTION::OK then
-            if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, PAGE::"BET FN Fashion Setup Wizard") then
-                if not Confirm(QuitLabel, false) then
+        if CloseAction = Action::OK then
+            if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, Page::"BET FN Fashion Setup Wizard") then
+                if not Confirm(QuitQst, false) then
                     Error('');
     end;
 
@@ -354,7 +354,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
     begin
         if Backwards then
             Step := Step - 1
-        ELSE
+        else
             Step := Step + 1;
 
         EnableControls();
@@ -418,11 +418,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     local procedure LoadTopBanners();
     begin
-        if MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png', FORMAT(CurrentClientType())) AND
-           MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png', FORMAT(CurrentClientType()))
+        if MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', FORMAT(CurrentClientType())) AND
+           MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', FORMAT(CurrentClientType()))
         then
-            if MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
-               MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+            if MediaResourcesStandard.Get(MediaRepositoryStandard."Media Resources Ref") AND
+               MediaResourcesDone.Get(MediaRepositoryDone."Media Resources Ref")
             then
                 TopBannerVisible := MediaResourcesDone."Media Reference".HasValue();
     end;

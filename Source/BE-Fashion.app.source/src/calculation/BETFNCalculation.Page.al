@@ -535,7 +535,7 @@ page 5138673 "BET FN Calculation"
                         PriceType: Enum "Price Type";
                     begin
                         rec.TestField("Item No.");
-                        if Item.get(Rec."Item No.") then
+                        if Item.Get(Rec."Item No.") then
                             Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
                     end;
                 }

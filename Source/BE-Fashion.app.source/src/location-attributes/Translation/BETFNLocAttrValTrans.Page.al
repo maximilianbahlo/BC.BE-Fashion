@@ -29,7 +29,7 @@ page 5079402 "BET FN Loc Attr Val Trans"
 
     trigger OnAfterGetCurrRecord()
     begin
-        UpdateWindowCaption
+        UpdateWindowCaption();
     end;
 
     var

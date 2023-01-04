@@ -327,11 +327,13 @@ report 5138632 "BET FN Planning Document Cmpsn"
                         ApplicationArea = All;
                         Caption = 'Use Date Level';
                         Enabled = DateControlEnable;
+                        ToolTip = 'Specifies whether to use Date Level.';
                     }
                     field(DateFilter; DateFilter_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Date';
+                        ToolTip = 'Specifies the Date.';
                     }
                     field(LocFilter; LocFilter_G)
                     {
@@ -344,6 +346,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                         ApplicationArea = All;
                         Caption = 'Division';
                         TableRelation = "BET FN Division";
+                        ToolTip = 'Specifies the Division.';
                     }
                     field(MainWGFilter; MainWGFilter_G)
                     {
@@ -356,6 +359,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                         ApplicationArea = All;
                         Caption = 'Item Category';
                         TableRelation = "Item Category";
+                        ToolTip = 'Specifies the Item Category.';
                     }
                     field(VendorFilter; VendorFilter_G)
                     {

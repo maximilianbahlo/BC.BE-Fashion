@@ -54,10 +54,10 @@ codeunit 5138697 "BET FN Phys Invt OrdFnsh Funcs"
         // Allow Phys. Inventory Order Lines without recording
         PhysInvtOrderLine_PT.TestField("Item No.");
         PhysInvtOrderLine_PT.TestField("Qty. Exp. Calculated", true);
-        PhysInvtOrderLine_PT.TestQtyExpected;
+        PhysInvtOrderLine_PT.TestQtyExpected();
 
-        IF PhysInvtOrderLine_PT."On Recording Lines" THEN
-            PhysInvtOrderLine_PT.TestQtyRecorded;
+        if PhysInvtOrderLine_PT."On Recording Lines" then
+            PhysInvtOrderLine_PT.TestQtyRecorded();
     end;
 
     [IntegrationEvent(false, false)]

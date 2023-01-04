@@ -629,7 +629,7 @@ report 5079316 "BET FN Print Invt Info Mtx"
         InventoryMatrix_PT.SetFilter("Size Run", SizeRunFilterText_G);
         InventoryMatrix_PT.SetFilter(Colour, ColourFilterText_G);
         InventoryMatrix_PT.SetFilter("Line Type", '<>%1', InventoryMatrix_PT."Line Type"::" ");
-        //InventoryMatrix_PT.setfilter("Line Type",'<>%1',InventoryMatrix_PT."Line Type" :: Size);
+        //InventoryMatrix_PT.SetFilter("Line Type",'<>%1',InventoryMatrix_PT."Line Type" :: Size);
         if InventoryMatrix_PT.Find('-') then
             repeat
                 TempInventoryMatrix_GT.Init();

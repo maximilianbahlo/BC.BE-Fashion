@@ -1308,7 +1308,7 @@ page 5232667 "BET FN Generic Matrix"
     end;
 
     var
-        BETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix" temporary;
+        TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix" temporary;
         MasterDataStyleTxt: Text;
         StyleTxt: Text;
         IsEditable: Boolean;
@@ -1644,33 +1644,33 @@ page 5232667 "BET FN Generic Matrix"
         Rec := TempBETFNGenericMatrixRecCopy;
 
         // Check if we have this line. If not, create it
-        BETFNGenericMatrixSaveSelection.Reset();
-        BETFNGenericMatrixSaveSelection.SetRange("Item No.", TempBETFNGenericMatrix."Item No.");
-        BETFNGenericMatrixSaveSelection.SetRange("Size Run", TempBETFNGenericMatrix."Size Run");
-        BETFNGenericMatrixSaveSelection.SetRange(Colour, TempBETFNGenericMatrix.Colour);
-        BETFNGenericMatrixSaveSelection.SetRange("Field 1", TempBETFNGenericMatrix."Field 1");
-        BETFNGenericMatrixSaveSelection.SetRange("Location Code", TempBETFNGenericMatrix."Location Code");
+        TempBETFNGenericMatrixSaveSelection.Reset();
+        TempBETFNGenericMatrixSaveSelection.SetRange("Item No.", TempBETFNGenericMatrix."Item No.");
+        TempBETFNGenericMatrixSaveSelection.SetRange("Size Run", TempBETFNGenericMatrix."Size Run");
+        TempBETFNGenericMatrixSaveSelection.SetRange(Colour, TempBETFNGenericMatrix.Colour);
+        TempBETFNGenericMatrixSaveSelection.SetRange("Field 1", TempBETFNGenericMatrix."Field 1");
+        TempBETFNGenericMatrixSaveSelection.SetRange("Location Code", TempBETFNGenericMatrix."Location Code");
 
-        if not BETFNGenericMatrixSaveSelection.FindSet() then begin
-            BETFNGenericMatrixSaveSelection.Reset();
-            if BETFNGenericMatrixSaveSelection.FindLast() then
-                NextLineNo := BETFNGenericMatrixSaveSelection."Entry No." + 10000
+        if not TempBETFNGenericMatrixSaveSelection.FindSet() then begin
+            TempBETFNGenericMatrixSaveSelection.Reset();
+            if TempBETFNGenericMatrixSaveSelection.FindLast() then
+                NextLineNo := TempBETFNGenericMatrixSaveSelection."Entry No." + 10000
             else
                 NextLineNo := 10000;
-            BETFNGenericMatrixSaveSelection.Init();
-            BETFNGenericMatrixSaveSelection."Entry No." := NextLineNo;
+            TempBETFNGenericMatrixSaveSelection.Init();
+            TempBETFNGenericMatrixSaveSelection."Entry No." := NextLineNo;
 
-            BETFNGenericMatrixSaveSelection."Item No." := TempBETFNGenericMatrix."Item No.";
-            BETFNGenericMatrixSaveSelection."Item Description" := TempBETFNGenericMatrix."Item Description";
-            BETFNGenericMatrixSaveSelection."Size Run" := TempBETFNGenericMatrix."Size Run";
-            BETFNGenericMatrixSaveSelection.Colour := TempBETFNGenericMatrix.Colour;
-            BETFNGenericMatrixSaveSelection."Field 1" := TempBETFNGenericMatrix."Field 1";
-            BETFNGenericMatrixSaveSelection."Location Code" := TempBETFNGenericMatrix."Location Code";
-            BETFNGenericMatrixSaveSelection.Insert();
+            TempBETFNGenericMatrixSaveSelection."Item No." := TempBETFNGenericMatrix."Item No.";
+            TempBETFNGenericMatrixSaveSelection."Item Description" := TempBETFNGenericMatrix."Item Description";
+            TempBETFNGenericMatrixSaveSelection."Size Run" := TempBETFNGenericMatrix."Size Run";
+            TempBETFNGenericMatrixSaveSelection.Colour := TempBETFNGenericMatrix.Colour;
+            TempBETFNGenericMatrixSaveSelection."Field 1" := TempBETFNGenericMatrix."Field 1";
+            TempBETFNGenericMatrixSaveSelection."Location Code" := TempBETFNGenericMatrix."Location Code";
+            TempBETFNGenericMatrixSaveSelection.Insert();
         end;
         // ... and set the quantity
-        BETFNGenericMatrixSaveSelection."Total Quantity" := BETFNGenericMatrixSaveSelection."Total Quantity" + Amount;
-        BETFNGenericMatrixSaveSelection.Modify();
+        TempBETFNGenericMatrixSaveSelection."Total Quantity" := TempBETFNGenericMatrixSaveSelection."Total Quantity" + Amount;
+        TempBETFNGenericMatrixSaveSelection.Modify();
     end;
 
     /// <summary>
@@ -1696,11 +1696,11 @@ page 5232667 "BET FN Generic Matrix"
             ItemRequestHeader.Insert(true);
         end;
 
-        BETFNGenericMatrixSaveSelection.SetFilter("Total Quantity", '= %1', 0);
-        BETFNGenericMatrixSaveSelection.DeleteAll();
-        BETFNGenericMatrixSaveSelection.Reset();
+        TempBETFNGenericMatrixSaveSelection.SetFilter("Total Quantity", '= %1', 0);
+        TempBETFNGenericMatrixSaveSelection.DeleteAll();
+        TempBETFNGenericMatrixSaveSelection.Reset();
 
-        if BETFNGenericMatrixSaveSelection.IsEmpty then
+        if TempBETFNGenericMatrixSaveSelection.IsEmpty then
             Error(NothingSelectErr);
 
         BETFNItemRequestLine.Reset();
@@ -1711,34 +1711,34 @@ page 5232667 "BET FN Generic Matrix"
             NextLineNo := 10000;
 
         // Check if we have this line. If not, create it
-        if BETFNGenericMatrixSaveSelection.FindSet() then
+        if TempBETFNGenericMatrixSaveSelection.FindSet() then
             repeat
                 BETFNItemRequestLine.Reset();
                 BETFNItemRequestLine.SetRange("Document No.", DocumentNo);
-                BETFNItemRequestLine.SetRange("Item No.", BETFNGenericMatrixSaveSelection."Item No.");
-                BETFNItemRequestLine.SetRange("Size Run", BETFNGenericMatrixSaveSelection."Size Run");
-                BETFNItemRequestLine.SetRange(Colour, BETFNGenericMatrixSaveSelection.Colour);
-                BETFNItemRequestLine.SetRange(Size, BETFNGenericMatrixSaveSelection."Field 1");
-                BETFNItemRequestLine.SetRange("Transfer-from Code", BETFNGenericMatrixSaveSelection."Location Code");
+                BETFNItemRequestLine.SetRange("Item No.", TempBETFNGenericMatrixSaveSelection."Item No.");
+                BETFNItemRequestLine.SetRange("Size Run", TempBETFNGenericMatrixSaveSelection."Size Run");
+                BETFNItemRequestLine.SetRange(Colour, TempBETFNGenericMatrixSaveSelection.Colour);
+                BETFNItemRequestLine.SetRange(Size, TempBETFNGenericMatrixSaveSelection."Field 1");
+                BETFNItemRequestLine.SetRange("Transfer-from Code", TempBETFNGenericMatrixSaveSelection."Location Code");
 
                 if not BETFNItemRequestLine.FindSet() then begin
                     BETFNItemRequestLine.Init();
                     BETFNItemRequestLine."Document No." := DocumentNo;
                     BETFNItemRequestLine."Line No." := NextLineNo;
-                    BETFNItemRequestLine.Validate("Item No.", BETFNGenericMatrixSaveSelection."Item No.");
-                    BETFNItemRequestLine.Description := BETFNGenericMatrixSaveSelection."Item Description";
+                    BETFNItemRequestLine.Validate("Item No.", TempBETFNGenericMatrixSaveSelection."Item No.");
+                    BETFNItemRequestLine.Description := TempBETFNGenericMatrixSaveSelection."Item Description";
                     BETFNItemRequestLine.Insert();
-                    BETFNItemRequestLine.Validate("Size Run", BETFNGenericMatrixSaveSelection."Size Run");
-                    BETFNItemRequestLine.Validate(Colour, BETFNGenericMatrixSaveSelection.Colour);
-                    BETFNItemRequestLine.Validate(Size, BETFNGenericMatrixSaveSelection."Field 1");
-                    BETFNItemRequestLine.Validate("Transfer-from Code", BETFNGenericMatrixSaveSelection."Location Code");
+                    BETFNItemRequestLine.Validate("Size Run", TempBETFNGenericMatrixSaveSelection."Size Run");
+                    BETFNItemRequestLine.Validate(Colour, TempBETFNGenericMatrixSaveSelection.Colour);
+                    BETFNItemRequestLine.Validate(Size, TempBETFNGenericMatrixSaveSelection."Field 1");
+                    BETFNItemRequestLine.Validate("Transfer-from Code", TempBETFNGenericMatrixSaveSelection."Location Code");
                     BETFNItemRequestLine.Modify();
                     NextLineNo := NextLineNo + 10000;
                 end;
                 // ... and (re)set the new quantity
-                BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + BETFNGenericMatrixSaveSelection."Total Quantity");
+                BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + TempBETFNGenericMatrixSaveSelection."Total Quantity");
                 BETFNItemRequestLine.Modify();
-            until BETFNGenericMatrixSaveSelection.Next() = 0;
+            until TempBETFNGenericMatrixSaveSelection.Next() = 0;
 
         // Delete all lines with 0 quantity
         BETFNItemRequestLine.Reset();
@@ -1754,11 +1754,11 @@ page 5232667 "BET FN Generic Matrix"
     procedure InsertSelectionInMatrix(DocumentNo: Code[20])
     var
         ItemRequestLine: Record "BET FN Item Request Line";
+        RecRef: RecordRef;
+        FieldRef: FieldRef;
         SizeRunMatch: Code[10];
         SizeMatch: Code[10];
         ItemNoMatch: Code[20];
-        RecRef: RecordRef;
-        FieldRef: FieldRef;
         SizeFieldNo: Integer;
         i: Integer;
         IsHandled: Boolean;

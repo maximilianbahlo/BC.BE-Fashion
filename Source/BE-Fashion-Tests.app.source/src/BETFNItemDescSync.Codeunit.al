@@ -165,8 +165,8 @@ codeunit 92028 "BET FN Item Desc Sync"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -179,9 +179,9 @@ codeunit 92028 "BET FN Item Desc Sync"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 }

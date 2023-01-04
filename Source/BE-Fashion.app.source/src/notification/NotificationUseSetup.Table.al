@@ -51,8 +51,8 @@ table 5232612 "BET FN Notification Use Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Typ of Sending';
-            OptionCaption = 'Internal NOT,E-Mail,Internal NOT & E-Mail';
-            OptionMembers = "Internal NOT","E-Mail","Internal NOT & E-Mail";
+            OptionCaption = 'Internal NOT,E-Mail,Internal not & E-Mail';
+            OptionMembers = "Internal NOT","E-Mail","Internal not & E-Mail";
         }
         field(50; "Page No. to Show Rec in NAV"; Integer)
         {

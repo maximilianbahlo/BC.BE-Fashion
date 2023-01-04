@@ -241,7 +241,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
         BETFNPackageLine.CalcSums(Quantity);
         if BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. to Ship" then
-            error(PackageQtyErr);
+            Error(PackageQtyErr);
 
         OnAfterCheckQtyToShipEqualsPackageQty(WarehouseShipmentLine, xWarehouseShipmentLine, CurrFieldNo);
     end;

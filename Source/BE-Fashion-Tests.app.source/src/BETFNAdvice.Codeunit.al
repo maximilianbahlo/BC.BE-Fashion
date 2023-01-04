@@ -45,7 +45,7 @@ codeunit 92014 "BET FN Advice"
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
         // lagermitarbeiter anlegen
-        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         // Nr. für Geb. Einkaufslieferung zwischenspeichern
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -58,26 +58,26 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
         WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         // 2. Mit Schleife über alle WE-Zeilen laufen und "Menge akt. Lieferung" gleich der Menge setzen (eventuell validiereun, wenn notwendig)
-        REPEAT
+        repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
             WarehouseReceiptLine.Modify();
-        UNTIL WarehouseReceiptLine.Next() = 0;
+        until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Wareneingang buchen
-        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Prüfen, ob Avis erstellt wurde
         Location.Get(Vendor."Location Code");
-        Location.TESTFIELD("BET FN Advice Location", TRUE);
-        Vendor.TESTFIELD("Location Code", Location.Code);
+        Location.TestField("BET FN Advice Location", true);
+        Vendor.TestField("Location Code", Location.Code);
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
-        PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Released);
-        IF PurchaseHeader."Buy-from Vendor No." <> Vendor."No." THEN
-            ERROR('Vendor Nr. falsch');
+        PurchaseHeader.TestField(Status, PurchaseHeader.Status::Released);
+        if PurchaseHeader."Buy-from Vendor No." <> Vendor."No." then
+            Error('Vendor Nr. falsch');
         BETFNAdviceHeader.Reset();
         BETFNAdviceHeader.SetRange("Whse. Receipt No.", WarehouseReceiptHeader."No.");
         Assert.RecordIsNotEmpty(BETFNAdviceHeader);
@@ -116,7 +116,7 @@ codeunit 92014 "BET FN Advice"
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
         // lagermitarbeiter anlegen
-        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -128,16 +128,16 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
         WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
-        REPEAT
+        repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
             WarehouseReceiptLine.Modify();
-        UNTIL WarehouseReceiptLine.Next() = 0;
+        until WarehouseReceiptLine.Next() = 0;
 
         // [GIVEN] Wareneingang buchen
-        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // Avis suchen
         BETFNAdviceHeader.Reset();
@@ -161,30 +161,30 @@ codeunit 92014 "BET FN Advice"
         WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
         WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
         WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
-        WarehouseRequest.SetRange("Completely Handled", FALSE);
+        WarehouseRequest.SetRange("Completely Handled", false);
         WarehouseRequest.FindFirst();
 
         // Simulate Button on Whse Receipt Card
         // GetSourceDocuments.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        // GetSourceDocuments.USEREQUESTPAGE(FALSE);
+        // GetSourceDocuments.USEREQUESTPAGE(false);
         // GetSourceDocuments.SETTABLEVIEW(WarehouseRequest);
         // GetSourceDocuments.RUNMODAL;
 
         BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        BETFNGetSourceAdvices.UseRequestPage(FALSE);
+        BETFNGetSourceAdvices.UseRequestPage(false);
         BETFNGetSourceAdvices.SetTableView(WarehouseRequest);
         BETFNGetSourceAdvices.RunModal();
 
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
         WarehouseReceiptLine.FindSet();
-        REPEAT
+        repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
             WarehouseReceiptLine.Modify();
-        UNTIL WarehouseReceiptLine.Next() = 0;
+        until WarehouseReceiptLine.Next() = 0;
 
         // Post 2nd Whse Receipt 
-        BETFNWarehousePostRcpt.RUN(WarehouseReceiptLine);
+        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
 
         // [THEN] Gebuchter WE muss existieren
         PostedWhseReceiptHeader.SetRange("Whse. Receipt No.", WarehouseReceiptLine."No.");
@@ -312,7 +312,7 @@ codeunit 92014 "BET FN Advice"
         // GetSourceDocuments.RunModal();
 
         BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        BETFNGetSourceAdvices.UseRequestPage(FALSE);
+        BETFNGetSourceAdvices.UseRequestPage(false);
         BETFNGetSourceAdvices.SetTableView(WarehouseRequest);
         BETFNGetSourceAdvices.RunModal();
 
@@ -477,7 +477,7 @@ codeunit 92014 "BET FN Advice"
         // GetSourceDocuments.RunModal();
 
         BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        BETFNGetSourceAdvices.UseRequestPage(FALSE);
+        BETFNGetSourceAdvices.UseRequestPage(false);
         BETFNGetSourceAdvices.SetTableView(WarehouseRequest);
         BETFNGetSourceAdvices.RunModal();
 
@@ -634,7 +634,7 @@ codeunit 92014 "BET FN Advice"
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
         // lagermitarbeiter anlegen
-        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         // Nr. für Geb. Einkaufslieferung zwischenspeichern
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -693,7 +693,7 @@ codeunit 92014 "BET FN Advice"
         PurchaseLine.Modify();
 
         // Lagermitarbeiter anlegen
-        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -705,16 +705,16 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
         WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
-        REPEAT
+        repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
             WarehouseReceiptLine.Modify();
-        UNTIL WarehouseReceiptLine.Next() = 0;
+        until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Wareneingang buchen
-        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
+        BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Erstellte Aviszeile muss Unit of Measure der Bestellung haben
         BETFNAdviceLine.Reset();
@@ -741,25 +741,25 @@ codeunit 92014 "BET FN Advice"
         WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
         WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
         WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
-        WarehouseRequest.SetRange("Completely Handled", FALSE);
+        WarehouseRequest.SetRange("Completely Handled", false);
         WarehouseRequest.FindFirst();
 
         // Simulate Button on Whse Receipt Card
         BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        BETFNGetSourceAdvices.UseRequestPage(FALSE);
+        BETFNGetSourceAdvices.UseRequestPage(false);
         BETFNGetSourceAdvices.SetTableView(WarehouseRequest);
         BETFNGetSourceAdvices.RunModal();
 
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
         WarehouseReceiptLine.FindSet();
-        REPEAT
+        repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
             WarehouseReceiptLine.Modify();
-        UNTIL WarehouseReceiptLine.Next() = 0;
+        until WarehouseReceiptLine.Next() = 0;
 
         // Post 2nd Whse Receipt 
-        BETFNWarehousePostRcpt.RUN(WarehouseReceiptLine);
+        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein. Die Base Unit Of Measure der Purchase Line muss verwendet werden.
         PurchaseLine.Reset();
@@ -839,8 +839,8 @@ codeunit 92014 "BET FN Advice"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -859,9 +859,9 @@ codeunit 92014 "BET FN Advice"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdatePurchasesPayablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        isInitialized := true;
         Commit();
     end;
 }

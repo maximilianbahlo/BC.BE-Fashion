@@ -16,18 +16,18 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
-        ChooseAttachmentCnfrm: Label 'Please choose an attachment type in the next window.';
+        ChooseAttachmentCnfrmLbl: Label 'Please choose an attachment type in the next window.';
     begin
         if RecRef.Number = 0 then
             exit;
 
-        if not Confirm(ChooseAttachmentCnfrm) then
+        if not Confirm(ChooseAttachmentCnfrmLbl) then
             exit;
 
         BETFNFashionDocTypAssgd.FilterGroup(2);
         BETFNFashionDocTypAssgd.SetRange("Source Table", RecRef.Number());
         BETFNFashionDocTypAssgd.FilterGroup(0);
-        BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrm;
+        BETFNFashionDocTypAssgdPage.Caption := ChooseAttachmentCnfrmLbl;
         BETFNFashionDocTypAssgdPage.Editable := false;
         BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
         BETFNFashionDocTypAssgdPage.LookupMode(true);

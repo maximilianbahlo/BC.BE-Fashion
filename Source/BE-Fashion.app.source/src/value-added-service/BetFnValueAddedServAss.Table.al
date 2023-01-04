@@ -174,7 +174,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
     begin
         GetPKFieldsFromRecordRec(RecRef_PRR, PK);
         case RecRef_PRR.Number of
-            DATABASE::Customer:
+            Database::Customer:
                 "Source No. 1" := PK[1];
             Database::"Sales Header":
                 begin

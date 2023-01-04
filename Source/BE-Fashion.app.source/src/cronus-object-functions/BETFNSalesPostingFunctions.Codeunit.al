@@ -635,9 +635,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 if TempReturnReceiptHeader.IsTemporary() then
                     TempReturnReceiptHeader.DeleteAll()
                 else
-                    ERROR('TempReturnReceiptHeader nicht temporär');
+                    Error('TempReturnReceiptHeader nicht temporär');
 
-                REPEAT
+                repeat
                     ReturnReceiptHeader.reset();
                     ReturnReceiptHeader.SetCurrentKey("Return Order No.");
                     if IsFromCreditMemo then
@@ -645,33 +645,33 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                     else
                         ReturnReceiptHeader.SetRange("Return Order No.", SalesCrMemoLine."Order No.");
                     if ReturnReceiptHeader.FindFirst() then begin
-                        if NOT TempReturnReceiptHeader.get(SalesCrMemoLine."Return Receipt No.") then begin
+                        if not TempReturnReceiptHeader.Get(SalesCrMemoLine."Return Receipt No.") then begin
                             TempReturnReceiptHeader.Init();
                             ;
                             TempReturnReceiptHeader."No." := ReturnReceiptHeader."No.";
                             TempReturnReceiptHeader.Insert();
                         end;
                     end;
-                UNTIL SalesCrMemoLine.Next() = 0;
+                until SalesCrMemoLine.Next() = 0;
                 SetReturnedNotCreditedOnReturnReceiptHeaders(TempReturnReceiptHeader, IsFromCreditMemo);
             end;
         end;
     end;
 
-    LOCAL PROCEDURE SetReturnedNotCreditedOnReturnReceiptHeaders(VAR TempReturnReceiptHeader: Record "Return Receipt Header" temporary; IsFromCreditMemo: Boolean);
-    VAR
+    local procedure SetReturnedNotCreditedOnReturnReceiptHeaders(var TempReturnReceiptHeader: Record "Return Receipt Header" temporary; IsFromCreditMemo: Boolean);
+    var
         ReturnReceiptLine: Record "Return Receipt Line";
-        ReturnedNotCredited: Boolean;
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
+        ReturnedNotCredited: Boolean;
     begin
         TempReturnReceiptHeader.reset();
         if TempReturnReceiptHeader.FindSet() then begin
-            REPEAT
+            repeat
                 ReturnReceiptLine.reset();
                 ReturnReceiptLine.SetCurrentKey("Document No.", "Line No.");
                 ReturnReceiptLine.SetRange("Document No.", TempReturnReceiptHeader."No.");
                 if ReturnReceiptLine.FindSet() then begin
-                    REPEAT
+                    repeat
                         ReturnedNotCredited := true;
                         SalesCrMemoLine.reset();
                         if IsFromCreditMemo then begin
@@ -685,20 +685,20 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                             SalesCrMemoLine.SetRange("Order Line No.", ReturnReceiptLine."Return Order Line No.");
                             SalesCrMemoLine.SetRange(Quantity, ReturnReceiptLine.Quantity);
                         end;
-                        if NOT SalesCrMemoLine.IsEmpty then
+                        if not SalesCrMemoLine.IsEmpty then
                             ReturnedNotCredited := false;
-                    UNTIL (ReturnReceiptLine.Next() = 0) OR (ReturnedNotCredited = true);
+                    until (ReturnReceiptLine.Next() = 0) OR (ReturnedNotCredited = true);
                 end;
                 SetReturnedNotCredited(TempReturnReceiptHeader."No.", ReturnedNotCredited);
-            UNTIL TempReturnReceiptHeader.Next() = 0;
+            until TempReturnReceiptHeader.Next() = 0;
         end;
     end;
 
-    PROCEDURE SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean);
-    VAR
+    procedure SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean);
+    var
         ReturnReceiptHeader: Record "Return Receipt Header";
     begin
-        if ReturnReceiptHeader.get(ReturnReceiptHeaderNo) then begin
+        if ReturnReceiptHeader.Get(ReturnReceiptHeaderNo) then begin
             if ReturnReceiptHeader."BET FN Returned Not Credited" <> ReturnedNotCredited then begin
                 ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
                 ReturnReceiptHeader.Modify();
@@ -707,7 +707,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     end;
 
 
-    PROCEDURE SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean);
+    procedure SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean);
     begin
         // beterna JK OW 12.04.2022 - #4770
         ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;

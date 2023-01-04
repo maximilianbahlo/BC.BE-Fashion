@@ -97,12 +97,12 @@ page 5079335 "BET FN Reorganize Stats Tabs"
 
                 trigger OnAction()
                 var
+                    Item_LT: Record Item;
                     ItemLedgerEntriesLbl: Label 'Item Ledger Entries @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
                     StartQst: Label 'Start?';
                     DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
                     ItemCategoryVendorTxt: Label 'Item category Vendor';
                     ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
-                    Item_LT: Record Item;
                 begin
                     if not Confirm(StartQst, false) then
                         exit;
@@ -135,7 +135,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                             i_G := i_G + 1;
                             DialWindow_G.Update(1, Round(i_G / TotalQty_G * 10000, 1));
                             if ItemCatVendorCreate_G then begin
-                                Item_LT.get(ItemLedgerEntry_GT."Item No.");
+                                Item_LT.Get(ItemLedgerEntry_GT."Item No.");
                                 if not ItemCatVendor_GT.Get(ItemCatVendor_GT."Item Category Code", Item_LT."Vendor No.") then begin
                                     ItemCatVendor_GT."Item Category Code" := ItemLedgerEntry_GT."Item Category Code";
                                     ItemCatVendor_GT."Vendor No." := Item_LT."Vendor No.";

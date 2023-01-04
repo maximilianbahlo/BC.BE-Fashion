@@ -13,7 +13,7 @@ codeunit 92012 "BET FN Library - EDI"
     procedure CreateEDIPartner(var BETFNEDIPartner: Record "BET FN EDI Partner")
     begin
         BETFNEDIPartner.Init();
-        BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FIELDNO(Code), DATABASE::"BET FN EDI Partner");
+        BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FIELDNO(Code), Database::"BET FN EDI Partner");
         BETFNEDIPartner.Insert(true);
     end;
 
@@ -65,7 +65,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIColourConversion."Vendor Colour Text" := VendorColourText;
         BETFNEDIColourConversion."Creation Date" := WorkDate();
         BETFNEDIColourConversion."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDIColourConversion.validate("Colour (internal)", ColourCodeInternal);
+        BETFNEDIColourConversion.Validate("Colour (internal)", ColourCodeInternal);
         BETFNEDIColourConversion."Vendor Colour (internal)" := VendorColourCodeInternal;
         BETFNEDIColourConversion."Vendor Colour Descr. (int.)" := VendorColourDescriptionInternal;
         BETFNEDIColourConversion.Insert(true);
@@ -80,7 +80,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIItemCategoryConv."MODA Item Category Code" := MODAItemCatCode;
         BETFNEDIItemCategoryConv."Creation Date" := WorkDate();
         BETFNEDIItemCategoryConv."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDIItemCategoryConv.validate("Item Category Code", ItemCategoryCodeInternal);
+        BETFNEDIItemCategoryConv.Validate("Item Category Code", ItemCategoryCodeInternal);
         BETFNEDIItemCategoryConv.Insert(true);
     end;
 
@@ -96,8 +96,8 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDISizeConversion."MODA Item Category Code" := MODAItemCatCode;
         BETFNEDISizeConversion."EDI Partner Code" := EDIPartnerCode;
         BETFNEDISizeConversion."Item Category Code" := ItemCategoryCodeInternal;
-        BETFNEDISizeConversion.validate("Size Run (internal)", SizeRunCodeInternal);
-        BETFNEDISizeConversion.validate("Size (internal)", SizeCodeInternal);
+        BETFNEDISizeConversion.Validate("Size Run (internal)", SizeRunCodeInternal);
+        BETFNEDISizeConversion.Validate("Size (internal)", SizeCodeInternal);
         BETFNEDISizeConversion.Insert(true);
     end;
 
@@ -108,7 +108,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDISeasonConversion."Vendor Season" := VendorSeasonCode;
         BETFNEDISeasonConversion."Creation Date" := WorkDate();
         BETFNEDISeasonConversion."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDISeasonConversion.validate("Season (internal)", SeasonCodeInternal);
+        BETFNEDISeasonConversion.Validate("Season (internal)", SeasonCodeInternal);
         BETFNEDISeasonConversion.Insert(true);
     end;
 
@@ -119,7 +119,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIBrandConversion."Vendor Brand" := VendorBrandCode;
         BETFNEDIBrandConversion."Creation Date" := WorkDate();
         BETFNEDIBrandConversion."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDIBrandConversion.validate("Brand (internal)", BrandCodeInternal);
+        BETFNEDIBrandConversion.Validate("Brand (internal)", BrandCodeInternal);
         BETFNEDIBrandConversion.Insert(true);
     end;
 
@@ -145,7 +145,7 @@ codeunit 92012 "BET FN Library - EDI"
     procedure CreateEDIErrorCode(var BETFNEDIErrorCodes: Record "BET FN EDI Error Codes"; MessageType: Option; Description: Text[250])
     begin
         BETFNEDIErrorCodes.Init();
-        BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FIELDNO("Error Code"), DATABASE::"BET FN EDI Error Codes");
+        BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FIELDNO("Error Code"), Database::"BET FN EDI Error Codes");
         BETFNEDIErrorCodes."Message Type" := MessageType;
         BETFNEDIErrorCodes."Error Description" := Description;
         BETFNEDIErrorCodes.Insert();

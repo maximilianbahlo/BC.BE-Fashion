@@ -89,7 +89,7 @@ codeunit 5079292 "BET FN Loc Category Mgt"
     begin
         LocationCategory.Reset();
         LocationCategory.SetFilter(Code, '@' + Text);
-        exit(LocationCategory.FindSet);
+        exit(LocationCategory.FindSet());
     end;
 
     procedure CalcPresentationOrder(var LocationCategory: Record "BET FN Location Attr Category")

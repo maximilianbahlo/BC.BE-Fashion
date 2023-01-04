@@ -119,35 +119,35 @@ codeunit 92019 "BET FN Create FN Demo Data"
     begin
         // beterna SKe 18.12.2019
         // Creates FN Unit of Measure codes
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'DOSE', 'Dose', '');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'GR', 'Gramm', 'GRM');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'KG', 'Kilogramm', 'KGM');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'KILOMETER', 'Kilometer', 'KMT');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'L', 'Liter', 'LTR');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'METER', 'Meter', 'MTR');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAAR', 'Paar', 'PR');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PAKET', 'Paket', 'PA');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'PALETTE', 'Palette', 'PF');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'SCHACHTEL', 'Schachtel', '');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/10', '10 Stück', '');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STK/100', '100 Stück', '');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STÜCK', 'Stück', 'PCE');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'STUNDE', 'Stunde', 'HUR');
-        clear(UnitOfMeasure);
+        Clear(UnitOfMeasure);
         BETFNLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'TAG', 'Tag', 'DAY');
     end;
 
@@ -173,43 +173,43 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNFashionSetup.Modify();
 
         // Create VAT Product Posting Groups
-        clear(VATProductPostingGroup);
+        Clear(VATProductPostingGroup);
         BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'EUST', 'Einfuhrumsatzsteuer');
-        clear(VATProductPostingGroup);
+        Clear(VATProductPostingGroup);
         BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.');
-        clear(VATProductPostingGroup);
+        Clear(VATProductPostingGroup);
         BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT19', 'Diverse mit MwSt. 19 %');
-        clear(VATProductPostingGroup);
+        Clear(VATProductPostingGroup);
         BETFNLibraryInventory.CreateVATProdPostingGroup(VATProductPostingGroup, 'VAT7', 'Diverse mit MwSt. 7 %');
 
         // Create Gen. Product Posting Groups
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'BET FN HANDEL', 'BET FN HANDEL', 'VAT19', true);
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'OHNE MWST', 'Diverse ohne MwSt.', 'OHNE MWST', true);
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'PRODUKTION', 'Bearbeitungen', '', true);
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'ROHMAT', 'Rohmaterialien', 'VAT19', true);
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SERVICES', 'Ressourcen usw.', 'VAT19', true);
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateGenProdPostingGroup(GenProductPostingGroup, 'SONST', 'Diverse mit MwSt.', 'VAT19', true);
 
         // Create VAT Business Posting Groups
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EU', 'Debitoren und Kreditoren in EU');
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'EXPORT', 'Sonstige Debitoren und Kreditoren (nicht EU)');
-        clear(GenProductPostingGroup);
+        Clear(GenProductPostingGroup);
         BETFNLibraryInventory.CreateVATBusinessPostingGroup(VATBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren');
 
         // Create Inventory Posting Groups
-        clear(InventoryPostingGroup);
+        Clear(InventoryPostingGroup);
         BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '1', 'Handelsware');
-        clear(InventoryPostingGroup);
+        Clear(InventoryPostingGroup);
         BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '2', 'Eigenproduktion');
-        clear(InventoryPostingGroup);
+        Clear(InventoryPostingGroup);
         BETFNLibraryInventory.CreateInventoryPostingGroup(InventoryPostingGroup, '3', 'Rohmaterial');
 
         // Create VAT Product Posting Groups
@@ -235,7 +235,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNLibraryInventory.CreateGenBusPostingGroup(GenBusinessPostingGroup, 'NATIONAL', 'Inländ. Debitoren und Kreditoren', 'NATIONAL');
 
         // Create G/L Accounts #todo SKR03
-        clear(GLAccount);
+        Clear(GLAccount);
         LibraryERM.CreateGLAccount(GLAccount);
 
         // Create VAT Posting Setup
@@ -1740,7 +1740,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNFashionSetup."Central Warehouse Whole Sale" := Location.Code;
 
         // 02
-        clear(Location);
+        Clear(Location);
         BETFNLibraryInventory.CreateLocation(Location, '02', 'Zentralllager Einzelhandel', false, false, false, true, true); //WE/WA
         Location.Address := 'Bornaer Str. 19';
         Location.Validate("Post Code", '04229');
@@ -1788,40 +1788,40 @@ codeunit 92019 "BET FN Create FN Demo Data"
     var
         CompanyInformation: Record "Company Information";
     begin
-        with CompanyInformation do begin
-            if not Get() then
-                Init();
-            // General
-            Name := 'BE-terna GmbH';
-            Address := 'Bornaer Strasse 19';
-            City := 'Leipzig';
-            "Post Code" := '04288';
-            "Country/Region Code" := 'DE';
-            "VAT Registration No." := 'DE777777777';
-            "VAT Representative" := '12345';
-            // Communication
-            "E-Mail" := 'info@be-terna.com';
-            "Home Page" := 'www.be-terna.com';
-            // Payments
-            "Bank Name" := 'Sparkasse';
-            "Bank Branch No." := '800800800';
-            "Bank Account No." := '081599879';
-            "Payment Routing No." := '';
-            "Giro No." := '';
-            "SWIFT Code" := '';
-            IBAN := '11111111111111111111111';
-            // Tax Office
-            "Tax Office Number" := '1546';
-            "Registration No." := '12345678912';
-            "Tax Office Name" := 'Finanzamt Leipzig';
-            "Tax Office Address" := 'Wilhelm-Liebknecht-Platz 3/4';
-            "Tax Office Post Code" := '04105';
-            "Tax Office City" := 'Leipzig';
-            "Tax Office Country/Region Code" := 'DE';
-            "Tax Office Area" := "Tax Office Area"::Sachsen;
+        if not CompanyInformation.Get() then
+            CompanyInformation.Init();
 
-            Modify();
-        end;
+        // General
+        CompanyInformation.Name := 'BE-terna GmbH';
+        CompanyInformation.Address := 'Bornaer Strasse 19';
+        CompanyInformation.City := 'Leipzig';
+        CompanyInformation."Post Code" := '04288';
+        CompanyInformation."Country/Region Code" := 'DE';
+        CompanyInformation."VAT Registration No." := 'DE777777777';
+        CompanyInformation."VAT Representative" := '12345';
+        // Communication
+        CompanyInformation."E-Mail" := 'info@be-terna.com';
+        CompanyInformation."Home Page" := 'www.be-terna.com';
+        // Payments
+        CompanyInformation."Bank Name" := 'Sparkasse';
+        CompanyInformation."Bank Branch No." := '800800800';
+        CompanyInformation."Bank Account No." := '081599879';
+        CompanyInformation."Payment Routing No." := '';
+        CompanyInformation."Giro No." := '';
+        CompanyInformation."SWIFT Code" := '';
+        CompanyInformation.IBAN := '11111111111111111111111';
+        // Tax Office
+        CompanyInformation."Tax Office Number" := '1546';
+        CompanyInformation."Registration No." := '12345678912';
+        CompanyInformation."Tax Office Name" := 'Finanzamt Leipzig';
+        CompanyInformation."Tax Office Address" := 'Wilhelm-Liebknecht-Platz 3/4';
+        CompanyInformation."Tax Office Post Code" := '04105';
+        CompanyInformation."Tax Office City" := 'Leipzig';
+        CompanyInformation."Tax Office Country/Region Code" := 'DE';
+        CompanyInformation."Tax Office Area" := CompanyInformation."Tax Office Area"::Sachsen;
+
+        CompanyInformation.Modify();
+
     end;
 
     /// <summary>

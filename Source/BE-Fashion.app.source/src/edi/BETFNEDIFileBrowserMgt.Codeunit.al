@@ -12,7 +12,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NameValueBuffer: Record "Name/Value Buffer" temporary;
+        TempNameValueBuffer: Record "Name/Value Buffer" temporary;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         FileManagement: Codeunit "File Management";
         NextEntryNo: Integer;
@@ -21,21 +21,21 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         ImportPath: Text;
     begin
         BETFNEDIMgt.GetHandler(BETFNEDIStorage);
-        BETFNEDIStorage.ReadImportDirectory(NameValueBuffer);
+        BETFNEDIStorage.ReadImportDirectory(TempNameValueBuffer);
 
         BETFNEDIFileBrowser.Reset();
         BETFNEDIFileBrowser.DeleteAll();
 
         NextEntryNo := 1;
-        NameValueBuffer.Reset();
-        if NameValueBuffer.FindSet() then begin
+        TempNameValueBuffer.Reset();
+        if TempNameValueBuffer.FindSet() then begin
             repeat
                 BETFNEDIFileBrowser.Init();
                 NextEntryNo := NextEntryNo + 1;
                 BETFNEDIFileBrowser."Entry No." := NextEntryNo;
-                GetFileInformations(NameValueBuffer."Value Long", BETFNEDIFileBrowser);
+                GetFileInformations(TempNameValueBuffer."Value Long", BETFNEDIFileBrowser);
                 BETFNEDIFileBrowser.Insert();
-            until NameValueBuffer.Next() = 0;
+            until TempNameValueBuffer.Next() = 0;
         end;
     end;
 

@@ -361,7 +361,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SetFilterEmptyLines(true);
 
         // [GIVEN] Create sales order
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
         BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
@@ -889,7 +889,7 @@ codeunit 92020 "BET FN Transfer Customer"
             CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Sales invoice must use bin code of sales line
-            SalesInvoiceLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+            SalesInvoiceLine.SetRange("BET FN Source Type", Database::"Sales Line");
             SalesInvoiceLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
             SalesInvoiceLine.SetRange("BET FN Source No", SalesLine."Document No.");
             SalesInvoiceLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -899,7 +899,7 @@ codeunit 92020 "BET FN Transfer Customer"
             // [THEN] Check warehouse entries posted by sales invoice line
             WarehouseEntry.Reset();
             WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Invoice");
-            //WarehouseEntry_LT.SETRANGE("Source No.", SalesInvoiceLine_LT."Document No.");
+            //WarehouseEntry_LT.SetRange("Source No.", SalesInvoiceLine_LT."Document No.");
             WarehouseEntry.SetRange("Source Line No.", SalesInvoiceLine."Line No.");
             WarehouseEntry.SetRange("Item No.", SalesInvoiceLine."No.");
             WarehouseEntry.SetRange("Variant Code", SalesInvoiceLine."Variant Code");
@@ -1026,7 +1026,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
         SalesInvoiceHeader.Reset();
-        SalesInvoiceHeader.SetRange("BET FN Source Type", DATABASE::"Sales Header");
+        SalesInvoiceHeader.SetRange("BET FN Source Type", Database::"Sales Header");
         SalesInvoiceHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
         SalesInvoiceHeader.SetRange("BET FN Source No", SalesHeader."No.");
         SalesInvoiceHeader.FindFirst();
@@ -1049,7 +1049,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesInvoiceHeader.TestField("Ship-to Post Code", SalesHeader."Ship-to Post Code");
         SalesInvoiceHeader.TestField("Ship-to County", SalesHeader."Ship-to County");
         SalesInvoiceHeader.TestField("Ship-to Country/Region Code", SalesHeader."Ship-to Country/Region Code");
-        SalesInvoiceHeader.TestField("BET FN Source Type", DATABASE::"Sales Header");
+        SalesInvoiceHeader.TestField("BET FN Source Type", Database::"Sales Header");
         SalesInvoiceHeader.TestField("BET FN Source Subtype", SalesHeader."Document Type");
         SalesInvoiceHeader.TestField("BET FN Source No", SalesHeader."No.");
     end;
@@ -1059,7 +1059,7 @@ codeunit 92020 "BET FN Transfer Customer"
         PurchInvHeader: Record "Purch. Inv. Header";
     begin
         PurchInvHeader.Reset();
-        PurchInvHeader.SetRange("BET FN Source Type", DATABASE::"Sales Header");
+        PurchInvHeader.SetRange("BET FN Source Type", Database::"Sales Header");
         PurchInvHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
         PurchInvHeader.SetRange("BET FN Source No", SalesHeader."No.");
         PurchInvHeader.FindFirst();
@@ -1073,7 +1073,7 @@ codeunit 92020 "BET FN Transfer Customer"
         PurchInvHeader.TestField("Expected Receipt Date", SalesHeader."Shipment Date");
         PurchInvHeader.TestField("Currency Code", SalesHeader."Currency Code");
         PurchInvHeader.TestField("Location Code", SalesHeader."BET FN Transfer Cust Loc Code");
-        PurchInvHeader.TestField("BET FN Source Type", DATABASE::"Sales Header");
+        PurchInvHeader.TestField("BET FN Source Type", Database::"Sales Header");
         PurchInvHeader.TestField("BET FN Source Subtype", SalesHeader."Document Type");
         PurchInvHeader.TestField("BET FN Source No", SalesHeader."No.");
     end;
@@ -1186,7 +1186,7 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesInvoiceLine: Record "Sales Invoice Line";
         SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        SalesInvoiceLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        SalesInvoiceLine.SetRange("BET FN Source Type", Database::"Sales Line");
         SalesInvoiceLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         SalesInvoiceLine.SetRange("BET FN Source No", SalesLine."Document No.");
         SalesInvoiceLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1198,7 +1198,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Sales shipment line from posted invoice must exist
         SalesShipmentLine.Reset();
-        SalesShipmentLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        SalesShipmentLine.SetRange("BET FN Source Type", Database::"Sales Line");
         SalesShipmentLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         SalesShipmentLine.SetRange("BET FN Source No", SalesLine."Document No.");
         SalesShipmentLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1213,7 +1213,7 @@ codeunit 92020 "BET FN Transfer Customer"
     var
         PurchInvLine: Record "Purch. Inv. Line";
     begin
-        PurchInvLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        PurchInvLine.SetRange("BET FN Source Type", Database::"Sales Line");
         PurchInvLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         PurchInvLine.SetRange("BET FN Source No", SalesLine."Document No.");
         PurchInvLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1222,7 +1222,7 @@ codeunit 92020 "BET FN Transfer Customer"
         PurchInvLine.TestField("Variant Code", SalesLine."Variant Code");
         PurchInvLine.TestField(Quantity, SalesLine."Quantity Shipped");
         PurchInvLine.TestField(Quantity, SalesLine."Quantity Invoiced");
-        PurchInvLine.TestField("BET FN Source Type", DATABASE::"Sales Line");
+        PurchInvLine.TestField("BET FN Source Type", Database::"Sales Line");
         PurchInvLine.TestField("BET FN Source Subtype", SalesLine."Document Type");
         PurchInvLine.TestField("BET FN Source No", SalesLine."Document No.");
         PurchInvLine.TestField("BET FN Source Line No", SalesLine."Line No.");
@@ -1269,14 +1269,14 @@ codeunit 92020 "BET FN Transfer Customer"
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
     begin
         SalesCrMemoHeader.Reset();
-        SalesCrMemoHeader.SetRange("BET FN Source Type", DATABASE::"Sales Header");
+        SalesCrMemoHeader.SetRange("BET FN Source Type", Database::"Sales Header");
         SalesCrMemoHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
         SalesCrMemoHeader.SetRange("BET FN Source No", SalesHeader."No.");
         SalesCrMemoHeader.FindFirst();
         SalesCrMemoHeader.TestField("Location Code", SalesHeader."Location Code"); // Sales: location of sales order
         SalesCrMemoHeader.TestField("Sell-to Customer No.", Location."BET FN Sell To Customer No");
         SalesCrMemoHeader.TestField("Sell-to Customer No.", Location."BET FN Sell To Customer No");
-        //SalesCrMemoHeader.TESTFIELD("Your Reference", SalesHeader."No.");
+        //SalesCrMemoHeader.TestField("Your Reference", SalesHeader."No.");
         SalesCrMemoHeader.TestField("Posting Date", SalesHeader."Posting Date");
         SalesCrMemoHeader.TestField("Shipment Date", SalesHeader."Shipment Date");
         SalesCrMemoHeader.TestField("Currency Code", SalesHeader."Currency Code");
@@ -1298,14 +1298,14 @@ codeunit 92020 "BET FN Transfer Customer"
         PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
     begin
         PurchCrMemoHdr.Reset();
-        PurchCrMemoHdr.SetRange("BET FN Source Type", DATABASE::"Sales Header");
+        PurchCrMemoHdr.SetRange("BET FN Source Type", Database::"Sales Header");
         PurchCrMemoHdr.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
         PurchCrMemoHdr.SetRange("BET FN Source No", SalesHeader."No.");
         PurchCrMemoHdr.FindFirst();
         PurchCrMemoHdr.TestField("Location Code", Location.Code); // Purchase: transfer location
         PurchCrMemoHdr.TestField("Buy-from Vendor No.", Location."BET FN Buying From Vendor No");
         PurchCrMemoHdr.TestField("Buy-from Vendor No.", Location."BET FN Buying From Vendor No");
-        //PurchCrMemoHdr.TESTFIELD("Your Reference", SalesHeader."No.");
+        //PurchCrMemoHdr.TestField("Your Reference", SalesHeader."No.");
         PurchCrMemoHdr.TestField("Posting Date", SalesHeader."Posting Date");
         PurchCrMemoHdr.TestField("Document Date", PurchCrMemoHdr."Posting Date");
         PurchCrMemoHdr.TestField("Expected Receipt Date", SalesHeader."Shipment Date");
@@ -1318,7 +1318,7 @@ codeunit 92020 "BET FN Transfer Customer"
         ReturnReceiptLine: Record "Return Receipt Line";
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
-        SalesCrMemoLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        SalesCrMemoLine.SetRange("BET FN Source Type", Database::"Sales Line");
         SalesCrMemoLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         SalesCrMemoLine.SetRange("BET FN Source No", SalesLine."Document No.");
         SalesCrMemoLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1330,7 +1330,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Return receipt line from sales credit memo.
         ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        ReturnReceiptLine.SetRange("BET FN Source Type", Database::"Sales Line");
         ReturnReceiptLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         ReturnReceiptLine.SetRange("BET FN Source No", SalesLine."Document No.");
         ReturnReceiptLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1346,7 +1346,7 @@ codeunit 92020 "BET FN Transfer Customer"
         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
     begin
         PurchCrMemoLine.Reset();
-        PurchCrMemoLine.SetRange("BET FN Source Type", DATABASE::"Sales Line");
+        PurchCrMemoLine.SetRange("BET FN Source Type", Database::"Sales Line");
         PurchCrMemoLine.SetRange("BET FN Source Subtype", SalesLine."Document Type");
         PurchCrMemoLine.SetRange("BET FN Source No", SalesLine."Document No.");
         PurchCrMemoLine.SetRange("BET FN Source Line No", SalesLine."Line No.");
@@ -1400,7 +1400,7 @@ codeunit 92020 "BET FN Transfer Customer"
         WarehouseEntry.SetRange("Bin Code", ReturnReceiptLine."Bin Code");
         WarehouseEntry.SetRange("Item No.", ReturnReceiptLine."No.");
         WarehouseEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
-        // WarehouseEntry.SETRANGE(Quantity, ReceiptLine_PT.Quantity); #todo
+        // WarehouseEntry.SetRange(Quantity, ReceiptLine_PT.Quantity); #todo
         Assert.RecordIsNotEmpty(WarehouseEntry);
     end;
 
@@ -1411,13 +1411,13 @@ codeunit 92020 "BET FN Transfer Customer"
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
     begin
         // WarehouseReceiptHeader.Reset();
-        // WarehouseReceiptHeader.SETRANGE("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
-        // WarehouseReceiptHeader.SETRANGE("BET FN Source No", SalesHeader."No.");
+        // WarehouseReceiptHeader.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
+        // WarehouseReceiptHeader.SetRange("BET FN Source No", SalesHeader."No.");
         // Assert.RecordIsEmpty(WarehouseReceiptHeader);
         //
         // PostedWhseReceiptHeader.Reset();
-        // PostedWhseReceiptHeader.SETRANGE("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
-        // PostedWhseReceiptHeader.SETRANGE("BET FN Source No", SalesHeader."No.");
+        // PostedWhseReceiptHeader.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
+        // PostedWhseReceiptHeader.SetRange("BET FN Source No", SalesHeader."No.");
         // Assert.RecordIsNotEmpty(PostedWhseReceiptHeader);
 
         SalesLine.Reset();
@@ -1530,8 +1530,8 @@ codeunit 92020 "BET FN Transfer Customer"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
         isInitialized := true;
         Commit();
     end;

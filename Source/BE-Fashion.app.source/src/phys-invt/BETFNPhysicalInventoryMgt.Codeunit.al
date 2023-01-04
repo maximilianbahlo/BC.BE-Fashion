@@ -165,7 +165,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               CalcInventory_LR.SetItemJnlLine(ItemJnlLine_LTT);
               CalcInventory_LR.InitializeRequest(PhysInventoryDate_L,
                                                  DocumentNo_L,
-                                                 FALSE);
+                                                 false);
               CalcInventory_LR.SetTableView(Item_LT);
               CalcInventory_LR.USEREQUESTPAGE(false);
               CalcInventory_LR.RunModal();
@@ -400,7 +400,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         if ItemJnlLine_LT.FindSet(true,false) then begin
           FashionSetup_LT.Get();
         
-          Window_L.OPEN(Text001_L + ' @1@@@@@@@@@@');
+          Window_L.Open(Text001_L + ' @1@@@@@@@@@@');
           Total_L := ItemJnlLine_LT.COUNT;
           repeat
             if ItemJnlLine_LT."Transfer Order No." <> '' then begin
@@ -501,7 +501,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     //     Window_L: Dialog;
     begin
         /*USC..
-        Window_L.OPEN(Text001_L);
+        Window_L.Open(Text001_L);
         
         PhysInvMgt_PT."Realized Calculation" := 0;
         PhysInvMgt_PT."Phys. Inventory Loss (Purch.)" := 0;
@@ -807,7 +807,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             PstdPhysInvtRecordHdr_LT.Reset();
             PstdPhysInvtRecordHdr_LT.SetRange("Order No.", PhysInventoryOrderHeader_LT."No.");
             if PstdPhysInvtRecordHdr_LT.Count() <> 0 then
-                error(ExistingForErr, PstdPhysInvtRecordHdr_LT.TableCaption(), PhysInventoryOrderHeader_LT.TableCaption(), PhysInventoryOrderHeader_LT."No.");
+                Error(ExistingForErr, PstdPhysInvtRecordHdr_LT.TableCaption(), PhysInventoryOrderHeader_LT.TableCaption(), PhysInventoryOrderHeader_LT."No.");
 
             PhysInventoryOrderLine_LT.Reset();
             PhysInventoryOrderLine_LT.SetRange("Document No.", PhysInventoryOrderHeader_LT."No.");
@@ -919,15 +919,15 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure BLOBImportWithFilter_FN(var TempBlob: Codeunit "Temp Blob"; DialogCaption: Text; Name: Text; FileFilter: Text; ExtFilter: Text): Text
     var
+        FileManagement_LC: Codeunit "File Management";
         NVInStream: InStream;
         NVOutStream: OutStream;
         UploadResult: Boolean;
         ErrorMessage: Text;
-        FileManagement_LC: Codeunit "File Management";
     begin
         // beterna FD 16.07.2021 übernommen aus FileManagement
         // ExtFilter examples: 'csv,txt' if you only accept *.csv and *.txt or '*.*' if you accept any extensions
-        ClearLastError;
+        ClearLastError();
 
         // There is no way to check if NVInStream is null before using it after calling the
         // UPLOADINTOSTREAM therefore if result is false this is the only way we can throw the error.

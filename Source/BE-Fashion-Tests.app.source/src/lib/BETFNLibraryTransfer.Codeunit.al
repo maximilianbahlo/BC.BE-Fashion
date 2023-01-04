@@ -20,13 +20,13 @@ codeunit 92010 "BET FN Library - Transfer"
         Counter: Integer;
     begin
         LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation, ToLocation_P, InTransitLocation_P);
-        FOR Counter := 1 TO 2 + LibraryRandom.RandInt(8) DO BEGIN
+        for Counter := 1 to 2 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
-            IF PostTransfer_P THEN
+            if PostTransfer_P then
                 CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);  // beterna CLI 08.07.19
             CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
-        END;
+        end;
     end;
 
     /// <summary>
@@ -53,12 +53,11 @@ codeunit 92010 "BET FN Library - Transfer"
         ItemJournalLine: Record "Item Journal Line";
     begin
         CreateItemJrnl_FN(ItemJournalLine, EntryType, ItemNo, Qty_P);
-        WITH ItemJournalLine DO BEGIN
-            VALIDATE("Location Code", LocationCode_P);
-            VALIDATE("Variant Code", VariantCode_P);
-            VALIDATE("Unit Cost", Cost_P);
-            MODIFY(TRUE);
-        END;
+        ItemJournalLine.Validate(ItemJournalLine."Location Code", LocationCode_P);
+        ItemJournalLine.Validate(ItemJournalLine."Variant Code", VariantCode_P);
+        ItemJournalLine.Validate(ItemJournalLine."Unit Cost", Cost_P);
+        ItemJournalLine.Modify(true);
+
         LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
     end;
 

@@ -386,7 +386,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
                     trigger OnValidate()
                     begin
-                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);
                     end;
                 }
             }
@@ -479,9 +479,9 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
                 trigger OnAction()
                 begin
-                    PAGE.RunModal(PAGE::"Item Attribute Value Editor", Rec);
+                    Page.RunModal(Page::"Item Attribute Value Editor", Rec);
                     CurrPage.SaveRecord();
-                    CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
+                    CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);
                 end;
             }
             action("BET FN Location Attribute Categories")
@@ -502,7 +502,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
     #region [location-attributes]
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);
     end;
     #endregion [location-attributes]
 }

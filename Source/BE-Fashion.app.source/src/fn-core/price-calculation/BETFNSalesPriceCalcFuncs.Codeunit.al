@@ -143,7 +143,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         if (SalesLine."Sell-to Customer No." <> '') and Customer.Get(SalesLine."Sell-to Customer No.") then begin
             SalesHeader."Prices Including VAT" := Customer."Prices Including VAT";
         end else
-            if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.get(SalesLine."Customer Price Group") then begin
+            if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.Get(SalesLine."Customer Price Group") then begin
                 SalesHeader."Prices Including VAT" := CustomerPriceGroup."Price Includes VAT";
             end;
 
@@ -240,10 +240,10 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <returns>true if discount from header is used.</returns>
     procedure SetWholeDiscountOnSalesLineV16(TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
     var
-        Line: Variant;
-        Header: Variant;
         SalesLine: Record "Sales Line";
         SalesHeader: Record "Sales Header";
+        Line: Variant;
+        Header: Variant;
     begin
         // beterna SKe 19.07.2021
         if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin

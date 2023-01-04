@@ -81,7 +81,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
             Caption = 'Source Doc. No.';
             DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = IF ("Source Doc. Type" = const("Inventory Valuation")) "BET FN Inventory Val. Header";
+            TableRelation = if ("Source Doc. Type" = const("Inventory Valuation")) "BET FN Inventory Val. Header";
             ValidateTableRelation = true;
         }
         field(200; "Total Inventory"; Decimal)

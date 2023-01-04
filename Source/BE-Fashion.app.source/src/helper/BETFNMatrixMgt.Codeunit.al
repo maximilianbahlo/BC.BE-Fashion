@@ -686,7 +686,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         // ...BEDAV THK 29.12.15
 
         if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then begin
-            PurchaseHeader_LT.get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
+            PurchaseHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
             Vendor_LT.Get(PurchaseHeader_LT."Buy-from Vendor No.");
             FashionSetup_LT.Get();
             if not Vendor_LT."BET FN Purch Only Allowd Vrnts" then

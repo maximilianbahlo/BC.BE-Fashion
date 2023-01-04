@@ -883,12 +883,12 @@ page 5079369 "BET FN Create Variants View"
     /// <param name="VariantCode">variant code</param>
     local procedure CheckIfSalesPriceExists(ItemNo: Code[20]; VariantCode: Code[10])
     var
-        NoSalesPrice: Label 'Item %1 is using variant-dependent sales prices. For variant %1 a price may have to be added.';
         SPNotification: Notification;
+        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent sales prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
     begin
         if VariantPriceListLineExists(Enum::"Price Type"::Sale) then begin
             SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPrice, ItemNo, VariantCode);
+            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
             SPNotification.Send();
         end;
     end;
@@ -900,12 +900,12 @@ page 5079369 "BET FN Create Variants View"
     /// <param name="VariantCode">variant code</param>
     local procedure CheckIfPurchasePriceExists(ItemNo: Code[20]; VariantCode: Code[10])
     var
-        NoSalesPrice: Label 'Item %1 is using variant-dependent purchases prices. For variant %1 a price may have to be added.';
         SPNotification: Notification;
+        NoSalesPriceMsg: Label 'Item %1 is using variant-dependent purchases prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
     begin
         if VariantPriceListLineExists(Enum::"Price Type"::Purchase) then begin
             SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPrice, ItemNo, VariantCode);
+            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
             SPNotification.Send();
         end;
     end;

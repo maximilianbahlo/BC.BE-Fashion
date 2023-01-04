@@ -663,11 +663,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     end;
                     //WA wird über EAN Scan und Paket ermittelt, da N WAs drin stecken
                     //      if not CheckWhseShipment then
-                    //        Exit(FALSE);
+                    //        Exit(false);
                     //      if not CheckPackageType then
-                    //        Exit(FALSE);
+                    //        Exit(false);
                     //      if not CheckPackage then
-                    //        Exit(FALSE);
+                    //        Exit(false);
                 end;
             4: // Gewicht
                 begin

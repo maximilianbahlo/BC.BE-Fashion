@@ -16,7 +16,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
         LocationFilter := '<>*';
 
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         CurrentLocationFilter := '*';
 
         repeat
@@ -45,7 +45,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
         if not FilterLocationAttributesBuffer.FindSet() then
             exit;
 
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
 
         repeat
             LocationAttribute.SetRange(Name, FilterLocationAttributesBuffer.Attribute);
@@ -237,7 +237,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeValuesToRemoveTxt: Text;
     begin
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, Location.Code);
         if TempLocationAttributeValueToRemove.FindFirst() then begin
             repeat
@@ -257,7 +257,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     begin
         if TempLocationAttributeValueToInsert.FindFirst() then
             repeat
-                LocationAttributeValueMapping."Table ID" := DATABASE::Location;
+                LocationAttributeValueMapping."Table ID" := Database::Location;
                 LocationAttributeValueMapping.Code := Location.Code;
                 LocationAttributeValueMapping."Location Attribute ID" := TempLocationAttributeValueToInsert."Attribute ID";
                 LocationAttributeValueMapping."Location Attribute Value ID" := TempLocationAttributeValueToInsert.ID;
@@ -357,7 +357,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     begin
         if TempLocationAttributeValueToInsert.FindFirst() then
             repeat
-                LocationAttributeValueMapping."Table ID" := DATABASE::Location;
+                LocationAttributeValueMapping."Table ID" := Database::Location;
                 LocationAttributeValueMapping.Code := Location.Code;
                 LocationAttributeValueMapping."Location Attribute ID" := TempLocationAttributeValueToInsert."Attribute ID";
                 LocationAttributeValueMapping."Location Attribute Value ID" := TempLocationAttributeValueToInsert.ID;
@@ -380,7 +380,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
         Location.SetRange("BET FN Location Category Code", CategoryCode);
         if Location.FindSet() then
             repeat
-                LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+                LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
                 LocationAttributeValueMapping.SetRange(Code, Location.Code);
                 LocationAttributeValueMapping.SetRange("Location Attribute ID", AttributeID);
                 if LocationAttributeValueMapping.FindFirst() then
@@ -403,7 +403,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     begin
         LocationAttributeValue.Reset();
         LocationAttributeValue.SetFilter(Value, '@' + Text);
-        exit(LocationAttributeValue.FindSet);
+        exit(LocationAttributeValue.FindSet());
     end;
 
     [IntegrationEvent(false, false)]

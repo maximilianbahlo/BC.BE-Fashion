@@ -39,7 +39,7 @@ table 5079225 "BET FN Loc Attr Value"
                     exit;
 
                 TestField(Value);
-                if HasBeenUsed then
+                if HasBeenUsed() then
                     if not Confirm(RenameUsedAttributeValueQst) then
                         Error('');
 
@@ -136,7 +136,7 @@ table 5079225 "BET FN Loc Attr Value"
         LocationAttrValueTranslation: Record "BET FN Loc Attr Val Trans";
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
-        if HasBeenUsed then
+        if HasBeenUsed() then
             if not Confirm(DeleteUsedAttributeValueQst) then
                 Error('');
         LocationAttributeValueMapping.SetRange("Location Attribute ID", "Attribute ID");
@@ -149,11 +149,11 @@ table 5079225 "BET FN Loc Attr Value"
     end;
 
     var
+        TransformationRule: Record "Transformation Rule";
         NameAlreadyExistsErr: Label 'The location attribute value with value ''%1'' already exists.', Comment = '%1 - arbitrary name';
         ReuseValueTranslationsQst: Label 'There are translations for location attribute value ''%1''.\\Do you want to reuse these translations for the new value ''%2''?', Comment = '%1 - arbitrary name,%2 - arbitrary name';
         DeleteUsedAttributeValueQst: Label 'This location attribute value has been assigned to at least one location.\\Are you sure you want to delete it?';
         RenameUsedAttributeValueQst: Label 'This location attribute value has been assigned to at least one location.\\Are you sure you want to rename it?';
-        TransformationRule: Record "Transformation Rule";
 
     #region [Attribute Translation]
     procedure GetAttributeNameInCurrentLanguage(): Text[250]
@@ -161,7 +161,7 @@ table 5079225 "BET FN Loc Attr Value"
         LocationAttribute: Record "BET FN Location Attribute";
     begin
         if LocationAttribute.Get("Attribute ID") then
-            exit(LocationAttribute.GetNameInCurrentLanguage);
+            exit(LocationAttribute.GetNameInCurrentLanguage());
         exit('');
     end;
 
@@ -245,7 +245,7 @@ table 5079225 "BET FN Loc Attr Value"
     //     LocationAttributeValues.SetTableView(LocationAttributeValue);
     //     if LocationAttributeValue.Get(AttributeID, AttributeValueID) then
     //         LocationAttributeValues.SetRecord(LocationAttributeValue);
-    //     if LocationAttributeValues.RunModal = ACTION::LookupOK then begin
+    //     if LocationAttributeValues.RunModal = Action::LookupOK then begin
     //         LocationAttributeValues.GetRecord(LocationAttributeValue);
     //         AttributeValueID := LocationAttributeValue.ID;
     //     end;
@@ -332,9 +332,9 @@ table 5079225 "BET FN Loc Attr Value"
     begin
         Reset();
         DeleteAll();
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, KeyValue);
-        if LocationAttributeValueMapping.FindSet then
+        if LocationAttributeValueMapping.FindSet() then
             repeat
                 if LocationAttributeValue.Get(LocationAttributeValueMapping."Location Attribute ID", LocationAttributeValueMapping."Location Attribute Value ID") then begin
                     TransferFields(LocationAttributeValue);
@@ -354,7 +354,7 @@ table 5079225 "BET FN Loc Attr Value"
         DeleteAll();
         if CategoryCode = '' then
             exit;
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         repeat
             LocationAttributeValueMapping.SetRange(Code, CategoryCode);
             if LocationAttributeValueMapping.FindSet() then

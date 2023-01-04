@@ -69,7 +69,7 @@ table 5079270 "BET FN Loc Attr Value Mapping"
             exit;
 
         LocationAttributeValueMapping := Rec;
-        if LocationAttributeValueMapping.Find then
+        if LocationAttributeValueMapping.Find() then
             LocationAttributeValue.Delete();
     end;
 
@@ -97,7 +97,7 @@ table 5079270 "BET FN Loc Attr Value Mapping"
     var
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
-        SetRange("Table ID", DATABASE::Location);
+        SetRange("Table ID", Database::Location);
         SetRange(Code, PrevNo);
         if FindSet() then
             repeat

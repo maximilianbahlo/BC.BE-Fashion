@@ -2124,7 +2124,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        Enabled = NOT ShowInternalInfo;
+                        Enabled = not ShowInternalInfo;
                         ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()

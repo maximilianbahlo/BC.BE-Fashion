@@ -39,16 +39,16 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [WHEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [THEN] Transfer Order created with FN Fields
         TransferHeader.Get(TransferHeader."No.");
-        TransferHeader.TESTFIELD("BET FN Creation From User");
-        TransferHeader.TESTFIELD("BET FN Creation Date");
-        TransferHeader.TESTFIELD("BET FN Creation Time");
+        TransferHeader.TestField("BET FN Creation From User");
+        TransferHeader.TestField("BET FN Creation Date");
+        TransferHeader.TestField("BET FN Creation Time");
         BETFNFashionSetup.Get();
-        IF BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
-            TransferHeader.TESTFIELD("BET FN General Bus Post Gr");
+        if BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
+            TransferHeader.TestField("BET FN General Bus Post Gr");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
@@ -75,13 +75,13 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] Create and Release Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [WHEN] Release Transfer Order
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
 
         // [THEN] Verify Transfer Order created and released
-        TransferHeader.TESTFIELD(Status, TransferHeader.Status::Released);
+        TransferHeader.TestField(Status, TransferHeader.Status::Released);
 
         // Tear Down: Cleanup of Setup Done
     end;
@@ -103,65 +103,65 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] FN Test Setup.
         Initialize_FN();
-        LibrarySales.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] UA erstellen
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, true);
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
 
         // [WHEN] UA Ausgang buchen
-        LibraryWarehouse.PostTransferOrder(TransferHeader, TRUE, FALSE);
+        LibraryWarehouse.PostTransferOrder(TransferHeader, true, false);
 
         // [THEN] Prüfe auf Geb. Umlag. Ausgang
         TransferShipmentHeader.Reset();
         TransferShipmentHeader.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferShipmentHeader.FindFirst();
 
-        TransferShipmentHeader.TESTFIELD("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
-        TransferShipmentHeader.TESTFIELD("BET FN Source Type", TransferHeader."BET FN Source Type");
-        TransferShipmentHeader.TESTFIELD("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
-        TransferShipmentHeader.TESTFIELD("BET FN Source No", TransferHeader."BET FN Source No");
+        TransferShipmentHeader.TestField("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
+        TransferShipmentHeader.TestField("BET FN Source Type", TransferHeader."BET FN Source Type");
+        TransferShipmentHeader.TestField("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
+        TransferShipmentHeader.TestField("BET FN Source No", TransferHeader."BET FN Source No");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetRange("Derived From Line No.", 0);
         TransferLine.FindSet();
-        REPEAT
+        repeat
             TransferShipmentLine.Reset();
             TransferShipmentLine.SetRange("Transfer Order No.", TransferLine."Document No.");
             TransferShipmentLine.SetRange("Line No.", TransferLine."Line No.");
             TransferShipmentLine.FindFirst();
-            TransferShipmentLine.TESTFIELD("Item No.", TransferLine."Item No.");
-            TransferShipmentLine.TESTFIELD(Quantity, TransferLine.Quantity);
-            TransferShipmentLine.TESTFIELD("Variant Code", TransferLine."Variant Code");
+            TransferShipmentLine.TestField("Item No.", TransferLine."Item No.");
+            TransferShipmentLine.TestField(Quantity, TransferLine.Quantity);
+            TransferShipmentLine.TestField("Variant Code", TransferLine."Variant Code");
             // COD "Transfer Line Functions" CopyFromTransLineToTransShipLine()
-            TransferShipmentLine.TESTFIELD("BET FN New Shortcut Dim 1 Code", TransferLine."BET FN New Shortcut Dim 1 Code");
-            TransferShipmentLine.TESTFIELD("BET FN New Shortcut Dim 2 Code", TransferLine."BET FN New Shortcut Dim 2 Code");
-            TransferShipmentLine.TESTFIELD("BET FN Transit Shc Dim 1 Code", TransferLine."BET FN Transit Shc Dim 1 Code");
-            TransferShipmentLine.TESTFIELD("BET FN Transit Shc Dim 2 Code", TransferLine."BET FN Transit Shc Dim 2 Code");
-            TransferShipmentLine.TESTFIELD("BET FN New Dim Set ID", TransferLine."BET FN New Dim Set ID");
-            TransferShipmentLine.TESTFIELD("BET FN Transit Dim Set ID", TransferLine."BET FN Transit Dim Set ID");
-            TransferShipmentLine.TESTFIELD("BET FN Identification Nos Type", TransferLine."BET FN Identification Nos Type");
-            TransferShipmentLine.TESTFIELD("BET FN Size Run", TransferLine."BET FN Size Run");
-            TransferShipmentLine.TESTFIELD("BET FN Size", TransferLine."BET FN Size");
-            TransferShipmentLine.TESTFIELD("BET FN Colour", TransferLine."BET FN Colour");
-            TransferShipmentLine.TESTFIELD("BET FN EAN Code", TransferLine."BET FN EAN Code");
-            TransferShipmentLine.TESTFIELD("BET FN VAT Bus Posting Gr Pr", TransferLine."BET FN VAT Bus Posting Gr Pr");
-            TransferShipmentLine.TESTFIELD("BET FN VAT Prod Posting Group", TransferLine."BET FN VAT Prod Posting Group");
-            TransferShipmentLine.TESTFIELD("BET FN General Bus Post Gr", TransferLine."BET FN General Bus Post Gr");
-            TransferShipmentLine.TESTFIELD("BET FN Source Type", TransferLine."BET FN Source Type");
-            TransferShipmentLine.TESTFIELD("BET FN Source Subtype", TransferLine."BET FN Source Subtype");
-            TransferShipmentLine.TESTFIELD("BET FN Source No", TransferLine."BET FN Source No");
-            TransferShipmentLine.TESTFIELD("BET FN Source Line No", TransferLine."BET FN Source Line No");
-            TransferShipmentLine.TESTFIELD("BET FN Source Subline No", TransferLine."BET FN Source Subline No");
-            TransferShipmentLine.TESTFIELD("BET FN Retail Consignment Type", TransferLine."BET FN Retail Consignment Type");
+            TransferShipmentLine.TestField("BET FN New Shortcut Dim 1 Code", TransferLine."BET FN New Shortcut Dim 1 Code");
+            TransferShipmentLine.TestField("BET FN New Shortcut Dim 2 Code", TransferLine."BET FN New Shortcut Dim 2 Code");
+            TransferShipmentLine.TestField("BET FN Transit Shc Dim 1 Code", TransferLine."BET FN Transit Shc Dim 1 Code");
+            TransferShipmentLine.TestField("BET FN Transit Shc Dim 2 Code", TransferLine."BET FN Transit Shc Dim 2 Code");
+            TransferShipmentLine.TestField("BET FN New Dim Set ID", TransferLine."BET FN New Dim Set ID");
+            TransferShipmentLine.TestField("BET FN Transit Dim Set ID", TransferLine."BET FN Transit Dim Set ID");
+            TransferShipmentLine.TestField("BET FN Identification Nos Type", TransferLine."BET FN Identification Nos Type");
+            TransferShipmentLine.TestField("BET FN Size Run", TransferLine."BET FN Size Run");
+            TransferShipmentLine.TestField("BET FN Size", TransferLine."BET FN Size");
+            TransferShipmentLine.TestField("BET FN Colour", TransferLine."BET FN Colour");
+            TransferShipmentLine.TestField("BET FN EAN Code", TransferLine."BET FN EAN Code");
+            TransferShipmentLine.TestField("BET FN VAT Bus Posting Gr Pr", TransferLine."BET FN VAT Bus Posting Gr Pr");
+            TransferShipmentLine.TestField("BET FN VAT Prod Posting Group", TransferLine."BET FN VAT Prod Posting Group");
+            TransferShipmentLine.TestField("BET FN General Bus Post Gr", TransferLine."BET FN General Bus Post Gr");
+            TransferShipmentLine.TestField("BET FN Source Type", TransferLine."BET FN Source Type");
+            TransferShipmentLine.TestField("BET FN Source Subtype", TransferLine."BET FN Source Subtype");
+            TransferShipmentLine.TestField("BET FN Source No", TransferLine."BET FN Source No");
+            TransferShipmentLine.TestField("BET FN Source Line No", TransferLine."BET FN Source Line No");
+            TransferShipmentLine.TestField("BET FN Source Subline No", TransferLine."BET FN Source Subline No");
+            TransferShipmentLine.TestField("BET FN Retail Consignment Type", TransferLine."BET FN Retail Consignment Type");
 
         // [THEN] Prüfung der Artikelposten ToDo
-        UNTIL TransferLine.Next() = 0;
+        until TransferLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done
-        LibrarySales.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(true);
     end;
 
     [Test]
@@ -180,38 +180,38 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] FN Test Setup.
         Initialize_FN();
-        LibrarySales.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] UA erstellen
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, TRUE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, true);
         LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
 
         // [WHEN] UA Eingang buchen
-        LibraryWarehouse.PostTransferOrder(TransferHeader, TRUE, TRUE);
+        LibraryWarehouse.PostTransferOrder(TransferHeader, true, true);
 
         // [THEN] Prüfe auf Geb. Umlag. Eingang
         TransferReceiptHeader.Reset();
         TransferReceiptHeader.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferReceiptHeader.FindFirst();
 
-        TransferReceiptHeader.TESTFIELD("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
-        TransferReceiptHeader.TESTFIELD("BET FN Source Type", TransferHeader."BET FN Source Type");
-        TransferReceiptHeader.TESTFIELD("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
-        TransferReceiptHeader.TESTFIELD("BET FN Source No", TransferHeader."BET FN Source No");
+        TransferReceiptHeader.TestField("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
+        TransferReceiptHeader.TestField("BET FN Source Type", TransferHeader."BET FN Source Type");
+        TransferReceiptHeader.TestField("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
+        TransferReceiptHeader.TestField("BET FN Source No", TransferHeader."BET FN Source No");
 
         TransferShipmentLine.Reset();
         TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferShipmentLine.FindSet();
         Assert.RecordIsNotEmpty(TransferShipmentLine);
-        REPEAT
+        repeat
 
-        UNTIL TransferShipmentLine.Next() = 0;
+        until TransferShipmentLine.Next() = 0;
 
         // [THEN] Prüfung der Artikelposten ToDo
 
         // Tear Down: Cleanup of Setup Done
-        LibrarySales.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(true);
     end;
 
     [Test]
@@ -244,13 +244,13 @@ codeunit 92011 "BET FN Transfer Documents"
         CLEAR(CountryRegion);
         LibraryERM.CreateCountryRegion(CountryRegion);
         ToLocation."Country/Region Code" := CountryRegion.Code;
-        ToLocation."BET FN Trans With Inv Cr Memo" := TRUE;
+        ToLocation."BET FN Trans With Inv Cr Memo" := true;
         ToLocation.Validate("BET FN Sell To Customer No", BETFNLibrarySales.CreateCustomerNo());
         ToLocation.Validate("BET FN Buying From Vendor No", BETFNLibraryPurchase.CreateVendorNo());
         ToLocation.Modify();
 
         // [GIVEN] UA mit Reklamationsgrund erstellen
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', false);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
         TransferHeader.Validate("BET FN Return Reason Code", ReturnReason.Code);
         TransferHeader.Modify();
@@ -261,13 +261,13 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [THEN] Geb. Verkaufsrechnung prüfen
         SalesInvoiceHeader.Reset();
-        SalesInvoiceHeader.SetRange("BET FN Source Type", DATABASE::"Transfer Header");
+        SalesInvoiceHeader.SetRange("BET FN Source Type", Database::"Transfer Header");
         SalesInvoiceHeader.SetRange("BET FN Source No", TransferHeader."No.");
         Assert.RecordIsNotEmpty(SalesInvoiceHeader);
 
         // [THEN] Geb. Einkaufsrechnung prüfen
         PurchInvHeader.Reset();
-        PurchInvHeader.SetRange("BET FN Source Type", DATABASE::"Transfer Header");
+        PurchInvHeader.SetRange("BET FN Source Type", Database::"Transfer Header");
         PurchInvHeader.SetRange("BET FN Source No", TransferHeader."No.");
         Assert.RecordIsNotEmpty(PurchInvHeader);
 
@@ -293,7 +293,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [GIVEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
-        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, FALSE);
+        BETFNLibraryTransfer.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code, false);
 
         // [WHEN] Geschäftsbuchungsgruppe auf Transfer Header aktualisieren
         LibraryERM.CreateGenBusPostingGroup(GenBusinessPostingGroup);
@@ -303,9 +303,9 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.FindSet();
-        REPEAT
-            TransferLine.TESTFIELD("BET FN General Bus Post Gr", GenBusinessPostingGroup.Code);
-        UNTIL TransferLine.Next() = 0;
+        repeat
+            TransferLine.TestField("BET FN General Bus Post Gr", GenBusinessPostingGroup.Code);
+        until TransferLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done
     end;
@@ -822,12 +822,12 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [THEN] Es dürfen nur Posten für die 1. Transfer Line gebucht sein
         ItemLedgerEntry.Reset();
-        IF NOT Assert.Compare(ILECountBeforePosting + 2, ILECountAfterPosting) THEN // 1 transfer line -> 2 Posten (Ausgang/Eingang)
-            ERROR('Anzahl Posten abweichend');
+        if not Assert.Compare(ILECountBeforePosting + 2, ILECountAfterPosting) THEN // 1 transfer line -> 2 Posten (Ausgang/Eingang)
+            Error('Anzahl Posten abweichend');
 
         WarehouseEntry.Reset();
-        IF NOT Assert.Compare(WhseEntryCountBeforePosting + 1, WhseEntryCountAfterPosting) THEN // 1 transfer line -> 1 Posten (nur Eingang)
-            ERROR('Anzahl Posten abweichend');
+        if not Assert.Compare(WhseEntryCountBeforePosting + 1, WhseEntryCountAfterPosting) THEN // 1 transfer line -> 1 Posten (nur Eingang)
+            Error('Anzahl Posten abweichend');
     end;
 
     #region helpers
@@ -860,8 +860,8 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        IF IsInitialized_G THEN
-            EXIT;
+        if IsInitialized_G THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -880,9 +880,9 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        IsInitialized_G := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        IsInitialized_G := true;
         Commit();
     end;
 }

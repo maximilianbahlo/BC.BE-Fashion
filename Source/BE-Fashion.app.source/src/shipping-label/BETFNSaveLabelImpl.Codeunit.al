@@ -5,8 +5,8 @@ codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
         BETSALRequestLog: Record "BET SAL Request Log";
         BETSALShippingLabelSetup: Record "BET SAL Shipping Label Setup";
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        RecordRef: RecordRef;
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecordRef: RecordRef;
         InStream: InStream;
     begin
         BETSALShippingLabelSetup.Get();

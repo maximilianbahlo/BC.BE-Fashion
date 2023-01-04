@@ -31,9 +31,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        RecRef_LTR: RecordRef;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportFileList: List of [Text];
-        RecRef_LTR: RecordRef;
         FileName_L: Text;
         FullFileName: Text;
         Line_L: Text;
@@ -152,10 +152,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         ValueEntry_LT: Record "Value Entry";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
         VendorFilter_LFP: FilterPageBuilder;
         VendorTxt: Label 'Vendor';
         InitializeVendorTxt: Label 'Initialize Vendor %1 - %2: ', Comment = '%1 %2';
-        ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
     begin
         Clear(VendorFilter_LFP);
         VendorFilter_LFP.AddTable(VendorTxt, Database::Vendor);
@@ -166,13 +166,13 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             Vendor_LT.SetView(VendorFilter_LFP.GetView(VendorTxt));
             if Vendor_LT.FindSet() then
                 repeat
-                    ValueEntryPerVend_LQ.setrange(ItemLedgerEntryType, ValueEntry_LT."Item Ledger Entry Type"::Sale);
+                    ValueEntryPerVend_LQ.SetRange(ItemLedgerEntryType, ValueEntry_LT."Item Ledger Entry Type"::Sale);
                     ValueEntryPerVend_LQ.SetRange(PostingDate, 0D, WorkDate());
-                    ValueEntryPerVend_LQ.setfilter(Vendor_No_, VendorNoFilter_P);
+                    ValueEntryPerVend_LQ.SetFilter(Vendor_No_, VendorNoFilter_P);
                     ValueEntryPerVend_LQ.Open();
                     while ValueEntryPerVend_LQ.Read() do begin
                         Clear(OUTSLSRPTMgt_LC);
-                        ValueEntry_LT.get(ValueEntryPerVend_LQ.EntryNo);
+                        ValueEntry_LT.Get(ValueEntryPerVend_LQ.EntryNo);
                         OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromValueEntry(ValueEntry_LT);
                     end;
 
@@ -293,12 +293,12 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     procedure CreateOutSlsrptEntryFromValueEntry(ValueEntry_PT: Record "Value Entry")
     var
-        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         Item_LT: Record Item;
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
         // [consignment] BEDAV CZ 17.02.16 ...
         // Prüfung ob überhaupt ein SLSRPT Posten erstellt werden soll..............
@@ -325,7 +325,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
-        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
         EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";

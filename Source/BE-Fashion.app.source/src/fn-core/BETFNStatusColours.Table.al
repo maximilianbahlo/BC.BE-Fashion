@@ -71,6 +71,10 @@ table 5138731 "BET FN Status Colours"
                 ValidateColour("RGB Value");
             end;
         }
+        field(25; "Picture (Media)"; Media)
+        {
+
+        }
     }
 
     keys

@@ -146,7 +146,7 @@ table 5138697 "BET FN Admeasurement Template"
         AdmeasurementTemplateLine_LT.Reset();
         AdmeasurementTemplateLine_LT.SetRange("Template Name", AdmeasurementTemplateHeader_PT."Template Name");
         AdmeasurementTemplateLine_LT.SetRange("Line Type", AdmeasurementTemplateLine_LT."Line Type"::Size);
-        if AdmeasurementTemplateLine_LT.findfirst then
+        if AdmeasurementTemplateLine_LT.FindFirst() then
             NextLineNo := AdmeasurementTemplateLine_LT."Line No.";
         
         if not AdmeasurementTemplateLine_LT.IsEmpty() then

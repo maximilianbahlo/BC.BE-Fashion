@@ -46,9 +46,9 @@ codeunit 5079296 "BET FN Release Item Request"
 
     procedure Reopen(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
-        ReleaseTransferDocument: Codeunit "Release Transfer Document";
         TransferHeader: Record "Transfer Header";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
+        ReleaseTransferDocument: Codeunit "Release Transfer Document";
         ReOpenQst: Label 'Do you really want to reopen the item request?';
     begin
         BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Released);
@@ -72,13 +72,13 @@ codeunit 5079296 "BET FN Release Item Request"
         CountArray: array[5] of Integer;
         CheckItemRequestMsg: Label 'Check item request';
         CreateCustMsg: Label 'Customer creation';
-        HeaderMSg: Label 'Header';
+        HeaderMsg: Label 'Header';
         LinesMsg: Label 'Lines';
         TextArray: array[5] of Text;
     begin
         CountArray[1] := 1;
         CountArray[3] := 2;
-        TextArray[1] := HeaderMSg;
+        TextArray[1] := HeaderMsg;
         TextArray[2] := LinesMsg;
         TextArray[3] := CreateCustMsg;
         BETFNDialogMgt.OpenDialogMultiLine(3, TextArray, CheckItemRequestMsg);
@@ -115,7 +115,7 @@ codeunit 5079296 "BET FN Release Item Request"
 
         BETFNItemRequestHeader.Modify();
 
-        BETFNDialogMgt.CloseDialog;
+        BETFNDialogMgt.CloseDialog();
     end;
 
     /// <summary>
@@ -126,9 +126,9 @@ codeunit 5079296 "BET FN Release Item Request"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         LocationCode: Code[10];
-        NoAvailabilityErr: Label 'No new transfer-from location code found for item %1 with colour %2, size run %3 and size %4. The item is not available.';
+        NoAvailabilityErr: Label 'No new transfer-from location code found for item %1 with colour %2, size run %3 and size %4. The item is not available.', Comment = '%1: item, %2: colour, %3: size run, %4: size';
     begin
-        BETFNItemRequestLine.Reset;
+        BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
         if BETFNItemRequestLine.FindSet(true, false) then begin
             repeat
@@ -140,14 +140,14 @@ codeunit 5079296 "BET FN Release Item Request"
                     Error(NoAvailabilityErr, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size);
                 end;
 
-            until BETFNItemRequestLine.Next = 0;
+            until BETFNItemRequestLine.Next() = 0;
         end;
     end;
 
     local procedure CheckLines(BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
-        NoLinesErr: Label 'There is nothing to release for the document with the number %1.';
+        NoLinesErr: Label 'There is nothing to release for the document with the number %1.', Comment = '%1: Document no.';
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");

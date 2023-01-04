@@ -34,12 +34,12 @@ codeunit 92016 "BET FN Archive Management"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Einkaufsbestellung 2x archivieren
-        ArchiveManagement.StorePurchDocument(PurchaseHeader, FALSE);
-        ArchiveManagement.StorePurchDocument(PurchaseHeader, FALSE);
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, false);
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, false);
 
         // [THEN] Verkaufsauftrag muss 2x archiviert sein
         // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
@@ -49,16 +49,16 @@ codeunit 92016 "BET FN Archive Management"
         PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
         PurchaseHeaderArchive.SetRange("Version No.", 1);
         PurchaseHeaderArchive.FindFirst();
-        PurchaseHeaderArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
+        PurchaseHeaderArchive.TestField("BET FN Last Archived Version", false);
 
         PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
         PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
         PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive."Doc. No. Occurrence");
         PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
         PurchaseLineArchive.FindSet();
-        REPEAT
-            PurchaseLineArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
-        UNTIL PurchaseLineArchive.Next() = 0;
+        repeat
+            PurchaseLineArchive.TestField("BET FN Last Archived Version", false);
+        until PurchaseLineArchive.Next() = 0;
 
         // [THEN] 2. Version muss den Haken "BET FN Last Archived Version" = true haben.
         PurchaseHeaderArchive.Reset();
@@ -67,16 +67,16 @@ codeunit 92016 "BET FN Archive Management"
         PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
         PurchaseHeaderArchive.SetRange("Version No.", 2);
         PurchaseHeaderArchive.FindFirst();
-        PurchaseHeaderArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
+        PurchaseHeaderArchive.TestField("BET FN Last Archived Version", true);
 
         PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
         PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
         PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive."Doc. No. Occurrence");
         PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
         PurchaseLineArchive.FindSet();
-        REPEAT
-            PurchaseLineArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
-        UNTIL PurchaseLineArchive.Next() = 0;
+        repeat
+            PurchaseLineArchive.TestField("BET FN Last Archived Version", true);
+        until PurchaseLineArchive.Next() = 0;
     end;
 
     [Test]
@@ -96,12 +96,12 @@ codeunit 92016 "BET FN Archive Management"
         Initialize();
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [WHEN] Verkaufsauftrag 2x archivieren
-        ArchiveManagement.StoreSalesDocument(SalesHeader, FALSE);
-        ArchiveManagement.StoreSalesDocument(SalesHeader, FALSE);
+        ArchiveManagement.StoreSalesDocument(SalesHeader, false);
+        ArchiveManagement.StoreSalesDocument(SalesHeader, false);
 
         // [THEN] Verkaufsauftrag muss 2x archiviert sein
         // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
@@ -111,16 +111,16 @@ codeunit 92016 "BET FN Archive Management"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 1);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
+        SalesHeaderArchive.TestField("BET FN Last Archived Version", false);
 
         SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
         SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
         SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive."Doc. No. Occurrence");
         SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
         SalesLineArchive.FindSet();
-        REPEAT
-            SalesLineArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
-        UNTIL SalesLineArchive.Next() = 0;
+        repeat
+            SalesLineArchive.TestField("BET FN Last Archived Version", false);
+        until SalesLineArchive.Next() = 0;
 
         // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
         SalesHeaderArchive.Reset();
@@ -129,19 +129,19 @@ codeunit 92016 "BET FN Archive Management"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 2);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
+        SalesHeaderArchive.TestField("BET FN Last Archived Version", true);
 
         SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
         SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
         SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive."Doc. No. Occurrence");
         SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
         SalesLineArchive.FindSet();
-        REPEAT
-            SalesLineArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
-        UNTIL SalesLineArchive.Next() = 0;
+        repeat
+            SalesLineArchive.TestField("BET FN Last Archived Version", true);
+        until SalesLineArchive.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(true);
     end;
 
     local procedure Initialize()
@@ -158,8 +158,8 @@ codeunit 92016 "BET FN Archive Management"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId());
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -175,9 +175,9 @@ codeunit 92016 "BET FN Archive Management"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 }

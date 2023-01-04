@@ -166,7 +166,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         MDEWhseReceiptProcessMgt_GC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
         MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
-        BETFNMDEScannedValue: ENUM "BET FN MDE Scanned Value";
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan_G: Boolean;
         FirstLine_G: Text;
         ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';

@@ -22,8 +22,8 @@ report 5079206 "BET FN Package Scan Received"
 
             trigger OnAfterGetRecord()
             var
-                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
+                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin

@@ -1706,7 +1706,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         if DepMatrix_GT."Cost Value (Margin)" = DepMatrix_GT."Cost Value (Margin)"::Margin then begin
             //### wenn VK-Umsatz=0 und Kalk.>0 dann Fehlermeldung:
             if (PlanView_PT."Plan Sales Amount" = 0) and (PlanView_PT."Plan Calc. Sales %" > 0) then begin
-                //error(Text008);
+                //Error(Text008);
                 Message(FixValueMustNotBeZeroErr);
                 RecReset(PlanView_PT, PlanView_xRec_PT);
             end;

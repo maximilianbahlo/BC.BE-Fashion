@@ -173,11 +173,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."BET FN Season" := ValueEntry_PT."BET FN Season";
         ItemJnlLine_PT."BET FN Order Season" := ValueEntry_PT."BET FN Order Season";
         ItemJnlLine_PT."BET FN Campaign No" := ValueEntry_PT."BET FN Campaign No";
-        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
         ItemJnlLine_PT."BET FN EAN Code" := ItemLedgerEntry_LT."BET FN EAN Code";
         ItemJnlLine_PT."BET FN Gross Sales Price LCY" := ValueEntry_PT."BET FN Gross Sales Price LCY";
         ItemJnlLine_PT."BET FN Label Price LCY" := ValueEntry_PT."BET FN Label Price LCY";
-        if Item_LT.get(ItemJnlLine_PT."Item No.") then begin
+        if Item_LT.Get(ItemJnlLine_PT."Item No.") then begin
             ItemJnlLine_PT."BET FN Brand" := Item_LT."BET FN Brand";
             ItemJnlLine_PT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";
             ItemJnlLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";

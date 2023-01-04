@@ -48,9 +48,9 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 
         BETFNPackageLine_LT.Reset();
         BETFNPackageLine_LT.SetRange("Create at Date", FromDate_L, ToDate_L);
-        if BETFNPackageLine_LT.findset() then
+        if BETFNPackageLine_LT.FindSet() then
             repeat
-                if not TempBETFNPackageLine_LTT.get(BETFNPackageLine_LT."Document No.", BETFNPackageLine_LT."Line No.") then begin
+                if not TempBETFNPackageLine_LTT.Get(BETFNPackageLine_LT."Document No.", BETFNPackageLine_LT."Line No.") then begin
                     TempBETFNPackageLine_LTT.Init();
                     TempBETFNPackageLine_LTT.TransferFields(BETFNPackageLine_LT);
                     TempBETFNPackageLine_LTT.Insert();
@@ -59,9 +59,9 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 
         BETFNPackageLineArchive_LT.Reset();
         BETFNPackageLineArchive_LT.SetRange("Create at Date", FromDate_L, ToDate_L);
-        if BETFNPackageLineArchive_LT.findset() then
+        if BETFNPackageLineArchive_LT.FindSet() then
             repeat
-                if not TempBETFNPackageLine_LTT.get(BETFNPackageLineArchive_LT."Document No.", BETFNPackageLineArchive_LT."Line No.") then begin
+                if not TempBETFNPackageLine_LTT.Get(BETFNPackageLineArchive_LT."Document No.", BETFNPackageLineArchive_LT."Line No.") then begin
                     TempBETFNPackageLine_LTT.Init();
                     TempBETFNPackageLine_LTT.TransferFields(BETFNPackageLineArchive_LT);
                     TempBETFNPackageLine_LTT.Insert();

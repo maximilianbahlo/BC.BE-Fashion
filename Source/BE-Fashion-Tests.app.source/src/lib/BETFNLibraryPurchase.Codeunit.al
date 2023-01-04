@@ -23,20 +23,20 @@ codeunit 92006 "BET FN Library - Purchase"
         PurchaseLine: Record "Purchase Line";
         Counter: Integer;
     begin
-        IF VendorNo_P = '' THEN
+        if VendorNo_P = '' then
             VendorNo_P := CreateVendorNo();
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo_P);
         BETFNOrderType.Reset();
         BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Purchase);
-        BETFNOrderType.SetRange("Check Availability", FALSE);
-        IF NOT BETFNOrderType.FindFirst() THEN
-            CreateOrderType_FN(BETFNOrderType, TRUE);
+        BETFNOrderType.SetRange("Check Availability", false);
+        if not BETFNOrderType.FindFirst() then
+            CreateOrderType_FN(BETFNOrderType, true);
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
-        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Shipment No."), DATABASE::"Purchase Header"));
-        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Shipment No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."), Database::"Purchase Header"));
         PurchaseHeader.Modify();
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
@@ -56,7 +56,7 @@ codeunit 92006 "BET FN Library - Purchase"
         ReturnReason: Record "Return Reason";
         Counter: Integer;
     begin
-        IF VendorNo_P = '' THEN
+        if VendorNo_P = '' then
             VendorNo_P := CreateVendorNo();
         PurchaseHeader.SetHideValidationDialog(true);
         LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::"Return Order", VendorNo_P);
@@ -68,11 +68,11 @@ codeunit 92006 "BET FN Library - Purchase"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
 
-        FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
             PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
             PurchaseLine.Modify();
-        END;
+        end;
     end;
 
     /// <summary>
@@ -83,7 +83,7 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, Type, No, Quantity);
         PurchaseLine.Validate("Variant Code", VariantCode);
         PurchaseLine.Validate("Direct Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
-        IF UnitCost <> 0 THEN
+        if UnitCost <> 0 then
             PurchaseLine.Validate("Unit Cost", UnitCost);
         PurchaseLine.Modify();
     end;
@@ -96,17 +96,17 @@ codeunit 92006 "BET FN Library - Purchase"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNOrderType.Init();
-        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
+        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FIELDNO(Code), Database::"BET FN Order Type");
         BETFNOrderType.Type := BETFNOrderType.Type::Purchase;
         BETFNOrderType.Insert();
 
         // FN Setup aktualisieren
-        IF UpdateFashionSetup THEN BEGIN
+        if UpdateFashionSetup then begin
             BETFNFashionSetup.Get();
             BETFNFashionSetup."Purch. Preorder Order Type" := BETFNOrderType.Code;
             BETFNFashionSetup."Purch. Reorder Order Type" := BETFNOrderType.Code;
             BETFNFashionSetup.Modify();
-        END;
+        end;
     end;
 
     /// <summary>
@@ -130,12 +130,12 @@ codeunit 92006 "BET FN Library - Purchase"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.DeleteAll();
 
-        FOR Counter := 1 TO 1 DO BEGIN
+        for Counter := 1 to 1 do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             BETFNLibraryInventory.CreateAdvTextMgtForItem(Item, BETFNAdvancedTextMgtHdr, BETFNAdvancedTextMgtLn);
             Quantity := 1;
             CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
-        END;
+        end;
     end;
 
     /// <summary>
@@ -151,17 +151,16 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryPurchase.CreatePurchHeader(
           InvoicePurchaseHeader, InvoicePurchaseHeader."Document Type"::Invoice, PostedPurchaseHeader."Buy-from Vendor No.");
         InvoicePurchaseHeader.Validate("Vendor Invoice No.", PostedPurchaseHeader."Buy-from Vendor No.");
-        InvoicePurchaseHeader.MODIFY(TRUE);
+        InvoicePurchaseHeader.Modify(true);
 
         PurchGetReceipt.SetPurchHeader(InvoicePurchaseHeader);
-        WITH PurchRcptHeader DO BEGIN
-            SetRange("Order No.", PostedPurchaseHeader."No.");
-            FindSet();
-            REPEAT
-                PurchRcptLine.SetRange("Document No.", "No.");
-                PurchGetReceipt.CreateInvLines(PurchRcptLine);
-            UNTIL Next() = 0;
-        END;
+        PurchRcptHeader.SetRange(PurchRcptHeader."Order No.", PostedPurchaseHeader."No.");
+        PurchRcptHeader.FindSet();
+        repeat
+            PurchRcptLine.SetRange("Document No.", PurchRcptHeader."No.");
+            PurchGetReceipt.CreateInvLines(PurchRcptLine);
+        until PurchRcptHeader.Next() = 0;
+
     end;
 
     /// <summary>
@@ -176,17 +175,16 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryPurchase.CreatePurchHeader(
           CrMemoPurchaseHeader, CrMemoPurchaseHeader."Document Type"::"Credit Memo", PostedPurchaseHeader."Buy-from Vendor No.");
         CrMemoPurchaseHeader.Validate("Vendor Cr. Memo No.", PostedPurchaseHeader."Buy-from Vendor No.");
-        CrMemoPurchaseHeader.MODIFY(TRUE);
+        CrMemoPurchaseHeader.Modify(true);
 
         PurchGetReturnShipments.SetPurchHeader(CrMemoPurchaseHeader);
-        WITH ReturnShipmentHeader DO BEGIN
-            SetRange("Return Order No.", PostedPurchaseHeader."No.");
-            FindSet();
-            REPEAT
-                ReturnShipmentLine.SetRange("Document No.", "No.");
-                PurchGetReturnShipments.CreateInvLines(ReturnShipmentLine);
-            UNTIL Next() = 0;
-        END;
+        ReturnShipmentHeader.SetRange(ReturnShipmentHeader."Return Order No.", PostedPurchaseHeader."No.");
+        ReturnShipmentHeader.FindSet();
+        repeat
+            ReturnShipmentLine.SetRange("Document No.", ReturnShipmentHeader."No.");
+            PurchGetReturnShipments.CreateInvLines(ReturnShipmentLine);
+        until ReturnShipmentHeader.Next() = 0;
+
     end;
 
     /// <summary>
@@ -199,11 +197,11 @@ codeunit 92006 "BET FN Library - Purchase"
     begin
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
-        IF LineNo_P > 0 THEN
+        if LineNo_P > 0 then
             WarehouseReceiptLine.SetRange("Source Line No.", LineNo_P);
         WarehouseReceiptLine.FindFirst();
         BETFNWarehousePostRcpt.SetCreateInvoice_FN(CreateInvoice_P);
-        BETFNWarehousePostRcpt.RUN(WarehouseReceiptLine);
+        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
     end;
 
     /// <summary>
@@ -216,10 +214,10 @@ codeunit 92006 "BET FN Library - Purchase"
     begin
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
-        IF LineNo > 0 THEN
+        if LineNo > 0 then
             WarehouseReceiptLine.SetRange("Source Line No.", LineNo);
         WarehouseReceiptLine.FindFirst();
-        WhsePostReceipt.RUN(WarehouseReceiptLine);
+        WhsePostReceipt.Run(WarehouseReceiptLine);
     end;
 
     /// <summary>
@@ -305,9 +303,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <param name="WarehouseReceiptHeader"></param>
     /// <param name="PurchaseHeader"></param>
     procedure CreateWarehouseReceiptFromPurchOrder(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header");
-    VAR
+    var
         WwarehouseReceiptLine: Record "Warehouse Receipt Line";
-    BEGIN
+    begin
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -318,7 +316,7 @@ codeunit 92006 "BET FN Library - Purchase"
         WarehouseReceiptHeader.Get(WwarehouseReceiptLine."No.");
         WarehouseReceiptHeader."Vendor Shipment No." := 'BETFN';
         WarehouseReceiptHeader.Modify();
-    END;
+    end;
 
     /// <summary>
     /// Register Warehouse Activity
@@ -429,8 +427,8 @@ codeunit 92006 "BET FN Library - Purchase"
 
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
-        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), DATABASE::"Purchase Header"));
-        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), Database::"Purchase Header"));
         PurchaseHeader.Modify();
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
@@ -459,8 +457,8 @@ codeunit 92006 "BET FN Library - Purchase"
 
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
-        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), DATABASE::"Purchase Header"));
-        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), Database::"Purchase Header"));
         PurchaseHeader.Modify();
 
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);

@@ -164,7 +164,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         GetEAN_FN(PhysInvtOrderLine_PT);
 
         //Beschreibung aufgrund Variantenvalidierung leer
-        IF PhysInvtOrderLine_PT.Description = '' then begin
+        if PhysInvtOrderLine_PT.Description = '' then begin
             Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
             PhysInvtOrderLine_PT.Description := Item_LT.Description;
             PhysInvtOrderLine_PT."Description 2" := Item_LT."Description 2";

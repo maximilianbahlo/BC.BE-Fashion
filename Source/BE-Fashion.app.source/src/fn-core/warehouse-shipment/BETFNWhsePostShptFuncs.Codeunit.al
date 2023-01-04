@@ -285,7 +285,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNPackageLine.CalcSums(Quantity);
 
         If BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. Picked" then
-            error(PackageQtyErr, WarehouseShipmentLine.FieldCaption("Qty. Picked")
+            Error(PackageQtyErr, WarehouseShipmentLine.FieldCaption("Qty. Picked")
                                , WarehouseShipmentLine."No."
                                , WarehouseShipmentLine."Line No.");
 

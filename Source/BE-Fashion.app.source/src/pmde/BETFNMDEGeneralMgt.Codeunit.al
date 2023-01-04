@@ -350,9 +350,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     procedure GetNoValidLocationError(): Text
     var
-        NoLocationSelected: Label 'No location selected';
+        NoLocationSelectedErr: Label 'No location selected';
     begin
-        exit(NoLocationSelected);
+        exit(NoLocationSelectedErr);
     end;
 
     /// <summary>
@@ -690,7 +690,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 WarehouseReceiptHeader.SetRange("Location Code", LocationCode_P);
             //  CLEAR(BETFNMDEWarehouseReceipts);
             //  BETFNMDEWarehouseReceipts.SetTableView(WarehouseReceiptHeader_PT);
-            //  BETFNMDEWarehouseReceipts.EDITABLE(FALSE);
+            //  BETFNMDEWarehouseReceipts.EDITABLE(false);
             //  if BETFNMDEWarehouseReceipts.RunModal() = Action::LookupOK then begin
             if not (Page.RunModal(Page::"BET FN MDE Warehouse Receipts", WarehouseReceiptHeader) = Action::LookupOK) then begin
                 Clear(WarehouseReceiptHeader);
@@ -837,13 +837,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
             exit(ReturnValue);
 
         // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
-        //GetBEWarehouseSetup(FALSE);
+        //GetBEWarehouseSetup(false);
         //if BEWarehouseSetup_GT."Show Message or Error in Page" then
         //  Exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
         //else
-        BETFNBEWarehouseSetup.Get;
+        BETFNBEWarehouseSetup.Get();
         if BETFNBEWarehouseSetup."MDE Error as Confirm" then begin
-            while not confirm(Message, false) Do;
+            while not confirm(Message, false) do;
             exit(true);
         end else
             Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
@@ -1122,7 +1122,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     //         //  Width_P := Width_L;
     //         //  Height_P := Height_L;
     //         //
-    //         //  BigText_P.READ(Stream2_LDNET);
+    //         //  BigText_P.Read(Stream2_LDNET);
 
     //         case UpperCase(FashionDocument_PT."File Extension") of
     //             'BMP':
@@ -1206,7 +1206,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         BETFNBEWarehouseSetup.Get();
-        exit(NOT BETFNBEWarehouseSetup."MDE Disable Sound Feedback");
+        exit(not BETFNBEWarehouseSetup."MDE Disable Sound Feedback");
     end;
 
     [IntegrationEvent(false, false)]

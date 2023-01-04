@@ -113,8 +113,8 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 
                     trigger OnAction()
                     var
-                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                         ItemVariant: Record "Item Variant";
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                     begin
                         CurrPage.SetSelectionFilter(ItemVariant);
                         BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo(Description));
@@ -129,8 +129,8 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 
                     trigger OnAction()
                     var
-                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                         ItemVariant: Record "Item Variant";
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                     begin
                         CurrPage.SetSelectionFilter(ItemVariant);
                         BETFNItemDescSyncMgt.CopyItemDescriptionsToItemVariant(ItemVariant, Rec.FieldNo("Description 2"));
@@ -144,8 +144,8 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 
                     trigger OnAction()
                     var
-                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                         ItemVariant: Record "Item Variant";
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                     begin
                         CurrPage.SetSelectionFilter(ItemVariant);
                         BETFNItemDescSyncMgt.ResetManualDescription(ItemVariant);
@@ -160,8 +160,8 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
 
                     trigger OnAction()
                     var
-                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                         ItemVariant: Record "Item Variant";
+                        BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
                     begin
                         CurrPage.SetSelectionFilter(ItemVariant);
                         BETFNItemDescSyncMgt.ResetManualDescription2(ItemVariant);

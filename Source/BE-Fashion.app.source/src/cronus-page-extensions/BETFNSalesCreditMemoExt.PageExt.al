@@ -164,7 +164,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
                 begin
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run;
+                    ExtendedDocumentStatistic_LP.Run();
                 end;
             }
         }

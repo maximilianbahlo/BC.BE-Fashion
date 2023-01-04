@@ -9,7 +9,7 @@ codeunit 5232579 "BET FN Job Queue Functions"
 
     end;
 
-    procedure CalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; VAR NewRunDateTime: DateTime; VAR IsHandled: Boolean)
+    procedure CalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
     var
         NewRunDate: Date;
     begin

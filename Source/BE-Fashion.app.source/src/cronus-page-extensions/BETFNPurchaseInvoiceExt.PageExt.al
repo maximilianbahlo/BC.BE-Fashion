@@ -259,7 +259,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                     ExtendedDocumentStatistic_LP: Page "BET FN Ext. Doc. Statistic";
                 begin
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run;
+                    ExtendedDocumentStatistic_LP.Run();
                 end;
             }
         }

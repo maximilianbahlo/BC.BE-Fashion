@@ -95,25 +95,25 @@ page 5079304 "BET FN BE-Fashion Contact"
     end;
 
     var
+        MediaRepositoryDone: Record "Media Repository";
+        MediaRepositoryStandard: Record "Media Repository";
+        MediaResourcesDone: Record "Media Resources";
+        MediaResourcesStandard: Record "Media Resources";
         PhoneNoLbl: Label '+49 34297 648 0';
         EmailAdressLbl: Label 'be-fashion-info@be-terna.com';
         EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com';
         UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
         TestPeriodLbl: Label 'The test period has ended. Do you have questions or need more information?';
         ContactLbl: Label 'Contact us by phone or email. We will reply to you within the next 2 working days.';
-        MediaRepositoryDone: Record "Media Repository";
-        MediaRepositoryStandard: Record "Media Repository";
-        MediaResourcesDone: Record "Media Resources";
-        MediaResourcesStandard: Record "Media Resources";
         TopBannerVisible: Boolean;
 
     local procedure LoadTopBanners();
     begin
-        if MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png', FORMAT(CurrentClientType())) AND
-           MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png', FORMAT(CurrentClientType()))
+        if MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', FORMAT(CurrentClientType())) AND
+           MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', FORMAT(CurrentClientType()))
         then
-            if MediaResourcesStandard.GET(MediaRepositoryStandard."Media Resources Ref") AND
-               MediaResourcesDone.GET(MediaRepositoryDone."Media Resources Ref")
+            if MediaResourcesStandard.Get(MediaRepositoryStandard."Media Resources Ref") AND
+               MediaResourcesDone.Get(MediaRepositoryDone."Media Resources Ref")
             then
                 TopBannerVisible := MediaResourcesDone."Media Reference".HasValue();
     end;

@@ -221,7 +221,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
                                     (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
                                     DELCHR(FORMAT(WORKDATE),'=','.'));
           SingelFileName_L := File_Name_L;
-          WHILE StrPos(SingelFileName_L,'\') > 0 do
+          while StrPos(SingelFileName_L,'\') > 0 do
             SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
           SingelFileNameArch_L := 'Umschichtung_' + FromLocation_GT.Code + USERID + '_'
@@ -232,12 +232,12 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
           Time1_L := TIME;
           Time2_L := TIME;
         
-          WHILE NOT EXISTS(File_Name_L) and (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
+          while not Exists(File_Name_L) and (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
             Sleep(100);
             Time2_L := TIME;
           end;
         
-          if EXISTS(File_Name_L) then begin
+          if Exists(File_Name_L) then begin
         
             LF := 10;
             CR := 13;

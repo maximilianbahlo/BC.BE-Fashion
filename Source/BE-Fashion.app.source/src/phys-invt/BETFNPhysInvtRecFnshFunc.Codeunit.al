@@ -62,7 +62,7 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
         end;
 
         if not PhysInvtOrderLine_PT.EmptyLine() then begin
-            Item_LT.get(PhysInvtOrderLine_PT."Item No.");
+            Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
             if Item_LT.Type = Item_LT.Type::Inventory then
                 PhysInvtOrderLine_PT.CalcCosts();
         end;

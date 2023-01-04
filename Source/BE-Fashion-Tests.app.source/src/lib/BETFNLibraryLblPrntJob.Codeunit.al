@@ -78,7 +78,7 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
     var
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
-        BETFNLabelPrintJobMgt.PrintLabels(BETFNLabelPrintJobHeader, TRUE);
+        BETFNLabelPrintJobMgt.PrintLabels(BETFNLabelPrintJobHeader, true);
         //LabelPrintJobMgt.Preview(LabelPrintJobHeader);
     end;
 
@@ -89,7 +89,7 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
     procedure CreateLabelType(var BETFNLabelType: Record "BET FN Label Type")
     begin
         BETFNLabelType.Init();
-        BETFNLabelType.Code := LibraryUtility.GenerateRandomCode(BETFNLabelType.FieldNo(Code), DATABASE::"BET FN Label Type");
+        BETFNLabelType.Code := LibraryUtility.GenerateRandomCode(BETFNLabelType.FieldNo(Code), Database::"BET FN Label Type");
         BETFNLabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNLabelType.Description)), 1, 30);
         BETFNLabelType.Process := BETFNLabelType.Process::"Self printing";
         BETFNLabelType.Insert();

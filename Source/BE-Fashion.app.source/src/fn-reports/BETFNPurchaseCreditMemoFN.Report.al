@@ -1696,7 +1696,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        Enabled = NOT ShowInternalInfo;
+                        Enabled = not ShowInternalInfo;
                         ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()

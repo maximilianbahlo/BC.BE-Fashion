@@ -168,7 +168,7 @@ page 5594108 "BET FN Pull Back Stat. Detail"
                 /*
                         //Menge aus Paketen
                         if PullBackHeader_PT."Pull Back to Location" <> '' then begin
-                            PackageLine_LT.Reset;
+                            PackageLine_LT.Reset();
                             PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.", "Item No.",
                                                                   "Variant Code", "To Location Code", "From Location Code", "PostedWhs. Shipment No.", Colour, "Shipment Posted");
                             PackageLine_LT.SetRange("From Location Code", PullBackScanRequest_GTT."From Location Code");
@@ -179,7 +179,7 @@ page 5594108 "BET FN Pull Back Stat. Detail"
                             PullBackScanRequest_GTT."Quantity Picked" := PackageLine_LT.Quantity;
                         end else begin
                             //Menge aus UA-Zeilen
-                            TransferShipmentLine_LT.Reset;
+                            TransferShipmentLine_LT.Reset();
                             TransferShipmentLine_LT.SetCurrentKey("Created from Pull Back Doc. No", "Transfer-from Code", "Transfer-to Code");
                             TransferShipmentLine_LT.SetRange("Transfer-from Code", PullBackScanRequest_GTT."From Location Code");
                             TransferShipmentLine_LT.SetRange("Transfer-to Code", PullBackScanRequest_GTT."To Location Code");

@@ -22,10 +22,10 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
     /// <returns>true if discount from header is used.</returns>
     procedure SetTotalDiscountOnPurchaseLineV16(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
     var
-        Line: Variant;
-        Header: Variant;
         PurchaseLine: Record "Purchase Line";
         PurchaseHeader: Record "Purchase Header";
+        Line: Variant;
+        Header: Variant;
     begin
         // beterna SKe 02.02.2022
         if (CurrLineWithPrice.GetTableNo() = Database::"Purchase Line") then begin

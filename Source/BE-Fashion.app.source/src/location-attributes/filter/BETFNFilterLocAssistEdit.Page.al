@@ -42,7 +42,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
 
                         trigger OnValidate()
                         begin
-                            UpdateGroupVisiblity;
+                            UpdateGroupVisiblity();
                         end;
                     }
                     field(NumericValue; NumericValue)
@@ -83,7 +83,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
 
     trigger OnAfterGetCurrRecord()
     begin
-        UpdateGroupVisiblity;
+        UpdateGroupVisiblity();
     end;
 
     var
@@ -124,10 +124,10 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     begin
         LocationAttributeValue.SetRange("Attribute ID", Rec.ID);
         SelectLocationAttributeValue.SetTableView(LocationAttributeValue);
-        // SelectLocationAttributeValue.LOOKUPMODE(TRUE);
+        // SelectLocationAttributeValue.LOOKUPMODE(true);
         SelectLocationAttributeValue.Editable(false);
 
-        if not (SelectLocationAttributeValue.RunModal in [ACTION::OK, ACTION::LookupOK]) then
+        if not (SelectLocationAttributeValue.RunModal() in [Action::OK, Action::LookupOK]) then
             exit(PreviousValue);
 
         OptionFilter := '';

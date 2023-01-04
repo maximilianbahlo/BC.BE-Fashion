@@ -902,7 +902,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         CalcTransferQuantities_Qst: Label 'Do you want to calculate the transfer quantities?';
         NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment = '%1 = RestackToLocation_LT.TableCaption';
         CalcRestacking_Lbl: Label 'Calculate restacking...\';
-        NoColourPerlOcationLines_Err: Label 'No lines %1 existing!';
+        NoColourPerlOcationLines_Err: Label 'No lines existing!';
         LineNo_L: Integer;
         MaxInboundOk_L: Boolean;
     begin
@@ -1610,15 +1610,15 @@ codeunit 5594111 "BET FN Restacking Mgt."
         case RestackingHeader_PT.Status of
             RestackingHeader_PT.Status::Prepared:
                 /*
-                RestackingItemColour_LT.Reset;
+                RestackingItemColour_LT.Reset();
                 RestackingItemColour_LT.SetRange("Document No.", "No.");
                 RestackingItemColour_LT.DeleteAll(true);
 
-                FromLocation_LT.Reset;
+                FromLocation_LT.Reset();
                 FromLocation_LT.SetRange("Document No.", "No.");
                 FromLocation_LT.DeleteAll(true);
 
-                ToLocation_LT.Reset;
+                ToLocation_LT.Reset();
                 ToLocation_LT.SetRange("Document No.", "No.");
                 ToLocation_LT.DeleteAll(true);
                 */

@@ -32,8 +32,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
         RecRef_LTR: RecordRef;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         FileName_L: Text;
         FullFileName: Text;
         Line_L: Text;
@@ -271,9 +271,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         Location_LT: Record Location;
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
         // BEDAV CZ 22.02.16 ...
         // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
@@ -299,7 +299,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
-        ItemLedgerEntry_LT.get(ValueEntry_PT."Item Ledger Entry No.");
+        ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
         EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ValueEntry_PT."BET FN Size Run";
         EDIExportEntry_LT.Size := ValueEntry_PT."BET FN Size";

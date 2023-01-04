@@ -769,12 +769,12 @@ codeunit 92022 "BET FN Price Management"
         ItemJournalLine: Record "Item Journal Line";
     begin
         // Add stock for item variant
-        clear(LibraryInventory);
+        Clear(LibraryInventory);
         LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemVariant."Item No.", Location.Code, '', Quantity);
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
         ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
         ItemJournalLine.Modify();
-        CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
     local procedure FinishAndReleasePriceMgt(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
@@ -960,8 +960,8 @@ codeunit 92022 "BET FN Price Management"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -980,9 +980,9 @@ codeunit 92022 "BET FN Price Management"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 

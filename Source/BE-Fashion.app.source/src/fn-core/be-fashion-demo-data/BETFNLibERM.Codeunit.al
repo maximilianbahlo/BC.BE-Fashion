@@ -11,7 +11,7 @@ codeunit 5079220 "BET FN Lib. ERM"
         GLAccount.Validate(
           "No.",
           PadStr(
-            '1' + LibraryUtility.GenerateRandomCode(GLAccount.FieldNo("No."), DATABASE::"G/L Account"), MaxStrLen(GLAccount."No."), '0'));
+            '1' + LibraryUtility.GenerateRandomCode(GLAccount.FieldNo("No."), Database::"G/L Account"), MaxStrLen(GLAccount."No."), '0'));
         GLAccount.Validate(Name, GLAccount."No.");  // Enter No. as Name because value is not important.
         GLAccount.Insert(true);
     end;
@@ -72,11 +72,11 @@ codeunit 5079220 "BET FN Lib. ERM"
     procedure SetGeneralPostingSetupInvtAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."COGS Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account", CreateGLAccountNo());
         if GeneralPostingSetup."COGS Account (Interim)" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account (Interim)", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."COGS Account (Interim)", CreateGLAccountNo());
         if GeneralPostingSetup."Inventory Adjmt. Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Inventory Adjmt. Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Inventory Adjmt. Account", CreateGLAccountNo());
         // if GeneralPostingSetup."Invt. Accrual Acc. (Interim)" = '' then
         //     GeneralPostingSetup.Validate(GeneralPostingSetup."Invt. Accrual Acc. (Interim)", CreateGLAccountNo);
 
@@ -85,33 +85,33 @@ codeunit 5079220 "BET FN Lib. ERM"
     procedure SetGeneralPostingSetupMfgAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."Direct Cost Applied Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Direct Cost Applied Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Direct Cost Applied Account", CreateGLAccountNo());
         // if GeneralPostingSetup."Overhead Applied Account" = '' then
-        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Overhead Applied Account", CreateGLAccountNo);
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Overhead Applied Account", CreateGLAccountNo());
         // if GeneralPostingSetup."Purchase Variance Account" = '' then
-        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purchase Variance Account", CreateGLAccountNo);
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purchase Variance Account", CreateGLAccountNo());
 
     end;
 
     procedure SetGeneralPostingSetupPrepAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         // if GeneralPostingSetup."Sales Prepayments Account" = '' then
-        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Sales Prepayments Account", CreateGLAccountNo);
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Sales Prepayments Account", CreateGLAccountNo());
         // if GeneralPostingSetup."Purch. Prepayments Account" = '' then
-        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Prepayments Account", CreateGLAccountNo);
+        //     GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Prepayments Account", CreateGLAccountNo());
 
     end;
 
     procedure SetGeneralPostingSetupPurchAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."Purch. Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Account", CreateGLAccountNo());
         if GeneralPostingSetup."Purch. Line Disc. Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Line Disc. Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Line Disc. Account", CreateGLAccountNo());
         if GeneralPostingSetup."Purch. Inv. Disc. Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Inv. Disc. Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Inv. Disc. Account", CreateGLAccountNo());
         if GeneralPostingSetup."Purch. Credit Memo Account" = '' then
-            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Credit Memo Account", CreateGLAccountNo);
+            GeneralPostingSetup.Validate(GeneralPostingSetup."Purch. Credit Memo Account", CreateGLAccountNo());
 
     end;
 
@@ -129,8 +129,8 @@ codeunit 5079220 "BET FN Lib. ERM"
             GeneralPostingSetup.SetRange("Purch. Account");
             GeneralPostingSetup.SetRange("Inventory Adjmt. Account");
             if GeneralPostingSetup.FindFirst() then begin
-                GeneralPostingSetup.Validate("Purch. Account", CreateGLAccountNo);
-                GeneralPostingSetup.Validate("Inventory Adjmt. Account", CreateGLAccountNo);
+                GeneralPostingSetup.Validate("Purch. Account", CreateGLAccountNo());
+                GeneralPostingSetup.Validate("Inventory Adjmt. Account", CreateGLAccountNo());
                 GeneralPostingSetup.Modify(true);
             end else
                 CreateGeneralPostingSetupInvt(GeneralPostingSetup);
@@ -145,10 +145,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         CreateGenBusPostingGroup(GenBusinessPostingGroup);
         CreateGenProdPostingGroup(GenProductPostingGroup);
         CreateGeneralPostingSetup(GeneralPostingSetup, GenBusinessPostingGroup.Code, GenProductPostingGroup.Code);
-        GeneralPostingSetup.Validate("Sales Account", CreateGLAccountNo);
-        GeneralPostingSetup.Validate("Purch. Account", CreateGLAccountNo);
-        GeneralPostingSetup.Validate("COGS Account", CreateGLAccountNo);
-        GeneralPostingSetup.Validate("Inventory Adjmt. Account", CreateGLAccountNo);
+        GeneralPostingSetup.Validate("Sales Account", CreateGLAccountNo());
+        GeneralPostingSetup.Validate("Purch. Account", CreateGLAccountNo());
+        GeneralPostingSetup.Validate("COGS Account", CreateGLAccountNo());
+        GeneralPostingSetup.Validate("Inventory Adjmt. Account", CreateGLAccountNo());
         GeneralPostingSetup.Modify(true);
     end;
 
@@ -157,8 +157,8 @@ codeunit 5079220 "BET FN Lib. ERM"
         GenBusinessPostingGroup.Init();
         GenBusinessPostingGroup.Validate(
           Code,
-          CopyStr(LibraryUtility.GenerateRandomCode(GenBusinessPostingGroup.FieldNo(Code), DATABASE::"Gen. Business Posting Group"),
-            1, LibraryUtility.GetFieldLength(DATABASE::"Gen. Business Posting Group", GenBusinessPostingGroup.FieldNo(Code))));
+          CopyStr(LibraryUtility.GenerateRandomCode(GenBusinessPostingGroup.FieldNo(Code), Database::"Gen. Business Posting Group"),
+            1, LibraryUtility.GetFieldLength(Database::"Gen. Business Posting Group", GenBusinessPostingGroup.FieldNo(Code))));
 
         // Validating Code as Name because value is not important.
         GenBusinessPostingGroup.Validate(Description, GenBusinessPostingGroup.Code);
@@ -172,8 +172,8 @@ codeunit 5079220 "BET FN Lib. ERM"
         GenProductPostingGroup.Init();
         GenProductPostingGroup.Validate(
           Code,
-          CopyStr(LibraryUtility.GenerateRandomCode(GenProductPostingGroup.FieldNo(Code), DATABASE::"Gen. Product Posting Group"),
-            1, LibraryUtility.GetFieldLength(DATABASE::"Gen. Product Posting Group", GenProductPostingGroup.FieldNo(Code))));
+          CopyStr(LibraryUtility.GenerateRandomCode(GenProductPostingGroup.FieldNo(Code), Database::"Gen. Product Posting Group"),
+            1, LibraryUtility.GetFieldLength(Database::"Gen. Product Posting Group", GenProductPostingGroup.FieldNo(Code))));
 
         // Validating Code as Name because value is not important.
         GenProductPostingGroup.Validate(Description, GenProductPostingGroup.Code);

@@ -197,7 +197,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         
-        Window_L.OPEN(Text002_L + '@1@@@@@@@@@@@@@@@@@@@@');
+        Window_L.Open(Text002_L + '@1@@@@@@@@@@@@@@@@@@@@');
         
         TempOUTRECADVHeader_GTT.Reset();
         TempOUTRECADVHeader_GTT.SetCurrentKey("ID Receiver");
@@ -221,7 +221,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name");
         
               LoopStartTime_L := TIME;
-              WHILE EXISTS(FileName_L) and (TIME - LoopStartTime_L < 10000) do begin
+              while Exists(FileName_L) and (TIME - LoopStartTime_L < 10000) do begin
                 if VendorNo_L <> '' then
                   FileName_L := EDIMgt_LC.GetFileName(TempOUTRECADVHeader_GTT."Message Name" + '_' + VendorNo_L + '_')
                 else
@@ -229,7 +229,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
               end;
         
               EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT,false);
-              if EXISTS(FileName_L) then begin
+              if Exists(FileName_L) then begin
                 EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,true,Text001_L);
                 exit;
               end;
@@ -241,7 +241,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
                 ConstSeparator_L + TempOUTRECADVHeader_GTT."Message Version" + ConstSeparator_L +
                 TempOUTRECADVHeader_GTT."Message Release" + ConstSeparator_L + TempOUTRECADVHeader_GTT."ID Receiver" +
                 ConstSeparator_L + TempOUTRECADVHeader_GTT."ID Sender";
-              File_L.WRITE(Line_L);
+              File_L.Write(Line_L);
         
               EDIParticipantTemp_LTT.Init();
               EDIParticipantTemp_LTT.ILN := TempOUTRECADVHeader_GTT."ID Receiver";
@@ -265,7 +265,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
                   Line_L := Line_L + Format(FieldRef_LFR.Value());
               end;
             end;
-            File_L.WRITE(Line_L);
+            File_L.Write(Line_L);
         
             RecRef_LTR.GetTable(OUTRECADVLine_LT);
             FieldRef_LFR := RecRef_LTR.FIELDINDEX(RecRef_LTR.FIELDCOUNT);
@@ -291,7 +291,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         
                 EDIMgt_LC.ConvertOutCharacters(Line_L);
         
-                File_L.WRITE(Line_L);
+                File_L.Write(Line_L);
         
                 Index_L := Index_L + 1;
                 Window_L.Update(1,ROUND(Index_L / Count_L * 10000,1));

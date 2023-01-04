@@ -35,17 +35,17 @@ codeunit 92031 "BET FN Email"
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Add 'Type of Send Invoice' = email to customer
         Customer.Get(SalesHeader."Sell-to Customer No.");
         CreateTypeofSendDocument(BETFNTypeOfSendDocument, BETFNTypeOfSendDocument.Type::"Sales Invoice", true);
-        Customer.validate("BET FN Type Of Send Invoice", BETFNTypeOfSendDocument.Code);
+        Customer.Validate("BET FN Type Of Send Invoice", BETFNTypeOfSendDocument.Code);
         Customer.Modify();
 
         // [WHEN] Post sales order as ship and invoice.
-        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
 
         // [THEN] E-Mail entry must exist.
@@ -68,19 +68,19 @@ codeunit 92031 "BET FN Email"
         // [SCENARIO] Ship & invoice sales order. Add 'Type of Send Invoice' = no email to customer. Check that email entry does not exist.
 
         Initialize();
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Create sales order.
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Add 'Type of Send Invoice' = no email to customer
         Customer.Get(SalesHeader."Sell-to Customer No.");
         CreateTypeofSendDocument(BETFNTypeOfSendDocument, BETFNTypeOfSendDocument.Type::"Sales Invoice", false);
-        Customer.validate("BET FN Type Of Send Invoice", BETFNTypeOfSendDocument.Code);
+        Customer.Validate("BET FN Type Of Send Invoice", BETFNTypeOfSendDocument.Code);
         Customer.Modify();
 
         // [WHEN] Post sales order as ship and invoice.
-        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
 
         // [THEN] E-Mail entry must not exist.
@@ -101,13 +101,13 @@ codeunit 92031 "BET FN Email"
         // [SCENARIO] Ship & invoice sales order. Do not add 'Type of Send Invoice' to customer. Check that email entry does not exist.
 
         Initialize();
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
         // [GIVEN] Create sales order.
-        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [WHEN] Post sales order as ship and invoice.
-        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
 
         // [THEN] E-Mail entry must not exist.
@@ -136,17 +136,17 @@ codeunit 92031 "BET FN Email"
         Initialize();
 
         // [GIVEN] Create sales return order
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Add 'Type of Send Invoice' = email to customer
         Customer.Get(SalesHeader."Sell-to Customer No.");
         CreateTypeofSendDocument(BETFNTypeOfSendDocument, BETFNTypeOfSendDocument.Type::"Sales Cr.Memo", true);
-        Customer.validate("BET FN Type Of Send Cr Memo", BETFNTypeOfSendDocument.Code);
+        Customer.Validate("BET FN Type Of Send Cr Memo", BETFNTypeOfSendDocument.Code);
         Customer.Modify();
 
         // [WHEN] Post sales return order as ship and invoice.
-        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesCrMemoHeader.Get(PostedSalesCrMemoNo);
 
         // [THEN] E-Mail entry must exist.
@@ -171,17 +171,17 @@ codeunit 92031 "BET FN Email"
         Initialize();
 
         // [GIVEN] Create sales return order
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Add 'Type of Send Invoice' = email to customer
         Customer.Get(SalesHeader."Sell-to Customer No.");
         CreateTypeofSendDocument(BETFNTypeOfSendDocument, BETFNTypeOfSendDocument.Type::"Sales Cr.Memo", false);
-        Customer.validate("BET FN Type Of Send Cr Memo", BETFNTypeOfSendDocument.Code);
+        Customer.Validate("BET FN Type Of Send Cr Memo", BETFNTypeOfSendDocument.Code);
         Customer.Modify();
 
         // [WHEN] Post sales return order as ship and invoice.
-        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesCrMemoHeader.Get(PostedSalesCrMemoNo);
 
         // [THEN] E-Mail entry must not exist.
@@ -204,11 +204,11 @@ codeunit 92031 "BET FN Email"
         Initialize();
 
         // [GIVEN] Create sales return order
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Post sales return order as ship and invoice.
-        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
+        PostedSalesCrMemoNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
         SalesCrMemoHeader.Get(PostedSalesCrMemoNo);
 
         // [THEN] E-Mail entry must not exist.
@@ -238,7 +238,7 @@ codeunit 92031 "BET FN Email"
     local procedure CreateTypeofSendDocument(var BETFNTypeOfSendDocument: Record "BET FN Type Of Send Document"; DocumentType: Enum "BET FN Document Delivery Types"; Email: Boolean)
     begin
         BETFNTypeOfSendDocument.Init();
-        BETFNTypeOfSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeOfSendDocument.FIELDNO(Code), DATABASE::"BET FN Type Of Send Document");
+        BETFNTypeOfSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeOfSendDocument.FIELDNO(Code), Database::"BET FN Type Of Send Document");
         BETFNTypeOfSendDocument.Validate(Type, DocumentType);
         BETFNTypeOfSendDocument."E-Mail" := Email;
         BETFNTypeOfSendDocument.Insert();
@@ -260,8 +260,8 @@ codeunit 92031 "BET FN Email"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // use v16 price calculation
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -284,9 +284,9 @@ codeunit 92031 "BET FN Email"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdatePurchasesPayablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        isInitialized := true;
         Commit();
     end;
 

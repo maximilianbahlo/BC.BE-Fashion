@@ -158,7 +158,7 @@ page 5232574 "BET FN Open Tasks"
                     // //     BEStoreNewDocumentWizard_LP: Page "BE-Store New Document Wizard";
                     // begin
                     //     // BEStoreNewDocumentWizard_LP.SetMode(0);  //Umlagerungsauftrag
-                    //     // BEStoreNewDocumentWizard_LP.Run;
+                    //     // BEStoreNewDocumentWizard_LP.Run();
                     //     CurrPage.Close();
                     // end;
                 }

@@ -869,8 +869,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     /// <param name="Parameter"></param>
     local procedure GetEDIParticipantCustomerGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
     var
-        IsHandled: Boolean;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
         ErrorText_L: Text;
     begin
         IsHandled := false;

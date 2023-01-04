@@ -17,7 +17,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
             begin
                 if not FindLocationAttributeCaseInsensitive(LocationAttribute) then
                     Error(AttributeDoesntExistErr, Attribute);
-                CheckForDuplicate;
+                CheckForDuplicate();
                 AdjustAttributeName(LocationAttribute);
             end;
         }
@@ -60,7 +60,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
     trigger OnInsert()
     begin
         if IsNullGuid(ID) then
-            ID := CreateGuid;
+            ID := CreateGuid();
     end;
 
     var
@@ -81,14 +81,14 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
 
         FilterLocationsAssistEdit.SetTableView(LocationAttribute);
         FilterLocationsAssistEdit.LookupMode(true);
-        if FilterLocationsAssistEdit.RunModal = ACTION::LookupOK then
-            Value := CopyStr(FilterLocationsAssistEdit.GenerateFilter, 1, MaxStrLen(Value));
+        if FilterLocationsAssistEdit.RunModal() = Action::LookupOK then
+            Value := CopyStr(FilterLocationsAssistEdit.GenerateFilter(), 1, MaxStrLen(Value));
     end;
 
     local procedure FindLocationAttributeCaseSensitive(var LocationAttribute: Record "BET FN Location Attribute"): Boolean
     begin
         LocationAttribute.SetRange(Name, Attribute);
-        exit(LocationAttribute.FindFirst);
+        exit(LocationAttribute.FindFirst());
     end;
 
     local procedure FindLocationAttributeCaseInsensitive(var LocationAttribute: Record "BET FN Location Attribute"): Boolean

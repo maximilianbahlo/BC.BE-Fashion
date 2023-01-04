@@ -61,6 +61,6 @@ page 5079471 "BET FN EDI DragDrop Area"
     end;
 
     var
-        BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
         TempBETFNEDIFileBrowser2: Record "BET FN EDI File Browser" temporary;
+        BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
 }

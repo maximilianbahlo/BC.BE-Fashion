@@ -402,7 +402,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     CheckLicence();
 
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run;
+                    ExtendedDocumentStatistic_LP.Run();
                 end;
             }
         }
@@ -858,8 +858,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                     GetSourceDocInbound.CreateFromPurchOrder(Rec);
 
-                    if not rec.Find('=><') then
-                        rec.Init;
+                    if not Rec.Find('=><') then
+                        Rec.Init();
                 end;
             }
         }

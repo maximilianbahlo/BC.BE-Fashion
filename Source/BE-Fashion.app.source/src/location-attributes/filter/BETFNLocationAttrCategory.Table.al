@@ -92,8 +92,9 @@ table 5079274 "BET FN Location Attr Category"
     begin
         if HasChildren() then
             Error(DeleteWithChildrenErr);
-        UpdateDeletedCategoryLocations;
-        DeleteAssignedAttributes;
+
+        UpdateDeletedCategoryLocations();
+        DeleteAssignedAttributes();
     end;
 
     trigger OnInsert()
@@ -118,8 +119,8 @@ table 5079274 "BET FN Location Attr Category"
     end;
 
     var
-        CyclicInheritanceErr: Label 'An location category cannot be a parent of itself or any of its children.';
         LocationCategoryManagement: Codeunit "BET FN Loc Category Mgt";
+        CyclicInheritanceErr: Label 'An location category cannot be a parent of itself or any of its children.';
         DeleteWithChildrenErr: Label 'You cannot delete this location category because it has child location categories.';
         DeleteLocationInheritedAttributesQst: Label 'One or more locations belong to location category ''''%1''''.\\Do you want to delete the inherited location attributes for the locations in question? ', Comment = '%1 - location category code';
 
@@ -168,7 +169,7 @@ table 5079274 "BET FN Location Attr Category"
     var
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         LocationAttributeValueMapping.SetRange(Code, Code);
         LocationAttributeValueMapping.DeleteAll();
     end;

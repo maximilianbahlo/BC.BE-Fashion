@@ -622,7 +622,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
 
         //### obsolet...
-        //Window_L.OPEN('Neuer Szenariocode: #1########');
+        //Window_L.Open('Neuer Szenariocode: #1########');
         //Window_L.INPUT(1, NewScenarioCode_L);
 
         InputPage_LP.SetPageDescription(InsertNewScenarioCodeLbl);

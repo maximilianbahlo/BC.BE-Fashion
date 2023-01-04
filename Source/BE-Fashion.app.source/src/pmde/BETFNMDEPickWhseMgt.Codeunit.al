@@ -621,7 +621,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BinContent.SetRange("Item No.", TempBETFNMDEProcess."Next Item No For Pick");
         BinContent.SetRange("Variant Code", TempBETFNMDEProcess."Next Variant For Pick");
         BinContent.SetRange("Bin Code", TempBETFNMDEProcess."Next Bin Code For Pick");
-        if BinContent.FindSet then
+        if BinContent.FindSet() then
             //Buchen
             MoveBinContentToAdjustmentBin(BinContent);
 
@@ -1132,7 +1132,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No.");
         WarehouseActivityLine.SetRange("Activity Type", TempBETFNMDEProcess."Source Document Type");
         WarehouseActivityLine.SetRange("No.", TempBETFNMDEProcess."Source Document No.");
-        WarehouseActivityLine.FindFirst;
+        WarehouseActivityLine.FindFirst();
 
         //Da die höchste Sortierung die erste Komm Zeile ist, musst die Sequence verkleinert werden
         NextSortNo := WarehouseActivityLine."Sorting Sequence No." - 1;

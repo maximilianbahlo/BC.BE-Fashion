@@ -492,8 +492,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if PullBackHeader_PT."Pull Back to Location" <> '' then
             exit(PullBackHeader_PT."Pull Back to Location");
         // end else begin
-        //     //!!Location_LT.GET(FromLocation_P);
-        //     //!!Location_LT.TESTFIELD("Allocated Blocked Location");
+        //     //!!Location_LT.Get(FromLocation_P);
+        //     //!!Location_LT.TestField("Allocated Blocked Location");
         //     //!!EXIT(Location_LT."Allocated Blocked Location");
         // end;
     end;

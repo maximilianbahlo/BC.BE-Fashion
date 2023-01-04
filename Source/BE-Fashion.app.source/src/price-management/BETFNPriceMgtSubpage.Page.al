@@ -253,7 +253,7 @@ page 5079253 "BET FN Price Mgt Subpage"
                     AmountType: Enum "Price Amount Type";
                     PriceType: Enum "Price Type";
                 begin
-                    if Item.get(Rec."Item No.") then
+                    if Item.Get(Rec."Item No.") then
                         Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
                 end;
             }

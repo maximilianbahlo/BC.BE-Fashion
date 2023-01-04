@@ -201,9 +201,9 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
 
                     trigger OnAction()
                     begin
-                        PAGE.RunModal(PAGE::"BET FN Loc Attr Value Editor", Rec);
+                        Page.RunModal(Page::"BET FN Loc Attr Value Editor", Rec);
                         CurrPage.SaveRecord();
-                        CurrPage."BET FN Location Attr Factbox".PAGE.LoadlocationAttributesData(Rec.Code);
+                        CurrPage."BET FN Location Attr Factbox".Page.LoadlocationAttributesData(Rec.Code);
                     end;
                 }
                 action("BET FN Location Attribute Categories")
@@ -234,12 +234,12 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                         FilterPageID: Integer;
                         ParameterCount: Integer;
                     begin
-                        FilterPageID := PAGE::"BET FN Loc Attr Filter";
-                        if ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone then
-                            FilterPageID := PAGE::"BET FN Loc Attr Filter Phone";
+                        FilterPageID := Page::"BET FN Loc Attr Filter";
+                        if ClientTypeManagement.GetCurrentClientType() = ClientType::Phone then
+                            FilterPageID := Page::"BET FN Loc Attr Filter Phone";
 
-                        CloseAction := PAGE.RunModal(FilterPageID, TempFilterLocationAttributesBuffer);
-                        if (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone) and (CloseAction <> ACTION::LookupOK) then
+                        CloseAction := Page.RunModal(FilterPageID, TempFilterLocationAttributesBuffer);
+                        if (ClientTypeManagement.GetCurrentClientType() <> ClientType::Phone) and (CloseAction <> Action::LookupOK) then
                             exit;
 
                         if TempFilterLocationAttributesBuffer.IsEmpty() then begin
@@ -289,7 +289,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
     }
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage."BET FN Location Attr Factbox".PAGE.LoadLocationAttributesData(Rec.Code);
+        CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);
     end;
 
     var
@@ -304,7 +304,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
     #region [location-attributes]
     local procedure ClearAttributesFilter()
     begin
-        Rec.ClearMarks;
+        Rec.ClearMarks();
         Rec.MarkedOnly(false);
         TempFilterLocationAttributesBuffer.Reset();
         TempFilterLocationAttributesBuffer.DeleteAll();

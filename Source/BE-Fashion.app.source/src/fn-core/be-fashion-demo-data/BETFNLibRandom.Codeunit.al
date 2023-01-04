@@ -39,7 +39,7 @@ codeunit 5079272 "BET FN Lib. Random"
         // Returns a pseudo random integer in the interval [1,Range]
         if Range < 1 then
             exit(1);
-        exit(1 + Round(Uniform * (Range - 1), 1));
+        exit(1 + Round(Uniform() * (Range - 1), 1));
     end;
 
     procedure RandIntInRange("Min": Integer; "Max": Integer): Integer
@@ -50,8 +50,8 @@ codeunit 5079272 "BET FN Lib. Random"
     procedure RandDate(Delta: Integer): Date
     begin
         if Delta = 0 then
-            exit(WorkDate);
-        exit(CalcDate(StrSubstNo('<%1D>', Delta / Abs(Delta) * RandInt(Abs(Delta))), WorkDate));
+            exit(WorkDate());
+        exit(CalcDate(StrSubstNo('<%1D>', Delta / Abs(Delta) * RandInt(Abs(Delta))), WorkDate()));
     end;
 
     procedure RandDateFrom(FromDate: Date; Range: Integer): Date
@@ -78,7 +78,7 @@ codeunit 5079272 "BET FN Lib. Random"
         GuidTxt: Text;
     begin
         while StrLen(GuidTxt) < Length do
-            GuidTxt += LowerCase(DelChr(Format(CreateGuid), '=', '{}-'));
+            GuidTxt += LowerCase(DelChr(Format(CreateGuid()), '=', '{}-'));
         exit(CopyStr(GuidTxt, 1, Length));
     end;
 
@@ -108,7 +108,7 @@ codeunit 5079272 "BET FN Lib. Random"
     local procedure Uniform(): Decimal
     begin
         // Generates a pseudo random uniform number
-        UpdateSeed;
+        UpdateSeed();
 
         exit((Seed mod 137) / 137);
     end;

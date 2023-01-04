@@ -19,7 +19,7 @@ codeunit 92008 "BET FN Library - Intercompany"
         Customer.Validate("IC Partner Code", ICPartnerCode);
         Customer.Validate(Blocked, Blocked);
         Customer.Validate("Location Code", LocationCode);
-        Customer.MODIFY(TRUE);
+        Customer.Modify(true);
         EXIT(Customer."No.");
     end;
 
@@ -33,7 +33,7 @@ codeunit 92008 "BET FN Library - Intercompany"
         Vendor.Validate(Blocked, Blocked);
         Vendor.Validate("IC Partner Code", ICPartnerCode);
         Vendor.Validate("Location Code", LocationCode);
-        Vendor.MODIFY(TRUE);
+        Vendor.Modify(true);
         EXIT(Vendor."No.");
     end;
 
@@ -59,7 +59,7 @@ codeunit 92008 "BET FN Library - Intercompany"
         ICPartner.Validate("Receivables Account", GLAccount."No.");
         LibraryERM.CreateGLAccount(GLAccount);
         ICPartner.Validate("Payables Account", GLAccount."No.");
-        ICPartner.MODIFY(TRUE);
+        ICPartner.Modify(true);
         EXIT(ICPartner.Code);
     end;
 }

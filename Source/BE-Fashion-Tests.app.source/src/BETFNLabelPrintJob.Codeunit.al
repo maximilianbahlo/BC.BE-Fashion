@@ -168,7 +168,7 @@ codeunit 92023 "BET FN Label Print Job"
         // [WHEN] Print Label Print Job
         Commit();
         BETFNLibraryLblPrntJob.PrintLabelPrintJob(BETFNLabelPrintJobHeader);
-        BETFNLabelPrintJobHeader.get(BETFNLabelPrintJobHeader."No.");
+        BETFNLabelPrintJobHeader.Get(BETFNLabelPrintJobHeader."No.");
 
         // [THEN] Check that Label Print Job is printed
         BETFNLabelPrintJobHeader.TestField(Status, BETFNLabelPrintJobHeader.Status::Printed);

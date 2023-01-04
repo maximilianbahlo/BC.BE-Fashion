@@ -57,7 +57,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
                 Description := Item_GT.Description;
                 Brand := Item_GT."BET FN Brand";
                 NOS := Item_GT."BET FN NOS";
-                //TODO "Ignore Item" := NOT Item_GT."In-Season Show Item Tracking";
+                //TODO "Ignore Item" := not Item_GT."In-Season Show Item Tracking";
                 "Season Type" := Item_GT."BET FN Season Type";
                 "Season Code" := Item_GT."BET FN Season";
                 Validate("Vendor No.", Item_GT."Vendor No.");

@@ -17,7 +17,7 @@ page 5079392 "BET FN Loc Attr Value Editor"
 
     trigger OnOpenPage()
     begin
-        CurrPage.LocationAttributeValueList.PAGE.LoadAttributes(Rec."Code");
+        CurrPage.LocationAttributeValueList.Page.LoadAttributes(Rec."Code");
     end;
 }
 

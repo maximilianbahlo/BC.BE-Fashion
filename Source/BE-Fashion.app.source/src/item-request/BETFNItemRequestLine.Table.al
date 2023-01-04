@@ -104,7 +104,7 @@ table 5079284 "BET FN Item Request Line"
                     Item.Reset();
                     Item.SetCurrentKey("No. 2");
                     Item.SetRange("No. 2", "Item No. 2");
-                    if Item.Find('-') and (Item.Next = 0) then begin
+                    if Item.Find('-') and (Item.Next() = 0) then begin
                         Validate("Item No.", Item."No.");
                         if CurrFieldNo = FieldNo("Item No. 2") then
                             GetSingleFashionAttributes(Rec);
@@ -520,7 +520,7 @@ table 5079284 "BET FN Item Request Line"
         EAN.SetCurrentKey("Item No.", "Variant Code");
         EAN.SetRange("Item No.", BETFNItemRequestLine."Item No.");
         EAN.SetRange("Variant Code", BETFNItemRequestLine."Variant Code");
-        if EAN.Find('-') and (EAN.Next = 0) then
+        if EAN.Find('-') and (EAN.Next() = 0) then
             "EAN-Code" := EAN.Code
     end;
 
@@ -528,7 +528,7 @@ table 5079284 "BET FN Item Request Line"
     var
         Item: Record Item;
         GeneralLedgerSetup: Record "General Ledger Setup";
-        SalesPrice: Record "Price List Line" temporary;
+        TempSalesPriceListLine: Record "Price List Line" temporary;
         BETFNSalesPriceCalcMgt: Codeunit "BET FN Sales Price Calc Funcs";
     begin
 
@@ -549,7 +549,7 @@ table 5079284 "BET FN Item Request Line"
     local procedure CheckAssocTransferOrder(FieldCaption: Text[250])
     var
         TransferHeader: Record "Transfer Header";
-        ChangeNotAllowedErr: Label 'You cannot change %1 because transfer order %2 is associated with this item request line.', Comment = '%1 = Fieldcaption, %1 = transfer order no';
+        ChangeNotAllowedErr: Label 'You cannot change %1 because transfer order %2 is associated with this item request line.', Comment = '%1 = Fieldcaption, %2 = transfer order no';
     begin
         TransferHeader.Reset();
         TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Item Request Header");
@@ -569,24 +569,24 @@ table 5079284 "BET FN Item Request Line"
         if (BETFNItemRequestLine."Item No." = '') then
             exit;
 
-        ItemVariant.Reset;
+        ItemVariant.Reset();
         ItemVariant.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-        if ItemVariant.Find('-') and (ItemVariant.Next = 0) then
+        if ItemVariant.Find('-') and (ItemVariant.Next() = 0) then
             BETFNItemRequestLine.Validate("Variant Code", ItemVariant.Code)
         else begin
-            BETFNColoursAssigned.Reset;
+            BETFNColoursAssigned.Reset();
             BETFNColoursAssigned.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-            if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next = 0) then begin
+            if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin
                 BETFNItemRequestLine.Validate(Colour, BETFNColoursAssigned."Colour Code");
             end;
 
-            BETFNSizeRunsAssigned.Reset;
+            BETFNSizeRunsAssigned.Reset();
             BETFNSizeRunsAssigned.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-            if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next = 0) then begin
+            if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then begin
                 BETFNItemRequestLine.Validate("Size Run", BETFNSizeRunsAssigned."Size Run");
-                BETFNSizesAssigned.Reset;
+                BETFNSizesAssigned.Reset();
                 BETFNSizesAssigned.SetRange(BETFNSizesAssigned."Size Run", BETFNSizeRunsAssigned."Size Run");
-                if BETFNSizesAssigned.Find('-') and (BETFNSizesAssigned.Next = 0) then
+                if BETFNSizesAssigned.Find('-') and (BETFNSizesAssigned.Next() = 0) then
                     BETFNItemRequestLine.Validate(Size, BETFNSizesAssigned.Size);
             end;
         end;

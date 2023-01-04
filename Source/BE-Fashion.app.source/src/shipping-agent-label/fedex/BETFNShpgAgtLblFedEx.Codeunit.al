@@ -357,7 +357,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'Minor', '0');
         ShipAgLabelMgt_LC.EndNode(TempBuffer_PTT, 'Version');
         ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'RequestedShipment');
-        ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'ShipTimestamp', GetDate(WorkDate)); // ToDo Uhrzeit (Sommerzeit?)
+        ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'ShipTimestamp', GetDate(WorkDate())); // ToDo Uhrzeit (Sommerzeit?)
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'DropoffType', 'REGULAR_PICKUP');
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'ServiceType', 'INTERNATIONAL_PRIORITY');
         ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'PackagingType', 'YOUR_PACKAGING'); // beterna BS BC 16.02.21 - YOUR_PACKAGING statt FEDEX_BOX
@@ -512,7 +512,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         TempPackageLine_LTT.Reset();
         TempPackageLine_LTT.DeleteAll();
 
-        PackageLine_LT.Reset;
+        PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", TempSalLine_GTT."Source No.");
         if PackageLine_LT.FindSet() then begin
             repeat
@@ -657,48 +657,48 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     var
         Item_LT: Record Item;
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        PostedWhseShipmentLine_LTT: Record "Posted Whse. Shipment Line" temporary;
+        TempPostedWhseShipmentLine: Record "Posted Whse. Shipment Line" temporary;
         ItemCategory_LT: Record "Item Category";
     begin
-        PostedWhseShipmentLine_LTT.Reset();
-        PostedWhseShipmentLine_LTT.DeleteAll();
+        TempPostedWhseShipmentLine.Reset();
+        TempPostedWhseShipmentLine.DeleteAll();
 
         PostedWhseShipmentLine_LT.Reset();
         PostedWhseShipmentLine_LT.SetRange("No.", TempSalLine_GTT."Source No.");
         if PostedWhseShipmentLine_LT.FindSet() then begin
             repeat
-                PostedWhseShipmentLine_LTT.Reset();
-                PostedWhseShipmentLine_LTT.SetRange("Item No.", PostedWhseShipmentLine_LT."Item No.");
-                if not PostedWhseShipmentLine_LTT.FindFirst() then begin
-                    PostedWhseShipmentLine_LTT.Init();
-                    PostedWhseShipmentLine_LTT := PostedWhseShipmentLine_LT;
-                    PostedWhseShipmentLine_LTT.Insert();
+                TempPostedWhseShipmentLine.Reset();
+                TempPostedWhseShipmentLine.SetRange("Item No.", PostedWhseShipmentLine_LT."Item No.");
+                if not TempPostedWhseShipmentLine.FindFirst() then begin
+                    TempPostedWhseShipmentLine.Init();
+                    TempPostedWhseShipmentLine := PostedWhseShipmentLine_LT;
+                    TempPostedWhseShipmentLine.Insert();
                 end else begin
-                    PostedWhseShipmentLine_LTT.Quantity += PostedWhseShipmentLine_LT.Quantity;
-                    PostedWhseShipmentLine_LTT."BET FN Amount" += PostedWhseShipmentLine_LT."BET FN Amount";
-                    PostedWhseShipmentLine_LTT.Modify();
+                    TempPostedWhseShipmentLine.Quantity += PostedWhseShipmentLine_LT.Quantity;
+                    TempPostedWhseShipmentLine."BET FN Amount" += PostedWhseShipmentLine_LT."BET FN Amount";
+                    TempPostedWhseShipmentLine.Modify();
                 end;
             until PostedWhseShipmentLine_LT.Next() = 0;
-            PostedWhseShipmentLine_LTT.Reset();
-            if PostedWhseShipmentLine_LTT.FindSet() then begin
+            TempPostedWhseShipmentLine.Reset();
+            if TempPostedWhseShipmentLine.FindSet() then begin
                 repeat
-                    Item_LT.Get(PostedWhseShipmentLine_LTT."Item No.");
+                    Item_LT.Get(TempPostedWhseShipmentLine."Item No.");
                     // beterna KWE 09.03.21 ...
                     // if Item_LT."Net Weight" = 0 then begin
                     //     ItemCategory_LT.Get(Item_LT."Item Category Code");
                     //     Item_LT."Net Weight" := ItemCategory_LT."Def. Net Weight (kg)";
                     // end;
                     // ... beterna KWE 09.03.21
-                    PostedWhseShipmentLine_LTT.TestField(Quantity);
+                    TempPostedWhseShipmentLine.TestField(Quantity);
                     BuildTagCommodities(Buffer_PTT,
                                         Item_LT.Description,
                                         Item_LT."Country/Region of Origin Code",
-                                        Item_LT."Net Weight" * PostedWhseShipmentLine_LTT.Quantity / 1000, // Umrechnung von g in kg
-                                        PostedWhseShipmentLine_LTT.Quantity,
-                                        PostedWhseShipmentLine_LTT."BET FN Unit Price",
-                                        PostedWhseShipmentLine_LTT."BET FN Currency Code",
-                                        PostedWhseShipmentLine_LTT."BET FN Amount")
-                until PostedWhseShipmentLine_LTT.Next() = 0;
+                                        Item_LT."Net Weight" * TempPostedWhseShipmentLine.Quantity / 1000, // Umrechnung von g in kg
+                                        TempPostedWhseShipmentLine.Quantity,
+                                        TempPostedWhseShipmentLine."BET FN Unit Price",
+                                        TempPostedWhseShipmentLine."BET FN Currency Code",
+                                        TempPostedWhseShipmentLine."BET FN Amount")
+                until TempPostedWhseShipmentLine.Next() = 0;
             end;
         end;
     end;
@@ -874,7 +874,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
 
     local procedure GetRespValues_CreateShipment(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
-        SalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
+        TempBETFNShpgAgtLblBufLn: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
         TempBlob: Codeunit "Temp Blob";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNamespaceManager_L: XmlNamespaceManager;
@@ -923,7 +923,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         xPath_L := '//fx:Image';
         if XmlDocument_P.SelectSingleNode(xPath_L, XmlNamespaceManager_L, XmlNode_L) then begin
             if TempSalLine_GTT."Response - Tracking-ID" <> '' then
-                TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + SalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."FedEx Label File Type")
+                TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + TempBETFNShpgAgtLblBufLn."Response - Tracking-ID" + '.' + Format(SalSetup_PT."FedEx Label File Type")
             else
                 TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."FedEx Label File Type");
 

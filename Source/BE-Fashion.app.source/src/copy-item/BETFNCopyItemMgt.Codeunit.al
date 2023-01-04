@@ -61,7 +61,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNColoursAssigned2: Record "BET FN Colours Assigned";
-        BETFNColoursAssignedBuffer: Record "BET FN Colours Assigned" temporary;
+        TempBETFNColoursAssignedBuffer: Record "BET FN Colours Assigned" temporary;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
         NoVariantsSelErr: Label 'No item variants where selected.', Comment = '%1 %2';
@@ -88,11 +88,11 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         if ItemVariant.FindSet(true, false) then
             repeat
                 // copy assigned colour for variant
-                if not BETFNColoursAssignedBuffer.get(ToItemNo, ItemVariant."BET FN Colour") then begin
-                    BETFNColoursAssignedBuffer.Init();
-                    BETFNColoursAssignedBuffer."Item No." := ToItemNo;
-                    BETFNColoursAssignedBuffer."Colour Code" := ItemVariant."BET FN Colour";
-                    BETFNColoursAssignedBuffer.Insert();
+                if not TempBETFNColoursAssignedBuffer.Get(ToItemNo, ItemVariant."BET FN Colour") then begin
+                    TempBETFNColoursAssignedBuffer.Init();
+                    TempBETFNColoursAssignedBuffer."Item No." := ToItemNo;
+                    TempBETFNColoursAssignedBuffer."Colour Code" := ItemVariant."BET FN Colour";
+                    TempBETFNColoursAssignedBuffer.Insert();
 
                     BETFNColoursAssigned.Get(FromItemNo, ItemVariant."BET FN Colour");
                     CopyColoursAssigned(BETFNColoursAssigned, ToItemNo, BETFNColoursAssigned2);

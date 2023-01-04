@@ -22,10 +22,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     /// <param name="PurchaseLine">current purchase line</param>
     procedure MatrixOpenPrefacing(var PurchaseLine: Record "Purchase Line")
     var
-        BETFNPurchaseLineMatrixRec: Record "BET FN Purchase Line Matrix";
-        BETFNPurchaseLineMatrixPage: Page "BET FN Purchase Line Matrix";
-        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
         Item: Record Item;
+        BETFNPurchaseLineMatrixRec: Record "BET FN Purchase Line Matrix";
+        BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
+        BETFNPurchaseLineMatrixPage: Page "BET FN Purchase Line Matrix";
         IsHandled: Boolean;
     begin
         IsHandled := false;

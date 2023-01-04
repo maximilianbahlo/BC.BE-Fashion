@@ -20,7 +20,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     local procedure "Code"(var TransferHeader: Record "Transfer Header")
     var
-        NotRejectedMsg: Label 'Transfer Order Type %1 can not be cancelled.';
+        NotRejectedMsg: Label 'Transfer Order Type %1 can not be cancelled.', Comment = '%1: Transfer order type';
     begin
         case TransferHeader."BET FN Source Type2" of
             TransferHeader."BET FN Source Type2"::"Item Request":
@@ -32,18 +32,18 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     local procedure RejectItemRequest(var TransferHeader: Record "Transfer Header")
     var
-        BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
-        BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
-        DialogMgt: Codeunit "BET FN Dialog Mgt";
-        ReleaseTransferDocument: Codeunit "Release Transfer Document";
         TempLocationBuffer: Record Location temporary;
         TransferLine: Record "Transfer Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         TempBETFNItemRequestLineBuffer: Record "BET FN Item Request Line" temporary;
+        BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
+        BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
+        ReleaseTransferDocument: Codeunit "Release Transfer Document";
         NewTransferFromLocationCode: Code[10];
         CancelItemRequestAndDeleteTransferOrder: Boolean;
-        CalculateNewShopMgt: Label 'Calculate new providing location';
+        CalculateNewShopMsg: Label 'Calculate new providing location';
         RejectTransferOrderQst: Label 'Reject transfer order and forward to the next location?';
         RejectTransferOrderWithoutNewLocQst: Label 'Reject transfer order and without find a new location?';
         CantRejectErr: Label 'Transfer order cannot be rejected.';
@@ -81,7 +81,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
             TransferLine.SetFilter("Outstanding Quantity", '>0');
 
         if TransferLine.FindSet(true, false) then begin
-            DialogMgt.OpenDialog(TransferLine.Count, CalculateNewShopMgt);
+            DialogMgt.OpenDialog(TransferLine.Count, CalculateNewShopMsg);
             repeat
                 DialogMgt.UpdateDialog(0);
                 BETFNItemRequestLine.LockTable();
@@ -191,15 +191,15 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         TransferLine: Record "Transfer Line";
-        ContinueWithoutReasonQst: Label 'Lines without %1 existing. Continue?';
+        ContinueWithoutReasonQst: Label 'Lines without %1 existing. Continue?', Comment = '%1: Cancel reason code';
     begin
         BETFNItemRequestSetup.Get();
 
-        TransferLine.Reset;
+        TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetFilter("BET FN Cancel Reason Code", '%1', '');
         TransferLine.SetRange("Derived From Line No.", 0);
-        if not TransferLine.IsEmpty then begin
+        if not TransferLine.IsEmpty() then begin
             if BETFNItemRequestSetup."Cancel Reason necessary" then
                 if not Confirm(ContinueWithoutReasonQst, false, TransferLine.FieldCaption("BET FN Cancel Reason Code")) then begin
                     exit(false);
@@ -216,7 +216,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     local procedure CheckIfInTransitIntenvoryExists(var TransferHeader: Record "Transfer Header")
     var
         TransferLine: Record "Transfer Line";
-        NoRejectionMsg: Label 'Transfer order %1 has no outstanding quantity and cannot be rejected. The quantity has already bin shipped.';
+        NoRejectionMsg: Label 'Transfer order %1 has no outstanding quantity and cannot be rejected. The quantity has already bin shipped.', Comment = '%1: Transfer order';
     begin
         // beterna ZN SKe 29.09.2017 - Prüfung auf Unterlieferung (UA wurde schon ausgehend gebucht, Restmenge wird weitergeleitet an nächste Filiale)
 
@@ -337,14 +337,14 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     var
         TransferLine: Record "Transfer Line";
     begin
-        TransferLine.Reset;
+        TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetRange("Derived From Line No.", 0);
         TransferLine.SetRange("Completely Shipped", false);
-        if TransferLine.FindSet then begin
+        if TransferLine.FindSet() then begin
             repeat
                 CreateTransferOrderRejectionLine(TransferHeader, TransferLine);
-            until TransferLine.Next = 0;
+            until TransferLine.Next() = 0;
         end;
     end;
 

@@ -156,7 +156,7 @@ page 5232593 "BET FN Item Requests"
     var
         StatusStyleTxt: Text;
         ArchiveIsActive: Boolean;
-        ConfirmArchiveEntryQst: Label 'You will archive the document No = %1 \\Do you want to continue?';
+        ConfirmArchiveEntryQst: Label 'You will archive the document No = %1 \\Do you want to continue?', Comment = '%1: Document no.';
 
     /// <summary>
     /// Checks if Archive Is Active in the Setup and sets the ArchiveIsActive variable to control the Archive-Actions.

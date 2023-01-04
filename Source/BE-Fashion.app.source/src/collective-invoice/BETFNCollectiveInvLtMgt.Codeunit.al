@@ -159,10 +159,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     procedure SendInvoiceListEMail(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         Customer_LT: Record Customer;
-        RecRef: RecordRef;
         DocumentMailing_LC: Codeunit "Document-Mailing";
         FileManagement: Codeunit "File Management";
         TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
         AttachmentStream: InStream;
         OutStream: OutStream;
     begin
@@ -269,21 +269,21 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         FileManagement_LC: Codeunit "File Management";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         FileManagement: Codeunit "File Management";
+        DataCompression: Codeunit "Data Compression";
+        ZipTempBlob: Codeunit "Temp Blob";
+        TempBlob: Codeunit "Temp Blob";
+        RecRef: RecordRef;
+        PDFOutStream: OutStream;
+        PDFInStream: InStream;
+        ZipInStream: InStream;
+        ZipOutStream: OutStream;
         // Path_L: Text;
         File_L: Text;
         SaveDocumentAsTxt: Label 'Save documents as';
         CreatingPDFDocumentsTxt: Label 'Creating PDF Documents for %1s...', Comment = '%1';
-        PDFOutStream: OutStream;
-        PDFInStream: InStream;
-        RecRef: RecordRef;
-        DataCompression: Codeunit "Data Compression";
-        ZipTempBlob: Codeunit "Temp Blob";
-        ZipInStream: InStream;
-        ZipOutStream: OutStream;
         ToFile: Text;
-        TempBlob: Codeunit "Temp Blob";
     begin
-        DataCompression.CreateZipArchive;
+        DataCompression.CreateZipArchive();
 
         // Sales Invoices
         ReportSelections_LT.Reset();

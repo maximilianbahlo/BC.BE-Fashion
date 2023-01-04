@@ -191,8 +191,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     procedure OnCodeOnAfterCalcShouldSetStatusPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
     var
-        ReleaseSalesDocument: Codeunit "Release Sales Document";
         SalesLineDummy: Record "Sales Line";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
     begin
         if ShouldSetStatusPrepayment then
             ReleaseSalesDocument.CalcAndUpdateVATOnLines(SalesHeader, SalesLineDummy);

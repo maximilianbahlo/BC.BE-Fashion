@@ -264,7 +264,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSanctionHeader.Reset();
         if BETFNSanctionHeader.FindSet() then
             repeat
-                if not BETFNDeficiencyHeader.get(BETFNSanctionHeader."No.") then begin
+                if not BETFNDeficiencyHeader.Get(BETFNSanctionHeader."No.") then begin
                     BETFNDeficiencyHeader.Init();
                     BETFNDeficiencyHeader.TransferFields(BETFNSanctionHeader, true);
                     BETFNDeficiencyHeader.SystemId := BETFNSanctionHeader.SystemId;
@@ -275,7 +275,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSanctionLine.Reset();
         if BETFNSanctionLine.FindSet() then
             repeat
-                if not BETFNDeficiencyLine.get(BETFNSanctionLine."Document No.", BETFNSanctionLine."Line No.") then begin
+                if not BETFNDeficiencyLine.Get(BETFNSanctionLine."Document No.", BETFNSanctionLine."Line No.") then begin
                     BETFNDeficiencyLine.Init();
                     BETFNDeficiencyLine.TransferFields(BETFNSanctionLine, true);
                     BETFNDeficiencyLine.SystemId := BETFNSanctionLine.SystemId;
@@ -286,7 +286,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSanctionTask.Reset();
         if BETFNSanctionTask.FindSet() then
             repeat
-                if not BETFNDeficiencyTask.get(BETFNSanctionTask."Code") then begin
+                if not BETFNDeficiencyTask.Get(BETFNSanctionTask."Code") then begin
                     BETFNDeficiencyTask.Init();
                     BETFNDeficiencyTask.TransferFields(BETFNSanctionTask, true);
                     BETFNDeficiencyTask.SystemId := BETFNSanctionTask.SystemId;
@@ -297,7 +297,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSanctionTemplateHdr.Reset();
         if BETFNSanctionTemplateHdr.FindSet() then
             repeat
-                if not BETFNDeficiencyTmpltHeader.get(BETFNSanctionTemplateHdr."No.") then begin
+                if not BETFNDeficiencyTmpltHeader.Get(BETFNSanctionTemplateHdr."No.") then begin
                     BETFNDeficiencyTmpltHeader.Init();
                     BETFNDeficiencyTmpltHeader.TransferFields(BETFNSanctionTemplateHdr, true);
                     BETFNDeficiencyTmpltHeader.SystemId := BETFNSanctionTemplateHdr.SystemId;
@@ -308,7 +308,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNSanctionTemplateLine.Reset();
         if BETFNSanctionTemplateLine.FindSet() then
             repeat
-                if not BETFNDeficiencyTmpltLine.get(BETFNSanctionTemplateLine."Document No.", BETFNSanctionTemplateLine."Line No.") then begin
+                if not BETFNDeficiencyTmpltLine.Get(BETFNSanctionTemplateLine."Document No.", BETFNSanctionTemplateLine."Line No.") then begin
                     BETFNDeficiencyTmpltLine.Init();
                     BETFNDeficiencyTmpltLine.TransferFields(BETFNSanctionTemplateLine, true);
                     BETFNDeficiencyTmpltLine.SystemId := BETFNSanctionTemplateLine.SystemId;
@@ -316,19 +316,19 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 end;
             until BETFNSanctionTemplateLine.Next() = 0;
 
-        if BETFNFashionSetup.get then begin
+        if BETFNFashionSetup.Get() then begin
             BETFNFashionSetup."Default Deficiency Account" := BETFNFashionSetup."Default Sanction Account";
             BETFNFashionSetup."Deficiency Nos." := BETFNFashionSetup."Sanction Nos.";
             BETFNFashionSetup."Deficiency Tmplt Nos." := BETFNFashionSetup."Sanction Templ. Nos.";
-            BETFNFashionSetup.modify();
+            BETFNFashionSetup.Modify();
         end;
 
         Vendor.Reset();
-        Vendor.setfilter("BET FN Sanction Template No", '<>%1', '');
-        if Vendor.findset(true, false) then
+        Vendor.SetFilter("BET FN Sanction Template No", '<>%1', '');
+        if Vendor.FindSet(true, false) then
             repeat
                 Vendor."BET FN Deficiency Tmplt No" := Vendor."BET FN Sanction Template No";
-                Vendor.modify(true);
+                Vendor.Modify(true);
             until Vendor.Next() = 0;
     end;
 

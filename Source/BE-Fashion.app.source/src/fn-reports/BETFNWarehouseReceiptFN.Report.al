@@ -495,10 +495,10 @@ report 5079232 "BET FN Warehouse Receipt FN"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Create Barcodes with BE-Code" then begin

@@ -36,14 +36,14 @@ page 5079407 "BET FN Loc Category Attributes"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Default Value';
                     StyleExpr = StyleTxt;
-                    TableRelation = IF ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
+                    TableRelation = if ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
                                                                                                             Blocked = CONST(false));
                     ToolTip = 'Specifies the value of the location attribute.';
 
                     trigger OnValidate()
                     begin
-                        PersistInheritanceData;
-                        ChangeDefaultValue;
+                        PersistInheritanceData();
+                        ChangeDefaultValue();
                     end;
                 }
                 field("Inherited-From Key Value"; Rec."Inherited-From Key Value")
@@ -64,12 +64,12 @@ page 5079407 "BET FN Loc Category Attributes"
 
     trigger OnAfterGetCurrRecord()
     begin
-        UpdateProperties;
+        UpdateProperties();
     end;
 
     trigger OnAfterGetRecord()
     begin
-        UpdateProperties;
+        UpdateProperties();
     end;
 
     trigger OnClosePage()
@@ -87,7 +87,7 @@ page 5079407 "BET FN Loc Category Attributes"
         if Rec."Inherited-From Key Value" <> '' then
             Error(DeleteInheritedAttribErr);
 
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         LocationAttributeValueMapping.SetRange(Code, LocationCategoryCode);
         LocationAttributeValueMapping.SetRange("Location Attribute ID", Rec."Attribute ID");
         LocationAttributeValueMapping.FindFirst();
@@ -111,7 +111,7 @@ page 5079407 "BET FN Loc Category Attributes"
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
     begin
         if LocationCategoryCode <> '' then begin
-            LocationAttributeValueMapping."Table ID" := DATABASE::"BET FN Location Attr Category";
+            LocationAttributeValueMapping."Table ID" := Database::"BET FN Location Attr Category";
             LocationAttributeValueMapping.Code := LocationCategoryCode;
             LocationAttributeValueMapping."Location Attribute ID" := Rec."Attribute ID";
             LocationAttributeValueMapping."Location Attribute Value ID" := Rec.GetAttributeValueID(TempLocationAttributeValueToInsert);
@@ -142,12 +142,12 @@ page 5079407 "BET FN Loc Category Attributes"
         LocationCategory: Record "BET FN Location Attr Category";
         CurrentCategoryCode: Code[20];
     begin
-        Rec.Reset;
+        Rec.Reset();
         Rec.DeleteAll();
         if CategoryCode = '' then
             exit;
-        SortByInheritance;
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        SortByInheritance();
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         SetLocationCategoryCode(CategoryCode);
         CurrentCategoryCode := CategoryCode;
         repeat
@@ -164,9 +164,9 @@ page 5079407 "BET FN Loc Category Attributes"
                             if TempLocationAttributeValue.Insert() then
                                 if not AttributeExists(TempLocationAttributeValue."Attribute ID") then begin
                                     if CurrentCategoryCode = LocationCategoryCode then
-                                        Rec.InsertRecord(TempLocationAttributeValue, DATABASE::"BET FN Location Attr Category", '')
+                                        Rec.InsertRecord(TempLocationAttributeValue, Database::"BET FN Location Attr Category", '')
                                     else
-                                        Rec.InsertRecord(TempLocationAttributeValue, DATABASE::"BET FN Location Attr Category", CurrentCategoryCode);
+                                        Rec.InsertRecord(TempLocationAttributeValue, Database::"BET FN Location Attr Category", CurrentCategoryCode);
                                     Rec."Inheritance Level" := LocationCategory.Indentation;
                                     Rec.Modify();
                                 end;
@@ -178,7 +178,7 @@ page 5079407 "BET FN Loc Category Attributes"
         until CurrentCategoryCode = '';
         Rec.Reset();
         CurrPage.Update(false);
-        SortByInheritance;
+        SortByInheritance();
     end;
 
     procedure SaveAttributes(CategoryCode: Code[20])
@@ -194,16 +194,16 @@ page 5079407 "BET FN Loc Category Attributes"
             exit;
         TempOldCategLocationAttributeValue.LoadCategoryAttributesFactBoxData(CategoryCode);
 
-        Rec.SetRange("Inherited-From Table ID", DATABASE::"BET FN Location Attr Category");
+        Rec.SetRange("Inherited-From Table ID", Database::"BET FN Location Attr Category");
         Rec.SetRange("Inherited-From Key Value", '');
         Rec.PopulateLocationAttributeValue(TempNewLocationAttributeValue);
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         LocationAttributeValueMapping.SetRange(Code, CategoryCode);
         LocationAttributeValueMapping.DeleteAll();
 
         if TempNewLocationAttributeValue.FindSet() then
             repeat
-                LocationAttributeValueMapping."Table ID" := DATABASE::"BET FN Location Attr Category";
+                LocationAttributeValueMapping."Table ID" := Database::"BET FN Location Attr Category";
                 LocationAttributeValueMapping.Code := CategoryCode;
                 LocationAttributeValueMapping."Location Attribute ID" := TempNewLocationAttributeValue."Attribute ID";
                 LocationAttributeValueMapping."Location Attribute Value ID" := TempNewLocationAttributeValue.ID;
@@ -220,8 +220,8 @@ page 5079407 "BET FN Loc Category Attributes"
 
     local procedure PersistInheritanceData()
     begin
-        Rec."Inherited-From Table ID" := DATABASE::"BET FN Location Attr Category";
-        CurrPage.SaveRecord;
+        Rec."Inherited-From Table ID" := Database::"BET FN Location Attr Category";
+        CurrPage.SaveRecord();
     end;
 
     procedure SetLocationCategoryCode(CategoryCode: Code[20])
@@ -259,7 +259,7 @@ page 5079407 "BET FN Loc Category Attributes"
         TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
     begin
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::"BET FN Location Attr Category");
+        LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");
         LocationAttributeValueMapping.SetRange(Code, LocationCategoryCode);
         LocationAttributeValueMapping.SetRange("Location Attribute ID", Rec."Attribute ID");
         if LocationAttributeValueMapping.FindFirst() then begin

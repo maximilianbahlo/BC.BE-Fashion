@@ -694,7 +694,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         LocationAttributeValueMapping.Reset();
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, Code);
         LocationAttributeValueMapping.DeleteAll();
     end;
@@ -709,7 +709,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         if IsTemporary then
             exit;
 
-        if not GraphMgtGeneralTools.IsApiEnabled then
+        if not GraphMgtGeneralTools.IsApiEnabled() then
             exit;
 
         if "BET FN Location Category Code" = '' then begin

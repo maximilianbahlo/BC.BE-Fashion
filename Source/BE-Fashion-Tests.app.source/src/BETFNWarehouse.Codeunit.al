@@ -42,7 +42,7 @@ codeunit 92017 "BET FN Warehouse"
         Initialize();
 
         // [GIVEN] Lagerort mit Lagerplatz anlegen
-        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [GIVEN] Zugangsbuchung für einen Artikel
@@ -50,7 +50,7 @@ codeunit 92017 "BET FN Warehouse"
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         Bin.Get(Location.Code, Bin.Code);
-        Bin.TESTFIELD(Empty, FALSE);
+        Bin.TestField(Empty, false);
 
         WarehouseEntry.Reset();
         WarehouseEntry.SetRange("Location Code", Location.Code);
@@ -58,14 +58,14 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD("BET FN Open", TRUE);
+        WarehouseEntry.TestField("BET FN Open", true);
 
         // [WHEN] Abgangsbuchung für einen Artikel
         CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Der Lagerplatz muss als "leer" gekennzeichnet sein
         Bin.Get(Location.Code, Bin.Code);
-        Bin.TESTFIELD(Empty, TRUE);
+        Bin.TestField(Empty, true);
 
         // [THEN] Der Lagerplatzposten muss geschlossen sein
         WarehouseEntry.Reset();
@@ -74,7 +74,7 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD("BET FN Open", FALSE);
+        WarehouseEntry.TestField("BET FN Open", false);
     end;
 
     [Test]
@@ -128,13 +128,13 @@ codeunit 92017 "BET FN Warehouse"
 
         // [GIVEN] Create location with bin and post positive adjustment 
         Initialize();
-        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
         LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
         CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         Bin.Get(Location.Code, Bin.Code);
-        Bin.TESTFIELD(Empty, FALSE);
+        Bin.TestField(Empty, false);
 
         WarehouseEntry.Reset();
         WarehouseEntry.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Positive Adjmt.");
@@ -143,7 +143,7 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD("BET FN Open", TRUE);
+        WarehouseEntry.TestField("BET FN Open", true);
 
         // [WHEN] Post negative adjustment 
         CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
@@ -156,7 +156,7 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD("BET FN Open", false);
+        WarehouseEntry.TestField("BET FN Open", false);
 
         // Find negative entry
         WarehouseEntry2.Reset();
@@ -167,7 +167,7 @@ codeunit 92017 "BET FN Warehouse"
         WarehouseEntry2.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry2.FindLast();
 
-        WarehouseEntry.testfield("BET FN Closed By Entry No", WarehouseEntry2."Entry No.");
+        WarehouseEntry.TestField("BET FN Closed By Entry No", WarehouseEntry2."Entry No.");
 
     end;
 
@@ -348,7 +348,7 @@ codeunit 92017 "BET FN Warehouse"
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Bin Code", Bin);
         ItemJournalLine.Modify();
-        CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
     local procedure CreateAndPostItemJournalLine2(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
@@ -378,8 +378,8 @@ codeunit 92017 "BET FN Warehouse"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // use v16 price calculation
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
@@ -402,9 +402,9 @@ codeunit 92017 "BET FN Warehouse"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 }

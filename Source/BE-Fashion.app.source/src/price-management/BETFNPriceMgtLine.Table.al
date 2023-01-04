@@ -593,7 +593,7 @@ table 5079252 "BET FN Price Mgt Line"
     begin
         TestField("Document No.");
         If "Document No." <> BETFNPriceMgtHeader."No." then
-            BETFNPriceMgtHeader.get("Document No.");
+            BETFNPriceMgtHeader.Get("Document No.");
     end;
 
     local procedure InitHeaderDefaults()

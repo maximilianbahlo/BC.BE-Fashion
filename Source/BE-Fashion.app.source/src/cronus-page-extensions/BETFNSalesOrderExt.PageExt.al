@@ -398,9 +398,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnReady()
                     var
-                        Caption_L: Label 'Scanfield';
+                        CaptionLbl: Label 'Scanfield';
                     begin
-                        CurrPage."BET FN ScanField".Caption(Caption_L);
+                        CurrPage."BET FN ScanField".Caption(CaptionLbl);
                         CurrPage."BET FN ScanField".Create();
                     end;
 
@@ -1098,7 +1098,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CheckLicence();
 
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
-                    ExtendedDocumentStatistic_LP.Run;
+                    ExtendedDocumentStatistic_LP.Run();
                 end;
             }
         }

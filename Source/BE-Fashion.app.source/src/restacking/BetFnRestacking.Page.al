@@ -315,7 +315,7 @@ page 5594111 "BET FN Restacking"
                 var
                     RestackingQtyStatistics_LP: Page "BET FN Restacking Qty. Stat.";
                 begin
-                    //RestackingQtyStatistics_LP.Calculate("No.",TRUE);
+                    //RestackingQtyStatistics_LP.Calculate("No.",true);
                     RestackingQtyStatistics_LP.SetParameter(Rec."No.", true);
                     RestackingQtyStatistics_LP.Run();
                 end;
@@ -333,7 +333,7 @@ page 5594111 "BET FN Restacking"
                 var
                     RestackingQtyStatistics_LP: Page "BET FN Restacking Qty. Stat.";
                 begin
-                    //RestackingQtyStatistics_LP.Calculate("No.",FALSE);
+                    //RestackingQtyStatistics_LP.Calculate("No.",false);
                     RestackingQtyStatistics_LP.SetParameter(Rec."No.", false);
                     RestackingQtyStatistics_LP.Run();
                 end;

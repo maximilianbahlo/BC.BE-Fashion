@@ -305,9 +305,9 @@ page 5232591 "BET FN Item Request"
 
                         trigger OnValidate()
                         var
+                            TempMatches: Record Matches temporary;
                             Regex: Codeunit Regex;
                             RegexText: Text;
-                            TempMatches: Record Matches temporary;
                         begin
                             RegexText := '([0-9\(\)\/\+ \-]*)'; // Valid: all numbers, brackets, spaces and a plus sign 
                             Regex.Match(Rec."Phone No.", RegexText, 0, TempMatches);
@@ -323,9 +323,9 @@ page 5232591 "BET FN Item Request"
 
                     trigger OnReady()
                     var
-                        Caption: Label 'Scanfield';
+                        CaptionLbl: Label 'Scanfield';
                     begin
-                        CurrPage."BET FN ScanField".Caption(Caption);
+                        CurrPage."BET FN ScanField".Caption(CaptionLbl);
                         CurrPage."BET FN ScanField".Create();
                     end;
 
@@ -552,7 +552,7 @@ page 5232591 "BET FN Item Request"
                 trigger OnAction()
                 var
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
-                    ConfirmArchiveEntryQst: Label 'You will archive the document no = %1 \\Do you want to continue?';
+                    ConfirmArchiveEntryQst: Label 'You will archive the document no = %1 \\Do you want to continue?', Comment = '%1: Document no';
                 begin
                     if Confirm(StrSubstNo(ConfirmArchiveEntryQst, Rec."No.")) then
                         BETFNItemRequestMgt.ArchiveItemRequest(Rec);
@@ -572,7 +572,7 @@ page 5232591 "BET FN Item Request"
                 var
                     BETFNItemRequestArchiv: Record "BET FN Item Request Head Arch";
                 begin
-                    BETFNItemRequestArchiv.Reset;
+                    BETFNItemRequestArchiv.Reset();
                     BETFNItemRequestArchiv.SetRange("No.", Rec."No.");
                     Page.Run(Page::"BET FN Item Request Archives", BETFNItemRequestArchiv);
                 end;
@@ -690,7 +690,7 @@ page 5232591 "BET FN Item Request"
                 var
                     TransferOrderRejections: Record "BET FN Trans Order Rejection";
                 begin
-                    TransferOrderRejections.Reset;
+                    TransferOrderRejections.Reset();
                     TransferOrderRejections.SetRange("Source No.", Rec."No.");
                     TransferOrderRejections.SetRange("Source Document Type", TransferOrderRejections."Source Document Type"::"Item Request");
                     Page.Run(Page::"BET FN Trans Order Rejections", TransferOrderRejections);

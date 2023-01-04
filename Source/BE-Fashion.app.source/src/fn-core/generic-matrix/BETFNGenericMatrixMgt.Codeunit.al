@@ -298,10 +298,10 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
         ItemVariant: Record "Item Variant";
-        TotalQuantity: Decimal;
-        Quantity: Decimal;
         RecRef: RecordRef;
         FieldRef: FieldRef;
+        TotalQuantity: Decimal;
+        Quantity: Decimal;
         i: Integer;
         str: Text;
     begin
@@ -358,12 +358,12 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <returns>true if at leat one size is available.</returns>
     procedure GetAvailabilityFields(var TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix"; Date: Date) hasAvailability: Boolean
     var
-        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         ItemVariant: Record "Item Variant";
-        TotalQuantity: Decimal;
-        Quantity: Decimal;
+        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         RecRef: RecordRef;
         FieldRef: FieldRef;
+        TotalQuantity: Decimal;
+        Quantity: Decimal;
         i: Integer;
         str: Text;
     begin

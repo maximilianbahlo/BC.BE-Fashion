@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232675 "BET FN Job Queue Log Entry Ext" extends "Job Queue Log Entry"
 {
-    // Fashion NOT (Benachrichtigung)
+    // Fashion not (Benachrichtigung)
 
     fields
     {

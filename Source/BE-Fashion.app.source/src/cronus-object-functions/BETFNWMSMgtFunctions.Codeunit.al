@@ -71,7 +71,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
         // beterna FD 28.10.2021
-        WarehouseEmployee_LT.Reset;
+        WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", User_P);
         if WarehouseEmployee_LT.Find('-') then begin
             repeat
@@ -79,7 +79,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
                     LocaFilters_RP := WarehouseEmployee_LT."Location Code"
                 else
                     LocaFilters_RP += '|' + WarehouseEmployee_LT."Location Code";
-            until WarehouseEmployee_LT.Next = 0;
+            until WarehouseEmployee_LT.Next() = 0;
         end;
 
         exit(LocaFilters_RP);

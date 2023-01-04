@@ -47,8 +47,8 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
     /// <param name="ImmediateAvailableQty">The immediate available quantity</param>
     local procedure GetAvailabilityForLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) ImmediateAvailableQty: Decimal
     var
-        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         ItemVariant_LT: Record "Item Variant";
+        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         DecimalBuffer: Decimal;
         RequirementQty: Decimal;
         RequirementDate: Date;
@@ -85,7 +85,7 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
         BETFNTransOrderRejection.SetRange("Location Code", LocationCode);
         BETFNTransOrderRejection.SetRange(Exlude, false);
         if Format(FormulaRejectedByShop) <> '' then begin
-            DateTimeField := CreateDateTime(CalcDate(FormulaRejectedByShop, WorkDate), 0T);
+            DateTimeField := CreateDateTime(CalcDate(FormulaRejectedByShop, WorkDate()), 0T);
             BETFNTransOrderRejection.SetFilter(BETFNTransOrderRejection.SystemCreatedAt, '>%1', DateTimeField);
         end;
         if BETFNTransOrderRejection.FindSet(true, false) then begin

@@ -41,7 +41,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                         if LocationAttributeValue.Get(LocationAttributeValue."Attribute ID", LocationAttributeValue.ID) then begin
                             LocationAttributeValueMapping.Reset();
                             LocationAttributeValueMapping.Init();
-                            LocationAttributeValueMapping."Table ID" := DATABASE::Location;
+                            LocationAttributeValueMapping."Table ID" := Database::Location;
                             LocationAttributeValueMapping.Code := RelatedRecordCode;
                             LocationAttributeValueMapping."Location Attribute ID" := LocationAttributeValue."Attribute ID";
                             LocationAttributeValueMapping."Location Attribute Value ID" := LocationAttributeValue.ID;
@@ -55,7 +55,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Value';
-                    TableRelation = IF ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
+                    TableRelation = if ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
                                                                                                                 Blocked = CONST(false));
                     ToolTip = 'Specifies the value of the Location attribute.';
 
@@ -68,7 +68,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                         if not Rec.FindAttributeValue(LocationAttributeValue) then
                             Rec.InsertLocationAttributeValue(LocationAttributeValue, Rec);
 
-                        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+                        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
                         LocationAttributeValueMapping.SetRange(Code, RelatedRecordCode);
                         LocationAttributeValueMapping.SetRange("Location Attribute ID", LocationAttributeValue."Attribute ID");
                         if LocationAttributeValueMapping.FindFirst() then begin
@@ -81,7 +81,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                         LocationAttribute.Get(Rec."Attribute ID");
                         if LocationAttribute.Type <> LocationAttribute.Type::Option then
                             if Rec.FindAttributeValueFromRecord(LocationAttributeValue, xRec) then
-                                if not LocationAttributeValue.HasBeenUsed then
+                                if not LocationAttributeValue.HasBeenUsed() then
                                     LocationAttributeValue.Delete();
                     end;
                 }
@@ -113,7 +113,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
         LocationAttributeValue: Record "BET FN Loc Attr Value";
     begin
         RelatedRecordCode := LocationCode;
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, LocationCode);
         if LocationAttributeValueMapping.FindSet() then
             repeat
@@ -123,7 +123,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                 TempLocationAttributeValue.Insert();
             until LocationAttributeValueMapping.Next() = 0;
 
-        Rec.PopulateLocationAttributeValueSelection(TempLocationAttributeValue, DATABASE::Location, LocationCode);
+        Rec.PopulateLocationAttributeValueSelection(TempLocationAttributeValue, Database::Location, LocationCode);
     end;
 
     local procedure DeleteLocationAttributeValueMapping(AttributeToDeleteID: Integer)
@@ -131,7 +131,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttribute: Record "BET FN Location Attribute";
     begin
-        LocationAttributeValueMapping.SetRange("Table ID", DATABASE::Location);
+        LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, RelatedRecordCode);
         LocationAttributeValueMapping.SetRange("Location Attribute ID", AttributeToDeleteID);
         if LocationAttributeValueMapping.FindFirst() then begin

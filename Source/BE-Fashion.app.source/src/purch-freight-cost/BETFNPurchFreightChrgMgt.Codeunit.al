@@ -72,7 +72,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseLine_LT.Modify();
 
         // Verteilung durchführen.....
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
         // PurchaseLine_LT.ShowItemChargeAssgnt();
         ShowItemChargeAssgnt_FN(PurchaseLine_LT);
 
@@ -114,7 +114,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseLine_LT.Validate("Location Code", ININVOICHeader_PT."Location Code");
         PurchaseLine_LT.Modify();
 
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
         // PurchaseLine_LT.ShowItemChargeAssgnt();
         ShowItemChargeAssgnt_FN(PurchaseLine_LT);
 

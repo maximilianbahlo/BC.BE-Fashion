@@ -1325,8 +1325,8 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
     procedure CreateNotificationIfAdviceLocAssigned(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        MyNotification: Notification;
         Location: Record Location;
+        MyNotification: Notification;
         AdviceLocationMsg: Label 'A target advice location %1 is assigned to the location %2.', Comment = '%1 %2';
     begin
         if WarehouseReceiptHeader."BET FN Create Advice" = false then begin

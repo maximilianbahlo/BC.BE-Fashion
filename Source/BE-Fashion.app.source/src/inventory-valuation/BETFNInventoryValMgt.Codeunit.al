@@ -234,7 +234,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InventorySetup_LT.Get();
         InvValuation_PT.TestField("Reference Date");
         if InvValuation_PT."Location Filter" = '' then begin
-            //InvValuation_PT.TESTFIELD("Location Group Code");
+            //InvValuation_PT.TestField("Location Group Code");
             if InvValuation_PT."Location Group Code" <> '' then
                 LocationFilter_L := LocationGroup_LT.GetLocationFilter(InvValuation_PT."Location Group Code", CompanyName);
         end else

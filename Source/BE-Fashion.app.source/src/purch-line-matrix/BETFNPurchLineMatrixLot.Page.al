@@ -1137,7 +1137,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
         //FN ROP 03.07.18...
         SizeRunHide_G := not (Rec."Line Type" in [Rec."Line Type"::Quantity, Rec."Line Type"::"Quantity to Receive", Rec."Line Type"::"Quantity Lot Base", Rec."Line Type"::"Reference Size"]);
-        //statt:SizeRunHide_G := NOT ("Line Type" IN["Line Type"::Quantity,"Line Type"::"Quantity to Receive","Line Type"::"Quantity Lot Base"]);
+        //statt:SizeRunHide_G := not ("Line Type" IN["Line Type"::Quantity,"Line Type"::"Quantity to Receive","Line Type"::"Quantity Lot Base"]);
         // ...FN ROP 03.07.18
 
         Description2StyleExpr_G := Rec."Line Type" = Rec."Line Type"::Space;

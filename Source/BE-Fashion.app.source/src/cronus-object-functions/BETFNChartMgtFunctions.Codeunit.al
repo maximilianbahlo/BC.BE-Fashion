@@ -59,12 +59,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
             Codeunit::"BET FN Pick Per Day Chart Mgt.":
                 begin
                     ChartDescription_P := PicksPerPeriodDescriptionTxt_Lbl;
-                    IsHandled_P := TRUE;
+                    IsHandled_P := true;
                 end;
             Codeunit::"BET FN Avg. Pick Chart Mgt.":
                 begin
                     ChartDescription_P := AvgPicksPerPeriodDescriptionTxt_Lbl;
-                    IsHandled_P := TRUE;
+                    IsHandled_P := true;
                 end;
         end;
     end;
@@ -310,12 +310,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         YValueString_L: Text;
         YValue_L: Decimal;
     begin
-        if JsonObject_P.get('Measures', JsonTokenMeasureName_L) then begin
+        if JsonObject_P.Get('Measures', JsonTokenMeasureName_L) then begin
             MeasureName_P := Format(JsonTokenMeasureName_L);
             DeleteChars(MeasureName_P);
         end;
 
-        if JsonObject_P.get('XValueString', JsonTokenXValueString_L) then begin
+        if JsonObject_P.Get('XValueString', JsonTokenXValueString_L) then begin
             XValueString_P := Format(JsonTokenXValueString_L);
             DeleteChars(XValueString_P);
         end;

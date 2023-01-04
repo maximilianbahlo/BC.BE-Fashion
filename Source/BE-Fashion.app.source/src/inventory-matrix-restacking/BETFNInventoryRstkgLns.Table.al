@@ -230,7 +230,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
     begin
         Error('Neu lösen');
         /*
-        Window_L.OPEN(Text70005);
+        Window_L.Open(Text70005);
         recPar.TestField("E-Mail");
         InventoryRestackingLines.Reset();
         InventoryRestackingLines.SetCurrentKey("User ID","From Location");

@@ -127,7 +127,7 @@ page 5232623 "BET FN Posted Price Mgt Subp"
                     AmountType: Enum "Price Amount Type";
                     PriceType: Enum "Price Type";
                 begin
-                    if Item.get(Rec."Item No.") then
+                    if Item.Get(Rec."Item No.") then
                         Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
                 end;
             }

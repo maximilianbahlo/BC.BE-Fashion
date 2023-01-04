@@ -39,8 +39,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
 
     procedure InitGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
-        NextEntryNo_L: Integer;
         Item_LT: Record Item;
+        NextEntryNo_L: Integer;
     begin
         NextEntryNo_L := 1;
         StockValueEntry_GT.Reset();
@@ -345,7 +345,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT.Size := ItemLedgerEntry_PT."BET FN Size";
         StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
         StockValueEntry_GT."EAN-Code" := ItemLedgerEntry_PT."BET FN EAN Code";
-        Item_LT.get(ItemLedgerEntry_PT."Item No.");
+        Item_LT.Get(ItemLedgerEntry_PT."Item No.");
         StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";

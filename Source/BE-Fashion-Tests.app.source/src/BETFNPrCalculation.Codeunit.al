@@ -222,7 +222,7 @@ codeunit 92058 "BET FN Pr Calculation"
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create location and add customer price group
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
         Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
         Location.Modify();
@@ -423,26 +423,26 @@ codeunit 92058 "BET FN Pr Calculation"
         // [GIVEN] Add 10% total discount on purchase header.
         Discount := 10.0;
         PurchaseHeader.Validate("BET FN Total Discount Pctg", Discount);
-        PurchaseHeader.MODIFY(TRUE);
+        PurchaseHeader.Modify(true);
 
         // [WHEN] Call UpdateDirectUnitCost() to trigger "Line Discount %"-modification.
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindSet();
-        REPEAT
+        repeat
             PurchaseLine.UpdateDirectUnitCost(0);
             PurchaseLine.Modify(true);
-        UNTIL PurchaseLine.Next() = 0;
+        until PurchaseLine.Next() = 0;
 
         // [THEN] Purchase lines still have 10% line discount.
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.FindSet();
-        REPEAT
+        repeat
             PurchaseLine.TestField("Line Discount %", Discount);
-        UNTIL PurchaseLine.Next() = 0;
+        until PurchaseLine.Next() = 0;
 
         // teardown
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
@@ -936,13 +936,13 @@ codeunit 92058 "BET FN Pr Calculation"
         SalesLine2.Modify();
 
         // [THEN] 1st sales line must have sales line with sales price starting today
-        SalesLine.TESTFIELD("Unit Price", FirstSalesPrice);
+        SalesLine.TestField("Unit Price", FirstSalesPrice);
 
         // [THEN] 2nd sales line must have sales line with sales price starting today +7d
-        SalesLine2.TESTFIELD("Unit Price", SecondSalesPrice);
+        SalesLine2.TestField("Unit Price", SecondSalesPrice);
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(true);
         BETFNHelpersSetup.DisableSalesPricePerShipmentDate();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
@@ -966,41 +966,41 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Create sales return order.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Add 10% whole discount on sales header.
         Discount := 10.0;
         SalesHeader.Validate("BET FN Whole Discount Pctg", Discount);
-        SalesHeader.MODIFY(TRUE);
+        SalesHeader.Modify(true);
 
         // [GIVEN] Sales lines have 10% line discount.
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
-        REPEAT
-            SalesLine.TESTFIELD("Line Discount %", Discount);
-        UNTIL SalesLine.Next() = 0;
+        repeat
+            SalesLine.TestField("Line Discount %", Discount);
+        until SalesLine.Next() = 0;
 
         // [WHEN] Call UpdateUnitPrice() to trigger "Line Discount %"-modification.
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
-        REPEAT
+        repeat
             SalesLine.UpdateUnitPrice(0);
-            SalesLine.MODIFY(TRUE);
-        UNTIL SalesLine.Next() = 0;
+            SalesLine.Modify(true);
+        until SalesLine.Next() = 0;
 
         // [THEN] Sales lines still have 10% line discount.
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
-        REPEAT
-            SalesLine.TESTFIELD("Line Discount %", Discount);
-        UNTIL SalesLine.Next() = 0;
+        repeat
+            SalesLine.TestField("Line Discount %", Discount);
+        until SalesLine.Next() = 0;
 
         // teardown
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
@@ -1041,7 +1041,7 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceType);
         PriceListLine.SetRange(Status, PriceStatus);
-        PriceListLine.setrange("Asset Type", PriceAssetType);
+        PriceListLine.SetRange("Asset Type", PriceAssetType);
         PriceListLine.SetRange("Asset No.", AssetNo);
         if VariantCode <> '' then
             PriceListLine.SetRange("Source Type", SourceType);
@@ -1151,8 +1151,8 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        IF isInitialized THEN
-            EXIT;
+        if isInitialized THEN
+            exit;
 
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
@@ -1174,9 +1174,9 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
-        LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
-        LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
-        isInitialized := TRUE;
+        LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"General Ledger Setup");
+        isInitialized := true;
         Commit();
     end;
 

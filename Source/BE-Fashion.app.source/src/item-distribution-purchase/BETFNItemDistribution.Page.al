@@ -275,7 +275,7 @@ page 5079310 "BET FN Item Distribution"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = NOT CreateTransfOrderVisible_G;
+                    Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
                     begin
@@ -293,7 +293,7 @@ page 5079310 "BET FN Item Distribution"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = NOT CreateTransfOrderVisible_G;
+                    Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
                     var
@@ -310,12 +310,12 @@ page 5079310 "BET FN Item Distribution"
                     ApplicationArea = All;
                     Caption = 'Sa&ve (Create Direct Orders)';
                     Tooltip = 'Save (Create Direct Orders)';
-                    Enabled = NOT CreateTransfOrderVisible_G;
+                    Enabled = not CreateTransfOrderVisible_G;
                     Image = NewDocument;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
-                    Visible = NOT CreateTransfOrderVisible_G;
+                    Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
                     begin
