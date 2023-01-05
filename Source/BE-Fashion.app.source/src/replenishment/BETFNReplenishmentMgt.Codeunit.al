@@ -703,6 +703,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 end;
 
                 ReplenishmentLine_LT."Document Created" := true;
+                OnBeforeModifyReplenishmentLine(ReplenishmentLine_LT, SalesHeader, TransferHeader_LT);
                 ReplenishmentLine_LT.Modify();
             until ReplenishmentLine_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
@@ -1166,6 +1167,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInitProcessing(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyReplenishmentLine(var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header"; var TransferHeader: Record "Transfer Header");
     begin
     end;
 }
