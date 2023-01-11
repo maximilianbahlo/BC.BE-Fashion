@@ -331,6 +331,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
         SalesOrderLbl: Label 'Sales Order';
+        ReturnOrderLbl: Label 'Return Order';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
     begin
@@ -339,8 +340,12 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, SalesOrderLbl, SalesHeader_PT."No.") then
-            exit;
+        if SalesHeader_PT."Document Type" = "Sales Document Type"::"Return Order" then begin
+            If not ConfirmDialog(HideDialog_L, ReturnOrderLbl, SalesHeader_PT."No.") then
+                exit;
+        end else
+            if not ConfirmDialog(HideDialog_L, SalesOrderLbl, SalesHeader_PT."No.") then
+                exit;
 
         TempLabelPrintJobHeader_LTT.Reset();
         TempLabelPrintJobHeader_LTT.DeleteAll();
