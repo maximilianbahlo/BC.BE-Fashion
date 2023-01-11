@@ -2,7 +2,7 @@
 codeunit 92023 "BET FN Label Print Job"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

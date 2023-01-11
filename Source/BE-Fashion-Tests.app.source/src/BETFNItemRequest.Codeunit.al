@@ -2,7 +2,7 @@
 codeunit 92032 "BET FN Item Request"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";

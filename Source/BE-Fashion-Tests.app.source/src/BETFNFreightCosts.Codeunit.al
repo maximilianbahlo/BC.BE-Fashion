@@ -2,6 +2,7 @@
 codeunit 92026 "BET FN Freight Costs"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

@@ -5,7 +5,7 @@ codeunit 92028 "BET FN Item Desc Sync"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

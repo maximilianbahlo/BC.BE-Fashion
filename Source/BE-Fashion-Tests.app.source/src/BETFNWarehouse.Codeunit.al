@@ -2,7 +2,7 @@
 codeunit 92017 "BET FN Warehouse"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

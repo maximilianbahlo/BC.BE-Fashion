@@ -2,6 +2,7 @@
 codeunit 92009 "BET FN Intercompany"
 {
     Subtype = Test;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

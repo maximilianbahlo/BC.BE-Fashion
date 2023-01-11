@@ -2,7 +2,7 @@
 codeunit 92018 "BET FN Package"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

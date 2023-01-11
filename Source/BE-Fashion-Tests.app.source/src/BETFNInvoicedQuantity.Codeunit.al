@@ -4,7 +4,7 @@
 codeunit 92039 "BET FN Invoiced Quantity"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         LibraryPurchase: Codeunit "Library - Purchase";

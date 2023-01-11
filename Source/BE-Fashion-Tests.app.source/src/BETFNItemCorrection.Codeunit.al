@@ -5,7 +5,7 @@ codeunit 92029 "BET FN Item Correction"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

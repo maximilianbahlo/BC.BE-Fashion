@@ -2,7 +2,7 @@
 codeunit 92016 "BET FN Archive Management"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

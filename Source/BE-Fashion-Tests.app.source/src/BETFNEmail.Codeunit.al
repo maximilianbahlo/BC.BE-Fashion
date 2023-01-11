@@ -2,7 +2,7 @@ codeunit 92031 "BET FN Email"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

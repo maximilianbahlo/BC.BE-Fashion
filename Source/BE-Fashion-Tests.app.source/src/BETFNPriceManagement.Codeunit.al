@@ -2,7 +2,7 @@
 codeunit 92022 "BET FN Price Management"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

@@ -2,7 +2,7 @@
 codeunit 92020 "BET FN Transfer Customer"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

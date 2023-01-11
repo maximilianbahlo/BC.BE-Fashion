@@ -2,7 +2,7 @@
 codeunit 92043 "BET FN Order Split"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

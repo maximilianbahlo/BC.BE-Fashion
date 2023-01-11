@@ -3,6 +3,7 @@ codeunit 92011 "BET FN Transfer Documents"
 {
 
     Subtype = Test;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

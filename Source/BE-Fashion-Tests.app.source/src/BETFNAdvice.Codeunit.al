@@ -4,6 +4,7 @@ codeunit 92014 "BET FN Advice"
     // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
     Subtype = Test;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

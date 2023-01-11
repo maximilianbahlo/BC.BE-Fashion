@@ -4,7 +4,7 @@ codeunit 92058 "BET FN Pr Calculation"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

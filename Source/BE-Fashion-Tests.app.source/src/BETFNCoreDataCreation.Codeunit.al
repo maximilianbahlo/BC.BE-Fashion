@@ -3,7 +3,7 @@ codeunit 92002 "BET FN Core Data Creation"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

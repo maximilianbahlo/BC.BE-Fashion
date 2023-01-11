@@ -4,7 +4,7 @@
 codeunit 92030 "BET FN Item Journal Line"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;

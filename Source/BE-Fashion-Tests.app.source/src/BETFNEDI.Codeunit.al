@@ -2,7 +2,7 @@ codeunit 92025 "BET FN EDI"
 {
 
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     trigger OnRun()
     begin

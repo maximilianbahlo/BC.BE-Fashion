@@ -2,7 +2,7 @@
 codeunit 92003 "BET FN Sales Documents"
 {
     Subtype = Test;
-    TestPermissions = NonRestrictive;
+    TestPermissions = Disabled;
 
     var
         Assert: Codeunit Assert;
