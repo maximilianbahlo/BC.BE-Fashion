@@ -3,7 +3,7 @@
 /// [warehouse-receipt]
 /// Modules: 
 /// </summary>
-codeunit 5079321 "BET FN Warehouse Post Rcpt Ex"
+codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 {
     Permissions = TableData "Whse. Item Entry Relation" = i,
                   TableData "Posted Whse. Receipt Header" = i,
