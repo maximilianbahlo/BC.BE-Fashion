@@ -141,6 +141,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
                 ItemUnitOfMeasure_GT.Init();
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     procedure FashionWhsePostingForWhseReceive_FN(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var TempTrackingSpecification_PTT: Record "Tracking Specification" temporary; var IsHandled_P: Boolean)
     var
         Location_LT: Record Location;
@@ -195,6 +196,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         TempWhseJnlLine_GTT.DeleteAll();
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     local procedure InsertWhseItemEntryRelation_FN(var PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification_PT: Record "Tracking Specification" temporary)
     var
         WhseItemEntryRelation_LT: Record "Whse. Item Entry Relation";
@@ -224,6 +226,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
             until TempWhseSplitSpecification_PT.Next() = 0;
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     local procedure InsertTempWhseJnlLine_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line")
     var
         WhseItemTrackingSetup: Record "Item Tracking Setup";
@@ -402,16 +405,19 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         Clear(ItemEntryRelationCreated_G);
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertTempWhseJnlLine(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
     begin
     end;
 
+    [Obsolete('replaced by C5407869', '21.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeRegisterWhseJnlLines(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
     begin

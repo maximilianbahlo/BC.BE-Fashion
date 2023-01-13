@@ -9,6 +9,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                   TableData "Posted Whse. Receipt Header" = i,
                   TableData "Posted Whse. Receipt Line" = i;
     TableNo = "Warehouse Receipt Line";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by C5079318 and base app implementation C5760';
+    ObsoleteTag = '21.0';
 
     trigger OnRun()
     begin

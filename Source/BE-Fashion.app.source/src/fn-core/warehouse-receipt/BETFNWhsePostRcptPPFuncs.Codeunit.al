@@ -17,7 +17,7 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         Selection_L: Integer;
         Ship_L: Boolean;

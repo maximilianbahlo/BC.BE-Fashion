@@ -108,9 +108,175 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             Error(WrongCodeunitErr);
     end;
 
+    procedure LockSourceDocument(SourceHeader: Variant)
+    var
+        RecordRef: RecordRef;
+    begin
+        if not SourceHeader.IsRecord() then
+            exit;
+
+        RecordRef.GetTable(SourceHeader);
+        RecordRef.LockTable();
+
+        if RecordRef.Find('=') then;
+    end;
+
+    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    var
+        NoSuppressCommitErr: Label 'The warehouse receipt posting codeunit must be called with SuppressCommit set to true.';
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        if not SuppressCommit then
+            Error(NoSuppressCommitErr);
+    end;
+
+    procedure CheckManualFNWhseRcptSubscriberPresent()
+    var
+        EventSubscription: Record "Event Subscription";
+        MissingManualEventSubscriberErr: Label 'There must be a manual BE-Fashion event subscriber active for the warehouse receipt posting codeunit.';
+    begin
+        EventSubscription.Reset();
+        EventSubscription.SetRange("Publisher Object Type", EventSubscription."Publisher Object Type"::Codeunit);
+        EventSubscription.SetRange("Publisher Object ID", Codeunit::"Whse.-Post Receipt");
+        EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C5760WhsePostRc Man EH");
+        EventSubscription.SetRange("Published Function", 'OnBeforeRun');
+        EventSubscription.SetRange(Active, true);
+        EventSubscription.SetFilter("Active Manual Instances", '<>%1', 0);
+
+        if EventSubscription.IsEmpty() then
+            Error(MissingManualEventSubscriberErr);
+    end;
+
+    procedure GetAdditionalSourceDocuments(var WhseReceiptLine: Record "Warehouse Receipt Line")
+    var
+        BETFNAdviceHeader: Record "BET FN Advice Header";
+    begin
+        case WhseReceiptLine."Source Type" of
+            Database::"BET FN Advice Line":
+                begin
+                    WhseReceiptLine.TestField("Source No.");
+
+                    BETFNAdviceHeader.LockTable();
+                    BETFNAdviceHeader.Get(WhseReceiptLine."Source No.");    // must exist
+                end;
+
+            else
+                ;
+        end;
+    end;
+
+    procedure LockPurchaseLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var PurchaseLine: Record "Purchase Line")
+    var
+        MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
+    begin
+        if WhseRcptLine.Find('-') and (WhseRcptLine.Next() = 1) then
+            Error(MoreThanOneXForOneYFoundErr, WhseRcptLine.TableCaption(), PurchaseLine.TableCaption());
+
+        PurchaseLine.LockTable();
+        PurchaseLine.Find('='); // must exist
+    end;
+
+    procedure LockSalesLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var SalesLine: Record "Sales Line")
+    begin
+        SalesLine.LockTable();
+        SalesLine.Find('='); // must exist
+    end;
+
+    procedure LockTransferLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var TransferLine: Record "Transfer Line")
+    begin
+        TransferLine.LockTable();
+        TransferLine.Find('='); // must exist
+    end;
+
+    procedure HandleAdditionalSourceTypesOnInitDocumentLines(var WhseReceiptLine: Record "Warehouse Receipt Line")
+    var
+        BETFNAdviceLine: Record "BET FN Advice Line";
+        ModifyLine: Boolean;
+    begin
+        case WhseReceiptLine."Source Type" of
+            Database::"BET FN Advice Line":
+                begin
+                    BETFNAdviceLine.Reset();
+                    BETFNAdviceLine.SetRange("Document No.", WhseReceiptLine."Source No.");
+                    BETFNAdviceLine.LockTable();
+
+                    if BETFNAdviceLine.Find('-') then
+                        repeat
+                            WhseReceiptLine.SetRange(WhseReceiptLine."Source Line No.", BETFNAdviceLine."Line No.");
+
+                            if WhseReceiptLine.FindFirst() then begin
+                                if BETFNAdviceLine."Qty. to Receive Total" <> WhseReceiptLine."Qty. to Receive" then begin
+                                    BETFNAdviceLine.Validate("Qty. to Receive Total", WhseReceiptLine."Qty. to Receive");
+                                    ModifyLine := true;
+                                end;
+                                if BETFNAdviceLine."Qty.to Receive Part QM" <> WhseReceiptLine."BET FN Quantity To Rc Part QM" then begin
+                                    BETFNAdviceLine.Validate("Qty.to Receive Part QM", WhseReceiptLine."BET FN Quantity To Rc Part QM");
+                                    ModifyLine := true;
+                                end;
+                            end else begin
+                                if BETFNAdviceLine."Qty. to Receive Total" <> 0 then begin
+                                    BETFNAdviceLine.Validate("Qty. to Receive Total", 0);
+                                    ModifyLine := true;
+                                end;
+                                if BETFNAdviceLine."Qty.to Receive Part QM" <> 0 then begin
+                                    BETFNAdviceLine.Validate("Qty.to Receive Part QM", 0);
+                                    ModifyLine := true;
+                                end;
+                            end;
+
+                            if ModifyLine then
+                                BETFNAdviceLine.Modify();
+
+                        until BETFNAdviceLine.Next() = 0;
+                end;
+
+            else
+                ;
+        end;
+    end;
+
+    procedure PostAdditionalSourceDocument(var WhseRcptLine: Record "Warehouse Receipt Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; HideValidationDialog: Boolean; var IsHandled: Boolean)
+    var
+        BETFNAdviceHeader: Record "BET FN Advice Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        BETFNAdviceMgt: Codeunit "BET FN Advice Mgt";
+    begin
+        if IsHandled then
+            exit;
+
+        case WhseRcptLine."Source Type" of
+            Database::"BET FN Advice Line":
+                begin
+                    WarehouseReceiptHeader.Get(WhseRcptLine."No."); // must exist
+
+                    BETFNAdviceHeader.LockTable();
+                    BETFNAdviceHeader.Get(WhseRcptLine."Source No.");    // must exist
+
+                    BETFNAdviceMgt.SetWhseReceiptHeader(WarehouseReceiptHeader);
+                    BETFNAdviceMgt.PostReceiveTransfer(BETFNAdviceHeader."No.");
+
+                    if WarehouseReceiptHeader."BET FN Finish Advice" then begin
+                        BETFNAdviceHeader.LockTable();
+
+                        if BETFNAdviceHeader.Get(BETFNAdviceHeader."No.") then begin
+                            Clear(BETFNAdviceMgt);
+                            BETFNAdviceMgt.FinishAdvice(BETFNAdviceHeader, false);
+                        end;
+                    end;
+
+                    CounterSourceDocOK := CounterSourceDocOK + 1;
+                    Clear(BETFNAdviceMgt);
+
+                    IsHandled := true;
+                end;
+
+            else
+                ;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterBETFNFillFNFieldsOnWarehouseJournalLine(Item_LT: Record Item; var TempWarehouseJournalLine_PT: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
     end;
-
 }

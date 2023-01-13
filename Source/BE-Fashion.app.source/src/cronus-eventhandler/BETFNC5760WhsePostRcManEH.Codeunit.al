@@ -1,0 +1,574 @@
+codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
+{
+    EventSubscriberInstance = Manual;
+
+    procedure SetCreateInvoice(NewCreateInvoice: Boolean)
+    begin
+        CreateInvoice := NewCreateInvoice;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforeRun', '', false, false)]
+    local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean)
+    begin
+        ClearWhseJnlBuffer();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnCodeOnAfterGetWhseRcptHeader', '', false, false)]
+    local procedure OnCodeOnAfterGetWarehouseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        FashionChecks(WarehouseReceiptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnAfterCode', '', true, true)]
+    local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+        ProcessAfterPosting(WarehouseReceiptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforePostWhseJnlLine', '', false, false)]
+    local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    begin
+        // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.
+        FashionWhsePostingForWhseReceive(PostedWhseReceiptHeader, PostedWhseReceiptLine, WhseReceiptLine, TempTrackingSpecification, IsHandled);
+    end;
+
+    local procedure ClearWhseJnlBuffer()
+    begin
+        if not TempWarehouseJournalLine.IsTemporary() then
+            Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'ClearWhseJnlBuffer');
+
+        TempWarehouseJournalLine.Reset();
+        TempWarehouseJournalLine.DeleteAll();
+    end;
+
+    /// <summary>
+    /// Fashion Prüfungen vor Buchung.
+    /// </summary>
+    local procedure FashionChecks(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        CannotBeErr: Label 'cannot be %1', Comment = '%1';
+    begin
+        // [quality-check] [advice]
+        CheckQty2Quality(WarehouseReceiptHeader);
+
+        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then  // BEDAV TK 09.07.2015 Ticket 469
+            WarehouseReceiptHeader.TestField("Vendor Shipment No.");
+
+        if CreateInvoice then
+            WarehouseReceiptHeader.TestField("BET FN Vendor Invoice No");
+
+        // [advice]
+        if WarehouseReceiptHeader."BET FN Source Type" = Database::"BET FN Advice Line" then begin
+            WarehouseReceiptHeader.TestField("BET FN Create Advice", false);
+
+            if CreateInvoice then
+                WarehouseReceiptHeader.FieldError("BET FN Source Type", StrSubstNo(CannotBeErr, Database::"BET FN Advice Line"));
+        end else
+            WarehouseReceiptHeader.TestField("BET FN Finish Advice", false);
+
+        if WarehouseReceiptHeader."BET FN Create Advice" then
+            WarehouseReceiptHeader.TestField("BET FN Expected Receipt Date");
+
+        // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
+        BETFNLabelPrintJobMgt.BETFNCheckPrintJobWhsReceipt(WarehouseReceiptHeader);
+    end;
+
+    local procedure CheckQty2Quality(WhsRecHeader_PT: Record "Warehouse Receipt Header")
+    var
+        WhsRecLine: Record "Warehouse Receipt Line";
+        MustBeZeroInAllLinesErr: Label '''%1'' must be 0 in all lines if an advice should be created.', Comment = '%1';
+    begin
+        if not WhsRecHeader_PT."BET FN Create Advice" then
+            exit;
+
+        WhsRecLine.Reset();
+        WhsRecLine.SetRange("No.", WhsRecHeader_PT."No.");
+        WhsRecLine.SetFilter("BET FN Quantity To Rc Part QM", '<>%1', 0);
+
+        if not WhsRecLine.IsEmpty() then
+            Error(MustBeZeroInAllLinesErr, WhsRecLine.FieldCaption("BET FN Quantity To Rc Part QM"));
+    end;
+
+    /// <summary>
+    /// Fashion Funktionen nach Buchung
+    /// </summary>
+    local procedure ProcessAfterPosting(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        PostedWhseRcptHeader: Record "Posted Whse. Receipt Header";
+        AdviceMgt: Codeunit "BET FN Advice Mgt";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
+        v: Codeunit "Whse.-Post Receipt";
+    begin
+        // Nachgelagerte Lagerplatzpostenbuchung
+        RegisterWhseJnlLines();
+
+        if WarehouseReceiptHeader."Receiving No." <> '' then
+            PostedWhseRcptHeader.Get(WarehouseReceiptHeader."Receiving No.")
+        else
+            PostedWhseRcptHeader.Get(WarehouseReceiptHeader."Last Receiving No.");
+
+        // Einkaufsrechnung erstellen
+        if CreateInvoice then
+            CreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader, GuiAllowed());
+
+        // [advice]
+        if WarehouseReceiptHeader."BET FN Create Advice" then
+            AdviceMgt.CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptHeader."No.");
+
+        // [quality-check] Umlagerung QS für Bestellungen und Avise
+        Transfer2Quality(PostedWhseRcptHeader."No.");
+        CreateQSDocument(PostedWhseRcptHeader."No.");//BEDAV SF 27.05.16
+
+        // [intercompany]
+        if WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
+            ICPostingMgt.CheckIfInvoicesToUnpark(PostedWhseRcptHeader);
+
+        // [advice] Avis automatisch abschließen
+        AdviceMgt.FinishAdviceAfterPostingWhsReceipt(PostedWhseRcptHeader);
+    end;
+
+    local procedure RegisterWhseJnlLines()
+    var
+        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
+    begin
+        if not TempWarehouseJournalLine.IsTemporary() then
+            Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'RegisterWhseJnlLines');
+
+        TempWarehouseJournalLine.Reset();
+
+        if TempWarehouseJournalLine.Find('-') then begin
+            repeat
+                Clear(WhseJnlRegisterLine);
+                WhseJnlRegisterLine.RegisterWhseJnlLine(TempWarehouseJournalLine);
+            until TempWarehouseJournalLine.Next() = 0;
+
+            ClearWhseJnlBuffer();
+        end;
+    end;
+
+    procedure CreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; OpenPage: Boolean)
+    var
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        TempPurchRcptHeader: Record "Purch. Rcpt. Header" temporary;
+        SourcePurchaseHeader: Record "Purchase Header";
+        TempPurchaseHeaderCreated: Record "Purchase Header" temporary;
+        PurchaseHeader: Record "Purchase Header";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchGetReceipt: Codeunit "Purch.-Get Receipt";
+        PurchaseInvoices: Page "Purchase Invoices";
+    begin
+        // Einkaufsrechnung erstellen
+        PostedWhseReceiptLine.Reset();
+        PostedWhseReceiptLine.SetRange("No.", PostedWhseRcptHeader."No.");
+        PostedWhseReceiptLine.SetRange("Posted Source Document", PostedWhseReceiptLine."Posted Source Document"::"Posted Receipt");
+
+        if not PostedWhseReceiptLine.FindSet(false, false) then
+            exit;
+
+        repeat
+            if not TempPurchRcptHeader.Get(PostedWhseReceiptLine."Posted Source No.") then begin
+                Clear(TempPurchRcptHeader);
+                TempPurchRcptHeader."No." := PostedWhseReceiptLine."Posted Source No.";
+                TempPurchRcptHeader.Insert();
+
+                // WE kann verschiedene Zahlung an Kreditoren haben
+                // WE kann unterschiedliche Zahlungbedingungen haben
+                SourcePurchaseHeader.Get(SourcePurchaseHeader."Document Type"::Order, PostedWhseReceiptLine."Source No.");
+
+                TempPurchaseHeaderCreated.Reset();
+                TempPurchaseHeaderCreated.SetRange("Document Type", TempPurchaseHeaderCreated."Document Type"::Invoice);
+                TempPurchaseHeaderCreated.SetRange("Pay-to Vendor No.", SourcePurchaseHeader."Pay-to Vendor No.");
+                TempPurchaseHeaderCreated.SetRange("Payment Terms Code", SourcePurchaseHeader."Payment Terms Code");
+                TempPurchaseHeaderCreated.SetRange("Payment Method Code", SourcePurchaseHeader."Payment Method Code");
+
+                if not TempPurchaseHeaderCreated.FindFirst() then begin
+                    Clear(PurchaseHeader);
+                    PurchaseHeader."No." := '';
+                    PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Invoice;
+                    PurchaseHeader.Insert(true);
+
+                    PurchaseHeader.TransferFields(SourcePurchaseHeader, false);
+
+                    PurchaseHeader.Status := PurchaseHeader.Status::Open;
+                    PurchaseHeader."Document Date" := WorkDate();
+                    PurchaseHeader."Posting Date" := WorkDate();
+                    PurchaseHeader.Validate("Buy-from Vendor No.", SourcePurchaseHeader."Buy-from Vendor No.");
+
+                    if PurchaseHeader."Pay-to Vendor No." <> SourcePurchaseHeader."Pay-to Vendor No." then
+                        PurchaseHeader.Validate("Pay-to Vendor No.", SourcePurchaseHeader."Pay-to Vendor No.");
+
+                    if PurchaseHeader."Currency Code" <> SourcePurchaseHeader."Currency Code" then
+                        PurchaseHeader.Validate("Currency Code", SourcePurchaseHeader."Currency Code");
+
+                    PurchaseHeader.Validate("Payment Terms Code", SourcePurchaseHeader."Payment Terms Code");
+                    PurchaseHeader.Validate("Payment Method Code", SourcePurchaseHeader."Payment Method Code");
+
+                    PurchaseHeader."Ship-to Code" := SourcePurchaseHeader."Ship-to Code";
+                    PurchaseHeader."Ship-to Name" := SourcePurchaseHeader."Ship-to Name";
+                    PurchaseHeader."Ship-to Name 2" := SourcePurchaseHeader."Ship-to Name 2";
+                    PurchaseHeader."Ship-to Address" := SourcePurchaseHeader."Ship-to Address";
+                    PurchaseHeader."Ship-to Address 2" := SourcePurchaseHeader."Ship-to Address 2";
+                    PurchaseHeader."Ship-to City" := SourcePurchaseHeader."Ship-to City";
+                    PurchaseHeader."Ship-to Contact" := SourcePurchaseHeader."Ship-to Contact";
+                    PurchaseHeader."Ship-to Post Code" := SourcePurchaseHeader."Ship-to Post Code";
+                    PurchaseHeader."Ship-to County" := SourcePurchaseHeader."Ship-to County";
+                    PurchaseHeader."Ship-to Country/Region Code" := SourcePurchaseHeader."Ship-to Country/Region Code";
+                    PurchaseHeader."Sell-to Customer No." := SourcePurchaseHeader."Sell-to Customer No.";
+
+                    PurchaseHeader."Pay-to Name" := SourcePurchaseHeader."Pay-to Name";
+                    PurchaseHeader."Pay-to Name 2" := SourcePurchaseHeader."Pay-to Name 2";
+                    PurchaseHeader."Pay-to Address" := SourcePurchaseHeader."Pay-to Address";
+                    PurchaseHeader."Pay-to Address 2" := SourcePurchaseHeader."Pay-to Address 2";
+                    PurchaseHeader."Pay-to City" := SourcePurchaseHeader."Pay-to City";
+                    PurchaseHeader."Pay-to Contact" := SourcePurchaseHeader."Pay-to Contact";
+                    PurchaseHeader."Pay-to Post Code" := SourcePurchaseHeader."Pay-to Post Code";
+                    PurchaseHeader."Pay-to County" := SourcePurchaseHeader."Pay-to County";
+                    PurchaseHeader."Pay-to Country/Region Code" := SourcePurchaseHeader."Pay-to Country/Region Code";
+
+                    PurchaseHeader."Buy-from Vendor Name" := SourcePurchaseHeader."Buy-from Vendor Name";
+                    PurchaseHeader."Buy-from Vendor Name 2" := SourcePurchaseHeader."Buy-from Vendor Name 2";
+                    PurchaseHeader."Buy-from Address" := SourcePurchaseHeader."Buy-from Address";
+                    PurchaseHeader."Buy-from Address 2" := SourcePurchaseHeader."Buy-from Address 2";
+                    PurchaseHeader."Buy-from City" := SourcePurchaseHeader."Buy-from City";
+                    PurchaseHeader."Buy-from Contact" := SourcePurchaseHeader."Buy-from Contact";
+                    PurchaseHeader."Buy-from Post Code" := SourcePurchaseHeader."Buy-from Post Code";
+                    PurchaseHeader."Buy-from County" := SourcePurchaseHeader."Buy-from County";
+                    PurchaseHeader."Buy-from Country/Region Code" := SourcePurchaseHeader."Buy-from Country/Region Code";
+
+                    if SourcePurchaseHeader."BET FN Value Date Days" <> 0 then
+                        PurchaseHeader.Validate("BET FN Value Date Days", SourcePurchaseHeader."BET FN Value Date Days");
+
+                    PurchaseHeader."BET FN Shipping Agent Code" := SourcePurchaseHeader."BET FN Shipping Agent Code";
+                    PurchaseHeader."BET FN Shipping Agt Serv Code" := SourcePurchaseHeader."BET FN Shipping Agt Serv Code";
+                    PurchaseHeader."Shipment Method Code" := SourcePurchaseHeader."Shipment Method Code";
+                    PurchaseHeader."BET FN Order Season" := SourcePurchaseHeader."BET FN Order Season";
+                    PurchaseHeader."BET FN Order Type Variable" := SourcePurchaseHeader."BET FN Order Type Variable";
+
+                    PurchaseHeader."Vendor Invoice No." := PostedWhseRcptHeader."BET FN Vendor Invoice No";
+                    PurchaseHeader."BET FN Warehouse Receipt No" := PostedWhseRcptHeader."Whse. Receipt No.";
+
+                    PurchaseHeader.Validate("Shortcut Dimension 1 Code", SourcePurchaseHeader."Shortcut Dimension 1 Code");
+                    PurchaseHeader.Validate("Shortcut Dimension 2 Code", SourcePurchaseHeader."Shortcut Dimension 2 Code");
+                    PurchaseHeader.Validate("Posting Date", WorkDate());
+
+                    PurchaseHeader.Modify();
+
+                    CLEAR(TempPurchaseHeaderCreated);
+                    TempPurchaseHeaderCreated := PurchaseHeader;
+                    TempPurchaseHeaderCreated.Insert();
+                end else
+                    PurchaseHeader.Get(TempPurchaseHeaderCreated."Document Type", TempPurchaseHeaderCreated."No.");
+
+                PurchRcptLine.Reset();
+                PurchRcptLine.SetRange("Document No.", PostedWhseReceiptLine."Posted Source No.");
+                PurchRcptLine.SetRange("Pay-to Vendor No.", PurchaseHeader."Pay-to Vendor No.");
+                PurchRcptLine.SetRange("BET FN Complete In Invoice", false);
+                PurchRcptLine.SetRange("Currency Code", PurchaseHeader."Currency Code");
+
+                if not PurchRcptLine.IsEmpty() then begin
+                    PurchGetReceipt.SetPurchHeader(PurchaseHeader);
+                    PurchGetReceipt.CreateInvLines(PurchRcptLine);
+                end;
+            end;
+        until PostedWhseReceiptLine.Next() = 0;
+
+        if OpenPage then begin
+            PurchaseHeader.Reset();
+            PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Invoice);
+            PurchaseHeader.SetRange("BET FN Warehouse Receipt No", PostedWhseRcptHeader."Whse. Receipt No.");
+
+            PurchaseInvoices.SetTableView(PurchaseHeader);
+            PurchaseInvoices.Run();
+        end;
+    end;
+
+    /// <summary>
+    /// Umlagerung QS für Bestellungen und Avise
+    /// [quality-check] [advice]
+    /// </summary>
+    /// <param name="PostedWhsRecNo_P"></param>
+    procedure Transfer2Quality(PostedWhsRecNo: Code[20])
+    var
+        PostedWhsRecHeader: Record "Posted Whse. Receipt Header";
+        PostedWhsRecLine: Record "Posted Whse. Receipt Line";
+        ItemJnlLine: Record "Item Journal Line";
+        TempAdviceHeader: Record "BET FN Advice Header" temporary;
+        TempAdviceLine: Record "BET FN Advice Line" temporary;
+        AdviceLine: Record "BET FN Advice Line";
+        AdviceMgt: Codeunit "BET FN Advice Mgt";
+        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
+        Dialog: Dialog;
+        Index: Integer;
+        Count: Integer;
+        PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
+    begin
+        PostedWhsRecHeader.Get(PostedWhsRecNo);
+        if PostedWhsRecHeader."BET FN Create Advice" then
+            exit;
+
+        PostedWhsRecLine.Reset();
+        PostedWhsRecLine.SetRange("No.", PostedWhsRecHeader."No.");
+        PostedWhsRecLine.SetFilter("BET FN Quantity To Rc Part QM", '>%1', 0);
+        PostedWhsRecLine.SetFilter("Source Type", '%1|%2', Database::"Purchase Line", Database::"BET FN Advice Line");
+        if PostedWhsRecLine.Find('-') then begin
+            Dialog.Open(PostTransferQmLbl);
+            Count := PostedWhsRecLine.Count();
+            repeat
+                Index := Index + 1;
+                Dialog.Update(1, Round(Index / Count * 10000, 1));
+
+                Clear(TempAdviceHeader);
+                Clear(TempAdviceLine);
+
+                TempAdviceHeader."Target Location Code" := PostedWhsRecLine."Location Code";
+
+                TempAdviceLine."Document No." := PostedWhsRecLine."No.";
+                TempAdviceLine."Item No." := PostedWhsRecLine."Item No.";
+                TempAdviceLine."Variant Code" := PostedWhsRecLine."Variant Code";
+                TempAdviceLine."Qty.to Receive Part QM" := PostedWhsRecLine."BET FN Quantity To Rc Part QM";
+                TempAdviceLine."Line No." := PostedWhsRecLine."Line No.";
+                TempAdviceLine."Origin Order No." := PostedWhsRecLine."BET FN Order No";
+
+                Clear(AdviceMgt);
+                Clear(ItemJnlLine);
+                AdviceMgt.CreateItemJnlLineTransferQM(TempAdviceHeader, TempAdviceLine, ItemJnlLine, TempAdviceLine."Document No.");
+                Clear(ItemJnlPostLine);
+                ItemJnlPostLine.Run(ItemJnlLine);
+
+                if PostedWhsRecLine."Source Type" = Database::"BET FN Advice Line" then begin
+                    AdviceLine.LockTable();
+                    if AdviceLine.Get(PostedWhsRecLine."Source No.", PostedWhsRecLine."Source Line No.") then begin
+                        AdviceLine."Qty. Received Part QM" := AdviceLine."Qty. Received Part QM" +
+                                                                        PostedWhsRecLine."BET FN Quantity To Rc Part QM";
+                        AdviceLine."Qty.to Receive Part QM" := 0;
+                        AdviceLine.Modify();
+                    end;
+                end;
+            until PostedWhsRecLine.Next() = 0;
+
+            Dialog.Close();
+        end;
+    end;
+
+    /// <summary>
+    /// QS-Beleg erstellen
+    /// [quality-check]
+    /// </summary>
+    /// <param name="PostedWhsRecNo_P"></param>
+    local procedure CreateQSDocument(PostedWhsRecNo: Code[20])
+    var
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+        WhseReceiptQualityMgt: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
+    begin
+        if not PostedWhseReceiptHeader.Get(PostedWhsRecNo) then
+            exit;
+
+        Clear(WhseReceiptQualityMgt);
+        WhseReceiptQualityMgt.CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader);
+    end;
+
+    procedure FashionWhsePostingForWhseReceive(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    var
+        Location: Record Location;
+        WarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        WarehouseJournalLine2: Record "Warehouse Journal Line" temporary;
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        ItemTrackingManagement: Codeunit "Item Tracking Management";
+        NextLineNo: Integer;
+    begin
+        // beterna SKe 14.06.2019
+        // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Purch-Post
+        // Analog "Whse.-Post Receipt" PostWhseJnlLine()
+        if IsHandled then
+            exit;
+
+        BETFNBEWarehouseSetup.Get();
+
+        if not BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" then begin
+            IsHandled := false;
+            exit;
+        end;
+
+        if not TempWarehouseJournalLine.IsTemporary() then
+            Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'RegisterWhseJnlLines');
+
+        IsHandled := true;
+
+        Location.Get(PostedWhseReceiptLine."Location Code");    // must exist
+
+        InsertWhseItemEntryRelation(PostedWhseReceiptHeader, PostedWhseReceiptLine, TempTrackingSpecification);
+
+        if Location."Bin Mandatory" then begin
+            InsertTempWhseJnlLine(PostedWhseReceiptLine, WarehouseJournalLine);
+
+            WarehouseJournalLine.Get('', '', PostedWhseReceiptLine."Location Code", PostedWhseReceiptLine."Line No.");
+            WarehouseJournalLine."Line No." := 0;
+            WarehouseJournalLine."Reference No." := PostedWhseReceiptLine."Posted Source No.";
+            WarehouseJournalLine."Registering Date" := PostedWhseReceiptLine."Posting Date";
+            WarehouseJournalLine."Whse. Document Type" := WarehouseJournalLine."Whse. Document Type"::Receipt;
+            WarehouseJournalLine."Whse. Document No." := PostedWhseReceiptLine."No.";
+            WarehouseJournalLine."Whse. Document Line No." := PostedWhseReceiptLine."Line No.";
+            WarehouseJournalLine."Registering No. Series" := PostedWhseReceiptHeader."No. Series";
+            OnBeforeRegisterWhseJnlLines(WarehouseJournalLine2, PostedWhseReceiptHeader, PostedWhseReceiptLine);
+
+            ItemTrackingManagement.SplitWhseJnlLine(WarehouseJournalLine, WarehouseJournalLine2, TempTrackingSpecification, false);
+
+            if WarehouseJournalLine2.Find('-') then begin
+                TempWarehouseJournalLine.Reset();
+
+                if TempWarehouseJournalLine.FindLast() then
+                    NextLineNo := TempWarehouseJournalLine."Line No." + 10000
+                else
+                    NextLineNo := 10000;
+
+                repeat
+                    TempWarehouseJournalLine := WarehouseJournalLine2;
+                    TempWarehouseJournalLine."Line No." := NextLineNo;
+                    NextLineNo := NextLineNo + 10000;
+
+                    TempWarehouseJournalLine.Insert();
+                until WarehouseJournalLine2.Next() = 0;
+            end;
+        end;
+    end;
+
+    local procedure InsertWhseItemEntryRelation(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary)
+    var
+        WhseItemEntryRelation: Record "Whse. Item Entry Relation";
+        TempWhseItemEntryRelation: Record "Whse. Item Entry Relation" temporary;
+    begin
+        // beterna SKe 14.06.2019
+        // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()
+        TempWhseSplitSpecification.Reset();
+
+        if TempWhseSplitSpecification.Find('-') then
+            repeat
+                WhseItemEntryRelation.InitFromTrackingSpec(TempWhseSplitSpecification);
+                WhseItemEntryRelation.SetSource(Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
+                WhseItemEntryRelation.Insert();
+            until TempWhseSplitSpecification.Next() = 0;
+    end;
+
+    local procedure InsertTempWhseJnlLine(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var WarehouseJournalLine: Record "Warehouse Journal Line" temporary)
+    var
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
+        Location: Record Location;
+        SourceCodeSetup: Record "Source Code Setup";
+        ItemUnitofMeasure: Record "Item Unit of Measure";
+        ItemTrackingManagement: Codeunit "Item Tracking Management";
+        BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
+        WMSManagement: Codeunit "WMS Management";
+    begin
+        // beterna SKe 14.06.2019
+        // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
+        WarehouseJournalLine.Init();
+        WarehouseJournalLine."Entry Type" := WarehouseJournalLine."Entry Type"::"Positive Adjmt.";
+        WarehouseJournalLine."Line No." := PostedWhseRcptLine."Line No.";
+        WarehouseJournalLine."Location Code" := PostedWhseRcptLine."Location Code";
+        WarehouseJournalLine."To Zone Code" := PostedWhseRcptLine."Zone Code";
+        WarehouseJournalLine."To Bin Code" := PostedWhseRcptLine."Bin Code";
+        WarehouseJournalLine."Item No." := PostedWhseRcptLine."Item No.";
+        WarehouseJournalLine.Description := PostedWhseRcptLine.Description;
+
+        Location.Get(PostedWhseRcptLine."Location Code");   // must exist
+
+        if Location."Directed Put-away and Pick" then begin
+            WarehouseJournalLine."Qty. (Absolute)" := PostedWhseRcptLine.Quantity;
+            WarehouseJournalLine."Unit of Measure Code" := PostedWhseRcptLine."Unit of Measure Code";
+            WarehouseJournalLine."Qty. per Unit of Measure" := PostedWhseRcptLine."Qty. per Unit of Measure";
+
+            if not ItemUnitofMeasure.Get(PostedWhseRcptLine."Item No.", PostedWhseRcptLine."Unit of Measure Code") then
+                ItemUnitofMeasure.Init();
+
+            WarehouseJournalLine.Cubage := Abs(WarehouseJournalLine."Qty. (Absolute)") * ItemUnitofMeasure.Cubage;
+            WarehouseJournalLine.Weight := Abs(WarehouseJournalLine."Qty. (Absolute)") * ItemUnitofMeasure.Weight;
+        end else begin
+            WarehouseJournalLine."Qty. (Absolute)" := PostedWhseRcptLine."Qty. (Base)";
+            WarehouseJournalLine."Unit of Measure Code" := WMSManagement.GetBaseUOM(PostedWhseRcptLine."Item No.");
+            WarehouseJournalLine."Qty. per Unit of Measure" := 1;
+        end;
+
+        WarehouseJournalLine."Qty. (Absolute, Base)" := PostedWhseRcptLine."Qty. (Base)";
+        WarehouseJournalLine."User ID" := UserId();
+        WarehouseJournalLine."Variant Code" := PostedWhseRcptLine."Variant Code";
+        WarehouseJournalLine.SetSource(PostedWhseRcptLine."Source Type", PostedWhseRcptLine."Source Subtype", PostedWhseRcptLine."Source No.", PostedWhseRcptLine."Source Line No.", 0);
+        WarehouseJournalLine."Source Document" := PostedWhseRcptLine."Source Document";
+
+        SourceCodeSetup.Get();
+
+        case PostedWhseRcptLine."Source Document" of
+            PostedWhseRcptLine."Source Document"::"Purchase Order":
+                begin
+                    WarehouseJournalLine."Source Code" := SourceCodeSetup.Purchases;
+                    WarehouseJournalLine."Reference Document" := WarehouseJournalLine."Reference Document"::"Posted Rcpt.";
+                end;
+            PostedWhseRcptLine."Source Document"::"Sales Order":
+                begin
+                    WarehouseJournalLine."Source Code" := SourceCodeSetup.Sales;
+                    WarehouseJournalLine."Reference Document" := WarehouseJournalLine."Reference Document"::"Posted Shipment";
+                end;
+            PostedWhseRcptLine."Source Document"::"Purchase Return Order":
+                begin
+                    WarehouseJournalLine."Source Code" := SourceCodeSetup.Purchases;
+                    WarehouseJournalLine."Reference Document" := WarehouseJournalLine."Reference Document"::"Posted Rtrn. Shipment";
+                end;
+            PostedWhseRcptLine."Source Document"::"Sales Return Order":
+                begin
+                    WarehouseJournalLine."Source Code" := SourceCodeSetup.Sales;
+                    WarehouseJournalLine."Reference Document" := WarehouseJournalLine."Reference Document"::"Posted Rtrn. Rcpt.";
+                end;
+            PostedWhseRcptLine."Source Document"::"Inbound Transfer":
+                begin
+                    WarehouseJournalLine."Source Code" := SourceCodeSetup.Transfer;
+                    WarehouseJournalLine."Reference Document" := WarehouseJournalLine."Reference Document"::"Posted T. Receipt";
+                end;
+        end;
+
+        // analog COD5760 CreateWhseJnlLine
+        BETFNWhsePostRcptFuncs.BETFNFillFNFieldsOnWarehouseJournalLine(WarehouseJournalLine, PostedWhseRcptLine);
+        OnBeforeInsertTempWhseJnlLine(WarehouseJournalLine, PostedWhseRcptLine);
+
+        ItemTrackingManagement.GetWhseItemTrkgSetup(PostedWhseRcptLine."Item No.", WhseItemTrackingSetup);
+
+        if WhseItemTrackingSetup."Serial No. Required" then
+            PostedWhseRcptLine.TestField("Qty. per Unit of Measure", 1);
+
+        CheckWhseJnlLine(WarehouseJournalLine);
+        WarehouseJournalLine.Insert();
+    end;
+
+    local procedure CheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
+    var
+        WMSManagement: Codeunit "WMS Management";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckWhseJnlLine(TempWhseJnlLine, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        WMSManagement.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTempWhseJnlLine(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRegisterWhseJnlLines(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
+    end;
+
+    var
+        TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        CreateInvoice: Boolean;
+        RecordIsNotTemporaryErr: Label 'The record variable ''%1'' in function ''%2'' must be temporary.';
+}

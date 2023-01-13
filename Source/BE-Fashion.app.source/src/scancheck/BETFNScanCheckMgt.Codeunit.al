@@ -1027,7 +1027,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         Assignable_L: Decimal;
         QtyToAssign_L: Decimal;
         LineNo_L: Integer;
@@ -1095,7 +1095,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             until ScanCheckLine_LT.Next() = 0;
             WarehouseReceiptLine_LT.Reset();
             WarehouseReceiptLine_LT.SetRange("No.", ScanCheckLine_LT."Source ID");
-            WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
+
+            BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine_LT);
         end;
 
         DialogMgt_LC.CloseDialog();
