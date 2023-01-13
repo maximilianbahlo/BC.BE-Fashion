@@ -682,12 +682,23 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field39Editable_G: Boolean;
         [InDataSet]
         Field40Editable_G: Boolean;
+        BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
+
+    /// <summary>
+    /// #region [store-manager]
+    /// </summary>
+    /// <param name="BETFNTypeofSorting"></param>
+    procedure SetStoremanagerLocationSorting(BETFNTypeofSorting: Enum "BET FN Type of Sorting")
+    begin
+        BETFNTypeofSortingGlobal := BETFNTypeofSorting;
+    end;
 
     procedure CallInventoryMatrixCreation(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
     begin
         CreateInventoryMatrix_LC.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
+        CreateInventoryMatrix_LC.SetStoremanagerLocationSorting(BETFNTypeofSortingGlobal);
         CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P,
                                                    ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P); //BEDAV SF 22.02.16 ShowWhsShipment_P
     end;

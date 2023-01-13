@@ -88,6 +88,13 @@ codeunit 5079291 "BET FN Checklist Mgt"
         ItemRequestSetupDescriptionTxt: Label 'Make general item request settings.';
         ItemRequestSetupKeywordsTxt: Label 'Item Request';
 
+        #region [store-manager]
+        StoremanagerSetupShortTitleTxt: Label 'Mobile Storemanager';
+        StoremanagerSetupTitleTxt: Label 'Mobile Storemanager Setup';
+        StoremanagerSetupDescriptionTxt: Label 'Make general mobile storemanager settings.';
+        StoremanagerSetupKeywordsTxt: Label 'Mobile Storemanager';
+    #endregion [store-manager]
+
 
     procedure RegisterManualSetups()
     var
@@ -160,5 +167,9 @@ codeunit 5079291 "BET FN Checklist Mgt"
         // [item-request] Item Request Setup
         GuidedExperience.InsertManualSetup(ItemRequestSetupTitleTxt, ItemRequestSetupShortTitleTxt, ItemRequestSetupDescriptionTxt, 3, ObjectType::Page,
       Page::"BET FN Item Request Setup", ManualSetupCategory::"BET FN BE-Fashion", ItemRequestSetupKeywordsTxt);
+
+        // [store-manager] Store Manager Setup
+        GuidedExperience.InsertManualSetup(ItemRequestSetupTitleTxt, StoremanagerSetupShortTitleTxt, StoremanagerSetupDescriptionTxt, 3, ObjectType::Page,
+      Page::"BET FN Mob Storemanager Setup", ManualSetupCategory::"BET FN BE-Fashion", StoremanagerSetupKeywordsTxt);
     end;
 }

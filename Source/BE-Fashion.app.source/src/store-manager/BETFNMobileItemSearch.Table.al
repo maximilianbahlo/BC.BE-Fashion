@@ -1,0 +1,27 @@
+/// <summary>
+/// [store-manager]
+/// Modules: 
+/// </summary>
+table 5079301 "BET FN Mobile Item Search"
+{
+    DataClassification = CustomerContent;
+    TableType = Temporary;
+    Caption = 'Item Information';
+
+    fields
+    {
+        field(1; Barcode; Code[50])
+        {
+            Caption = 'Barcode';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Barcode")
+        {
+            Clustered = true;
+        }
+    }
+
+}

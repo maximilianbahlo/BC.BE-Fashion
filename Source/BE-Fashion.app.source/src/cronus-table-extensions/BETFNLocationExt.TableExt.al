@@ -65,6 +65,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
+        #region [store-manager]
+        field(5079353; "BET FN Store Manager Sequence"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Store Manager Sequence';
+        }
+        #endregion [store-manager]
         #region [nos]
         field(5079242; "BET FN Replenishment From Loc"; Code[10])
         {

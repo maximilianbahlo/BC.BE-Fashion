@@ -21,6 +21,16 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     var
         ItemsWithInventoryOnly_G: Boolean;
         CurrSizeLineNo_G: Integer;
+        BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
+
+    /// <summary>
+    /// #region [store-manager]
+    /// </summary>
+    /// <param name="BETFNTypeofSorting"></param>
+    procedure SetStoremanagerLocationSorting(BETFNTypeofSorting: Enum "BET FN Type of Sorting")
+    begin
+        BETFNTypeofSortingGlobal := BETFNTypeofSorting;
+    end;
 
     procedure StartCreateMatrix(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
@@ -41,6 +51,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     begin
         //FN ROP 12.06.18...Sizes_L[20] --> Sizes_L[40]
         Location_LT.Reset();
+        if BETFNTypeofSortingGlobal <> BETFNTypeofSortingGlobal::Default then
+            Location_LT.SetCurrentKey("BET FN Store Manager Sequence");
         Location_LT.SetFilter(Code, InventoryMatrixFilter_PT.GetFilter("Location Filter"));
 
         if (not ShowInventory_P) and (not ShowSale_P) and (not ShowPurchase_P) and (not ShowSalesOrder_P) and (not ShowPurchaseOrder_P)
@@ -105,7 +117,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                                        ColourAssigned_LT."Colour Code",
                                                                        SizeRunsAssigned_LT."Size Run", '')
                                             then begin
-                                                Location_LT.Find('-');
+                                                Location_LT.FindSet();
                                                 // Zahlen für Gesamtunternehmen (lagerortunabhängig)...
                                                 if (InventoryMatrixFilter_PT.GetFilter("Location Filter") = '') and
                                                    CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.",

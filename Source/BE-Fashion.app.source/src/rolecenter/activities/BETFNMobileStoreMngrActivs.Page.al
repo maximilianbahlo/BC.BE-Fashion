@@ -1,3 +1,7 @@
+/// <summary>
+/// [store-manager]
+/// Modules:
+/// </summary>
 page 5232668 "BET FN Mobile Storemngr Activs"
 {
     Caption = 'Activities';
@@ -10,18 +14,17 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         {
             cuegroup("Item Managment")
             {
-                Caption = 'Item Managment';
+                Caption = 'Item Management';
                 actions
                 {
-                    action("Item Info")
+                    action("Manager")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Info';
-                        ToolTip = 'View information about the items.';
-                        Image = TileBlue;
-
-                        RunObject = Page "Item List";
-                        RunPageMode = View;
+                        Caption = 'Item Information';
+                        ToolTip = 'Item information.';
+                        Image = TileViolet;
+                        RunObject = Page "BET FN Mobile Item Search";
+                        //RunPageMode = Edit;
                     }
                     action("Item Search")
                     {
@@ -33,11 +36,11 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         RunObject = Page "BET FN Item Search";
                         RunPageMode = Edit;
                     }
-                    action("New Item Request")
+                    action("Item Request")
                     {
                         ApplicationArea = All;
-                        Caption = 'Create new item request';
-                        ToolTip = 'Create new item request.';
+                        Caption = 'Create Item Request';
+                        ToolTip = 'Create item request.';
                         Image = TileBlue;
 
                         RunObject = Page "BET FN Item Request";
@@ -75,6 +78,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         ToolTip = 'Search a Contact or Customer.';
                         Image = TileGreen;
                         RunObject = Page "BET FN Customer Search";
+                    }
+                    action("Create Contact")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Create Contact';
+                        ToolTip = 'Creates new Contact.';
+                        Image = TileOrange;
+                        RunObject = Page "BET FN Mobile Contact Creation";
+                        RunPageMode = Create;
                     }
                 }
             }

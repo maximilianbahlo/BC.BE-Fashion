@@ -101,6 +101,13 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
                 }
+                #region [store-manager]
+                field("BET FN Store Manager Sequence"; Rec."BET FN Store Manager Sequence")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Store Manager Sequence.';
+                }
+                #endregion [store-manager]
                 field("BET FN Active"; Rec."BET FN Active")
                 {
                     ApplicationArea = All;
