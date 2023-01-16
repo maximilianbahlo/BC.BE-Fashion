@@ -50,12 +50,15 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
         PriceManagement_PT.TestField(Status, PriceManagement_PT.Status::Released);
 
+        // this must be possible if the price in all customer price groups is reduced an the items are not in any store with a specific customer price group
+        /*
         PriceManagement_PT.CalcFields("Expected Reduction Amount");
         if PriceManagement_PT."Expected Reduction Amount" = 0 then begin
             if GuiAllowed() then
                 Error(NothingToPostMsg);
             exit;
         end;
+        */
 
         if GuiAllowed() then
             DialogMgt_LC.OpenDialog(PriceMgtDetailLine_LT.Count(), PostingDocumentTxt);
