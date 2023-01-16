@@ -665,8 +665,8 @@ codeunit 5079252 "BET FN Price Mgt"
                                         BETFNPriceMgtDetailLine."Item No.",
                                         VariantCode, Item."Base Unit of Measure",
                                         CustomerPriceGroup."BET FN Currency Code",
-                                        PriceListHeader."Source Type",
-                                        PriceListHeader."Source No.",
+                                        PriceListHeader."Source Type"::"Customer Price Group",
+                                        BETFNPriceMgtDetailLine."Customer Price Group",
                                         BETFNPriceMgtDetailLine."Reduction Date",
                                         BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
                                         0,
@@ -677,19 +677,22 @@ codeunit 5079252 "BET FN Price Mgt"
                                         BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
                                         );
         end else begin
-            if (PriceListLine."Starting Date" = BETFNPriceMgtDetailLine."Reduction Date") and CheckNewVariantPrices(BETFNPriceMgtDetailLine) then begin
-                // Keep & update existing price line if variant-specific prices have not been defined. Calculate VAT if neccessary.
-                if not PriceListLine."Price Includes VAT" then begin
-                    if (VATPostingSetup."VAT Bus. Posting Group" <> Item."VAT Bus. Posting Gr. (Price)") and (VATPostingSetup."VAT Prod. Posting Group" <> Item."VAT Prod. Posting Group") then
-                        VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group");
+            if (PriceListLine."Starting Date" = BETFNPriceMgtDetailLine."Reduction Date") then begin
+                // CAUTION: the function CheckNewVariantPrices returns true if there are no different variant prices
+                if not CheckNewVariantPrices(BETFNPriceMgtDetailLine) then begin
+                    // Keep & update existing price line if variant-specific prices have not been defined. Calculate VAT if neccessary.
+                    if not PriceListLine."Price Includes VAT" then begin
+                        if (VATPostingSetup."VAT Bus. Posting Group" <> Item."VAT Bus. Posting Gr. (Price)") and (VATPostingSetup."VAT Prod. Posting Group" <> Item."VAT Prod. Posting Group") then
+                            VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group");
 
-                    if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then begin
-                        PriceListLine."Unit Price" := Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)" /
-                                                        (1 + VATPostingSetup."VAT %" / 100), 0.00001);
-                    end;
-                end else
-                    PriceListLine."Unit Price" := BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)";
-                PriceListLine.Modify(true);
+                        if VATPostingSetup."VAT Calculation Type" = VATPostingSetup."VAT Calculation Type"::"Normal VAT" then begin
+                            PriceListLine."Unit Price" := Round(BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)" /
+                                                            (1 + VATPostingSetup."VAT %" / 100), 0.00001);
+                        end;
+                    end else
+                        PriceListLine."Unit Price" := BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)";
+                    PriceListLine.Modify(true);
+                end;
             end else begin
                 // Individual variant price existing -> create new price line
                 CreateSalesPriceListHeader(PriceListHeader,
@@ -850,8 +853,13 @@ codeunit 5079252 "BET FN Price Mgt"
     local procedure SetEndingDateOnExistingPriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
     var
         PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
+        TempPriceListHeader: Record "Price List Header" temporary;
         EndingDate: Date;
+        PriceListManagement: Codeunit "Price List Management";
+        BETFNC7017PrLiManagemManEH: Codeunit "BET FN C7017PrLiManagemManEH";
+        RecordNoTemporaryErr: Label 'The variable ''%1'' of record ''%2'' must be temporary.';
     begin
         PriceListLine.Reset();
         PriceListLine.SetCurrentKey("Price List Code", "Line No.");
@@ -867,8 +875,16 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceListLine.SetFilter("Variant Code", '%1|%2', '', BETFNPriceMgtDetailLine."Variant Code");
         PriceListLine.SetFilter("Starting Date", '<%1', BETFNPriceMgtDetailLine."Reduction Date");
         PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
-        if PriceListLine.FindSet(true, false) then
+        if PriceListLine.FindSet(true, false) then begin
+            if not TempPriceListHeader.IsTemporary then
+                Error(RecordNoTemporaryErr, 'TempPriceListHeader', TempPriceListHeader.TableCaption);
+
+            TempPriceListHeader.Reset();
+            TempPriceListHeader.DeleteAll();
+
             repeat
+                PriceListLine2 := PriceListLine;
+
                 if PriceListLine."Price List Code" <> PriceListHeader.Code then
                     PriceListHeader.Get(PriceListLine."Price List Code");
 
@@ -877,10 +893,28 @@ codeunit 5079252 "BET FN Price Mgt"
                 if (PriceListHeader."Ending Date" = EndingDate) or (PriceListHeader."Allow Updating Defaults") then begin
                     PriceListLine.Validate("Ending Date", EndingDate);
                     PriceListLine.Modify(true);
+
+                    // CAUTION: if the current price is active, it must be kept active!! Otherwise the current price may not be valid until the new price gets valid
+                    if not TempPriceListHeader.Get(PriceListHeader.Code) and (PriceListLine2.Status <> PriceListLine.Status) and (PriceListLine2.Status = PriceListLine2.Status::Active) then begin
+                        TempPriceListHeader := PriceListHeader;
+                        TempPriceListHeader.Insert();
+                    end;
                 end;
-            // update ending price if allowed #todo
-            // kopf beenden, wenn keine abweichenden zeilen
             until PriceListLine.Next() = 0;
+
+            TempPriceListHeader.Reset();
+
+            if TempPriceListHeader.Find('-') then begin
+                BindSubscription(BETFNC7017PrLiManagemManEH);
+
+                repeat
+                    PriceListHeader.Get(TempPriceListHeader.Code);  // must exist
+                    PriceListManagement.ActivateDraftLines(PriceListHeader);
+                until TempPriceListHeader.Next() = 0;
+
+                UnbindSubscription(BETFNC7017PrLiManagemManEH);
+            end;
+        end;
     end;
 
     procedure GetLastEntryNo(PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Integer
