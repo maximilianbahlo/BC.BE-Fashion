@@ -101,7 +101,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079344; "BET FN Active"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Activ';
+            Caption = 'Active';
         }
         field(5079345; "BET FN Main Warehouse"; Boolean)
         {
