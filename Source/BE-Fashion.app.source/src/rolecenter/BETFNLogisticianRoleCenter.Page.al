@@ -34,9 +34,17 @@ page 5232603 "BET FN Logistician Role Center"
             {
                 ApplicationArea = All;
             }
+            part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
+            {
+                ApplicationArea = Basic, Suite;
+            }
             part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
+                Visible = false;
+                ObsoleteTag = '21.0';
             }
             part(Control5079241; "Generic Chart")
             {

@@ -21,9 +21,17 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 AccessByPermission = TableData "Acc. Schedule Name" = R;
                 Caption = 'Key Performance Indicators';
             }
+            part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
+            {
+                ApplicationArea = Basic, Suite;
+            }
             part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
             {
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
+                Visible = false;
+                ObsoleteTag = '21.0';
             }
         }
     }
