@@ -36,12 +36,12 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         RunObject = Page "BET FN Item Search";
                         RunPageMode = Edit;
                     }
-                    action("Item Request")
+                    action("Create Item Request")
                     {
                         ApplicationArea = All;
                         Caption = 'Create Item Request';
                         ToolTip = 'Create item request.';
-                        Image = TileBlue;
+                        Image = TileRed;
 
                         RunObject = Page "BET FN Item Request";
                         RunPageMode = Create;
@@ -90,6 +90,29 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     }
                 }
             }
+            cuegroup("Item Request")
+            {
+                Caption = 'Item Request';
+                field("Item Request To Ship"; Rec."Item Request To Ship")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
+                    DrillDownPageID = "Transfer Orders";
+                }
+                field("Received not informed"; Rec."Received not informed")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
+                    DrillDownPageID = "BET FN Item Requests";
+                }
+                field("Canceled not informed"; Rec."Canceled not informed")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
+                    DrillDownPageID = "BET FN Item Requests";
+                }
+            }
+
         }
     }
 }
