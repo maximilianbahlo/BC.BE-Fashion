@@ -26,8 +26,6 @@ resources:
 
 pool:
   name: BC.BE-Fashion
-  demands:
-    Agent.ComputerName -equals BETLPZSRV01
   timeoutInMinutes: 180
   cancelTimeoutInMinutes: 30
 
