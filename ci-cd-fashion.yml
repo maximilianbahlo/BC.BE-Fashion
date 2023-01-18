@@ -50,7 +50,7 @@ extends:
         feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
         view: 'BC21'
         definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
-        version: 'latest'
+        version: '21.1.2.47104'
         downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
     - task: CopyFiles@2
       displayName: 'Copy \nuget apps to .alpackages'
