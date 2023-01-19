@@ -40,6 +40,7 @@ extends:
     RunPublishPackagesStage: true
     RunAppSourceValidationStage: false
     RunRunTestsStage: false
+    DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadUniversalPackages:
     - task: DownloadPackage@1
       displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
