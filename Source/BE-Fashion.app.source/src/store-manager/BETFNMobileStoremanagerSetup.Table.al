@@ -18,6 +18,11 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             Caption = 'Type of Location Sorting';
         }
+        field(10; "Allow Pr. Ship. Lbl Pb./Rest."; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Allow Print Shipping Label Pullback/Restacking';
+        }
     }
 
     keys

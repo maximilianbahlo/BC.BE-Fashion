@@ -28,6 +28,8 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         // beterna CLI 02.07.19
         // ersetzt COD5707 TransferOrder-Post + Print
         // BEDAV USC  02.10.15: Selection Option WithoutTransit ergänzt
+        IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
+
         if TransHeader_PT."In-Transit Code" = '' then
             DefaultNumber_L := Selection_L::WithoutTransit
         else begin
@@ -84,9 +86,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
             end;
             PrintReport(TransHeader_PT, Selection_L);
         end;
-
-
-        IsHandled_P := true;
     end;
 
     procedure PrintReport(TransHeaderSource: Record "Transfer Header"; Selection: Option " ",Shipment,Receipt,WithoutTransit)

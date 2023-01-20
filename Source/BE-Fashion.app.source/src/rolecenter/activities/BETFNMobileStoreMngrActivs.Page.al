@@ -112,7 +112,161 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     DrillDownPageID = "BET FN Item Requests";
                 }
             }
+            group(RestackingCueGroups)
+            {
+                Caption = 'Restacking';
 
+                cuegroup(Restacking)
+                {
+                    Caption = 'Restacking Requests';
+
+                    field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of Restacking Scan Requests not started.';
+                    }
+                    field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of started Restacking Scan Requests not finished.';
+                    }
+                }
+                cuegroup(RestackingActions)
+                {
+                    Caption = 'Tasks';
+
+                    actions
+                    {
+                        action(ScanRestacking)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Scan Restacking Request';
+                            ToolTip = 'Scan a printed Restacking Request.';
+                            Image = TileYellow;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Create Transfer");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+
+                        action(FinishRestacking)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Finish Restacking Request';
+                            ToolTip = 'Finish a scanned Restacking Request.';
+                            Image = TileGreen;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Finish Document");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+                    }
+                }
+            }
+            group(PullbackCueGroups)
+            {
+                Caption = 'Pullback';
+                cuegroup(Pullback)
+                {
+                    Caption = 'Pullback Requests';
+
+                    field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Loc. Scan not started field.';
+                    }
+                    field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Loc. Scan started and not finished field.';
+                    }
+                }
+                cuegroup(PullbackActions)
+                {
+                    Caption = 'Tasks';
+
+                    actions
+                    {
+                        action(ScanPullback)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Scan Pullback Request';
+                            ToolTip = 'Scan a printed Pullback Request.';
+                            Image = TileYellow;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Create Transfer");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+
+                        action(FinishPullback)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Finish Pullback Request';
+                            ToolTip = 'Finish a scanned Pullback Request.';
+                            Image = TileGreen;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Finish Document");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+                    }
+                }
+            }
         }
     }
+
+    trigger OnOpenPage()
+    begin
+        if not Rec.Get() then begin
+            Clear(Rec);
+            Rec.Insert();
+        end;
+
+        GetFilterValues();
+    end;
+
+    procedure GetFilterValues()
+    var
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        LocationFilter: Text;
+    begin
+        LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
+
+        if LocationFilter = '' then
+            LocationFilter := BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId());
+
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Location Filter", LocationFilter);
+        Rec.FilterGroup(0);
+    end;
 }

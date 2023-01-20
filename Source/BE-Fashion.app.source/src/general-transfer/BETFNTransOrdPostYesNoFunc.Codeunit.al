@@ -27,6 +27,9 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
     begin
         // beterna CLI 02.07.19
         // ersetzt COD5706 TransferOrder-Post (Yes/No)
+
+        IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
+
         if TransHeader_PT."In-Transit Code" = '' then
             DefaultNumber_L := 3
         else begin
@@ -79,8 +82,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
                     TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);
             end;
         end;
-
-        IsHandled_P := true;
     end;
 
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")

@@ -176,6 +176,60 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(80; "Rest. No of L Scan not starte"; Integer)
+        {
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan started" = const(false)));
+            Caption = 'Loc. Scan not started';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(81; "Rest. No of L Scan start nfin"; Integer)
+        {
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan started" = const(true),
+                                                                        "Scan finished" = const(false)));
+            Caption = 'Loc. Scan started and not finished';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(82; "Rest. No of L Scan finished"; Integer)
+        {
+            CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan started" = const(true),
+                                                                        "Scan finished" = const(true),
+                                                                        "Document finished" = const(false)));
+            Caption = 'Loc. Scan finished';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(90; "No. of Loc. Scan not started"; Integer)
+        {
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan Started" = const(false)));
+            Caption = 'Loc. Scan not started';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(91; "No. of Loc. Scan startnot fin"; Integer)
+        {
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan Started" = const(true),
+                                                                        "Scan Finished" = const(false)));
+            Caption = 'Loc. Scan started and not finished';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(92; "No. of Loc. Scan finished"; Integer)
+        {
+            CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
+                                                                        "Scan Started" = const(true),
+                                                                        "Scan Finished" = const(true),
+                                                                        "Document Finished" = const(false)));
+            Caption = 'Loc. Scan finished';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys

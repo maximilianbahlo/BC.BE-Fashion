@@ -278,6 +278,10 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup.Redistribution := NoSeries.Code;
 
         Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'RÜCKZUG', 'Nummerserie Rückzüge', true, false, 'RZ000000001', '');
+        BETFNFashionSetup."Pull Back Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, 'L000001', '');
         BETFNFashionSetup."Process Chain Nos." := NoSeries.Code;
 
