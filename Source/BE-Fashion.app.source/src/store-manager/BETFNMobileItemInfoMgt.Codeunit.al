@@ -20,6 +20,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         FoundItemVariant: Boolean;
         EANCode: Code[20];
         EANNotExistLbl: Label 'Barcode %1 doesn''t exist.';
+        ItemVarNotExistErr: Label 'Item %1 has no item variants.';
     begin
         if BETFNMobileItemSearch.Barcode = ' ' then begin
             exit;
@@ -47,7 +48,8 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
                 If ItemReference.FindFirst() then begin
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", ItemReference."Item No.");
-                    ItemVariant.FindFirst();
+                    if not ItemVariant.FindFirst() then
+                        Error(ItemVarNotExistErr, ItemReference."Item No.");
                     FoundItemVariant := true;
                 end;
             end;
@@ -59,7 +61,8 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
             Item.SetRange("Vendor Item No.", BETFNMobileItemSearch.Barcode);
             ItemVariant.Reset();
             ItemVariant.SetRange("Item No.", Item."No.");
-            ItemVariant.FindFirst();
+            if not ItemVariant.FindFirst() then
+                Error(ItemVarNotExistErr, Item."No.");
             FoundItemVariant := true;
         end;
 

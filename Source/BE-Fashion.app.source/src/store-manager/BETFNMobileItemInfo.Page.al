@@ -340,7 +340,10 @@ page 5232693 "BET FN Mobile Item Info"
     begin
 
         CurrPage.ItemAttributesFactBox.PAGE.LoadItemAttributesData(Rec."Item No.");
+    end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
         if Rec."FDim1 Description" <> '' then
             FDim1Visible := true
         else

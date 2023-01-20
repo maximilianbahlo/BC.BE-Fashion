@@ -33,6 +33,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
                     ApplicationArea = All;
+                    Caption = 'Description';
                     Tooltip = 'Specifies the Washing Label Description.';
                 }
             }
