@@ -128,7 +128,11 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
         ReturnOrderTxt: Label 'Return Order';
         CreditMemoTxt: Label 'Credit Memo';
         InvalidSourceDocumentErr: Label 'The source document ''%1'' of warehouse shipment ''%2'' is invalid.', Comment = '%1 source type, %2 warehouse shipment no.';
+        IsHandled: Boolean;
     begin
+        OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader, TempBETSALShLabelBufHeader, IsHandled);
+        If IsHandled then
+            exit;
         WarehouseShipmentHeader.TestField("No.");
 
         WarehouseShipmentLine.Reset();
@@ -206,6 +210,11 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcCustomsDeclarationAmountFromPackageHeader(PackageHeader: Record "BET FN Package Header"; BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header"; var CustomsDeclarationAmount: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: boolean)
     begin
     end;
 }
