@@ -103,46 +103,46 @@ page 5232574 "BET FN Open Tasks"
                     DrillDownPageID = "Warehouse Receipts";
                 }
             }
-            cuegroup("Omni Channel") // Not working yet
-            {
-                Caption = 'Omnichannel';
-                field("Delivery To Store To Scan"; 1)
-                {
-                    Caption = 'Delivery to Store';
-                    ToolTip = 'Specifies the value of the Delivery to Store field.';
-                    ApplicationArea = All;
+            // cuegroup("Omni Channel") // Not working yet
+            // {
+            //     Caption = 'Omnichannel';
+            //     field("Delivery To Store To Scan"; 1)
+            //     {
+            //         Caption = 'Delivery to Store';
+            //         ToolTip = 'Specifies the value of the Delivery to Store field.';
+            //         ApplicationArea = All;
 
-                    trigger OnDrillDown()
-                    begin
-                        // ClickedTile_G := ClickedTile_G::DelToStore;
-                        CurrPage.Close();
-                    end;
-                }
-                field("Click And Reserve To Scan"; 5)
-                {
-                    Caption = 'Click and Reserve';
-                    ToolTip = 'Specifies the value of the Click and Reserve field.';
-                    ApplicationArea = All;
+            //         trigger OnDrillDown()
+            //         begin
+            //             // ClickedTile_G := ClickedTile_G::DelToStore;
+            //             CurrPage.Close();
+            //         end;
+            //     }
+            //     field("Click And Reserve To Scan"; 5)
+            //     {
+            //         Caption = 'Click and Reserve';
+            //         ToolTip = 'Specifies the value of the Click and Reserve field.';
+            //         ApplicationArea = All;
 
-                    trigger OnDrillDown()
-                    begin
-                        // ClickedTile_G := ClickedTile_G::ClickReserve;
-                        CurrPage.Close();
-                    end;
-                }
-                field("Click And Collect To Scan"; 5)
-                {
-                    Caption = 'Click and Collect';
-                    ToolTip = 'Specifies the value of the Click and Collect field.';
-                    ApplicationArea = All;
+            //         trigger OnDrillDown()
+            //         begin
+            //             // ClickedTile_G := ClickedTile_G::ClickReserve;
+            //             CurrPage.Close();
+            //         end;
+            //     }
+            //     field("Click And Collect To Scan"; 5)
+            //     {
+            //         Caption = 'Click and Collect';
+            //         ToolTip = 'Specifies the value of the Click and Collect field.';
+            //         ApplicationArea = All;
 
-                    trigger OnDrillDown()
-                    begin
-                        // ClickedTile_G := ClickedTile_G::ClickCollect;
-                        CurrPage.Close();
-                    end;
-                }
-            }
+            //         trigger OnDrillDown()
+            //         begin
+            //             // ClickedTile_G := ClickedTile_G::ClickCollect;
+            //             CurrPage.Close();
+            //         end;
+            //     }
+            // }
             cuegroup("Create Document") // Not working yet
             {
                 Caption = 'Warehouse Shipment';
