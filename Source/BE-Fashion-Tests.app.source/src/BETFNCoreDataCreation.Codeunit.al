@@ -644,7 +644,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Ending Date", 0D);
         PriceListLine.SetRange("Unit Price", TempPurchaseLine."BET FN Gross Sales Price LCY");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
-        //PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
+        //PriceListLine.SetRange("Direct Unit Cost", TempPurchaseLine."Direct Unit Cost");
         //PriceListLine.SetRange("Line Discount %", 0);
         Assert.RecordIsNotEmpty(PriceListLine);
 
@@ -758,7 +758,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Currency Code", TempPurchaseLine."Currency Code");
         PriceListLine.SetRange("Starting Date", TempPurchaseLine."Order Date");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
+        PriceListLine.SetRange("Direct Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
@@ -853,7 +853,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Currency Code", TempPurchaseLine."Currency Code");
         PriceListLine.SetRange("Starting Date", TempPurchaseLine."Order Date");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
+        PriceListLine.SetRange("Direct Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
@@ -947,7 +947,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Currency Code", TempPurchaseLine."Currency Code");
         PriceListLine.SetRange("Starting Date", TempPurchaseLine."Order Date");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
+        PriceListLine.SetRange("Direct Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange(Status, PriceListHeader.Status); // default price list is always active
@@ -1074,7 +1074,7 @@ codeunit 92002 "BET FN Core Data Creation"
         PriceListLine.SetRange("Currency Code", TempPurchaseLine."Currency Code");
         PriceListLine.SetRange("Starting Date", TempPurchaseLine."Order Date");
         PriceListLine.SetRange("Ending Date", 0D);
-        PriceListLine.SetRange("Unit Cost", TempPurchaseLine."Direct Unit Cost");
+        PriceListLine.SetRange("Direct Unit Cost", TempPurchaseLine."Direct Unit Cost");
         PriceListLine.SetRange("Unit of Measure Code", TempPurchaseLine."Unit of Measure Code");
         PriceListLine.SetRange("Minimum Quantity", 0);
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);

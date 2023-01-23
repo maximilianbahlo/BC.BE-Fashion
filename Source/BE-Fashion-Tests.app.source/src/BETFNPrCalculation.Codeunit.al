@@ -833,7 +833,7 @@ codeunit 92058 "BET FN Pr Calculation"
         PriceListLine.SetRange(Status, PriceListHeader.Status);
         PriceListLine.SetRange("Amount Type", PriceListHeader."Amount Type");
         PriceListLine.SetRange("Parent Source No.", '');
-        PriceListLine.SetRange("Unit Cost", 10);
+        PriceListLine.SetRange("Direct Unit Cost", 10);
         PriceListLine.SetRange("Line Discount %", 10);
         PriceListLine.SetRange("Unit of Measure Code", PriceListLine."Unit of Measure Code");
         Assert.RecordIsNotEmpty(PriceListLine);
