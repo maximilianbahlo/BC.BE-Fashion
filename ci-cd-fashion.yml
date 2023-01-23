@@ -3,10 +3,10 @@ trigger:
 
 resources:
   repositories:
-  - repository: Pipeline-Templates
+  - repository: BC-DevToolkit
     type: git
-    name: BC.BE-Fashion/Pipeline-Templates
-    ref: main
+    name: BC.DevToolkit/BC.DevToolkit
+    ref: master
   pipelines:
   - pipeline: controladdins-release-21-0
     project: BC.Controladdins
@@ -30,7 +30,7 @@ pool:
   cancelTimeoutInMinutes: 30
 
 extends:
-  template: CI-CD.yml@Pipeline-Templates
+  template: /Pipeline/templates/CI-CD.yml@BC-DevToolkit
   parameters:
     AdditionalFastBuildParams: "-EnableAppSourceCop"
     AppSourceCountries: "de"
