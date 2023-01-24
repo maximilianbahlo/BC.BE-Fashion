@@ -97,7 +97,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-main'
         versionOption: 'custom'
-        versionPublish: '21.1.$(Build.BuildId)'
+        versionPublish: '21.2.$(Build.BuildId)'
     - task: UniversalPackages@0
       displayName: 'Publish release UniversalPackage'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
@@ -108,7 +108,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-release'
         versionOption: 'custom'
-        versionPublish: '21.1.$(Build.BuildId)'
+        versionPublish: '21.2.$(Build.BuildId)'
     - task: UniversalPackages@0
       displayName: 'Publish insider UniversalPackage'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isMain, 'true'), eq(variables['IsInsider'], 'true'))
@@ -119,7 +119,7 @@ extends:
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackagePublish: 'bc.be-fashion-insider'
         versionOption: 'custom'
-        versionPublish: '21.1.$(Build.BuildId)'
+        versionPublish: '21.2.$(Build.BuildId)'
     deployToQAJobs:
       - deployment: DeploymentQA
         displayName: 'Deploy to QA system'
