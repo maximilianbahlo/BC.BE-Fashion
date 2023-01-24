@@ -1,9 +1,7 @@
 # Create an instance using BC.DevToolkit
 
 pool:
-  name: BC.BE-Fashion-Dev
-  demands:
-    Agent.Name -equals BETLPZSRV01
+  name: BC.BE-Fashion-Demo
 
 steps:
 - task: UniversalPackages@0
