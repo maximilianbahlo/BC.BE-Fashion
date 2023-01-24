@@ -10,7 +10,7 @@ resources:
   pipelines:
   - pipeline: controladdins-release-21-0
     project: BC.Controladdins
-    source: Release-21.0-FastBuild2
+    source: Release-21.0-CI-CD-R0
     branch: releases/21-0
     trigger: true
   - pipeline: be-code-release-21-0
