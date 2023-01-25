@@ -266,12 +266,10 @@ table 5407709 "BET FN EDI Export Entry"
             DataClassification = CustomerContent;
             Caption = 'Real. Direct Unit Cost';
         }
-        field(1000; "Retail Consigment Type"; Option)
+        field(1000; "Retail Consigment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         field(1001; "VAT Bus. Posting Gr. (Price)"; Code[20])
         {

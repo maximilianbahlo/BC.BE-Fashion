@@ -653,7 +653,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5407709; "BET FN OUT SLSRPT No Consgt"; Code[35])
         {
             DataClassification = CustomerContent;
-            Caption = 'OUT SLSRPT No. Consigment';
+            Caption = 'OUT SLSRPT No. Consignment';
         }
         #endregion [edi]
         field(5407710; "BET FN Agency No"; Code[20])

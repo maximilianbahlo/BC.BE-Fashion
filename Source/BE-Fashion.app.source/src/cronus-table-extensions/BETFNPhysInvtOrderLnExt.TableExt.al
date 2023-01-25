@@ -188,12 +188,10 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             Caption = 'Gross Sales Price (LCY)';
         }
         #region [consignment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         #endregion [consignment]
     }

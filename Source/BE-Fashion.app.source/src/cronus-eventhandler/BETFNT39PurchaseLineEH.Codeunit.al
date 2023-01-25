@@ -80,7 +80,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             // [adv-text] Adv Text Mgt delete.
             FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
 
-            // [consignment] Reset consigment entries.
+            // [consignment] Reset consignment entries.
             ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
 
             // [cronus-object-functions] Delete Reservation entries.

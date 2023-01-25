@@ -92,12 +92,12 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 field("BET FN Retail Consignment Type"; Rec."BET FN Retail Consignment Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Retail Consigment Type.';
+                    Tooltip = 'Specifies the Retail Consignment Type.';
                 }
                 field("BET FN Retail Consgt Net Marg"; Rec."BET FN Retail Consgt Net Marg")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Retail Consigment Net Margin.';
+                    Tooltip = 'Specifies the Retail Consignment Net Margin.';
                 }
                 field("BET FN Procs POS Ret Sale Per"; Rec."BET FN Procs POS Ret Sale Per")
                 {

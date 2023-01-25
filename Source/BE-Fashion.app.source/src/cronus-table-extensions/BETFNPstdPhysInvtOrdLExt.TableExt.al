@@ -101,12 +101,10 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
         }
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
     }
 

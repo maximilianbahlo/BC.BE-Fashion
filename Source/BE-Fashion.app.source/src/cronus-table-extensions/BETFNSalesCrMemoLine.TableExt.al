@@ -517,15 +517,13 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
             Editable = false;
         }
         #endregion [intercompany]
-        #region [consigment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        #region [consignment]
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
-        #endregion [consigment]
+        #endregion [consignment]
         field(5407701; "BET FN Source Type"; Integer)
         {
             Caption = 'Source Type';

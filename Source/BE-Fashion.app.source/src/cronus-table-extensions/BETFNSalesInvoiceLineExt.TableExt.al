@@ -511,12 +511,10 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
         }
         #endregion [intercompany]
         #region [consignment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         #endregion [consignment]
         field(5407701; "BET FN Source Type"; Integer)

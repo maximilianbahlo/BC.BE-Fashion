@@ -234,13 +234,10 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             FieldClass = FlowField;
         }
         #region [consignment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            Description = 'FN [consignment] BEDAV CZ 12.02.16';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         #endregion [consignment]
         #region FN BEM

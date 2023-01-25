@@ -426,12 +426,10 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         }
         #endregion [intercompany]
         #region [consignment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         #endregion [consignment]
     }

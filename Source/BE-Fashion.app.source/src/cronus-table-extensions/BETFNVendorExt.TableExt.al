@@ -122,18 +122,18 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'EDI Partner Code';
             TableRelation = "BET FN EDI Partner";
         }
-        field(5407701; "BET FN Retail Consignment Type"; Option)
+        field(5407701; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
 
             trigger OnValidate()
             var
                 ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
             begin
                 ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec, true);    // Fashion [edi] BEDAV CZ 12.02.16
+                if ("BET FN Retail Consignment Type" <> Enum::"BET FN Retail Consignment Type"::" ") then
+                    TestField("BET FN EDI Partner Code");
             end;
         }
         #endregion [edi]
@@ -142,7 +142,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'Retail Consigment Net Margin';
+            Caption = 'Retail Consignment Net Margin';
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
             MinValue = 0;

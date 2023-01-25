@@ -45,7 +45,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             field("BET FN Retail Consignment Type"; Rec."BET FN Retail Consignment Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Retail Consigment Type.';
+                Tooltip = 'Specifies the Retail Consignment Type.';
             }
             field("BET FN To Correct"; Rec."BET FN To Correct")
             {

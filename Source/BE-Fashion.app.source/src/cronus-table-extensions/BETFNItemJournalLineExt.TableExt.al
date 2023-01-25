@@ -753,12 +753,10 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         }
         #endregion [innercompany-posting]
         #region [consignment]
-        field(5407700; "BET FN Retail Consignment Type"; Option)
+        field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'Retail Consigment Type';
-            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
-            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+            Caption = 'Retail Consignment Type';
         }
         field(5407702; "BET FN Physical Invt Doc No"; Code[20])
         {

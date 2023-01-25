@@ -189,7 +189,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(false);
     end;
 
-    local procedure SetConsignmentValues(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; var RetailConsignmentType_P: Option; var GenProdPostingGroup_P: Code[20]; var InventoryPostingGroup_P: Code[20])
+    local procedure SetConsignmentValues(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; var RetailConsignmentType_P: Enum "BET FN Retail Consignment Type"; var GenProdPostingGroup_P: Code[20]; var InventoryPostingGroup_P: Code[20])
     var
         Item_LT: Record Item;
     begin
@@ -214,7 +214,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPurchLine(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
     begin
@@ -242,7 +242,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnSalesLine(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
     begin
@@ -270,7 +270,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
     begin
@@ -295,7 +295,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnTransferLine(var TransferLine_PT: Record "Transfer Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
         LocationCode_L: Code[10];
@@ -323,7 +323,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPhyInventoryOrderLine(var PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
         ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" cannot be used in inventory order.', Comment = '%1 %2';
@@ -353,7 +353,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPhyInventoryRecordingOrderLine(var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
         CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" cannot be used in inventory order.', Comment = '%1 %2';
@@ -440,7 +440,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgEntries_LT: Record "Item Ledger Entry";
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
-        // Reset consigment entries
+        // Reset consignment entries
         if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."BET FN Purchase Type" = PurchaseLine_PT."BET FN Purchase Type"::"Consigned Goods")) then
             exit;
 

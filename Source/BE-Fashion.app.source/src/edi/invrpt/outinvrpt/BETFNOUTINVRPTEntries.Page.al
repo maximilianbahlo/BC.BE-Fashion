@@ -90,7 +90,7 @@ page 5407772 "BET FN OUT INVRPT Entries"
                 field("Retail Consigment Type"; Rec."Retail Consigment Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Retail Consigment Type.';
+                    Tooltip = 'Specifies the Retail Consignment Type.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {

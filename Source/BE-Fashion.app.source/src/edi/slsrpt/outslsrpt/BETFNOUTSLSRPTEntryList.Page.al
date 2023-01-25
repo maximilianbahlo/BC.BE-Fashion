@@ -125,7 +125,7 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
                 field("Retail Consigment Type"; Rec."Retail Consigment Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Retail Consigment Type.';
+                    Tooltip = 'Specifies the Retail Consignment Type.';
                 }
                 field("Item No."; Rec."Item No.")
                 {

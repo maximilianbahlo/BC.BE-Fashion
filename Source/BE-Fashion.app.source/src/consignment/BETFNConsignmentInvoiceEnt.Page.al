@@ -46,7 +46,7 @@ page 5079390 "BET FN Consignment Invoice Ent"
                 field("Consigm. Invoice Qty."; Rec."Consigm. Invoice Qty.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Consigment Invoice Qty.';
+                    Tooltip = 'Specifies the Consignment Invoice Qty.';
                 }
             }
         }
