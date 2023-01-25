@@ -96,7 +96,11 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                     if PriceMgtDetailLine_LT."New Label Price (LCY)" <> 0 then
                         Item_LT."BET FN Label Price LCY" := PriceMgtDetailLine_LT."New Label Price (LCY)"
                     else
-                        Item_LT."BET FN Label Price LCY" := Item_LT."Unit Price";
+                        if PriceMgtDetailLine_LT."Label Price (LCY)" <> 0 then
+                            Item_LT."BET FN Label Price LCY" := PriceMgtDetailLine_LT."Label Price (LCY)"
+                        else
+                            Item_LT."BET FN Label Price LCY" := Item_LT."Unit Price";
+
                     Item_LT.Modify(true);
                 end;
 

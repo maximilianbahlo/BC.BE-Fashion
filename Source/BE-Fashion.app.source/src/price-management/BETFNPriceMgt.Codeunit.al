@@ -126,7 +126,9 @@ codeunit 5079252 "BET FN Price Mgt"
                                               WorkDate());
 
         PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)" := TempSalesLine_LTT."Unit Price";
-        PriceMgtDetailLine_LT."Label Price (LCY)" := PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)";
+        // does not work this way, the label price must be constant until explicitly changed by the user
+        // PriceMgtDetailLine_LT."Label Price (LCY)" := PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)";
+        PriceMgtDetailLine_LT."Label Price (LCY)" := TempSalesLine_LTT."BET FN Suggested Retail Price";
         PriceMgtDetailLine_LT."Reduction Date" := PriceManagementLine_PT."Reduction Date";
 
         if PriceManagementLine_PT.Value = 0 then
@@ -196,7 +198,13 @@ codeunit 5079252 "BET FN Price Mgt"
 
         PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" := PriceMgtDetailLine_PT."Expected Quantity" * PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
         PriceMgtDetailLine_PT."Exp. Reduction Amount" := PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" - PriceMgtDetailLine_PT."Exp. Inventory Sales Value";
-        PriceMgtDetailLine_PT."New Label Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+
+        // if the item variant has a label price, this price must not be changed
+        if PriceMgtDetailLine_PT."Label Price (LCY)" = 0 then
+            PriceMgtDetailLine_PT."New Label Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)"
+        else
+            PriceMgtDetailLine_PT."New Label Price (LCY)" := PriceMgtDetailLine_PT."Label Price (LCY)";
+
 
     end;
 
@@ -669,7 +677,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                         BETFNPriceMgtDetailLine."Customer Price Group",
                                         BETFNPriceMgtDetailLine."Reduction Date",
                                         BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
-                                        0,
+                                        BETFNPriceMgtDetailLine."New Label Price (LCY)",
                                         CustomerPriceGroup."Price Includes VAT",
                                         Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
                                         BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
@@ -715,7 +723,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                             CustomerPriceGroup.Code,
                                             BETFNPriceMgtDetailLine."Reduction Date",
                                             BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)",
-                                            0,
+                                            BETFNPriceMgtDetailLine."New Label Price (LCY)",
                                             CustomerPriceGroup."Price Includes VAT",
                                             Enum::"BET FN Price List Source Type"::"Price Management", // BET FN Source Type
                                                  BETFNPriceMgtDetailLine."Document No.", // BET FN Source No
