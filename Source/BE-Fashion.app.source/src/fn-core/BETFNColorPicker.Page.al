@@ -1,4 +1,3 @@
-
 /// <summary>
 /// Page BET FN Color Picker (ID 5079337).
 /// </summary>
@@ -31,4 +30,10 @@ page 5079337 "BET FN Color Picker"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        CurrPage.BETFNColorPicker.SetColorRGB(Rec."RGB Value (Red)", Rec."RGB Value (Green)", Rec."RGB Value (Blue)");
+        CurrPage.BETFNColorPicker.SetFormat(Enum::"BET ADD ColorPicker Format"::RGB);
+    end;
 }

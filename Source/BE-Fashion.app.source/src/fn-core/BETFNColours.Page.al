@@ -148,7 +148,6 @@ page 5079215 "BET FN Colours"
         CheckLicence();
     end;
 
-
     procedure GetSelectionFilter(): Text
     var
         Colour_LT: Record "BET FN Colour";
