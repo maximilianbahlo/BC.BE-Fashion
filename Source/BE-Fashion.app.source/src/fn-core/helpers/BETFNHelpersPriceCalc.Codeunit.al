@@ -207,7 +207,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
                         PriceType::Sale:
                             PriceListLine.Validate("Unit Price", PriceValue);
                         PriceType::Purchase:
-                            PriceListLine.Validate("Unit Cost", PriceValue);
+                            PriceListLine.Validate("Direct Unit Cost", PriceValue);
                     end;
                 end;
             AmountType::Any:
@@ -218,7 +218,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
                                 PriceListLine.Validate("Unit Price", PriceValue);
                         PriceType::Purchase:
                             if PriceValue > 0 then
-                                PriceListLine.Validate("Unit Cost", PriceValue);
+                                PriceListLine.Validate("Direct Unit Cost", PriceValue);
                     end;
                     if DiscountValue > 0 then
                         PriceListLine.Validate("Line Discount %", DiscountValue);
