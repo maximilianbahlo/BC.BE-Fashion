@@ -44,11 +44,7 @@ codeunit 5138695 "BET FN Phys Invt Rec Fnsh Func"
         // FN Felder füllen
         // Check Phys. Invt. Order Line
         CheckPhysInvtOrderLine(PhysInvtOrderLine_PT);
-        // Neuberechnung der Sollmenge in den Zeilen
-        if not PhysInvtOrderLine_PT.EmptyLine() then begin
-            PhysInvtOrderLine_PT.TestField("Item No.");
-            PhysInvtOrderLine_PT.CalcQtyAndTrackLinesExpected();
-        end;
+
         // Neuberechnung der Differenzen, aus CU 5005355 übernommen
         if PhysInvtOrderLine_PT."Qty. Recorded (Base)" - PhysInvtOrderLine_PT."Qty. Expected (Base)" >= 0 then begin
             PhysInvtOrderLine_PT."Entry Type" := PhysInvtOrderLine_PT."Entry Type"::"Positive Adjmt.";

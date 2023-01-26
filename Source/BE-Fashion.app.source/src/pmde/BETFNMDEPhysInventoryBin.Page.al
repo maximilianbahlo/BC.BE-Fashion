@@ -247,7 +247,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         ScanState_G: Option Bin,Item,Location;
         BinLbl: Label 'Bin';
         Cancel_G: Boolean;
-        ConfirmBeforeCloseQst: Label 'The Invetory was not registered.\Do you really want to close, because the Scan results will be lost.';
+        ConfirmBeforeCloseQst: Label 'The Invetory was not registered. Do you really want to close, because the Scan results will be lost.';
         CanceldbyUserErr: Label 'Canceld by User.';
 
     local procedure InitializeButton()

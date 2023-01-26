@@ -407,8 +407,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         if MDEPhysInventoryMgt_LC.PhysInvRecordingCodeIsValid(MDEProcess_PT, Value2, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETADDButton.Text(newRecordingLbl);
-
-            CurrPage.BETFNScanField.Value('');
             CurrPage.BETFNScanField.Caption(ItemLbl);
 
             ScanState_G := ScanState_G::Item;

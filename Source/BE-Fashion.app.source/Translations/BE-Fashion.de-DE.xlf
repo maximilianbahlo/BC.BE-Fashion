@@ -109701,12 +109701,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 1341770390" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Contact us by phone or email. We will reply to you within the next 2 working days.</source>
-          <target state="needs-translation"/>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType ContactLbl</note>
-        </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 4251469320" size-unit="char" translate="yes" xml:space="preserve">
           <source>be-fashion-info@be-terna.com</source>
           <target state="translated">be-fashion-info@be-terna.com</target>
@@ -109725,17 +109719,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType PhoneNoLbl</note>
         </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 292275739" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The test period has ended. Do you have questions or need more information?</source>
-          <target state="needs-translation"/>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType TestPeriodLbl</note>
-        </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 267657989" size-unit="char" translate="yes" xml:space="preserve">
           <source>https://www.be-terna.com/de/industrien/fashion</source>
           <target state="translated">https://www.be-terna.com/de/industrien/fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType UrlTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Control 4058819640 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact us by phone or email. We will reply to you within the next 2 working days.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 463509775 - Control 4058819640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The test period has ended. Do you have questions or need more information?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Control Contact Information - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - Control 1121962313 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Standard Banner</source>
@@ -179566,7 +179566,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType CanceldbyUserErr</note>
         </trans-unit>
         <trans-unit id="Page 459468534 - NamedType 3895352469" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Invetory was not registered.\Do you really want to close, because the Scan results will be lost.</source>
+          <source>The Invetory was not registered. Do you really want to close, because the Scan results will be lost.</source>
           <target state="translated">Die Inventur wurde nicht registriert. Möchten Sie die Seite wirklich schließen? Die Scanergebnisse gehen verloren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType ConfirmBeforeCloseQst</note>
@@ -179948,6 +179948,18 @@
           <target state="translated">Lagerplatzinventur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Warehouse Phys. Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3072380179 - Action 488496403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Picking.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Picking - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3072380179 - Action 488496403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Invt Activ - Action Picking - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 555366667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ADCS Scans</source>
