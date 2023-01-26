@@ -1,0 +1,17 @@
+enum 5079240 "BET FN Procs End Cust Rets as"
+{
+    Extensible = true;
+
+    value(0; " ")
+    {
+        Caption = ' ';
+    }
+    value(1; "Negative Purchase Order")
+    {
+        Caption = 'Negative Purchase Order';
+    }
+    value(2; "Purchase Return Order")
+    {
+        Caption = 'Purchase Return Order';
+    }
+}
