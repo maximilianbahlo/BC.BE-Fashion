@@ -41,6 +41,16 @@ extends:
     RunAppSourceValidationStage: false
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
+    downloadDevToolkit:
+    - task: UniversalPackages@0
+      displayName: Get DevToolkit
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\BC.DevToolkit'
+        feedsToUse: 'internal'
+        vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+        vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
+        vstsPackageVersion: '*'
     downloadUniversalPackages:
     - task: DownloadPackage@1
       displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
