@@ -46,10 +46,17 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     end;
 
     procedure ValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20])
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeValidatePurchOrderNo(WarehouseReceiptHeader_PT, WarehouseRequest_PT, PurchOrder_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 25.07.2019
         // Übernommen aus PAG5768
         // Check if Purchase Order or Advice exists for entered Document No.
+
         Clear(WarehouseRequest_PT);
         if PurchOrder_P <> '' then begin
             // check warehouse receupt
@@ -170,6 +177,11 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         Clear(WhsRecInsNotOrderedPos_LR);
         WhsRecInsNotOrderedPos_LR.GetWhsReceiptLine(WarehouseReceiptLine_PT);
         WhsRecInsNotOrderedPos_LR.RunModal();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20]; var IsHandled: Boolean)
+    begin
     end;
 }
 
