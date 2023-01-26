@@ -381,6 +381,21 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 RunObject = Report "BET FN Outstanding Orders";
             }
         }
+
+        addafter("Item References")
+        {
+            action("BET FN Vendor Consignment Condition")
+            {
+                ApplicationArea = All;
+                Caption = 'Consignment Condition';
+                Tooltip = 'Consignment Condition';
+                Image = VendorLedger;
+                RunObject = Page "BET FN Vendor Consgt Condition";
+                RunPageLink = "Vendor No." = FIELD("No.");
+                Visible = ConsignmentVendor;
+            }
+        }
+
         addlast(Category_Process)
         {
             actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
@@ -399,9 +414,17 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             {
             }
         }
+
         addlast(Category_Process)
         {
             actionref("BET FN Items_Promoted"; Items)
+            {
+            }
+        }
+
+        addlast(Category_Category9)
+        {
+            actionref("BET FN Vendor Consignment Condition_Promoted"; "BET FN Vendor Consignment Condition")
             {
             }
         }
@@ -412,7 +435,19 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         IsOfficeAddin_G := OfficeMgt_GC.IsAvailable();
     end;
 
+    trigger OnAfterGetCurrRecord()
+    var
+        Vendor: Record Vendor;
+    begin
+        Vendor.Get(Rec."No.");
+        if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
+            ConsignmentVendor := false
+        else
+            ConsignmentVendor := true;
+    end;
+
     var
         OfficeMgt_GC: Codeunit "Office Management";
         IsOfficeAddin_G: Boolean;
+        ConsignmentVendor: Boolean;
 }

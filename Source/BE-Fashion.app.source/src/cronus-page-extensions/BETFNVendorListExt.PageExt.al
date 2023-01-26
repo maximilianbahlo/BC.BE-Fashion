@@ -156,6 +156,21 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 end;
             }
         }
+
+        addafter("Item Refe&rences")
+        {
+            action("BET FN Vendor Consignment Condition")
+            {
+                ApplicationArea = All;
+                Caption = 'Consignment Condition';
+                Tooltip = 'Consignment Condition';
+                Image = VendorLedger;
+                RunObject = Page "BET FN Vendor Consgt Condition";
+                RunPageLink = "Vendor No." = FIELD("No.");
+                Visible = ConsignmentVendor;
+            }
+        }
+
         addlast(Category_New)
         {
             actionref("BET FN Pu&rchase Order Statistic_Promoted"; "BET FN Pu&rchase Order Statistic")
@@ -168,11 +183,33 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             {
             }
         }
+
         addlast(Category_Process)
         {
             actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
             {
             }
         }
+
+        addlast(Category_Category5)
+        {
+            actionref("BET FN Vendor Consignment Condition_Promoted"; "BET FN Vendor Consignment Condition")
+            {
+            }
+        }
     }
+
+    trigger OnAfterGetCurrRecord()
+    var
+        Vendor: Record Vendor;
+    begin
+        Vendor.Get(Rec."No.");
+        if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
+            ConsignmentVendor := false
+        else
+            ConsignmentVendor := true;
+    end;
+
+    var
+        ConsignmentVendor: Boolean;
 }
