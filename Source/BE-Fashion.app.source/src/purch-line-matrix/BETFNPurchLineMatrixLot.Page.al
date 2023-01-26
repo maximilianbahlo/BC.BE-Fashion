@@ -999,9 +999,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'Disband Matrix';
                     Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -1042,9 +1039,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'Refresh Matrix';
                     Tooltip = 'Refresh Matrix';
                     Image = EditLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -1061,9 +1055,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'Used Lots';
                     Tooltip = 'Used Lots';
                     Image = ChangeToLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = false;
 
                     trigger OnAction()
                     begin
@@ -1076,9 +1067,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'New Lot Single Colour';
                     Tooltip = 'New Lot Single Colour';
                     Image = NewLotProperties;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = false;
 
                     trigger OnAction()
                     begin
@@ -1091,9 +1079,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'New Lot Multi Colour';
                     Tooltip = 'New Lot Multi Colour';
                     Image = NewLotProperties;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = false;
 
                     trigger OnAction()
                     begin
@@ -1106,14 +1091,37 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Caption = 'New Lot per Colour';
                     Tooltip = 'New Lot per Colour';
                     Image = NewLotProperties;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = false;
 
                     trigger OnAction()
                     begin
                         CreateNewLine(5);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Disband Matrix_Promoted"; "Disband Matrix")
+                {
+                }
+                actionref("Refresh Matrix_Promoted"; "Refresh Matrix")
+                {
+                }
+                actionref("Used Lots_Promoted"; "Used Lots")
+                {
+                }
+                actionref("New Lot Single Colour_Promoted"; "New Lot Single Colour")
+                {
+                }
+                actionref("New Lot Multi Colour_Promoted"; "New Lot Multi Colour")
+                {
+                }
+                actionref("New Lot per Colour_Promoted"; "New Lot per Colour")
+                {
                 }
             }
         }

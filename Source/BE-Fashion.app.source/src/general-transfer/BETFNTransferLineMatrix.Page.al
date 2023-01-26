@@ -810,8 +810,6 @@ page 5079368 "BET FN Transfer Line Matrix"
                     Caption = 'Disband Matrix';
                     Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -830,6 +828,17 @@ page 5079368 "BET FN Transfer Line Matrix"
                         CurrPage.Close();
 
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Disband Matrix_Promoted"; "Disband Matrix")
+                {
                 }
             }
         }

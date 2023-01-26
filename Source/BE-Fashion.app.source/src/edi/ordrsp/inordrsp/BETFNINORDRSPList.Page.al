@@ -211,8 +211,6 @@ page 5079480 "BET FN IN ORDRSP List"
                 Caption = '2 - Check &IN ORDRSP (Selection)';
                 Tooltip = '2 - Check &IN ORDRSP (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -233,8 +231,6 @@ page 5079480 "BET FN IN ORDRSP List"
                 Caption = '2 - &Verarbeite IN ORDRSP (Selection)';
                 Tooltip = '2 - &Verarbeite IN ORDRSP (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -266,6 +262,20 @@ page 5079480 "BET FN IN ORDRSP List"
                     RecRef_LTR.GetTable(INORDRSPHeader_LT);
                     EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("2 - Check &IN ORDRSP (Selection)_Promoted"; "2 - Check &IN ORDRSP (Selection)")
+                {
+                }
+                actionref("2 - &Verarbeite IN ORDRSP (Selection)_Promoted"; "2 - &Verarbeite IN ORDRSP (Selection)")
+                {
+                }
             }
         }
     }

@@ -332,9 +332,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 Tooltip = 'Previous Set';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -348,10 +345,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 Tooltip = 'Previous Column';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -365,9 +358,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 Tooltip = 'Next Column';
                 Enabled = Next_Enabled_G;
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -381,9 +371,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 Tooltip = 'Next Set';
                 Enabled = Next_Enabled_G;
                 Image = NextSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -396,9 +383,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 Caption = 'Initialize (if only one colour for ingredient)';
                 Tooltip = 'Initialize (if only one colour for ingredient)';
                 Image = Insert;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -409,6 +393,29 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                         Error(BomCertifiedErr, ProdBomHeader_GT."No.");
                     ProductionBOMMgt_LC.InitializeColour(ProdBomHeader_GT, Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Previous Column_Promoted"; "Previous Column")
+                {
+                }
+                actionref("Next Column_Promoted"; "Next Column")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
+                actionref("Initialize (if only one colour for ingredient)_Promoted"; "Initialize (if only one colour for ingredient)")
+                {
+                }
             }
         }
     }

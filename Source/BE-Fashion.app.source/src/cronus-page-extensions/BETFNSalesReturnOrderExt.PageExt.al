@@ -329,9 +329,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -357,8 +354,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
-                Promoted = true;
-                PromotedCategory = Category11;
                 Visible = ExtDocsNewVisible_G;
 
                 trigger OnAction()
@@ -379,8 +374,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Category11;
                 Visible = ExtDocsVisible_G;
 
                 trigger OnAction()
@@ -394,6 +387,21 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
+            {
+            }
+        }
+        addlast(Category_Category11)
+        {
+            actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+            {
+            }
+            actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
             }
         }
     }

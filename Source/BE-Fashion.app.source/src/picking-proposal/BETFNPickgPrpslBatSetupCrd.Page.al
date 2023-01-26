@@ -223,10 +223,6 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
                 Caption = 'Start Batch';
                 Tooltip = 'Start Batch';
                 Image = Start;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -234,6 +230,17 @@ page 5407854 "BET FN PickgPrpsl Bat SetupCrd"
                 begin
                     NASPickingProposalMgt_LC.CreateProcessPickingProposal(Rec, false);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Start Batch_Promoted"; "Start Batch")
+                {
+                }
             }
         }
     }

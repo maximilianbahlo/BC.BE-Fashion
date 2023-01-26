@@ -427,9 +427,6 @@ page 5079423 "BET FN OUT INVOIC List"
                     Caption = 'Selected Lines &Export to file';
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -447,6 +444,17 @@ page 5079423 "BET FN OUT INVOIC List"
                             OUTINVOICMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT INVOIC Header"));
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
                 }
             }
         }

@@ -98,11 +98,20 @@ page 5407697 "BET FN Picking Carriage"
                 ApplicationArea = Warehouse;
                 Caption = 'Picks';
                 Image = PickLines;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Warehouse Activity List";
                 RunPageLink = "BET FN Picking Carriage No" = FIELD("No.");
                 ToolTip = 'View the related picks.';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Picks_Promoted; Picks)
+                {
+                }
             }
         }
     }

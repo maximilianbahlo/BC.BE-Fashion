@@ -147,10 +147,6 @@ page 5079498 "BET FN OUT DESADV List"
                     Caption = 'Selected Lines &Export to file';
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -179,11 +175,22 @@ page 5079498 "BET FN OUT DESADV List"
                 Caption = 'OUT VERPAC';
                 Tooltip = 'OUT VERPAC';
                 Image = List;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN VERPAC";
                 RunPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
+                }
+                actionref("OUT VERPAC_Promoted"; "OUT VERPAC")
+                {
+                }
             }
         }
     }

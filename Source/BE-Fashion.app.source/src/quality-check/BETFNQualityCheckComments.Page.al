@@ -52,10 +52,6 @@ page 5232680 "BET FN Quality Check Comments"
                 Caption = 'Edit Text';
                 Tooltip = 'Edit Text';
                 Image = EditLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -75,6 +71,17 @@ page 5232680 "BET FN Quality Check Comments"
                     Rec.SalesCommentLineEditor(QualityCheckCommentLine_LT);
                     CurrPage.Update();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(EditText_Promoted; EditText)
+                {
+                }
             }
         }
     }

@@ -150,9 +150,6 @@ page 5079211 "BET FN Lot Card"
                     Caption = 'Create &EAN';
                     Tooltip = 'Create &EAN';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -171,8 +168,6 @@ page 5079211 "BET FN Lot Card"
                     Caption = 'Create &Target Quantity';
                     Tooltip = 'Create &Target Quantity';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -187,15 +182,29 @@ page 5079211 "BET FN Lot Card"
                     Caption = 'Add New Colours';
                     Tooltip = 'Add New Colours';
                     Image = Add;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
                         AllColours_G := true;
                         CurrPage.SubForm.Page.CallTempLotMatrix(Rec, AllColours_G);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Add New Colours_Promoted"; "Add New Colours")
+                {
+                }
+                actionref("Create &EAN_Promoted"; "Create &EAN")
+                {
+                }
+                actionref("Create &Target Quantity_Promoted"; "Create &Target Quantity")
+                {
                 }
             }
         }

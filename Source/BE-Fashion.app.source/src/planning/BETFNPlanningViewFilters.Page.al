@@ -302,14 +302,22 @@ page 5138650 "BET FN Planning View Filters"
                 Caption = 'Reset filters';
                 Tooltip = 'Reset filters';
                 Image = RemoveFilterLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     ResetFilters();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(ResetFiltersAction_Promoted; ResetFiltersAction)
+                {
+                }
             }
         }
     }

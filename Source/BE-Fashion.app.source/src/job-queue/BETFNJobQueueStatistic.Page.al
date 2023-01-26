@@ -703,15 +703,22 @@ page 5407553 "BET FN Job Queue Statistic"
                 Caption = 'Update statistics';
                 Tooltip = 'Update statistics';
                 Image = UpdateXML;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     UpdateRec();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Update statistics_Promoted"; "Update statistics")
+                {
+                }
             }
         }
     }

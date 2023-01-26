@@ -54,13 +54,20 @@ page 5594072 "BET FN Value Added Serv. Group"
                 Caption = 'Services';
                 ToolTip = 'Services.';
                 Image = ServiceAgreement;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Value Added Serv.GrServ";
                 RunPageLink = "VAS Group Code" = field(Code);
                 ApplicationArea = All;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Services_Promoted; Services)
+                {
+                }
             }
         }
     }

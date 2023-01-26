@@ -50,7 +50,6 @@ page 5407702 "BET FN MDE Packages"
                 Tooltip = 'Package Details';
                 Gesture = LeftSwipe;
                 Image = DateRange;
-                Promoted = true;
                 Scope = Repeater;
 
                 trigger OnAction()
@@ -59,6 +58,17 @@ page 5407702 "BET FN MDE Packages"
                 begin
                     MDEPickWhseMgt_LC.ShowPackageDetails(Rec."No.");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("Package Details_Promoted"; "Package Details")
+                {
+                }
             }
         }
     }

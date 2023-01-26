@@ -14,7 +14,6 @@ page 5407510 "BET FN Scanpage Return Scng"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Card;
-    PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
 
     layout
     {
@@ -243,9 +242,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Main Scanpage';
                     Tooltip = 'Main Scanpage';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -261,10 +257,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Choose Package manually';
                     Tooltip = 'Choose Package manually';
                     Image = CopyItem;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -277,9 +269,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'De&lete package';
                     Tooltip = 'De&lete package';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -293,9 +282,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Tooltip = 'Open Whse. Shipment for posting';
                     Enabled = false;
                     Image = PostedShipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -309,9 +295,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Tooltip = 'P&ost Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -333,9 +316,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = '&Pack. Statistic';
                     Tooltip = '&Pack. Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     Visible = false;
 
                     trigger OnAction()
@@ -354,10 +334,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = '&Details';
                     Tooltip = '&Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F6';
 
                     trigger OnAction()
@@ -375,9 +351,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = '&WS Statistic';
                     Tooltip = '&WS Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     Visible = false;
 
                     trigger OnAction()
@@ -396,9 +369,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Shipment &Details';
                     Tooltip = 'Shipment &Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
 
                     trigger OnAction()
@@ -409,6 +379,54 @@ page 5407510 "BET FN Scanpage Return Scng"
                         ScanformStatisticDetails_LF.RunModal();
                     end;
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Main Scanpage_Promoted"; "Main Scanpage")
+                {
+                }
+                actionref("Choose Package manually_Promoted"; "Choose Package manually")
+                {
+                }
+                actionref("Paket &löschen_Promoted"; "Paket &löschen")
+                {
+                }
+                actionref("Open Whse. Shipment for posting_Promoted"; "Open Whse. Shipment for posting")
+                {
+                }
+                actionref("P&ost Shipment_Promoted"; "P&ost Shipment")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+
+                actionref(PStatistic_N_Promoted; PStatistic_N)
+                {
+                }
+                actionref("&Details_Promoted"; "&Details")
+                {
+                }
+                actionref(Statistic_N_Promoted; Statistic_N)
+                {
+                }
+                actionref("Shipemtn &Details_Promoted"; "Shipemtn &Details")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Package', Comment = 'Generated from the PromotedActionCategories property index 3.';
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Warehouse Shipment', Comment = 'Generated from the PromotedActionCategories property index 4.';
             }
         }
     }

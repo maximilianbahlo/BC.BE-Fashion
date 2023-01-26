@@ -122,14 +122,22 @@ page 5407726 "BET FN MDE Picking Stats Info"
                 Caption = 'Positionen';
                 Tooltip = 'Positionen';
                 Image = WarehouseRegisters;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     MDEInformationMgt_GC.ShowCalcValueLines(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Positionen_Promoted; Positionen)
+                {
+                }
             }
         }
     }

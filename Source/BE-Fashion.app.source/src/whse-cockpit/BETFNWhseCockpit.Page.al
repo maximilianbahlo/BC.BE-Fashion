@@ -2,7 +2,6 @@ page 5594062 "BET FN Whse. Cockpit"
 {
     Caption = 'Whse. Cockpit';
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,View,Functions,Scan Logistics';
     RefreshOnActivate = true;
     UsageCategory = Tasks;
     ApplicationArea = All;
@@ -166,10 +165,6 @@ page 5594062 "BET FN Whse. Cockpit"
                 Caption = '&Refresh Data';
                 ToolTip = 'Refresh Data.';
                 Image = Refresh;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ShortCutKey = 'Shift+F5';
 
                 trigger OnAction()
@@ -185,10 +180,6 @@ page 5594062 "BET FN Whse. Cockpit"
                 Caption = 'Shipment Data';
                 ToolTip = 'Shipment Data.';
                 Image = Shipment;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ShortCutKey = 'Ctrl+Alt+1';
 
                 trigger OnAction()
@@ -204,10 +195,6 @@ page 5594062 "BET FN Whse. Cockpit"
                 Caption = 'Receipt Data';
                 ToolTip = 'Receipt Data.';
                 Image = Receipt;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ShortCutKey = 'Ctrl+Alt+2';
 
                 trigger OnAction()
@@ -223,10 +210,6 @@ page 5594062 "BET FN Whse. Cockpit"
                 Caption = 'Whse. Movement';
                 ToolTip = 'Whse. Movement.';
                 Image = MovementWorksheet;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ShortCutKey = 'Ctrl+Alt+3';
 
                 trigger OnAction()
@@ -245,10 +228,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Caption = 'Calculate Whse. Shpt. Statistics';
                     ToolTip = 'Calculate Whse. Shpt. Statistics.';
                     Image = Calculate;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     begin
@@ -262,10 +241,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Caption = 'Expected Receipts';
                     ToolTip = 'Expected Receipts.';
                     Image = Receipt;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     begin
@@ -282,8 +257,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Caption = 'Scan Page';
                     ToolTip = 'Scan Page.';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN Scanpage";
                 }
                 action(MDEActivities)
@@ -292,8 +265,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Caption = 'MDE Activities';
                     ToolTip = 'MDE Activities.';
                     Image = Category;
-                    Promoted = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN MDE Activities";
                 }
                 action(MDEControlLines)
@@ -302,8 +273,6 @@ page 5594062 "BET FN Whse. Cockpit"
                     Caption = 'MDE Control Lines';
                     ToolTip = 'MDE Control Lines.';
                     Image = SetupLines;
-                    Promoted = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN MDE Control Lines";
                 }
             }
@@ -373,6 +342,60 @@ page 5594062 "BET FN Whse. Cockpit"
                 ToolTip = 'Whse. Entries.';
                 Image = WarehouseRegisters;
                 RunObject = Page "Warehouse Entries";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New', Comment = 'Generated from the PromotedActionCategories property index 0.';
+
+                actionref(RefreshData_Promoted; RefreshData)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'View', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ShipmentData_Promoted; ShipmentData)
+                {
+                }
+                actionref(ReceiptData_Promoted; ReceiptData)
+                {
+                }
+                actionref(WhseMovement_Promoted; WhseMovement)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Functions', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref(CalculateWhseShptStatistics_Promoted; CalculateWhseShptStatistics)
+                {
+                }
+                actionref(ExpectedReceipts_Promoted; ExpectedReceipts)
+                {
+                }
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Scan Logistics', Comment = 'Generated from the PromotedActionCategories property index 5.';
+
+                actionref(ScanPage_Promoted; ScanPage)
+                {
+                }
+                actionref(MDEActivities_Promoted; MDEActivities)
+                {
+                }
+                actionref(MDEControlLines_Promoted; MDEControlLines)
+                {
+                }
             }
         }
     }

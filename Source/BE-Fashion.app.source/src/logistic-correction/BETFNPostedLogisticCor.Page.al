@@ -195,14 +195,22 @@ page 5407661 "BET FN Posted Logistic Cor"
                 Caption = '&Navigate';
                 Tooltip = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     Rec.Navigate();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
             }
         }
     }

@@ -395,9 +395,6 @@ page 5079369 "BET FN Create Variants View"
                     Caption = 'Update Item Variants';
                     Tooltip = 'Update Item Variants';
                     Image = Start;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -406,6 +403,17 @@ page 5079369 "BET FN Create Variants View"
                             CurrPage.Close();
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Update Item Variants_Promoted"; "Update Item Variants")
+                {
                 }
             }
         }

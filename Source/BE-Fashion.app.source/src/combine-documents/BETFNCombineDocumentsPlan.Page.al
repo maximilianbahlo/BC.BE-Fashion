@@ -164,9 +164,6 @@ page 5079275 "BET FN Combine Documents Plan."
                     ApplicationArea = All;
                     Caption = '&Increase Next Execution Date';
                     Image = Add;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedOnly = true;
                     ToolTip = 'Increase the Next Execution Date by one iteration.';
 
                     trigger OnAction()
@@ -180,15 +177,26 @@ page 5079275 "BET FN Combine Documents Plan."
                     ApplicationArea = All;
                     Caption = '&Reset Next Execution Date';
                     Image = Restore;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedOnly = true;
                     ToolTip = 'Reset the Next Execution Date to the closest date calculated for the current workdate.';
 
                     trigger OnAction()
                     begin
                         Rec.SetDocumentDate(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Increase Next Execution Date_Promoted"; "&Increase Next Execution Date")
+                {
+                }
+                actionref("&Reset Next Execution Date_Promoted"; "&Reset Next Execution Date")
+                {
                 }
             }
         }

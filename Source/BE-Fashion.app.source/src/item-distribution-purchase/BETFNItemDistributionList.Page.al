@@ -101,14 +101,21 @@ page 5079312 "BET FN Item Distribution List"
                 Caption = 'Distribution Entries';
                 Tooltip = 'Show Distribution Entries';
                 Image = Entries;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Distribution Entry List";
                 RunPageLink = "Distribution No." = FIELD("No."),
                               "Allocation Type" = FIELD("Allocation Type");
                 RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Verteilerposten_Promoted; Verteilerposten)
+                {
+                }
             }
         }
     }

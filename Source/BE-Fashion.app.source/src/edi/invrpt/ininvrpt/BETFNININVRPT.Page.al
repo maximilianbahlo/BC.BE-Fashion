@@ -397,8 +397,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Sales Orders / Return Orders';
                 Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Sales List";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -409,8 +407,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Posted Shipments';
                 Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Shipments";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -421,8 +417,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Posted Sales Invoice';
                 Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -433,8 +427,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Posted Return Receipts';
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Return Receipts";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -445,8 +437,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Posted Credit Memos';
                 Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memos";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -457,8 +447,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = 'Phys. Inventory Orders';
                 Tooltip = 'Phys. Inventory Orders';
                 Image = PhysicalInventory;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Physical Inventory Orders";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
                               "BET FN Source No" = FIELD("No.");
@@ -479,8 +467,6 @@ page 5079472 "BET FN IN INVRPT"
                 Caption = '&Navigate';
                 Tooltip = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -499,9 +485,6 @@ page 5079472 "BET FN IN INVRPT"
                     Caption = 'Check &IN INVRPT';
                     Tooltip = 'Check &IN INVRPT';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -519,9 +502,6 @@ page 5079472 "BET FN IN INVRPT"
                     Caption = 'Process IN INVRPT';
                     Tooltip = 'Process IN INVRPT';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -563,6 +543,41 @@ page 5079472 "BET FN IN INVRPT"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN INVRPT_Promoted"; "Check &IN INVRPT")
+                {
+                }
+                actionref("Process IN INVRPT_Promoted"; "Process IN INVRPT")
+                {
+                }
+                actionref("Sales Orders / Return Orders_Promoted"; "Sales Orders / Return Orders")
+                {
+                }
+                actionref("Posted Shipments_Promoted"; "Posted Shipments")
+                {
+                }
+                actionref("Posted Sales Invoice_Promoted"; "Posted Sales Invoice")
+                {
+                }
+                actionref("Posted Return Receipts_Promoted"; "Posted Return Receipts")
+                {
+                }
+                actionref("Posted Credit Memos_Promoted"; "Posted Credit Memos")
+                {
+                }
+                actionref("Phys. Inventory Orders_Promoted"; "Phys. Inventory Orders")
+                {
+                }
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
             }
         }
     }

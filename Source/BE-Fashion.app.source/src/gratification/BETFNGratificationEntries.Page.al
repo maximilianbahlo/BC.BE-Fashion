@@ -86,13 +86,20 @@ page 5232702 "BET FN Gratification Entries"
                     Caption = 'Item Ledger Entry';
                     Tooltip = 'Item Ledger Entry';
                     Image = ItemLedger;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
                     RunPageView = SORTING("Entry No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Item Ledger Entry_Promoted"; "Item Ledger Entry")
+                {
                 }
             }
         }

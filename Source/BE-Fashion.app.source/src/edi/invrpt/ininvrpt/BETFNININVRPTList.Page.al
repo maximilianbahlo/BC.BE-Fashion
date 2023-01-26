@@ -251,8 +251,6 @@ page 5079474 "BET FN IN INVRPT List"
                 Caption = '2 - Check &IN INVRPT (Selection)';
                 Tooltip = '2 - Check &IN INVRPT (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -273,8 +271,6 @@ page 5079474 "BET FN IN INVRPT List"
                 Caption = '2 - &Verarbeite IN INVRPT (Selection)';
                 Tooltip = '2 - &Verarbeite IN INVRPT (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -306,6 +302,20 @@ page 5079474 "BET FN IN INVRPT List"
                     RecRef_LTR.GetTable(ININVRPTHeader_LT);
                     EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("2 - Check &IN INVRPT (Selection)_Promoted"; "2 - Check &IN INVRPT (Selection)")
+                {
+                }
+                actionref("2 - &Verarbeite IN INVRPT (Selection)_Promoted"; "2 - &Verarbeite IN INVRPT (Selection)")
+                {
+                }
             }
         }
     }

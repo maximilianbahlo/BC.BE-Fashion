@@ -438,8 +438,6 @@ page 5138673 "BET FN Calculation"
                     Caption = 'Fill Calculation BOM from BOM';
                     Tooltip = 'Fill Calculation BOM from BOM';
                     Image = BOM;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -454,8 +452,6 @@ page 5138673 "BET FN Calculation"
                     Caption = 'Import Template';
                     Tooltip = 'Import Template';
                     Image = Import;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -482,10 +478,6 @@ page 5138673 "BET FN Calculation"
                     Caption = 'Update Calculation';
                     Tooltip = 'Update Calculation';
                     Image = Refresh;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -507,8 +499,6 @@ page 5138673 "BET FN Calculation"
                     Caption = 'Create Sales Prices';
                     Tooltip = 'Create Sales Prices';
                     Image = SalesPrices;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -538,6 +528,26 @@ page 5138673 "BET FN Calculation"
                         if Item.Get(Rec."Item No.") then
                             Item.ShowPriceListLines(PriceType::Sale, AmountType::Price);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Update Calculation_Promoted"; "Update Calculation")
+                {
+                }
+                actionref("Fill Calculation BOM from BOM_Promoted"; "Fill Calculation BOM from BOM")
+                {
+                }
+                actionref("Import Template_Promoted"; "Import Template")
+                {
+                }
+                actionref("Create Sales Prices_Promoted"; "Create Sales Prices")
+                {
                 }
             }
         }

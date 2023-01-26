@@ -149,13 +149,20 @@ page 5232629 "BET FN Posted Advice Lines"
                     Caption = 'Posted Advice';
                     Tooltip = 'Posted Advice';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Posted Advice";
                     RunPageLink = "No." = FIELD("Document No.");
                     ShortCutKey = 'Shift+F7';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Posted Advice_Promoted"; "Posted Advice")
+                {
                 }
             }
         }

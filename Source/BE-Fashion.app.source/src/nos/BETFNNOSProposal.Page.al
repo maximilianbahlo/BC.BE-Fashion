@@ -93,10 +93,6 @@ page 5079374 "BET FN NOS Proposal"
                     Caption = '&Get Items';
                     Tooltip = '&Get Items';
                     Image = EditLines;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Report "BET FN NOS Proposal Fillment";
                     RunPageOnRec = true;
 
@@ -113,9 +109,6 @@ page 5079374 "BET FN NOS Proposal"
                     Caption = 'Create NOS Proposal Lines';
                     Tooltip = 'Create NOS Proposal Lines';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -124,6 +117,20 @@ page 5079374 "BET FN NOS Proposal"
                         NOSPropHead_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN NOS Proposal Create", true, false, NOSPropHead_LT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Get Items_Promoted"; "&Get Items")
+                {
+                }
+                actionref("Create NOS Proposal Lines_Promoted"; "Create NOS Proposal Lines")
+                {
                 }
             }
         }

@@ -88,8 +88,6 @@ page 5079342 "BET FN Material Card"
                     Caption = '&External Procedures';
                     Tooltip = '&External Procedures';
                     Image = ExternalDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -122,6 +120,17 @@ page 5079342 "BET FN Material Card"
                     RunPageLink = Type = CONST(Material),
                                   Code = FIELD(Code);
                     RunPageView = SORTING(Type, Code, "Start Date");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&External Procedures_Promoted"; "&External Procedures")
+                {
                 }
             }
         }

@@ -112,9 +112,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -139,8 +136,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
-                Promoted = true;
-                PromotedCategory = Category8;
                 Visible = ExtDocsNewVisible_G;
 
                 trigger OnAction()
@@ -158,8 +153,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Category8;
                 Visible = ExtDocsVisible_G;
 
                 trigger OnAction()
@@ -170,6 +163,24 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
+            {
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '20.2';
+            }
+        }
+        addlast(Category_Category8)
+        {
+            actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+            {
+            }
+            actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
             }
         }
     }

@@ -418,8 +418,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -496,9 +494,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Tooltip = 'Propose quantities for manual package';
                 Ellipsis = true;
                 Image = NewItem;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -518,9 +513,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Tooltip = 'Create manual Package';
                 Ellipsis = true;
                 Image = NewItem;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -579,7 +571,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Create/Post Prepayment Invoice';
                 Tooltip = 'Create/Post Prepayment Invoice';
                 Image = PrepaymentPost;
-                Promoted = true;
 
                 trigger OnAction()
                 var
@@ -599,7 +590,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Create/Post Prepayment Cr.Memo';
                 Tooltip = 'Create/Post Prepayment Cr.Memo';
                 Image = PrepaymentPost;
-                Promoted = true;
 
                 trigger OnAction()
                 var
@@ -619,9 +609,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Create Shipping Label';
                 Tooltip = 'Create Shipping Label';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ObsoleteState = Pending;
                 ObsoleteReason = 'Pending removal';
                 ObsoleteTag = '20.2';
@@ -642,8 +629,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Set/modify customer block reason';
                 Tooltip = 'Set/modify customer block reason';
                 Image = VoidCheck;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -665,8 +650,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Picking Document';
                 Tooltip = 'Picking Document';
                 Image = PrintForm;
-                Promoted = true;
-                PromotedCategory = Category7;
 
                 trigger OnAction()
                 var
@@ -686,8 +669,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Caption = 'Delivery Information';
                 Tooltip = 'Delivery Information';
                 Image = PrintForm;
-                Promoted = true;
-                PromotedCategory = Category7;
 
                 trigger OnAction()
                 var
@@ -702,6 +683,48 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     DeliveryInformation_LR.SetTableView(WhsShipHeader_LT);
                     DeliveryInformation_LR.RunModal();
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Propose Quantities For Manual Package_Promoted"; "BET FN Propose Quantities For Manual Package")
+            {
+            }
+            actionref("BET FN Create Manual Package_Promoted"; "BET FN Create Manual Package")
+            {
+            }
+            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
+            {
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '20.2';
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
+            {
+            }
+            actionref("BET FN SetCustomerBlockReason_Promoted"; "BET FN SetCustomerBlockReason")
+            {
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("BET FN Create Posting Prepayment Invoice_Promoted"; "BET FN Create Posting Prepayment Invoice")
+            {
+            }
+            actionref("BET FN Create Posting Prepayment _Promoted"; "BET FN Create Posting Prepayment ")
+            {
+            }
+        }
+        addlast(Category_Category7)
+        {
+            actionref("BET FN Picking Document_Promoted"; "BET FN Picking Document")
+            {
+            }
+            actionref("BET FN Delivery Information_Promoted"; "BET FN Delivery Information")
+            {
             }
         }
     }

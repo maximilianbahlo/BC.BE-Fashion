@@ -112,7 +112,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Tooltip = 'Pu&rchase Order Statistic';
                     Ellipsis = true;
                     Image = Statistics;
-                    Promoted = true;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
                     RunPageLink = "Buy-from Vendor No. Filter" = FIELD("No.");
                 }
@@ -123,7 +122,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Tooltip = 'Purchase Lines Selection';
                     Ellipsis = true;
                     Image = GetLines;
-                    Promoted = true;
                     RunObject = Page "BET FN Purchase Lines Selctn";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                 }
@@ -133,7 +131,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Caption = 'Inventory Information Matrix';
                     Tooltip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
-                    Promoted = true;
                     RunObject = Page "BET FN Inventory Matrix";
                     RunPageLink = "Vendor Filter" = FIELD("No.");
                 }
@@ -148,8 +145,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -159,6 +154,24 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("BET FN Pu&rchase Order Statistic_Promoted"; "BET FN Pu&rchase Order Statistic")
+            {
+            }
+            actionref("BET FN Purchase Lines Selection_Promoted"; "BET FN Purchase Lines Selection")
+            {
+            }
+            actionref("BET FN Inventory Information Matrix_Promoted"; "BET FN Inventory Information Matrix")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
             }
         }
     }

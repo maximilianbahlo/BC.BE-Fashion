@@ -14,8 +14,6 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
-                Promoted = true;
-                PromotedCategory = Category4;
                 Visible = ExtDocsNewVisible_G;
 
                 trigger OnAction()
@@ -33,8 +31,6 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Category4;
                 Visible = ExtDocsVisible_G;
 
                 trigger OnAction()
@@ -45,6 +41,15 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addlast(Category_Category4)
+        {
+            actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+            {
+            }
+            actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
             }
         }
     }

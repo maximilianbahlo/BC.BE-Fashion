@@ -80,9 +80,6 @@ page 5079272 "BET FN Fashion Documents Setup"
                 Caption = 'External Document Source Tables';
                 Tooltip = 'External Document Source Tables';
                 RunObject = Page "BET FN Fashion Doc Src Tabs";
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Image = ShowList;
             }
             action("Fashion Document Attachment Types")
@@ -91,10 +88,21 @@ page 5079272 "BET FN Fashion Documents Setup"
                 Caption = 'External Document Attachment Types';
                 Tooltip = 'External Document Attachment Types';
                 RunObject = Page "BET FN Attachment Type";
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Image = ShowList;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Fashion Document Source Tables_Promoted"; "Fashion Document Source Tables")
+                {
+                }
+                actionref("Fashion Document Attachment Types_Promoted"; "Fashion Document Attachment Types")
+                {
+                }
             }
         }
     }

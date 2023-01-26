@@ -13,7 +13,6 @@ page 5138690 "BET FN Model Status Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    PromotedActionCategories = 'New,Process,Report,Employee';
     SourceTable = "BET FN Model Proc Tmplt Ln";
     UsageCategory = ReportsAndAnalysis;
 
@@ -882,9 +881,6 @@ page 5138690 "BET FN Model Status Matrix"
                     Caption = 'Employees &Calendar';
                     Tooltip = 'Employees &Calendar';
                     Image = ProfileCalender;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Calendar";
                 }
                 action("Employees &Tasks")
@@ -893,8 +889,6 @@ page 5138690 "BET FN Model Status Matrix"
                     Caption = 'Employees &Tasks';
                     Tooltip = 'Employees &Tasks';
                     Image = TaskList;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Employees To Do List";
                 }
             }
@@ -906,9 +900,6 @@ page 5138690 "BET FN Model Status Matrix"
                 ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Previous Set';
 
                 trigger OnAction()
@@ -922,9 +913,6 @@ page 5138690 "BET FN Model Status Matrix"
                 Caption = 'Previous Column';
                 Tooltip = 'Previous Column';
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -937,9 +925,6 @@ page 5138690 "BET FN Model Status Matrix"
                 Caption = 'Next Column';
                 Tooltip = 'Next Column';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -951,16 +936,47 @@ page 5138690 "BET FN Model Status Matrix"
                 ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Next Set';
 
                 trigger OnAction()
                 begin
                     SetColumns(MATRIX_SetWanted::Next);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Previous Column_Promoted"; "Previous Column")
+                {
+                }
+                actionref("Next Column_Promoted"; "Next Column")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Employee', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Employees &Calendar_Promoted"; "Employees &Calendar")
+                {
+                }
+                actionref("Employees &Tasks_Promoted"; "Employees &Tasks")
+                {
+                }
             }
         }
     }

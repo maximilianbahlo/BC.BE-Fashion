@@ -92,9 +92,6 @@ page 5138656 "BET FN Scenario Dimension Line"
                 Caption = 'Select all lines';
                 Tooltip = 'Select all lines';
                 Image = AllLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -107,15 +104,25 @@ page 5138656 "BET FN Scenario Dimension Line"
                 Caption = 'Select marked lines';
                 Tooltip = 'Select marked lines';
                 Image = Allocations;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     SetMarkedActive();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(SelectAllLines_Promoted; SelectAllLines)
+                {
+                }
+                actionref(SelectMarkedLines_Promoted; SelectMarkedLines)
+                {
+                }
             }
         }
     }
@@ -157,9 +164,9 @@ page 5138656 "BET FN Scenario Dimension Line"
                 end;
 
             else begin
-                    "Avg. PriceEditable" := false;
-                    "Avg. PriceVisible" := false;
-                end;
+                "Avg. PriceEditable" := false;
+                "Avg. PriceVisible" := false;
+            end;
         end;
 
         DateLine_G := ScenarioDimension_LT.Dateline;

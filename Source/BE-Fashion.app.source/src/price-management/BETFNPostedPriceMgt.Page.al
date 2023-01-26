@@ -96,10 +96,6 @@ page 5232622 "BET FN Posted Price Mgt"
                     Caption = 'Entries';
                     Tooltip = 'Entries';
                     Image = EntriesList;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Price Mgt Entries";
                     RunPageLink = "Document No." = FIELD("No.");
                     RunPageView = SORTING("Entry No.");
@@ -110,11 +106,22 @@ page 5232622 "BET FN Posted Price Mgt"
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = FIELD("Source Document No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Entries_Promoted; Entries)
+                {
+                }
+                actionref("Location Messages_Promoted"; "Location Messages")
+                {
                 }
             }
         }

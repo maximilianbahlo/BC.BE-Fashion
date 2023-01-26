@@ -13,7 +13,6 @@ page 5079318 "BET FN Bundle List"
     SourceTableView = WHERE("BET FN Ingredient" = CONST(false),
                             "BET FN Item Type" = CONST(Bundle));
     UsageCategory = Lists;
-    PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
     layout
     {
@@ -247,7 +246,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Ledger E&ntries';
                         Tooltip = 'Ledger E&ntries';
                         Image = ItemLedger;
-                        Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
                         RunObject = Page "Item Ledger Entries";
@@ -361,8 +359,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Statistics';
                         Tooltip = 'Statistics';
                         Image = Statistics;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         ShortCutKey = 'F7';
 
                         trigger OnAction()
@@ -428,8 +424,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Items b&y colours and sizes';
                         Tooltip = 'Items b&y colours and sizes';
                         Image = ItemTrackingLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -542,8 +536,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Item Availibility Matrix';
                         Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -610,9 +602,6 @@ page 5079318 "BET FN Bundle List"
                     ApplicationArea = Suite;
                     Caption = 'Item References';
                     Image = Change;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedOnly = true;
                     RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
                     Scope = Repeater;
@@ -870,7 +859,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Warehouse Shipments';
                         ToolTip = 'View the list of ongoing warehouse shipments.';
                         Image = NewWarehouseShipment;
-                        Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
                         RunObject = Page "Whse. Shipment Lines";
@@ -888,7 +876,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Posted Whs. Shipments';
                         Tooltip = 'Posted Whs. Shipments';
                         Image = PostedShipment;
-                        Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
@@ -898,7 +885,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Sales Shipments';
                         Tooltip = 'Sales Shipments';
                         Image = SalesShipment;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -909,7 +895,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -920,7 +905,6 @@ page 5079318 "BET FN Bundle List"
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1074,13 +1058,66 @@ page 5079318 "BET FN Bundle List"
                     Caption = 'Create &Bundles';
                     Tooltip = 'Create &Bundles';
                     Image = New;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Bundle Line";
                     RunPageLink = "Bundle No." = FIELD("No.");
                     RunPageView = SORTING("Bundle No.", "Item No.", "Line No.");
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Create &Bundles_Promoted"; "Create &Bundles")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")
+                {
+                }
+                actionref("Item Availibilitymatrix_Promoted"; "Item Availibilitymatrix")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Item', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Item Refe&rences_Promoted"; "Item Refe&rences")
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'History', Comment = 'Generated from the PromotedActionCategories property index 4.';
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Special Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
+            }
+            group(Category_Category7)
+            {
+                Caption = 'Request Approval', Comment = 'Generated from the PromotedActionCategories property index 6.';
+            }
+            group(Category_Category8)
+            {
+                Caption = 'Periodic Activities', Comment = 'Generated from the PromotedActionCategories property index 7.';
+            }
+            group(Category_Category9)
+            {
+                Caption = 'Inventory', Comment = 'Generated from the PromotedActionCategories property index 8.';
+            }
+            group(Category_Category10)
+            {
+                Caption = 'Attributes', Comment = 'Generated from the PromotedActionCategories property index 9.';
             }
         }
     }

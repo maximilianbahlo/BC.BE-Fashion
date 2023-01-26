@@ -57,12 +57,20 @@ page 5407752 "BET FN GLN List"
                 Caption = 'GLN Participants';
                 Tooltip = 'GLN Participants';
                 Image = Allocate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = "Report";
                 RunObject = Page "BET FN GLN Participants";
                 RunPageLink = GLN = FIELD(GLN);
                 RunPageView = SORTING(GLN, "Line No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref("GLN Participants_Promoted"; "GLN Participants")
+                {
+                }
             }
         }
     }

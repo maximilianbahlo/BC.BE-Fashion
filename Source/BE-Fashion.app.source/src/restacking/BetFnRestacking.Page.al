@@ -306,8 +306,6 @@ page 5594111 "BET FN Restacking"
             {
                 Caption = 'Outbound Quantity';
                 Image = Open;
-                Promoted = true;
-                PromotedCategory = "Report";
                 ApplicationArea = All;
                 ToolTip = 'Outbound Quantity.';
 
@@ -324,8 +322,6 @@ page 5594111 "BET FN Restacking"
             {
                 Caption = 'Inbound Quantity';
                 Image = Closed;
-                Promoted = true;
-                PromotedCategory = "Report";
                 ApplicationArea = All;
                 ToolTip = 'Inbound Quantity.';
 
@@ -346,9 +342,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '01 Get Item Colours';
                 Enabled = Rec.Status <= 1;
                 Image = Item;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '01 Get Item Colours.';
 
@@ -365,9 +358,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '02 Get From-Locations';
                 Enabled = Rec.Status <= 1;
                 Image = MachineCenter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '02 Get From-Locations.';
 
@@ -384,9 +374,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '03 Get To-Locations';
                 Enabled = Rec.Status <= 1;
                 Image = MachineCenter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '03 Get To-Locations.';
 
@@ -403,9 +390,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '04 Calculate Item Colour per Location';
                 Enabled = Rec.Status = 1;
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '04 Calculate Item Colour per Location.';
 
@@ -423,9 +407,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '05 Create Transfer Requests';
                 Enabled = Rec.Status = 2;
                 Image = TransferOrder;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '05 Create Transfer Requests.';
 
@@ -442,9 +423,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '06 Release for Scan';
                 Enabled = Rec.Status = 3;
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = '06 Release for Scan.';
 
@@ -461,8 +439,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '07 Finish';
                 Enabled = Rec.Status = 4;
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = '07 Finish.';
 
@@ -479,8 +455,6 @@ page 5594111 "BET FN Restacking"
                 Caption = 'Reset Status';
                 Enabled = Rec.Status > 0;
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Reset Status.';
 
@@ -499,9 +473,6 @@ page 5594111 "BET FN Restacking"
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
@@ -517,6 +488,52 @@ page 5594111 "BET FN Restacking"
                     RestackingPrintScanRequest_LR.SetTableView(RestackingScanRequest_LT);
                     RestackingPrintScanRequest_LR.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get Item Colours_Promoted"; "Get Item Colours")
+                {
+                }
+                actionref("02GetFromLocations_Promoted"; "02GetFromLocations")
+                {
+                }
+                actionref("03GetToLocations_Promoted"; "03GetToLocations")
+                {
+                }
+                actionref("Calculate SKU per Location_Promoted"; "Calculate SKU per Location")
+                {
+                }
+                actionref("05CreateTransferRequests_Promoted"; "05CreateTransferRequests")
+                {
+                }
+                actionref("Release for Scan_Promoted"; "Release for Scan")
+                {
+                }
+                actionref(Finish_Promoted; Finish)
+                {
+                }
+                actionref("Reset Status_Promoted"; "Reset Status")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
+                {
+                }
+                actionref(OutboundQty_Promoted; OutboundQty)
+                {
+                }
+                actionref(InboundQty_Promoted; InboundQty)
+                {
+                }
             }
         }
     }

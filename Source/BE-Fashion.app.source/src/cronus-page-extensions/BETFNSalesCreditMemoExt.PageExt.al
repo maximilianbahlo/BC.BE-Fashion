@@ -154,8 +154,6 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Extended Statistics.';
 
@@ -166,6 +164,12 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
             }
         }
     }

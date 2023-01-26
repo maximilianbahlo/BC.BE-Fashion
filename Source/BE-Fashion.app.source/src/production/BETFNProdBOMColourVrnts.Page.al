@@ -85,10 +85,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = 'Prod. &BOM (Details)';
                     Tooltip = 'Prod. &BOM (Details)';
                     Image = BOM;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Prod BOM Variant";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -101,9 +97,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = '&Colour Matrix';
                     Tooltip = '&Colour Matrix';
                     Image = AnalysisViewDimension;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -119,9 +112,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = 'Size &matrix';
                     Tooltip = 'Size &matrix';
                     Image = AnalysisView;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -137,9 +127,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = 'Sizes Consumption';
                     Tooltip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -166,10 +153,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = '&BOM Model Variants create';
                     Tooltip = '&BOM Model Variants create';
                     Image = BulletList;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -181,6 +164,29 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                         Clear(ProductionBOMMgt_LC);
                         ProductionBOMMgt_LC.CreateProdBOMVariant(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&BOM Model Variants create_Promoted"; "&BOM Model Variants create")
+                {
+                }
+                actionref("Prod. &BOM (Details)_Promoted"; "Prod. &BOM (Details)")
+                {
+                }
+                actionref("&Colour Matrix_Promoted"; "&Colour Matrix")
+                {
+                }
+                actionref("Size &matrix_Promoted"; "Size &matrix")
+                {
+                }
+                actionref("&Größenverbrauch_Promoted"; "&Größenverbrauch")
+                {
                 }
             }
         }

@@ -218,8 +218,6 @@ page 5079469 "BET FN IN SLSRPT List"
                 Caption = '2 - Check &IN SLSRPT (Selection)';
                 Tooltip = '2 - Check &IN SLSRPT (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -240,8 +238,6 @@ page 5079469 "BET FN IN SLSRPT List"
                 Caption = '2 - &Verarbeite IN SLSRPT (Selection)';
                 Tooltip = '2 - &Verarbeite IN SLSRPT (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -273,6 +269,20 @@ page 5079469 "BET FN IN SLSRPT List"
                     RecRef_LTR.GetTable(INSLSRPTHeader_LT);
                     EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("2 - Check &IN SLSRPT (Selection)_Promoted"; "2 - Check &IN SLSRPT (Selection)")
+                {
+                }
+                actionref("2 - &Verarbeite IN SLSRPT (Selection)_Promoted"; "2 - &Verarbeite IN SLSRPT (Selection)")
+                {
+                }
             }
         }
     }

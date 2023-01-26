@@ -132,15 +132,22 @@ page 5407859 "BET FN Campaign Location Sched"
                 Caption = 'Add Locations';
                 Tooltip = 'Add Locations';
                 Image = Add;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     CreateCampLocations(CampaignNo_G, FilterOption_G, FilterString_G);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Add Locations_Promoted"; "Add Locations")
+                {
+                }
             }
         }
     }

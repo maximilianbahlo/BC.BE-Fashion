@@ -659,8 +659,6 @@ page 5079457 "BET FN Availability Editing"
                     Caption = 'Set complete shipment date';
                     Tooltip = 'Set complete shipment date';
                     Image = "Event";
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -673,8 +671,6 @@ page 5079457 "BET FN Availability Editing"
                     Caption = 'Transfer';
                     Tooltip = 'Transfer';
                     Image = ChangeToLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -684,6 +680,20 @@ page 5079457 "BET FN Availability Editing"
                         CurrPage.Editable(false);
                         CurrPage.Close();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Set complete shipment date_Promoted"; "Set complete shipment date")
+                {
+                }
+                actionref(Save_Promoted; Save)
+                {
                 }
             }
         }

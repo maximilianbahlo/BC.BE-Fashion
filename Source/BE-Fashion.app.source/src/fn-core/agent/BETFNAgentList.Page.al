@@ -100,8 +100,6 @@ page 5079239 "BET FN Agent List"
                 Caption = 'Sub Agents';
                 Tooltip = 'Sub Agents';
                 Image = ContactPerson;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Agents Assigned List";
                 RunPageLink = "Main Agent No." = FIELD(Code);
                 RunPageMode = View;
@@ -157,9 +155,6 @@ page 5079239 "BET FN Agent List"
                 Caption = 'Create Commission for marked Agents';
                 Tooltip = 'Create Commission for marked Agents';
                 Image = CreateDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -170,6 +165,20 @@ page 5079239 "BET FN Agent List"
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.CreateCommissionsPerAgent(Agent_LT);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Commission for marked Agents_Promoted"; "Create Commission for marked Agents")
+                {
+                }
+                actionref(SubAgent_Promoted; SubAgent)
+                {
+                }
             }
         }
     }

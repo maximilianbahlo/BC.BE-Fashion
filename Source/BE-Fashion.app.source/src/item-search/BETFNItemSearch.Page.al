@@ -454,10 +454,6 @@ page 5407520 "BET FN Item Search"
                 Caption = 'Item Card';
                 Tooltip = 'Item Card';
                 Image = View;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -567,10 +563,6 @@ page 5407520 "BET FN Item Search"
                 Caption = 'Search';
                 Tooltip = 'Search';
                 Image = Find;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -584,15 +576,28 @@ page 5407520 "BET FN Item Search"
                 Caption = 'Clear Filters';
                 Tooltip = 'Clear Filters';
                 Image = ClearFilter;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     ReleaseFilters();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Search_Promoted; Search)
+                {
+                }
+                actionref("Clear Filters_Promoted"; "Clear Filters")
+                {
+                }
+                actionref(Card_Promoted; Card)
+                {
+                }
             }
         }
     }

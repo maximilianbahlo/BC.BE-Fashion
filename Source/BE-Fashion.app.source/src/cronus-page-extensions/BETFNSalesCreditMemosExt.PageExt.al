@@ -97,9 +97,6 @@ pageextension 5407895 "BET FN Sales Credit Memos Ext" extends "Sales Credit Memo
                 Caption = 'Post and print marked Credit Memos';
                 Tooltip = 'Post and print marked Credit Memos';
                 Image = PostOrder;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -118,9 +115,6 @@ pageextension 5407895 "BET FN Sales Credit Memos Ext" extends "Sales Credit Memo
                 Caption = 'Post and print marked Credit Memos';
                 Tooltip = 'Post and print marked Credit Memos';
                 Image = PostPrint;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -132,6 +126,15 @@ pageextension 5407895 "BET FN Sales Credit Memos Ext" extends "Sales Credit Memo
 
                     SalesHeaderFunctions_LC.PostMarkedDocuments_FN(SalesHeader_LT, true, true);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Posting And Print marked Credit Memos_Promoted"; "BET FN Posting And Print marked Credit Memos")
+            {
+            }
+            actionref("BET FN Post and print marked Credit Memos_Promoted"; "BET FN Post and print marked Credit Memos")
+            {
             }
         }
     }

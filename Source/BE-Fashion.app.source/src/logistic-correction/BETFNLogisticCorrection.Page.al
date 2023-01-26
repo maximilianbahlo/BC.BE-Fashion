@@ -298,9 +298,6 @@ page 5407658 "BET FN Logistic Correction"
                     Caption = 'Get completly Inventory';
                     Tooltip = 'Get completly Inventory';
                     Image = GetEntries;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -321,9 +318,6 @@ page 5407658 "BET FN Logistic Correction"
                     Caption = 'Post';
                     Tooltip = 'Post';
                     Image = Post;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -333,6 +327,20 @@ page 5407658 "BET FN Logistic Correction"
                         Clear(PostLogisticCorrection_LC);
                         PostLogisticCorrection_LC.PostCorrectionDoc(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get completly Inventory_Promoted"; "Get completly Inventory")
+                {
+                }
+                actionref(Post_Promoted; Post)
+                {
                 }
             }
         }

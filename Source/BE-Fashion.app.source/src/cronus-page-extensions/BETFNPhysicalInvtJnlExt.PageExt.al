@@ -51,8 +51,6 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 Caption = '&Calculate Inventory - mandatory bins & directed put-away';
                 Tooltip = 'Calculate Inventory';
                 Image = CalculateBinReplenishment;
-                Promoted = true;
-                PromotedCategory = Process;
                 Scope = Repeater;
 
                 trigger OnAction()
@@ -94,8 +92,6 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 Tooltip = 'Phys. Inventory Diff. List';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -113,8 +109,6 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 Tooltip = 'Inventory List';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -132,8 +126,6 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                 Tooltip = 'Inventory List Location / Item Category';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -143,6 +135,21 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
                     PhysInvListLocItemCat_LR.RunModal();
                     Clear(PhysInvListLocItemCat_LR);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN CalcBinInventory_Promoted"; "BET FN CalcBinInventory")
+            {
+            }
+            actionref("BET FN Physical Inventory Difference List_Promoted"; "BET FN Physical Inventory Difference List")
+            {
+            }
+            actionref("BET FN Inventory List_Promoted"; "BET FN Inventory List")
+            {
+            }
+            actionref("BET FN Inventory List Location Item Category_Promoted"; "BET FN Inventory List Location Item Category")
+            {
             }
         }
     }

@@ -10,7 +10,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
         {
             Importance = Standard;
         }
-        
+
         addafter("Responsibility Center")
         {
             field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
@@ -198,8 +198,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Caption = 'Get Receipts';
                 Tooltip = 'Get Receipts';
                 Image = GetOrder;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -216,8 +214,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Tooltip = '&Get Receipt Lines';
                 Ellipsis = true;
                 Image = GetLines;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -230,8 +226,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Caption = 'Get OUT SLSRPT Entries';
                 Tooltip = 'Get OUT SLSRPT Entries';
                 Image = GetEntries;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -249,8 +243,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Extended Statistics.';
 
@@ -261,6 +253,21 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Get Receipts_Promoted"; "BET FN Get Receipts")
+            {
+            }
+            actionref("BET FN &Get Receipt Lines_Promoted"; "BET FN &Get Receipt Lines")
+            {
+            }
+            actionref("BET FN Get OUT SLSRPT Entries_Promoted"; "BET FN Get OUT SLSRPT Entries")
+            {
+            }
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
             }
         }
     }

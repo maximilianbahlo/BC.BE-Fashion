@@ -137,9 +137,6 @@ page 5594090 "BET FN Deficiency Card"
                     Caption = 'Release';
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 
                     trigger OnAction()
@@ -153,8 +150,6 @@ page 5594090 "BET FN Deficiency Card"
                     Caption = 'Reopen';
                     Tooltip = 'Reopen';
                     Image = ChangeStatus;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -167,8 +162,6 @@ page 5594090 "BET FN Deficiency Card"
                     Caption = 'Close';
                     Tooltip = 'Close';
                     Image = Close;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -181,9 +174,6 @@ page 5594090 "BET FN Deficiency Card"
                     Caption = 'Create Credit Memo';
                     Tooltip = 'Create Credit Memo';
                     Image = CreateCreditMemo;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -248,6 +238,26 @@ page 5594090 "BET FN Deficiency Card"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Credit Memo_Promoted"; "Create Credit Memo")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
+                actionref(Close_Promoted; Close)
+                {
+                }
             }
         }
     }

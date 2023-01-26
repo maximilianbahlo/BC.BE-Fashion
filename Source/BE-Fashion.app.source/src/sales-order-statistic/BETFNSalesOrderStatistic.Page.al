@@ -361,10 +361,6 @@ page 5232541 "BET FN Sales Order Statistic"
                     Caption = 'Show Order';
                     Tooltip = 'Show Order';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
 
                     trigger OnAction()
@@ -383,9 +379,6 @@ page 5232541 "BET FN Sales Order Statistic"
                     Caption = 'Show Order Lines';
                     Tooltip = 'Show Order Lines';
                     Image = SourceDocLine;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -402,6 +395,20 @@ page 5232541 "BET FN Sales Order Statistic"
                         SalesLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
                         Page.RunModal(Page::"Sales Orders", SalesLine_LT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Order_Promoted"; "Show Order")
+                {
+                }
+                actionref("Show Order Lines_Promoted"; "Show Order Lines")
+                {
                 }
             }
         }

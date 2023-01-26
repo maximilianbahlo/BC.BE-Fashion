@@ -230,8 +230,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 Caption = 'Get Sales Shipments';
                 Tooltip = 'Get Sales Shipments';
                 Image = GetSourceDoc;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -249,8 +247,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Extended Statistics.';
                 ApplicationArea = All;
 
@@ -261,6 +257,15 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Get Sales Shipments_Promoted"; "BET FN Get Sales Shipments")
+            {
+            }
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
             }
         }
     }

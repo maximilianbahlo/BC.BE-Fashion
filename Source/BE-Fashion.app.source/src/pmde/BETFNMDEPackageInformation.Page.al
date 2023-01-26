@@ -116,9 +116,6 @@ page 5407723 "BET FN MDE Package Information"
                 ApplicationArea = All;
                 Caption = '&Assigned Packages';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ToolTip = 'Show all assigned Package';
 
                 trigger OnAction()
@@ -134,9 +131,6 @@ page 5407723 "BET FN MDE Package Information"
                 ApplicationArea = All;
                 Caption = 'Package Lines';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ShortCutKey = 'F6';
                 ToolTip = 'Show Package Lines';
 
@@ -144,6 +138,20 @@ page 5407723 "BET FN MDE Package Information"
                 begin
                     MDEPickWhseMgt_GC.ShowPackageDetails(PackageHeader_GT."No.");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(AllPStatistic_N_Promoted; AllPStatistic_N)
+                {
+                }
+                actionref("Package Lines_Promoted"; "Package Lines")
+                {
+                }
             }
         }
     }

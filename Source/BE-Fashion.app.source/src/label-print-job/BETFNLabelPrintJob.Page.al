@@ -156,9 +156,6 @@ page 5079321 "BET FN Label Print Job"
                 ApplicationArea = All;
                 Caption = 'Freigeben';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Release the document to the next stage of processing. The recorded data will be checked. You must reopen the document before you can make changes to it.';
 
                 trigger OnAction()
@@ -183,9 +180,6 @@ page 5079321 "BET FN Label Print Job"
                 ApplicationArea = All;
                 Caption = 'Print';
                 Image = PostPrint;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Finishes the document and prints the labels on the selected printer.';
 
                 trigger OnAction()
@@ -198,15 +192,34 @@ page 5079321 "BET FN Label Print Job"
                 ApplicationArea = All;
                 Caption = 'Preview';
                 Image = PrintReport;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ToolTip = 'Generates a preview of the labels to print.';
 
                 trigger OnAction()
                 begin
                     PreviewDoc(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Freigeben_Promoted; Freigeben)
+                {
+                }
+                actionref(Print_Promoted; Print)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Preview_Promoted; Preview)
+                {
+                }
             }
         }
     }

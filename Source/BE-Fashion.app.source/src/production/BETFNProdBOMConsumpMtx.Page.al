@@ -771,9 +771,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
                     Caption = '&Inititialize Qty. from Prod. BOM Base';
                     Tooltip = '&Inititialize Qty. from Prod. BOM Base';
                     Image = ResetStatus;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -787,6 +784,17 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
                         TempProdBOMMatrixSize_GT.DeleteAll();
                         ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G, Item_GT, ModelColour_G, TempProdBOMMatrixSize_GT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Inititialize Qty. from Prod. BOM Base_Promoted"; "&Inititialize Qty. from Prod. BOM Base")
+                {
                 }
             }
         }

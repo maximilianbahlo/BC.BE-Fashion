@@ -665,8 +665,6 @@ page 5138672 "BET FN Ingredient Card"
                         Caption = 'Statistics';
                         Tooltip = 'Statistics';
                         Image = Statistics;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         ShortCutKey = 'F7';
 
                         trigger OnAction()
@@ -748,8 +746,6 @@ page 5138672 "BET FN Ingredient Card"
                         Caption = 'Advanced Inventory Information';
                         Tooltip = 'Advanced Inventory Information';
                         Image = ItemTracing;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -813,8 +809,6 @@ page 5138672 "BET FN Ingredient Card"
                         Caption = 'Item Availibility Matrix';
                         Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -964,8 +958,6 @@ page 5138672 "BET FN Ingredient Card"
                         Caption = 'Advanced Texts';
                         Tooltip = 'Advanced Texts';
                         Image = Text;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -983,8 +975,6 @@ page 5138672 "BET FN Ingredient Card"
                         Caption = '&External Documents';
                         Tooltip = 'Open the list of attached external documents.';
                         Image = ExternalDocument;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -1202,8 +1192,6 @@ page 5138672 "BET FN Ingredient Card"
                     Caption = 'Create &Variants';
                     Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -1234,6 +1222,32 @@ page 5138672 "BET FN Ingredient Card"
                     begin
                         Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create &Variants_Promoted"; "Create &Variants")
+                {
+                }
+                actionref(Action5079245_Promoted; Action5079245)
+                {
+                }
+                actionref("Advanced Inventory Information_Promoted"; "Advanced Inventory Information")
+                {
+                }
+                actionref("Item Availibilitymatrix_Promoted"; "Item Availibilitymatrix")
+                {
+                }
+                actionref(AdvancedTexts_Promoted; AdvancedTexts)
+                {
+                }
+                actionref("&External Documents_Promoted"; "&External Documents")
+                {
                 }
             }
         }

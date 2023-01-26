@@ -111,12 +111,20 @@ page 5232595 "BET FN IN REMADV Lines"
                     Caption = 'Show Document';
                     Tooltip = 'Show Document';
                     Image = Document;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN IN REMADV";
                     RunPageLink = "No." = FIELD("Document No.");
                     ShortCutKey = 'Shift+F7';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Document_Promoted"; "Show Document")
+                {
                 }
             }
         }

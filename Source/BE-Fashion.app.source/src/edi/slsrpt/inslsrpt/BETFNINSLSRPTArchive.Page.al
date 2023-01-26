@@ -322,8 +322,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Sales Orders / Return Orders';
                 Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Sales List";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -334,8 +332,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Posted Shipments';
                 Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Shipments";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -346,8 +342,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Posted Sales Invoice';
                 Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -358,9 +352,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Posted Return Receipts';
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Return Receipts";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -371,8 +362,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Posted Credit Memos';
                 Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memos";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -383,8 +372,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'IN SLSRPT Statistic Entries';
                 Tooltip = 'IN SLSRPT Statistic Entries';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN IN SLSRPT Stat Ent List";
                 RunPageLink = "IN SLSRPT Document No." = field("Document No.");
             }
@@ -404,6 +391,32 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Sales Orders / Return Orders_Promoted"; "Sales Orders / Return Orders")
+                {
+                }
+                actionref("Posted Shipments_Promoted"; "Posted Shipments")
+                {
+                }
+                actionref("Posted Sales Invoice_Promoted"; "Posted Sales Invoice")
+                {
+                }
+                actionref("Posted Return Receipts_Promoted"; "Posted Return Receipts")
+                {
+                }
+                actionref("Posted Credit Memos_Promoted"; "Posted Credit Memos")
+                {
+                }
+                actionref("IN SLSRPT Statistic Entries_Promoted"; "IN SLSRPT Statistic Entries")
+                {
+                }
             }
         }
     }

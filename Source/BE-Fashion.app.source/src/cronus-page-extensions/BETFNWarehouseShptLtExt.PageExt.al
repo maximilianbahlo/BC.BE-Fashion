@@ -225,8 +225,6 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                 Caption = 'Re&lease (Selection)';
                 Tooltip = 'Re&lease (Selection)';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+F9';
 
                 trigger OnAction()
@@ -245,8 +243,6 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                 Caption = 'Re&open (Selection)';
                 Tooltip = 'Re&open (Selection)';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -284,6 +280,15 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                         PickingDocument_LR.RunModal();
                     end;
                 }
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Re&lease (Selection)_Promoted"; "BET FN Re&lease (Selection)")
+            {
+            }
+            actionref("BET FN Re&open (Selection)_Promoted"; "BET FN Re&open (Selection)")
+            {
             }
         }
     }

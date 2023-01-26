@@ -47,8 +47,6 @@ page 5232573 "BET FN Sales Channels"
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions-Single';
                     Image = Dimensions;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Default Dimensions";
                     RunPageLink = "Table ID" = const(5079296), "No." = field(Code);
                     ShortCutKey = 'Alt+D';
@@ -60,8 +58,6 @@ page 5232573 "BET FN Sales Channels"
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions-&Multiple';
                     Image = DimensionSets;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ToolTip = 'View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.';
 
                     trigger OnAction()
@@ -73,6 +69,20 @@ page 5232573 "BET FN Sales Channels"
                         DefaultDimMultiple.SetMultiRecord(BETFNSalesChannel, Rec.FieldNo(Code));
                         DefaultDimMultiple.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(DimensionsSingle_Promoted; DimensionsSingle)
+                {
+                }
+                actionref(DimensionsMultiple_Promoted; DimensionsMultiple)
+                {
                 }
             }
         }

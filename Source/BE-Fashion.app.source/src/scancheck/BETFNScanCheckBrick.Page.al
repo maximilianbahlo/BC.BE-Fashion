@@ -379,10 +379,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Item sums';
                 Tooltip = 'Item sums';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = SumItem_G;
 
                 trigger OnAction()
@@ -396,10 +392,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Colour sums';
                 Tooltip = 'Colour sums';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = SumColour_G;
 
                 trigger OnAction()
@@ -413,10 +405,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Item Variant sum';
                 Tooltip = 'Item Variant sum';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = SumVariant_G;
 
                 trigger OnAction()
@@ -430,10 +418,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'SKU';
                 Tooltip = 'SKU';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowTree_G;
 
                 trigger OnAction()
@@ -447,10 +431,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Tree view';
                 Tooltip = 'Tree view';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowTree_G;
 
                 trigger OnAction()
@@ -464,10 +444,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Show only differences';
                 Tooltip = 'Show only differences';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowDifferenceFct_G;
 
                 trigger OnAction()
@@ -481,10 +457,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Show all';
                 Tooltip = 'Show all';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowAllFct_G;
 
                 trigger OnAction()
@@ -497,10 +469,6 @@ page 5407685 "BET FN Scan Check Brick"
                 ApplicationArea = All;
                 Caption = 'Card';
                 Image = View;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Scope = Repeater;
                 ToolTip = 'Opens card page for selected line to edit';
                 Visible = false;
@@ -516,10 +484,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Choose Colour';
                 Tooltip = 'Choose Colour';
                 Image = SelectField;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Scope = Repeater;
                 Visible = false;
 
@@ -542,10 +506,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Choose Size';
                 Tooltip = 'Choose Size';
                 Image = SelectField;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Scope = Repeater;
                 Visible = false;
 
@@ -568,10 +528,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Choose Quantity';
                 Tooltip = 'Choose Quantity';
                 Image = SelectField;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Scope = Repeater;
                 Visible = false;
 
@@ -592,10 +548,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Tooltip = 'Complete Confirmation';
                 Image = Confirm;
                 InFooterBar = true;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowCompleteConfirmation_G;
 
                 trigger OnAction()
@@ -613,9 +565,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Tooltip = 'Finish Scan';
                 Image = ReleaseDoc;
                 InFooterBar = true;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -632,9 +581,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Approve';
                 Tooltip = 'Approve';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = ShowApprove_G;
 
                 trigger OnAction()
@@ -652,9 +598,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Post Document';
                 Tooltip = 'Post Document';
                 Image = Post;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = ShowPost_G;
 
                 trigger OnAction()
@@ -665,6 +608,59 @@ page 5407685 "BET FN Scan Check Brick"
                     ScanCheckMgt_LC.PostScanCheck(ScanCheckHeader_GT, true);
                     CurrPage.Close();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(FilterItem_Promoted; FilterItem)
+                {
+                }
+                actionref(FilterColour_Promoted; FilterColour)
+                {
+                }
+                actionref(FilterVariant_Promoted; FilterVariant)
+                {
+                }
+                actionref(FilterIdent_Promoted; FilterIdent)
+                {
+                }
+                actionref(FilterTree_Promoted; FilterTree)
+                {
+                }
+                actionref(ShowOnlyDifference_Promoted; ShowOnlyDifference)
+                {
+                }
+                actionref(ShowAll_Promoted; ShowAll)
+                {
+                }
+                actionref(ShowCard_Promoted; ShowCard)
+                {
+                }
+                actionref(ChooseColour_Promoted; ChooseColour)
+                {
+                }
+                actionref(ChooseSize_Promoted; ChooseSize)
+                {
+                }
+                actionref(ChooseQty_Promoted; ChooseQty)
+                {
+                }
+                actionref(CompleteConfirm_Promoted; CompleteConfirm)
+                {
+                }
+                actionref(FinishScan_Promoted; FinishScan)
+                {
+                }
+                actionref(ApproveDoc_Promoted; ApproveDoc)
+                {
+                }
+                actionref(PostDoc_Promoted; PostDoc)
+                {
+                }
             }
         }
     }

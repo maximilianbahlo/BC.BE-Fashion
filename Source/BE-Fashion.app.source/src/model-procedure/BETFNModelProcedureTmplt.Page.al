@@ -62,13 +62,20 @@ page 5138683 "BET FN Model Procedure Tmplt"
                     Caption = 'Tasks';
                     Tooltip = 'Tasks';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Model Proc Tmplt Ln";
                     RunPageLink = Code = FIELD(Code);
                     RunPageView = SORTING(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Tasks_Promoted; Tasks)
+                {
                 }
             }
         }

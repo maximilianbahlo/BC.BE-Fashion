@@ -279,8 +279,6 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -402,6 +400,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 RunObject = Page "Sales Order Archives";
                 RunPageLink = "Sell-to Customer No." = FIELD("No.");
                 RunPageView = SORTING("Sell-to Customer No.", "No.");
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
             }
         }
     }

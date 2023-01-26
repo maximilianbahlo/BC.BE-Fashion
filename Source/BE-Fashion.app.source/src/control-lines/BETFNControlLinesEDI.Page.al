@@ -10,7 +10,6 @@ page 5232707 "BET FN Control Lines EDI"
     Caption = 'Control Lines EDI';
     Editable = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Report,Visibility';
     SourceTable = "BET FN Control Line";
     UsageCategory = Lists;
     SourceTableTemporary = true;
@@ -183,10 +182,6 @@ page 5232707 "BET FN Control Lines EDI"
                 Caption = 'Update View';
                 Tooltip = 'Update View';
                 Image = Recalculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -268,6 +263,25 @@ page 5232707 "BET FN Control Lines EDI"
                 Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
                 RunObject = Page "BET FN Control Line Co Setup";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Update View_Promoted"; "Update View")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Visibility', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

@@ -145,9 +145,6 @@ page 5079244 "BET FN Gratification Document"
                     Caption = 'Gratification Steps';
                     Tooltip = 'Gratification Steps';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Gratification";
                     RunPageLink = Type = CONST(Contact),
                                   Code = FIELD("No.");
@@ -175,8 +172,6 @@ page 5079244 "BET FN Gratification Document"
                 Caption = 'Release';
                 Tooltip = 'Release';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -190,9 +185,6 @@ page 5079244 "BET FN Gratification Document"
                 Caption = 'Reopen';
                 Tooltip = 'Reopen';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -209,9 +201,6 @@ page 5079244 "BET FN Gratification Document"
                     Caption = 'Create Gratification Detail Lines';
                     Tooltip = 'Create Gratification Detail Lines';
                     Image = GetEntries;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -235,10 +224,6 @@ page 5079244 "BET FN Gratification Document"
                     Caption = '&Post';
                     Tooltip = 'Post Gratification Document';
                     Image = Post;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -251,6 +236,29 @@ page 5079244 "BET FN Gratification Document"
                             exit;
                         PostGratification_LC.Run(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Post_Promoted"; "&Post")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
+                actionref("Create Gratification Detail Lines_Promoted"; "Create Gratification Detail Lines")
+                {
+                }
+                actionref("Gratification Steps_Promoted"; "Gratification Steps")
+                {
                 }
             }
         }

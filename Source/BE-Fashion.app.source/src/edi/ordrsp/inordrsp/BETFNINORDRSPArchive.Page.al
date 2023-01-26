@@ -271,10 +271,6 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -306,6 +302,17 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Open Document_Promoted"; "Open Document")
+                {
+                }
             }
         }
     }

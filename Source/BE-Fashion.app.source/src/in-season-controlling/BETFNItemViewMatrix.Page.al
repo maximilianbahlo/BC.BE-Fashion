@@ -746,8 +746,6 @@ page 5232687 "BET FN Item View Matrix"
                     Caption = '&Calculate';
                     Tooltip = '&Calculate';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F7';
 
                     trigger OnAction()
@@ -761,8 +759,6 @@ page 5232687 "BET FN Item View Matrix"
                     Caption = 'Create New Reductions';
                     Tooltip = 'Create New Reductions';
                     Image = Discount;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -908,6 +904,20 @@ page 5232687 "BET FN Item View Matrix"
                     Image = Shipment;
                     RunObject = Page "BET FN Inventory Rstkg Lns";
                     Visible = false;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
+                actionref("Create Reductions_Promoted"; "Create Reductions")
+                {
                 }
             }
         }

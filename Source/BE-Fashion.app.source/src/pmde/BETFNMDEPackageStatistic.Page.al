@@ -99,9 +99,6 @@ page 5407694 "BET FN MDE Package Statistic"
                 ApplicationArea = All;
                 Caption = '&Details';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Specifies the Package Line for one Package.';
 
                 trigger OnAction()
@@ -112,6 +109,17 @@ page 5407694 "BET FN MDE Package Statistic"
                     ScanformPackStatisticDet_LF.CreateLines(PackageHeader_GT);
                     ScanformPackStatisticDet_LF.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Details_Promoted"; "&Details")
+                {
+                }
             }
         }
     }

@@ -29,9 +29,6 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     Caption = 'Create OUT INVOIC';
                     Tooltip = 'Create OUT INVOIC';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -64,8 +61,6 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     Tooltip = 'OUT INVOIC';
                     Description = 'FN EDI';
                     Image = List;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = CONST(114),
                                   "Source Subtype" = CONST(0),
@@ -108,6 +103,18 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 RunObject = Page "BET FN Email Document Entries";
                 RunPageLink = "Source Type" = CONST(114),
                               "Source SystemId" = FIELD(SystemId);
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create OUT INVOIC_Promoted"; "BET FN Create OUT INVOIC")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN OUT INVOIC_Promoted"; "BET FN OUT INVOIC")
+            {
             }
         }
         #endregion

@@ -14,8 +14,6 @@ pageextension 5079227 "BET FN Warehouse Employees Ext" extends "Warehouse Employ
                 Caption = 'New Warehouse Employee (copy locations)';
                 Tooltip = 'New Warehouse Employee (copy locations)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = New;
 
                 trigger OnAction()
                 var
@@ -23,6 +21,12 @@ pageextension 5079227 "BET FN Warehouse Employees Ext" extends "Warehouse Employ
                 begin
                     WarehouseEmployeeFunctions_LC.CreateWhseEmployee_FN(Rec);
                 end;
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("BET FN New Warehouse Employee (copy locations)_Promoted"; "BET FN New Warehouse Employee (copy locations)")
+            {
             }
         }
     }

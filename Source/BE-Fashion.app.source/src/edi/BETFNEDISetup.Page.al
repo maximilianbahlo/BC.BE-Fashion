@@ -750,9 +750,6 @@ page 5079440 "BET FN EDI Setup"
                 Caption = 'Define EDI Error Codes';
                 Tooltip = 'Define EDI Error Codes';
                 Image = Default;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -767,9 +764,6 @@ page 5079440 "BET FN EDI Setup"
                 Caption = 'Delete History Data';
                 Tooltip = 'Delete History Data';
                 Image = DeleteExpiredComponents;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -797,6 +791,20 @@ page 5079440 "BET FN EDI Setup"
                     if BETFNEDIMgt.CheckStorageConnection() then
                         Message(FilePathsValidMsg);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
+                {
+                }
+                actionref("Delete History Data_Promoted"; "Delete History Data")
+                {
+                }
             }
         }
     }

@@ -221,10 +221,6 @@ page 5079483 "BET FN IN ORDRSP Archive List"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -242,6 +238,17 @@ page 5079483 "BET FN IN ORDRSP Archive List"
                         FashionPurchaseOrder_LP.Run();
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Open Document_Promoted"; "Open Document")
+                {
+                }
             }
         }
     }

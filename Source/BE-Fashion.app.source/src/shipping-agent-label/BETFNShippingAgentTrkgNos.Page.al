@@ -118,10 +118,6 @@ page 5407843 "BET FN Shipping Agent Trkg Nos"
                 Caption = 'Tracking Events';
                 Tooltip = 'Tracking Events';
                 Image = TaxDetail;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Shpg Agt Trkg No Evts";
                 RunPageLink = "Entry No." = FIELD("Entry No.");
                 RunPageView = SORTING("Entry No.", "Line No.");
@@ -142,6 +138,17 @@ page 5407843 "BET FN Shipping Agent Trkg Nos"
                     begin
                         ShipAgLabelMgt_LC.TrackParcel_TrackingNo(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Tracking Events_Promoted"; "Tracking Events")
+                {
                 }
             }
         }

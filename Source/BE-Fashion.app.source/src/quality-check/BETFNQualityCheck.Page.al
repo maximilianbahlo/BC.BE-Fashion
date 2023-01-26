@@ -329,8 +329,6 @@ page 5232671 "BET FN Quality Check"
                 Caption = 'Co&mments';
                 Tooltip = 'Co&mments';
                 Image = ViewComments;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Quality Check Comments";
                 RunPageLink = "No." = FIELD("No."),
                               "Document Line No." = CONST(0);
@@ -341,9 +339,6 @@ page 5232671 "BET FN Quality Check"
                 Caption = 'Release';
                 Tooltip = 'Release';
                 Image = ReleaseShipment;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -361,9 +356,6 @@ page 5232671 "BET FN Quality Check"
                 Caption = 'Finish QS';
                 Tooltip = 'Finish QS';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -423,8 +415,6 @@ page 5232671 "BET FN Quality Check"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -520,6 +510,26 @@ page 5232671 "BET FN Quality Check"
                     QualityCheckReport_LR.SetTableView(QualityCheckLine_LT);
                     QualityCheckReport_LR.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Finish_Promoted; Finish)
+                {
+                }
+                actionref("Co&mments_Promoted"; "Co&mments")
+                {
+                }
+                actionref("&External Documents_Promoted"; "&External Documents")
+                {
+                }
             }
         }
     }

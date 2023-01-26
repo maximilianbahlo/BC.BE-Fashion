@@ -125,8 +125,6 @@ page 5079293 "BET FN Distribution Order"
                     Caption = 'Sales Orders';
                     Tooltip = 'Sales Orders';
                     Image = Document;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -157,9 +155,6 @@ page 5079293 "BET FN Distribution Order"
                     Caption = 'Sales Order';
                     Tooltip = 'Sales Order';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -192,9 +187,6 @@ page 5079293 "BET FN Distribution Order"
                     Caption = 'Init Distribution';
                     Tooltip = 'Init Distribution';
                     Image = "Action";
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -218,8 +210,6 @@ page 5079293 "BET FN Distribution Order"
                     Caption = 'Create Sales Orders';
                     Tooltip = 'Create Sales Orders';
                     Image = CreateDocuments;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -229,6 +219,26 @@ page 5079293 "BET FN Distribution Order"
                             exit;
                         Rec.CreateOrders(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Init Distribution_Promoted"; "Init Distribution")
+                {
+                }
+                actionref("Create Orders_Promoted"; "Create Orders")
+                {
+                }
+                actionref(Orders_Promoted; Orders)
+                {
+                }
+                actionref("&Order_Promoted"; "&Order")
+                {
                 }
             }
         }

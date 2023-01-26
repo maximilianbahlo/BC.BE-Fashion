@@ -113,10 +113,6 @@ page 5079264 "BET FN Order Correction Entrs"
                 Caption = 'Show Document';
                 Tooltip = 'Show Document';
                 Image = Document;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -124,6 +120,17 @@ page 5079264 "BET FN Order Correction Entrs"
                 begin
                     OrderCorrectionMgt_LC.ShowDocumentofCorrEntry(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Document_Promoted"; "Show Document")
+                {
+                }
             }
         }
     }

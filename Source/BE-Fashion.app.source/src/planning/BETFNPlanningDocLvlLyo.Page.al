@@ -792,8 +792,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                 ApplicationArea = All;
                 Caption = 'OK';
                 Tooltip = 'OK';
-                Promoted = true;
-                PromotedCategory = Process;
                 Image = Approval;
 
                 trigger OnAction()
@@ -823,6 +821,17 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                     begin
                         SetGlobalLayout();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(OK_Promoted; OK)
+                {
                 }
             }
         }

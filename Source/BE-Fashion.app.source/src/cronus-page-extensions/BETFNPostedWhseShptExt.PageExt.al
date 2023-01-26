@@ -283,8 +283,6 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -306,8 +304,6 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 Caption = 'OUT DESADV';
                 Tooltip = 'OUT DESADV';
                 Image = View;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = CONST(7322),
                                   "Source No." = FIELD("No.");
@@ -344,9 +340,6 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                     Caption = 'Create OUT DESADV';
                     Tooltip = 'Create OUT DESADV';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -357,6 +350,21 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                     end;
                 }
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create OUT DESADV_Promoted"; "BET FN Create OUT DESADV")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
+            {
+            }
+            actionref("BET FN OUT DESADV_Promoted"; "BET FN OUT DESADV")
+            {
             }
         }
     }

@@ -71,9 +71,6 @@ page 5138679 "BET FN Colour Position"
                     Caption = '&Text';
                     Tooltip = '&Text';
                     Image = Text;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Colour Position Text";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Position" = FIELD("Colour Position");
@@ -92,10 +89,6 @@ page 5138679 "BET FN Colour Position"
                     Caption = 'Copy colour positions from model';
                     Tooltip = 'Copy colour positions from model';
                     Image = CopyFromTask;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = New;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+K';
 
                     trigger OnAction()
@@ -136,6 +129,25 @@ page 5138679 "BET FN Colour Position"
                         end else
                             Error(CanceldByUserErr);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("Copy colour positions from model_Promoted"; "Copy colour positions from model")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Text_Promoted"; "&Text")
+                {
                 }
             }
         }

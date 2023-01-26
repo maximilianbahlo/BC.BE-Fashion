@@ -158,8 +158,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'Card';
                     Tooltip = 'Card';
                     Image = Card;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Campaign Card";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -169,9 +167,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'E&ntries';
                     Tooltip = 'E&ntries';
                     Image = EntriesList;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Campaign Entries";
                     RunPageLink = "Campaign No." = FIELD("No.");
                     RunPageView = SORTING("Campaign No.");
@@ -194,8 +189,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'Statistics';
                     Tooltip = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Campaign Statistics";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -206,8 +199,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'Branch Retail Action Scheduling';
                     Tooltip = 'Branch Retail Action Scheduling';
                     Image = CalculateCalendar;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -319,8 +310,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = '&Get Items';
                     Tooltip = '&Get Items';
                     Image = Item;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -342,9 +331,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = '&Activate Sales Prices';
                     Tooltip = '&Activate Sales Prices';
                     Image = ActivateDiscounts;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -359,8 +345,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = '&Release';
                     Tooltip = '&Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -375,8 +359,6 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'Reset &Status';
                     Tooltip = 'Reset &Status';
                     Image = ResetStatus;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -384,6 +366,38 @@ page 5079257 "BET FN Retail Action"
                         Clear(RetailActionMgt_GC);
                         RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("E&ntries_Promoted"; "E&ntries")
+                {
+                }
+                actionref("&Get Items_Promoted"; "&Get Items")
+                {
+                }
+                actionref("&Activate Sales Prices_Promoted"; "&Activate Sales Prices")
+                {
+                }
+                actionref("&Freigeben_Promoted"; "&Freigeben")
+                {
+                }
+                actionref("Status &zurücksetzen_Promoted"; "Status &zurücksetzen")
+                {
+                }
+                actionref(Card_Promoted; Card)
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Branch Retail Action Scheduling_Promoted"; "Branch Retail Action Scheduling")
+                {
                 }
             }
         }

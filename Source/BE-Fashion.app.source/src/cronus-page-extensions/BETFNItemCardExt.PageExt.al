@@ -387,8 +387,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Create &Variants';
                 Tooltip = 'Create &Variants';
                 Image = ItemVariant;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -413,8 +411,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Create EAN Codes';
                 Tooltip = 'Create &EAN Numbers';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -549,8 +545,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Items b&y colours and sizes';
                 Tooltip = 'Items b&y colours and sizes';
                 Image = ItemTrackingLines;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -567,8 +561,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Advanced Inventory Information';
                 Tooltip = 'Advanced Inventory Information';
                 Image = ItemTracing;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -588,8 +580,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Item Availibility Matrix';
                 Tooltip = 'View the availability for an item.';
                 Image = CalculateLines;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -719,8 +709,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Advanced Texts';
                 Tooltip = 'Advanced Texts';
                 Image = Text;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -795,7 +783,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Warehouse Shipments';
                 ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = ShipmentLines;
-                Promoted = false;
                 RunObject = Page "Whse. Shipment Lines";
                 RunPageLink = "Item No." = FIELD("No.");
                 RunPageView = SORTING("Item No.", "Location Code", "Variant Code", "Due Date");
@@ -851,7 +838,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Posted Credit Memos';
                 Tooltip = 'Posted Credit Memos';
                 Image = PostedCreditMemo;
-                Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memo Lines";
@@ -951,9 +937,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = Item;
                 RunObject = Page "BET FN Model Card";
                 RunPageLink = "No." = FIELD("No.");
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Category4;
             }
         }
         addafter(Identifiers)
@@ -974,6 +957,33 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     RecRef_LRR.GetTable(Rec);
                     ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, true);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Create &Variants_Promoted"; "BET FN Create &Variants")
+            {
+            }
+            actionref("BET FN Create &EAN Numbers_Promoted"; "BET FN Create &EAN Numbers")
+            {
+            }
+            actionref("BET FN Items b&y Colours And Sizes_Promoted"; "BET FN Items b&y Colours And Sizes")
+            {
+            }
+            actionref("BET FN Advanced Inventory Information_Promoted"; "BET FN Advanced Inventory Information")
+            {
+            }
+            actionref("BET FN Item Availibilitymatrix_Promoted"; "BET FN Item Availibilitymatrix")
+            {
+            }
+            actionref("BET FN AdvancedTexts_Promoted"; "BET FN AdvancedTexts")
+            {
+            }
+        }
+        addfirst(Category_Category4)
+        {
+            actionref("BET FN Model Card_Promoted"; "BET FN Model Card")
+            {
             }
         }
     }

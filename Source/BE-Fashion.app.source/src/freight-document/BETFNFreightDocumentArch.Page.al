@@ -298,9 +298,6 @@ page 5407856 "BET FN Freight Document Arch"
                     Caption = 'Print Load List';
                     Tooltip = 'Print Load List';
                     Image = PrintDocument;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -324,9 +321,6 @@ page 5407856 "BET FN Freight Document Arch"
                     Caption = 'Post';
                     Tooltip = 'Post';
                     Image = PostDocument;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -335,6 +329,25 @@ page 5407856 "BET FN Freight Document Arch"
                     begin
                         RegisterFreightDocumentMgt_LC.PostLogistikDocuments(Rec, true);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Post_Promoted; Post)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref("Print Load List_Promoted"; "Print Load List")
+                {
                 }
             }
         }

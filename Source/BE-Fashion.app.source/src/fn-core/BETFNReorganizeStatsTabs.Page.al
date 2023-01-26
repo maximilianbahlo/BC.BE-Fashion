@@ -90,10 +90,6 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                 Caption = '&Start';
                 Tooltip = '&Start';
                 Image = Start;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -161,6 +157,17 @@ page 5079335 "BET FN Reorganize Stats Tabs"
 
                     DialWindow_G.Close();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Start_Promoted"; "&Start")
+                {
+                }
             }
         }
     }

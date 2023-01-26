@@ -66,9 +66,6 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
                 Caption = 'Detail BOM';
                 Tooltip = 'Detail BOM';
                 Image = BOM;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Prod BOM Variant";
                 RunPageLink = "No." = FIELD("No.");
             }
@@ -78,11 +75,17 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
                 Caption = 'Colour Variants';
                 Tooltip = 'Colour Variants';
                 Image = CopyDimensions;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Prod BOM Colour Vrnts";
                 RunPageLink = "No." = FIELD("No.");
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Detail BOM_Promoted"; "BET FN Detail BOM")
+            {
+            }
+            actionref("BET FN Colour Variants_Promoted"; "BET FN Colour Variants")
+            {
             }
         }
     }

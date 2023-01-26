@@ -19,7 +19,6 @@ page 5079316 "BET FN Inventory Matrix"
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
     PageType = ListPlus;
-    PromotedActionCategories = 'New,Process,Report,Keep in Stock Qty.';
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = ReportsAndAnalysis;
 
@@ -622,9 +621,6 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Create Inventory Matrix';
                 Tooltip = 'Create Inventory Matrix';
                 Image = Refresh;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -640,9 +636,6 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Copy &Keep in Stock Qties.';
                 Tooltip = 'Copy &Keep in Stock Qties.';
                 Image = Copy;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -670,9 +663,6 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Save keep in stock quantity';
                 Tooltip = 'Save keep in stock quantity';
                 Image = Save;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -690,15 +680,40 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = '&Print';
                 Tooltip = '&Print';
                 Image = Print;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 Visible = false;
 
                 trigger OnAction()
                 begin
                     CurrPage.SubForm.Page.PrintInventoryMatrix();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Create Inventory Matrix_Promoted"; "Create Inventory Matrix")
+                {
+                }
+                actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
+                {
+                }
+                actionref("Save keep in stock quantity_Promoted"; "Save keep in stock quantity")
+                {
+                }
+                actionref("&Print_Promoted"; "&Print")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Keep in Stock Qty.', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

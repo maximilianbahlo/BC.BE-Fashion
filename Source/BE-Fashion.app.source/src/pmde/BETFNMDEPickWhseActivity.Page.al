@@ -14,7 +14,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Information';
     UsageCategory = None;
 
     layout
@@ -137,8 +136,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = 'Bins';
                     Tooltip = 'Bins';
                     Image = Bins;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     trigger OnAction()
                     begin
@@ -152,8 +149,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = 'Picture';
                     Tooltip = 'Picture';
                     Image = Picture;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     trigger OnAction()
                     var
@@ -176,9 +171,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = '&Pack. Statistic';
                     Tooltip = '&Pack. Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -191,9 +183,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = 'Package Statistic &Details';
                     Tooltip = 'Package Statistic &Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F6';
 
                     trigger OnAction()
@@ -207,9 +196,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = '&WS Statistic';
                     Tooltip = '&WS Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -222,9 +208,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                     Caption = '&WS Statistic Details';
                     Tooltip = '&WS Statistic Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
 
                     trigger OnAction()
@@ -242,8 +225,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 Caption = 'Close package';
                 Tooltip = 'Close package';
                 Image = Close;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -257,8 +238,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 Caption = 'Next SKU';
                 Tooltip = 'Next SKU';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -270,8 +249,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 ApplicationArea = All;
                 Caption = 'Shortfall';
                 Tooltip = 'Shortfall';
-                Promoted = true;
-                PromotedCategory = Process;
                 Image = UntrackedQuantity;
 
                 trigger OnAction()
@@ -295,13 +272,59 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 Caption = 'Warehouse Picks per Bin';
                 Tooltip = 'Warehouse Picks per Bin';
                 Image = PickLines;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     BETFNMDEPickWhseMgt.ShowWhsePickperBin(TempBETFNMDEProcess);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Close Package_Promoted"; "Close Package")
+                {
+                }
+                actionref("Next SKU_Promoted"; "Next SKU")
+                {
+                }
+                actionref(Shortfall_Promoted; Shortfall)
+                {
+                }
+                actionref("Warehouse Picks per Bin_Promoted"; "Warehouse Picks per Bin")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+
+                actionref(PStatistic_N_Promoted; PStatistic_N)
+                {
+                }
+                actionref("Package Statistic &Details_Promoted"; "Package Statistic &Details")
+                {
+                }
+                actionref(Statistic_N_Promoted; Statistic_N)
+                {
+                }
+                actionref("&WS Statistic Details_Promoted"; "&WS Statistic Details")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Information', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ShowBinContent_Promoted; ShowBinContent)
+                {
+                }
+                actionref(Picture_Promoted; Picture)
+                {
+                }
             }
         }
     }

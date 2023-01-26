@@ -188,10 +188,6 @@ page 5079410 "BET FN Item Category Card FN"
                     Caption = '&Hierarchy';
                     Tooltip = 'Hierarchy';
                     Image = Hierarchy;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     var
@@ -233,8 +229,6 @@ page 5079410 "BET FN Item Category Card FN"
                     Caption = 'Size Runs';
                     Tooltip = 'Size Runs';
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                 }
@@ -244,8 +238,6 @@ page 5079410 "BET FN Item Category Card FN"
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Shipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                 }
                 action(InventoryValuation)
@@ -254,10 +246,6 @@ page 5079410 "BET FN Item Category Card FN"
                     Caption = 'Inventory Valuation';
                     ToolTip = 'Inventory Valuation';
                     Image = ValueLedger;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
                     RunObject = Page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const("Item Category"),
                                   "Source No. 1" = field(Code),
@@ -276,9 +264,6 @@ page 5079410 "BET FN Item Category Card FN"
                         Caption = 'NOS &Correction Factor';
                         Tooltip = 'NOS Correction Factor';
                         Image = ViewDetails;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Correction Factor";
                         RunPageLink = Division = FIELD(Code);
                         RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
@@ -289,10 +274,34 @@ page 5079410 "BET FN Item Category Card FN"
                         Caption = 'NOS &Default Quantities';
                         Tooltip = 'NOS Default Quantities';
                         Image = ViewDescription;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
                     }
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Hierarchy_Promoted"; "&Hierarchy")
+                {
+                }
+                actionref(InventoryValuation_Promoted; InventoryValuation)
+                {
+                }
+                actionref("Size Runs_Promoted"; "Size Runs")
+                {
+                }
+                actionref(Vendors_Promoted; Vendors)
+                {
+                }
+                actionref("NOS &Correction Factor_Promoted"; "NOS &Correction Factor")
+                {
+                }
+                actionref("NOS &Default Quantities_Promoted"; "NOS &Default Quantities")
+                {
                 }
             }
         }

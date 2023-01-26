@@ -229,10 +229,6 @@ page 5079233 "BET FN Order Correction Buffer"
                 Caption = 'Show Document';
                 Tooltip = 'Show Document';
                 Image = Document;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -241,6 +237,17 @@ page 5079233 "BET FN Order Correction Buffer"
                     Clear(OrderCorrectionMgt_LC);
                     OrderCorrectionMgt_LC.ShowDocumentofStatisticBuffer(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Document_Promoted"; "Show Document")
+                {
+                }
             }
         }
     }

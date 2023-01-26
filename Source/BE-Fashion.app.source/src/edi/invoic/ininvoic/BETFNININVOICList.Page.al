@@ -442,9 +442,6 @@ page 5079491 "BET FN IN INVOIC List"
                 Caption = '1 - Check &IN INVOIC (Selection)';
                 Tooltip = 'Check IN INVOIC (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -464,9 +461,6 @@ page 5079491 "BET FN IN INVOIC List"
                 Caption = '2 - &Verarbeite IN INVOIC (Selection)';
                 Tooltip = 'Verarbeite IN INVOIC (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -504,9 +498,6 @@ page 5079491 "BET FN IN INVOIC List"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -518,6 +509,23 @@ page 5079491 "BET FN IN INVOIC List"
                     else
                         ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::"Credit Memo");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("1 - Check &IN INVOIC (Selection)_Promoted"; "1 - Check &IN INVOIC (Selection)")
+                {
+                }
+                actionref("2 - &Verarbeite IN INVOIC (Selection)_Promoted"; "2 - &Verarbeite IN INVOIC (Selection)")
+                {
+                }
+                actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
+                {
+                }
             }
         }
     }

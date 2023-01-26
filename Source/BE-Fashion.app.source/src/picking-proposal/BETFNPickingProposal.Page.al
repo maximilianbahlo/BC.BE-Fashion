@@ -144,9 +144,6 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Statistics';
                     Tooltip = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Picking Proposal Stats";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -160,8 +157,6 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Whse. Shipments';
                     Tooltip = 'Whse. Shipments';
                     Image = View;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Warehouse Shipment List";
                     RunPageLink = "BET FN Allocation Document No" = FIELD("No.");
                 }
@@ -178,10 +173,6 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Picking Proposal Preselection';
                     Tooltip = 'Picking Proposal Preselection';
                     Image = PostedInventoryPick;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Pickg Prpsl Item Presel";
                     RunPageLink = "Picking Proposal No." = FIELD("No.");
                 }
@@ -191,9 +182,6 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Set Filters';
                     Tooltip = 'Set Filters';
                     Image = GetSourceDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -239,14 +227,34 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Finish';
                     Tooltip = 'Finish';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
                         PickingProposalMgt_GC.FinishPickingProposal(Rec, true);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Kom. Vorschl. Input_Promoted"; "Kom. Vorschl. Input")
+                {
+                }
+                actionref("Set Filters_Promoted"; "Set Filters")
+                {
+                }
+                actionref(Finish_Promoted; Finish)
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Whse. Shipments_Promoted"; "Whse. Shipments")
+                {
                 }
             }
         }

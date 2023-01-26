@@ -67,10 +67,6 @@ page 5079387 "BET FN Fashion Dimensions"
                     Caption = '&Values';
                     Tooltip = '&Values';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -150,10 +146,21 @@ page 5079387 "BET FN Fashion Dimensions"
                                     Clear(Dim10_GP);
                                 end
                             else begin
-                                    Error(CodeNotAllocatedErr, Rec.Code);
-                                end;
+                                Error(CodeNotAllocatedErr, Rec.Code);
+                            end;
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Values_Promoted"; "&Values")
+                {
                 }
             }
         }

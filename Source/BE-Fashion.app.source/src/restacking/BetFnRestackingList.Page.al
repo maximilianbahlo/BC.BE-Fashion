@@ -114,9 +114,6 @@ page 5594112 "BET FN Restacking List"
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
@@ -132,6 +129,17 @@ page 5594112 "BET FN Restacking List"
                     RestackingPrintScanRequest_LR.SetTableView(RestackingScanRequest_LT);
                     RestackingPrintScanRequest_LR.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
+                {
+                }
             }
         }
     }

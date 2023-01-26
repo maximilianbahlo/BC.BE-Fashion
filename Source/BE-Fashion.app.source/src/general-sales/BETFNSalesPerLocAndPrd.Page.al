@@ -352,9 +352,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Previous Set';
 
                 trigger OnAction()
@@ -368,9 +365,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 Caption = 'Previous Column';
                 Tooltip = 'Previous Column';
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -383,9 +377,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 Caption = 'Next Column';
                 Tooltip = 'Next Column';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -397,16 +388,32 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                 ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Next Set';
 
                 trigger OnAction()
                 begin
                     SetColumns(SetWanted_G::Next);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Previous Column_Promoted"; "Previous Column")
+                {
+                }
+                actionref("Next Column_Promoted"; "Next Column")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
             }
         }
     }

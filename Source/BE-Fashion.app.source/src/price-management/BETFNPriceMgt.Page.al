@@ -148,9 +148,6 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Create Price Management Lines';
                     Tooltip = 'Create Price Management Lines';
                     Image = CreateLinesFromJob;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -167,8 +164,6 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Finish Processing';
                     Tooltip = 'Finish Processing';
                     Image = Close;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -195,8 +190,6 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Release';
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F11';
 
                     trigger OnAction()
@@ -245,10 +238,6 @@ page 5079252 "BET FN Price Mgt"
                     Caption = '&Post';
                     Tooltip = '&Post';
                     Image = Post;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -274,11 +263,31 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = FIELD("No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Price Management Lines_Promoted"; "Create Price Management Lines")
+                {
+                }
+                actionref("&Post_Promoted"; "&Post")
+                {
+                }
+                actionref("Finish Processing_Promoted"; "Finish Processing")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Location Messages_Promoted"; "Location Messages")
+                {
                 }
             }
         }

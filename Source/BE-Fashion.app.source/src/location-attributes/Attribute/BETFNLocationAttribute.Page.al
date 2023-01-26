@@ -68,9 +68,6 @@ page 5079398 "BET FN Location Attribute"
                 Caption = 'Location Attribute &Values';
                 Enabled = ValuesDrillDownVisible;
                 Image = CalculateInventory;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Loc Attr Values";
                 RunPageLink = "Attribute ID" = FIELD(ID);
                 ToolTip = 'Opens a window in which you can define the values for the selected location attribute.';
@@ -80,12 +77,23 @@ page 5079398 "BET FN Location Attribute"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Translations';
                 Image = Translations;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Loc Attr Translations";
                 RunPageLink = "Attribute ID" = FIELD(ID);
                 ToolTip = 'Opens a window in which you can define the translations for the selected location attribute.';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(LocationAttributeValues_Promoted; LocationAttributeValues)
+                {
+                }
+                actionref(LocationAttributeTranslations_Promoted; LocationAttributeTranslations)
+                {
+                }
             }
         }
     }

@@ -536,9 +536,6 @@ page 5079439 "BET FN Employees To Do List"
                 Caption = 'Previous Set';
                 Tooltip = 'Previous Set';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -551,9 +548,6 @@ page 5079439 "BET FN Employees To Do List"
                 Caption = 'Previous Column';
                 Tooltip = 'Previous Column';
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -566,9 +560,6 @@ page 5079439 "BET FN Employees To Do List"
                 Caption = 'Next Column';
                 Tooltip = 'Next Column';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -581,15 +572,31 @@ page 5079439 "BET FN Employees To Do List"
                 Caption = 'Next Set';
                 Tooltip = 'Next Set';
                 Image = NextSet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     SetColumns(MATRIX_SetWanted::Next);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Previous Column_Promoted"; "Previous Column")
+                {
+                }
+                actionref("Next Column_Promoted"; "Next Column")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
             }
         }
     }

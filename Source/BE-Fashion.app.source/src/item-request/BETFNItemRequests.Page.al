@@ -11,7 +11,6 @@ page 5232593 "BET FN Item Requests"
     SourceTable = "BET FN Item Request Header";
     UsageCategory = Lists;
     ApplicationArea = All;
-    PromotedActionCategories = 'New,Process,Report,Release,Posting,Print,Navigate,Archive';
 
     layout
     {
@@ -96,8 +95,6 @@ page 5232593 "BET FN Item Requests"
 
                 // for Tablet visiblity
                 scope = repeater;
-                Promoted = true;
-                PromotedCategory = Category8;
 
                 trigger OnAction()
                 var
@@ -118,10 +115,6 @@ page 5232593 "BET FN Item Requests"
                 Image = Setup;
                 RunObject = Page "BET FN Item Request Setup";
 
-                //Tablet visiblity
-                Promoted = true;
-                PromotedCategory = Category7;
-
                 trigger OnAction()
                 begin
                     CurrPage.Update();
@@ -135,10 +128,44 @@ page 5232593 "BET FN Item Requests"
                 Image = CustomerContact;
                 RunObject = Page "Contact Card";
                 RunPageLink = "No." = field("Contact No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Release', Comment = 'Generated from the PromotedActionCategories property index 3.';
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Posting', Comment = 'Generated from the PromotedActionCategories property index 4.';
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Print', Comment = 'Generated from the PromotedActionCategories property index 5.';
+            }
+            group(Category_Category7)
+            {
+                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 6.';
 
-                //Tablet visiblity
-                Promoted = true;
-                PromotedCategory = Category7;
+                actionref(Setup_Promoted; Setup)
+                {
+                }
+                actionref(ContactCard_Promoted; ContactCard)
+                {
+                }
+            }
+            group(Category_Category8)
+            {
+                Caption = 'Archive', Comment = 'Generated from the PromotedActionCategories property index 7.';
+
+                actionref(ArchiveDocument_Promoted; ArchiveDocument)
+                {
+                }
             }
         }
     }

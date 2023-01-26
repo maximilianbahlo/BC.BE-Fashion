@@ -60,13 +60,20 @@ page 5079325 "BET FN Commission List"
                     Caption = 'Lines';
                     Tooltip = 'Lines';
                     Image = ViewDocumentLine;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Commission Lines";
                     RunPageLink = "Commission Code" = FIELD(Code);
                     RunPageMode = View;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Lines_Promoted; Lines)
+                {
                 }
             }
         }

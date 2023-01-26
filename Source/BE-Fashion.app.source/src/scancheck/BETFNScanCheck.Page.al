@@ -262,10 +262,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Set cancel';
                 Tooltip = 'Set cancel';
                 Image = Cancel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -278,10 +274,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Set Add new lines';
                 Tooltip = 'Set Add new lines';
                 Image = Add;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = AddNewLineVis_G;
 
                 trigger OnAction()
@@ -296,10 +288,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Complete Confirmation';
                 Tooltip = 'Complete Confirmation';
                 Image = Confirm;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 Visible = ShowCompleteConfirmation_G;
 
                 trigger OnAction()
@@ -316,9 +304,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Finish Scan';
                 Tooltip = 'Finish Scan';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -334,9 +319,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Approve';
                 Tooltip = 'Approve';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = ShowApprove_G;
 
                 trigger OnAction()
@@ -353,9 +335,6 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Post Document';
                 Tooltip = 'Post Document';
                 Image = Post;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = ShowPost_G;
 
                 trigger OnAction()
@@ -365,6 +344,32 @@ page 5407682 "BET FN Scan Check"
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.PostScanCheck(Rec, true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Set cancel_Promoted"; "Set cancel")
+                {
+                }
+                actionref("Set Add new lines_Promoted"; "Set Add new lines")
+                {
+                }
+                actionref(CompleteConfirm_Promoted; CompleteConfirm)
+                {
+                }
+                actionref(FinishScan_Promoted; FinishScan)
+                {
+                }
+                actionref(ApproveDoc_Promoted; ApproveDoc)
+                {
+                }
+                actionref(PostDoc_Promoted; PostDoc)
+                {
+                }
             }
         }
     }

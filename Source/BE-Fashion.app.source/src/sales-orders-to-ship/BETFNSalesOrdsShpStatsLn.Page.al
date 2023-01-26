@@ -261,9 +261,6 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     Caption = 'Show Order';
                     Tooltip = 'Show Order';
                     Image = View;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -281,10 +278,6 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     Caption = 'Details';
                     Tooltip = 'Details';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -305,10 +298,6 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                     Caption = 'Print';
                     Tooltip = 'Print';
                     Image = Print;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -318,6 +307,23 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                         PrintSOToShip_LR.GetLinesToPrint(TempSOToShipStat_GTT);
                         PrintSOToShip_LR.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Order_Promoted"; "Show Order")
+                {
+                }
+                actionref(Details_Promoted; Details)
+                {
+                }
+                actionref(Print_Promoted; Print)
+                {
                 }
             }
         }

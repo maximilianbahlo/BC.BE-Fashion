@@ -10,7 +10,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     InsertAllowed = false;
     ModifyAllowed = true;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
@@ -138,8 +137,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 ApplicationArea = All;
                 Caption = 'Select Location';
                 Image = Warehouse;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Select manual Location';
 
                 trigger OnAction()
@@ -154,8 +151,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 ApplicationArea = All;
                 Caption = 'Select Phys. Inventory Order';
                 Image = PhysicalInventory;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Select manual Phys. Inventory Order';
 
                 trigger OnAction()
@@ -170,8 +165,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 ApplicationArea = All;
                 Caption = 'Select Phys. Inventory Recording';
                 Image = PhysicalInventoryLedger;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Select manual Phys. Inventory Recording';
 
                 trigger OnAction()
@@ -186,8 +179,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 ApplicationArea = All;
                 Caption = 'Insert Quantity';
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Select manual Insert Quantity';
 
                 trigger OnAction()
@@ -203,14 +194,43 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 ApplicationArea = All;
                 Caption = 'Scan Result';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Show the current Scan Result';
 
                 trigger OnAction()
                 begin
                     ShowScanResult(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Select Location_Promoted"; "Select Location")
+                {
+                }
+                actionref("Select Phys. Inventory Order_Promoted"; "Select Phys. Inventory Order")
+                {
+                }
+                actionref("Select Phys. Inventory Recording_Promoted"; "Select Phys. Inventory Recording")
+                {
+                }
+                actionref("Insert Quantity_Promoted"; "Insert Quantity")
+                {
+                }
+                actionref("Scan Result_Promoted"; "Scan Result")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Location', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

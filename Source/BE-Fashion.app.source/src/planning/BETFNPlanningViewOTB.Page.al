@@ -1299,9 +1299,6 @@ page 5138669 "BET FN Planning View OTB"
                 Ellipsis = false;
                 Enabled = LevelUpEnable_G;
                 Image = MoveUp;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Level Up';
 
                 trigger OnAction()
@@ -1315,9 +1312,6 @@ page 5138669 "BET FN Planning View OTB"
                 Caption = 'Level down';
                 Enabled = LevelDownEnable_G;
                 Image = MoveDown;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Level Down';
 
                 trigger OnAction()
@@ -1332,9 +1326,6 @@ page 5138669 "BET FN Planning View OTB"
                 Tooltip = 'Show Date Level';
                 Enabled = DocHasDateLevel_G;
                 Image = Calendar;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+D';
 
                 trigger OnAction()
@@ -1349,9 +1340,6 @@ page 5138669 "BET FN Planning View OTB"
                 Tooltip = 'Edit Filters';
                 Enabled = PrevNextEnabled_G;
                 Image = EditFilter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -1366,9 +1354,6 @@ page 5138669 "BET FN Planning View OTB"
                 Tooltip = '&Previous';
                 Enabled = PrevNextEnabled_G;
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -1382,9 +1367,6 @@ page 5138669 "BET FN Planning View OTB"
                 Tooltip = '&Next';
                 Enabled = PrevNextEnabled_G;
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -1400,8 +1382,6 @@ page 5138669 "BET FN Planning View OTB"
                     Caption = 'Top Down';
                     Tooltip = 'Top Down';
                     Image = ExplodeBOM;
-                    Promoted = true;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+T';
 
                     trigger OnAction()
@@ -1474,6 +1454,40 @@ page 5138669 "BET FN Planning View OTB"
                     begin
                         UpdateOTB();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(TopDown_Promoted; TopDown)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(LevelUp_Promoted; LevelUp)
+                {
+                }
+                actionref(LevelDown_Promoted; LevelDown)
+                {
+                }
+                actionref(ShowDateLevel_Promoted; ShowDateLevel)
+                {
+                }
+                actionref(ChangeFilters_Promoted; ChangeFilters)
+                {
+                }
+                actionref(Previous_Promoted; Previous)
+                {
+                }
+                actionref(Next_Promoted; Next)
+                {
                 }
             }
         }

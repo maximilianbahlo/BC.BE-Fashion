@@ -886,9 +886,6 @@ page 5079485 "BET FN Required Components"
                     Caption = 'Calculate';
                     Tooltip = 'Calculate';
                     Image = Refresh;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+Ctrl+L';
 
                     trigger OnAction()
@@ -912,9 +909,6 @@ page 5079485 "BET FN Required Components"
                     Caption = 'Create Purchase Order';
                     Tooltip = 'Create Purchase Order';
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -971,6 +965,20 @@ page 5079485 "BET FN Required Components"
 
                         Page.Run(Page::"Purchase Order", PurchaseHeader);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
+                actionref("Create Purchase Order_Promoted"; "Create Purchase Order")
+                {
                 }
             }
         }

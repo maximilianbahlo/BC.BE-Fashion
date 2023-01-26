@@ -86,10 +86,6 @@ page 5232669 "BET FN Package Scan Archive"
                 ApplicationArea = All;
                 Caption = 'Print Claim confirmation';
                 Image = PrintAcknowledgement;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Print the Claim confirmation document including the package contents to be signed by the consignee.';
                 Enabled = (Rec."Document Type" = Rec."Document Type"::Claim);
 
@@ -99,6 +95,17 @@ page 5232669 "BET FN Package Scan Archive"
                 begin
                     BETFNPackageScanMgt.PrintClaimDocumentForPackageScanArchive(Rec, true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(PrintClaimDocument_Promoted; PrintClaimDocument)
+                {
+                }
             }
         }
     }

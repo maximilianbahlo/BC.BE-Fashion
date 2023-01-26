@@ -84,9 +84,6 @@ page 5138702 "BET FN Admeasurement Template"
                 Caption = '&External Procedures';
                 Tooltip = '&External Procedures';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -96,6 +93,17 @@ page 5138702 "BET FN Admeasurement Template"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&External Procedures_Promoted"; "&External Procedures")
+                {
+                }
             }
         }
     }

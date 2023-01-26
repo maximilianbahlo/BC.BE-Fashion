@@ -104,9 +104,6 @@ page 5079278 "BET FN Branch Ranking Lines"
                     Caption = 'Set Sequence in Order to &Ranking';
                     Tooltip = 'Set Sequence in Order to Ranking';
                     Image = Setup;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -133,8 +130,6 @@ page 5079278 "BET FN Branch Ranking Lines"
                     Caption = 'Set Sequence in Order to &Standard';
                     Tooltip = 'Set Sequence in Order to Standard';
                     Image = Restore;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -152,6 +147,20 @@ page 5079278 "BET FN Branch Ranking Lines"
                             until RankingLine_GT.Next() = 0;
                         CurrPage.Update();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Set Sequence in Order to &Ranking_Promoted"; "Set Sequence in Order to &Ranking")
+                {
+                }
+                actionref("Set Sequence in Order to &Standard_Promoted"; "Set Sequence in Order to &Standard")
+                {
                 }
             }
         }

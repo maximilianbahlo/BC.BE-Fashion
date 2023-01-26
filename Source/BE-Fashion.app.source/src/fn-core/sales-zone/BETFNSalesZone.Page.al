@@ -73,9 +73,6 @@ page 5079388 "BET FN Sales Zone"
                     Caption = 'Area';
                     Tooltip = 'Area';
                     Image = WorkCenter;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Sales Area";
                     RunPageLink = "Area Code" = FIELD(Code);
                     RunPageView = SORTING("Area Code", "Location Code", "Start Date", Type, Code);
@@ -97,8 +94,6 @@ page 5079388 "BET FN Sales Zone"
                         Caption = 'Initialize &Sales Area level';
                         Tooltip = 'Initialize &Sales Area level';
                         Image = CreateDocument;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -132,8 +127,6 @@ page 5079388 "BET FN Sales Zone"
                         Caption = 'Initialize &Division level';
                         Tooltip = 'Initialize &Division level';
                         Image = CreateDocument;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -171,9 +164,6 @@ page 5079388 "BET FN Sales Zone"
                         Caption = 'Initialize &Main Waregroup level';
                         Tooltip = 'Initialize &Main Waregroup level';
                         Image = CreateDocument;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -211,8 +201,6 @@ page 5079388 "BET FN Sales Zone"
                         Caption = 'Initialize &Item Category level';
                         Tooltip = 'Initialize &Item Category level';
                         Image = CreateDocument;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -244,6 +232,29 @@ page 5079388 "BET FN Sales Zone"
                             end;
                         end;
                     }
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Initialize &Sales Area level_Promoted"; "Initialize &Sales Area level")
+                {
+                }
+                actionref("Initialize &Division level_Promoted"; "Initialize &Division level")
+                {
+                }
+                actionref("Initialize &Main Waregroup level_Promoted"; "Initialize &Main Waregroup level")
+                {
+                }
+                actionref("Initialize &Item Category level_Promoted"; "Initialize &Item Category level")
+                {
+                }
+                actionref(Area_Promoted; "Area")
+                {
                 }
             }
         }

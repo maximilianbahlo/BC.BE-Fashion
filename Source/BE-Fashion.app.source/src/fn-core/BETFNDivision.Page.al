@@ -67,10 +67,6 @@ page 5079243 "BET FN Division"
                     Caption = '&Hierarchy';
                     Tooltip = 'Hierarchy';
                     Image = Hierarchy;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     var
@@ -87,16 +83,26 @@ page 5079243 "BET FN Division"
                     Caption = 'Inventory Valuation';
                     Image = ValueLedger;
                     ToolTip = 'Inventory Valuation';
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
                     RunObject = Page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const(Division),
                                 "Source No. 1" = field(Code),
                                 "Source No. 2" = const('');
                 }
                 #endregion [inventory-valuation]
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Hierarchy_Promoted"; "&Hierarchy")
+                {
+                }
+                actionref(InventoryValuation_Promoted; InventoryValuation)
+                {
+                }
             }
         }
     }

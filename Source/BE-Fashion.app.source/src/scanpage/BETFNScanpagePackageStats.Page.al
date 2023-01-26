@@ -110,10 +110,6 @@ page 5407514 "BET FN Scanpage Package Stats"
                 Caption = '&Details';
                 Tooltip = '&Details';
                 Image = Statistics;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -123,6 +119,17 @@ page 5407514 "BET FN Scanpage Package Stats"
                     ScanformPackStatisticDet_LF.CreateLines(PackageHeader_GT);
                     ScanformPackStatisticDet_LF.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Details_Promoted"; "&Details")
+                {
+                }
             }
         }
     }

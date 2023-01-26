@@ -604,9 +604,6 @@ page 5232545 "BET FN Item Availability Mtx"
                     ApplicationArea = All;
                     Caption = 'Calculate';
                     Image = Refresh;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
                     ToolTip = 'Calculate';
 
@@ -620,9 +617,6 @@ page 5232545 "BET FN Item Availability Mtx"
                     ApplicationArea = All;
                     Caption = 'Inventory Matrix';
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ToolTip = 'Inventory Matrix';
 
                     trigger OnAction()
@@ -639,6 +633,20 @@ page 5232545 "BET FN Item Availability Mtx"
                         // else
                         InventoryMatrix_LP.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
+                actionref("Inventory Matrix_Promoted"; "Inventory Matrix")
+                {
                 }
             }
         }

@@ -289,8 +289,6 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Sales Orders / Return Orders';
                 Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Sales List";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -301,8 +299,6 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Posted Shipments';
                 Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Shipments";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -313,8 +309,6 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Posted Sales Invoice';
                 Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -325,8 +319,6 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Posted Return Receipts';
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Return Receipts";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -337,9 +329,6 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Posted Credit Memos';
                 Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memos";
                 RunPageLink = "BET FN Source Type" = CONST(5079460),
                               "BET FN Source No" = FIELD("No.");
@@ -356,8 +345,6 @@ page 5079467 "BET FN IN SLSRPT"
                     Caption = 'Check &IN SLSRPT';
                     Tooltip = 'Check &IN SLSRPT';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -375,8 +362,6 @@ page 5079467 "BET FN IN SLSRPT"
                     Caption = '&Verarbeite IN SLSRPT';
                     Tooltip = '&Verarbeite IN SLSRPT';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -418,6 +403,35 @@ page 5079467 "BET FN IN SLSRPT"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN SLSRPT_Promoted"; "Check &IN SLSRPT")
+                {
+                }
+                actionref("&Verarbeite IN SLSRPT_Promoted"; "&Verarbeite IN SLSRPT")
+                {
+                }
+                actionref("Sales Orders / Return Orders_Promoted"; "Sales Orders / Return Orders")
+                {
+                }
+                actionref("Posted Shipments_Promoted"; "Posted Shipments")
+                {
+                }
+                actionref("Posted Sales Invoice_Promoted"; "Posted Sales Invoice")
+                {
+                }
+                actionref("Posted Return Receipts_Promoted"; "Posted Return Receipts")
+                {
+                }
+                actionref("Posted Credit Memos_Promoted"; "Posted Credit Memos")
+                {
+                }
             }
         }
     }

@@ -117,9 +117,6 @@ page 5079455 "BET FN OUT PRICAT List"
                     Caption = 'Selected Lines &Export to file';
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -137,6 +134,17 @@ page 5079455 "BET FN OUT PRICAT List"
                             OUTPRICATMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT PRICAT Header"));
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
                 }
             }
         }

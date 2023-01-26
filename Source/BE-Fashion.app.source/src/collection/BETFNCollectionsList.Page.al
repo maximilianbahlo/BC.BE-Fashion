@@ -100,9 +100,6 @@ page 5138724 "BET FN Collections List"
                     Caption = 'Status Controlling';
                     Tooltip = 'Status Controlling';
                     Image = Status;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -112,6 +109,17 @@ page 5138724 "BET FN Collections List"
                         ModelStatusMatrix_LP.RunModal();
                         Clear(ModelStatusMatrix_LP);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Status Controlling_Promoted"; "Status Controlling")
+                {
                 }
             }
         }

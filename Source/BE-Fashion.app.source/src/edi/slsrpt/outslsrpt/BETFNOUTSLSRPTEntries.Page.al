@@ -219,10 +219,6 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 Caption = 'Create Purch. Return Orders for Customer Returns';
                 Tooltip = 'Create Purch. Return Orders for Customer Returns';
                 Image = CreateCreditMemo;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -240,6 +236,17 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                                                                         '',                             // LocationCodeFilter
                                                                         '');                            // PostingDateFilter
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Erstelle EK-Reklamationen für Kunderückgaben_Promoted"; "Erstelle EK-Reklamationen für Kunderückgaben")
+                {
+                }
             }
         }
     }

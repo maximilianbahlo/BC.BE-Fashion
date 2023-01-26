@@ -445,8 +445,6 @@ page 5079458 "BET FN IN ORDERS"
                     Caption = 'Check &IN ORDERS';
                     Tooltip = 'Check &IN ORDERS';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -467,8 +465,6 @@ page 5079458 "BET FN IN ORDERS"
                     Caption = '&Verarbeite IN ORDERS';
                     Tooltip = '&Verarbeite IN ORDERS';
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -514,6 +510,20 @@ page 5079458 "BET FN IN ORDERS"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN ORDERS_Promoted"; "Check &IN ORDERS")
+                {
+                }
+                actionref("&Verarbeite IN ORDERS_Promoted"; "&Verarbeite IN ORDERS")
+                {
+                }
             }
         }
     }

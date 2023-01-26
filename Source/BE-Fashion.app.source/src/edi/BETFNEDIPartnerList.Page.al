@@ -13,7 +13,6 @@ page 5407750 "BET FN EDI Partner List"
     CardPageID = "BET FN EDI Partner Card";
     Editable = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Report,Process Types (Export),Process Types (Import),Conversion';
     SourceTable = "BET FN EDI Partner";
 
     layout
@@ -100,10 +99,6 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Partner Order Type";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -117,9 +112,6 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Item Hierarchy Conversion';
                     Tooltip = 'Item Hierarchy Conversion';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN EDI Ptnr ItemHrchy Conv";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -129,9 +121,6 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Product Group';
                     Tooltip = 'Product Group';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN EDI Ptnr Prod Gr Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -141,9 +130,6 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Season';
                     Tooltip = 'Season';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category6;
                     RunObject = Page "BET FN EDI Partner Seas Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -157,10 +143,6 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Auftragsarten (IN ORDERS)';
                     Tooltip = 'Process Types (IN ORDERS)';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Partner IN Ords Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -170,12 +152,48 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Dokumentenarten (IN INVRPT)';
                     Tooltip = 'Document Types (IN INVRPT)';
                     Image = Category;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Order Types_Promoted"; "Order Types")
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Process Types (Import)', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref("Auftragsarten (IN ORDERS)_Promoted"; "Auftragsarten (IN ORDERS)")
+                {
+                }
+                actionref("Dokumentenarten (IN INVRPT)_Promoted"; "Dokumentenarten (IN INVRPT)")
+                {
+                }
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Conversion', Comment = 'Generated from the PromotedActionCategories property index 5.';
+
+                actionref("Item Hierarchy Conversion_Promoted"; "Item Hierarchy Conversion")
+                {
+                }
+                actionref("Product Group_Promoted"; "Product Group")
+                {
+                }
+                actionref(Season_Promoted; Season)
+                {
                 }
             }
         }

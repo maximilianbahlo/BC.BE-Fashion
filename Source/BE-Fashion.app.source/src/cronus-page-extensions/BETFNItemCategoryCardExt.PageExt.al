@@ -175,8 +175,6 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                     Caption = 'Size Runs';
                     Tooltip = 'Size Runs';
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                 }
@@ -186,8 +184,6 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Shipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                 }
                 group("BET FN NOS")
@@ -200,8 +196,6 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                         Caption = 'NOS &Correction Factor';
                         Tooltip = 'NOS &Correction Factor';
                         Image = ViewDetails;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Correction Factor";
                         RunPageLink = Division = FIELD("BET FN Division");
                         RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
@@ -212,11 +206,24 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                         Caption = 'NOS &Default Quantities';
                         Tooltip = 'NOS &Default Quantities';
                         Image = ViewDescription;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
                     }
                 }
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Size Runs_Promoted"; "BET FN Size Runs")
+            {
+            }
+            actionref("BET FN Vendors_Promoted"; "BET FN Vendors")
+            {
+            }
+            actionref("BET FN NOS &Correction Factor_Promoted"; "BET FN NOS &Correction Factor")
+            {
+            }
+            actionref("BET FN NOS &Default Quantities_Promoted"; "BET FN NOS &Default Quantities")
+            {
             }
         }
     }

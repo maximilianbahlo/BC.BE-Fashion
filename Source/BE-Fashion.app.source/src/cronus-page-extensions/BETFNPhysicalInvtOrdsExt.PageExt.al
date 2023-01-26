@@ -14,9 +14,6 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
                 Caption = 'Phys. Inventory Management';
                 Tooltip = 'Phys. Inventory Management';
                 Image = DataEntry;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Physical Inventory Mgt";
             }
         }
@@ -37,7 +34,6 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
                 ApplicationArea = Warehouse;
                 Caption = 'Phys. Inventory Order Diff.';
                 Image = "Report";
-                Promoted = false;
                 ToolTip = 'View or print the list of differences after counting.';
 
                 trigger OnAction()
@@ -52,7 +48,6 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
                 ApplicationArea = Warehouse;
                 Caption = 'Phys. Invt. Order - Test';
                 Image = "Report";
-                Promoted = false;
                 ToolTip = 'View the result of posting the counted inventory quantities before you actually post.';
 
                 trigger OnAction()
@@ -61,6 +56,12 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
                 begin
                     DocumentPrint_LC.PrintInvtOrderTest(Rec, true);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Physical Inventory Management_Promoted"; "BET FN Physical Inventory Management")
+            {
             }
         }
     }

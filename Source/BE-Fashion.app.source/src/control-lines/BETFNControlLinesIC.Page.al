@@ -71,10 +71,6 @@ page 5232709 "BET FN Control Lines IC"
                 Caption = 'Update View';
                 Tooltip = 'Update View';
                 Image = Recalculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -91,6 +87,17 @@ page 5232709 "BET FN Control Lines IC"
                 Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
                 RunObject = Page "BET FN Control Line Co Setup";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Update View_Promoted"; "Update View")
+                {
+                }
             }
         }
     }

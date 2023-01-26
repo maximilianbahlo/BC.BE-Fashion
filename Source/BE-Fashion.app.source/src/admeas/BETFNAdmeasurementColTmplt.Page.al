@@ -59,9 +59,17 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
                 RunObject = Page "BET FN Admeas Col Tmplt Ln";
                 RunPageLink = "Admeas. Template Column Header" = FIELD(Code);
                 RunPageView = SORTING("Admeas. Template Column Header", Caption);
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Admeasurement Scale Column_Promoted"; "&Admeasurement Scale Column")
+                {
+                }
             }
         }
     }

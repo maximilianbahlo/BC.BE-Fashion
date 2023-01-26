@@ -719,8 +719,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Statistics';
                         Tooltip = 'Statistics';
                         Image = Statistics;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         ShortCutKey = 'F7';
 
                         trigger OnAction()
@@ -786,8 +784,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Items b&y colours and sizes';
                         Tooltip = 'Items b&y colours and sizes';
                         Image = ItemTrackingLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -897,8 +893,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Item Availibility Matrix';
                         Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -996,8 +990,6 @@ page 5079217 "BET FN Bundle Card"
                     Caption = 'Advanced Texts';
                     Tooltip = 'Advanced Texts';
                     Image = Text;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -1221,7 +1213,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Warehouse Shipments';
                         ToolTip = 'View the list of ongoing warehouse shipments.';
                         Image = ShipmentLines;
-                        Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
                         RunObject = Page "Whse. Shipment Lines";
@@ -1239,7 +1230,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Posted Whs. Shipments';
                         Tooltip = 'Posted Whs. Shipments';
                         Image = PostedShipment;
-                        Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
@@ -1249,7 +1239,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Sales Shipments';
                         Tooltip = 'Sales Shipments';
                         Image = PostedShipment;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1260,7 +1249,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1271,7 +1259,6 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
-                        Promoted = false;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1426,11 +1413,32 @@ page 5079217 "BET FN Bundle Card"
                     Caption = 'Create &Bundles';
                     Tooltip = 'Create &Bundles';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Bundle Line";
                     RunPageLink = "Bundle No." = FIELD("No.");
                     RunPageView = SORTING("Bundle No.", "Item No.", "Line No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create &Bundles_Promoted"; "Create &Bundles")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")
+                {
+                }
+                actionref("Item Availibilitymatrix_Promoted"; "Item Availibilitymatrix")
+                {
+                }
+                actionref(AdvancedTexts_Promoted; AdvancedTexts)
+                {
                 }
             }
         }

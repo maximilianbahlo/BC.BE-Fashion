@@ -60,9 +60,6 @@ page 5232706 "BET FN Control Lines WWS"
                 Caption = 'Update View';
                 Tooltip = 'Update View';
                 Image = Recalculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -82,6 +79,17 @@ page 5232706 "BET FN Control Lines WWS"
                 //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedIsBig = true;
                 RunObject = Page "BET FN Control Line Co Setup";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Update View_Promoted"; "Update View")
+                {
+                }
             }
         }
     }

@@ -320,10 +320,6 @@ page 5232539 "BET FN Purchase Order Stats"
                     Caption = 'Purchase Order';
                     Tooltip = 'Purchase Order';
                     Image = Document;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
 
                     trigger OnAction()
@@ -342,9 +338,6 @@ page 5232539 "BET FN Purchase Order Stats"
                     Caption = 'Purchase Order Lines';
                     Tooltip = 'Purchase Order Lines';
                     Image = SourceDocLine;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -362,6 +355,20 @@ page 5232539 "BET FN Purchase Order Stats"
                         PurchaseLine_LT.SetRange("BET FN Size Run", Rec."Size Run");
                         Page.RunModal(Page::"Purchase Orders", PurchaseLine_LT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Purchase Order_Promoted"; "Purchase Order")
+                {
+                }
+                actionref("Purchase Order Lines_Promoted"; "Purchase Order Lines")
+                {
                 }
             }
         }

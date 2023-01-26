@@ -72,9 +72,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 {
                     Caption = 'Edit Quantities';
                     Image = EditAdjustments;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     ApplicationArea = All;
                     ToolTip = 'Edit Quantities.';
@@ -96,6 +93,17 @@ page 5594121 "BET FN Restacking Qty. Stat."
                     begin
                         Calculate(DocumentNo_G, FromLocation_G);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(EditQuantities_Promoted; EditQuantities)
+                {
                 }
             }
         }

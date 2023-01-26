@@ -14,8 +14,6 @@ pageextension 5079257 "BET FN Contact Card Ext" extends "Contact Card"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -26,6 +24,12 @@ pageextension 5079257 "BET FN Contact Card Ext" extends "Contact Card"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
             }
         }
     }

@@ -8,7 +8,6 @@ page 5594081 "BET FN Inventory Val."
 
     Caption = 'Inventory Valuation';
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Release,Posting,Print,Navigate';
     RefreshOnActivate = true;
     SourceTable = "BET FN Inventory Val. Header";
 
@@ -222,8 +221,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ApplicationArea = All;
                     ToolTip = 'Statistics';
 
@@ -240,8 +237,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Calculate Inventory Value';
                     Image = CalculateInventory;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ApplicationArea = All;
                     ToolTip = 'Calculate Inventory Value';
 
@@ -260,8 +255,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Calculate Depreciation %';
                     Image = Discount;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ApplicationArea = All;
                     ToolTip = 'Calculate Depreciation %';
 
@@ -284,8 +277,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Reopen';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ApplicationArea = All;
                     ToolTip = 'Reopen';
 
@@ -298,8 +289,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ApplicationArea = All;
                     ToolTip = 'Release';
 
@@ -317,8 +306,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Create Journal';
                     Image = Journal;
-                    Promoted = true;
-                    PromotedCategory = Category5;
                     ApplicationArea = All;
                     ToolTip = 'Create Journal';
 
@@ -337,8 +324,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Open Journal';
                     Image = OpenJournal;
-                    Promoted = true;
-                    PromotedCategory = Category5;
                     ApplicationArea = All;
                     ToolTip = 'Open Journal';
 
@@ -363,8 +348,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'P&ost';
                     Image = PostDocument;
-                    Promoted = true;
-                    PromotedCategory = Category5;
                     ShortCutKey = 'F11';
                     ApplicationArea = All;
                     ToolTip = 'P&ost';
@@ -382,8 +365,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = '&Navigate';
                     Image = Navigate;
-                    Promoted = true;
-                    PromotedCategory = Category7;
                     ApplicationArea = All;
                     ToolTip = '&Navigate';
 
@@ -400,8 +381,6 @@ page 5594081 "BET FN Inventory Val."
             {
                 Caption = '&Print';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = Category6;
                 ApplicationArea = All;
                 ToolTip = '&Print';
 
@@ -418,6 +397,68 @@ page 5594081 "BET FN Inventory Val."
                     BETFNInventoryValuation_LR.SetTableView(InventoryValHeader_LT);
                     BETFNInventoryValuation_LR.Run();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref(CalculateInventoryValue_Promoted; CalculateInventoryValue)
+                {
+                }
+                actionref(CalculateDepreciation_Promoted; CalculateDepreciation)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Release', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
+                actionref(Release2_Promoted; Release2)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Posting', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref(CreateJournal_Promoted; CreateJournal)
+                {
+                }
+                actionref(OpenJournal_Promoted; OpenJournal)
+                {
+                }
+                actionref(Post_Promoted; Post)
+                {
+                }
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Print', Comment = 'Generated from the PromotedActionCategories property index 5.';
+
+                actionref(Print_Promoted; Print)
+                {
+                }
+            }
+            group(Category_Category7)
+            {
+                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 6.';
+
+                actionref(Navigate_Promoted; Navigate)
+                {
+                }
             }
         }
     }

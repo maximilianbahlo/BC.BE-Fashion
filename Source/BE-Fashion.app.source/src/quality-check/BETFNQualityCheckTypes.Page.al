@@ -57,15 +57,22 @@ page 5232674 "BET FN Quality Check Types"
                 Caption = 'Quality Check Criterias';
                 Tooltip = 'Quality Check Criterias';
                 Image = Approvals;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     CallEvaluationCriteria();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Quality Check Criterias_Promoted"; "Quality Check Criterias")
+                {
+                }
             }
         }
     }

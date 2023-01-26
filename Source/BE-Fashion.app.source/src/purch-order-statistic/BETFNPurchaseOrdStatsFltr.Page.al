@@ -279,10 +279,6 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                     Caption = 'Calucalate Values';
                     Tooltip = 'Calucalate Values';
                     Image = Refresh;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
                     Visible = false;
 
@@ -294,6 +290,17 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                         PurchaseOrderStatistic_LP.CreateLines(Rec);
                         PurchaseOrderStatistic_LP.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Calucalate Values_Promoted"; "Calucalate Values")
+                {
                 }
             }
         }

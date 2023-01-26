@@ -111,8 +111,6 @@ page 5594080 "BET FN Inventory Val. List"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ApplicationArea = All;
                     ToolTip = 'Statistics';
 
@@ -124,6 +122,17 @@ page 5594080 "BET FN Inventory Val. List"
                         InventoryValBuffer_LP.SetSourceDoc(Rec);
                         InventoryValBuffer_LP.Run();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Statistics_Promoted; Statistics)
+                {
                 }
             }
         }

@@ -17,8 +17,6 @@ pageextension 5079201 "BET FN Salespersons Purchasers" extends "Salespersons/Pur
                     Caption = 'Calendar';
                     Tooltip = 'Calendar';
                     Image = Calendar;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Calendar";
                 }
                 action("BET FN Employees To Do List")
@@ -27,8 +25,6 @@ pageextension 5079201 "BET FN Salespersons Purchasers" extends "Salespersons/Pur
                     Caption = 'Employees To-Do List';
                     Tooltip = 'Employees To-Do List';
                     Image = Task;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Employees To Do List";
                 }
                 action("BET FN Model Status Matrix")
@@ -37,10 +33,20 @@ pageextension 5079201 "BET FN Salespersons Purchasers" extends "Salespersons/Pur
                     Caption = 'Model Status Matrix';
                     Tooltip = 'Model Status Matrix';
                     Image = Status;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Model Status Matrix";
                 }
+            }
+        }
+        addlast(Category_Category4)
+        {
+            actionref("BET FN Calendar_Promoted"; "BET FN Calendar")
+            {
+            }
+            actionref("BET FN Employees To Do List_Promoted"; "BET FN Employees To Do List")
+            {
+            }
+            actionref("BET FN Model Status Matrix_Promoted"; "BET FN Model Status Matrix")
+            {
             }
         }
     }

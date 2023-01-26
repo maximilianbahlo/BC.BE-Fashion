@@ -16,7 +16,6 @@ page 5138689 "BET FN Model List"
     CardPageID = "BET FN Model Card";
     Editable = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Report,Model,Item,Export';
     SourceTable = Item;
     SourceTableView = WHERE("BET FN Ingredient" = CONST(false),
                             "BET FN Item Type" = CONST(Production));
@@ -255,8 +254,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'External Documents';
                     Tooltip = 'Open the list of attached external documents.';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     Visible = ExtDocsNewVisible_G;
 
                     trigger OnAction()
@@ -276,8 +273,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'External Documents';
                     Tooltip = 'Open the list of attached external documents.';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     Visible = ExtDocsVisible_G;
 
                     trigger OnAction()
@@ -297,8 +292,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Process Chain';
                     Tooltip = 'Process Chain';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     Visible = ProcessChainNewVisible_G;
 
                     trigger OnAction()
@@ -324,8 +317,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Process Chain';
                     Tooltip = 'Process Chain';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Process Chain List";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.");
@@ -337,8 +328,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Model Property";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", "Line No.");
@@ -350,8 +339,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Model Property";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", "Line No.");
@@ -363,8 +350,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Main Material';
                     Tooltip = 'Main Material';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     Visible = MaterialNewVisible_G;
 
                     trigger OnAction()
@@ -378,8 +363,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Main Material';
                     Tooltip = 'Main Material';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Material Card";
                     RunPageLink = Code = FIELD("BET FN Main Material");
                     Visible = MaterialVisible_G;
@@ -394,9 +377,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Colour Positions';
                         Tooltip = 'Colour Positions';
                         Image = NewSparkle;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Colour Position");
@@ -408,8 +388,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Colour Positions';
                         Tooltip = 'Colour Positions';
                         Image = Approve;
-                        Promoted = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Colour Position");
@@ -421,8 +399,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Colour Matrix';
                         Tooltip = 'Colour Matrix';
                         Image = NewSparkle;
-                        Promoted = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Colour, "Line No.");
@@ -434,8 +410,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Colour Matrix';
                         Tooltip = 'Colour Matrix';
                         Image = Approve;
-                        Promoted = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Colour, "Line No.");
@@ -452,8 +426,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Design';
                         Tooltip = 'Design';
                         Image = NewSparkle;
-                        Promoted = true;
-                        PromotedCategory = Category4;
                         Visible = AdmScaleDesignNewVisible_G;
 
                         trigger OnAction()
@@ -478,9 +450,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Design';
                         Tooltip = 'Design';
                         Image = Approve;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Admeasurement Scale Lt";
                         RunPageLink = "Item No." = FIELD("No.");
                         Visible = AdmScaleDesignVisible_G;
@@ -491,9 +460,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Monitoring';
                         Tooltip = 'Monitoring';
                         Image = NewSparkle;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Category4;
                         Visible = AdmScaleMonitoringNewVisible_G;
 
                         trigger OnAction()
@@ -509,8 +475,6 @@ page 5138689 "BET FN Model List"
                         Caption = 'Monitoring';
                         Tooltip = 'Monitoring';
                         Image = Approve;
-                        Promoted = true;
-                        PromotedCategory = Category4;
                         RunObject = Page "BET FN Admeas Prod Dvlpmt Lt";
                         RunPageLink = "Item No." = FIELD("No.");
                         Visible = AdmScaleMonitoringVisible_G;
@@ -522,8 +486,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Calculation';
                     Tooltip = 'Calculation';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     Visible = CalcNewVisible_G;
 
                     trigger OnAction()
@@ -549,9 +511,6 @@ page 5138689 "BET FN Model List"
                     Caption = '&Calculation';
                     Tooltip = '&Calculation';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Calculation List";
                     RunPageLink = "Item No." = FIELD("No.");
                     RunPageView = SORTING("Item No.", Season);
@@ -563,8 +522,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Show Picture';
                     Tooltip = 'Show Picture';
                     Image = Picture;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Model Picture";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -574,8 +531,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Advanced Texts';
                     Tooltip = 'Advanced Texts';
                     Image = Text;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     trigger OnAction()
                     var
@@ -597,8 +552,6 @@ page 5138689 "BET FN Model List"
                     Caption = 'Item Card';
                     Tooltip = 'Item Card';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedCategory = Category5;
                     RunObject = Page "Item Card";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -1049,9 +1002,6 @@ page 5138689 "BET FN Model List"
                         ApplicationArea = Suite;
                         Caption = 'Item References';
                         Image = Change;
-                        Promoted = true;
-                        PromotedCategory = Category5;
-                        PromotedOnly = true;
                         RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                         Scope = Repeater;
@@ -1440,6 +1390,93 @@ page 5138689 "BET FN Model List"
                         // ...BEDAV USC 24.05.16
                     end;
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Model', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+                {
+                }
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
+                }
+                actionref(ProcessChainNew_Promoted; ProcessChainNew)
+                {
+                }
+                actionref(ProcessChain_Promoted; ProcessChain)
+                {
+                }
+                actionref(PropertiesNew_Promoted; PropertiesNew)
+                {
+                }
+                actionref(Properties_Promoted; Properties)
+                {
+                }
+                actionref(MaterialNew_Promoted; MaterialNew)
+                {
+                }
+                actionref(Material_Promoted; Material)
+                {
+                }
+                actionref(ColourPosNew_Promoted; ColourPosNew)
+                {
+                }
+                actionref(ColourPos_Promoted; ColourPos)
+                {
+                }
+                actionref(ColourMatrixNew_Promoted; ColourMatrixNew)
+                {
+                }
+                actionref(ColourMatrix_Promoted; ColourMatrix)
+                {
+                }
+                actionref(AdmScaleDesignNew_Promoted; AdmScaleDesignNew)
+                {
+                }
+                actionref(AdmScaleDesign_Promoted; AdmScaleDesign)
+                {
+                }
+                actionref(AdmScaleMonitoringNew_Promoted; AdmScaleMonitoringNew)
+                {
+                }
+                actionref(AdmScaleMonitoring_Promoted; AdmScaleMonitoring)
+                {
+                }
+                actionref(CalcNew_Promoted; CalcNew)
+                {
+                }
+                actionref(Calc_Promoted; Calc)
+                {
+                }
+                actionref("Show Picture_Promoted"; "Show Picture")
+                {
+                }
+                actionref(AdvancedTexts_Promoted; AdvancedTexts)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Item', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref("Item Card_Promoted"; "Item Card")
+                {
+                }
+                actionref("Item Refe&rences_Promoted"; "Item Refe&rences")
+                {
+                }
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Export', Comment = 'Generated from the PromotedActionCategories property index 5.';
             }
         }
     }

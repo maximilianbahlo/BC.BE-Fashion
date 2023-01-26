@@ -54,10 +54,6 @@ page 5407754 "BET FN EDI Error Codes"
             {
                 ApplicationArea = All;
                 Image = Setup;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Error Codes Setup";
                 ToolTip = 'EDI Fehlercodes Einrichtung';
             }
@@ -68,16 +64,26 @@ page 5407754 "BET FN EDI Error Codes"
             {
                 ApplicationArea = All;
                 Image = Default;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'EDI Fehlercodes initialisieren';
 
                 trigger OnAction()
                 begin
                     Rec.CreateEdiErrorCodes();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
+                {
+                }
+                actionref("EDI Fehlercodes Einrichtung_Promoted"; "EDI Fehlercodes Einrichtung")
+                {
+                }
             }
         }
     }

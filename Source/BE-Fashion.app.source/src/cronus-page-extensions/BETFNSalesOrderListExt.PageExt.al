@@ -119,8 +119,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Invoices';
                 Image = Invoice;
-                Promoted = true;
-                PromotedCategory = Category9;
                 ToolTip = 'View a list of ongoing sales invoices for the order.';
 
                 trigger OnAction()
@@ -142,6 +140,12 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 Tooltip = 'Customer Structure List';
                 Image = Hierarchy;
                 RunObject = Page "BET FN Customer Structure List";
+            }
+        }
+        addlast(Category_Category9)
+        {
+            actionref("BET FN PostedSalesInvoices_FN_Promoted"; "BET FN PostedSalesInvoices_FN")
+            {
             }
         }
     }

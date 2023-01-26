@@ -10,7 +10,6 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
     UsageCategory = Lists;
     Caption = 'Scanpage WS Statistic';
     PageType = Worksheet;
-    PromotedActionCategories = 'New,Process,Report,Warehouse Shipment';
 
     layout
     {
@@ -129,10 +128,6 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
                 Caption = '&Details';
                 Tooltip = '&Details';
                 Image = Statistics;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -141,6 +136,25 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
                     ScanformStatisticDetails_LF.SetWhseShipmentHeader(WarehouseShipmentHeader_GT);
                     ScanformStatisticDetails_LF.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("&Details_Promoted"; "&Details")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Warehouse Shipment', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

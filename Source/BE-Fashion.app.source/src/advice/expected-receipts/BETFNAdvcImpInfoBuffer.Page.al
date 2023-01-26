@@ -291,8 +291,6 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                     ApplicationArea = All;
                     Caption = 'Create &Whse. Receipt';
                     Image = NewReceipt;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
 
                     trigger OnAction()
@@ -324,8 +322,6 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                     Caption = 'Calculate Expected Whse. Receipts';
                     Image = Calculate;
                     ToolTip = 'Calculate Expected Whse. Receipts.';
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -343,9 +339,6 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 ApplicationArea = All;
                 Caption = 'Open Document';
                 Image = View;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Opens the source document.';
 
                 trigger OnAction()
@@ -354,6 +347,23 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 begin
                     BETFNAdviceImportInfoMgt.OpenDocument(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Open Document_Promoted"; "Open Document")
+                {
+                }
+                actionref("Create Whs. Receipt_Promoted"; "Create Whs. Receipt")
+                {
+                }
+                actionref("Physical Whse. Receipt_Promoted"; "Physical Whse. Receipt")
+                {
+                }
             }
         }
     }

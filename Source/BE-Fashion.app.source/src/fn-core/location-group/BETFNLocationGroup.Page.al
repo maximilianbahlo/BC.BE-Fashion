@@ -62,12 +62,19 @@ page 5232546 "BET FN Location Group"
                     Tooltip = 'Locations';
                     Caption = 'Locations';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Location Assigned";
                     RunPageLink = "Location Group Code" = FIELD(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Locations_Promoted; Locations)
+                {
                 }
             }
         }

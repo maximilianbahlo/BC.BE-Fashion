@@ -353,8 +353,6 @@ page 5079460 "BET FN IN ORDERS List"
                     Caption = 'Check &IN ORDERS (Selection)';
                     Tooltip = 'Check &IN ORDERS (Selection)';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -390,8 +388,6 @@ page 5079460 "BET FN IN ORDERS List"
                     Caption = '&Verarbeite IN ORDERS (Selection)';
                     Tooltip = '&Verarbeite IN ORDERS (Selection)';
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -438,6 +434,20 @@ page 5079460 "BET FN IN ORDERS List"
                         RecRef_LTR.GetTable(INORDERSHeader_LT);
                         EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN ORDERS (Selection)_Promoted"; "Check &IN ORDERS (Selection)")
+                {
+                }
+                actionref("&Verarbeite IN ORDERS (Selection)_Promoted"; "&Verarbeite IN ORDERS (Selection)")
+                {
                 }
             }
         }

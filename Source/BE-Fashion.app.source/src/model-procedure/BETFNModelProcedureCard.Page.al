@@ -206,10 +206,6 @@ page 5138687 "BET FN Model Procedure Card"
                 Caption = '&Create Document';
                 Tooltip = '&Create Document';
                 Image = NewDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -241,16 +237,26 @@ page 5138687 "BET FN Model Procedure Card"
                 Caption = '&Show Document';
                 Tooltip = '&Show Document';
                 Image = View;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     // BEDAV USC 30.06.11
                     Rec.OpenDocument(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Create Document_Promoted"; "&Create Document")
+                {
+                }
+                actionref("&Show Document_Promoted"; "&Show Document")
+                {
+                }
             }
         }
     }

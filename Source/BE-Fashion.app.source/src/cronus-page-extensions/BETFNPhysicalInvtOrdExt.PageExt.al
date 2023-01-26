@@ -20,9 +20,6 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 Caption = 'Post and &Print';
                 Ellipsis = true;
                 Image = PostPrint;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Shift+F9';
                 ToolTip = 'Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.';
 
@@ -46,9 +43,6 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 Caption = 'P&ost';
                 Ellipsis = true;
                 Image = Post;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F9';
                 ToolTip = 'Update the involved item ledger entries with the counted inventory quantities.';
 
@@ -109,8 +103,6 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 Caption = 'Make New Manual &Recording';
                 Ellipsis = true;
                 Image = NewDocument;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Create a physical inventory recording document for the lines on the order. On the request page that appears, you can select to only create recording lines for items that are not already on other recordings for the order.';
 
                 trigger OnAction()
@@ -132,6 +124,21 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                             Page.Run(Page::"Phys. Inventory Recording", PhysInvtRecordingHeader_LT);
                         end;
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Post and &Print_Promoted"; "BET FN Post and &Print")
+            {
+            }
+            actionref("BET FN Post_Promoted"; "BET FN Post")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN MakeNewManualRecording_Promoted"; "BET FN MakeNewManualRecording")
+            {
             }
         }
     }

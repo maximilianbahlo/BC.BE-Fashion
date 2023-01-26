@@ -82,10 +82,6 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 ApplicationArea = All;
                 Caption = 'Assigned Attachment Types';
                 Image = EditList;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Show the assigned attachment types.';
 
                 trigger OnAction()
@@ -107,9 +103,6 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
             action("All Tables")
             {
                 ApplicationArea = All;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
                 RunObject = Page "All Objects";
@@ -119,13 +112,27 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
             action("All Tables2")
             {
                 ApplicationArea = All;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
                 RunObject = Page "Customer List";
                 Image = Table;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(DocTypes_Promoted; DocTypes)
+                {
+                }
+                actionref("All Tables_Promoted"; "All Tables")
+                {
+                }
+                actionref("All Tables2_Promoted"; "All Tables2")
+                {
+                }
             }
         }
     }

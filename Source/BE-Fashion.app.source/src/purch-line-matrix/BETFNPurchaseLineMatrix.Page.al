@@ -915,9 +915,6 @@ page 5079330 "BET FN Purchase Line Matrix"
                     Caption = 'Disband Matrix';
                     Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -936,8 +933,6 @@ page 5079330 "BET FN Purchase Line Matrix"
                     Caption = '&Add New Colour Line';
                     Tooltip = '&Add New Colour Line';
                     Image = EditLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -948,6 +943,20 @@ page 5079330 "BET FN Purchase Line Matrix"
                         SetFieldsEditable();
                         //.. BEDAV USC 06.11.15
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Disband  Matrix_Promoted"; "&Disband  Matrix")
+                {
+                }
+                actionref("&Add New Colour Line_Promoted"; "&Add New Colour Line")
+                {
                 }
             }
         }

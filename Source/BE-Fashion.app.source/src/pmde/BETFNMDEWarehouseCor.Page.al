@@ -10,7 +10,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
@@ -133,8 +132,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Caption = 'Select Location';
                 Tooltip = 'Select Location';
                 Image = Warehouse;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -147,8 +144,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Caption = 'Select Reason Code';
                 Tooltip = 'Select Reason Code';
                 Image = AdjustEntries;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -161,8 +156,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Caption = 'Insert Quantity';
                 Tooltip = 'Insert Quantity';
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -178,8 +171,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Caption = 'Scan Result';
                 Tooltip = 'Scan Result';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -192,11 +183,41 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Caption = 'Bin Content';
                 Tooltip = 'Bin Content';
                 Image = BinContent;
-                Promoted = true;
-                PromotedCategory = Category4;
                 RunObject = Page "BET FN MDE Bin Content PI";
                 RunPageLink = "Location Code" = FIELD("Location Code"),
                               "Bin Code" = FIELD("Bin Code");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Select Location_Promoted"; "Select Location")
+                {
+                }
+                actionref("Select Reason Code_Promoted"; "Select Reason Code")
+                {
+                }
+                actionref("Insert Quantity_Promoted"; "Insert Quantity")
+                {
+                }
+                actionref("Scan Result_Promoted"; "Scan Result")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Location', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Bin Content_Promoted"; "Bin Content")
+                {
+                }
             }
         }
     }

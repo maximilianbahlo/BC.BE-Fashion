@@ -9,7 +9,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Information';
     UsageCategory = None;
 
     layout
@@ -132,8 +131,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ApplicationArea = All;
                     Caption = 'Bins';
                     Image = Bins;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ToolTip = 'Show the bin from the current barcode.';
 
                     trigger OnAction()
@@ -148,8 +145,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ApplicationArea = All;
                     Caption = 'Picture';
                     Image = Picture;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ToolTip = 'Show the picture from the current Item.';
 
                     trigger OnAction()
@@ -172,9 +167,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ApplicationArea = All;
                     Caption = '&Pack. Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
                     trigger OnAction()
@@ -190,9 +182,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ApplicationArea = All;
                     Caption = 'Package Statistic &Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
 
@@ -210,8 +199,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 ApplicationArea = All;
                 Caption = 'Next SKU';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Show next picking item';
 
                 trigger OnAction()
@@ -223,8 +210,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             {
                 ApplicationArea = All;
                 Caption = 'Fehlmenge';
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
 
@@ -242,6 +227,42 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     end;
                     DeactivateScan_G := false;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Next SKU_Promoted"; "Next SKU")
+                {
+                }
+                actionref(Fehlmenge_Promoted; Fehlmenge)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+
+                actionref(AllPStatistic_N_Promoted; AllPStatistic_N)
+                {
+                }
+                actionref("Package Statistic &Details_Promoted"; "Package Statistic &Details")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Information', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ShowBinContent_Promoted; ShowBinContent)
+                {
+                }
+                actionref(Picture_Promoted; Picture)
+                {
+                }
             }
         }
     }

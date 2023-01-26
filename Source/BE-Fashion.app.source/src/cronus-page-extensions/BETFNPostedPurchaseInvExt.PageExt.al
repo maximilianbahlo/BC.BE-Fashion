@@ -58,8 +58,6 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 Caption = 'Purchase Orders';
                 Tooltip = 'Purchase Orders';
                 Image = PurchaseInvoice;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -74,8 +72,6 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 Caption = 'A&rchived Purchase Orders';
                 Tooltip = 'Archived Purchase Orders';
                 Image = Archive;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -83,6 +79,15 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 begin
                     AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice(Rec."No.");
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Purchase Orders_Promoted"; "BET FN Purchase Orders")
+            {
+            }
+            actionref("BET FN A&rchived Purchase Orders_Promoted"; "BET FN A&rchived Purchase Orders")
+            {
             }
         }
     }

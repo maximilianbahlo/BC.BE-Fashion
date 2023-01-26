@@ -88,8 +88,6 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
                 Caption = 'Cost &Tracing';
                 Tooltip = 'Cost &Tracing';
                 Image = Trace;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -98,6 +96,12 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
                     ItemCostTracing.Initialize(Rec);
                     ItemCostTracing.RunModal();
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN CostTracing_Promoted"; "BET FN CostTracing")
+            {
             }
         }
     }

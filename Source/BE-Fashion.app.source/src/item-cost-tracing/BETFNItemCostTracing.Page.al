@@ -149,9 +149,6 @@ page 5407749 "BET FN Item Cost Tracing"
                     Caption = 'Item Ledger E&ntries';
                     Tooltip = 'Item Ledger E&ntries';
                     Image = ItemLedger;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Variant Code" = FIELD("Variant Code");
@@ -164,9 +161,6 @@ page 5407749 "BET FN Item Cost Tracing"
                     Caption = '&Value Entries';
                     Tooltip = '&Value Entries';
                     Image = ValueLedger;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");
                     RunPageView = SORTING("Item No.");
@@ -235,9 +229,6 @@ page 5407749 "BET FN Item Cost Tracing"
                 Caption = '&Navigate';
                 Tooltip = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -253,8 +244,6 @@ page 5407749 "BET FN Item Cost Tracing"
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -266,6 +255,26 @@ page 5407749 "BET FN Item Cost Tracing"
                     ItemStatistics.SetItem(Item);
                     ItemStatistics.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Item Ledger E&ntries_Promoted"; "Item Ledger E&ntries")
+                {
+                }
+                actionref("&Value Entries_Promoted"; "&Value Entries")
+                {
+                }
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
             }
         }
     }

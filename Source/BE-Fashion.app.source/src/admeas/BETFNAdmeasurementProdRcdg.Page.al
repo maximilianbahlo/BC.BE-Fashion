@@ -173,8 +173,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Caption = 'Show References';
                     Tooltip = 'Show References';
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -187,8 +185,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Caption = 'New &Recording';
                     Tooltip = 'New &Recording';
                     Image = NewToDo;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -211,9 +207,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Caption = 'Release';
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 
                     trigger OnAction()
@@ -228,8 +221,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Caption = 'Reset Status';
                     Tooltip = 'Reset Status';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -237,6 +228,31 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                         Rec.SetStatus(Rec, Rec.Status::Open);
                         CurrPage.Update();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("New &Recording_Promoted"; "New &Recording")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show References_Promoted"; "Show References")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Reset Status_Promoted"; "Reset Status")
+                {
                 }
             }
         }

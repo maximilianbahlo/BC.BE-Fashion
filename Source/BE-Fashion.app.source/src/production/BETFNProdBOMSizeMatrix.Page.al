@@ -1173,9 +1173,6 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                     Caption = '&Init component sizes (if only one size included!)';
                     Tooltip = '&Init component sizes (if only one size included!)';
                     Image = Insert;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -1192,6 +1189,17 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                         TempProdBOMMatrixSize_GT.DeleteAll();
                         ProdBOMMatrix_GC.CreateMatrixSize(ProdBOMNo_G, Item_GT, TempProdBOMMatrixSize_GT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Init component sizes (if only one size included!)_Promoted"; "&Init component sizes (if only one size included!)")
+                {
                 }
             }
         }

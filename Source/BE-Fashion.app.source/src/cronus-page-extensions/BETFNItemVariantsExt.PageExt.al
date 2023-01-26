@@ -92,9 +92,6 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 Caption = 'Add sequences';
                 Tooltip = 'Add sequences';
                 Image = Add;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = report "BET FN Add Seq To Item Vrnt";
             }
 
@@ -169,6 +166,12 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
                 }
             }
             #endregion [item-desc-sync]
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Additional Sequences_Promoted"; "BET FN Additional Sequences")
+            {
+            }
         }
     }
     views

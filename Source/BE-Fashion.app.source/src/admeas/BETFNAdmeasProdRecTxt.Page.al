@@ -37,10 +37,6 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
                 Caption = 'Edit &Text';
                 Tooltip = 'Edit &Text';
                 Image = EditLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -48,6 +44,17 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
                     CurrPage.Update();
                     Rec.EditTextLines();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(EditText_Promoted; EditText)
+                {
+                }
             }
         }
     }

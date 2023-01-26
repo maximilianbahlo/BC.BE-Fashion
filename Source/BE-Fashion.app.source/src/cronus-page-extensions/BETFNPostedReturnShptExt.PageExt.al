@@ -19,8 +19,6 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
                 Caption = 'OUT DESADV';
                 Tooltip = 'OUT DESADV';
                 Image = View;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = CONST(6650),
                                   "Source No." = FIELD("No.");
@@ -35,9 +33,6 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
                 Caption = 'Create OUT DESADV';
                 Tooltip = 'Create OUT DESADV';
                 Image = CreateDocument;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -46,6 +41,18 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
                 begin
                     EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create OUT DESADV_Promoted"; "BET FN Create OUT DESADV")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN OUT DESADV_Promoted"; "BET FN OUT DESADV")
+            {
             }
         }
     }

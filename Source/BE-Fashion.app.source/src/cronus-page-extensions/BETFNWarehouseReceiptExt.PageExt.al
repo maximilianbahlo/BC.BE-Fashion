@@ -243,8 +243,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -268,8 +266,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = 'Label Print Jobs';
                 Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = CONST(7316),
                                   "Source No." = FIELD("No.");
@@ -285,9 +281,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = 'Receive Purch. Order/Advice';
                 Tooltip = 'Specifies the Receive Purch. Order/Advice.';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -365,10 +358,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = 'Scan Document';
                 ToolTip = 'Specifies the Scan Document.';
                 Image = Check;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -389,8 +378,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
-                Promoted = true;
-                PromotedCategory = Category6;
                 Visible = ExtDocsNewVisible_G;
 
                 trigger OnAction()
@@ -411,8 +398,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Category6;
                 Visible = ExtDocsVisible_G;
 
                 trigger OnAction()
@@ -426,6 +411,33 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Purchase Order Advice_Promoted"; "BET FN Purchase Order Advice")
+            {
+            }
+            actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
+            {
+            }
+            actionref("BET FN Label Print Jobs_Promoted"; "BET FN Label Print Jobs")
+            {
+            }
+        }
+        addlast(Category_Category6)
+        {
+            actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+            {
+            }
+            actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
             }
         }
     }

@@ -163,9 +163,6 @@ page 5232711 "BET FN Order Proposal Lines"
                 Caption = 'Sales Orders';
                 Tooltip = 'Sales Orders';
                 Image = ViewDocumentLine;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -180,8 +177,6 @@ page 5232711 "BET FN Order Proposal Lines"
                 Caption = 'Purchase Orders';
                 Tooltip = 'Purchase Orders';
                 Image = ViewDocumentLine;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -196,8 +191,6 @@ page 5232711 "BET FN Order Proposal Lines"
                 Caption = 'Advice Lines';
                 Tooltip = 'Advice Lines';
                 Image = ViewDocumentLine;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -205,6 +198,23 @@ page 5232711 "BET FN Order Proposal Lines"
                 begin
                     OrderProposalMgt_LC.ShowAdviceLines(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Sales Orders_Promoted"; "Sales Orders")
+                {
+                }
+                actionref("Purchase Orders_Promoted"; "Purchase Orders")
+                {
+                }
+                actionref("Advice Lines_Promoted"; "Advice Lines")
+                {
+                }
             }
         }
     }

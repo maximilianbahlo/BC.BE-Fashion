@@ -95,10 +95,6 @@ page 5232575 "BET FN Package Scan"
                 ApplicationArea = All;
                 Caption = 'Finish Scan';
                 Image = Completed;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Finish the scan and process the scanned packages.';
                 Visible = not MinimizedView;
 
@@ -108,6 +104,17 @@ page 5232575 "BET FN Package Scan"
                 begin
                     BETFNPackageScanMgt.FinishPackageScan(Rec, true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(FinishScan_Promoted; FinishScan)
+                {
+                }
             }
         }
     }
@@ -123,7 +130,7 @@ page 5232575 "BET FN Package Scan"
     var
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
     begin
-        exit(BETFNPackageScanMgt.CloseScanPage(Rec,MinimizedView));
+        exit(BETFNPackageScanMgt.CloseScanPage(Rec, MinimizedView));
     end;
 
     var

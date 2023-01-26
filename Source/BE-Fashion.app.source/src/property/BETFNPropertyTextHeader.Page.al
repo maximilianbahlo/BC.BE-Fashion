@@ -63,13 +63,20 @@ page 5138706 "BET FN Property Text Header"
                     Caption = '&Lines';
                     Tooltip = '&Lines';
                     Image = GetLines;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Property Text Line";
                     RunPageLink = "Text Code" = FIELD(Code);
                     RunPageView = SORTING("Text Code", "Line No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Lines_Promoted"; "&Lines")
+                {
                 }
             }
         }

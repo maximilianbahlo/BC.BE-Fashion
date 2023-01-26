@@ -204,9 +204,6 @@ page 5232552 "BET FN Package List"
                     Caption = '&External Documents';
                     Tooltip = '&External Documents';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -229,9 +226,6 @@ page 5232552 "BET FN Package List"
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = PrintCover;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -245,9 +239,6 @@ page 5232552 "BET FN Package List"
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -265,9 +256,6 @@ page 5232552 "BET FN Package List"
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -286,9 +274,6 @@ page 5232552 "BET FN Package List"
                     Caption = 'Cancel Shipping Label';
                     Tooltip = 'Cancel Shipping Label';
                     Image = CancelFALedgerEntries;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -331,6 +316,38 @@ page 5232552 "BET FN Package List"
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Shipping Label_Promoted"; "Create Shipping Label")
+                {
+                }
+                actionref(Action5079225_Promoted; Action5079225)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
+                }
+                actionref(Action5079228_Promoted; Action5079228)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
+                }
+                actionref("Cancel Shipping Label_Promoted"; "Cancel Shipping Label")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
+                }
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
                 }
             }
         }

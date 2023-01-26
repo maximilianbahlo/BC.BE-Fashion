@@ -260,9 +260,6 @@ page 5232560 "BET FN Posted Advice"
                     Caption = '&Navigate';
                     Tooltip = '&Navigate';
                     Image = Navigate;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -277,8 +274,6 @@ page 5232560 "BET FN Posted Advice"
                     Caption = 'External Documents';
                     Tooltip = 'Open the list of attached external documents.';
                     Image = ExternalDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -290,6 +285,20 @@ page 5232560 "BET FN Posted Advice"
                         FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                         // ...[fashion-documents]
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
                 }
             }
         }

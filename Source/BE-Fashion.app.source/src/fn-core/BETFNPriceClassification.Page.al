@@ -119,12 +119,19 @@ page 5079240 "BET FN Price Classification"
                     Caption = '&Track';
                     Tooltip = '&Track';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Price Class Rngs";
                     RunPageLink = "Price Class Code" = FIELD(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Track_Promoted"; "&Track")
+                {
                 }
             }
         }

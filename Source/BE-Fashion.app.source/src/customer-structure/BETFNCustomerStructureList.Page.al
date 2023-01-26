@@ -419,9 +419,6 @@ page 5407529 "BET FN Customer Structure List"
                 Caption = 'Refresh Cust. Struct. List';
                 Tooltip = 'Refresh Customer Structure List';
                 Image = RefreshLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -574,6 +571,17 @@ page 5407529 "BET FN Customer Structure List"
                         end;
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Refresh Cust. Struct. List_Promoted"; "Refresh Cust. Struct. List")
+                {
+                }
             }
         }
     }

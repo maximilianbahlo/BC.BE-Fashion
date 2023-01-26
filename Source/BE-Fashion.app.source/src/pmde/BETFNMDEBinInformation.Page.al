@@ -96,8 +96,6 @@ page 5407721 "BET FN MDE Bin Information"
                 ApplicationArea = All;
                 Caption = 'Bins';
                 Image = Bins;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Specifies the Bins.';
 
                 trigger OnAction()
@@ -106,6 +104,17 @@ page 5407721 "BET FN MDE Bin Information"
                     if not MDEGeneralMgt_GC.BinInformationShowSkusFromBin(Bin_GT."Location Code", Bin_GT.Code) then
                         MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
             }
         }
     }

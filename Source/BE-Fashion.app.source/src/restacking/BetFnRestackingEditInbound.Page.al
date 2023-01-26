@@ -140,9 +140,6 @@ page 5594124 "BET FN Restacking edit Inbound"
             {
                 Caption = 'Split Quantity';
                 Image = Splitlines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Split Quantity.';
 
@@ -158,9 +155,6 @@ page 5594124 "BET FN Restacking edit Inbound"
             {
                 Caption = 'Change To-Location';
                 Image = UpdateShipment;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Change To-Location.';
 
@@ -171,6 +165,20 @@ page 5594124 "BET FN Restacking edit Inbound"
                     RestackingMgt_LC.ChangeInboundLocation(Rec);
                     CurrPage.Update();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(SplitQuantity_Promoted; SplitQuantity)
+                {
+                }
+                actionref(ChangeToLocation_Promoted; ChangeToLocation)
+                {
+                }
             }
         }
     }

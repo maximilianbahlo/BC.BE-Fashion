@@ -88,9 +88,6 @@ page 5407768 "BET FN EDI Export Handler List"
                 Caption = 'Create Export Documents';
                 Tooltip = 'Create Export Documents';
                 Image = CreateDocument;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -109,9 +106,6 @@ page 5407768 "BET FN EDI Export Handler List"
                 Caption = 'Export Documents';
                 Tooltip = 'Export Documents';
                 Image = ExportFile;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -152,10 +146,6 @@ page 5407768 "BET FN EDI Export Handler List"
                 Caption = 'Open Assigned Documents';
                 Tooltip = 'Open Assigned Documents';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -169,15 +159,32 @@ page 5407768 "BET FN EDI Export Handler List"
                 Caption = 'Open Source Document';
                 Tooltip = 'Open Source Document';
                 Image = OpenWorksheet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     Clear(EDIExportMgt_GC);
                     EDIExportMgt_GC.OpenSourceDocument(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Start Create Documents_Promoted"; "Start Create Documents")
+                {
+                }
+                actionref("Start Export Documents_Promoted"; "Start Export Documents")
+                {
+                }
+                actionref("Assigned Documents_Promoted"; "Assigned Documents")
+                {
+                }
+                actionref("Source Document_Promoted"; "Source Document")
+                {
+                }
             }
         }
     }

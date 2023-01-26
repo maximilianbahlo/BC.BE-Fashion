@@ -357,9 +357,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
             {
                 Caption = 'Calculate';
                 Image = CalculateRegenerativePlan;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Calculate.';
                 ApplicationArea = All;
 
@@ -367,6 +364,17 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                 begin
                     Calculate(Groups_G);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate2_Promoted; Calculate2)
+                {
+                }
             }
         }
     }

@@ -252,9 +252,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
             {
                 Caption = 'Calculate';
                 Image = CalculateRegenerativePlan;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Calculate';
 
@@ -262,6 +259,17 @@ page 5594085 "BET FN Inventory Val. Buffer"
                 begin
                     Calculate(Groups_G);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate2_Promoted; Calculate2)
+                {
+                }
             }
         }
     }

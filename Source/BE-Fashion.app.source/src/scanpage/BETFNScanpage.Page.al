@@ -9,7 +9,6 @@ page 5407507 "BET FN Scanpage"
     Editable = false;
     // PageType = Worksheet;
     PageType = Card;
-    PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
     SourceTable = "Company Information";
     UsageCategory = Tasks;
 
@@ -110,9 +109,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Main Scanpage';
                 Tooltip = 'Main Scanpage';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -127,9 +123,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = '&Create Package';
                 Tooltip = '&Create Package';
                 Image = NewItem;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -144,9 +137,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = '&Retoure Scanning';
                 Tooltip = '&Retoure Scanning';
                 Image = Delete;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -161,9 +151,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = '&Weighing Package';
                 Tooltip = '&Weighing Package';
                 Image = Balance;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -178,9 +165,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Scan &Tracking';
                 Tooltip = 'Scan &Tracking';
                 Image = Track;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -195,9 +179,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Repack &Container to Package';
                 ToolTip = 'Repack &Container to Package.';
                 Image = PickLines;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 ApplicationArea = All;
 
                 trigger OnAction()
@@ -212,9 +193,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Repack &One Item Orders';
                 ToolTip = 'Repack &One Item Orders.';
                 Image = PickWorksheet;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 ApplicationArea = All;
 
                 trigger OnAction()
@@ -231,9 +209,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = '&Pack. Statistic';
                 Tooltip = '&Pack. Statistic';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -248,10 +223,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = '&WS Statistic';
                 Tooltip = '&WS Statistic';
                 Image = Statistics;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category5;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -266,9 +237,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Post WS';
                 Tooltip = 'Post WS';
                 Image = PostedOrder;
-                Promoted = true;
-                PromotedCategory = Category5;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -276,6 +244,53 @@ page 5407507 "BET FN Scanpage"
                 begin
                     BETFNScanpageWhseShptPost.Run();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Package', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ControlScan_N_Promoted; ControlScan_N)
+                {
+                }
+                actionref(CreatePackage_N_Promoted; CreatePackage_N)
+                {
+                }
+                actionref(RetoureScan_N_Promoted; RetoureScan_N)
+                {
+                }
+                actionref(PackageWeighing_N_Promoted; PackageWeighing_N)
+                {
+                }
+                actionref(PackageTracking_N_Promoted; PackageTracking_N)
+                {
+                }
+                actionref("Repack &Container to Package_Promoted"; "Repack &Container to Package")
+                {
+                }
+                actionref("Repack &One Item Orders_Promoted"; "Repack &One Item Orders")
+                {
+                }
+                actionref(PStatistic_N_Promoted; PStatistic_N)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Warehouse Shipment', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref(Statistic_N_Promoted; Statistic_N)
+                {
+                }
+                actionref(PostWhse_N_Promoted; PostWhse_N)
+                {
+                }
             }
         }
     }

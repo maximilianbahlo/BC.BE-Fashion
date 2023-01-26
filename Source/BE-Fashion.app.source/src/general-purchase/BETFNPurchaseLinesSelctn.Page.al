@@ -420,9 +420,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Caption = 'Statistic';
                     Tooltip = 'Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
 
                     trigger OnAction()
@@ -442,9 +439,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 Caption = '&Reset Filter';
                 Tooltip = 'Reset Filter';
                 Image = ClearFilter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -457,14 +451,28 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 Caption = '&Activate Filter';
                 Tooltip = 'Activate Filter';
                 Image = FilterLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     SetRecFilters();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Statistic_Promoted; Statistic)
+                {
+                }
+                actionref("&Reset Filter_Promoted"; "&Reset Filter")
+                {
+                }
+                actionref("&Activate Filter_Promoted"; "&Activate Filter")
+                {
+                }
             }
         }
     }

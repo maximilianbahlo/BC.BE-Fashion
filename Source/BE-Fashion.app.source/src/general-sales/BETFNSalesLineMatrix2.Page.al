@@ -878,8 +878,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     Caption = 'Delete quantities for date';
                     Tooltip = 'Delete quantities for date';
                     Image = DeleteQtyToHandle;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     Visible = FnBtnVisible;
 
                     trigger OnAction()
@@ -893,8 +891,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                     Caption = 'Disband Matrix';
                     Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Alt+M';
                     Visible = FnBtnVisible;
 
@@ -923,8 +919,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 Caption = 'Availability';
                 Tooltip = 'Availability';
                 Image = ItemAvailbyLoc;
-                Promoted = true;
-                PromotedCategory = Process;
                 Visible = AvailabilityBtnVisible;
 
                 trigger OnAction()
@@ -941,6 +935,23 @@ page 5079313 "BET FN Sales Line Matrix 2"
                             AvailabilityEditing_LP.GetUpdatedMatrixBuffer(TempMatrixBufferForProcesses_GTT);
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Delete quantities for date_Promoted"; "Delete quantities for date")
+                {
+                }
+                actionref("Disband Matrix_Promoted"; "Disband Matrix")
+                {
+                }
+                actionref(AvailabilityBtn_Promoted; AvailabilityBtn)
+                {
+                }
             }
         }
     }

@@ -422,9 +422,6 @@ page 5079205 "BET FN Size Run List"
                     Caption = 'Sizes';
                     Tooltip = 'Sizes';
                     Image = List;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Sizes Assigned";
                     RunPageLink = "Size Run" = FIELD(Code);
                     RunPageView = SORTING("Size Run", Sequence, Size)
@@ -437,12 +434,22 @@ page 5079205 "BET FN Size Run List"
                 Caption = 'Country Size Translation';
                 Tooltip = 'Country Size Translation';
                 Image = CountryRegion;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 RunObject = Page "BET FN Country Size Tranln";
                 RunPageLink = "Size Run" = FIELD(Code);
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Country Size Translation_Promoted"; "Country Size Translation")
+                {
+                }
+                actionref(Sizes_Promoted; Sizes)
+                {
+                }
             }
         }
     }

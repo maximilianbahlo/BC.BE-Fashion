@@ -185,8 +185,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     Caption = '&External Procedures';
                     Tooltip = '&External Procedures';
                     Image = ExternalDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -210,9 +208,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     Caption = 'Create &New Version';
                     Tooltip = 'Create &New Version';
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -227,8 +222,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     Caption = 'Release';
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -242,8 +235,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     Caption = 'Reset Status';
                     Tooltip = 'Reset Status';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -259,14 +250,39 @@ page 5138691 "BET FN Admeasurement Scale"
                 Caption = '&Print';
                 Tooltip = '&Print';
                 Image = Print;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     Report.Run(5138645, true, true, Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("Create &New Version_Promoted"; "Create &New Version")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Reset Status_Promoted"; "Reset Status")
+                {
+                }
+                actionref("&Print_Promoted"; "&Print")
+                {
+                }
+                actionref("&External Procedures_Promoted"; "&External Procedures")
+                {
+                }
             }
         }
     }

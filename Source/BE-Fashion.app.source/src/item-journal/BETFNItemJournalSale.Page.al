@@ -404,8 +404,6 @@ page 5079404 "BET FN Item Journal Sale"
                     Caption = 'Dimensions';
                     Tooltip = 'Dimensions';
                     Image = Dimensions;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
@@ -569,9 +567,6 @@ page 5079404 "BET FN Item Journal Sale"
                     Caption = 'P&ost';
                     Tooltip = 'P&ost';
                     Image = Post;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -587,9 +582,6 @@ page 5079404 "BET FN Item Journal Sale"
                     Caption = 'Post and &Print';
                     Tooltip = 'Post and &Print';
                     Image = PostPrint;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+F9';
 
                     trigger OnAction()
@@ -598,6 +590,23 @@ page 5079404 "BET FN Item Journal Sale"
                         CurrentJnlBatchName_G := Rec.GetRangeMax("Journal Batch Name");
                         CurrPage.Update(false);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("P&ost_Promoted"; "P&ost")
+                {
+                }
+                actionref("Post and &Print_Promoted"; "Post and &Print")
+                {
+                }
+                actionref(Dimensions_Promoted; Dimensions)
+                {
                 }
             }
         }

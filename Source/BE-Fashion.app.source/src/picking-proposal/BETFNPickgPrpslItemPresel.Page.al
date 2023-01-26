@@ -127,10 +127,6 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 Caption = 'Get posted Whse. Receipt';
                 Tooltip = 'Get posted Whse. Receipt';
                 Image = PostedReturnReceipt;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -139,6 +135,17 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                     Clear(PickingProposalMgt_LC);
                     PickingProposalMgt_LC.PickPropItemPresGetPostedWhsRec(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Geb. Wareneingang holen_Promoted"; "Geb. Wareneingang holen")
+                {
+                }
             }
         }
     }

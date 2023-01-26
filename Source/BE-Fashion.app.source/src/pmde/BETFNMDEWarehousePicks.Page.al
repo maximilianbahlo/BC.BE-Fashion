@@ -59,7 +59,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Caption = 'Sign';
                 Gesture = LeftSwipe;
                 Image = Completed;
-                Promoted = true;
                 Scope = Repeater;
                 ToolTip = 'When selected, the picking document is assigned..';
                 Visible = Assign_G;
@@ -77,7 +76,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Caption = 'Unsign';
                 Gesture = RightSwipe;
                 Image = ChangeStatus;
-                Promoted = true;
                 Scope = Repeater;
                 ToolTip = 'When unselected the picking document is unassigned..';
                 Visible = not Assign_G;
@@ -93,7 +91,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 Caption = 'Process';
                 Gesture = LeftSwipe;
                 Image = OpenJournal;
-                Promoted = true;
                 Scope = Repeater;
                 ToolTip = 'When Process, the current document is ready to pick.';
                 Visible = not Assign_G;
@@ -103,6 +100,23 @@ page 5407690 "BET FN MDE Warehouse Picks"
                     MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", UserId(), Rec."No.");
                     CurrPage.Close();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(Sign_Promoted; Sign)
+                {
+                }
+                actionref(Unsign_Promoted; Unsign)
+                {
+                }
+                actionref(Process_Promoted; Process)
+                {
+                }
             }
         }
     }

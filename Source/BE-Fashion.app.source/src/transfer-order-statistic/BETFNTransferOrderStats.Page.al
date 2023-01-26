@@ -314,10 +314,6 @@ page 5407540 "BET FN Transfer Order Stats"
                     Caption = 'Transfer Order';
                     Tooltip = 'Transfer Order';
                     Image = Document;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
 
                     trigger OnAction()
@@ -331,14 +327,25 @@ page 5407540 "BET FN Transfer Order Stats"
                     Caption = 'Transfer Order Lines';
                     Tooltip = 'Transfer Order Lines';
                     Image = SourceDocLine;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
                         Rec.OpenReleatedTransferLines(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Transfer Order_Promoted"; "Transfer Order")
+                {
+                }
+                actionref("Transfer Order Lines_Promoted"; "Transfer Order Lines")
+                {
                 }
             }
         }

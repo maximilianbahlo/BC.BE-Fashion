@@ -1029,8 +1029,6 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 Caption = 'URL´s';
                 Tooltip = 'URL´s';
                 Image = LinkWeb;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Shpg Agt Lbl URL";
             }
             action("Init Default Values")
@@ -1039,8 +1037,6 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 Caption = 'Init Default Values';
                 Tooltip = 'Init Default Values';
                 Image = FaultDefault;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -1077,6 +1073,20 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 Tooltip = 'Shipping Service Options';
                 Image = NonStockItemSetup;
                 RunObject = Page "BET FN Shipping Agt Serv Opts";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("URL´s_Promoted"; "URL´s")
+                {
+                }
+                actionref("Init Default Values_Promoted"; "Init Default Values")
+                {
+                }
             }
         }
     }

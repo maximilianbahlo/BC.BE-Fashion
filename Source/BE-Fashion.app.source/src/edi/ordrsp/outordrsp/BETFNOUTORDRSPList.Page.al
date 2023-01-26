@@ -117,10 +117,6 @@ page 5079488 "BET FN OUT ORDRSP List"
                     Caption = 'Selected Lines &Export to file';
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -138,6 +134,17 @@ page 5079488 "BET FN OUT ORDRSP List"
                             OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDRSP Header"));
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
                 }
             }
         }

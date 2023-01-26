@@ -86,8 +86,6 @@ page 5232705 "BET FN Control Lines Job Queue"
                 Caption = 'Update View';
                 Tooltip = 'Update View';
                 Image = Recalculate;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -101,10 +99,6 @@ page 5232705 "BET FN Control Lines Job Queue"
                 Caption = 'Job Queue Entries Cockpit';
                 Tooltip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Job Queue Entry Cockpit";
             }
         }
@@ -117,6 +111,20 @@ page 5232705 "BET FN Control Lines Job Queue"
                 Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
                 RunObject = Page "BET FN Control Line Co Setup";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Job Queue Entries Cockpit_Promoted"; "Job Queue Entries Cockpit")
+                {
+                }
+                actionref("Update View_Promoted"; "Update View")
+                {
+                }
             }
         }
     }

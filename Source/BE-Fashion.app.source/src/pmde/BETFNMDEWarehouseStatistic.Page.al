@@ -9,7 +9,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
     Caption = 'MDE Warehouse Statistic';
     Editable = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Warehouse Shipment';
     UsageCategory = None;
 
     layout
@@ -99,9 +98,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 Caption = '&Details';
                 Tooltip = '&Details';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -110,6 +106,25 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                     ScanformStatisticDetails_LF.SetWhseShipmentHeader(WarehouseShipmentHeader_GT);
                     ScanformStatisticDetails_LF.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("&Details_Promoted"; "&Details")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Warehouse Shipment', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

@@ -27,8 +27,6 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -39,6 +37,12 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
             }
         }
     }

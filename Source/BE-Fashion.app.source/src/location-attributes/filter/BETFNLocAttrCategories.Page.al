@@ -60,16 +60,23 @@ page 5079403 "BET FN Loc Attr Categories"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Recalculate';
                 Image = Hierarchy;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Update the tree of location categories based on recent changes.';
 
                 trigger OnAction()
                 begin
                     LocationCategoryManagement.UpdatePresentationOrder();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Recalculate_Promoted; Recalculate)
+                {
+                }
             }
         }
     }

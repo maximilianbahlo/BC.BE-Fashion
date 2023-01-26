@@ -101,9 +101,6 @@ page 5079215 "BET FN Colours"
                     Caption = 'Vendor Colours';
                     Tooltip = 'Vendor Colours';
                     Image = Category;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedOnly = true;
                     RunObject = Page "BET FN Vendor Colours";
                     RunPageLink = "Colour Code" = FIELD(Code);
                     RunPageView = SORTING("Colour Code");
@@ -129,6 +126,17 @@ page 5079215 "BET FN Colours"
                     begin
                         BETFNColourFunctionsFN.ValidateColourPictureINColourList()
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Vendor Colours_Promoted"; "Vendor Colours")
+                {
                 }
             }
         }

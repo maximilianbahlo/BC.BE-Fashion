@@ -155,8 +155,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Card';
                 Tooltip = 'Card';
                 Image = ViewPage;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -181,8 +179,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Advanced Texts';
                 Tooltip = 'Advanced Texts';
                 Image = Text;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -285,8 +281,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                     Caption = 'Items b&y colours and sizes';
                     Tooltip = 'Items b&y colours and sizes';
                     Image = ItemTrackingLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -303,8 +297,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                     Caption = 'Advanced Inventory Information';
                     Tooltip = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -406,6 +398,21 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 RunObject = Page "Warehouse Entries";
                 RunPageLink = "Item No." = FIELD("No.");
                 RunPageView = SORTING("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Card_Promoted"; "BET FN Card")
+            {
+            }
+            actionref("BET FN AdvancedTexts_Promoted"; "BET FN AdvancedTexts")
+            {
+            }
+            actionref("BET FN Items b&y Colours And Sizes_Promoted"; "BET FN Items b&y Colours And Sizes")
+            {
+            }
+            actionref("BET FN Advanced Inventory Information_Promoted"; "BET FN Advanced Inventory Information")
+            {
             }
         }
     }

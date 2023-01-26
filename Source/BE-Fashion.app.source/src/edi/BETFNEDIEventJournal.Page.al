@@ -108,9 +108,6 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Open assigned Documents';
                 Tooltip = 'Open assigned Documents';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -124,10 +121,6 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Open archived Documents';
                 Tooltip = 'Open archived Documents';
                 Image = OpenWorksheet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -141,9 +134,6 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Set Error Entries Finished By';
                 Tooltip = 'Set Error Entries Finished By';
                 Image = CompleteLine;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -157,6 +147,23 @@ page 5079499 "BET FN EDI Event Journal"
                         EDIEventJournal_LT.ModifyAll("Finished By", UserId());
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Öffne zugeh. Belege_Promoted"; "Öffne zugeh. Belege")
+                {
+                }
+                actionref("Öffne archivierte Belege_Promoted"; "Öffne archivierte Belege")
+                {
+                }
+                actionref("Set Error Entries Finished By_Promoted"; "Set Error Entries Finished By")
+                {
+                }
             }
         }
     }

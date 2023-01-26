@@ -175,9 +175,6 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = '&Wareneingang errichten';
                     Tooltip = '&Wareneingang errichten';
                     Image = NewReceipt;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -190,8 +187,6 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = 'Create &Sanction List';
                     Tooltip = 'Create &Sanction List';
                     Image = NewToDo;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Create Deficiency Lists';
@@ -212,8 +207,6 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = 'Create &Deficiency List';
                     Tooltip = 'Create &Deficiency List';
                     Image = NewToDo;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -237,10 +230,6 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = '&Receipt Book';
                     Tooltip = '&Receipt Book';
                     Image = Print;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -276,6 +265,29 @@ page 5079393 "BET FN Receipt Book Card"
                 RunObject = Page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = CONST(5079390),
                               "Source No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Receipt Book_Promoted"; "&Receipt Book")
+                {
+                }
+                actionref("&Wareneingang errichten_Promoted"; "&Wareneingang errichten")
+                {
+                }
+                actionref("Create &Sanction List_Promoted"; "Create &Sanction List")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Create Deficiency Lists';
+                    ObsoleteTag = '20.2';
+                }
+                actionref("Create &Deficiency List_Promoted"; "Create &Deficiency List")
+                {
+                }
             }
         }
     }

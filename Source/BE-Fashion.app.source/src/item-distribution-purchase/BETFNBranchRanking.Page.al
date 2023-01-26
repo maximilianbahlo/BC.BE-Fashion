@@ -68,10 +68,6 @@ page 5079277 "BET FN Branch Ranking"
                     Caption = 'Shares';
                     Tooltip = 'Shares';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Branch Ranking Lines";
                     RunPageLink = Code = FIELD(Code);
                     RunPageView = SORTING(Code, "Location Code");
@@ -89,10 +85,6 @@ page 5079277 "BET FN Branch Ranking"
                     Caption = 'Initialize';
                     Tooltip = 'Initialize';
                     Image = Start;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -123,6 +115,20 @@ page 5079277 "BET FN Branch Ranking"
                                 BranchRankLines_GT.Insert();
                             until Location_GT.Next() = 0;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Initialize_Promoted; Initialize)
+                {
+                }
+                actionref(Shares_Promoted; Shares)
+                {
                 }
             }
         }

@@ -180,8 +180,6 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -217,8 +215,6 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                     Caption = '&Distribute by Branches';
                     Tooltip = '&Distribute by Branches';
                     Image = OrderTracking;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -266,6 +262,15 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                     WhseReceiptQualityMgt_LC.CreateManuallyQualityCheckDocument(Rec)
                     //...BEDAV bf SF 06.06.16
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Statistics_Promoted"; "BET FN Statistics")
+            {
+            }
+            actionref("BET FN &Distribute By Branch_Promoted"; "BET FN &Distribute By Branch")
+            {
             }
         }
     }

@@ -101,10 +101,18 @@ page 5407787 "BET FN VERPAC"
                 Caption = 'OUT DESADV';
                 Tooltip = 'OUT DESADV';
                 Image = Document;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN OUT DESADV";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("OUT DESADV_Promoted"; "OUT DESADV")
+                {
+                }
             }
         }
     }

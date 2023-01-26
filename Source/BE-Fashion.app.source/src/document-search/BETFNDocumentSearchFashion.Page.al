@@ -15,7 +15,6 @@ page 5407525 "BET FN Document Search Fashion"
     LinksAllowed = false;
     ModifyAllowed = false;
     PageType = ListPlus;
-    PromotedActionCategories = 'New,Process,Report,Search,Document';
     SourceTable = "BET FN Document Search";
     SourceTableTemporary = true;
 
@@ -331,9 +330,6 @@ page 5407525 "BET FN Document Search Fashion"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = ViewOrder;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'Shift+F7';
 
                 trigger OnAction()
@@ -350,10 +346,6 @@ page 5407525 "BET FN Document Search Fashion"
                 Caption = '&Search';
                 Tooltip = '&Search';
                 Image = Find;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -367,16 +359,41 @@ page 5407525 "BET FN Document Search Fashion"
                 Caption = 'Clear Filters';
                 Tooltip = 'Clear Filters';
                 Image = ClearFilter;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'Shift+Ctrl+F9';
 
                 trigger OnAction()
                 begin
                     ReleaseFilters();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("&Search_Promoted"; "&Search")
+                {
+                }
+                actionref("Clear Filter_Promoted"; "Clear Filter")
+                {
+                }
+                actionref("Open Document_Promoted"; "Open Document")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Search', Comment = 'Generated from the PromotedActionCategories property index 3.';
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Document', Comment = 'Generated from the PromotedActionCategories property index 4.';
             }
         }
     }

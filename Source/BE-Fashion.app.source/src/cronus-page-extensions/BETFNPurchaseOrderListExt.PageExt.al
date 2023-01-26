@@ -132,9 +132,6 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                 ApplicationArea = Suite;
                 Caption = 'Invoices';
                 Image = Invoice;
-                Promoted = true;
-                PromotedCategory = Category9;
-                PromotedIsBig = false;
                 ToolTip = 'View a list of ongoing purchase invoices for the order.';
 
                 trigger OnAction()
@@ -172,6 +169,12 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                     if PurchHead_LT.Find('-') then
                         Page.Run(Page::"BET FN OTB Statistic", PurchHead_LT);
                 end;
+            }
+        }
+        addlast(Category_Category9)
+        {
+            actionref("BET FN PostedPurchaseInvoices_FN_Promoted"; "BET FN PostedPurchaseInvoices_FN")
+            {
             }
         }
     }

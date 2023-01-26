@@ -17,7 +17,6 @@ page 5232691 "BET FN Advanced Inventory Info"
     ModifyAllowed = false;
     PageType = Worksheet;
     PopulateAllFields = true;
-    PromotedActionCategories = 'New,Process,Report,Documents';
     SourceTable = "BET FN Advanced Inventory Info";
     SourceTableTemporary = true;
 
@@ -532,10 +531,6 @@ page 5232691 "BET FN Advanced Inventory Info"
                 Caption = 'Search';
                 Tooltip = 'Search';
                 Image = View;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -549,15 +544,33 @@ page 5232691 "BET FN Advanced Inventory Info"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = "Order";
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     AdvancedInvInformationMgt_GC.OpenDocument(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref(Search_Promoted; Search)
+                {
+                }
+                actionref(OpenDocument_Promoted; OpenDocument)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Documents', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

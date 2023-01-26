@@ -553,8 +553,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = '&External Procedures';
                 Tooltip = '&External Procedures';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -596,12 +594,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             end;
         }
 
-        modify("Warehouse Shipment Lines")
-        {
-            Promoted = true;
-            PromotedCategory = Process;
-        }
-
         addlast(Warehouse)
         {
             action("BET FN Posted Warehouse Shipments")
@@ -631,8 +623,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Caption = 'Distribution for this Order';
                     Tooltip = 'Distribution for this Order';
                     Image = Track;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "BET FN Distribution Order List";
                     RunPageLink = "Document Type" = CONST(Order),
                                   "Document No." = FIELD("No."),
@@ -666,8 +656,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Caption = 'Distribution &Assigned Orders';
                     Tooltip = 'Distribution &Assigned Orders';
                     Image = View;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     trigger OnAction()
                     var
@@ -688,8 +676,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Caption = 'Distribution &Assigned Orders';
                     Tooltip = 'Distribution &Assigned Orders';
                     Image = View;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     RunObject = Page "Sales List";
                     RunPageLink = "Document Type" = FIELD("Document Type"),
                                   "BET FN Attached To Blk Ord No" = FIELD("No.");
@@ -722,8 +708,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = 'Set/modify customer block reason';
                 Tooltip = 'Set/modify customer block reason';
                 Image = VoidCheck;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -745,8 +729,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = 'Create Purchase Orders (Special)';
                 Tooltip = 'Create Purchase Orders (Special)';
                 Image = MakeOrder;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -959,45 +941,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
         }
 
-        // addafter("Request Approval")
-        // {
-        //     group("BET FN Credit Card")
-        //     {
-        //         Caption = 'Credit Card';
-        //         Image = AuthorizeCreditCard;
-        //         action("BET FN Authorize")
-        //         {
-        //    ApplicationArea = All;
-        //             Caption = 'Authorize';
-        //Tooltip = 'Authorize';
-        //             Image = AuthorizeCreditCard;
-
-        //             trigger OnAction()
-        //             begin
-        //                 //BEDAV HW 06.09.16 statt Authorize;
-        //             end;
-        //         }
-        //         action("BET FN Void A&uthorize")
-        //         {
-        //    ApplicationArea = All;
-        //             Caption = 'Void A&uthorize';
-        //Tooltip = 'Void A&uthorize';
-        //             Image = VoidCreditCard;
-
-        //             trigger OnAction()
-        //             begin
-        //                 //BEDAV HW 06.09.16 statt Void;
-        //             end;
-        //         }
-        //     }
-        // }
-
-        modify("Create &Warehouse Shipment")
-        {
-            Promoted = true;
-            PromotedCategory = Process;
-        }
-
         addafter("Test Report")
         {
             action("BET FN Posting &Batch")
@@ -1058,10 +1001,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -1085,8 +1024,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Extended Statistics.';
 
@@ -1100,6 +1037,48 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
+            {
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '20.2';
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Procedures_Promoted"; "BET FN &External Procedures")
+            {
+            }
+            actionref("BET FN SetCustomerBlockReason_Promoted"; "BET FN SetCustomerBlockReason")
+            {
+            }
+            actionref("BET FN Create Purchase Orders (Special)_Promoted"; "BET FN Create Purchase Orders (Special)")
+            {
+            }
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Warehouse Shipment Lines_Promoted"; "Warehouse Shipment Lines")
+            {
+            }
+        }
+        addlast(Category_Category4)
+        {
+            actionref("BET FN Distribution For This Order_Promoted"; "BET FN Distribution For This Order")
+            {
+            }
+            actionref("BET FN Distribution &Assigned Orders2_Promoted"; "BET FN Distribution &Assigned Orders2")
+            {
+            }
+            actionref("BET FN Distribution &Assigned Orders_Promoted"; "BET FN Distribution &Assigned Orders")
+            {
             }
         }
     }

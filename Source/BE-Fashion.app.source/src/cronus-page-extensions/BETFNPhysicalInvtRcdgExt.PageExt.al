@@ -269,8 +269,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 Caption = 'I&mport Recording Lines';
                 Ellipsis = true;
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Import a list of counted inventory items from a file.';
 
                 trigger OnAction()
@@ -297,9 +295,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 Caption = 'Check Document';
                 Tooltip = 'Check Document';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = false;
 
                 trigger OnAction()
@@ -320,9 +315,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 Caption = 'Record Phys. Inventory';
                 Tooltip = 'Record Phys. Inventory';
                 Image = PhysicalInventory;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = false;
 
                 trigger OnAction()
@@ -332,6 +324,21 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     PhysInvRecordingScanform_LP.SetFormParameters('', '', false, Rec."Order No.", Rec."Recording No.", true, '', false);
                     PhysInvRecordingScanform_LP.Run();
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Check Document_Promoted"; "BET FN Check Document")
+            {
+            }
+            actionref("BET FN Record Physical Inventory_Promoted"; "BET FN Record Physical Inventory")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN I&mport Recording Lines_FN_Promoted"; "BET FN I&mport Recording Lines_FN")
+            {
             }
         }
     }

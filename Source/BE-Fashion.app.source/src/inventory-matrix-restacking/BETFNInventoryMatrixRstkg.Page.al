@@ -300,9 +300,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Caption = 'Update Inventory Matrix';
                 Tooltip = 'Update Inventory Matrix';
                 Image = Refresh;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -315,10 +312,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Caption = 'Statistics';
                 Tooltip = 'Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -337,10 +330,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     Caption = 'Release and Print';
                     Tooltip = 'Release and Print';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     var
@@ -358,10 +347,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     Caption = 'Release and Send Mail';
                     Tooltip = 'Release and Send Mail';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     var
@@ -383,10 +368,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Caption = 'reg. Restockings';
                 Tooltip = 'Show Reg. Inv. Restacking Lines';
                 Image = RegisteredDocs;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -407,10 +388,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Caption = 'Preview';
                 Tooltip = 'Preview';
                 Image = "Report";
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -418,6 +395,37 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 begin
                     InventoryMatrixRestacking_LT.PrintInventoryMatrix(false);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(UpdateMatrixAction_Promoted; UpdateMatrixAction)
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref(ReleasePrint_Promoted; ReleasePrint)
+                {
+                }
+                actionref(ReleaseMail_Promoted; ReleaseMail)
+                {
+                }
+                actionref(RegRestocking_Promoted; RegRestocking)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Preview_Promoted; Preview)
+                {
+                }
             }
         }
     }

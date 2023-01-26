@@ -421,8 +421,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 Caption = 'Sales Areas';
                 Tooltip = 'Sales Areas';
                 Image = Zones;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Sales Area";
                 RunPageLink = "Location Code" = FIELD(Code);
                 RunPageView = SORTING("Location Code", "Area Code", "Start Date", Type, Code);
@@ -444,8 +442,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 Tooltip = 'Replenishment';
                 Description = 'FN NOS';
                 Image = Timeline;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Replenishment Locations";
                 RunPageLink = "Location Code" = FIELD(Code);
             }
@@ -456,8 +452,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 Tooltip = 'Shop Classes';
                 Enabled = Rec."BET FN Shop";
                 Image = BOMLevel;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Shop Class Assgd";
                 RunPageLink = "Location Code" = FIELD(Code);
             }
@@ -467,8 +461,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 Caption = 'Actions';
                 Tooltip = 'Actions';
                 Image = Campaign;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Branch Retail Actions";
                 RunPageLink = "Location Code" = FIELD(Code);
             }
@@ -479,9 +471,6 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
                 Image = Category;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedOnly = true;
                 ToolTip = 'View or edit the location''s attributes that help to describe the location.';
 
                 trigger OnAction()
@@ -504,6 +493,27 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 RunPageLink = Code = Field("BET FN Location Category Code");
             }
             #endregion [location-attributes]
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Sales Areas_Promoted"; "BET FN Sales Areas")
+            {
+            }
+            actionref("BET FN Replenishment_Promoted"; "BET FN Replenishment")
+            {
+            }
+            actionref("BET FN Shop Classification_Promoted"; "BET FN Shop Classification")
+            {
+            }
+            actionref("BET FN Actions_Promoted"; "BET FN Actions")
+            {
+            }
+        }
+        addlast(Category_Category4)
+        {
+            actionref("BET FN Attributes_Promoted"; "BET FN Attributes")
+            {
+            }
         }
     }
     #region [location-attributes]

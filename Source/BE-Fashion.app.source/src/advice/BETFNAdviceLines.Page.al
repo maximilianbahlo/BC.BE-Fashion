@@ -190,13 +190,20 @@ page 5232563 "BET FN Advice Lines"
                     Caption = 'Advice';
                     Tooltip = 'Advice';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Advice";
                     RunPageLink = "No." = FIELD("Document No.");
                     ShortCutKey = 'Shift+F7';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Advice_Promoted; Advice)
+                {
                 }
             }
         }

@@ -219,9 +219,6 @@ page 5079261 "BET FN Order Correction"
                 Caption = 'Affected Customers';
                 Tooltip = 'Affected Customers';
                 Image = CustomerList;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -238,8 +235,6 @@ page 5079261 "BET FN Order Correction"
                 Caption = 'Affected Customers / Items';
                 Tooltip = 'Affected Customers / Items';
                 Image = ItemLines;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -259,9 +254,6 @@ page 5079261 "BET FN Order Correction"
                 Caption = 'Re&lease';
                 Tooltip = 'Re&lease';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+F9';
 
                 trigger OnAction()
@@ -277,8 +269,6 @@ page 5079261 "BET FN Order Correction"
                 Caption = 'Re&open';
                 Tooltip = 'Re&open';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -293,9 +283,6 @@ page 5079261 "BET FN Order Correction"
                 Caption = 'Post';
                 Tooltip = 'Post';
                 Image = Post;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F9';
 
                 trigger OnAction()
@@ -304,6 +291,29 @@ page 5079261 "BET FN Order Correction"
                 begin
                     OrderCorrectionMgt_LC.PostDocument(Rec, true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Post_Promoted; Post)
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Re&open_Promoted"; "Re&open")
+                {
+                }
+                actionref("Affected Customers_Promoted"; "Affected Customers")
+                {
+                }
+                actionref("Affected Customers / Items_Promoted"; "Affected Customers / Items")
+                {
+                }
             }
         }
     }

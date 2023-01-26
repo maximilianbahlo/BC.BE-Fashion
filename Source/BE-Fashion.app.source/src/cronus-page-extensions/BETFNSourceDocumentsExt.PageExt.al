@@ -13,9 +13,6 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                 ApplicationArea = Warehouse;
                 Caption = 'Card';
                 Image = EditLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Shift+F7';
                 ToolTip = 'View or change detailed information about the record on the document or journal line.';
 
@@ -72,6 +69,12 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                             end;
                     end;
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Card_FN_Promoted"; "BET FN Card_FN")
+            {
             }
         }
     }

@@ -412,9 +412,6 @@ page 5232537 "BET FN Availability List"
                     Caption = 'Calculate Availability';
                     Tooltip = 'Calculate Availability';
                     Image = Refresh;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -427,6 +424,17 @@ page 5232537 "BET FN Availability List"
                         Clear(AvailabilityCalcMgt_LC);
                         AvailabilityCalcMgt_LC.Run();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Calculate Availability_Promoted"; "Calculate Availability")
+                {
                 }
             }
         }

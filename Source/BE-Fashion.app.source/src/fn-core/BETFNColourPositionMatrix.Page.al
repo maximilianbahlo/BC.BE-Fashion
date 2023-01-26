@@ -282,9 +282,6 @@ page 5138680 "BET FN Colour Position Matrix"
                     Caption = '&Description';
                     Tooltip = '&Description';
                     Image = Text;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Colour Position Mtx Txt";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   Colour = FIELD(Colour),
@@ -305,16 +302,31 @@ page 5138680 "BET FN Colour Position Matrix"
                     Caption = '&Initialize';
                     Tooltip = '&Initialize';
                     Image = NewSparkle;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = New;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+F11';
 
                     trigger OnAction()
                     begin
                         Rec.CreateColourMatrix(Rec."Item No.");
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("&Initialize_Promoted"; "&Initialize")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Description_Promoted"; "&Description")
+                {
                 }
             }
         }

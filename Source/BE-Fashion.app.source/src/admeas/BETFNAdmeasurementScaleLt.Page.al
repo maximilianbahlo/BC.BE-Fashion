@@ -85,9 +85,6 @@ page 5138700 "BET FN Admeasurement Scale Lt"
                 Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -97,6 +94,17 @@ page 5138700 "BET FN Admeasurement Scale Lt"
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
+                }
             }
         }
     }

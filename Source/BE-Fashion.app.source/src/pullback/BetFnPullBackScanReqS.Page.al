@@ -129,9 +129,6 @@ page 5594107 "BET FN Pull Back Scan Req.s"
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
@@ -143,6 +140,17 @@ page 5594107 "BET FN Pull Back Scan Req.s"
                     CurrPage.SetSelectionFilter(PullBackScanRequest_LT);
                     Report.RunModal(Report::"BET FN Pull Back Scan Request", false, false, PullBackScanRequest_LT);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
+                {
+                }
             }
         }
     }

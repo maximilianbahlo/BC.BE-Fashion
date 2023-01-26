@@ -170,8 +170,6 @@ page 5079495 "BET FN IN DESADV List"
                 Caption = '1 - Check &IN DESADV (Selection)';
                 Tooltip = '1 - Check &IN DESADV (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -192,8 +190,6 @@ page 5079495 "BET FN IN DESADV List"
                 Caption = '2 - &Verarbeite IN DESADV (Selection)';
                 Tooltip = '2 - &Verarbeite IN DESADV (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -237,6 +233,20 @@ page 5079495 "BET FN IN DESADV List"
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
                 RunPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("1 - Check &IN DESADV (Selection)_Promoted"; "1 - Check &IN DESADV (Selection)")
+                {
+                }
+                actionref("2 - &Verarbeite IN DESADV (Selection)_Promoted"; "2 - &Verarbeite IN DESADV (Selection)")
+                {
+                }
             }
         }
     }

@@ -169,8 +169,6 @@ page 5232630 "BET FN Document Commission Lns"
                 Caption = 'Manually Create Line';
                 Tooltip = 'Manually Create Line';
                 Image = CreateDocument;
-                Promoted = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -180,6 +178,17 @@ page 5232630 "BET FN Document Commission Lns"
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.CreateManuallyDocumentCommissionLine(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("Manually Create Line_Promoted"; "Manually Create Line")
+                {
+                }
             }
         }
     }

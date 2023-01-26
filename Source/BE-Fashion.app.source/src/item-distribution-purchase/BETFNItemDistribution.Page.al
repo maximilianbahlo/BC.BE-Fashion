@@ -193,9 +193,6 @@ page 5079310 "BET FN Item Distribution"
                     Caption = '&Create New Distribution';
                     Tooltip = 'Create New Distribution';
                     Image = NewWarehouseShipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -213,9 +210,6 @@ page 5079310 "BET FN Item Distribution"
                     Tooltip = 'Distribute';
                     Enabled = DistrEnabled_G;
                     Image = Track;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -239,9 +233,6 @@ page 5079310 "BET FN Item Distribution"
                     Tooltip = 'Distribute rests';
                     Enabled = RestEnabled_G;
                     Image = Reconcile;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -272,9 +263,6 @@ page 5079310 "BET FN Item Distribution"
                     Caption = 'Direct &Shipment Y/N';
                     Tooltip = 'Direct &Shipment Y/N';
                     Image = CreateInteraction;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
@@ -290,9 +278,6 @@ page 5079310 "BET FN Item Distribution"
                     Caption = 'Change Order &Quantities';
                     Tooltip = 'Change Order &Quantities';
                     Image = SuggestLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
@@ -312,9 +297,6 @@ page 5079310 "BET FN Item Distribution"
                     Tooltip = 'Save (Create Direct Orders)';
                     Enabled = not CreateTransfOrderVisible_G;
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = not CreateTransfOrderVisible_G;
 
                     trigger OnAction()
@@ -330,9 +312,6 @@ page 5079310 "BET FN Item Distribution"
                     Tooltip = 'Save (Create Transfer Order)';
                     Enabled = CreateTransfOrderVisible_G;
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = CreateTransfOrderVisible_G;
 
                     trigger OnAction()
@@ -348,9 +327,6 @@ page 5079310 "BET FN Item Distribution"
                     Tooltip = 'Create IC Orders';
                     Enabled = false;
                     Image = IntercompanyOrder;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = false;
 
                     trigger OnAction()
@@ -411,6 +387,38 @@ page 5079310 "BET FN Item Distribution"
                 RunPageLink = "Distribution No." = FIELD("No."),
                               "Allocation Type" = FIELD("Allocation Type");
                 RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Create New Distribution_Promoted"; "&Create New Distribution")
+                {
+                }
+                actionref(Distribute_Promoted; Distribute)
+                {
+                }
+                actionref("Distribute &rests_Promoted"; "Distribute &rests")
+                {
+                }
+                actionref("Direct &Shipment Y/N_Promoted"; "Direct &Shipment Y/N")
+                {
+                }
+                actionref("Change Order &Quantities_Promoted"; "Change Order &Quantities")
+                {
+                }
+                actionref("Sa&ve (Create Direct Orders)_Promoted"; "Sa&ve (Create Direct Orders)")
+                {
+                }
+                actionref("Sa&ve (Create Transfer Order)_Promoted"; "Sa&ve (Create Transfer Order)")
+                {
+                }
+                actionref("Create IC Orders_Promoted"; "Create IC Orders")
+                {
+                }
             }
         }
     }

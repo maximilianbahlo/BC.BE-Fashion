@@ -62,9 +62,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                     Caption = 'Create OUT INVOIC';
                     Tooltip = 'Create OUT INVOIC';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -152,8 +149,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Caption = 'Sales &Orders';
                 Tooltip = 'Sales &Orders';
                 Image = SalesInvoice;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -168,8 +163,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Caption = 'A&rchived Sales Orders';
                 Tooltip = 'A&rchived Sales Orders';
                 Image = Archive;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -200,8 +193,6 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                     Caption = 'OUT INVOIC';
                     Tooltip = 'OUT INVOIC';
                     Image = List;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = CONST(112),
                                   "Source No." = FIELD("No."),
@@ -222,6 +213,24 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 RunObject = Page "BET FN Email Document Entries";
                 RunPageLink = "Source Type" = CONST(112),
                               "Source SystemId" = FIELD(SystemId);
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Create OUT INVOIC_Promoted"; "BET FN Create OUT INVOIC")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Sales &Orders_Promoted"; "BET FN Sales &Orders")
+            {
+            }
+            actionref("BET FN A&rchived Sales Orders_Promoted"; "BET FN A&rchived Sales Orders")
+            {
+            }
+            actionref("BET FN OUT INVOIC_Promoted"; "BET FN OUT INVOIC")
+            {
             }
         }
         #endregion

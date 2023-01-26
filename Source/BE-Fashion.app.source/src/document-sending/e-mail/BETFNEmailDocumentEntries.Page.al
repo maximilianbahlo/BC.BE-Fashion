@@ -100,9 +100,6 @@ page 5232566 "BET FN Email Document Entries"
                 Caption = 'Reset Entry';
                 Tooltip = 'Reset Entry';
                 Image = ResetStatus;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -119,8 +116,6 @@ page 5232566 "BET FN Email Document Entries"
                 Caption = 'Send Entries (Selection)';
                 Tooltip = 'Send the selected emails';
                 Image = SendEmailPDF;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -141,8 +136,6 @@ page 5232566 "BET FN Email Document Entries"
                 Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -160,8 +153,6 @@ page 5232566 "BET FN Email Document Entries"
                 Caption = 'Open Source Document';
                 Tooltip = 'Open Source Document';
                 Image = ShowList;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -169,6 +160,26 @@ page 5232566 "BET FN Email Document Entries"
                 begin
                     BETFNEmailDocumentMgt.OpenSourceDocuments(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Reset Entry_Promoted"; "Reset Entry")
+                {
+                }
+                actionref("Send Entries_Promoted"; "Send Entries")
+                {
+                }
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
+                }
+                actionref("Open Source Document_Promoted"; "Open Source Document")
+                {
+                }
             }
         }
     }

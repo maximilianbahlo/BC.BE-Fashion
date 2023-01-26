@@ -148,12 +148,19 @@ page 5407837 "BET FN Component Providing Lns"
                 Caption = 'Card';
                 Tooltip = 'Card';
                 Image = View;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Component Providing Crd";
                 RunPageLink = "No." = FIELD("Document No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Card_Promoted; Card)
+                {
+                }
             }
         }
     }

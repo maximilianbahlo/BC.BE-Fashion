@@ -11,7 +11,6 @@ page 5407511 "BET FN Scanpage Package Weight"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Card;
-    PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
 
     layout
     {
@@ -179,10 +178,6 @@ page 5407511 "BET FN Scanpage Package Weight"
                 Caption = 'Scan &Tracking';
                 Tooltip = 'Scan &Tracking';
                 Image = Track;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -193,6 +188,25 @@ page 5407511 "BET FN Scanpage Package Weight"
                     end;
                     ScanpagePackageTracking_GP.Run();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Package', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(PackageTracking_N_Promoted; PackageTracking_N)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Warehouse Shipment', Comment = 'Generated from the PromotedActionCategories property index 4.';
             }
         }
     }

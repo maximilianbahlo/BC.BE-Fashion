@@ -169,8 +169,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -188,8 +186,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Agencies';
                 Tooltip = 'Agencies';
                 Image = CalculateRemainingUsage;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Agencies Assigned";
                 RunPageLink = "Vendor No." = FIELD("No.");
             }
@@ -199,17 +195,9 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Factories';
                 Tooltip = 'Factories';
                 Image = Production;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Factories Assigned";
                 RunPageLink = "Vendor No." = FIELD("No.");
             }
-        }
-
-        modify(Items)
-        {
-            Promoted = true;
-            PromotedCategory = Process;
         }
 
 
@@ -225,7 +213,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     Tooltip = 'Pu&rchase Order Statistic';
                     Ellipsis = true;
                     Image = Statistics;
-                    Promoted = false;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
                     RunPageLink = "Buy-from Vendor No. Filter" = FIELD("No.");
                 }
@@ -236,7 +223,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     Tooltip = 'Purchase Lines Selection';
                     Ellipsis = true;
                     Image = GetLines;
-                    Promoted = false;
                     RunObject = Page "BET FN Purchase Lines Selctn";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                 }
@@ -246,7 +232,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     Caption = 'Inventory Information Matrix';
                     Tooltip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
-                    Promoted = false;
                     RunObject = Page "BET FN Inventory Matrix";
                     RunPageLink = "Vendor Filter" = FIELD("No.");
                 }
@@ -330,8 +315,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Supplier Condition';
                 Tooltip = 'Supplier Condition';
                 Image = SetupPayment;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Supplier Conditions";
                 RunPageLink = Type = CONST(Vendor),
                                   "Source No." = FIELD("No.");
@@ -353,8 +336,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Brands';
                 Tooltip = 'Brands';
                 Image = Relationship;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Brands Assigned";
                 RunPageLink = "Vendor No." = FIELD("No.");
                 RunPageView = SORTING("Vendor No.", "Brand Code");
@@ -398,6 +379,30 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Tooltip = 'Outstanding Orders';
                 Image = "Report";
                 RunObject = Report "BET FN Outstanding Orders";
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
+            }
+            actionref("BET FN Agencies_Promoted"; "BET FN Agencies")
+            {
+            }
+            actionref("BET FN Factories_Promoted"; "BET FN Factories")
+            {
+            }
+            actionref("BET FN Supplier Condition_Promoted"; "BET FN Supplier Condition")
+            {
+            }
+            actionref("BET FN Brands_Promoted"; "BET FN Brands")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Items_Promoted"; Items)
+            {
             }
         }
     }

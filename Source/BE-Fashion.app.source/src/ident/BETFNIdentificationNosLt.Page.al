@@ -113,9 +113,6 @@ page 5079202 "BET FN Identification Nos Lt"
                     Caption = '&Statistics';
                     Tooltip = '&Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN ID Crd Stats";
                     RunPageLink = "No." = FIELD("No.");
                     RunPageView = SORTING("No.");
@@ -131,9 +128,6 @@ page 5079202 "BET FN Identification Nos Lt"
                         Caption = '&Remaining Quantity';
                         Tooltip = '&Remaining Quantity';
                         Image = ItemLedger;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         begin
@@ -146,15 +140,29 @@ page 5079202 "BET FN Identification Nos Lt"
                         Caption = '&All Entries';
                         Tooltip = '&All Entries';
                         Image = ItemLedger;
-                        Promoted = true;
-                        PromotedOnly = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         begin
                             Rec.ShowEntries(false);
                         end;
                     }
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Statistics_Promoted"; "&Statistics")
+                {
+                }
+                actionref("&Remaining Quantity_Promoted"; "&Remaining Quantity")
+                {
+                }
+                actionref("&All Entries_Promoted"; "&All Entries")
+                {
                 }
             }
         }

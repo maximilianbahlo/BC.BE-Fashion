@@ -62,13 +62,21 @@ page 5079227 "BET FN Brands Assigned"
                     ApplicationArea = All;
                     Caption = 'Programs';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Programs Assigned";
                     RunPageLink = "Vendor No." = FIELD("Vendor No."),
                                   Brand = FIELD("Brand Code");
                     ToolTip = 'Programs';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Programs_Promoted; Programs)
+                {
                 }
             }
         }

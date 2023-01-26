@@ -202,9 +202,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Caption = '&Update Overwatch';
                     Tooltip = '&Update Overwatch';
                     Image = RefreshRegister;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -217,8 +214,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Caption = 'New &Recording';
                     Tooltip = 'New &Recording';
                     Image = NewToDo;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -231,8 +226,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Caption = 'Create New Document';
                     Tooltip = 'Create New Document';
                     Image = NewDocument;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -252,9 +245,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Caption = 'Release';
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 
                     trigger OnAction()
@@ -269,8 +259,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Caption = 'Reset Status';
                     Tooltip = 'Reset Status';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -278,6 +266,34 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                         Rec.SetStatus(Rec, Rec.Status::Open);
                         CurrPage.Update();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("New &Recording_Promoted"; "New &Recording")
+                {
+                }
+                actionref("Create New Document_Promoted"; "Create New Document")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Update Overwatch_Promoted"; "&Update Overwatch")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Reset Status_Promoted"; "Reset Status")
+                {
                 }
             }
         }

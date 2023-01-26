@@ -96,10 +96,6 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 Caption = 'Edit Journal';
                 Tooltip = 'Edit Journal';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Return';
 
                 trigger OnAction()
@@ -130,9 +126,6 @@ page 5232658 "BET FN Item Journal Bat Invt"
                     Caption = 'P&ost';
                     Tooltip = 'P&ost';
                     Image = Post;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Codeunit "Item Jnl.-B.Post";
                     ShortCutKey = 'F9';
                 }
@@ -142,11 +135,25 @@ page 5232658 "BET FN Item Journal Bat Invt"
                     Caption = 'Post and &Print';
                     Tooltip = 'Post and &Print';
                     Image = PostPrint;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Codeunit "Item Jnl.-B.Post+Print";
                     ShortCutKey = 'Shift+F9';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Edit Journal_Promoted"; "Edit Journal")
+                {
+                }
+                actionref("P&ost_Promoted"; "P&ost")
+                {
+                }
+                actionref("Post and &Print_Promoted"; "Post and &Print")
+                {
                 }
             }
         }

@@ -224,7 +224,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 Caption = 'Copy Document';
                 Tooltip = 'Copy Document';
                 Image = Copy;
-                Promoted = true;
 
                 trigger OnAction()
                 var
@@ -304,6 +303,12 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         RejectItemRequestTransferOrderDefinitively();
                     end;
                 }
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("BET FN Copy Document_Promoted"; "BET FN Copy Document")
+            {
             }
         }
     }

@@ -57,13 +57,20 @@ page 5138709 "BET FN Property Template"
                     Caption = '&Properties';
                     Tooltip = '&Properties';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Property Template Line";
                     RunPageLink = Code = FIELD(Code);
                     RunPageView = SORTING(Code, "Line No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Properties_Promoted"; "&Properties")
+                {
                 }
             }
         }

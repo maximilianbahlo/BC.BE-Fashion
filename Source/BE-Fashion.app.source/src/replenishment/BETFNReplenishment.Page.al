@@ -9,7 +9,6 @@ page 5079363 "BET FN Replenishment"
 
     Caption = 'Replenishment';
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Print';
     SourceTable = "BET FN Replenishment Header";
     UsageCategory = None;
 
@@ -212,9 +211,6 @@ page 5079363 "BET FN Replenishment"
                     Caption = 'Statistic';
                     Tooltip = 'Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Replenishment Statistic";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -262,9 +258,6 @@ page 5079363 "BET FN Replenishment"
                     Caption = 'Calculate Proposal';
                     Tooltip = 'Calculate Proposal';
                     Image = Calculate;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -280,10 +273,6 @@ page 5079363 "BET FN Replenishment"
                     Caption = 'Create Documents';
                     Tooltip = 'Create Documents';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -292,6 +281,31 @@ page 5079363 "BET FN Replenishment"
                         ReplenishmentMgt_LC.CreateDocuments(Rec, true);
                     end;
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Calculate Proposal_Promoted"; "Calculate Proposal")
+                {
+                }
+                actionref("Create Documents_Promoted"; "Create Documents")
+                {
+                }
+                actionref(Statistic_Promoted; Statistic)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Print', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

@@ -10,7 +10,6 @@ page 5232655 "BET FN Item Request Archives"
     SourceTable = "BET FN Item Request Head Arch";
     UsageCategory = History;
     ApplicationArea = All;
-    PromotedActionCategories = 'New,Process,Report,Navigate,Action';
 
     layout
     {
@@ -120,12 +119,26 @@ page 5232655 "BET FN Item Request Archives"
                     Image = CustomerContact;
                     RunObject = Page "Contact Card";
                     RunPageLink = "No." = field("Contact No.");
-
-                    // Tablet visiblity
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ContactCard_Promoted; ContactCard)
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Action', Comment = 'Generated from the PromotedActionCategories property index 4.';
             }
         }
     }

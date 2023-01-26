@@ -7,7 +7,6 @@ page 5079328 "BET FN Commission Calculation"
 
     Caption = 'Commission Calculation';
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Status';
     SourceTable = "BET FN Commission Calcu Hdr";
     UsageCategory = None;
 
@@ -150,9 +149,6 @@ page 5079328 "BET FN Commission Calculation"
                     Caption = 'Commission Calculation';
                     Tooltip = 'Commission Calculation';
                     Image = CalculateInvoiceDiscount;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -174,9 +170,6 @@ page 5079328 "BET FN Commission Calculation"
                     ApplicationArea = All;
                     Caption = 'Release';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
                     ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
 
@@ -190,9 +183,6 @@ page 5079328 "BET FN Commission Calculation"
                     ApplicationArea = All;
                     Caption = 'Re&open';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Process;
                     ToolTip = 'Reopen the document to change it.';
 
                     trigger OnAction()
@@ -243,8 +233,6 @@ page 5079328 "BET FN Commission Calculation"
                     Caption = 'Create Account Document';
                     Tooltip = 'Create Account Document';
                     Image = CreateCreditMemo;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -296,6 +284,34 @@ page 5079328 "BET FN Commission Calculation"
                     Image = PrintDocument;
                     RunObject = Report "BET FN Commission Calcu Agt";
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Commission Calculation_Promoted"; "Commission Calculation")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Re&open_Promoted"; "Re&open")
+                {
+                }
+                actionref("Create Account Document_Promoted"; "Create Account Document")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Status', Comment = 'Generated from the PromotedActionCategories property index 3.';
             }
         }
     }

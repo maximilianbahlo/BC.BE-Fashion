@@ -88,12 +88,20 @@ page 5079251 "BET FN Price Mgt List"
                     Caption = 'Detail Lines';
                     Tooltip = 'Detail Lines';
                     Image = AllLines;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Price Mgt Dtl Lns";
                     RunPageLink = "Document No." = FIELD("No.");
                     ShortCutKey = 'Ctrl+F5';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Detail Lines_Promoted"; "Detail Lines")
+                {
                 }
             }
         }

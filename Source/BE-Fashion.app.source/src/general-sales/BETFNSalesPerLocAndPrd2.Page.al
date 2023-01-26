@@ -443,9 +443,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Previous Set';
 
                 trigger OnAction()
@@ -459,9 +456,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 Caption = 'Previous Column';
                 Tooltip = 'Previous Column';
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -474,9 +468,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 Caption = 'Next Column';
                 Tooltip = 'Next Column';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -488,9 +479,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Next Set';
 
                 trigger OnAction()
@@ -504,7 +492,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 Caption = 'Calculate Values';
                 Tooltip = 'Calculate Values';
                 Image = CalculateCost;
-                Promoted = false;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -515,6 +502,26 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
                     //StartCalculation;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Previous Column_Promoted"; "Previous Column")
+                {
+                }
+                actionref("Next Column_Promoted"; "Next Column")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
             }
         }
     }

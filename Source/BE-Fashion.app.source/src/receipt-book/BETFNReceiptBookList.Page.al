@@ -151,10 +151,6 @@ page 5079394 "BET FN Receipt Book List"
                     Caption = '&Receipt Book';
                     Tooltip = '&Receipt Book';
                     Image = Print;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -190,6 +186,17 @@ page 5079394 "BET FN Receipt Book List"
                 RunObject = Page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = CONST(5079390),
                               "Source No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Receipt Book_Promoted"; "&Receipt Book")
+                {
+                }
             }
         }
     }

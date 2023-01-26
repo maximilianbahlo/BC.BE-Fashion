@@ -1029,9 +1029,6 @@ page 5138653 "BET FN Planning View"
                 Ellipsis = false;
                 Enabled = LevelUpEnable_G;
                 Image = MoveUp;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Level Up';
 
                 trigger OnAction()
@@ -1045,9 +1042,6 @@ page 5138653 "BET FN Planning View"
                 Caption = 'Level down';
                 Enabled = LevelDownEnable_G;
                 Image = MoveDown;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Level Down';
 
                 trigger OnAction()
@@ -1062,9 +1056,6 @@ page 5138653 "BET FN Planning View"
                 Tooltip = 'Show Date Level';
                 Enabled = DocHasDateLevel_G;
                 Image = Calendar;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+D';
 
                 trigger OnAction()
@@ -1079,9 +1070,6 @@ page 5138653 "BET FN Planning View"
                 Tooltip = 'Edit Filters';
                 Enabled = PrevNextEnabled_G;
                 Image = EditFilter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -1096,9 +1084,6 @@ page 5138653 "BET FN Planning View"
                 Tooltip = '&Previous';
                 Enabled = PrevNextEnabled_G;
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -1112,9 +1097,6 @@ page 5138653 "BET FN Planning View"
                 Tooltip = '&Next';
                 Enabled = PrevNextEnabled_G;
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -1127,9 +1109,6 @@ page 5138653 "BET FN Planning View"
                 Caption = 'Standardsortierung';
                 Tooltip = 'Standardsortierung';
                 Image = SetPriorities;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -1145,8 +1124,6 @@ page 5138653 "BET FN Planning View"
                     Caption = 'Top Down';
                     Tooltip = 'Top Down';
                     Image = ExplodeBOM;
-                    Promoted = true;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+T';
 
                     trigger OnAction()
@@ -1219,6 +1196,43 @@ page 5138653 "BET FN Planning View"
                     begin
                         ImportPlanningValues();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(TopDown_Promoted; TopDown)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(LevelUp_Promoted; LevelUp)
+                {
+                }
+                actionref(LevelDown_Promoted; LevelDown)
+                {
+                }
+                actionref(ShowDateLevel_Promoted; ShowDateLevel)
+                {
+                }
+                actionref(ChangeFilters_Promoted; ChangeFilters)
+                {
+                }
+                actionref(Previous_Promoted; Previous)
+                {
+                }
+                actionref(Next_Promoted; Next)
+                {
+                }
+                actionref(DefaultSorting_Promoted; DefaultSorting)
+                {
                 }
             }
         }

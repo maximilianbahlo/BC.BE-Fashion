@@ -61,10 +61,6 @@ page 5079408 "BET FN Loc Attr Category Card"
                 Caption = 'Delete';
                 Enabled = CanDelete;
                 Image = Delete;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Delete the record.';
 
                 trigger OnAction()
@@ -72,6 +68,17 @@ page 5079408 "BET FN Loc Attr Category Card"
                     if Confirm(StrSubstNo(DeleteQst, Rec.Code)) then
                         Rec.Delete(true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Delete_Promoted; Delete)
+                {
+                }
             }
         }
     }

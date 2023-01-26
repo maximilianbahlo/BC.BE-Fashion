@@ -245,10 +245,6 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                 Caption = 'Open Sales Invoice Documents';
                 Tooltip = 'Open Sales Invoice Documents';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -280,9 +276,6 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                 Caption = 'Open Sales Cr.Memo Documents';
                 Tooltip = 'Open Sales Cr.Memo Documents';
                 Image = OpenWorksheet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -307,6 +300,20 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                     else
                         Message(NoDocExistsMsg);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Open Document_Promoted"; "Open Document")
+                {
+                }
+                actionref("Open Document 2_Promoted"; "Open Document 2")
+                {
+                }
             }
         }
     }

@@ -127,10 +127,6 @@ page 5232570 "BET FN Posted Order Correction"
                 Caption = 'E&ntries';
                 Tooltip = 'E&ntries';
                 Image = Entries;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Order Correction Entrs";
                 RunPageLink = "Posted Corr. Document No." = FIELD("No.");
                 RunPageView = SORTING("Posted Corr. Document No.", "Posted Corr. Document Line No.");
@@ -158,6 +154,17 @@ page 5232570 "BET FN Posted Order Correction"
             //         // ...beterna CLI 21.10.19
             //     end;
             // }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("E&ntries_Promoted"; "E&ntries")
+                {
+                }
+            }
         }
     }
 }

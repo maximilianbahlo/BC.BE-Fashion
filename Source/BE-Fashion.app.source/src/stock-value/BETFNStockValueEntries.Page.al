@@ -168,9 +168,6 @@ page 5232589 "BET FN Stock Value Entries"
                 Caption = '&Navigate';
                 Tooltip = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -204,6 +201,17 @@ page 5232589 "BET FN Stock Value Entries"
                     RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");
                     RunPageView = SORTING("Item Ledger Entry No.");
                     ShortCutKey = 'Ctrl+F7';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
                 }
             }
         }

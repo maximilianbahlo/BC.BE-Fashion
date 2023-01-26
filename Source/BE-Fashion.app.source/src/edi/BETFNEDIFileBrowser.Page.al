@@ -93,9 +93,6 @@ page 5079441 "BET FN EDI File Browser"
                     Caption = 'Read EDI Import Path';
                     Tooltip = 'Read EDI Import Path';
                     Image = ImportExport;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -112,8 +109,6 @@ page 5079441 "BET FN EDI File Browser"
                     Caption = 'Import files';
                     Tooltip = 'Import files';
                     Image = Import;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -141,6 +136,20 @@ page 5079441 "BET FN EDI File Browser"
                         BETFNEDIStorage.ArchiveFile(Rec."Full File Name");
                         CurrPage.Update(false);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Read from &EDI Import Path_Promoted"; "Read from &EDI Import Path")
+                {
+                }
+                actionref("Import files_Promoted"; "Import files")
+                {
                 }
             }
         }

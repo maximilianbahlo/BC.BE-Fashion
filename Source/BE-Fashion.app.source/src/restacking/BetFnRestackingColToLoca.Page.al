@@ -167,9 +167,6 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 {
                     Caption = 'Update sales rate && sequence';
                     Image = UpdateDescription;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ApplicationArea = All;
                     ToolTip = 'Update sales rate && sequence.';
 
@@ -182,6 +179,17 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                         RestackingHeader_LT.Get(Rec."Document No.");
                         RestackingMgt_LC.UpdateToSeq_AllLines(RestackingHeader_LT, true);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(UpdateSalesRateSequence_Promoted; UpdateSalesRateSequence)
+                {
                 }
             }
         }

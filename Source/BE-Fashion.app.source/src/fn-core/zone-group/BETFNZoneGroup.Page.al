@@ -44,14 +44,21 @@ page 5232656 "BET FN Zone Group"
                 ApplicationArea = All;
                 Caption = 'Allocated Zones';
                 Image = Line;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Zone Assigned";
                 RunPageLink = "Zone Group" = FIELD(Code);
                 RunPageView = SORTING("Zone Group", "Location Code");
                 ToolTip = 'Allocated Zones';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(AllocatedZones_Promoted; AllocatedZones)
+                {
+                }
             }
         }
     }

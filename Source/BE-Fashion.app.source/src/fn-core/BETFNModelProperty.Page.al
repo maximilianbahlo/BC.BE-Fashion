@@ -157,9 +157,6 @@ page 5138708 "BET FN Model Property"
                     Caption = 'Get &Template';
                     Tooltip = 'Get &Template';
                     Image = ApplyTemplate;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -183,8 +180,6 @@ page 5138708 "BET FN Model Property"
                     Caption = 'Delete empty records';
                     Tooltip = 'Delete empty records';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -203,8 +198,6 @@ page 5138708 "BET FN Model Property"
                     Caption = 'Copy properties';
                     Tooltip = 'Copy properties';
                     Image = Copy;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+K';
 
                     trigger OnAction()
@@ -253,6 +246,23 @@ page 5138708 "BET FN Model Property"
                             Window_L.Close();
                         end;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get &Template_Promoted"; "Get &Template")
+                {
+                }
+                actionref("Delete empty records_Promoted"; "Delete empty records")
+                {
+                }
+                actionref("Copy properties_Promoted"; "Copy properties")
+                {
                 }
             }
         }

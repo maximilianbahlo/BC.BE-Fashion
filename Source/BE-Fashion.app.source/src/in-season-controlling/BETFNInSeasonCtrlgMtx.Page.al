@@ -763,8 +763,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     Caption = '&Calculate';
                     Tooltip = '&Calculate';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F7';
 
                     trigger OnAction()
@@ -779,8 +777,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     Tooltip = 'Propose &Reduction';
                     Enabled = false;
                     Image = SalesLineDisc;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     Visible = false;
 
                     trigger OnAction()
@@ -794,8 +790,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     ApplicationArea = All;
                     Caption = 'Create New Reductions';
                     Image = Discount;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ToolTip = 'Create price management documents for collected reductions.';
 
                     trigger OnAction()
@@ -948,6 +942,23 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 //     Image = Shipment;
                 //     Visible = false;
                 // }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
+                actionref("Propose Reduction_Promoted"; "Propose Reduction")
+                {
+                }
+                actionref("Create Reductions_Promoted"; "Create Reductions")
+                {
+                }
             }
         }
     }

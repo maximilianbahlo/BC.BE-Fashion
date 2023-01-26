@@ -367,9 +367,6 @@ page 5079218 "BET FN Bundle Line"
                     Caption = 'Re&lease';
                     Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -387,13 +384,25 @@ page 5079218 "BET FN Bundle Line"
                     Caption = 'Re&set Status';
                     Tooltip = 'Re&set Status';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
                         Rec.DeleteBOM(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Re&lease_Promoted"; "Re&lease")
+                {
+                }
+                actionref("Re&set Status_Promoted"; "Re&set Status")
+                {
                 }
             }
         }

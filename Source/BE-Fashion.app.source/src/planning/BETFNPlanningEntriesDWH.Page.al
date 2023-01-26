@@ -181,9 +181,6 @@ page 5138633 "BET FN Planning Entries DWH"
                 Caption = 'Planning Statistic';
                 Tooltip = 'Planning Statistic';
                 Image = Statistics;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = "Report";
                 RunObject = Page "BET FN Planning Statistic Card";
             }
             action(PlanningAnalysis)
@@ -192,9 +189,21 @@ page 5138633 "BET FN Planning Entries DWH"
                 Caption = 'Planning Results';
                 Tooltip = 'Planning Results';
                 Image = AnalysisView;
-                Promoted = true;
-                PromotedCategory = "Report";
                 RunObject = Page "BET FN Planning Entry Analysis";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(PlanningStatistic_Promoted; PlanningStatistic)
+                {
+                }
+                actionref(PlanningAnalysis_Promoted; PlanningAnalysis)
+                {
+                }
             }
         }
     }

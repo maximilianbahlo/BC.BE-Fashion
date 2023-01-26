@@ -144,9 +144,18 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                 Caption = 'Picking';
                 Tooltip = 'Picking';
                 Image = FaultDefault;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN MDE Pick Whse Activity";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Picking_Promoted; Picking)
+                {
+                }
             }
         }
     }

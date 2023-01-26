@@ -6,7 +6,6 @@ page 5232591 "BET FN Item Request"
 {
     Caption = 'Item Request';
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Navigate,Action';
     SourceTable = "BET FN Item Request Header";
 
     layout
@@ -471,9 +470,6 @@ page 5232591 "BET FN Item Request"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Open Matrix';
                 Image = ShowMatrix;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 ToolTip = 'Opens the matrix to fill the Lines.';
 
                 trigger OnAction()
@@ -490,10 +486,6 @@ page 5232591 "BET FN Item Request"
                 Caption = 'Create Transfer Orders';
                 Ellipsis = true;
                 Image = NewTransferOrder;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'F9';
                 ToolTip = 'Create a transfer order for each transfer-from location in the document lines.';
 
@@ -508,9 +500,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Release the document. This will make the document unavailable for any modification.';
                 Caption = 'Release';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category5;
 
                 trigger OnAction()
                 var
@@ -526,9 +515,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Reopen the document. This will make the document available for modification again.';
                 Caption = 'Re&open';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category5;
 
                 trigger OnAction()
                 var
@@ -545,9 +531,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Archive the current document manually.';
                 Image = Archive;
                 Visible = ArchiveIsActive;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category5;
 
                 trigger OnAction()
                 var
@@ -564,9 +547,6 @@ page 5232591 "BET FN Item Request"
                 Caption = 'Archiv entries';
                 ToolTip = 'view all archiv entries for the current document.';
                 Image = ShowList;
-                PromotedOnly = true;
-                Promoted = true;
-                PromotedCategory = Category4;
 
                 trigger OnAction()
                 var
@@ -583,9 +563,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Execute refresh customer data.';
                 Caption = 'Refresh Customer Data';
                 Image = Refresh;
-                PromotedOnly = true;
-                Promoted = true;
-                PromotedCategory = Category5;
 
                 trigger OnAction()
                 var
@@ -604,9 +581,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'View or edit the current contact.';
                 Caption = 'Contact';
                 Image = CustomerContact;
-                PromotedOnly = true;
-                Promoted = true;
-                PromotedCategory = Category4;
 
                 RunObject = Page "Contact Card";
                 RunPageLink = "No." = field("Contact No.");
@@ -617,9 +591,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Execute contact search.';
                 Caption = 'Contact Search';
                 Image = ShipAddress;
-                PromotedOnly = true;
-                Promoted = true;
-                PromotedCategory = Category4;
 
                 trigger OnAction()
                 var
@@ -639,9 +610,6 @@ page 5232591 "BET FN Item Request"
                     ToolTip = 'View transfer orders.';
                     Caption = 'Transfer Orders';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Transfer Orders";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
@@ -653,9 +621,6 @@ page 5232591 "BET FN Item Request"
                     ToolTip = 'View posted transfer shipments.';
                     Caption = 'Posted Transfer Shipments';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Posted Transfer Shipments";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
@@ -667,9 +632,6 @@ page 5232591 "BET FN Item Request"
                     ToolTip = 'View posted transfer receipts.';
                     Caption = 'Posted Transfer Receipts';
                     Image = ShowList;
-                    PromotedOnly = true;
-                    Promoted = true;
-                    PromotedCategory = Category4;
 
                     RunObject = Page "Posted Transfer Receipts";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
@@ -682,9 +644,6 @@ page 5232591 "BET FN Item Request"
                 ToolTip = 'Transfer Order Rejections';
                 Caption = 'Transfer Order Rejections';
                 Image = ShowList;
-                PromotedOnly = true;
-                Promoted = true;
-                PromotedCategory = Category4;
 
                 trigger OnAction()
                 var
@@ -695,6 +654,67 @@ page 5232591 "BET FN Item Request"
                     TransferOrderRejections.SetRange("Source Document Type", TransferOrderRejections."Source Document Type"::"Item Request");
                     Page.Run(Page::"BET FN Trans Order Rejections", TransferOrderRejections);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Create Transfer Orders_Promoted"; "Create Transfer Orders")
+                {
+                }
+                actionref("Open Matrix_Promoted"; "Open Matrix")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("View archiv entries_Promoted"; "View archiv entries")
+                {
+                }
+                actionref(ContactCard_Promoted; ContactCard)
+                {
+                }
+                actionref(ContactSearch_Promoted; ContactSearch)
+                {
+                }
+                actionref(TransferHeader_Promoted; TransferHeader)
+                {
+                }
+                actionref(PostedTransferShipments_Promoted; PostedTransferShipments)
+                {
+                }
+                actionref(PostedTransferReceipts_Promoted; PostedTransferReceipts)
+                {
+                }
+                actionref("Transfer Order Rejections_Promoted"; "Transfer Order Rejections")
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Action', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
+                actionref("Archive Document manually_Promoted"; "Archive Document manually")
+                {
+                }
+                actionref(RefreshCustomerData_Promoted; RefreshCustomerData)
+                {
+                }
             }
         }
     }

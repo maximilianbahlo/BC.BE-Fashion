@@ -359,9 +359,6 @@ page 5232567 "BET FN Package Archive"
                     Caption = 'Send package received mail';
                     ToolTip = 'Send an e-mail to the consignee of the package after it has been received, to inform them that it can be claimed.';
                     Image = SendMail;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -384,9 +381,6 @@ page 5232567 "BET FN Package Archive"
                     Caption = 'Posted Whs. Shipment';
                     Tooltip = 'Posted Whs. Shipment';
                     Image = PostedShipment;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Posted Whse. Shipment";
                     RunPageLink = "Whse. Shipment No." = FIELD("Shipment No.");
                     RunPageView = SORTING("Whse. Shipment No.");
@@ -400,10 +394,6 @@ page 5232567 "BET FN Package Archive"
                     Caption = 'Print Shipping Label again';
                     ToolTip = 'Print Shipping Label again';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ApplicationArea = All;
 
                     trigger OnAction()
@@ -415,6 +405,23 @@ page 5232567 "BET FN Package Archive"
                         BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
                         Rec := RecordVariant;
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Print Shipping Label again_Promoted"; "Print Shipping Label again")
+                {
+                }
+                actionref("Send Package received mail_Promoted"; "Send Package received mail")
+                {
+                }
+                actionref("Posted Whs. Shipment_Promoted"; "Posted Whs. Shipment")
+                {
                 }
             }
         }

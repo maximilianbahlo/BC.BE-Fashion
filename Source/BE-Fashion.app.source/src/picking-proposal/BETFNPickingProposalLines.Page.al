@@ -286,13 +286,20 @@ page 5232714 "BET FN Picking Proposal Lines"
                     Caption = 'Show Document';
                     Tooltip = 'Show Document';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN Picking Proposal";
                     RunPageLink = "No." = FIELD("Document No.");
                     ShortCutKey = 'Shift+F7';
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Document_Promoted"; "Show Document")
+                {
                 }
             }
         }

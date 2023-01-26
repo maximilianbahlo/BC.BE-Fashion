@@ -194,8 +194,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Caption = 'Transfer Order Quantity';
                     Tooltip = 'Transfer Order Quantity';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+B';
 
                     trigger OnAction()
@@ -209,9 +207,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Caption = 'Set Shipping Qty. to &Zero';
                     Tooltip = 'Set Shipping Qty. to &Zero';
                     Image = ReturnReceipt;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+N';
 
                     trigger OnAction()
@@ -225,8 +220,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Caption = 'Ship First Date &Complete';
                     Tooltip = 'Ship First Date &Complete';
                     Image = ReleaseShipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+E';
 
                     trigger OnAction()
@@ -240,8 +233,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Caption = 'Distribute all';
                     Tooltip = 'Distribute all';
                     Image = Track;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -254,9 +245,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     Caption = '&Transfer Lines';
                     Tooltip = '&Transfer Lines';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -264,6 +252,29 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                         CurrPage.SubForm.Page.LineDisband(Rec);
                         CurrPage.Close();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Transfer Lines_Promoted"; "&Transfer Lines")
+                {
+                }
+                actionref("Transfer Order Quantity_Promoted"; "Transfer Order Quantity")
+                {
+                }
+                actionref("Set Shipping Qty. to &Zero_Promoted"; "Set Shipping Qty. to &Zero")
+                {
+                }
+                actionref("Ship First Date &Complete_Promoted"; "Ship First Date &Complete")
+                {
+                }
+                actionref("Distribute all_Promoted"; "Distribute all")
+                {
                 }
             }
         }

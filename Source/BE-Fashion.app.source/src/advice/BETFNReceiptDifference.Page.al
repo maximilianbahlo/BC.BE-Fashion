@@ -343,10 +343,6 @@ page 5407710 "BET FN Receipt Difference"
                 Caption = 'Get Receipt Differences';
                 Tooltip = 'Get Receipt Differences';
                 Image = CalculateLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -360,9 +356,6 @@ page 5407710 "BET FN Receipt Difference"
                 Tooltip = 'Create Credit Memo';
                 Ellipsis = true;
                 Image = CreateCreditMemo;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -396,6 +389,20 @@ page 5407710 "BET FN Receipt Difference"
                 Image = CreditMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
                 RunPageView = WHERE("BET FN Source Type" = CONST(5407690));
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get Receipt Differences_Promoted"; "Get Receipt Differences")
+                {
+                }
+                actionref("Create Credit Memo_Promoted"; "Create Credit Memo")
+                {
+                }
             }
         }
     }

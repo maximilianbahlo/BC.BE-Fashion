@@ -226,9 +226,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
@@ -251,9 +248,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Get Item Colours';
                 Image = Item;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Get Item Colours.';
 
@@ -269,9 +263,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Get Locations';
                 Image = MachineCenter;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Get Locations.';
 
@@ -287,9 +278,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Calculate SKU per Location';
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = false;
                 ApplicationArea = All;
                 ToolTip = 'Calculate SKU per Location.';
@@ -306,9 +294,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Calc SKU per Locaton (from Inventory)';
                 Image = CalculateBalanceAccount;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Calc SKU per Locaton (from Inventory).';
 
@@ -324,9 +309,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Release for Scan';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ApplicationArea = All;
                 ToolTip = 'Release for Scan.';
 
@@ -342,8 +324,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Finish';
                 Image = Close;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Finish.';
 
@@ -359,8 +339,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Reset Status';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Reset Status.';
 
@@ -376,14 +354,51 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Statistic';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Pull Back Statistic";
                 RunPageLink = "No." = field("No.");
                 RunPageView = sorting("No.");
                 ApplicationArea = All;
                 ToolTip = 'Statistic.';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get Item Colours_Promoted"; "Get Item Colours")
+                {
+                }
+                actionref("Get Locations_Promoted"; "Get Locations")
+                {
+                }
+                actionref("Calculate SKU per Location_Promoted"; "Calculate SKU per Location")
+                {
+                }
+                actionref("Calc SKU per Locaton Inventory_Promoted"; "Calc SKU per Locaton Inventory")
+                {
+                }
+                actionref("Release for Scan_Promoted"; "Release for Scan")
+                {
+                }
+                actionref(Finish_Promoted; Finish)
+                {
+                }
+                actionref("Reset Status_Promoted"; "Reset Status")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Action71536_Promoted; Action71536)
+                {
+                }
+                actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
+                {
+                }
             }
         }
     }

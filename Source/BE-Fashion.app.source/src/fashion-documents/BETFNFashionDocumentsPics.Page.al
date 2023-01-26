@@ -13,7 +13,6 @@ page 5079201 "BET FN Fashion Documents Pics"
     ModifyAllowed = false;
     PageType = List;
     PopulateAllFields = true;
-    PromotedActionCategories = 'New,Process,Report,Attachment';
     SourceTable = "BET FN Fashion Document";
     ShowFilter = false;
     DelayedInsert = true;
@@ -131,9 +130,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                 ApplicationArea = All;
                 Image = Edit;
                 Caption = 'Edit External Documents';
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
 
                 trigger OnAction()
@@ -170,9 +166,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                 Image = Export;
                 ShortCutKey = 'Shift+Ctrl+L';
                 ToolTip = 'Open file.';
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = 'Replaced by action Open Ex';
@@ -193,9 +186,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                 Image = Export;
                 ShortCutKey = 'Shift+Ctrl+L';
                 ToolTip = 'Open file.';
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -205,6 +195,34 @@ page 5079201 "BET FN Fashion Documents Pics"
                 end;
             }
 
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref(Open_Promoted; Open)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by action Open Ex';
+                    ObsoleteTag = '20.4';
+                }
+                actionref("Open Ex_Promoted"; "Open Ex")
+                {
+                }
+                actionref(EditFashionDocuments_Promoted; EditFashionDocuments)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Attachment', Comment = 'Generated from the PromotedActionCategories property index 3.';
+            }
         }
     }
 

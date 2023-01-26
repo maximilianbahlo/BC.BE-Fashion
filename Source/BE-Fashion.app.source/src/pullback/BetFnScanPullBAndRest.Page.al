@@ -242,9 +242,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Start Transfer Scan';
                     Ellipsis = true;
                     Image = NewReceipt;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ApplicationArea = All;
                     ToolTip = 'Start Transfer Scan.';
 
@@ -257,9 +254,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                 {
                     Caption = 'Finish Document';
                     Image = Calculate;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ApplicationArea = All;
                     ToolTip = 'Finish Document.';
 
@@ -267,6 +261,20 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     begin
                         FinishScan();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(StartTransferScan2_Promoted; StartTransferScan2)
+                {
+                }
+                actionref(FinishDocument_Promoted; FinishDocument)
+                {
                 }
             }
         }

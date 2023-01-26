@@ -68,9 +68,6 @@ page 5079319 "BET FN Sales Orders By Date"
                 ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Previous Set';
 
                 trigger OnAction()
@@ -83,16 +80,26 @@ page 5079319 "BET FN Sales Orders By Date"
                 ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ToolTip = 'Next Set';
 
                 trigger OnAction()
                 begin
                     SetColumns(MATRIX_SetWanted::Next);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Previous Set_Promoted"; "Previous Set")
+                {
+                }
+                actionref("Next Set_Promoted"; "Next Set")
+                {
+                }
             }
         }
     }

@@ -294,9 +294,6 @@ page 5079307 "BET FN Whole Sale Availability"
                 Caption = '&Prev. Location';
                 Tooltip = '&Prev. Location';
                 Image = PreviousSet;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = false;
 
                 trigger OnAction()
@@ -312,10 +309,6 @@ page 5079307 "BET FN Whole Sale Availability"
                 Tooltip = '&Next Location';
                 Description = 'none';
                 Image = NextSet;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Visible = false;
 
                 trigger OnAction()
@@ -330,14 +323,28 @@ page 5079307 "BET FN Whole Sale Availability"
                 Caption = 'Calculate Values';
                 Tooltip = 'Calculate Values';
                 Image = CalculateLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     Calculate();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Prev10_Promoted; Prev10)
+                {
+                }
+                actionref(Next10_Promoted; Next10)
+                {
+                }
+                actionref(Calc_Promoted; Calc)
+                {
+                }
             }
         }
     }

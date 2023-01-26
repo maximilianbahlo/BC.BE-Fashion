@@ -106,11 +106,19 @@ page 5138715 "BET FN Property Template Line"
                     Caption = '&Descriptions';
                     Tooltip = '&Descriptions';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Property Text Header";
                     RunPageLink = Code = FIELD(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Descriptions_Promoted"; "&Descriptions")
+                {
                 }
             }
         }

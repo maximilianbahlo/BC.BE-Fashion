@@ -51,10 +51,6 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     Caption = '&Hierarchy';
                     Tooltip = '&Hierarchy';
                     Image = Hierarchy;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    PromotedOnly = true;
 
                     trigger OnAction()
                     var
@@ -92,8 +88,6 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     Caption = 'Size Runs';
                     Tooltip = 'Size Runs';
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                 }
@@ -103,8 +97,6 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Shipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                     RunPageView = SORTING("Item Category Code", "Vendor No.");
@@ -119,8 +111,6 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                         Caption = 'NOS &Correction Factor';
                         Tooltip = 'NOS &Correction Factor';
                         Image = ViewDetails;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Correction Factor";
                         RunPageLink = Division = FIELD("BET FN Division");
                         RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
@@ -131,13 +121,32 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                         Caption = 'NOS &Default Quantities';
                         Tooltip = 'NOS &Default Quantities';
                         Image = ViewDescription;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
                         // RunPageLink = "Entry No." = FIELD(Code);
                         // RunPageView = SORTING("Entry No.", "Item Ledger Entry No.");
                     }
                 }
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN &Hierarchy_Promoted"; "BET FN &Hierarchy")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Size Runs_Promoted"; "BET FN Size Runs")
+            {
+            }
+            actionref("BET FN Vendors_Promoted"; "BET FN Vendors")
+            {
+            }
+            actionref("BET FN NOS &Correction Factor_Promoted"; "BET FN NOS &Correction Factor")
+            {
+            }
+            actionref("BET FN NOS &Default Quantities_Promoted"; "BET FN NOS &Default Quantities")
+            {
             }
         }
     }

@@ -53,12 +53,19 @@ page 5407860 "BET FN Branch Retail Actions"
                 Caption = 'Card';
                 Tooltip = 'Card';
                 Image = Card;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Retail Action";
                 RunPageLink = "No." = FIELD("Campaign No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Card_Promoted; Card)
+                {
+                }
             }
         }
     }

@@ -788,8 +788,6 @@ page 5079331 "BET FN Sales Line Matrix"
                     Caption = '&Transfer Matrix';
                     Tooltip = 'Open Transfer Matrix';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Alt+M';
 
                     trigger OnAction()
@@ -797,6 +795,17 @@ page 5079331 "BET FN Sales Line Matrix"
                         Rec.DisbandMatrixlineSale(Rec);
                         CurrPage.Close();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Transfer Matrix_Promoted"; "&Transfer Matrix")
+                {
                 }
             }
         }

@@ -10,7 +10,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     InsertAllowed = false;
     ModifyAllowed = true;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
@@ -145,8 +144,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ApplicationArea = All;
                 Caption = 'Select Location';
                 Image = Warehouse;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Show all assigned Location of warehouse employee.';
 
                 trigger OnAction()
@@ -164,8 +161,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ApplicationArea = All;
                 Caption = 'Insert Quantity';
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Change Quantity manually';
 
                 trigger OnAction()
@@ -181,8 +176,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ApplicationArea = All;
                 Caption = 'Scan Result';
                 Image = BarCode;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Show the current scan results.';
 
                 trigger OnAction()
@@ -195,12 +188,39 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ApplicationArea = All;
                 Caption = 'Bin Content';
                 Image = BinContent;
-                Promoted = true;
-                PromotedCategory = Category4;
                 RunObject = Page "BET FN MDE Bin Content PI";
                 RunPageLink = "Location Code" = FIELD("Location Code"),
                               "Bin Code" = FIELD("Bin Code");
                 ToolTip = 'Show the current Bin Content.';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Select Location_Promoted"; "Select Location")
+                {
+                }
+                actionref("Insert Quantity_Promoted"; "Insert Quantity")
+                {
+                }
+                actionref("Scan Result_Promoted"; "Scan Result")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Location', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Bin Content_Promoted"; "Bin Content")
+                {
+                }
             }
         }
     }

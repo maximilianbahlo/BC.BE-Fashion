@@ -200,8 +200,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                 Caption = '&External Procedures';
                 Tooltip = '&External Procedures';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -234,8 +232,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Caption = 'Order Statistic';
                     Tooltip = 'Order Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Category8;
                     RunObject = Page "BET FN Sales Order Stats Fltr";
                     RunPageLink = "Sell-to Customer No. Filter" = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.");
@@ -246,8 +242,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Caption = 'Sales Orders To Ship Statistic';
                     Tooltip = 'Sales Orders To Ship Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Category8;
                     RunObject = Page "BET FN Sales Ords Shp Stats";
                     RunPageLink = "Sell-to Customer No. Filter" = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.");
@@ -258,8 +252,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Caption = 'Inventory Information Matrix';
                     Tooltip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
-                    Promoted = true;
-                    PromotedCategory = Category8;
                     RunObject = Page "BET FN Inventory Matrix";
                 }
                 action("BET FN Item Availability Matrix")
@@ -268,10 +260,29 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Caption = 'Item Availability Matrix';
                     Tooltip = 'Item Availability Matrix';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedCategory = Category8;
                     RunObject = Page "BET FN Item Availability Mtx";
                 }
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN &External Procedures_Promoted"; "BET FN &External Procedures")
+            {
+            }
+        }
+        addlast(Category_Category8)
+        {
+            actionref("BET FN Order Statistic_Promoted"; "BET FN Order Statistic")
+            {
+            }
+            actionref("BET FN Sales Orders To Ship Statistic_Promoted"; "BET FN Sales Orders To Ship Statistic")
+            {
+            }
+            actionref("BET FN Inventory Information Matrix_Promoted"; "BET FN Inventory Information Matrix")
+            {
+            }
+            actionref("BET FN Item Availability Matrix_Promoted"; "BET FN Item Availability Matrix")
+            {
             }
         }
     }

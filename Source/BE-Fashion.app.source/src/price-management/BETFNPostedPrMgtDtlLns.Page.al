@@ -196,12 +196,20 @@ page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
                 Caption = 'Price Management Entries';
                 Tooltip = 'Price Management Entries';
                 Image = EntriesList;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN Price Mgt Entries";
                 RunPageLink = "Document No." = FIELD("Document No."),
                               "Variant Code" = FIELD("Variant Code");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(AssignedPriceManagementEntries_Promoted; AssignedPriceManagementEntries)
+                {
+                }
             }
         }
     }

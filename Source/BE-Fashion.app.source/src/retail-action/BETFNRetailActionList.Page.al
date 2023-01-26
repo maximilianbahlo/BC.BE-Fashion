@@ -91,8 +91,6 @@ page 5079289 "BET FN Retail Action List"
                     Caption = 'Card';
                     Tooltip = 'Card';
                     Image = Card;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Campaign Card";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -124,8 +122,6 @@ page 5079289 "BET FN Retail Action List"
                     Caption = 'Statistics';
                     Tooltip = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Campaign Statistics";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -180,9 +176,6 @@ page 5079289 "BET FN Retail Action List"
                     Caption = 'S&egments';
                     Tooltip = 'S&egments';
                     Image = Segment;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Segment List";
                     RunPageLink = "Campaign No." = FIELD("No.");
                     RunPageView = SORTING("Campaign No.");
@@ -230,9 +223,6 @@ page 5079289 "BET FN Retail Action List"
                     Caption = '&Activate Sales Prices/Line Discounts';
                     Tooltip = '&Activate Sales Prices/Line Discounts';
                     Image = ActivateDiscounts;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -245,8 +235,6 @@ page 5079289 "BET FN Retail Action List"
                     Caption = '&Deactivate Sales Prices/Line Discounts';
                     Tooltip = '&Deactivate Sales Prices/Line Discounts';
                     Image = DeactivateDiscounts;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -263,10 +251,32 @@ page 5079289 "BET FN Retail Action List"
                 Caption = 'Campaign Details';
                 Tooltip = 'Campaign Details';
                 Image = "Report";
-                Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = "Report";
                 RunObject = Report "Campaign - Details";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("S&egments_Promoted"; "S&egments")
+                {
+                }
+                actionref("&Activate Sales Prices/Line Discounts_Promoted"; "&Activate Sales Prices/Line Discounts")
+                {
+                }
+                actionref("&Deactivate Sales Prices/Line Discounts_Promoted"; "&Deactivate Sales Prices/Line Discounts")
+                {
+                }
+                actionref(Card_Promoted; Card)
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
             }
         }
     }

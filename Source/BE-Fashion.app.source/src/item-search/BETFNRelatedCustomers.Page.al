@@ -64,12 +64,19 @@ page 5407524 "BET FN Related Customers"
                     Caption = 'Card';
                     Tooltip = 'Card';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     RunObject = Page "Customer Card";
                     RunPageLink = "No." = FIELD("Customer No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(OpenCard_Promoted; OpenCard)
+                {
                 }
             }
         }

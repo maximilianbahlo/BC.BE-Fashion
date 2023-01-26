@@ -94,9 +94,6 @@ page 5407834 "BET FN Component Providing Crd"
                     Tooltip = 'Get components';
                     Ellipsis = true;
                     Image = GetLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -110,9 +107,6 @@ page 5407834 "BET FN Component Providing Crd"
                     Caption = 'Update Inventory';
                     Tooltip = 'Update Inventory';
                     Image = Recalculate;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -126,9 +120,6 @@ page 5407834 "BET FN Component Providing Crd"
                     Caption = 'Register';
                     Tooltip = 'Register';
                     Image = PostedShipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -206,6 +197,23 @@ page 5407834 "BET FN Component Providing Crd"
                 Image = ItemInvoice;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "BET FN Component Prov Doc No" = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(GetLines_Promoted; GetLines)
+                {
+                }
+                actionref(UpdateInventory_Promoted; UpdateInventory)
+                {
+                }
+                actionref(CreateTransferShipment_Promoted; CreateTransferShipment)
+                {
+                }
             }
         }
     }

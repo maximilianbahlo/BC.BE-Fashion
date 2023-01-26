@@ -277,8 +277,6 @@ page 5079478 "BET FN IN ORDRSP"
                     Caption = 'Check &IN ORDRSP';
                     Tooltip = 'Check &IN ORDRSP';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -296,8 +294,6 @@ page 5079478 "BET FN IN ORDRSP"
                     Caption = '&Verarbeite IN ORDRSP';
                     Tooltip = '&Verarbeite IN ORDRSP';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -339,6 +335,20 @@ page 5079478 "BET FN IN ORDRSP"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN ORDRSP_Promoted"; "Check &IN ORDRSP")
+                {
+                }
+                actionref("&Verarbeite IN ORDRSP_Promoted"; "&Verarbeite IN ORDRSP")
+                {
+                }
             }
         }
     }

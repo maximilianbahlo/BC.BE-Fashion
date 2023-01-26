@@ -95,10 +95,6 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
                 ApplicationArea = All;
                 Caption = 'Edit Journal';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Return';
                 ToolTip = 'Edit Journal';
 
@@ -108,6 +104,17 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
                 begin
                     WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Edit Journal_Promoted"; "Edit Journal")
+                {
+                }
             }
         }
     }

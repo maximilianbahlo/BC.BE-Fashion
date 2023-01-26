@@ -127,9 +127,6 @@ page 5079295 "BET FN Distribution Shipment D"
                 Caption = '&Input Quantities';
                 Tooltip = '&Input Quantities';
                 Image = EditLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -188,6 +185,17 @@ page 5079295 "BET FN Distribution Shipment D"
                     end;
 
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Input Quantities_Promoted"; "&Input Quantities")
+                {
+                }
             }
         }
     }

@@ -100,10 +100,6 @@ page 5079242 "BET FN Item Category Tree List"
                 Caption = 'Show Card';
                 Tooltip = 'Show Card';
                 Image = Card;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -117,10 +113,6 @@ page 5079242 "BET FN Item Category Tree List"
                 Tooltip = 'Previous';
                 Enabled = SearchActive_G;
                 Image = PreviousRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -134,10 +126,6 @@ page 5079242 "BET FN Item Category Tree List"
                 Tooltip = 'Next';
                 Enabled = SearchActive_G;
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -150,10 +138,6 @@ page 5079242 "BET FN Item Category Tree List"
                 Caption = 'Rebuilt Tree';
                 Tooltip = 'Rebuilt Tree';
                 Image = Hierarchy;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -198,8 +182,6 @@ page 5079242 "BET FN Item Category Tree List"
                     Tooltip = 'Size Runs';
                     Enabled = IsItemCatetory;
                     Image = ShowMatrix;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                 }
@@ -210,8 +192,6 @@ page 5079242 "BET FN Item Category Tree List"
                     Tooltip = 'Vendors';
                     Enabled = IsItemCatetory;
                     Image = Shipment;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Item Category Vendor";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                     RunPageView = SORTING("Item Category Code", "Vendor No.");
@@ -228,8 +208,6 @@ page 5079242 "BET FN Item Category Tree List"
                     Tooltip = 'NOS Correction Factor';
                     Enabled = IsItemCatetory;
                     Image = ViewDetails;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN NOS Correction Factor";
                     RunPageLink = Division = FIELD(Code);
                     RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
@@ -241,10 +219,44 @@ page 5079242 "BET FN Item Category Tree List"
                     Tooltip = 'NOS Default Quantities';
                     Enabled = IsItemCatetory;
                     Image = ViewDescription;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(ShowCard_Promoted; ShowCard)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Prev_Promoted; Prev)
+                {
+                }
+                actionref(Next_Promoted; Next)
+                {
+                }
+                actionref(Rebuilt_Promoted; Rebuilt)
+                {
+                }
+                actionref("Size Runs_Promoted"; "Size Runs")
+                {
+                }
+                actionref(Vendors_Promoted; Vendors)
+                {
+                }
+                actionref("NOS &Correction Factor_Promoted"; "NOS &Correction Factor")
+                {
+                }
+                actionref("NOS &Default Quantities_Promoted"; "NOS &Default Quantities")
+                {
                 }
             }
         }

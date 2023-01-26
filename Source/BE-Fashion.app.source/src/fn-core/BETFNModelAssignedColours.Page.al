@@ -126,8 +126,6 @@ page 5232578 "BET FN Model Assigned Colours"
                     Caption = '&Season';
                     Tooltip = 'Season';
                     Image = Category;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Season Colours";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");
@@ -151,9 +149,6 @@ page 5232578 "BET FN Model Assigned Colours"
                 Caption = 'External Documents';
                 Tooltip = 'External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -178,9 +173,6 @@ page 5232578 "BET FN Model Assigned Colours"
                     Caption = '&Delete Colour Picture';
                     Tooltip = 'Delete Colour Picture';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -202,7 +194,6 @@ page 5232578 "BET FN Model Assigned Colours"
                     ApplicationArea = All;
                     Caption = 'Run Validate Colour Pictures';
                     Tooltip = 'Run Validate Colour Pictures';
-                    Promoted = true;
                     Image = UpdateDescription;
 
                     trigger OnAction()
@@ -211,6 +202,31 @@ page 5232578 "BET FN Model Assigned Colours"
                     begin
                         BETFNColourFunctionsFN.ValidateColourPictureINColourAssigned();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref("Run Validate Colour Pictures_Promoted"; "Run Validate Colour Pictures")
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Delete Colour Picture_Promoted"; "&Delete Colour Picture")
+                {
+                }
+                actionref("&Season_Promoted"; "&Season")
+                {
+                }
+                actionref("&External Dokumente_Promoted"; "&External Dokumente")
+                {
                 }
             }
         }

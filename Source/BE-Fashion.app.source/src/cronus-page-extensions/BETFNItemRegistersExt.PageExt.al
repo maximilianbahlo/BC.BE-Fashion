@@ -18,8 +18,6 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                     Caption = 'Item Register - Quantity';
                     Tooltip = 'Item Register - Quantity';
                     Image = ItemRegisters;
-                    Promoted = true;
-                    PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -38,8 +36,6 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                     Caption = 'Item Register - Value';
                     Tooltip = 'Item Register - Value';
                     Image = JobRegisters;
-                    Promoted = true;
-                    PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -52,6 +48,15 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                         // ... BSF 26.01.2015
                     end;
                 }
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref("BET FN Item Register Quantity_Promoted"; "BET FN Item Register Quantity")
+            {
+            }
+            actionref("BET FN Item Register Value_Promoted"; "BET FN Item Register Value")
+            {
             }
         }
     }

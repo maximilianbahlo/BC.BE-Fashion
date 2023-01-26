@@ -580,10 +580,6 @@ page 5079470 "BET FN IN INVOIC Archive"
                     Caption = 'Pre-Assigned Document';
                     Tooltip = 'Pre-Assigned Document';
                     Image = PostDocument;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -625,6 +621,17 @@ page 5079470 "BET FN IN INVOIC Archive"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Pre-Assigned Document_Promoted"; "Pre-Assigned Document")
+                {
+                }
             }
         }
     }

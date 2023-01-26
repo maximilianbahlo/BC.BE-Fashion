@@ -336,8 +336,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Define Planning Levels';
                     Tooltip = 'Define Planning Levels';
                     Image = CheckList;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -350,8 +348,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = '&Create Planning Document';
                     Tooltip = '&Create Planning Document';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -364,9 +360,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = '&Get Reference Values';
                     Tooltip = '&Get Reference Values';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -379,8 +372,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = '&Reset Planning Document';
                     Tooltip = '&Reset Planning Document';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -397,9 +388,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Open Planning View';
                     Tooltip = 'Open Planning View';
                     Image = PlanningWorksheet;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -425,8 +413,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Create Control Document';
                     Tooltip = 'Create Control Document';
                     Image = CalculatePlanChange;
-                    Promoted = true;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+K';
 
                     trigger OnAction()
@@ -440,8 +426,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Update Descriptions';
                     Tooltip = 'Update Descriptions';
                     Image = RefreshText;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -454,9 +438,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Beleg Drucken';
                     Tooltip = 'Beleg Drucken';
                     Image = PrintDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -473,8 +454,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Release planning document';
                     Tooltip = 'Release planning document';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -487,8 +466,6 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Reset status';
                     Tooltip = 'Reset status';
                     Image = ResetStatus;
-                    Promoted = true;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -544,6 +521,49 @@ page 5138640 "BET FN Planning Document"
                     begin
                         PL3_LC.PlanView_CheckForUnsavedLines(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(DefineLevels_Promoted; DefineLevels)
+                {
+                }
+                actionref(CreateDocument_Promoted; CreateDocument)
+                {
+                }
+                actionref(CalcRefValues_Promoted; CalcRefValues)
+                {
+                }
+                actionref(ResetDoc_Promoted; ResetDoc)
+                {
+                }
+                actionref(CreateControlDoc_Promoted; CreateControlDoc)
+                {
+                }
+                actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
+                {
+                }
+                actionref(ReleaseDoc_Promoted; ReleaseDoc)
+                {
+                }
+                actionref(ResetStatus_Promoted; ResetStatus)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(OpenPlanDoc_Promoted; OpenPlanDoc)
+                {
+                }
+                actionref(PrintDocument_Promoted; PrintDocument)
+                {
                 }
             }
         }

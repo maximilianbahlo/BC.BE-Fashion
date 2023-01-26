@@ -24,7 +24,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             Importance = Standard;
         }
-        
+
         addafter("Buy-from vendor name")
         {
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
@@ -368,8 +368,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'OTB Statistic';
                 Tooltip = 'OTB Statistic';
                 Image = CalculatePlan;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -389,8 +387,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ApplicationArea = All;
                 ToolTip = 'Extended Statistics.';
 
@@ -422,8 +418,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = '&External Procedures';
                 Tooltip = '&External Procedures';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -618,9 +612,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Create Order Split';
                 Tooltip = 'Create an order split to transfer remaining quantities of single sizes to a new purchase order.';
                 Image = Splitlines;
-                Promoted = true;
-                PromotedCategory = Category5;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -812,8 +803,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = '&Distribute by Branches';
                 Tooltip = '&Distribute by Branches';
                 Image = OrderTracking;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -845,9 +834,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Create &Whse. Receipt';
                 Image = NewReceipt;
                 ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -872,9 +858,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Order Splits';
                 Tooltip = 'Order Splits';
                 Image = ShowList;
-                Promoted = true;
-                PromotedCategory = Category5;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Purchase Order Split Lt";
                 RunPageLink = "Source Document No." = FIELD("No.");
             }
@@ -884,11 +867,38 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Purchase Split Orders';
                 Tooltip = 'Show the attached purchase split orders for this purchase order.';
                 Image = ShowList;
-                Promoted = true;
-                PromotedCategory = Category5;
-                PromotedIsBig = true;
                 RunObject = Page "Purchase Order List";
                 RunPageLink = "BET FN Attached To Order" = FIELD("No.");
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Statistic_Promoted"; "BET FN Statistic")
+            {
+            }
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
+            }
+            actionref("BET FN &External Procedures_Promoted"; "BET FN &External Procedures")
+            {
+            }
+            actionref("BET FN &Distribute By Branch_Promoted"; "BET FN &Distribute By Branch")
+            {
+            }
+            actionref("BET FN Create &Whse. Receipt_Promoted"; "BET FN Create &Whse. Receipt")
+            {
+            }
+        }
+        addfirst(Category_Category5)
+        {
+            actionref("BET FN Order Split Single Sizes_Promoted"; "BET FN Order Split Single Sizes")
+            {
+            }
+            actionref("BET FN Order Split List_Promoted"; "BET FN Order Split List")
+            {
+            }
+            actionref("BET FN Splited Purchase Orders_Promoted"; "BET FN Splited Purchase Orders")
+            {
             }
         }
     }

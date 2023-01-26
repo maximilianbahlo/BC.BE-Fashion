@@ -13,7 +13,6 @@ page 5079452 "BET FN IN PRICAT List"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Report,Mapping';
     SourceTable = "BET FN IN PRICAT Header";
     UsageCategory = Lists;
 
@@ -121,8 +120,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '1 - Check &PRICAT (Selection)';
                 Tooltip = '1 - Check &PRICAT (Selection)';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+1';
 
                 trigger OnAction()
@@ -143,8 +140,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '2 - Process IN PRICAT (Selection)';
                 Tooltip = '2 - Process IN PRICAT (Selection)';
                 Image = New;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
@@ -186,9 +181,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '&Item Categories';
                 Tooltip = '&Item Categories';
                 Image = ItemGroup;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Item Category Conv";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                 RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
@@ -200,9 +192,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '&Sizes';
                 Tooltip = '&Sizes';
                 Image = Segment;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Size Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                 RunPageView = SORTING("Vendor No. internal", "Vendor Size Run", "Vendor Size");
@@ -214,9 +203,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '&Brands';
                 Tooltip = '&Brands';
                 Image = Relationship;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Brand Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                 RunPageView = SORTING("Vendor No. internal", "Vendor Brand");
@@ -228,10 +214,6 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = 'Seas&ons';
                 Tooltip = 'Seas&ons';
                 Image = Calendar;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Season Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                 RunPageView = SORTING("Vendor No. internal", "Vendor Season");
@@ -243,13 +225,48 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '&Colours';
                 Tooltip = '&Colours';
                 Image = Category;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EDI Colour Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                 RunPageView = SORTING("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
                 ShortCutKey = 'Ctrl+7';
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("1 - Check &PRICAT (Selection)_Promoted"; "1 - Check &PRICAT (Selection)")
+                {
+                }
+                actionref("2 - Process IN PRICAT (Selection)_Promoted"; "2 - Process IN PRICAT (Selection)")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Mapping', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("&Item Categories_Promoted"; "&Item Categories")
+                {
+                }
+                actionref("&Sizes_Promoted"; "&Sizes")
+                {
+                }
+                actionref("&Brands_Promoted"; "&Brands")
+                {
+                }
+                actionref("Seas&ons_Promoted"; "Seas&ons")
+                {
+                }
+                actionref("&Colours_Promoted"; "&Colours")
+                {
+                }
             }
         }
     }

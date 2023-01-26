@@ -123,10 +123,6 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 Caption = 'Create Split Purchase Order';
                 Tooltip = 'Create Split Purchase Order';
                 Image = MakeOrder;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F9';
 
                 trigger OnAction()
@@ -144,6 +140,17 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                         if OrderSplitMgt_LC.CreateOrderFromOrderSplitDocument(Rec) then
                             Message(PurchOrderGeneratedMsg, Rec."Source Document No.", Rec."Destination Document No.");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Split Purchase Order_Promoted"; "Create Split Purchase Order")
+                {
+                }
             }
         }
     }

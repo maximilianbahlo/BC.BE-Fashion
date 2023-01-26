@@ -193,10 +193,6 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                     Caption = 'Show Orders';
                     Tooltip = 'Show Orders';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -207,6 +203,17 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         SOToShipStat_LP.CalcValues();
                         SOToShipStat_LP.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Orders_Promoted"; "Show Orders")
+                {
                 }
             }
         }

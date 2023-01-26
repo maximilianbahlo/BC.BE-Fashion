@@ -106,16 +106,23 @@ page 5079226 "BET FN Brands List"
                 ApplicationArea = All;
                 Caption = '&Vendors';
                 Image = Vendor;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Brands Assigned";
                 RunPageLink = "Brand Code" = FIELD(Code);
                 RunPageView = SORTING("Brand Code");
                 ToolTip = '&Vendors';
             }
 
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Vendors_Promoted"; "&Vendors")
+                {
+                }
+            }
         }
     }
 

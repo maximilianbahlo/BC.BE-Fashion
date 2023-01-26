@@ -377,15 +377,22 @@ page 5138666 "BET FN Planning Entry Analysis"
                 Caption = 'Calculate';
                 Tooltip = 'Calculate';
                 Image = Calculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     CalculateValues();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
             }
         }
     }

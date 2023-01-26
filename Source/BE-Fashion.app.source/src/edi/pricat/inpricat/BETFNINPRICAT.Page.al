@@ -11,7 +11,6 @@ page 5079450 "BET FN IN PRICAT"
     Editable = false;
     InsertAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Mapping';
     SourceTable = "BET FN IN PRICAT Header";
     UsageCategory = None;
 
@@ -181,8 +180,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = 'Check &PRICAT';
                     Tooltip = 'Check &PRICAT';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -200,8 +197,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Verarbeite IN PRICAT';
                     Tooltip = '&Verarbeite IN PRICAT';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -217,8 +212,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Process without Errors';
                     Tooltip = '&Process without Errors';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -255,9 +248,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Item Categories';
                     Tooltip = '&Item Categories';
                     Image = ItemGroup;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Item Category Conv";
                     RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                     ShortCutKey = 'Ctrl+3';
@@ -268,9 +258,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Sizes';
                     Tooltip = '&Sizes';
                     Image = Segment;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Size Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                     RunPageView = SORTING("Vendor No. internal", "Vendor Size Run", "Vendor Size");
@@ -282,9 +269,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Brands';
                     Tooltip = '&Brands';
                     Image = Relationship;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Brand Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                     RunPageView = SORTING("Vendor No. internal", "Vendor Brand");
@@ -296,10 +280,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = 'Seas&ons';
                     Tooltip = 'Seas&ons';
                     Image = Calendar;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Season Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                     RunPageView = SORTING("Vendor No. internal", "Vendor Season");
@@ -311,9 +291,6 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Colours';
                     Tooltip = '&Colours';
                     Image = Category;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
                     RunObject = Page "BET FN EDI Colour Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
                     RunPageView = SORTING("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
@@ -333,6 +310,47 @@ page 5079450 "BET FN IN PRICAT"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Check &PRICAT_Promoted"; "Check &PRICAT")
+                {
+                }
+                actionref("&Verarbeite IN PRICAT_Promoted"; "&Verarbeite IN PRICAT")
+                {
+                }
+                actionref("&Process without Errors_Promoted"; "&Process without Errors")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Mapping', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("&Item Categories_Promoted"; "&Item Categories")
+                {
+                }
+                actionref("&Sizes_Promoted"; "&Sizes")
+                {
+                }
+                actionref("&Brands_Promoted"; "&Brands")
+                {
+                }
+                actionref("Seas&ons_Promoted"; "Seas&ons")
+                {
+                }
+                actionref("&Colours_Promoted"; "&Colours")
+                {
+                }
             }
         }
     }

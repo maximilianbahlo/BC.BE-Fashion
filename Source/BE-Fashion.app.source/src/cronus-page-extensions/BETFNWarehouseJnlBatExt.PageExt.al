@@ -14,9 +14,6 @@ pageextension 5079238 "BET FN Warehouse Jnl Bat Ext" extends "Whse. Journal Batc
                 Caption = 'Edit Journal';
                 Tooltip = 'Edit Journal';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Return';
 
                 trigger OnAction()
@@ -25,6 +22,12 @@ pageextension 5079238 "BET FN Warehouse Jnl Bat Ext" extends "Whse. Journal Batc
                 begin
                     WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Edit Journal_Promoted"; "BET FN Edit Journal")
+            {
             }
         }
     }

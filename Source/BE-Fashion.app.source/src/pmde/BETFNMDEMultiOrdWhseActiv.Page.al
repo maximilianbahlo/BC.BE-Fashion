@@ -11,7 +11,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Information';
     UsageCategory = None;
 
     layout
@@ -134,8 +133,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = 'Bins';
                     Image = Bins;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ToolTip = 'Show the bin from the current barcode.';
 
                     trigger OnAction()
@@ -150,8 +147,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = 'Picture';
                     Image = Picture;
-                    Promoted = true;
-                    PromotedCategory = Category4;
                     ToolTip = 'Show the picture from the current Item.';
 
                     trigger OnAction()
@@ -174,9 +169,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = '&Pack. Statistic (all)';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
                     trigger OnAction()
@@ -192,9 +184,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = '&Pack. Statistic (current)';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ToolTip = 'Show current statistic for current package.';
 
                     trigger OnAction()
@@ -207,9 +196,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = 'Package Statistic &Details (current)';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
 
@@ -223,9 +209,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = '&WS Statistic';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ToolTip = 'Show current statistic from active Warhouse Shipment.';
 
                     trigger OnAction()
@@ -238,9 +221,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ApplicationArea = All;
                     Caption = '&WS Statistic Details';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     ShortCutKey = 'F7';
                     ToolTip = 'Show current statistic from active Warhouse Shipment incl. Lines (Item SKU)';
 
@@ -258,8 +238,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 ApplicationArea = All;
                 Caption = 'Next SKU';
                 Image = NextRecord;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Show next picking item';
 
                 trigger OnAction()
@@ -271,8 +249,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             {
                 ApplicationArea = All;
                 Caption = 'Fehlmenge';
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
 
@@ -290,6 +266,51 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     end;
                     DeactivateScan_G := false;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Next SKU_Promoted"; "Next SKU")
+                {
+                }
+                actionref(Fehlmenge_Promoted; Fehlmenge)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+
+                actionref(AllPStatistic_N_Promoted; AllPStatistic_N)
+                {
+                }
+                actionref(PStatistic_N_Promoted; PStatistic_N)
+                {
+                }
+                actionref("Package Statistic &Details (current)_Promoted"; "Package Statistic &Details (current)")
+                {
+                }
+                actionref(Statistic_N_Promoted; Statistic_N)
+                {
+                }
+                actionref("&WS Statistic Details_Promoted"; "&WS Statistic Details")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Information', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref(ShowBinContent_Promoted; ShowBinContent)
+                {
+                }
+                actionref(Picture_Promoted; Picture)
+                {
+                }
             }
         }
     }

@@ -201,9 +201,6 @@ page 5232713 "BET FN Order Proposal"
                     Caption = 'Purchase Documents';
                     Tooltip = 'Purchase Documents';
                     Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -225,10 +222,6 @@ page 5232713 "BET FN Order Proposal"
                     Caption = 'Create Proposal';
                     Tooltip = 'Create Proposal';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -243,9 +236,6 @@ page 5232713 "BET FN Order Proposal"
                     Caption = 'Create Purchase Documents';
                     Tooltip = 'Create Purchase Documents';
                     Image = MakeOrder;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -253,6 +243,23 @@ page 5232713 "BET FN Order Proposal"
                     begin
                         OrderProposalMgt_LC.CreateReplenishmentDoc(Rec);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Proposal_Promoted"; "Create Proposal")
+                {
+                }
+                actionref("Create Purchase Documents_Promoted"; "Create Purchase Documents")
+                {
+                }
+                actionref("Purchase Documents_Promoted"; "Purchase Documents")
+                {
                 }
             }
         }

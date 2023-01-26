@@ -1022,9 +1022,6 @@ page 5079200 "BET FN Fashion Setup"
                     Caption = 'BE-Fashion Setup Guide';
                     Tooltip = 'BE-Fashion Setup Guide';
                     Image = Setup;
-                    Promoted = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Process;
                     trigger OnAction()
                     var
                         BETFNFashionSetupWizard: Codeunit "BET FN Fashion Setup Wizard";
@@ -1063,6 +1060,17 @@ page 5079200 "BET FN Fashion Setup"
                 Tooltip = 'Contact Information';
                 Image = Addresses;
                 RunObject = Page "BET FN BE-Fashion Contact";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("BE-Fashion Setup Guide_Promoted"; "BE-Fashion Setup Guide")
+                {
+                }
             }
         }
     }

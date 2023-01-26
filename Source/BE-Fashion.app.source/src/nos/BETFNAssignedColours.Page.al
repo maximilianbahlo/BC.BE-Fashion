@@ -153,9 +153,6 @@ page 5079216 "BET FN Assigned Colours"
                 Caption = '&External Documents';
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -167,6 +164,17 @@ page 5079216 "BET FN Assigned Colours"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                     // ...[fashion-documents]
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&External Documents_Promoted"; "&External Documents")
+                {
+                }
             }
         }
     }

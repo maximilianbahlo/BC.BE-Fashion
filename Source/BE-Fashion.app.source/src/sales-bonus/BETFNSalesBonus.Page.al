@@ -58,11 +58,19 @@ page 5079347 "BET FN Sales Bonus"
                     Caption = '&Item';
                     Tooltip = '&Item';
                     Image = ViewPage;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Sales Bonus Item";
                     RunPageLink = "Bonus Code" = FIELD(Code);
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Item_Promoted"; "&Item")
+                {
                 }
             }
         }

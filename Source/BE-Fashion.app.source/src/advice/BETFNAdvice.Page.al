@@ -293,8 +293,6 @@ page 5232557 "BET FN Advice"
                     Caption = 'Whse. Receipt Lines';
                     Tooltip = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Whse. Receipt Lines";
                     RunPageLink = "Source Type" = CONST(5079407),
                                   "Source No." = FIELD("No.");
@@ -313,8 +311,6 @@ page 5232557 "BET FN Advice"
                     Caption = 'Create &Whse. Receipt';
                     ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
                     Image = NewReceipt;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -345,8 +341,6 @@ page 5232557 "BET FN Advice"
                     Caption = 'Create Whse. Request';
                     Tooltip = 'Create Whse. Request';
                     Image = Warehouse;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -366,9 +360,6 @@ page 5232557 "BET FN Advice"
                     Caption = 'Post (Qty. to ship)';
                     Tooltip = 'Post (Qty. to ship)';
                     Image = Post;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -388,10 +379,6 @@ page 5232557 "BET FN Advice"
                     Caption = 'Finish Advice';
                     Tooltip = 'Finish Advice';
                     Image = Close;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -408,6 +395,29 @@ page 5232557 "BET FN Advice"
                         //..BEDAV DAN 22.11.16
                         CurrPage.Close();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Post (Qty. to ship)_Promoted"; "Post (Qty. to ship)")
+                {
+                }
+                actionref("Finish Advice_Promoted"; "Finish Advice")
+                {
+                }
+                actionref("Create Whs. Receipt_Promoted"; "Create Whs. Receipt")
+                {
+                }
+                actionref("Create Whse Request_Promoted"; "Create Whse Request")
+                {
+                }
+                actionref("Whse. Receipt Lines_Promoted"; "Whse. Receipt Lines")
+                {
                 }
             }
         }

@@ -236,10 +236,6 @@ page 5079431 "BET FN IN DESADV Archive"
                 Caption = 'Open posted Whse. Receipts';
                 Tooltip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -293,6 +289,17 @@ page 5079431 "BET FN IN DESADV Archive"
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
                 RunPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Öffne Geb. Wareneingänge_Promoted"; "Öffne Geb. Wareneingänge")
+                {
+                }
             }
         }
     }

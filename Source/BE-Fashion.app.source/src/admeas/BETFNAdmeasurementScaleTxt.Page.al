@@ -54,10 +54,6 @@ page 5138693 "BET FN Admeasurement Scale Txt"
                 Caption = 'Edit &Text';
                 Tooltip = 'Edit &Text';
                 Image = EditLines;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';
 
                 trigger OnAction()
@@ -66,6 +62,17 @@ page 5138693 "BET FN Admeasurement Scale Txt"
                     CurrPage.Update();
                     Rec.EditTextLines();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(EditText_Promoted; EditText)
+                {
+                }
             }
         }
     }

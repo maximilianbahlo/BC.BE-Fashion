@@ -680,9 +680,6 @@ page 5079466 "BET FN IN PRICAT Line Archive"
                 Caption = 'EAN Codes';
                 Tooltip = 'Open the list of EAN Codes.';
                 Image = ListPage;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN EAN List";
                 RunPageLink = "Item No." = FIELD("Item No. (internal)"),
                               "Variant Code" = FIELD("Variant Code (internal)");
@@ -693,11 +690,22 @@ page 5079466 "BET FN IN PRICAT Line Archive"
                 Caption = 'Item';
                 Tooltip = 'Item';
                 Image = Item;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "Item Card";
                 RunPageLink = "No." = FIELD("Item No. (internal)");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(EANs_Promoted; EANs)
+                {
+                }
+                actionref(Item_Promoted; Item)
+                {
+                }
             }
         }
     }

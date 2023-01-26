@@ -255,9 +255,6 @@ page 5079493 "BET FN IN DESADV"
                     Caption = 'Check &IN DESADV';
                     Tooltip = 'Check &IN DESADV';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -275,9 +272,6 @@ page 5079493 "BET FN IN DESADV"
                     Caption = '&Verarbeite IN DESADV';
                     Tooltip = '&Verarbeite IN DESADV';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
@@ -295,9 +289,6 @@ page 5079493 "BET FN IN DESADV"
                     Caption = 'Create manual Purchase Orders';
                     Tooltip = 'Create manual Purchase Orders';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+3';
 
                     trigger OnAction()
@@ -315,9 +306,6 @@ page 5079493 "BET FN IN DESADV"
                     Caption = '4 - Open Whse. Receipts Assigned';
                     Tooltip = '4 - Open Whse. Receipts Assigned';
                     Image = OpenJournal;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+4';
 
                     trigger OnAction()
@@ -378,6 +366,26 @@ page 5079493 "BET FN IN DESADV"
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
                 RunPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Check &IN DESADV_Promoted"; "Check &IN DESADV")
+                {
+                }
+                actionref("&Verarbeite IN DESADV_Promoted"; "&Verarbeite IN DESADV")
+                {
+                }
+                actionref("Create manual Purchase Orders_Promoted"; "Create manual Purchase Orders")
+                {
+                }
+                actionref("4 - Open Whse. Receipts Assigned_Promoted"; "4 - Open Whse. Receipts Assigned")
+                {
+                }
             }
         }
     }

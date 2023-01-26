@@ -70,14 +70,22 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
                 Caption = 'Activate all';
                 Tooltip = 'Activate all';
                 Image = Start;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     SetAllActive();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Activate all_Promoted"; "Activate all")
+                {
+                }
             }
         }
     }

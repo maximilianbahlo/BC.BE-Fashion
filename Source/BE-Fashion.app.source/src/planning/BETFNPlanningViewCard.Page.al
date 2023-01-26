@@ -1783,14 +1783,23 @@ page 5138652 "BET FN Planning View Card"
                 ApplicationArea = All;
                 Caption = 'Calc. RIT';
                 Tooltip = 'Calc. RIT';
-                Promoted = true;
-                PromotedCategory = Process;
                 Image = Calculate;
 
                 trigger OnAction()
                 begin
                     CalcInvStockRotation();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Calc. RIT_Promoted"; "Calc. RIT")
+                {
+                }
             }
         }
     }

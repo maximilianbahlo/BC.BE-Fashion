@@ -16,7 +16,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     CardPageID = "Posted Sales Shipment";
     Editable = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Report,Print/Send,Shipment';
     SourceTable = "Sales Shipment Header";
     SourceTableView = SORTING("Posting Date")
                       ORDER(Descending);
@@ -283,9 +282,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     ApplicationArea = Suite;
                     Caption = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
                     RunObject = Page "Sales Shipment Statistics";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -296,8 +292,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     ApplicationArea = Comments;
                     Caption = 'Co&mments';
                     Image = ViewComments;
-                    Promoted = true;
-                    PromotedCategory = Category5;
                     RunObject = Page "Sales Comment Sheet";
                     RunPageLink = "Document Type" = CONST(Shipment),
                                   "No." = FIELD("No.");
@@ -309,9 +303,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Alt+D';
                     ToolTip = 'View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.';
 
@@ -335,7 +326,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Print Certificate of Supply';
                     Image = PrintReport;
-                    Promoted = false;
                     ToolTip = 'Print the certificate of supply that you must send to your customer for signature as confirmation of receipt.';
 
                     trigger OnAction()
@@ -374,8 +364,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 Caption = '&Print';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = Category4;
                 ToolTip = 'Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.';
                 Visible = not IsOfficeAddin;
 
@@ -392,8 +380,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 ApplicationArea = Basic, Suite;
                 Caption = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedCategory = Category5;
                 ToolTip = 'Find all entries and documents that exist for the document number and posting date on the selected entry or document.';
                 Visible = not IsOfficeAddin;
 
@@ -407,10 +393,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 ApplicationArea = Suite;
                 Caption = 'Update Document';
                 Image = Edit;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ToolTip = 'Add new information that is relevant to the document, such as information from the shipping agent. You can only edit a few fields because the document has already been posted.';
 
                 trigger OnAction()
@@ -421,6 +403,46 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     PostedSalesShipmentUpdate.SetRec(Rec);
                     PostedSalesShipmentUpdate.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Update Document_Promoted"; "Update Document")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Print/Send', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("&Print_Promoted"; "&Print")
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'Shipment', Comment = 'Generated from the PromotedActionCategories property index 4.';
+
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref(Dimensions_Promoted; Dimensions)
+                {
+                }
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
+                actionref("Co&mments_Promoted"; "Co&mments")
+                {
+                }
             }
         }
     }

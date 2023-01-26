@@ -339,8 +339,6 @@ page 5232550 "BET FN Package"
                     Caption = '&External Documents';
                     Tooltip = '&External Documents';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -366,9 +364,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Delete empty package';
                     Tooltip = 'Delete empty package';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -381,10 +376,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Delete manual package';
                     Tooltip = 'Delete manual package';
                     Image = Delete;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -401,9 +392,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Create Shipping Label';
                     Tooltip = 'Create Shipping Label';
                     Image = PrintCover;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -417,9 +405,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Packagecontenlist';
                     Tooltip = 'Packagecontenlist';
                     Image = PrintDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -440,10 +425,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Print Shipping Label again';
                     Tooltip = 'Print Shipping Label again';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -461,9 +442,6 @@ page 5232550 "BET FN Package"
                     Caption = 'Cancel Shipping Label';
                     Tooltip = 'Cancel Shipping Label';
                     Image = CancelFALedgerEntries;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Pending removal';
                     ObsoleteTag = '20.2';
@@ -474,6 +452,41 @@ page 5232550 "BET FN Package"
                     begin
                         SalMgt_LC.DeleteShipment_Package(Rec); // ... BEDAV BSF 31.03.16 ...
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Delete empty package_Promoted"; "Delete empty package")
+                {
+                }
+                actionref("Delete manual package_Promoted"; "Delete manual package")
+                {
+                }
+                actionref("Create Shipping Label_Promoted"; "Create Shipping Label")
+                {
+                }
+                actionref(Packagecontenlist_Promoted; Packagecontenlist)
+                {
+                }
+                actionref(Action5079248_Promoted; Action5079248)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
+                }
+                actionref("Cancel Shipping Label_Promoted"; "Cancel Shipping Label")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal';
+                    ObsoleteTag = '20.2';
+                }
+                actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+                {
                 }
             }
         }

@@ -80,9 +80,6 @@ page 5407709 "BET FN Picking Carriage Lines"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Show Document';
                     Image = View;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'Open the document that the selected line exists on.';
 
@@ -96,6 +93,17 @@ page 5407709 "BET FN Picking Carriage Lines"
                         PickingCarriage_LP.SetRecord(PickingCarriageHeader_LT);
                         PickingCarriage_LP.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Show Document_Promoted"; "Show Document")
+                {
                 }
             }
         }

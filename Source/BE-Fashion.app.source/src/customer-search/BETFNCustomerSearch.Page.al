@@ -282,10 +282,6 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Customer Card';
                 Tooltip = 'Customer Card';
                 Image = View;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 RunObject = Page "Customer Card";
                 RunPageLink = "No." = FIELD("Customer No.");
             }
@@ -298,10 +294,6 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Search';
                 Tooltip = 'Search';
                 Image = Find;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -316,10 +308,6 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Clear Filters';
                 Tooltip = 'Clear Filters';
                 Image = ClearFilter;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 begin
@@ -336,8 +324,6 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Offer items or services to a customer.';
-                Promoted = true;
-                PromotedCategory = Process;
             }
             action(NewSalesInvoice)
             {
@@ -349,8 +335,6 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales invoice for the customer.';
-                Promoted = true;
-                PromotedCategory = Process;
             }
             action(NewSalesOrder)
             {
@@ -362,8 +346,6 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales order for the customer.';
-                Promoted = true;
-                PromotedCategory = Process;
             }
             action(NewSalesCreditMemo)
             {
@@ -375,8 +357,6 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
-                Promoted = true;
-                PromotedCategory = Process;
             }
             action(NewSalesReturnOrder)
             {
@@ -388,8 +368,6 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales return order for items or services.';
-                Promoted = true;
-                PromotedCategory = Process;
             }
             action(NewReminder)
             {
@@ -401,8 +379,41 @@ page 5407526 "BET FN Customer Search"
                 RunPageLink = "Customer No." = FIELD("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new reminder for the customer.';
-                Promoted = true;
-                PromotedCategory = Process;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Search_Promoted; Search)
+                {
+                }
+                actionref("Clear Filters_Promoted"; "Clear Filters")
+                {
+                }
+                actionref(Card_Promoted; Card)
+                {
+                }
+                actionref(NewSalesQuote_Promoted; NewSalesQuote)
+                {
+                }
+                actionref(NewSalesInvoice_Promoted; NewSalesInvoice)
+                {
+                }
+                actionref(NewSalesOrder_Promoted; NewSalesOrder)
+                {
+                }
+                actionref(NewSalesCreditMemo_Promoted; NewSalesCreditMemo)
+                {
+                }
+                actionref(NewSalesReturnOrder_Promoted; NewSalesReturnOrder)
+                {
+                }
+                actionref(NewReminder_Promoted; NewReminder)
+                {
+                }
             }
         }
     }

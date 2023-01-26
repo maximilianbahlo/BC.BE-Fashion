@@ -55,15 +55,22 @@ page 5079317 "BET FN Shop Class Assgd"
                 Caption = 'Recalculate Shop Classes';
                 Tooltip = 'Recalculate Shop Classes';
                 Image = CalculateHierarchy;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     Rec.CalcTurnoverDistribution(Rec.GetFilter("Location Code"), Rec.GetFilter("Item Category Code"));
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(CalcOverall_Promoted; CalcOverall)
+                {
+                }
             }
         }
     }

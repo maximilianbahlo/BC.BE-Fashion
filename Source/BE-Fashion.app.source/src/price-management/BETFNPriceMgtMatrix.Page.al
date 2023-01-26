@@ -723,9 +723,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                     Caption = 'Disband Matrix';
                     Tooltip = 'Disband the matrix and apply the changes to the source document';
                     Image = RefreshLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+W';
 
                     trigger OnAction()
@@ -737,6 +734,17 @@ page 5232625 "BET FN Price Mgt Matrix"
 
                         CurrPage.Close();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Disband Price Matrix_Promoted"; "Disband Price Matrix")
+                {
                 }
             }
         }
@@ -978,9 +986,9 @@ page 5232625 "BET FN Price Mgt Matrix"
                     PriceStyle_G := 'Standard';
                 end;
             else begin
-                    StyleVar_G := 'Standard';
-                    PriceStyle_G := 'Standard';
-                end;
+                StyleVar_G := 'Standard';
+                PriceStyle_G := 'Standard';
+            end;
         end;
     end;
 }

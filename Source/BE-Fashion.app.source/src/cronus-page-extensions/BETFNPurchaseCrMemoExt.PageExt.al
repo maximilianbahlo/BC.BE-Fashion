@@ -10,7 +10,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
         {
             Importance = Standard;
         }
-        
+
         addafter("Payment Terms Code")
         {
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
@@ -82,8 +82,6 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 Caption = 'Get Return Shipments';
                 Tooltip = 'Get Return Shipments';
                 Image = GetOrder;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -101,8 +99,6 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 Caption = 'Get OUT SLSRPT Entries';
                 Tooltip = 'Get OUT SLSRPT Entries';
                 Image = GetEntries;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -120,8 +116,6 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             {
                 Caption = 'Extended Statistics';
                 Image = Statistics;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Extended Statistics.';
                 ApplicationArea = All;
 
@@ -132,6 +126,18 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("BET FN Get Return Shipments_Promoted"; "BET FN Get Return Shipments")
+            {
+            }
+            actionref("BET FN Get OUT SLSRPT Entries_Promoted"; "BET FN Get OUT SLSRPT Entries")
+            {
+            }
+            actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
             }
         }
     }

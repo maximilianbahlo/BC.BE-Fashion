@@ -202,10 +202,6 @@ page 5079433 "BET FN IN DESADV Archive List"
                 Caption = 'Open posted Whse. Receipts';
                 Tooltip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -218,6 +214,17 @@ page 5079433 "BET FN IN DESADV Archive List"
                     if not PostedWhseReceiptHeader_LT.IsEmpty() then
                         Page.Run(0, PostedWhseReceiptHeader_LT);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Öffne Geb. Wareneingänge_Promoted"; "Öffne Geb. Wareneingänge")
+                {
+                }
             }
         }
     }

@@ -14,9 +14,6 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
                 Caption = 'Job Queue Entries Cockpit';
                 Tooltip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -26,6 +23,12 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
                     JobQueueEntryCockpit_LP.SetGUIDFilter(Rec.ID);
                     JobQueueEntryCockpit_LP.Run();
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Job Queue Entries Cockpit_Promoted"; "BET FN Job Queue Entries Cockpit")
+            {
             }
         }
     }

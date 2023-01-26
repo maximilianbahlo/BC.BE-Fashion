@@ -110,9 +110,6 @@ page 5138721 "BET FN Accessory Card"
                 Caption = '&External Attachments';
                 Tooltip = '&External Attachments';
                 Image = Attachments;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -122,6 +119,17 @@ page 5138721 "BET FN Accessory Card"
                     RecRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecRef_LRR);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&External Attachments_Promoted"; "&External Attachments")
+                {
+                }
             }
         }
     }

@@ -355,10 +355,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                 Caption = 'Calculate Inventory Deviance';
                 Tooltip = 'Calculate Inventory Deviance';
                 Image = Calculate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -427,6 +423,17 @@ page 5407534 "BET FN Physical Inventory Devs"
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Location Code" = FIELD("Location Code");
                     RunPageView = SORTING("Item No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Calculate Inventory Deviance_Promoted"; "Calculate Inventory Deviance")
+                {
                 }
             }
         }

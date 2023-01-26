@@ -10,7 +10,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         {
             Importance = Standard;
         }
-        
+
         addafter("Foreign Trade")
         {
             group("BET FN Item")
@@ -102,8 +102,6 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
-                Promoted = true;
-                PromotedCategory = Category11;
                 Visible = ExtDocsNewVisible_G;
 
                 trigger OnAction()
@@ -124,8 +122,6 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 Caption = '&External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
-                Promoted = true;
-                PromotedCategory = Category11;
                 Visible = ExtDocsVisible_G;
 
                 trigger OnAction()
@@ -139,6 +135,15 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
+            }
+        }
+        addlast(Category_Category11)
+        {
+            actionref(BETFNExtDocsNew_Promoted; BETFNExtDocsNew)
+            {
+            }
+            actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
+            {
             }
         }
     }

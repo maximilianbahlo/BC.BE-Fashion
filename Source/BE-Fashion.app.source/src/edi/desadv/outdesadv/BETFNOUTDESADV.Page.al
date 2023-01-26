@@ -136,9 +136,6 @@ page 5079496 "BET FN OUT DESADV"
                     Caption = '&Export to file';
                     Tooltip = '&Export to file';
                     Image = Export;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -158,9 +155,6 @@ page 5079496 "BET FN OUT DESADV"
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -178,11 +172,25 @@ page 5079496 "BET FN OUT DESADV"
                 Caption = 'OUT VERPAC';
                 Tooltip = 'OUT VERPAC';
                 Image = List;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "BET FN VERPAC";
                 RunPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("&Export to file_Promoted"; "&Export to file")
+                {
+                }
+                actionref(DownloadFile_Promoted; DownloadFile)
+                {
+                }
+                actionref("OUT VERPAC_Promoted"; "OUT VERPAC")
+                {
+                }
             }
         }
     }

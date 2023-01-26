@@ -125,16 +125,23 @@ page 5079203 "BET FN Event Subscription Ovv"
                 Caption = 'Calculate';
                 ToolTip = 'Calculate.';
                 Image = CalculateHierarchy;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
                     Rec.Create(Rec);
                     CurrPage.Update();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
             }
         }
     }

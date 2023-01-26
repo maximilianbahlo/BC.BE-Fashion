@@ -104,9 +104,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     Caption = 'Create &Areas';
                     Tooltip = 'Create &Areas';
                     Image = NewBranch;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -126,8 +123,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     Caption = 'Record Phys. Inventory';
                     Tooltip = 'Record Phys. Inventory';
                     Image = PhysicalInventory;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -146,8 +141,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     Caption = '&Transfer Phys. Inventory';
                     Tooltip = '&Transfer Phys. Inventory';
                     Image = PhysicalInventory;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -167,9 +160,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     Caption = '&Area Label';
                     Tooltip = '&Area Label';
                     Image = Print;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -187,8 +177,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     Caption = 'Area &Difference List';
                     Tooltip = 'Area &Difference List';
                     Image = PrintChecklistReport;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -198,6 +186,29 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                         StocktakingAreaHeader_LT.SetRange("No.", Rec."No.");
                         Report.RunModal(Report::"BET FN Area Difference List", true, true, StocktakingAreaHeader_LT);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create &Areas_Promoted"; "Create &Areas")
+                {
+                }
+                actionref("Record Phys. Inventory_Promoted"; "Record Phys. Inventory")
+                {
+                }
+                actionref("&Transfer Phys. Inventory_Promoted"; "&Transfer Phys. Inventory")
+                {
+                }
+                actionref("&Area Label_Promoted"; "&Area Label")
+                {
+                }
+                actionref("Area &Difference List_Promoted"; "Area &Difference List")
+                {
                 }
             }
         }

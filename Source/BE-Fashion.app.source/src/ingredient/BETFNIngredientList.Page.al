@@ -17,7 +17,6 @@ page 5232585 "BET FN Ingredient List"
     SourceTable = Item;
     SourceTableView = WHERE("BET FN Ingredient" = CONST(true));
     UsageCategory = Lists;
-    PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
     layout
     {
@@ -351,8 +350,6 @@ page 5232585 "BET FN Ingredient List"
                         Caption = 'Statistics';
                         Tooltip = 'Statistics';
                         Image = Statistics;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         ShortCutKey = 'F7';
 
                         trigger OnAction()
@@ -434,8 +431,6 @@ page 5232585 "BET FN Ingredient List"
                         Caption = 'Advanced Inventory Information';
                         Tooltip = 'Advanced Inventory Information';
                         Image = ItemTracing;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -499,8 +494,6 @@ page 5232585 "BET FN Ingredient List"
                         Caption = 'Item Availibility Matrix';
                         Tooltip = 'View the availability for an item.';
                         Image = CalculateLines;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -613,9 +606,6 @@ page 5232585 "BET FN Ingredient List"
                         ApplicationArea = Suite;
                         Caption = 'Item References';
                         Image = Change;
-                        Promoted = true;
-                        PromotedCategory = Category4;
-                        PromotedOnly = true;
                         RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                         Scope = Repeater;
@@ -654,8 +644,6 @@ page 5232585 "BET FN Ingredient List"
                         Caption = 'Advanced Texts';
                         Tooltip = 'Advanced Texts';
                         Image = Text;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -673,8 +661,6 @@ page 5232585 "BET FN Ingredient List"
                         Caption = '&External Documents';
                         Tooltip = '&External Documents';
                         Image = ExternalDocument;
-                        Promoted = true;
-                        PromotedCategory = Process;
 
                         trigger OnAction()
                         var
@@ -891,8 +877,6 @@ page 5232585 "BET FN Ingredient List"
                     Caption = 'Create &Variants';
                     Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -917,8 +901,6 @@ page 5232585 "BET FN Ingredient List"
                     Caption = 'Create EAN Codes';
                     Tooltip = 'Create EAN Codes';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -943,6 +925,71 @@ page 5232585 "BET FN Ingredient List"
                         Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Create &Variants_Promoted"; "Create &Variants")
+                {
+                }
+                actionref("Create &EAN Numbers_Promoted"; "Create &EAN Numbers")
+                {
+                }
+                actionref(Action5079247_Promoted; Action5079247)
+                {
+                }
+                actionref("Advanced Inventory Information_Promoted"; "Advanced Inventory Information")
+                {
+                }
+                actionref("Item Availibilitymatrix_Promoted"; "Item Availibilitymatrix")
+                {
+                }
+                actionref(AdvancedTexts_Promoted; AdvancedTexts)
+                {
+                }
+                actionref("&External Documents_Promoted"; "&External Documents")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Item', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Item Refe&rences_Promoted"; "Item Refe&rences")
+                {
+                }
+            }
+            group(Category_Category5)
+            {
+                Caption = 'History', Comment = 'Generated from the PromotedActionCategories property index 4.';
+            }
+            group(Category_Category6)
+            {
+                Caption = 'Special Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
+            }
+            group(Category_Category7)
+            {
+                Caption = 'Request Approval', Comment = 'Generated from the PromotedActionCategories property index 6.';
+            }
+            group(Category_Category8)
+            {
+                Caption = 'Periodic Activities', Comment = 'Generated from the PromotedActionCategories property index 7.';
+            }
+            group(Category_Category9)
+            {
+                Caption = 'Inventory', Comment = 'Generated from the PromotedActionCategories property index 8.';
+            }
+            group(Category_Category10)
+            {
+                Caption = 'Attributes', Comment = 'Generated from the PromotedActionCategories property index 9.';
             }
         }
     }

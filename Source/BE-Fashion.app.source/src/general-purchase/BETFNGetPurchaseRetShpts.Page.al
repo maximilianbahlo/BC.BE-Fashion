@@ -187,8 +187,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Caption = 'Statistics';
                     Tooltip = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = Page "Purchase Receipt Statistics";
                     RunPageLink = "No." = FIELD("No.");
                     ShortCutKey = 'F7';
@@ -213,9 +211,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 Caption = 'Transfer';
                 Tooltip = 'Transfer';
                 Image = SelectLineToApply;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -236,14 +231,28 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 Caption = '&Navigate';
                 Tooltip = '&Navigate';
                 Image = Navigate;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
                     Rec.Navigate();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Transfer_Promoted; Transfer)
+                {
+                }
+                actionref("&Navigate_Promoted"; "&Navigate")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
             }
         }
     }

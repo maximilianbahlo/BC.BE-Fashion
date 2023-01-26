@@ -135,8 +135,6 @@ page 5407676 "BET FN MDE Put Away"
                 Caption = 'Bins';
                 Tooltip = 'Bins';
                 Image = Bins;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -150,8 +148,6 @@ page 5407676 "BET FN MDE Put Away"
                 Caption = 'Picture';
                 Tooltip = 'Picture';
                 Image = Picture;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -162,6 +158,20 @@ page 5407676 "BET FN MDE Put Away"
                     BETFNMDEPicturePreview.SetItem(Item);
                     BETFNMDEPicturePreview.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(ShowBinContent_Promoted; ShowBinContent)
+                {
+                }
+                actionref(Picture_Promoted; Picture)
+                {
+                }
             }
         }
     }

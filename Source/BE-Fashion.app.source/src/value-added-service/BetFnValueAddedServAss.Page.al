@@ -85,10 +85,6 @@ page 5594071 "BET FN Value Added Serv. Ass."
             {
                 Caption = 'Get Services From Group';
                 Image = ServiceCode;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
-                PromotedOnly = true;
                 ApplicationArea = All;
                 ToolTip = 'Get Services From Group.';
 
@@ -96,6 +92,17 @@ page 5594071 "BET FN Value Added Serv. Ass."
                 begin
                     CallGetValueAddedServicesFromGroup();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                Caption = 'New';
+
+                actionref(ValueAddedServicesFromGroup_Promoted; ValueAddedServicesFromGroup)
+                {
+                }
             }
         }
     }

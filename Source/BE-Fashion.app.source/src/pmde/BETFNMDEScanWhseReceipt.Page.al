@@ -125,8 +125,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 Caption = 'Picture';
                 Tooltip = 'Picture';
                 Image = Picture;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -144,8 +142,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 Caption = 'Statistik';
                 Tooltip = 'Statistik';
                 Image = Line;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 var
@@ -153,6 +149,25 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 begin
                     MDEWhseReceiptProcessMgt_LC.ShowWhsereceiptStatistic(TempMDEProcess_GTT);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Picture_Promoted; Picture)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Statistik_Promoted; Statistik)
+                {
+                }
             }
         }
     }

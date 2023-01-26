@@ -119,9 +119,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Caption = 'Calculate';
                 Tooltip = 'Add all posted sales invoices and posted credit memos that match the filter criteria.';
                 Image = Calculate;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -175,9 +172,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Caption = 'Re&lease';
                 Tooltip = 'Re&lease';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+F9';
 
                 trigger OnAction()
@@ -192,8 +186,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Caption = 'Re&open';
                 Tooltip = 'Re&open';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
@@ -210,9 +202,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Caption = 'Print';
                 Tooltip = 'Print the Collective Invoice List';
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -258,6 +247,26 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                     Clear(InvoiceListMgt_GC);
                     InvoiceListMgt_GC.PrintAllDocumentsAsPDF2(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(Calculate_Promoted; Calculate)
+                {
+                }
+                actionref(PrintInvoiceList_Promoted; PrintInvoiceList)
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Re&open_Promoted"; "Re&open")
+                {
+                }
             }
         }
     }

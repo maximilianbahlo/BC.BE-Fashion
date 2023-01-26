@@ -168,10 +168,6 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
                 Caption = 'Print';
                 Tooltip = 'Print';
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -186,10 +182,6 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
                 Caption = 'Print (Mail)';
                 Tooltip = 'Print (Mail)';
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -197,6 +189,20 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
                 begin
                     InvRestackingLine_LT.PrintRegInventoryMatrix(true, Rec."Registration No.", Rec."Group No.");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Reports';
+
+                actionref(Print_Promoted; Print)
+                {
+                }
+                actionref("Print (Mail)_Promoted"; "Print (Mail)")
+                {
+                }
             }
         }
     }

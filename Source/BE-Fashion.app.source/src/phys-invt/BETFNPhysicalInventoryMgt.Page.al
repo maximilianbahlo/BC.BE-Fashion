@@ -183,9 +183,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Caption = 'Create Phys. Inventory for confirmed Dates';
                     Tooltip = 'Create Phys. Inventory for confirmed Dates';
                     Image = PhysicalInventory;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+B';
 
                     trigger OnAction()
@@ -206,8 +203,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Tooltip = 'Calculate Phys. Inventory Rates';
                     Enabled = false;
                     Image = Recalculate;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F7';
                     Visible = false;
 
@@ -232,9 +227,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Caption = 'Create Phys. Inventory';
                     Tooltip = 'Create Phys. Inventory';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+I';
 
                     trigger OnAction()
@@ -370,9 +362,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Caption = 'Open Phys. Inventory Order';
                     Tooltip = 'Open Phys. Inventory Order';
                     Image = OpenWorksheet;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+N';
 
                     trigger OnAction()
@@ -388,9 +377,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Caption = 'Calculace Phys. Inventory Deviances';
                     Tooltip = 'Calculace Phys. Inventory Deviances';
                     Image = CalculateInventory;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+D';
 
                     trigger OnAction()
@@ -419,6 +405,29 @@ page 5407531 "BET FN Physical Inventory Mgt"
                         Rec."POS Data imported" := true;
                         Rec.Modify();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Create Phys. Inventory for confirmed Dates_Promoted"; "Create Phys. Inventory for confirmed Dates")
+                {
+                }
+                actionref("Create Phys. Inventory_Promoted"; "Create Phys. Inventory")
+                {
+                }
+                actionref("Open Phys. Inventory öffnen_Promoted"; "Open Phys. Inventory öffnen")
+                {
+                }
+                actionref("Calculace Phys. Inventory Deviances_Promoted"; "Calculace Phys. Inventory Deviances")
+                {
+                }
+                actionref("Calculate Phys. Inventory Rates_Promoted"; "Calculate Phys. Inventory Rates")
+                {
                 }
             }
         }

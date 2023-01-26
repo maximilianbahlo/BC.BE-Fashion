@@ -101,9 +101,6 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
                 Caption = 'Process Transaction';
                 Tooltip = 'Process Transaction';
                 Image = CompleteLine;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -113,6 +110,12 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
                     ICPostingMgt_LC.Run(Rec);
                     CurrPage.Update(true);
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("BET FN Process Transaction_Promoted"; "BET FN Process Transaction")
+            {
             }
         }
     }

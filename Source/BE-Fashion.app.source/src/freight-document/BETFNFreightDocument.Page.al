@@ -338,9 +338,6 @@ page 5079332 "BET FN Freight Document"
                     Caption = 'Get Source Documents';
                     Tooltip = 'Get Source Documents';
                     Image = GetSourceDoc;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -360,8 +357,6 @@ page 5079332 "BET FN Freight Document"
                     Caption = 'Re&lease';
                     Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 
                     trigger OnAction()
@@ -377,9 +372,6 @@ page 5079332 "BET FN Freight Document"
                     Caption = 'Re&open';
                     Tooltip = 'Re&open';
                     Image = ReOpen;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -399,8 +391,6 @@ page 5079332 "BET FN Freight Document"
                     Caption = '&Register';
                     Tooltip = '&Register';
                     Image = RegisterPutAway;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -416,9 +406,6 @@ page 5079332 "BET FN Freight Document"
                     Caption = '&Register and Print';
                     Tooltip = '&Register and Print';
                     Image = RegisteredDocs;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -427,6 +414,29 @@ page 5079332 "BET FN Freight Document"
                     begin
                         RegisterFreightDocumentMgt_LC.RegisterYesNo(Rec, true);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Get Source Documents_Promoted"; "Get Source Documents")
+                {
+                }
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("Re&open_Promoted"; "Re&open")
+                {
+                }
+                actionref("&Register_Promoted"; "&Register")
+                {
+                }
+                actionref("&Register and Print_Promoted"; "&Register and Print")
+                {
                 }
             }
         }

@@ -74,10 +74,6 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                 Caption = 'Text Categories';
                 Tooltip = 'Text Categories';
                 Image = CheckDuplicates;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = Page "BET FN Advanced Text Mgt Cats";
             }
             action(AssignTextCategories)
@@ -86,9 +82,6 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                 Caption = 'Assign Text Categories';
                 Tooltip = 'Assign Text Categories';
                 Image = AssemblyBOM;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -105,6 +98,20 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                     AdvTextMgtTablesCatAss_LP.SetTableView(AdvTextMgtTableCatAss_LT);
                     AdvTextMgtTablesCatAss_LP.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(TextCategories_Promoted; TextCategories)
+                {
+                }
+                actionref(AssignTextCategories_Promoted; AssignTextCategories)
+                {
+                }
             }
         }
     }

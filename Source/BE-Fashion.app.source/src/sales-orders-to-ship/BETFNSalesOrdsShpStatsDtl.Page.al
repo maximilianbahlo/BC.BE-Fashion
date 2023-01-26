@@ -201,9 +201,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                     Caption = 'Inventory Matri&x';
                     Tooltip = 'Inventory Matri&x';
                     Image = ItemTrackingLines;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -222,10 +219,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                     Caption = '&Availability';
                     Tooltip = '&Availability';
                     Image = CalculateLines;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -236,6 +229,20 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                         ItemAvailabilityMatrix_LP.SetColourFilter(Rec.Colour);
                         ItemAvailabilityMatrix_LP.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Inventory Matri&x_Promoted"; "Inventory Matri&x")
+                {
+                }
+                actionref("&Availability_Promoted"; "&Availability")
+                {
                 }
             }
         }

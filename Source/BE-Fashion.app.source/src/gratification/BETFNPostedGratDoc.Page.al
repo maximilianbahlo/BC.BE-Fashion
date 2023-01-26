@@ -144,11 +144,19 @@ page 5232700 "BET FN Posted Grat Doc"
                     Caption = 'Gratification Entries';
                     Tooltip = 'Gratification Entries';
                     Image = Entries;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
                     RunObject = Page "BET FN Gratification Entries";
                     RunPageLink = "Document No." = FIELD("No.");
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Gratification Entries_Promoted"; "Gratification Entries")
+                {
                 }
             }
         }

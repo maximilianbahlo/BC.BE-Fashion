@@ -17,7 +17,6 @@ page 5079489 "BET FN IN INVOIC"
     Editable = false;
     InsertAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Report,Documents';
     SourceTable = "BET FN IN INVOIC Header";
 
     layout
@@ -737,8 +736,6 @@ page 5079489 "BET FN IN INVOIC"
                     Caption = 'Check &IN INVOIC';
                     Tooltip = 'Check &IN INVOIC';
                     Image = Approve;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -756,8 +753,6 @@ page 5079489 "BET FN IN INVOIC"
                     Caption = '&Process IN INVOIC';
                     Tooltip = 'Process IN INVOIC';
                     Image = New;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
@@ -790,9 +785,6 @@ page 5079489 "BET FN IN INVOIC"
                     Caption = 'Open Document';
                     Tooltip = 'Open Document';
                     Image = OpenJournal;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -819,6 +811,32 @@ page 5079489 "BET FN IN INVOIC"
                 begin
                     BETFNEDIMgt.DownloadImportFile(Rec."File Name");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Check &IN INVOIC_Promoted"; "Check &IN INVOIC")
+                {
+                }
+                actionref("&Process IN INVOIC_Promoted"; "&Process IN INVOIC")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Documents', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
+                {
+                }
             }
         }
     }
