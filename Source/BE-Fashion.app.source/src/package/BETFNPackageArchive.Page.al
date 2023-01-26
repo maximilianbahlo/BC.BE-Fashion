@@ -4,8 +4,7 @@
 /// </summary>
 page 5232567 "BET FN Package Archive"
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Package Archive';
     Editable = false;
     PageType = List;

@@ -4,8 +4,7 @@
 /// </summary>
 page 5232550 "BET FN Package"
 {
-    ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Package';
     PageType = ListPlus;
     SourceTable = "BET FN Package Header";
