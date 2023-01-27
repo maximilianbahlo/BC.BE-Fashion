@@ -171,8 +171,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             ININVRPTLine_LT.Insert();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT");
+                    end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
@@ -708,7 +708,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     begin
         Clear(EDIMgt_LC);
         Parameter_L := Parameter_P;
-        EDIMgt_LC.GetInternalParticipantNo(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
             exit(false);
@@ -730,7 +730,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         LocationCode_P := '';
         CustomerNo_P := '';
 
-        EDIMgt_LC.GetInternalParticipantNo(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_P);
+        EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_P);
         if ErrorText_P <> '' then begin
             LocationCode_P := '';
             exit(false);
@@ -1004,7 +1004,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_PT."Document No." := ININVRPTHeader_PT."No.";
         ItemJournalLine_PT."Document Line No." := ININVRPTLine_PT."Line No.";
         ItemJournalLine_PT.Validate(Quantity, Quantity_P);
-        
+
         OnAfterCreateItemJournalLine(ININVRPTHeader_PT, ININVRPTLine_PT, JournalTemplateName_P, JournalBatchName_P, LineNo_P, EntryType_P, PostingDate_P, Quantity_P, LocationCode_P, ToLocationCode_P, ItemJournalLine_PT);
     end;
 

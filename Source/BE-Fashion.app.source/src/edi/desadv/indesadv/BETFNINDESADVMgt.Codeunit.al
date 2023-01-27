@@ -316,7 +316,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             end;
 
             //interne Teilnehmernummer
-            EDIMgt_LC.GetInternalParticipantNo(INDESADVHeader_PT."GLN Vendor (internal)", 0, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(INDESADVHeader_PT."GLN Vendor (internal)", 0, Parameter_L, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 INDESADVHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
@@ -458,7 +458,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
 
         //interne Teilnehmernummer...
-        EDIMgt_LC.GetInternalParticipantNo(INDESADVLine_PT."GLN Consignee", 2, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", 2, Parameter_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",

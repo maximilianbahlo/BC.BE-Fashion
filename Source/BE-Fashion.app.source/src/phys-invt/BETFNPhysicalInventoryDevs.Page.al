@@ -382,6 +382,20 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Caption = 'Item Card';
                     Tooltip = 'Item Card';
                     Image = ViewPage;
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "BET FN Model Card";
+                    RunPageLink = "No." = FIELD("Item No.");
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
+                    ObsoleteTag = '21.3';
+                }
+                action("Item Card2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Card';
+                    Tooltip = 'Item Card';
+                    Image = ViewPage;
                     RunObject = Page "BET FN Model Card";
                     RunPageLink = "No." = FIELD("Item No.");
                 }

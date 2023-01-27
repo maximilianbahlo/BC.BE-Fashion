@@ -987,7 +987,54 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNEDIStorage := BETFNEDISetup."Storage Provider";
     end;
 
-    procedure GetInternalParticipantNo(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
+    procedure GetInternalParticipantNo4(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text): Boolean
+    var
+        GLNParticipants_LT: Record "BET FN GLN Participants";
+        Parameter_L: Code[10];
+        CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
+        NoInternalParticipantForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
+    begin
+        //Findung der internen Nummer im Kontext des Source Type
+        // BEDAV CZ 10.02.16
+        ErrorText_P := '';
+
+        Parameter_L := Parameter_P;
+        InternalParticipantNo_P := '';
+
+        GLNParticipants_LT.Reset();
+        GLNParticipants_LT.SetRange(GLN, GLN_P);
+        GLNParticipants_LT.SetRange("Source Type", SourceType_P);
+        if Parameter_L <> '' then
+            GLNParticipants_LT.SetFilter("Parameter 1", '%1|%2', '', Parameter_L);
+
+        if GLNParticipants_LT.FindFirst() and
+           (GLNParticipants_LT.Next() = 0)
+        then begin
+            InternalParticipantNo_P := GLNParticipants_LT."Source No.";
+            Parameter_P := GLNParticipants_LT."Parameter 1";
+        end else
+            if not GLNParticipants_LT.IsEmpty() then begin
+                InternalParticipantNo_P := '';
+                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
+                exit(false); //BEDAV BL 03.05.2016 true -> FALSE
+            end else
+                if (SourceType_P = SourceType_P::"Own ILN") then begin
+                    ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
+                    exit(false);
+                end;
+
+        if (InternalParticipantNo_P = '') then begin
+            if (SourceType_P <> SourceType_P::"Own ILN") then begin
+                ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+        end;
+
+        exit(true);
+    end;
+
+    [Obsolete('#20206 replaced by GetInternalParticipantNo4', '21.3')]
+    procedure GetInternalParticipantNo(GLN_P: Code[13]; SourceType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN"; var Parameter_P: Code[10]; var InternalParticipantNo_P: Code[20]; var ErrorText_P: Text[80]): Boolean
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
         Parameter_L: Code[10];

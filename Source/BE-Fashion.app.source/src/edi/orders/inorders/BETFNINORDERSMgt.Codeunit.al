@@ -878,7 +878,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if IsHandled then
             exit;
 
-        if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Customer", 1, Parameter, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
+        if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Customer", 1, Parameter, INORDERSHeader_PT."Sell-to Customer No.", ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Customer"));
         end else begin
@@ -905,7 +905,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if IsHandled then
             exit;
         if INORDERSHeader_PT."GLN Invoice Recipient" <> '' then begin
-            if not EDIMgt_LC.GetInternalParticipantNo(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
+            if not EDIMgt_LC.GetInternalParticipantNo4(INORDERSHeader_PT."GLN Invoice Recipient", 1, Parameter, INORDERSHeader_PT."Bill-to Customer No.", ErrorText_L) then begin
                 INORDERSHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup."IN ORDERS GLN Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("GLN Invoice Recipient"));
             end else begin

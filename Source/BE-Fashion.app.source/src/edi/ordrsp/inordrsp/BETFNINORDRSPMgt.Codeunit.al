@@ -183,9 +183,9 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             INORDRSPLine_LT.Insert();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDRSP Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDRSP Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
@@ -291,7 +291,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
             // interne Teilnehmernummer
             Paramater_L := '';
-            EDIMgt_LC.GetInternalParticipantNo(INORDRSPLine_LT."GLN Vendor", 0, Paramater_L, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", 0, Paramater_L, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 INORDRSPHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Header", INORDRSPHeader_PT."No.", 0,
@@ -331,7 +331,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             // Holen interne Teilnehmernummer Pay-TO
             if INORDRSPLine_LT."GLN Invoicing Party" <> '' then begin
                 Paramater_L := '';
-                EDIMgt_LC.GetInternalParticipantNo(INORDRSPLine_LT."GLN Vendor", 1, Paramater_L, InternalParticipantNo_L, ErrorText_L);
+                EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_LT."GLN Vendor", 1, Paramater_L, InternalParticipantNo_L, ErrorText_L);
                 if ErrorText_L <> '' then begin
                     INORDRSPHeader_PT."Has Error" := true;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Header", INORDRSPHeader_PT."No.", 0,
@@ -455,7 +455,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         //Holen der Lagerortinformationen....
         Paramater_L := '';
-        EDIMgt_LC.GetInternalParticipantNo(INORDRSPLine_PT."GLN Branch", 2, Paramater_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", 2, Paramater_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             INORDRSPLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",

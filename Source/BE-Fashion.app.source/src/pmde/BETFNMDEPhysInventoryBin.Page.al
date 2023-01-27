@@ -132,6 +132,15 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 ToolTip = 'Specifies the expected Quantity of the SKU.';
                 Editable = false;
             }
+            field("Total Quantity"; Rec."Total Quantity")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the total scanned quantity.';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
+                ObsoleteTag = '21.3';
+            }
         }
     }
 

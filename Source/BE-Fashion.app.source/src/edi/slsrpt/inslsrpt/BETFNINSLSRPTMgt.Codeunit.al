@@ -168,9 +168,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTLine_LT.Insert();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN SLSRPT");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN SLSRPT Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN SLSRPT Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
@@ -554,7 +554,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         //1. Verkauf an
         INSLSRPTLine_PT."Sell-to Customer No." := '';
 
-        EDIMgt_LC.GetInternalParticipantNo(INSLSRPTLine_PT."GLN Point of Sale", 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(INSLSRPTLine_PT."GLN Point of Sale", 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
         INSLSRPTLine_PT."Sell-to Customer No." := InternalParticipantNo_L;
         if InternalParticipantNo_L = '' then begin
             INSLSRPTLine_PT."Has Error" := true;
@@ -977,11 +977,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     ProcessSLSRPTwithItemJournal(INSLSRPTHeader_PT);
                 end;
             else begin
-                    if GuiAllowed() then
-                        INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
-                    else
-                        exit;
-                end;
+                if GuiAllowed() then
+                    INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
+                else
+                    exit;
+            end;
         end;
 
         exit(true);

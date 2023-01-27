@@ -362,9 +362,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             ININVOICHeader_LT.Modify();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVOIC");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN INVOIC Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVOIC");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN INVOIC Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
@@ -564,7 +564,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         CheckFieldsHeader(ININVOICHeader_PT);
 
         // interne Teilnehmernummer Kreditor finden
-        EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Vendor", 0, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Vendor", 0, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             ININVOICHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
@@ -625,7 +625,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         // Prüfen, ob Lagerort gefunden werden kann
 
-        EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Consignee", 2, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
+        EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Consignee", 2, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             ININVOICHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,
@@ -638,7 +638,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         if ININVOICHeader_PT."GLN Invoicing Party" <> '' then begin
             CompanyDepartment_L := '';
             InternalParticipantNo_L := '';
-            EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Invoicing Party", 0, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
+            EDIMgt_LC.GetInternalParticipantNo4(ININVOICHeader_PT."GLN Invoicing Party", 0, CompanyDepartment_L, InternalParticipantNo_L, ErrorText_L);
             if ErrorText_L <> '' then begin
                 ININVOICHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVOIC Header", ININVOICHeader_PT."No.", 0,

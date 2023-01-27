@@ -71,8 +71,29 @@ page 5407523 "BET FN Related Sales Orders"
         {
             group(Verkaufsauftrag)
             {
-                Caption = 'Verkaufsauftrag';
+                Caption = 'Sales Order';
                 action(OpenCard)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Show Document';
+                    Tooltip = 'Show Document';
+                    Image = Document;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
+                    ObsoleteTag = '21.3';
+                    Enabled = false;
+
+                    trigger OnAction()
+                    begin
+                        CallOrderCard();
+                    end;
+                }
+                action(OpenCard2)
                 {
                     ApplicationArea = All;
                     Caption = 'Show Document';

@@ -216,9 +216,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             INPRICATLine_LT.Insert();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
@@ -725,7 +725,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         Clear(Parameter_L);
         //Neue Funktion zum holen des Kreditoren
-        if (not EDIMgt_LC.GetInternalParticipantNo(INPRICATLine_PT."GLN Vendor", 0, Parameter_L, VendorNo_L, ErrorText_L)) and
+        if (not EDIMgt_LC.GetInternalParticipantNo4(INPRICATLine_PT."GLN Vendor", 0, Parameter_L, VendorNo_L, ErrorText_L)) and
            ((INPRICATLine_PT."Vendor No." <> VendorNo_L) or (VendorNo_L = ''))
         then begin
             //Prüfen, ob die GLN bereits in der GLN-Tabelle angelegt ist
@@ -1037,10 +1037,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 INPRICATLine_PT."Measuring Unit of Weights" in ['GRM']:
                     INPRICATLine_PT."Gross Weight (int.)" := DecimalBuffer_L / 1000;
                 else begin
-                        INPRICATLine_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Measuring Unit of Weights")), INPRICATLine_PT.FieldCaption("Measuring Unit of Weights"));
-                    end;
+                    INPRICATLine_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Measuring Unit of Weights")), INPRICATLine_PT.FieldCaption("Measuring Unit of Weights"));
+                end;
             end;
         end else begin
             INPRICATLine_PT."Has Error" := true;
