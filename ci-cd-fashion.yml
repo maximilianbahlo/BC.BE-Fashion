@@ -38,7 +38,7 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: false
+    RunAppSourceValidationStage: true
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
