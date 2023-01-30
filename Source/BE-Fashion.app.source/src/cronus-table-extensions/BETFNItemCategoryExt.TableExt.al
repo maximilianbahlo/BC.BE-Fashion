@@ -232,18 +232,21 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             Caption = 'Def. Tax Group Code';
             TableRelation = "Tax Group".Code;
         }
-        field(5407705; "BET FN Def Costing Method"; Option)
+        field(5407705; "BET FN Def Costing Method"; Enum "Costing Method")
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Costing Method';
-            OptionCaption = 'FIFO,LIFO,Specific,Average,Standard';
-            OptionMembers = FIFO,LIFO,Specific,"Average",Standard;
         }
         field(5407706; "BET FN Def VAT Prod Post Gr"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. VAT Prod. Posting Group';
             TableRelation = "VAT Product Posting Group".Code;
+        }
+        field(5407707; "BET FN Def Cost. M. Rtl. Cons."; Enum "Costing Method")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Def. Costing Method Retail Consignment';
         }
     }
 }

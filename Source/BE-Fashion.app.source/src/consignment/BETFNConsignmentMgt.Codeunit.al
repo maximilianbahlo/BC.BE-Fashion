@@ -71,6 +71,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
                         Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG");
                         LineModify_L := true;
                     end;
+
+                    Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Cost. M. Rtl. Cons.");
                 end;
 
             Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
@@ -87,6 +89,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
                         Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
                         LineModify_L := true;
                     end;
+
+                    Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
                 end;
         end;
 
