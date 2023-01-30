@@ -10,6 +10,7 @@ page 5232698 "BET FN Mobile Item Location"
     Editable = false;
     InsertAllowed = false;
     DeleteAllowed = false;
+    Caption = 'Locations';
 
 
     layout

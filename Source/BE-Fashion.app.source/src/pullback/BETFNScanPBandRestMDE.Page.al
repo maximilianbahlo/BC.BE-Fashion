@@ -202,7 +202,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
         if TransferHeader_LT."No." <> '' then begin
             PlaySound(Enum::"BET ADD AudioType"::Success, '');
-            Page.Run(Page::"BET FN Mob. Transf. Order Card", TransferHeader_LT);         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            Page.Run(Page::"BET FN Mob Transf Order Card", TransferHeader_LT);         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
         end else
             PlaySound(Enum::"BET ADD AudioType"::Error, NoTransferDocumentErr);
 

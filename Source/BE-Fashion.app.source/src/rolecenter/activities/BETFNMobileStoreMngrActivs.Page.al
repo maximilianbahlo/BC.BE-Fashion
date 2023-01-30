@@ -64,7 +64,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         RunPageMode = Edit;
                     }
                 }
-
             }
             cuegroup("Contact")
             {
@@ -110,6 +109,55 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
                     DrillDownPageID = "BET FN Item Requests";
+                }
+            }
+            cuegroup("Transfer Orders")
+            {
+                Caption = 'Transfer Orders';
+                actions
+                {
+                    action("Outgoing Transfer")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Outgoing Transfer';
+                        ToolTip = 'Shows outgoing transfer orders list.';
+                        Image = TileLightGreen;
+                        RunObject = Page "Transfer Orders";
+                        RunPageLink = "Transfer-from Code" = field("Location Filter"),
+                                    "BET FN Source Type" = field("Replenishment Filter");
+                    }
+                    action("Incoming Transfer")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Incoming Transfer';
+                        ToolTip = 'Shows incoming transfer orders list.';
+                        Image = TileLightGreen;
+                        RunObject = Page "Transfer Orders";
+                        RunPageLink = "Transfer-to Code" = field("Location Filter"),
+                                    "Transfer-from Code" = field("Other Location Filter");
+                        RunPageMode = View;
+
+                    }
+                    action("Incoming Transfer CL")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Incoming Transfer CL';
+                        ToolTip = 'Shows incoming transfer orders list from central location.';
+                        Image = TileLightGreen;
+                        RunObject = Page "Transfer Orders";
+                        RunPageLink = "Transfer-to Code" = field("Location Filter"),
+                                    "Transfer-from Code" = field("Central Location Filter");
+                        RunPageMode = View;
+                    }
+                    action("Create New Transfer Order")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Create New Transfer Order';
+                        ToolTip = 'Creates New Transfer Order.';
+                        Image = TileLightGreen;
+                        RunObject = Page "BET FN Mobile Transfer Order";
+                        RunPageMode = Create;
+                    }
                 }
             }
             group(RestackingCueGroups)
@@ -258,15 +306,27 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     var
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         LocationFilter: Text;
+        CentralLocationFilter: Text;
+        ReplenishmentFilter: Text;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
         if LocationFilter = '' then
             LocationFilter := BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId());
 
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        CentralLocationFilter := BETFNFashionSetup."Central Warehouse Retail";
+
+        ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
+
         Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
+        Rec.SetFilter("Central Location Filter", CentralLocationFilter);
+        Rec.SetFilter("Other Location Filter", '<>' + CentralLocationFilter);
+        Rec.SetFilter("Replenishment Filter", ReplenishmentFilter);
         Rec.FilterGroup(0);
     end;
 }

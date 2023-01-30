@@ -7,7 +7,6 @@ page 5232697 "BET FN Mobile Assigned Colors"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Assigned Colours';
-    DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
     Editable = false;

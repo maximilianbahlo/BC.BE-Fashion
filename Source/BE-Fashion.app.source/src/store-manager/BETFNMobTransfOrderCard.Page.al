@@ -1,4 +1,4 @@
-page 5407543 "BET FN Mob. Transf. Order Card"
+page 5407543 "BET FN Mob Transf Order Card"
 {
     PageType = Card;
     ApplicationArea = All;
@@ -193,7 +193,7 @@ page 5407543 "BET FN Mob. Transf. Order Card"
         TransferOrder: Page "Transfer Order";
     begin
         BETFNMobStoremanagerSetup.Get();
-        AllowPrintShippingLabel := BETFNMobStoremanagerSetup."Allow Pr. Ship. Lbl Pb./Rest.";
+        //AllowPrintShippingLabel := BETFNMobStoremanagerSetup."Allow Pr. Ship. Lbl Pb./Rest.";
     end;
 
     local procedure InitializeScanField()

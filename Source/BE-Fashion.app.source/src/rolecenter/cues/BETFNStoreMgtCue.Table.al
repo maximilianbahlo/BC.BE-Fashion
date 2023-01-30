@@ -26,6 +26,24 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(12; "Central Location Filter"; Code[10])
+        {
+            Caption = 'Central Location Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+        field(13; "Other Location Filter"; Code[10])
+        {
+            Caption = 'Other Location Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+        field(14; "Replenishment Filter"; Integer)
+        {
+            Caption = 'Replenishment Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
