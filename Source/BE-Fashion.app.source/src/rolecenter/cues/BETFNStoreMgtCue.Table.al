@@ -194,6 +194,30 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(74; "Outgoing Transfer"; Integer)
+        {
+            CalcFormula = Count("Transfer Header" where("Transfer-from Code" = field("Location Filter"),
+                                    "BET FN Source Type" = field("Replenishment Filter")));
+            Caption = 'Outgoing Transfer';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(75; "Incoming Transfer"; Integer)
+        {
+            CalcFormula = Count("Transfer Header" where("Transfer-to Code" = field("Location Filter"),
+                                    "Transfer-from Code" = field("Other Location Filter")));
+            Caption = 'Incoming Transfer';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(76; "Incoming Transfer CL"; Integer)
+        {
+            CalcFormula = Count("Transfer Header" where("Transfer-to Code" = field("Location Filter"),
+                                    "Transfer-from Code" = field("Central Location Filter")));
+            Caption = 'Incoming Transfer CL';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(80; "Rest. No of L Scan not starte"; Integer)
         {
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),

@@ -214,7 +214,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 ApplicationArea = All;
                 Provider = TransferLines;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = false;
             }
         }
     }

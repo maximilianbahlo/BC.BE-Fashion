@@ -111,52 +111,45 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     DrillDownPageID = "BET FN Item Requests";
                 }
             }
-            cuegroup("Transfer Orders")
+            group(TransferOrderCuseGroup)
             {
-                Caption = 'Transfer Orders';
-                actions
+                Caption = 'Transfer Order';
+                cuegroup("Transfer Orders")
                 {
-                    action("Outgoing Transfer")
+                    Caption = 'Transfer Orders';
+                    field("Outgoing Transfer"; Rec."Outgoing Transfer")
                     {
                         ApplicationArea = All;
-                        Caption = 'Outgoing Transfer';
-                        ToolTip = 'Shows outgoing transfer orders list.';
-                        Image = TileLightGreen;
-                        RunObject = Page "Transfer Orders";
-                        RunPageLink = "Transfer-from Code" = field("Location Filter"),
-                                    "BET FN Source Type" = field("Replenishment Filter");
+                        ToolTip = 'Specifies the value of the Outgoing Transfer field.';
+                        DrillDownPageID = "Transfer Orders";
                     }
-                    action("Incoming Transfer")
+                    field("Incoming Transfer"; Rec."Incoming Transfer")
                     {
                         ApplicationArea = All;
-                        Caption = 'Incoming Transfer';
-                        ToolTip = 'Shows incoming transfer orders list.';
-                        Image = TileLightGreen;
-                        RunObject = Page "Transfer Orders";
-                        RunPageLink = "Transfer-to Code" = field("Location Filter"),
-                                    "Transfer-from Code" = field("Other Location Filter");
-                        RunPageMode = View;
-
+                        ToolTip = 'Specifies the value of the Incoming Transfer field.';
+                        DrillDownPageID = "Transfer Orders";
                     }
-                    action("Incoming Transfer CL")
+                    field("Incoming Transfer CL"; Rec."Incoming Transfer CL")
                     {
                         ApplicationArea = All;
-                        Caption = 'Incoming Transfer CL';
-                        ToolTip = 'Shows incoming transfer orders list from central location.';
-                        Image = TileLightGreen;
-                        RunObject = Page "Transfer Orders";
-                        RunPageLink = "Transfer-to Code" = field("Location Filter"),
-                                    "Transfer-from Code" = field("Central Location Filter");
-                        RunPageMode = View;
+                        ToolTip = 'Specifies the value of the Incoming Transfer CL field.';
+                        DrillDownPageID = "Transfer Orders";
                     }
-                    action("Create New Transfer Order")
+                }
+                cuegroup("Transfer Orders creation")
+                {
+                    Caption = 'Creation';
+                    actions
                     {
-                        ApplicationArea = All;
-                        Caption = 'Create New Transfer Order';
-                        ToolTip = 'Creates New Transfer Order.';
-                        Image = TileLightGreen;
-                        RunObject = Page "BET FN Mobile Transfer Order";
-                        RunPageMode = Create;
+                        action("Create New Transfer Order")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Create New Transfer Order';
+                            ToolTip = 'Creates New Transfer Order.';
+                            Image = TileLightGreen;
+                            RunObject = Page "BET FN Mobile Transfer Order";
+                            RunPageMode = Create;
+                        }
                     }
                 }
             }

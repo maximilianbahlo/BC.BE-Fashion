@@ -305135,7 +305135,7 @@
         </trans-unit>
         <trans-unit id="Profile 1715096033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Mobile Store Manager</source>
-          <target state="translated">mobile Store Manager</target>
+          <target state="translated">BE-Fashion Mobile Store Manager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Mobile Storemanager - Property Caption</note>
         </trans-unit>
