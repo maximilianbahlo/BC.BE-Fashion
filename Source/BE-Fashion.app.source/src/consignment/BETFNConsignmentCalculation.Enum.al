@@ -1,0 +1,10 @@
+enum 5079241 "BET FN Consignment Calculation" implements "BET FN Consignment Calculation"
+{
+    Extensible = true;
+
+    value(0; "BE-Fashion Default")
+    {
+        Caption = 'BE-Fashion Default';
+        Implementation = "BET FN Consignment Calculation" = "BET FN Consgt Calc Mgt";
+    }
+}

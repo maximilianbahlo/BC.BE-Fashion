@@ -380,6 +380,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
+    [Obsolete('#22038', '21.1.')]
     procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
     var
         Vendor_LT: Record Vendor;
@@ -500,17 +501,22 @@ codeunit 5407705 "BET FN Consignment Mgt"
     end;
 
     procedure CalcPropertiesOutSlsrptEntry(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
         // Berechnet div. Eigenschaften für OUT SLSRPT Entry
 
-        SetExpDirectUnitCostFormula(EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
-                                    EDIExportEntry_PT."Realized Gross Sales Price", EDIExportEntry_PT."Exp. Direct Unit Cost");
+        ItemLedgerEntry.Get(EDIExportEntry_PT."Item Ledger Entry No.");
+        EDIExportEntry_PT."Exp. Direct Unit Cost" := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
+                                      ItemLedgerEntry."BET FN Gross Sales Price LCY", EDIExportEntry_PT."Realized Gross Sales Price");
 
         UpdateCostAmountExpected(EDIExportEntry_PT);
 
         SetCreatePurchDiffOrder(EDIExportEntry_PT);
     end;
 
+    [Obsolete('#22038', '21.1.')]
     procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
     var
         Vendor_LT: Record Vendor;
@@ -725,6 +731,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         CalculateEntriesTxt: Label 'Calculate Entries: ';
         DocTypeInvalidErr: Label 'Doc. Type has to be %1 or %2. Current Value is %3.', Comment = '%1 %2 %3';
     begin
@@ -736,7 +743,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
         CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
-        CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true);
 
         EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.SetCurrentKey("Vendor No.", "Location Code", "Posting Date", Brand);
@@ -744,7 +750,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_LT.SetRange("OUT Document Exported", true);
         EDIExportEntry_LT.SetRange(Invoiced, false);
 
-        if CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true) = 2 then begin// Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
+        if BETFNConsgtCalcMgtDef.CalcProcessEndCustomerReturns(PurchaseHeader_PT."Buy-from Vendor No.", '', PurchaseHeader_PT."Posting Date") = Enum::"BET FN Procs End Cust Rets as"::"Purchase Return Order" then begin // Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
             case PurchaseHeader_PT."Document Type" of
                 PurchaseHeader_PT."Document Type"::Invoice:
                     EDIExportEntry_LT.SetFilter(Quantity, '<%1', 0);   // Verkäufe
@@ -1185,6 +1191,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempRetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
         TempPurchOrdHeader_LTT: Record "Purchase Header" temporary;
         EDISetup_LT: Record "BET FN EDI Setup";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         LineNo_L: Integer;
     begin
         // Erstellt EK-Reklamation/EK-Bestellung
@@ -1215,7 +1222,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                                   TempPurchOrdHeader_LTT."Document Type"::Order, Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
 
                 // 2. Prüfen, ob EK-Reklamation zu erstellen ist ...
-                if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then begin
+                if BETFNConsgtCalcMgtDef.CalcProcessEndCustomerReturns(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date") = Enum::"BET FN Procs End Cust Rets as"::"Purchase Return Order" then begin
                     CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
                                       TempPurchOrdHeader_LTT."Document Type"::"Return Order", Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
                 end;
@@ -1278,6 +1285,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         Vendor_LT: Record Vendor;
         PurchaseLine_LT: Record "Purchase Line";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
         PurchaseHeader_PT.Reset();
         PurchaseHeader_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type"::Order);
@@ -1324,7 +1332,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         NextLineNo_P := NextLineNo_P + 10000;
 
         // 2. Zeile für Bestandsrückbuchung
-        if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then begin
+        if BETFNConsgtCalcMgtDef.CalcProcessEndCustomerReturns(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date") = Enum::"BET FN Procs End Cust Rets as"::"Purchase Return Order" then begin
             // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
             // Für Inventurdifferenzen werden immer EK-Bestellungen angelegt.
 

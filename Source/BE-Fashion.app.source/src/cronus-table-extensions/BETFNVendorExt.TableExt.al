@@ -146,6 +146,9 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
+            ObsoleteTag = '21.1';
 
             trigger OnValidate()
             var
@@ -164,6 +167,9 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Process POS Return Sale per';
             OptionCaption = ' ,Purchase Order,Purchase Ret. Order';
             OptionMembers = " ","Purchase Order","Purchase Ret. Order";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
+            ObsoleteTag = '21.1';
 
             trigger OnValidate()
             var

@@ -930,6 +930,15 @@ page 5079200 "BET FN Fashion Setup"
                         Tooltip = 'Specifies whether Barcodes are generated with the BE-Code App.';
                     }
                 }
+                group("Consignment")
+                {
+                    Caption = 'Consignment';
+                    field("Consignment Calculation"; Rec."Consignment Calculation")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies consignment calculation.';
+                    }
+                }
             }
             group("Delete Old Data")
             {

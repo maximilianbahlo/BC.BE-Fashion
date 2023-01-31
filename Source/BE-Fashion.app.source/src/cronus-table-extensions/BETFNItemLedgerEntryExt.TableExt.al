@@ -106,7 +106,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         field(5079315; "BET FN Gross Sales Price LCY"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Gross Sales Price (L.';
+            Caption = 'Gross Sales Price (LCY)';
         }
         field(5079316; "BET FN Realized Gs Sales Amt"; Decimal)
         {

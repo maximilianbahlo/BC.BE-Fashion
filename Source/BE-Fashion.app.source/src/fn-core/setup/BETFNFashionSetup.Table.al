@@ -1176,7 +1176,7 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
-        # region [deficiency]
+        #region [deficiency]
         field(5594106; "Default Deficiency Account"; Code[20])
         {
             DataClassification = CustomerContent;
@@ -1210,6 +1210,11 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         # endregion [deficiency]
+        field(5594110; "Consignment Calculation"; Enum "BET FN Consignment Calculation")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Consignment Calculation';
+        }
     }
 
     keys
