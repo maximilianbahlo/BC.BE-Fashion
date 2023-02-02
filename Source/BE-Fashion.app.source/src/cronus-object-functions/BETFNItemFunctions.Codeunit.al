@@ -773,9 +773,6 @@ codeunit 5079410 "BET FN Item Functions"
             if ItemCategory.Get(Item."Item Category Code") then begin
                 CopyDefaultValuesFromItemCategory(Item, xItem);
 
-                BETFNFashionSetup.Get();
-                if (BETFNFashionSetup."Item Numbering" = BETFNFashionSetup."Item Numbering"::"Item Category") and (Item."No. Series" <> '') then
-                    Item.TestField(Item."No. Series", ItemCategory."BET FN Def No Series");
                 // [consignment] BEDAV CZ 12.02.16 ...
                 BETFNConsignmentMgt.ChangePostingGroupsForItemConsignment(Item, true);
                 // ...[consignment] BEDAV CZ 12.02.16

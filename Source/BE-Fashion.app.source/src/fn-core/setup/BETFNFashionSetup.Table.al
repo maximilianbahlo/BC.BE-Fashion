@@ -725,6 +725,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Item Numbering';
             OptionCaption = 'Item,Item Category';
             OptionMembers = Item,"Item Category";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#18466 Pending removal - field is no longer used.';
+            ObsoleteTag = '21.1';
         }
         field(395; "Letter of Credits"; Code[20])
         {

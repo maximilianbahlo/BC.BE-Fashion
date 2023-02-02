@@ -481,6 +481,11 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Numbering.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18466 Pending removal - field is no longer used.';
+                    ObsoleteTag = '21.1';
+                    Visible = false;
+                    Enabled = false;
                 }
                 field("Save Serial-No.-Info-Record"; Rec."Save Serial-No.-Info-Record")
                 {

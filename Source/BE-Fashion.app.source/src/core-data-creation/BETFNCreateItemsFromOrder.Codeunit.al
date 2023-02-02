@@ -113,11 +113,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         if BETFNFashionSetup."Brands used" then
             PurchaseLine.TestField("BET FN Brand");
 
-        if PurchaseLine."No." = '' then begin
-            PurchaseLine.TestField("Vendor Item No.");
-            NewNoItemNo := CreateNewItemNo(PurchaseLine."Item Category Code", NoSeries);
-        end else
-            NewNoItemNo := PurchaseLine."No.";
+        NewNoItemNo := PurchaseLine."No.";
 
         OnBeforeCreateNewItemFromOrderLine(PurchaseLine);
 
@@ -283,6 +279,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnAfterCreateItemFromOrderLine(PurchaseLine, Item);
     end;
 
+    [Obsolete('#18446', '21.1')]
     procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
     var
         InventorySetup_LT: Record "Inventory Setup";

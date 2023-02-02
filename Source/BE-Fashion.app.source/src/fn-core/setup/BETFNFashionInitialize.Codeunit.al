@@ -16,8 +16,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
             FashionSetup_GT."Default Distribution Option" := FashionSetup_GT."Default Distribution Option"::Ranking;
             FashionSetup_GT."Create EAN card automaticly" := true;
             //FashionSetup_GT."Default Colour" := '000'; //BEDAV CLI 30.09.15
-            FashionSetup_GT."Item Numbering" := FashionSetup_GT."Item Numbering"::Item;
-
             CreateItemTracking();
             CreateNoSeries();
 
