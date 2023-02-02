@@ -16,6 +16,9 @@ page 5232576 "BET FN Model Picture"
     PageType = Card;
     SourceTable = Item;
     UsageCategory = None;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#15365 Pending removal - page will be removed in future.';
+    ObsoleteTag = '21.1';
 
     layout
     {

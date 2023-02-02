@@ -792,6 +792,11 @@ page 5138671 "BET FN Model Card"
                     Image = Picture;
                     RunObject = Page "BET FN Model Picture";
                     RunPageLink = "No." = FIELD("No.");
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 group("E&ntries")
                 {
