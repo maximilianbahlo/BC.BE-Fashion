@@ -359,6 +359,19 @@ page 5594100 "BET FN Pull Back"
                 RunPageView = sorting("No.");
                 ApplicationArea = All;
                 ToolTip = 'Statistic.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
+                ObsoleteTag = '21.3';
+            }
+            action(Statistics)
+            {
+                Caption = 'Statistic';
+                Image = Statistics;
+                RunObject = Page "BET FN Pull Back Statistic";
+                RunPageLink = "No." = field("No.");
+                RunPageView = sorting("No.");
+                ApplicationArea = All;
+                ToolTip = 'Statistic.';
             }
         }
         area(Promoted)
@@ -394,6 +407,12 @@ page 5594100 "BET FN Pull Back"
                 Caption = 'Reports';
 
                 actionref(Action71536_Promoted; Action71536)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
+                    ObsoleteTag = '21.3';
+                }
+                actionref(Statistics_Promoted; Statistics)
                 {
                 }
                 actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
