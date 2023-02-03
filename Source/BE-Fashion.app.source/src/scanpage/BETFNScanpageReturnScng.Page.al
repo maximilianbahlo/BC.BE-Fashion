@@ -269,6 +269,21 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'De&lete package';
                     Tooltip = 'De&lete package';
                     Image = Delete;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22626 Pending removal - action will be replaced by new action De&lete package';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    begin
+                        DeletePackage();
+                    end;
+                }
+                action("De&lete package")
+                {
+                    ApplicationArea = All;
+                    Caption = 'De&lete package';
+                    Tooltip = 'De&lete package';
+                    Image = Delete;
 
                     trigger OnAction()
                     begin
@@ -394,6 +409,12 @@ page 5407510 "BET FN Scanpage Return Scng"
                 {
                 }
                 actionref("Paket &löschen_Promoted"; "Paket &löschen")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22626 Pending removal - action will be replaced by new action De&lete package';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("De&lete package_Promoted"; "De&lete package")
                 {
                 }
                 actionref("Open Whse. Shipment for posting_Promoted"; "Open Whse. Shipment for posting")
