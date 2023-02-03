@@ -73,25 +73,24 @@ steps:
       vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
       vstsPackageVersion: '$(BCControladdinsVersion)' 
   - task: UniversalPackages@0
-    displayName: 'Download FastBuild UniversalPackage'
     inputs:
       command: 'download'
-      downloadDirectory: '$(System.DefaultWorkingDirectory)'
+      downloadDirectory: '$(Agent.BuildDirectory)\BC.DevToolkit'
       feedsToUse: 'internal'
-      vstsFeed: 'c96582ee-21e0-4af1-b6ca-3b36f961ba13/6ddfe9aa-bfc7-400a-994a-6923a5ca516d'
-      vstsFeedPackage: 'af723ab3-16fc-4eae-94a7-bbfa9fa42db8'
+      vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+      vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
       vstsPackageVersion: '*'
   - task: PowerShell@2
     displayName: 'Call FastBuild2.ps1'
     condition: eq(variables['IsInsider'], '')
     inputs:
-      filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
+      filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\FastBuild\FastBuild2.ps1'
       arguments: '-ArtifactCountry $(ArtifactCountry) -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PowerShell@2
     displayName: 'Call FastBuild2.ps1 insider'
     condition: eq(variables['IsInsider'], 'true')
     inputs:
-      filePath: '$(System.DefaultWorkingDirectory)\FastBuild\FastBuild2.ps1'
+      filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\FastBuild\FastBuild2.ps1'
       arguments: '-SasToken "$(SasToken)" -ArtifactSelect "$(ArtifactSelect)" -ArtifactCountry "$(ArtifactCountry)" -RepoName "$(Build.Repository.Name)" -WorkDir "$(Agent.BuildDirectory)\work\" -ResultDir "$(Build.ArtifactStagingDirectory)" -artifactBasePath "$(ArtifactBasePath)" -BCContainerhelperPath "$(BCContainerhelperPath)" -BuildID $(Build.BuildId) -SourceDir $(Build.SourcesDirectory) -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)'
   - task: PublishPipelineArtifact@1
     displayName: 'Publish artifacts'
