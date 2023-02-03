@@ -175,6 +175,21 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = '&Wareneingang errichten';
                     Tooltip = '&Wareneingang errichten';
                     Image = NewReceipt;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22623 Pending removal - action will be replaced by new action Create Whse. Receipt';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    begin
+                        Rec.CreateWhseReceipt(Rec); //BEDAV FD 17.12.15
+                    end;
+                }
+                action("Create Whse. Receipt")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Whse. Receipt';
+                    Tooltip = 'Create Whse. Receipt';
+                    Image = NewReceipt;
 
                     trigger OnAction()
                     begin
@@ -277,6 +292,12 @@ page 5079393 "BET FN Receipt Book Card"
                 {
                 }
                 actionref("&Wareneingang errichten_Promoted"; "&Wareneingang errichten")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22623 Pending removal - action will be replaced by new action Create Whse. Receipt';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Create Whse. Receipt_Promoted"; "Create Whse. Receipt")
                 {
                 }
                 actionref("Create &Sanction List_Promoted"; "Create &Sanction List")
