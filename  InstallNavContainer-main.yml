@@ -1,0 +1,48 @@
+pool:
+  name: BC.BE-Fashion-Demo
+
+resources:
+  repositories:
+  - repository: BC-DevToolkit
+    type: git
+    name: BC.DevToolkit/BC.DevToolkit
+    ref: master
+
+extends:
+  template: /Pipeline/templates/InstallNavContainer.yml@BC-DevToolkit
+  parameters:
+    BaseFolder: 'D:\Apps\'
+    ArtifactVersion: '21.3'
+    ArtifactCountry: 'de'
+    ArtifactType: 'sandbox'
+    ArtifactStorageAccount: 'bcartifacts'
+    ArtifactSelect: 'Latest'
+    AuthMethode: 'NavUserPassword'
+    ProjectName: 'main-cloud'
+    WebClientPort: '8121'
+    SecureWebClientPort: '8483'
+    FileSharePort: '8120'
+    ManagementServicesPort: '7085'
+    ClientServicesPort: '7086'
+    SoapServicesPort: '7087'
+    ODataServicesPort: '7088'
+    DeveloperServicesPort: '7089'
+    DatabasePort: '1473'
+    SqlImage: 'beterna.azurecr.io/mssql:2019-rtm'
+    artifactBasePath: 'D:\bcartifacts.cache'
+    IsPipeline: true
+    GitRepository: 'https://BE-terna-Development@dev.azure.com/BE-terna-Development/BC.BE-Fashion/_git/BC.BE-Fashion'
+    BCMemoryLimit: '10G' 
+    SQLMemoryLimit: '10G'
+    PW: 'Nlsystem!1'
+    DatabaseBackup: 'D:\Demo Databases\21.3\'
+    downloadDevToolkit:
+    - task: UniversalPackages@0
+      displayName: Get DevToolkit
+      inputs:
+        command: 'download'
+        downloadDirectory: '$(Agent.BuildDirectory)\BC.DevToolkit'
+        feedsToUse: 'internal'
+        vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
+        vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
+        vstsPackageVersion: '*'
