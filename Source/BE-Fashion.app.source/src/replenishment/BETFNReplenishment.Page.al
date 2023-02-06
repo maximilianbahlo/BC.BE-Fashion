@@ -224,6 +224,20 @@ page 5079363 "BET FN Replenishment"
                     RunObject = Page "Purchase List";
                     RunPageLink = "Document Type" = CONST(Order),
                                   "BET FN Replenishment No" = FIELD("No.");
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22079 Pending removal - action will be removed in future.';
+                    ObsoleteTag = '21.1';
+                }
+                action("Purchase Orders - new")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders';
+                    Image = Document;
+                    RunObject = Page "Purchase Order List";
+                    RunPageLink = "Document Type" = CONST(Order),
+                                  "BET FN Replenishment No" = FIELD("No.");
                 }
                 action("Transfer Orders")
                 {
