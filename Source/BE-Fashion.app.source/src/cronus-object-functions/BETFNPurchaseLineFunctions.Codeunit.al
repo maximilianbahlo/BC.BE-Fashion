@@ -1244,6 +1244,35 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    procedure CalcUnitCostConsignment(var PurchaseLine: Record "Purchase Line")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        Currency: Record Currency;
+        CurrExchRate: Record "Currency Exchange Rate";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        UnitCost, UnitPrice : Decimal;
+    begin
+        if (PurchaseLine.Type <> PurchaseLine.Type::Item) then
+            exit;
+
+        if (PurchaseLine."BET FN Retail Consignment Type" = PurchaseLine."BET FN Retail Consignment Type"::" ") then
+            exit;
+
+        UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(PurchaseLine."Buy-from Vendor No.", '', PurchaseHeader."Posting Date", PurchaseLine."VAT Bus. Posting Group", PurchaseLine."VAT Prod. Posting Group", PurchaseLine."BET FN Gross Sales Price LCY", PurchaseLine."BET FN Gross Sales Price LCY");
+
+        if UnitCost <> 0 then begin
+            if PurchaseHeader."Currency Code" <> '' then
+                UnitCost := Round(CurrExchRate.ExchangeAmtLCYToFCY(PurchaseHeader."Posting Date", PurchaseHeader."Currency Code", UnitCost,
+                  PurchaseHeader."Currency Factor"), Currency."Amount Rounding Precision");
+            if PurchaseHeader."Prices Including VAT" then begin
+                GeneralLedgerSetup.Get();
+                UnitCost := Round(UnitCost * (1 + PurchaseLine."VAT %" / 100), GeneralLedgerSetup."Unit-Amount Rounding Precision");
+            end;
+            PurchaseLine.Validate("Direct Unit Cost", UnitCost);
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin

@@ -629,6 +629,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                             PurchaseLineFunctions_LC.CalculateProfit_FN(Rec);
                         "BET FN Label Price LCY" := "BET FN Gross Sales Price LCY";
                     end; // BEDAV TK 05.04.2016 Ticket 573
+
+                PurchaseLineFunctions_LC.CalcUnitCostConsignment(Rec);
             end;
         }
         field(5079351; "BET FN FDim1"; Code[20])
