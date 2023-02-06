@@ -797,7 +797,15 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         field(5079414; "BET FN Real Gs Sales Pr LCY"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Realized Gross Sales Price (L.';
+            Caption = 'Realized Gross Sales Price (LCY)';
+
+            trigger OnValidate()
+            var
+                BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+            begin
+                if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
+                    BETFNSalesLineFunctions.CalcUnitCostConsignment(Rec);
+            end;
         }
         field(5079415; "BET FN Posted Whse Shpt No"; Code[20])
         {

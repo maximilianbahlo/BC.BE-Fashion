@@ -295,6 +295,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
                 VATPostingSetup_LT: Record "VAT Posting Setup";
+                BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
             begin
                 if "Entry Type" = "Entry Type"::Sale then begin
                     Item_LT.Get("Item No.");
@@ -331,6 +332,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     "BET FN Discount Amount Gs LCY" := 0;
 
                 "BET FN Valuation Price" := "BET FN Gross Sales Price LCY";
+
+                if (Rec."BET FN Gross Sales Price LCY" <> xRec."BET FN Gross Sales Price LCY") then
+                    BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
             end;
         }
         field(5079330; "BET FN Real Gs Sales Pr LCY"; Decimal)
@@ -344,6 +348,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
                 VATPostingSetup_LT: Record "VAT Posting Setup";
+                BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
                 OldUnitPrice_L: Decimal;
                 NewUnitPrice_L: Decimal;
             begin
@@ -407,6 +412,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     Validate("Unit Amount");
                     // end;  // BEDAV TK 06.07.2015
                 end;
+
+                if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
+                    BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
             end;
         }
         field(5079331; "BET FN Gross Staff Disc Gr LCY"; Decimal)

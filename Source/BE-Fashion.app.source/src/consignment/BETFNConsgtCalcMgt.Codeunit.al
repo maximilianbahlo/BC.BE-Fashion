@@ -68,6 +68,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     procedure ConvertAmountByTax("VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; var Amount: Decimal)
     var
         VATPostingSetup: Record "VAT Posting Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
         PricesInclVATErr: Label 'Prices including VAT cannot be calculated because the VAT Calculation Type field contains %1.',
             Comment = '%1 - VAT Calculation Type field value';
     begin
@@ -76,15 +77,12 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
         case VATPostingSetup."VAT Calculation Type" of
             VATPostingSetup."VAT Calculation Type"::"Sales Tax":
                 Error(PricesInclVATErr, VATPostingSetup."VAT Calculation Type");
-            VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT":
-                begin
-                    VATPostingSetup."VAT %" := 0;
-                    Amount := Amount / (1 / 100);
-                end;
+            VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT",
             VATPostingSetup."VAT Calculation Type"::"Normal VAT",
             VATPostingSetup."VAT Calculation Type"::"Full VAT":
                 begin
-                    Amount := Amount / (1 + VATPostingSetup."VAT %" / 100);
+                    GeneralLedgerSetup.Get();
+                    Amount := Round(Amount / (1 + VATPostingSetup."VAT %" / 100), GeneralLedgerSetup."Unit-Amount Rounding Precision");
                 end;
         end;
     end;

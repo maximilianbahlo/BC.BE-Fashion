@@ -374,6 +374,47 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    procedure CalcUnitCostConsignment(var SalesLine: Record "Sales Line")
+    var
+        Item: Record Item;
+        SalesHeader: Record "Sales Header";
+        Currency: Record Currency;
+        CurrExchRate: Record "Currency Exchange Rate";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        UnitCost, UnitPrice : Decimal;
+    begin
+        if (SalesLine.Type <> SalesLine.Type::Item) then
+            exit;
+
+        if (SalesLine."BET FN Retail Consignment Type" = SalesLine."BET FN Retail Consignment Type"::" ") then
+            exit;
+
+        SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+        Item.Get(SalesLine."No.");
+
+        CalcRealizedGrossSalesPrice_FN(SalesLine);
+
+        if SalesHeader."Currency Code" <> '' then begin
+            Currency.InitRoundingPrecision();
+            UnitPrice := Round(CurrExchRate.ExchangeAmtFCYToLCY(SalesHeader."Posting Date", SalesHeader."Currency Code", SalesLine."Unit Price",
+              SalesHeader."Currency Factor"), Currency."Amount Rounding Precision")
+        end else
+            UnitPrice := SalesLine."Unit Price";
+
+        if SalesHeader."Prices Including VAT" then
+            UnitPrice := SalesLine."BET FN Real Gs Sales Pr LCY"
+        else begin
+            GeneralLedgerSetup.Get();
+            UnitPrice := Round(UnitPrice / (1 + SalesLine."VAT %" / 100), GeneralLedgerSetup."Unit-Amount Rounding Precision");
+        end;
+
+        UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(Item."Vendor No.", '', SalesHeader."Posting Date", SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group", UnitPrice, SalesLine."BET FN Real Gs Sales Pr LCY");
+
+        if UnitCost <> 0 then
+            SalesLine.Validate("Unit Cost (LCY)", UnitCost);
+    end;
+
     procedure MatrixOpenPrefacing_FN(SalesLine_PT: Record "Sales Line")
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";

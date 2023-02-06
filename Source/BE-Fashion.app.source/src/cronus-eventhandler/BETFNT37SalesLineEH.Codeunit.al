@@ -234,6 +234,24 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Unit Price', false, false)]
+    local procedure OnAfterValidateUnitPrice_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+    begin
+        if (Rec."Unit Price" <> xRec."Unit Price") then
+            SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    local procedure OnAfterValidatePostingDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+    begin
+        if (Rec."Posting Date" <> xRec."Posting Date") then
+            SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Unit of Measure', false, false)]
     local procedure OnAfterValidateUnitOfMeasureCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var

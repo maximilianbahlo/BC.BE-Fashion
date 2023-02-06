@@ -537,6 +537,40 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
+    procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+        IsHandled := false;
+        if CalcUnitCostConsignment(ItemJnlLine) then
+            IsHandled := true;
+    end;
+
+    procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"): Boolean
+    var
+        Item: Record Item;
+        VATPostingSetup: Record "VAT Posting Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        UnitCost, UnitPrice, RealizedItemJnlLineAmount : Decimal;
+    begin
+        if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
+            exit(false);
+
+        if (ItemJnlLine."BET FN Retail Consignment Type" = ItemJnlLine."BET FN Retail Consignment Type"::" ") then
+            exit(false);
+
+        Item.Get(ItemJnlLine."Item No.");
+
+        CalcGrossSalesPrices_FN(ItemJnlLine);
+
+        UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(Item."Vendor No.", '', ItemJnlLine."Posting Date", ItemJnlLine."BET FN VAT Bus Posting Gr Pr", ItemJnlLine."BET FN VAT Prod Posting Group", ItemJnlLine."BET FN Gross Sales Price LCY", ItemJnlLine."BET FN Real Gs Sales Pr LCY");
+
+        if UnitCost <> 0 then begin
+            ItemJnlLine.Validate("Unit Cost", UnitCost);
+            exit(true);
+        end else
+            exit(false);
+    end;
+
     procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020

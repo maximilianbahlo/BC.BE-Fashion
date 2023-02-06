@@ -87,6 +87,9 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get Gross Sales Price for Posting Date.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForPostingDate(Rec, xRec);
+
+        if (Rec."Posting Date" <> xRec."Posting Date") then
+            ItemJournalLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
