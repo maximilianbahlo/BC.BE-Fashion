@@ -1247,6 +1247,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         IsNotValidErr: Label 'is not valid';
         MultipleItemsErr: Label 'There are multiple items for %1 %2 %3 %4.', Comment = '%1 %2 %3 %4';
     begin
+
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
         if INPRICATLine_PT."EAN existing" then
@@ -1321,7 +1322,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 Item_LT."Net Weight" := INPRICATLine_PT."Gross Weight (int.)";
 
                 Item_LT.Modify();
-
             end;
 
             INPRICATLine_PT."Item No. (internal)" := Item_LT."No.";
@@ -1331,7 +1331,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             Item_LT.Validate("BET FN Model Status", Item_LT."BET FN Model Status"::Preparation);
             Item_LT.Modify();
-
+            OnAfterProcessINPricatLineForItem(INPRICATLine_PT, Item_LT);
         end;
     end;
 
@@ -1385,6 +1385,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             ColoursAssigned_LT."Colour Description" := INPRICATLine_PT."Colour Description (int.)";
             ColoursAssigned_LT.Insert();
         end;
+        OnAfterInsertColoursAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
 
         Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
         Vendor_LT.TestField("BET FN Use Vendor Colours");
@@ -1423,7 +1424,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT."EAN created" := true;
         INPRICATLine_PT."EAN Creation Date" := WorkDate();
         INPRICATLine_PT."EAN Creation Time" := Time();
-
+        OnAfterCreateVariant(INPRICATLine_PT);
         //Funktion zur Anlage von VK-Preisen zu implementieren
         UpdatePriceTables(INPRICATLine_PT);
     end;
@@ -1994,6 +1995,21 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                                                                                                                                                            StartingDate: Date;
                                                                                                                                                                                                            GrSalesPrice: Decimal;
                                                                                                                                                                                                            SuggestedRetailPrice: Decimal);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessINPricatLineForItem(var INPRICATLine: Record "BET FN IN PRICAT Line"; var Item: Record Item);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertColoursAssigned(var INPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item; var BETFNColoursAssigned: Record "BET FN Colours Assigned");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateVariant(var INPRICATLine: Record "BET FN IN PRICAT Line");
     begin
     end;
 }
