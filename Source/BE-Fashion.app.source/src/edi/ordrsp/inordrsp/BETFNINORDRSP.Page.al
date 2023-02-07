@@ -295,6 +295,24 @@ page 5079478 "BET FN IN ORDRSP"
                     Tooltip = '&Verarbeite IN ORDRSP';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22596 Pending removal - action will be replaced by new action Process IN ORDRSP';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
+                    begin
+                        INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
+                    end;
+                }
+                action("&Process IN ORDRSP")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process IN ORDRSP';
+                    Tooltip = '&Process IN ORDRSP';
+                    Image = New;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -347,6 +365,12 @@ page 5079478 "BET FN IN ORDRSP"
                 {
                 }
                 actionref("&Verarbeite IN ORDRSP_Promoted"; "&Verarbeite IN ORDRSP")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22596 Pending removal - action will be replaced by new action Process IN ORDRSP';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("&Process IN ORDRSP_Promoted"; "&Process IN ORDRSP")
                 {
                 }
             }
