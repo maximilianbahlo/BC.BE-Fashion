@@ -121727,13 +121727,13 @@
         </trans-unit>
         <trans-unit id="Page 4265956724 - Action 733738656 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update inherited distribution center address.</source>
-          <target state="translated">Erbsenadresse für geerbte Distribution aktualisieren.</target>
+          <target state="translated">Geerbte Zentrallageradressen aktualisieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Structure List - Action Update inherited distribution center - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4265956724 - Action 733738656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update inherited distribution center address.</source>
-          <target state="translated">Erbsenadresse für geerbte Distribution aktualisieren.</target>
+          <target state="translated">Geerbte Zentrallageradressen aktualisieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Customer Structure List - Action Update inherited distribution center - Property Caption</note>
         </trans-unit>
