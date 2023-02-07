@@ -928,6 +928,25 @@ page 5138671 "BET FN Model Card"
                         ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
+                        ObsoleteTag = '21.3';
+
+                        trigger OnAction()
+                        var
+                            ItemStatistics: Page "Item Statistics";
+                        begin
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
+                        end;
+                    }
+                    action("Item Statistics")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Statistics';
+                        ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
+                        Image = Statistics;
+                        ShortCutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -1964,6 +1983,12 @@ page 5138671 "BET FN Model Card"
                 {
                 }
                 actionref(Action1117300147_Promoted; Action1117300147)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }
                 actionref("Items by colours and sizes_Promoted"; "Items by colours and sizes")
