@@ -272,6 +272,29 @@ page 5079474 "BET FN IN INVRPT List"
                 Tooltip = '2 - &Verarbeite IN INVRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+                    ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                    ProcessInInvrptDocQst: Label 'Do you want to process %1 IN INVRPT Documents?', Comment = '%1';
+                begin
+                    ININVRPTHeader_LT.Reset();
+                    CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
+                    if Confirm(ProcessInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then
+                        ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
+                end;
+            }
+            action("2 - &Process IN INVRPT (Selection)")
+            {
+                ApplicationArea = All;
+                Caption = '2 - &Process IN INVRPT (Selection)';
+                Tooltip = '2 - &Process IN INVRPT (Selection)';
+                Image = New;
+                ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
@@ -314,6 +337,12 @@ page 5079474 "BET FN IN INVRPT List"
                 {
                 }
                 actionref("2 - &Verarbeite IN INVRPT (Selection)_Promoted"; "2 - &Verarbeite IN INVRPT (Selection)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("2 - &Process IN INVRPT (Selection)_Promoted"; "2 - &Process IN INVRPT (Selection)")
                 {
                 }
             }
