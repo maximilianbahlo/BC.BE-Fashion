@@ -363,6 +363,24 @@ page 5079467 "BET FN IN SLSRPT"
                     Tooltip = '&Verarbeite IN SLSRPT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22600 Pending removal - action will be replaced by new action Process IN SLSRPT';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                    begin
+                        INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                    end;
+                }
+                action("&Process IN SLSRPT")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process IN SLSRPT';
+                    Tooltip = '&Process IN SLSRPT';
+                    Image = New;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -415,6 +433,12 @@ page 5079467 "BET FN IN SLSRPT"
                 {
                 }
                 actionref("&Verarbeite IN SLSRPT_Promoted"; "&Verarbeite IN SLSRPT")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22600 Pending removal - action will be replaced by new action Process IN SLSRPT';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("&Process IN SLSRPT_Promoted"; "&Process IN SLSRPT")
                 {
                 }
                 actionref("Sales Orders / Return Orders_Promoted"; "Sales Orders / Return Orders")
