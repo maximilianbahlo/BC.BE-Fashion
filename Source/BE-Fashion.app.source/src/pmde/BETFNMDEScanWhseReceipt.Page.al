@@ -142,6 +142,23 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 Caption = 'Statistik';
                 Tooltip = 'Statistik';
                 Image = Line;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22620 Pending removal - action will be replaced by new action Statistics';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    MDEWhseReceiptProcessMgt_LC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
+                begin
+                    MDEWhseReceiptProcessMgt_LC.ShowWhsereceiptStatistic(TempMDEProcess_GTT);
+                end;
+            }
+            action(Statistics)
+            {
+                ApplicationArea = All;
+                Caption = 'Statistics';
+                Tooltip = 'Statistics';
+                Image = Line;
 
                 trigger OnAction()
                 var
@@ -166,6 +183,12 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                 Caption = 'Reports';
 
                 actionref(Statistik_Promoted; Statistik)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22620 Pending removal - action will be replaced by new action Statistics';
+                    ObsoleteTag = '21.3';
+                }
+                actionref(Statistics_Promoted; Statistics)
                 {
                 }
             }
