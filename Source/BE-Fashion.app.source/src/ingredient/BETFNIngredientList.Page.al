@@ -351,6 +351,25 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#22611 Pending removal - action will be replaced by new action Item Statistics';
+                        ObsoleteTag = '21.3';
+
+                        trigger OnAction()
+                        var
+                            ItemStatistics: Page "Item Statistics";
+                        begin
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
+                        end;
+                    }
+                    action("Item Statistics")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Statistics';
+                        Tooltip = 'Statistics';
+                        Image = Statistics;
+                        ShortCutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -940,6 +959,12 @@ page 5232585 "BET FN Ingredient List"
                 {
                 }
                 actionref(Action5079247_Promoted; Action5079247)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22611 Pending removal - action will be replaced by new action Item Statistics';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }
                 actionref("Advanced Inventory Information_Promoted"; "Advanced Inventory Information")
