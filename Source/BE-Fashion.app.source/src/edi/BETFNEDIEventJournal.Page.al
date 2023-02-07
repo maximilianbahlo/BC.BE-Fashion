@@ -108,6 +108,22 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Open assigned Documents';
                 Tooltip = 'Open assigned Documents';
                 Image = OpenJournal;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                begin
+                    // BEDAV OL CZ 21.01.15
+                    OpenDocuments();
+                end;
+            }
+            action("Open Assigned Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Open assigned Documents';
+                Tooltip = 'Open assigned Documents';
+                Image = OpenJournal;
 
                 trigger OnAction()
                 begin
@@ -116,6 +132,22 @@ page 5079499 "BET FN EDI Event Journal"
                 end;
             }
             action("Öffne archivierte Belege")
+            {
+                ApplicationArea = All;
+                Caption = 'Open archived Documents';
+                Tooltip = 'Open archived Documents';
+                Image = OpenWorksheet;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                begin
+                    // BEDAV OL CZ 21.01.15
+                    OpenArchivedDocuments();
+                end;
+            }
+            action("Open Archived Documents")
             {
                 ApplicationArea = All;
                 Caption = 'Open archived Documents';
@@ -157,8 +189,20 @@ page 5079499 "BET FN EDI Event Journal"
 
                 actionref("Öffne zugeh. Belege_Promoted"; "Öffne zugeh. Belege")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Open Assigned Documents_Promoted"; "Open Assigned Documents")
+                {
                 }
                 actionref("Öffne archivierte Belege_Promoted"; "Öffne archivierte Belege")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Open Archived Documents_Promoted"; "Open Archived Documents")
                 {
                 }
                 actionref("Set Error Entries Finished By_Promoted"; "Set Error Entries Finished By")
