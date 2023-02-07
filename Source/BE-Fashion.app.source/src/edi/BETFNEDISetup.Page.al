@@ -750,6 +750,23 @@ page 5079440 "BET FN EDI Setup"
                 Caption = 'Define EDI Error Codes';
                 Tooltip = 'Define EDI Error Codes';
                 Image = Default;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    TempEDIErrorCodes_LTT: Record "BET FN EDI Error Codes" temporary;
+                begin
+                    TempEDIErrorCodes_LTT.CreateEdiErrorCodes();
+                end;
+            }
+            action("Define EDI Error Codes")
+            {
+                ApplicationArea = All;
+                Caption = 'Define EDI Error Codes';
+                Tooltip = 'Define EDI Error Codes';
+                Image = Default;
 
                 trigger OnAction()
                 var
@@ -800,6 +817,12 @@ page 5079440 "BET FN EDI Setup"
                 Caption = 'Process';
 
                 actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Define EDI Error Codes_Promoted"; "Define EDI Error Codes")
                 {
                 }
                 actionref("Delete History Data_Promoted"; "Delete History Data")
