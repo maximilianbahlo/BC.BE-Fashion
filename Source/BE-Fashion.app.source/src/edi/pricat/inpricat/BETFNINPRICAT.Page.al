@@ -198,6 +198,24 @@ page 5079450 "BET FN IN PRICAT"
                     Tooltip = '&Verarbeite IN PRICAT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    begin
+                        INPRICATMgt_LC.ProcessInPricat(Rec, false, false);
+                    end;
+                }
+                action("&Process IN PRICAT")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process IN PRICAT';
+                    Tooltip = '&Process IN PRICAT';
+                    Image = New;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -225,6 +243,27 @@ page 5079450 "BET FN IN PRICAT"
                     ApplicationArea = All;
                     Caption = '&Beleg manuell archivieren';
                     Tooltip = '&Beleg manuell archivieren';
+                    Image = DeleteAllBreakpoints;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Archive Document Manually';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INPRICATHeader_LT);
+                        RecRef_LTR.GetTable(INPRICATHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+                action("Archive Document Manually")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archive Document Manually';
+                    Tooltip = 'Archive Document Manually';
                     Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
@@ -322,6 +361,12 @@ page 5079450 "BET FN IN PRICAT"
                 {
                 }
                 actionref("&Verarbeite IN PRICAT_Promoted"; "&Verarbeite IN PRICAT")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("&Process IN PRICAT_Promoted"; "&Process IN PRICAT")
                 {
                 }
                 actionref("&Process without Errors_Promoted"; "&Process without Errors")
