@@ -127,6 +127,24 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 Caption = 'Get posted Whse. Receipt';
                 Tooltip = 'Get posted Whse. Receipt';
                 Image = PostedReturnReceipt;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22615 Pending removal - action will be replaced by new action Get Posted Whse. Receipt';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
+                begin
+                    Clear(PickingProposalMgt_LC);
+                    PickingProposalMgt_LC.PickPropItemPresGetPostedWhsRec(Rec);
+                end;
+            }
+            action("Get Posted Whse. Receipt")
+            {
+                ApplicationArea = All;
+                Caption = 'Get posted Whse. Receipt';
+                Tooltip = 'Get posted Whse. Receipt';
+                Image = PostedReturnReceipt;
 
                 trigger OnAction()
                 var
@@ -144,6 +162,12 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 Caption = 'Process';
 
                 actionref("Geb. Wareneingang holen_Promoted"; "Geb. Wareneingang holen")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22615 Pending removal - action will be replaced by new action Get Posted Whse. Receipt';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Get Posted Whse. Receipt_Promoted"; "Get Posted Whse. Receipt")
                 {
                 }
             }
