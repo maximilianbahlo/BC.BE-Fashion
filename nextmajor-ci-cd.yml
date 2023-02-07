@@ -134,34 +134,30 @@ extends:
       - deployment: DeploymentQA
         displayName: 'Deploy to QA system'
         # creates an environment if it doesn't exist
-        environment: 'main-cloud'
+        environment: 'bcinsider-test'
         strategy:
           runOnce:
             deploy:
               steps:
               - task: DownloadPipelineArtifact@2
-                enabled: false
                 displayName: 'Get compiled apps'
                 inputs:
                   buildType: 'current'
                   artifactName: 'compiled-apps'
                   targetPath: '$(System.ArtifactsDirectory)'
               - task: DeleteFiles@1
-                enabled: false
                 displayName: 'Clear deployment dir'
                 inputs:
-                  SourceFolder: 'D:\Apps\main-cloud\data\deployment\'
+                  SourceFolder: 'D:\Apps\bcinsider-test\data\deployment\'
                   Contents: '*.app'
               - task: CopyFiles@2
-                enabled: false
                 displayName: 'Copy apps to deployment dir'
                 inputs:
                   SourceFolder: '$(System.ArtifactsDirectory)'
                   Contents: '*.app'
-                  TargetFolder: 'D:\Apps\main-cloud\data\deployment\'
+                  TargetFolder: 'D:\Apps\bcinsider-test\data\deployment\'
               - task: PowerShell@2
-                enabled: false
                 displayName: 'Deploy-Apps.ps1'
                 inputs:
-                  filePath: 'D:\Apps\main-cloud\links\Deploy-Apps.ps1'
+                  filePath: 'D:\Apps\bcinsider-test\links\Deploy-Apps.ps1'
                   arguments: '-SyncMode "Add" -SkipTestApps'
