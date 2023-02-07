@@ -239,6 +239,29 @@ page 5079469 "BET FN IN SLSRPT List"
                 Tooltip = '2 - &Verarbeite IN SLSRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22601 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+                    INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                    ProcessInSlsrptDocQst: Label 'Do you want to process %1 IN SLSRPT Documents?', Comment = '%1';
+                begin
+                    INSLSRPTHeader_LT.Reset();
+                    CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
+                    if Confirm(ProcessInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then
+                        INSLSRPTMgt_LC.BatchProcessInSLSRPT(INSLSRPTHeader_LT, false);
+                end;
+            }
+            action("2 - &Process IN SLSRPT (Selection)")
+            {
+                ApplicationArea = All;
+                Caption = '2 - &Process IN SLSRPT (Selection)';
+                Tooltip = '2 - &Process IN SLSRPT (Selection)';
+                Image = New;
+                ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
@@ -281,6 +304,12 @@ page 5079469 "BET FN IN SLSRPT List"
                 {
                 }
                 actionref("2 - &Verarbeite IN SLSRPT (Selection)_Promoted"; "2 - &Verarbeite IN SLSRPT (Selection)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22601 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("2 - &Process IN SLSRPT (Selection)_Promoted"; "2 - &Process IN SLSRPT (Selection)")
                 {
                 }
             }
