@@ -389,6 +389,44 @@ page 5079460 "BET FN IN ORDERS List"
                     Tooltip = '&Verarbeite IN ORDERS (Selection)';
                     Image = NewDocument;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22595 Pending removal - action will be replaced by new action Process IN ORDERS (Selection)';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
+                    begin
+                        //BEDAV BL 07.04.2016
+                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
+                        if INORDERSHeader_LT.FindSet(true) then
+                            if Confirm(CreateSalesOrderQst, false, INORDERSHeader_LT.Count()) then
+                                INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
+                        CurrPage.Update(false);
+
+                        /*statt:
+                        if Confirm(Text001_L,false,TABLECAPTION) then begin
+                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
+                          if INORDERSHeader_LT.FindSet(true) then begin
+                            repeat
+                              INORDERSMgt_LC.CreateSalesOrderFromINORDERS(INORDERSHeader_LT);
+                            until INORDERSHeader_LT.Next() = 0;
+                          end;
+                        end;
+                        CurrPage.Update(false);
+                        */
+
+                    end;
+                }
+                action("&Process IN ORDERS (Selection)")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process IN ORDERS (Selection)';
+                    Tooltip = '&Process IN ORDERS (Selection)';
+                    Image = NewDocument;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -447,6 +485,12 @@ page 5079460 "BET FN IN ORDERS List"
                 {
                 }
                 actionref("&Verarbeite IN ORDERS (Selection)_Promoted"; "&Verarbeite IN ORDERS (Selection)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22595 Pending removal - action will be replaced by new action Process IN ORDERS (Selection)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("&Process IN ORDERS (Selection)_Promoted"; "&Process IN ORDERS (Selection)")
                 {
                 }
             }
