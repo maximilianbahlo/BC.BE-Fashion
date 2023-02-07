@@ -219,6 +219,33 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 Caption = 'Create Purch. Return Orders for Customer Returns';
                 Tooltip = 'Create Purch. Return Orders for Customer Returns';
                 Image = CreateCreditMemo;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22602 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+                    ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+                begin
+                    // Erstellt/Bucht für die Konsignationsware die EK-Reklamationen + EK-Bestellungen
+                    EDIExportEntry_LT.Reset();
+                    CurrPage.SetSelectionFilter(EDIExportEntry_LT);
+
+                    Clear(ConsignmentMgt_LC);
+                    ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT,
+                                                                        '',                             // EntryNoFilter
+                                                                        '',                             // VendorNoFilter
+                                                                        '',                             // LocationCodeFilter
+                                                                        '');                            // PostingDateFilter
+                end;
+            }
+            action("Create Purch. Return Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Purch. Return Orders for Customer Returns';
+                Tooltip = 'Create Purch. Return Orders for Customer Returns';
+                Image = CreateCreditMemo;
 
                 trigger OnAction()
                 var
@@ -245,6 +272,12 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 Caption = 'Process';
 
                 actionref("Erstelle EK-Reklamationen für Kunderückgaben_Promoted"; "Erstelle EK-Reklamationen für Kunderückgaben")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22602 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Create Purch. Return Orders_Promoted"; "Create Purch. Return Orders")
                 {
                 }
             }
