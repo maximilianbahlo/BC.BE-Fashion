@@ -770,6 +770,15 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         CallMatrixCreation();
                     end;
                 }
+                action("&Open Price Management List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Managements';
+                    Tooltip = 'Price Managements';
+                    Image = SalesPrices;
+                    RunObject = Page "BET FN Price Mgt List";
+                    RunPageLink = "From In-Season Controlling" = CONST(true);
+                }
                 action("Propose Reduction")
                 {
                     ApplicationArea = All;
@@ -865,6 +874,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         EntriesModified_G := false;
                     end;
                 }
+
                 // action("Create Restack")
                 // {
                 //    ApplicationArea = All;
@@ -923,26 +933,17 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         }
         area(navigation)
         {
-            group(Action1117300084)
-            {
-                action("&Open Price Management List")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Open Price Management List';
-                    Tooltip = '&Open Price Management List';
-                    Image = SalesPrices;
-                    RunObject = Page "BET FN Price Mgt List";
-                    RunPageLink = "From In-Season Controlling" = CONST(true);
-                }
-                // action("&Open Restack List")
-                // {
-                //    ApplicationArea = All;
-                //     Caption = '&Open Restack List';
-                // Tooltip = '&Open Restack List';
-                //     Image = Shipment;
-                //     Visible = false;
-                // }
-            }
+
+
+            // action("&Open Restack List")
+            // {
+            //    ApplicationArea = All;
+            //     Caption = '&Open Restack List';
+            // Tooltip = '&Open Restack List';
+            //     Image = Shipment;
+            //     Visible = false;
+            // }
+
         }
         area(Promoted)
         {
@@ -957,6 +958,9 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 {
                 }
                 actionref("Create Reductions_Promoted"; "Create Reductions")
+                {
+                }
+                actionref("Open Price Management List"; "&Open Price Management List")
                 {
                 }
             }
