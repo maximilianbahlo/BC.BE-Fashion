@@ -101,6 +101,20 @@ page 5079312 "BET FN Item Distribution List"
                 Caption = 'Distribution Entries';
                 Tooltip = 'Show Distribution Entries';
                 Image = Entries;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22613 Pending removal - action will be replaced by new action Distribution Entries';
+                ObsoleteTag = '21.3';
+                RunObject = Page "BET FN Distribution Entry List";
+                RunPageLink = "Distribution No." = FIELD("No."),
+                              "Allocation Type" = FIELD("Allocation Type");
+                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+            }
+            action("Distribution Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Distribution Entries';
+                Tooltip = 'Distribution Entries';
+                Image = Entries;
                 RunObject = Page "BET FN Distribution Entry List";
                 RunPageLink = "Distribution No." = FIELD("No."),
                               "Allocation Type" = FIELD("Allocation Type");
@@ -114,6 +128,12 @@ page 5079312 "BET FN Item Distribution List"
                 Caption = 'Process';
 
                 actionref(Verteilerposten_Promoted; Verteilerposten)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22613 Pending removal - action will be replaced by new action Distribution Entries';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Distribution Entries_Promoted"; "Distribution Entries")
                 {
                 }
             }
