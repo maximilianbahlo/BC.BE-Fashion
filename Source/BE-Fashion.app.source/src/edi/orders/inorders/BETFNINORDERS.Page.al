@@ -466,6 +466,28 @@ page 5079458 "BET FN IN ORDERS"
                     Tooltip = '&Verarbeite IN ORDERS';
                     Image = NewDocument;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
+                    ObsoleteTag = '21.3';
+
+                    trigger OnAction()
+                    var
+                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        CreateSalesOrderQst: Label 'Create a Sales Order from %1 %2?', Comment = '%1 %2';
+                    begin
+                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
+                        if Confirm(CreateSalesOrderQst, false, Rec.TableCaption(), Rec."No.") then
+                            INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
+                    end;
+                }
+                action("&Process IN ORDERS")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process IN ORDERS';
+                    Tooltip = '&Process IN ORDERS';
+                    Image = NewDocument;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -522,6 +544,12 @@ page 5079458 "BET FN IN ORDERS"
                 {
                 }
                 actionref("&Verarbeite IN ORDERS_Promoted"; "&Verarbeite IN ORDERS")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("&Process IN ORDERS_Promoted"; "&Process IN ORDERS")
                 {
                 }
             }
