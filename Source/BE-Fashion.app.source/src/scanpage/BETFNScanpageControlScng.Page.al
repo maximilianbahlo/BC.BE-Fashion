@@ -121,6 +121,10 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Tooltip = 'Specifies the Shipping Method.';
                         Caption = 'Shipping Method';
                         Editable = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                        ObsoleteTag = '21.1';
                     }
                     field("Customer No."; Customer_GT."No.")
                     {
@@ -1137,8 +1141,6 @@ page 5407509 "BET FN Scanpage Control Scng"
             if PackageHeader_GT.Get(Input_G) then begin
                 PackageHeader_GT.CalcFields(Quantity);
                 WarehouseShipmentHeader_LT.Get(PackageHeader_GT."Shipment No.");
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipping Agent Name");
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipment Method Desc");
                 if CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();
@@ -1153,8 +1155,6 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         if StrLen(Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
             if WarehouseShipmentHeader_LT.Get(Input_G) then begin                  // Warenausgang
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipping Agent Name");
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipment Method Desc");
                 if CheckStep(1, Input_G) then begin
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();

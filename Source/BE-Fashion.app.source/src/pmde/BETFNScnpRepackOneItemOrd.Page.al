@@ -116,6 +116,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Caption = 'Shipment Agent';
                         Editable = false;
                         ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                        ObsoleteTag = '21.1';
+
                     }
                     field("Shipping Method"; WarehouseShipmentHeader_GT."Shipment Method Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipment Method Desc")
                     {
@@ -123,6 +128,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Caption = 'Shipping Method';
                         Editable = false;
                         ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                        ObsoleteTag = '21.1';
                     }
                     field(CustomerNo; Customer_GT."No.")
                     {
@@ -872,8 +881,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PackageLine_GT := PackageLine_LT;
 
         WarehouseShipmentHeader_LT.Get(PackageLine_LT."Shipment No."); // Warenausgang
-        WarehouseShipmentHeader_LT.CalcFields("BET FN Shipping Agent Name");
-        WarehouseShipmentHeader_LT.CalcFields("BET FN Shipment Method Desc");
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
 
         GetCustomer();

@@ -87,6 +87,11 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Shipping Agent Name.';
                     StyleExpr = LineStyle_G;
+                    Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field(ShippingAgentServiceCode; Rec."Shipping Agent Service Code")
                 {
@@ -142,6 +147,11 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                     ApplicationArea = All;
                     ToolTip = 'Specifies the No. of Lines.';
                     StyleExpr = LineStyle_G;
+                    Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field(TotalQuantityOutstanding; Rec."BET FN Total Quantity Outstd")
                 {

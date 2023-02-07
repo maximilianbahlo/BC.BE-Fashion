@@ -49,27 +49,52 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
                 Editable = false;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN No Of Whse Activ Rqsts"; Rec."BET FN No Of Whse Activ Rqsts")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Whse. Activity Requests.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Qty Of Whse Activ Rqsts"; Rec."BET FN Qty Of Whse Activ Rqsts")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the "Qty. of Whse. Activity Req.".';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
         }
     }

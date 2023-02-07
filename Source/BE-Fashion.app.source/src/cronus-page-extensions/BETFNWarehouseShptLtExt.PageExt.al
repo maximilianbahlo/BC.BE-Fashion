@@ -126,6 +126,11 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipping Agent Name.';
+                Editable = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
         }
 
@@ -135,6 +140,11 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Shipment Method Description.';
+                Editable = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Payment Terms Code"; Rec."BET FN Payment Terms Code")
             {

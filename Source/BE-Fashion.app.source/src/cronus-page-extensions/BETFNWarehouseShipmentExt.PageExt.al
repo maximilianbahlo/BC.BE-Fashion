@@ -226,6 +226,11 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "1 Step Multip. Doc. No.".';
+                    Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
             }
             group("BET FN 2 Step Multipicking")
@@ -236,18 +241,30 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. Whse. Act. Doc.".';
                     Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field("BET FN 2MP Pstd Whse Activ Doc"; Rec."BET FN 2MP Pstd Whse Activ Doc")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. P. W. Act. Doc.".';
                     Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field("BET FN 2MP Pick From Bin"; Rec."BET FN 2MP Pick From Bin")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the "2 Step Multip. Pick From Bin".';
                     Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
             }
         }

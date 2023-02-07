@@ -13,17 +13,32 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
                 Editable = false;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
                 Editable = false;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             group("BET FN User")
             {

@@ -12,16 +12,31 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Whse. Status.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
                 Editable = false;
             }
             field("BET FN Registering By User"; Rec."BET FN Registering By User")
@@ -37,6 +52,11 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the number of Whse. Activity Requests.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
         }
     }

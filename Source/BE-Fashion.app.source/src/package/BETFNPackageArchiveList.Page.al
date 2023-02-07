@@ -117,6 +117,11 @@ page 5232569 "BET FN Package Archive List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies "1 Step Multip. Colour assigned".';
+                    Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field("1 Step Multip. Colour Picture"; Rec."1 Step Multip. Colour Picture")
                 {
@@ -124,6 +129,11 @@ page 5232569 "BET FN Package Archive List"
                     Tooltip = 'Specifies "1 Step Multip. Colour Picture".';
                     ColumnSpan = 1;
                     RowSpan = 1;
+                    Editable = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 field("Package Received Date"; Rec."Package Received Date")
                 {

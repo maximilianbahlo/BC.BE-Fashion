@@ -35,11 +35,21 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Transport Medium Description.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
         }
     }

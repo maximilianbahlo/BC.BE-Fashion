@@ -50,6 +50,11 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if warehouse posting and negative adjustjments are allowed.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field("BET FN Allowance Post Log Cor"; Rec."BET FN Allowance Post Log Cor")
             {

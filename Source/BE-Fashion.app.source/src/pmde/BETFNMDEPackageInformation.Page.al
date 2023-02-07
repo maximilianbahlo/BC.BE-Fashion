@@ -96,6 +96,10 @@ page 5407723 "BET FN MDE Package Information"
                 ApplicationArea = All;
                 Caption = 'Shipment Agent';
                 Editable = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+                ObsoleteTag = '21.1';
             }
             field(GetTextQtyRemOfTotal2; GetTextQtyRemOfTotal())
             {

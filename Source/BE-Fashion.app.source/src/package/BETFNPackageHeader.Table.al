@@ -434,6 +434,9 @@ table 5079415 "BET FN Package Header"
             Caption = '1 Step Multip. Colour assigned';
             Description = 'FN MDE Multipicking 1 Stufig';
             TableRelation = "BET FN Multipicking Colour".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
 
             trigger OnValidate()
             var
@@ -464,6 +467,9 @@ table 5079415 "BET FN Package Header"
             Caption = '1 Step Multip. Colour Picture';
             Description = 'FN MDE Multipicking 1 Stufig';
             SubType = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         #region [pmde]
         field(5407570; "Warehouse Activity No."; Code[20])

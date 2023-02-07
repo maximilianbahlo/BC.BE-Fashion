@@ -22,6 +22,9 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Caption = 'Transport Medium';
             Description = 'FN MDE';
             TableRelation = "BET FN Transport Medium".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232655; "BET FN Transport Medium Desc"; Text[30])
         {
@@ -31,6 +34,9 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232656; "BET FN Warehouse Status"; Option)
         {
@@ -39,6 +45,9 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Description = 'FN MDE';
             OptionCaption = ' ,Released for De-Stacking';
             OptionMembers = " ","Released for De-Stacking";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232657; "BET FN No Of Whse Activ Rqsts"; Integer)
         {
@@ -49,6 +58,9 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232658; "BET FN Warehouse Rplnsht No"; Code[20])
         {
@@ -104,6 +116,9 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         #region [pmde]
         field(5407530; "BET FN Picking Type"; Option)

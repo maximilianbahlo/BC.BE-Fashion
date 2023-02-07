@@ -936,8 +936,6 @@ page 5407510 "BET FN Scanpage Return Scng"
             if PackageHeader_GT.Get(Input_G) then begin
                 PackageHeader_GT.CalcFields(Quantity);
                 WarehouseShipmentHeader_LT.Get(PackageHeader_GT."Shipment No.");
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipping Agent Name");
-                WarehouseShipmentHeader_LT.CalcFields("BET FN Shipment Method Desc");
                 if CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
                     WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
                     GetCustomer();

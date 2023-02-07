@@ -72,6 +72,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Transport Medium';
             Description = 'FN MDE';
             TableRelation = "BET FN Transport Medium".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232655; "BET FN Transport Medium Desc"; Text[30])
         {
@@ -81,6 +84,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232656; "BET FN Warehouse Status"; Option)
         {
@@ -89,6 +95,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             OptionCaption = 'Open,Released for Stacking,Released for Destacking';
             OptionMembers = Open,"Released for Stacking","Released for Destacking";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
 
             trigger OnValidate()
             var
@@ -110,6 +119,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5232658; "BET FN Warehouse Rplnsht No"; Code[20])
         {
@@ -142,6 +154,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         field(5407518; "BET FN MDE Sorting Sequence"; Integer)
         {
@@ -263,6 +278,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
+            ObsoleteTag = '21.1';
         }
         #region [pmde]
         field(5407530; "BET FN Picking Type"; Option)
