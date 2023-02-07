@@ -666,6 +666,25 @@ page 5138672 "BET FN Ingredient Card"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
+                        ObsoleteTag = '21.3';
+
+                        trigger OnAction()
+                        var
+                            ItemStatistics: Page "Item Statistics";
+                        begin
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
+                        end;
+                    }
+                    action("Item Statistics")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Statistics';
+                        Tooltip = 'Statistics';
+                        Image = Statistics;
+                        ShortCutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -1235,6 +1254,12 @@ page 5138672 "BET FN Ingredient Card"
                 {
                 }
                 actionref(Action5079245_Promoted; Action5079245)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }
                 actionref("Advanced Inventory Information_Promoted"; "Advanced Inventory Information")
