@@ -175,6 +175,18 @@ page 5232717 "BET FN Picking Proposal"
                     Image = PostedInventoryPick;
                     RunObject = Page "BET FN Pickg Prpsl Item Presel";
                     RunPageLink = "Picking Proposal No." = FIELD("No.");
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
+                    ObsoleteTag = '21.3';
+                }
+                action("Pick. Prop. Preselection")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Picking Proposal Preselection';
+                    Tooltip = 'Picking Proposal Preselection';
+                    Image = PostedInventoryPick;
+                    RunObject = Page "BET FN Pickg Prpsl Item Presel";
+                    RunPageLink = "Picking Proposal No." = FIELD("No.");
                 }
                 action("Set Filters")
                 {
@@ -242,6 +254,12 @@ page 5232717 "BET FN Picking Proposal"
                 Caption = 'Process';
 
                 actionref("Kom. Vorschl. Input_Promoted"; "Kom. Vorschl. Input")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Pick. Prop. Preselection_Promoted"; "Pick. Prop. Preselection")
                 {
                 }
                 actionref("Set Filters_Promoted"; "Set Filters")
