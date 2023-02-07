@@ -251,6 +251,31 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Caption = 'Fehlmenge';
                 ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22617 Pending removal - action will be replaced by new action Missing Quantity';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
+                begin
+                    DeactivateScan_G := true;
+                    TempBETFNMDEProcess."Is Stock Out" := true;
+                    if not MDEPostDocuments_LC.Run(TempBETFNMDEProcess) then begin
+
+                        ClearPutBox();
+                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
+                        TempBETFNMDEProcess."Is Stock Out" := false;
+                    end;
+                    DeactivateScan_G := false;
+                end;
+            }
+            action("Missing Quantity")
+            {
+                ApplicationArea = All;
+                Caption = 'Missing Quantity';
+                ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
+                Image = UntrackedQuantity;
 
                 trigger OnAction()
                 var
@@ -278,6 +303,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 {
                 }
                 actionref(Fehlmenge_Promoted; Fehlmenge)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22617 Pending removal - action will be replaced by new action Missing Quantity';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Missing Quantity_Promoted"; "Missing Quantity")
                 {
                 }
             }
