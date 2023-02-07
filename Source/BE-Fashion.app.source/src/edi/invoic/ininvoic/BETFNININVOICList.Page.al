@@ -462,6 +462,28 @@ page 5079491 "BET FN IN INVOIC List"
                 Tooltip = 'Verarbeite IN INVOIC (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+                    ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
+                begin
+                    ININVOICHeader_LT.Reset();
+                    CurrPage.SetSelectionFilter(ININVOICHeader_LT);
+                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then
+                        ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
+                end;
+            }
+            action("2 - &Process IN INVOIC (Selection)")
+            {
+                ApplicationArea = All;
+                Caption = '2 - &Process IN INVOIC (Selection)';
+                Tooltip = '2 - &Process IN INVOIC (Selection)';
+                Image = New;
+                ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
@@ -498,6 +520,27 @@ page 5079491 "BET FN IN INVOIC List"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    PurchaseHeader_LT: Record "Purchase Header";
+                begin
+                    Clear(ININVOICMgt_GC);
+                    if Rec."Create Purchase Invoice" then
+                        ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::Invoice)
+                    else
+                        ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::"Credit Memo");
+                end;
+            }
+            action("Open Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Open Document';
+                Tooltip = 'Open Document';
+                Image = OpenJournal;
 
                 trigger OnAction()
                 var
@@ -522,8 +565,20 @@ page 5079491 "BET FN IN INVOIC List"
                 }
                 actionref("2 - &Verarbeite IN INVOIC (Selection)_Promoted"; "2 - &Verarbeite IN INVOIC (Selection)")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("2 - &Process IN INVOIC (Selection)_Promoted"; "2 - &Process IN INVOIC (Selection)")
+                {
                 }
                 actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Open Document_Promoted"; "Open Document")
                 {
                 }
             }
