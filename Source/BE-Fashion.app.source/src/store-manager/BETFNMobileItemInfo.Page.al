@@ -340,37 +340,25 @@ page 5232693 "BET FN Mobile Item Info"
     begin
 
         CurrPage.ItemAttributesFactBox.PAGE.LoadItemAttributesData(Rec."Item No.");
-    end;
-
-    trigger OnAfterGetCurrRecord()
-    begin
-        if Rec."FDim1 Description" <> '' then
-            FDim1Visible := true
-        else
-            FDim1Visible := false;
-        if Rec."FDim2 Description" <> '' then
-            FDim2Visible := true
-        else
-            FDim2Visible := false;
-        if Rec."FDim3 Description" <> '' then
-            FDim3Visible := true
-        else
-            FDim3Visible := false;
-        if Rec."FDim4 Description" <> '' then
-            FDim4Visible := true
-        else
-            FDim2Visible := false;
-        if Rec."FDim5 Description" <> '' then
+        if Rec."FDim1 Description" <> ' ' then
+            FDim1Visible := true;
+        if Rec."FDim2 Description" <> ' ' then
+            FDim2Visible := true;
+        if Rec."FDim3 Description" <> ' ' then
+            FDim3Visible := true;
+        if Rec."FDim4 Description" <> ' ' then
+            FDim4Visible := true;
+        if Rec."FDim5 Description" <> ' ' then
             FDim5Visible := true;
-        if Rec."FDim6 Description" <> '' then
+        if Rec."FDim6 Description" <> ' ' then
             FDim6Visible := true;
-        if Rec."FDim7 Description" <> '' then
+        if Rec."FDim7 Description" <> ' ' then
             FDim7Visible := true;
-        if Rec."FDim8 Description" <> '' then
+        if Rec."FDim8 Description" <> ' ' then
             FDim8Visible := true;
-        if Rec."FDim9 Description" <> '' then
+        if Rec."FDim9 Description" <> ' ' then
             FDim9Visible := true;
-        if Rec."FDim10 Description" <> '' then
+        if Rec."FDim10 Description" <> ' ' then
             FDim10Visible := true;
     end;
 
