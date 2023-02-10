@@ -559,6 +559,23 @@ page 5407751 "BET FN EDI Partner Card"
                 Caption = 'Kopiere von EDI Partner';
                 Tooltip = 'Kopiere von EDI Partner';
                 Image = Copy;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
+                ObsoleteTag = '21.3';
+
+                trigger OnAction()
+                var
+                    EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+                begin
+                    EDIPartnerMgt_LC.CopyEDIPartner(Rec);
+                end;
+            }
+            action("Copy EDI Partner")
+            {
+                ApplicationArea = All;
+                Caption = 'Copy EDI Partner';
+                Tooltip = 'Copy EDI Partner';
+                Image = Copy;
 
                 trigger OnAction()
                 var
@@ -573,11 +590,30 @@ page 5407751 "BET FN EDI Partner Card"
             group("Verarbeitungsarten (ausgehend)")
             {
                 Caption = 'Verarbeitungsarten (ausgehend)';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22607 Pending removal - group will be replaced by new group Order Types (out)';
+                ObsoleteTag = '21.3';
                 action("Order Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
+                    Image = Category;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
+                    ObsoleteTag = '21.3';
+                    RunObject = Page "BET FN EDI Partner Order Type";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+            }
+            group("Order Types (out)")
+            {
+                Caption = 'Order Types (out)';
+                action("Order Types(out)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Types (out)';
+                    Tooltip = 'Order Types (out)';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner Order Type";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -644,6 +680,12 @@ page 5407751 "BET FN EDI Partner Card"
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
 
                 actionref("Kopiere von EDI Partner_Promoted"; "Kopiere von EDI Partner")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Copy EDI Partner_Promoted"; "Copy EDI Partner")
                 {
                 }
             }
