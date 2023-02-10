@@ -93,11 +93,30 @@ page 5407750 "BET FN EDI Partner List"
             group("Verarbeitungsarten (ausgehend)")
             {
                 Caption = 'Verarbeitungsarten (ausgehend)';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22608 Pending removal - group will be replaced by new group Order Types (out)';
+                ObsoleteTag = '21.3';
                 action("Order Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
+                    Image = Category;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
+                    ObsoleteTag = '21.3';
+                    RunObject = Page "BET FN EDI Partner Order Type";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+            }
+            group("Order Types (out)")
+            {
+                Caption = 'Order Types (out)';
+                action("Order Types(out)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Types (out)';
+                    Tooltip = 'Order Types (out)';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner Order Type";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -143,6 +162,18 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Auftragsarten (IN ORDERS)';
                     Tooltip = 'Process Types (IN ORDERS)';
                     Image = Category;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Process Types (IN ORDERS)';
+                    ObsoleteTag = '21.3';
+                    RunObject = Page "BET FN EDI Partner IN Ords Typ";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+                action("Process Types (IN ORDERS)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Process Types (IN ORDERS)';
+                    Tooltip = 'Process Types (IN ORDERS)';
+                    Image = Category;
                     RunObject = Page "BET FN EDI Partner IN Ords Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -150,6 +181,18 @@ page 5407750 "BET FN EDI Partner List"
                 {
                     ApplicationArea = All;
                     Caption = 'Dokumentenarten (IN INVRPT)';
+                    Tooltip = 'Document Types (IN INVRPT)';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
+                    ObsoleteTag = '21.3';
+                    Image = Category;
+                    RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+                action("Document Types (IN INVRPT)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Document Types (IN INVRPT)';
                     Tooltip = 'Document Types (IN INVRPT)';
                     Image = Category;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
@@ -177,8 +220,20 @@ page 5407750 "BET FN EDI Partner List"
 
                 actionref("Auftragsarten (IN ORDERS)_Promoted"; "Auftragsarten (IN ORDERS)")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Process Types (IN ORDERS)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Process Types (IN ORDERS)_Promoted"; "Process Types (IN ORDERS)")
+                {
                 }
                 actionref("Dokumentenarten (IN INVRPT)_Promoted"; "Dokumentenarten (IN INVRPT)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Document Types (IN INVRPT)_Promoted"; "Document Types (IN INVRPT)")
                 {
                 }
             }
