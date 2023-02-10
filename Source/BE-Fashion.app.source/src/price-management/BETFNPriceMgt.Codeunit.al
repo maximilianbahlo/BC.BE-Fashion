@@ -784,6 +784,7 @@ codeunit 5079252 "BET FN Price Mgt"
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                        StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
         Description: Text[250];
@@ -797,7 +798,7 @@ codeunit 5079252 "BET FN Price Mgt"
                 begin
                     DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceListHeader."Price Type"::Sale, PriceListHeader."Source Group"::Customer, true);
                     if not PriceListHeader.Get(DefaultPriceListCode) then
-                        Error(PriceListMissingErr)
+                        Error(PriceListMissingErr, DefaultPriceListCode, SalesReceivablesSetup.TableCaption)
                 end;
             PriceMgtSalesPriceList::"New Price List":
                 begin
