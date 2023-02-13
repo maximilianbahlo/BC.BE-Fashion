@@ -1468,6 +1468,21 @@ table 5079403 "BET FN Print Matrix Container"
         );
     end;
 
+    procedure FillPrintContainerFromT5079424_FN(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
+    var
+        MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
+    begin
+        //FN ROP 28.06.18...
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.FillPrintContainerFromT5079424_FN(
+                                                        PackageHeaderArchive_PT
+                                                        , PrintMatrixContainer_PT
+                                                        , PrintMatrixContainerEntry_PT
+                                                        , PrintAllSizes_P
+                                                        , CompressSizes_P
+        );
+    end;
+
     procedure FillPrintContainerFromT5740(TransferHeader_PT: Record "Transfer Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";

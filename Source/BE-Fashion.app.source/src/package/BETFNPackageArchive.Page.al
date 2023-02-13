@@ -413,6 +413,26 @@ page 5232567 "BET FN Package Archive"
                         Rec := RecordVariant;
                     end;
                 }
+                action("Package Content List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Package Content List';
+                    Tooltip = 'Package Content List';
+                    Image = PrintDocument;
+
+                    trigger OnAction()
+                    var
+                        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+                        BETFNPackageArchiveList: Report "BET FN Package Archive List";
+                    begin
+                        BETFNPackageHeaderArchive.Reset();
+                        BETFNPackageHeaderArchive.SetRange("No.", Rec."No.");
+
+                        Clear(BETFNPackageArchiveList);
+                        BETFNPackageArchiveList.SetTableView(BETFNPackageHeaderArchive);
+                        BETFNPackageArchiveList.RunModal();
+                    end;
+                }
             }
         }
         area(Promoted)
@@ -428,6 +448,9 @@ page 5232567 "BET FN Package Archive"
                 {
                 }
                 actionref("Posted Whs. Shipment_Promoted"; "Posted Whs. Shipment")
+                {
+                }
+                actionref("Package Content List_Promoted"; "Package Content List")
                 {
                 }
             }

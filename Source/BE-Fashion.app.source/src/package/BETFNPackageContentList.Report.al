@@ -18,7 +18,7 @@ report 5079414 "BET FN Package Content List"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentlist.rdlc';
 
-    Caption = 'Package Contentlist';
+    Caption = 'Package Content list';
     PreviewMode = PrintLayout;
 
     dataset
@@ -192,7 +192,7 @@ report 5079414 "BET FN Package Content List"
                 trigger OnAfterGetRecord()
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
-                    SizesAssigned_LT: Record "BET FN Sizes Assigned";
+                    BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                     BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
@@ -237,9 +237,9 @@ report 5079414 "BET FN Package Content List"
 
                     TotalQty_G += TempPackageLine_GTT.Quantity;
 
-                    if SizesAssigned_LT.Get(TempPackageLine_GTT."Size Run", TempPackageLine_GTT.Size) then
-                        if SizesAssigned_LT."Print Size" <> '' then
-                            TempPackageLine_GTT.Size := SizesAssigned_LT."Print Size";
+                    if BETFNSizesAssigned.Get(TempPackageLine_GTT."Size Run", TempPackageLine_GTT.Size) then
+                        if BETFNSizesAssigned."Print Size" <> '' then
+                            TempPackageLine_GTT.Size := BETFNSizesAssigned."Print Size";
 
                     ReportNo_G := GetReportNo(TempPackageLine_GTT."Item No."); //BEDAV SF 28.03.15
 

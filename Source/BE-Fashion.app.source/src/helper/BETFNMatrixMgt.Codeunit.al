@@ -7319,6 +7319,85 @@ codeunit 5079202 "BET FN Matrix Mgt"
         // ... FN TB 24.06.14
     end;
 
+    procedure FillPrintContainerFromT5079424_FN(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
+    var
+        PackageLineArchive_LT: Record "BET FN Package Line Archive";
+        PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
+        Item_LT: Record Item;
+        NextEntryNo_L: Integer;
+        QuantityBuffer_L: Decimal;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
+    begin
+        // FN TB 24.06.14 ...
+        PrintMatrixContainer_PT.Reset();
+        if PrintMatrixContainer_PT.FindLast() then
+            NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
+
+        PackageLineArchive_LT.Reset();
+        PackageLineArchive_LT.SetRange("Document No.", PackageHeaderArchive_PT."No.");
+        if PackageLineArchive_LT.Find('-') then
+            repeat
+                PrintMatrixContainer_PT.Reset();
+                PrintMatrixContainer_PT.SetRange("Document Type", PrintMatrixContainer_PT."Document Type"::Order);
+                PrintMatrixContainer_PT.SetRange("Document No.", PackageLineArchive_LT."Document No.");
+                PrintMatrixContainer_PT.SetRange(Type, PrintMatrixContainer_PT.Type::Item);
+                PrintMatrixContainer_PT.SetRange("No.", PackageLineArchive_LT."Item No.");
+                PrintMatrixContainer_PT.SetRange(Colour, PackageLineArchive_LT.Colour);
+                PrintMatrixContainer_PT.SetRange("Size Run", PackageLineArchive_LT."Size Run");
+
+                if not PrintMatrixContainer_PT.FindFirst() then begin
+                    Clear(PrintMatrixContainerBuffer_LT);
+                    PrintMatrixContainerBuffer_LT."Document Type" := PrintMatrixContainerBuffer_LT."Document Type"::Order;
+                    PrintMatrixContainerBuffer_LT."Document No." := PackageLineArchive_LT."Document No.";
+                    PrintMatrixContainerBuffer_LT.Type := PrintMatrixContainerBuffer_LT.Type::Item;
+
+                    PrintMatrixContainerBuffer_LT."No." := PackageLineArchive_LT."Item No.";
+                    PrintMatrixContainerBuffer_LT.Colour := PackageLineArchive_LT.Colour;
+                    //!!      PrintMatrixContainerBuffer_LT."Statistic Colour Code" := PackageLine_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                    PrintMatrixContainerBuffer_LT."Size Run" := PackageLineArchive_LT."Size Run";
+
+                    //      PrintMatrixContainerBuffer_LT.Description := PackageLine_LT.Description;
+                    PackageLineArchive_LT.CalcFields("Colour Description"); //FN CLI 06.10.15
+                    PrintMatrixContainerBuffer_LT."Colour Description" := PackageLineArchive_LT."Colour Description";
+                    PrintMatrixContainerBuffer_LT."No. 2" := PackageLineArchive_LT."Item No. 2";
+
+                    //FN LT 17.04.15...
+                    Item_LT.Get(PackageLineArchive_LT."Item No.");
+                    PrintMatrixContainerBuffer_LT.Description := Item_LT.Description;
+                    //...FN LT 17.04.15
+
+                    PrintMatrixContainerBuffer_LT."Source Table" := Database::"BET FN Package Line Archive";//FN ROP 14.06.18
+
+                    NextEntryNo_L += 10000;
+                    CreatePrintContainerLine_FN(PrintMatrixContainer_PT
+                                                , NextEntryNo_L
+                                                , PrintMatrixContainerBuffer_LT
+                                                , PrintAllSizes_P
+                                                , CompressSizes_P           //FN ROP 14.06.18
+                                                , QuantityType_L::Quantity  //FN ROP 14.06.18
+                                                , false
+                                             );
+                end;
+
+                CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT
+                                                , PrintMatrixContainerEntry_PT
+                                                , PrintMatrixContainer_PT."Document Type"::Order
+                                                , PackageLineArchive_LT."Document No."
+                                                , PackageLineArchive_LT."Line No."
+                                                );
+
+                // Menge eintragen
+                QuantityBuffer_L := PackageLineArchive_LT.Quantity;
+
+                PrintMatrixContainer_PT.Get(PrintMatrixContainer_PT."Entry No.");
+
+                AddQuantity_FN(PrintMatrixContainer_PT, PackageLineArchive_LT.Size, QuantityBuffer_L);
+
+                PrintMatrixContainer_PT.Modify();
+            until PackageLineArchive_LT.Next() = 0;
+        // ... FN TB 24.06.14
+    end;
+
     procedure FillPrintContainerFromT5740_FN(TransferHeader_PT: Record "Transfer Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
         TransferLine_LT: Record "Transfer Line";

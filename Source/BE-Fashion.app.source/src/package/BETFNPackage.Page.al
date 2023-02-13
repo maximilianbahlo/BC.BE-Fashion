@@ -401,8 +401,8 @@ page 5232550 "BET FN Package"
                 action(Packagecontenlist)
                 {
                     ApplicationArea = All;
-                    Caption = 'Packagecontenlist';
-                    Tooltip = 'Packagecontenlist';
+                    Caption = 'Package Content List';
+                    Tooltip = 'Package Content List';
                     Image = PrintDocument;
 
                     trigger OnAction()
