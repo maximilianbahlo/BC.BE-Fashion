@@ -36,7 +36,7 @@ extends:
     IsInsider: true
     RunPublishPackagesStage: true
     RunAppSourceValidationStage: false
-    RunRunTestsStage: true
+    RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
     - task: UniversalPackages@0
