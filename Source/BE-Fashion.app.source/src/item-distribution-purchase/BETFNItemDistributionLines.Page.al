@@ -5,7 +5,6 @@
 page 5079311 "BET FN Item Distribution Lines"
 {
     // BEDAV USC 01.07.14 Variablen und Quellcode optimiert
-
     AutoSplitKey = true;
     Caption = 'Lines';
     DataCaptionFields = "Allocation Type", "Distribution No.";

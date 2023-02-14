@@ -109,9 +109,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         CorrectionEntry_LT."Change Field" := FieldNo_P;
         CorrectionEntry_LT."Old Value" := OldValue_P;
         CorrectionEntry_LT."New Value" := NewValue_P;
-        CorrectionEntry_LT."Change From User" := UserId();
-        CorrectionEntry_LT."Change Date" := WorkDate();
-        CorrectionEntry_LT."Change Time" := Time();
 
         Field_LT.Reset();
         if Field_LT.Get(27, FieldNo_P) then
@@ -142,9 +139,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         BETFNCorrectionEntryItem."Change Field" := FieldNo;
         BETFNCorrectionEntryItem."Old Value" := OldValue;
         BETFNCorrectionEntryItem."New Value" := NewValue;
-        BETFNCorrectionEntryItem."Change From User" := UserId();
-        BETFNCorrectionEntryItem."Change Date" := WorkDate();
-        BETFNCorrectionEntryItem."Change Time" := Time();
 
         BETFNCorrectionEntryItem.Reset();
         if FieldTable.Get(Database::"Item Variant", FieldNo) then

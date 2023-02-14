@@ -66,6 +66,9 @@ table 5079417 "BET FN Correction Entry Item"
         }
         field(100; "Change From User"; Code[50])
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '21.3';
+            ObsoleteReason = 'replaced with system fields 16738';
             DataClassification = CustomerContent;
             Caption = 'Change From User';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
@@ -73,11 +76,17 @@ table 5079417 "BET FN Correction Entry Item"
         }
         field(101; "Change Date"; Date)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '21.3';
+            ObsoleteReason = 'replaced with system fields 16738';
             DataClassification = CustomerContent;
             Caption = 'Change Date';
         }
         field(102; "Change Time"; Time)
         {
+            ObsoleteState = Pending;
+            ObsoleteTag = '21.3';
+            ObsoleteReason = 'replaced with system fields 16738';
             DataClassification = CustomerContent;
             Caption = 'Change Time';
         }

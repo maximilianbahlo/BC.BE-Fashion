@@ -61,17 +61,43 @@ page 5232556 "BET FN Correction Entry Item"
                 field("Change From User"; Rec."Change From User")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the changing user.';
+                    ToolTip = 'Specifies the changing user.';
+                    Enabled = false;
+                    Visible = false;
                 }
                 field("Change Date"; Rec."Change Date")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Change Date.';
+                    ToolTip = 'Specifies the Change Date.';
+                    Enabled = false;
+                    Visible = false;
                 }
                 field("Change Time"; Rec."Change Time")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Change Time.';
+                    ToolTip = 'Specifies the Change Time.';
+                    Enabled = false;
+                    Visible = false;
+                }
+                field("System Created At"; Rec.SystemCreatedAt)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies when the record was created.';
+                }
+                field("System Created By"; Rec.SystemCreatedBy)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies who created the record.';
+                }
+                field("System Modified At"; Rec.SystemModifiedAt)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies when the record was modified.';
+                }
+                field("System Modified By"; Rec.SystemModifiedBy)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies who modified the record.';
                 }
                 field("Correction Done"; Rec."Correction Done")
                 {
