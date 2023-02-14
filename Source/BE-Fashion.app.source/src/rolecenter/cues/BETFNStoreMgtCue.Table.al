@@ -44,6 +44,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(15; "Rejection Date Filter"; DateTime)
+        {
+            Caption = 'Rejection Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
@@ -166,7 +172,7 @@ table 5079234 "BET FN Store Mgt Cue"
                                                         "Transfer-from Code" = field("Location Filter"),
                                                         "BET FN Outstanding Quantity" = filter(> 0),
                                                         Status = filter(Released)));
-            Caption = 'Item Request To Ship';
+            Caption = 'Requested Items';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -269,6 +275,15 @@ table 5079234 "BET FN Store Mgt Cue"
                                                                         "Scan Finished" = const(true),
                                                                         "Document Finished" = const(false)));
             Caption = 'Loc. Scan finished';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(93; "Rejected Items"; Integer)
+        {
+            CalcFormula = count("BET FN Trans Order Rejection" where("Location Code" = field("Location Filter"),
+                                                                    "Source Document Type" = const("Item Request"),
+                                                                    SystemCreatedAt = field("Rejection Date Filter")));
+            Caption = 'Rejected Items';
             Editable = false;
             FieldClass = FlowField;
         }

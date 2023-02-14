@@ -92,10 +92,16 @@ page 5232668 "BET FN Mobile Storemngr Activs"
             cuegroup("Item Request")
             {
                 Caption = 'Item Request';
-                field("Item Request To Ship"; Rec."Item Request To Ship")
+                field("Requested Items"; Rec."Item Request To Ship")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
+                    DrillDownPageID = "Transfer Orders";
+                }
+                field("Rejected Items"; Rec."Rejected Items")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of rejected transfer orders.';
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("Received not informed"; Rec."Received not informed")
@@ -297,13 +303,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
     procedure GetFilterValues()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         LocationFilter: Text;
         CentralLocationFilter: Text;
         ReplenishmentFilter: Text;
+        RejectionDateFilter: DateTime;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
@@ -315,11 +323,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
 
+        BETFNItemRequestSetup.Get();
+        RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
+
         Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
         Rec.SetFilter("Central Location Filter", CentralLocationFilter);
         Rec.SetFilter("Other Location Filter", '<>' + CentralLocationFilter);
         Rec.SetFilter("Replenishment Filter", ReplenishmentFilter);
+        Rec.SetFilter("Rejection Date Filter", '>%1', RejectionDateFilter);
         Rec.FilterGroup(0);
     end;
 }
