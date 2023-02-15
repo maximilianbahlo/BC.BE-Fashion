@@ -30,7 +30,9 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ArchiveFileName := TimeStamp + GetFileName(FullFileName);
         ArchiveFileName := FileManagement.GetSafeFileName(ArchiveFileName);
         ABSBlobClient := GetImportArchiveStorageContainerClient();
+        OnArchiveFileOnBeforeCopyBlob(ArchiveFileName, FullFileName);
         ABSOperationResponse := ABSBlobClient.CopyBlob(ArchiveFileName, FullFileName);
+
         if not ABSOperationResponse.IsSuccessful() then
             Error(ABSOperationResponse.GetError());
         // delete import file
@@ -693,6 +695,11 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
 
         StorageServiceAuth.SetQuery(Query);
         exit(StorageServiceAuth);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnArchiveFileOnBeforeCopyBlob(var ArchiveFileName: Text; FullFileName: Text[2048])
+    begin
     end;
 
 }
