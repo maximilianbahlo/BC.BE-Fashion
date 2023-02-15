@@ -27,6 +27,11 @@ page 5079251 "BET FN Price Mgt List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
+                field("Description"; Rec."Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description';
+                }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
@@ -37,26 +42,35 @@ page 5079251 "BET FN Price Mgt List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     Editable = false;
+                    Visible = StatusVisible;
                 }
                 field("Created by User"; Rec."Created by User")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the creating user.';
+                    Visible = CreatedByUserVisible;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Creation Date.';
+                    Visible = CreationDateVisible;
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
+                field("Expected Quantity"; Rec."Expected Quantity")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Quantity.';
+                }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Expected Inventory Sales Value.';
+                    Visible = ExpectedInventorySalesValueVisible;
                 }
             }
         }
@@ -106,5 +120,31 @@ page 5079251 "BET FN Price Mgt List"
             }
         }
     }
+
+    var
+        StatusVisible: Boolean;
+        CreatedByUserVisible: Boolean;
+        CreationDateVisible: Boolean;
+        ExpectedInventorySalesValueVisible: Boolean;
+
+    trigger OnOpenPage()
+    begin
+        SetTabletVisibility();
+    end;
+
+    local procedure SetTabletVisibility()
+    begin
+        if CurrentClientType() = ClientType::Tablet then begin
+            StatusVisible := false;
+            CreatedByUserVisible := false;
+            CreationDateVisible := false;
+            ExpectedInventorySalesValueVisible := false;
+        end else begin
+            StatusVisible := true;
+            CreatedByUserVisible := true;
+            CreationDateVisible := true;
+            ExpectedInventorySalesValueVisible := true;
+        end;
+    end;
 }
 

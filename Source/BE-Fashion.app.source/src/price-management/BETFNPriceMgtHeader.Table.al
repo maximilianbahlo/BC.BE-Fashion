@@ -74,6 +74,11 @@ table 5079251 "BET FN Price Mgt Header"
             Editable = false;
             TableRelation = "No. Series";
         }
+        field(5; Description; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Description';
+        }
         field(10; "Expected Reduction Amount"; Decimal)
         {
 
@@ -207,6 +212,15 @@ table 5079251 "BET FN Price Mgt Header"
 
             Caption = 'From In-Season Controlling';
             DataClassification = CustomerContent;
+        }
+        field(30; "Expected Quantity"; Decimal)
+        {
+
+            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Expected Quantity" WHERE("Document No." = FIELD("No.")));
+            Caption = 'Expected Quantity';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            FieldClass = FlowField;
         }
         field(5407700; "Source Type"; Integer)
         {

@@ -32,6 +32,11 @@ page 5079252 "BET FN Price Mgt"
                         Rec.AssistEdit(Rec);
                     end;
                 }
+                field("Description"; Rec."Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description';
+                }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
@@ -106,6 +111,12 @@ page 5079252 "BET FN Price Mgt"
                     begin
                         CurrPage.SaveRecord();
                     end;
+                }
+                field("Expected Quantity"; Rec."Expected Quantity")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Quantity.';
+                    Importance = Additional;
                 }
             }
             part(Subpage; "BET FN Price Mgt Subpage")

@@ -34,6 +34,11 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Editable = false;
             TableRelation = "No. Series";
         }
+        field(5; Description; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Description';
+        }
         field(6; "Posting Date"; Date)
         {
             DataClassification = CustomerContent;

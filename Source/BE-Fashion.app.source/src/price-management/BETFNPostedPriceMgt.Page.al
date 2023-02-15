@@ -30,6 +30,11 @@ page 5232622 "BET FN Posted Price Mgt"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
+                field("Description"; Rec."Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description';
+                }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
                     ApplicationArea = All;
