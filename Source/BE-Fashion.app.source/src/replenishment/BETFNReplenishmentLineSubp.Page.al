@@ -162,6 +162,12 @@ page 5079364 "BET FN Replenishment Line Subp"
                     Tooltip = 'Specifies the Quantity in the Transit Location.';
                     Editable = false;
                 }
+                field("Sales Quantity"; Rec."Sales Quantity")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Quantity that is already in Sales Orders.';
+                    Editable = false;
+                }
                 field("Quantity not possible to repl."; Rec."Quantity not possible to repl.")
                 {
                     ApplicationArea = All;

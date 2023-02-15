@@ -203,6 +203,13 @@ table 5079397 "BET FN Replenishment Line"
             Caption = 'Intentory Qty. Repl. Loc.';
             DecimalPlaces = 0 : 2;
         }
+        field(109; "Sales Quantity"; Decimal)
+        {
+            Caption = 'Sales Quantity';
+            DataClassification = CustomerContent;
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+        }
         field(120; "Source Quantity"; Decimal)
         {
             DataClassification = CustomerContent;

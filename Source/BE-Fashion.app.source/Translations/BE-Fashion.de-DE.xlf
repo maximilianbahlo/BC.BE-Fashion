@@ -77091,6 +77091,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Line - Field Restocking by - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 3393701327 - Field 1086807421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Quantity</source>
+          <target state="translated">Verkaufsmenge</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Line - Field Sales Quantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3393701327 - Field 3964473375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size Code</source>
           <target state="translated">Größe</target>
@@ -230324,6 +230330,12 @@
           <target state="translated">Gibt an, wie der Artikel wieder aufgestockt wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment Line Subp - Control Restocking by - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 811645515 - Control 1086807421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Quantity that is already in Sales Orders.</source>
+          <target state="translated">Gibt die Menge an, die bereits in Verkaufsaufträgen vorhanden ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Replenishment Line Subp - Control Sales Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 811645515 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Size.</source>
