@@ -132,6 +132,15 @@ page 5079252 "BET FN Price Mgt"
                 ApplicationArea = All;
                 Provider = Subpage;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = false;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Subpage;
+                Visible = true;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             systempart(Control5079209; Links)
             {

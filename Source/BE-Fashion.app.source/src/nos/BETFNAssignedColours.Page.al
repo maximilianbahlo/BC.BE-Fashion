@@ -10,7 +10,6 @@ page 5079216 "BET FN Assigned Colours"
     // SKe 30.08.2021 - #15219 set default factboxes to visible.
 
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;
