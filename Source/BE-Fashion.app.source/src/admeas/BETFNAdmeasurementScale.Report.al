@@ -5,7 +5,7 @@
 report 5138645 "BET FN Admeasurement Scale"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AdmeasurementScale.rdlc';
     Caption = 'Admeasurement Scale';

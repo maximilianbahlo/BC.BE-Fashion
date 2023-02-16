@@ -8,7 +8,7 @@ page 5138707 "BET FN Fashion Documents"
     // SKe 30.08.2021 - #15219 Bugfix Caption().
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'External Documents';
     DelayedInsert = true;

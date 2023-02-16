@@ -8,7 +8,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     Caption = 'External Document Source Tables';
     PageType = List;
     SourceTable = "BET FN Fashion Doc Src Tabs";
-    UsageCategory = Lists;
+    UsageCategory = None;
 
     layout
     {
