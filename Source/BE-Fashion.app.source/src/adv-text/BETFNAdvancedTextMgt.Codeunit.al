@@ -471,7 +471,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
         Object_LT.SetRange("Object ID", TableNo_P);
         if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields("Object Caption");
             TableCaption_L := Object_LT."Object Caption";
         end;
 

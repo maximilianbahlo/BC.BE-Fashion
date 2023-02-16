@@ -191,7 +191,6 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
             Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
             Object_LT.SetRange("Object ID", Rec."Source Table");
             if Object_LT.FindFirst() then begin
-                Object_LT.CalcFields("Object Caption");
                 SourceTableCaption_G := Object_LT."Object Caption";
             end;
         end;
