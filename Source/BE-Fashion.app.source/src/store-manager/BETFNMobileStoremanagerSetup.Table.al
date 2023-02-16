@@ -23,6 +23,11 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             Caption = 'Allow Print Shipping Label Pullback/Restacking';
         }
+        field(11; "Price Mgt Compl Date Formula"; DateFormula)
+        {
+            Caption = 'Price Mgt Completed Date Formula';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

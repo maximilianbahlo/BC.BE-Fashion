@@ -50,6 +50,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(16; "Price Mgt Compl Date Filter"; DateTime)
+        {
+            Caption = 'Price Management Completed Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
@@ -284,6 +290,14 @@ table 5079234 "BET FN Store Mgt Cue"
                                                                     "Source Document Type" = const("Item Request"),
                                                                     SystemCreatedAt = field("Rejection Date Filter")));
             Caption = 'Rejected Items';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(94; "Price Management Completed"; Integer)
+        {
+            CalcFormula = count("BET FN Price Mgt Header" where(Status = CONST(Processed),
+                                                                SystemModifiedAt = field("Price Mgt Compl Date Filter")));
+            Caption = 'Price Management Completed';
             Editable = false;
             FieldClass = FlowField;
         }

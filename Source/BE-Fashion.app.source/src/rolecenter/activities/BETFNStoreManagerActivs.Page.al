@@ -100,6 +100,13 @@ page 5232607 "BET FN Store Manager Activs"
                     Tooltip = 'Specifies how many prices are posted.';
                     DrillDownPageID = "BET FN Posted Price Mgt Lt";
                 }
+                field("Price Management Completed"; Rec."Price Management Completed")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Mgt. Completed';
+                    Tooltip = 'Specifies how many prices are completed.';
+                    DrillDownPageID = "BET FN Price Mgt";
+                }
             }
             cuegroup("Label Print Jobs")
             {

@@ -117,6 +117,23 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     DrillDownPageID = "BET FN Item Requests";
                 }
             }
+            cuegroup("Price Management/Restacking")
+            {
+                field("Price Management - Posted"; Rec."Price Management - Posted")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Mgt. - Posted';
+                    Tooltip = 'Specifies how many prices are posted.';
+                    DrillDownPageID = "BET FN Posted Price Mgt Lt";
+                }
+                field("Price Management Completed"; Rec."Price Management Completed")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Mgt. Completed';
+                    Tooltip = 'Specifies how many price managements are completed.';
+                    DrillDownPageID = "BET FN Price Mgt";
+                }
+            }
             group(TransferOrderCuseGroup)
             {
                 Caption = 'Transfer Order';
@@ -305,6 +322,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -312,6 +330,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         CentralLocationFilter: Text;
         ReplenishmentFilter: Text;
         RejectionDateFilter: DateTime;
+        PriceMgtComplDateFilter: DateTime;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
@@ -325,6 +344,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         BETFNItemRequestSetup.Get();
         RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
+        PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
 
         Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
@@ -332,6 +352,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Other Location Filter", '<>' + CentralLocationFilter);
         Rec.SetFilter("Replenishment Filter", ReplenishmentFilter);
         Rec.SetFilter("Rejection Date Filter", '>%1', RejectionDateFilter);
+        Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
         Rec.FilterGroup(0);
     end;
 }
