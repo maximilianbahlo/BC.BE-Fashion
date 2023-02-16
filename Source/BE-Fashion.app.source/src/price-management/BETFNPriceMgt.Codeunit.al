@@ -635,7 +635,12 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
         VariantCode: Code[10];
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup, IsHandled);
+        if IsHandled then
+            exit;
+
         // Get variant code for creation
         if BETFNPriceMgtLine."All Variants Included" then
             if not CheckNewVariantPrices(BETFNPriceMgtDetailLine) then
@@ -1605,6 +1610,11 @@ codeunit 5079252 "BET FN Price Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                                            StartingDate: Date);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var IsHandled: Boolean)
     begin
     end;
 }
