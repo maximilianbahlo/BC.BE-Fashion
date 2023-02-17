@@ -46,7 +46,7 @@ report 5079201 "BET FN Get Source Advices"
                                 ActivitiesCreated := ActivitiesCreated + 1;
                                 WhseHeaderCreated := true;
                             end;
-
+                            OnBeforeCheckWhsRcpLnExists(WhseReceiptHeader, "Advice Line", "Warehouse Request");
                             if WhseCreateSourceDocAdvice_LC.CheckIfWhseRcptLinesExist(WhseReceiptHeader) then
                                 WhseReceiptHeader.TestField("BET FN Source Type", Database::"BET FN Advice Line")
                             else begin
@@ -238,5 +238,9 @@ report 5079201 "BET FN Get Source Advices"
         SuppressCommit := NewSuppressCommit;
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhsRcpLnExists(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; WarehouseRequest: Record "Warehouse Request")
+    begin
+    end;
 }
 
