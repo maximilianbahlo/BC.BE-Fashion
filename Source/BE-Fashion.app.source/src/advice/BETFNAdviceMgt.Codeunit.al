@@ -502,7 +502,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         ItemJnlIne_PT.Validate("Unit of Measure Code", AdviceLine_PT."Unit of Measure Code");
 
         ItemJnlIne_PT.Validate("Location Code", AdviceLine_PT."Location Code");
-        ItemJnlIne_PT.Validate("New Location Code", AdviceHeader_PT."Target Location Code");
+        ItemJnlIne_PT.Validate("New Location Code", AdviceLine_PT."Target Location Code");
 
         // Buchung des Lagerplatzpostens erfolgt durch WE-Buchung und nicht durch COD22
         Location_LT.Get(ItemJnlIne_PT."New Location Code");
