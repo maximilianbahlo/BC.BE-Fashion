@@ -175,6 +175,8 @@ page 5079393 "BET FN Receipt Book Card"
                     Caption = '&Wareneingang errichten';
                     Tooltip = '&Wareneingang errichten';
                     Image = NewReceipt;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22623 Pending removal - action will be replaced by new action Create Whse. Receipt';
                     ObsoleteTag = '21.3';
