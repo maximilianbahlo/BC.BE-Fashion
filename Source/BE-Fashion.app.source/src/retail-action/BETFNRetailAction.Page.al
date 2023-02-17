@@ -7,10 +7,10 @@ page 5079257 "BET FN Retail Action"
     // beterna FD 05.09.18  - Erweiterungen aus ML/JF
 
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Retail Action';
     PageType = Document;
     SourceTable = Campaign;
+    PopulateAllFields = true;
 
     layout
     {
@@ -26,6 +26,12 @@ page 5079257 "BET FN Retail Action"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the No.';
+
+                        trigger OnAssistEdit()
+                        begin
+                            if Rec.AssistEdit(xRec) then
+                                CurrPage.Update();
+                        end;
                     }
                     field(Description; Rec.Description)
                     {
