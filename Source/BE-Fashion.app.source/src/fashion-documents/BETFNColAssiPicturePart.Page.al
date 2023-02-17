@@ -32,7 +32,7 @@ page 5079400 "BET FN Col Assi Picture Part"
 
                 trigger OnDrillDown()
                 begin
-                    OpenFashionDocumentsForColoursAssigned();
+                    OpenFashionDocumentsForItem();
                 end;
             }
         }
@@ -117,13 +117,15 @@ page 5079400 "BET FN Col Assi Picture Part"
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
+        Item: Record Item;
         NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
-    begin
-
+    begin      
         // Get no. of pictures for current item
+        Item.Get(Rec."Item No.");
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", Database::Item);
-        BETFNFashionDocument.SetRange("Source SystemId", Rec.SystemId);
+        BETFNFashionDocument.SetRange("Colour Code", Rec."Colour Code");
+        BETFNFashionDocument.SetRange("Source SystemId", Item.SystemId);
         BETFNFashionDocument.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, BETFNFashionDocument.Count()));
     end;
