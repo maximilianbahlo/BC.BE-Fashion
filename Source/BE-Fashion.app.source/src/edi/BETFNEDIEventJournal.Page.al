@@ -108,6 +108,8 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Open assigned Documents';
                 Tooltip = 'Open assigned Documents';
                 Image = OpenJournal;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
                 ObsoleteTag = '21.3';
@@ -137,6 +139,8 @@ page 5079499 "BET FN EDI Event Journal"
                 Caption = 'Open archived Documents';
                 Tooltip = 'Open archived Documents';
                 Image = OpenWorksheet;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
                 ObsoleteTag = '21.3';
