@@ -198,6 +198,8 @@ page 5079450 "BET FN IN PRICAT"
                     Tooltip = '&Verarbeite IN PRICAT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
                     ObsoleteTag = '21.3';
@@ -244,6 +246,8 @@ page 5079450 "BET FN IN PRICAT"
                     Caption = '&Beleg manuell archivieren';
                     Tooltip = '&Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Archive Document Manually';
                     ObsoleteTag = '21.3';
