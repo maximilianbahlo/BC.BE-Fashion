@@ -173,6 +173,8 @@ page 5232717 "BET FN Picking Proposal"
                     Caption = 'Picking Proposal Preselection';
                     Tooltip = 'Picking Proposal Preselection';
                     Image = PostedInventoryPick;
+                    Visible = false;
+                    Enabled = false;
                     RunObject = Page "BET FN Pickg Prpsl Item Presel";
                     RunPageLink = "Picking Proposal No." = FIELD("No.");
                     ObsoleteState = Pending;
