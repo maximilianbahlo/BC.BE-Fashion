@@ -351,6 +351,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        Visible = false;
+                        Enabled = false;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#22611 Pending removal - action will be replaced by new action Item Statistics';
                         ObsoleteTag = '21.3';
