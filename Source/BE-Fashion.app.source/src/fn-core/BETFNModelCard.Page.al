@@ -928,6 +928,8 @@ page 5138671 "BET FN Model Card"
                         ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        Visible = false;
+                        Enabled = false;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
                         ObsoleteTag = '21.3';
