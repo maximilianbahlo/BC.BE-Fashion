@@ -101,6 +101,8 @@ page 5079312 "BET FN Item Distribution List"
                 Caption = 'Distribution Entries';
                 Tooltip = 'Show Distribution Entries';
                 Image = Entries;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22613 Pending removal - action will be replaced by new action Distribution Entries';
                 ObsoleteTag = '21.3';
