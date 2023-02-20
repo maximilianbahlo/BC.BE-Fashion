@@ -56,6 +56,8 @@ page 5407754 "BET FN EDI Error Codes"
                 Image = Setup;
                 RunObject = Page "BET FN EDI Error Codes Setup";
                 ToolTip = 'EDI Fehlercodes Einrichtung';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22603 Pending removal - action will be replaced by new action EDI Error Codes Setup';
                 ObsoleteTag = '21.3';
@@ -76,6 +78,8 @@ page 5407754 "BET FN EDI Error Codes"
                 ApplicationArea = All;
                 Image = Default;
                 ToolTip = 'EDI Fehlercodes initialisieren';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22603 Pending removal - action will be replaced by new action Init EDI Error Codes';
                 ObsoleteTag = '21.3';
