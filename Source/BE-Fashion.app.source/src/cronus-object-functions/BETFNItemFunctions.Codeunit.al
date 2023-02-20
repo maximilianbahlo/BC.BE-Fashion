@@ -350,8 +350,13 @@ codeunit 5079410 "BET FN Item Functions"
     var
         Item_LT: Record Item;
         IsUsedForErr: Label '%1 is used for %2 %3.', Comment = '%1 %2 %3';
+        IsHandled: Boolean;
     begin
-        // beterna KWE 26.07.2019
+        IsHandled := false;
+        OnBeforeCheckIfItemNo2IsUnique(Item_PT, IsHandled);
+        if IsHandled then
+            exit;
+        // beterna KWE 26.07.2019 
         // Übernommen aus TAB27
 
         // Fashion BEDAV LT 20.04.15...
@@ -873,6 +878,11 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateEANCards_FN(Item_PT: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfItemNo2IsUnique(Item_PT: Record Item; var IsHandled: Boolean)
     begin
     end;
 }
