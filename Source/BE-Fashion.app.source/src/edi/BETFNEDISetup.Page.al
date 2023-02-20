@@ -750,6 +750,8 @@ page 5079440 "BET FN EDI Setup"
                 Caption = 'Define EDI Error Codes';
                 Tooltip = 'Define EDI Error Codes';
                 Image = Default;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
                 ObsoleteTag = '21.3';
