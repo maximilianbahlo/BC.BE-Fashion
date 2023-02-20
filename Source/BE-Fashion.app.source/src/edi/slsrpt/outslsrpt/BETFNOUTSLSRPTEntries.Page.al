@@ -219,6 +219,8 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 Caption = 'Create Purch. Return Orders for Customer Returns';
                 Tooltip = 'Create Purch. Return Orders for Customer Returns';
                 Image = CreateCreditMemo;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22602 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
                 ObsoleteTag = '21.3';
