@@ -559,6 +559,8 @@ page 5407751 "BET FN EDI Partner Card"
                 Caption = 'Kopiere von EDI Partner';
                 Tooltip = 'Kopiere von EDI Partner';
                 Image = Copy;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
                 ObsoleteTag = '21.3';
@@ -599,6 +601,8 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
                     Image = Category;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
@@ -698,6 +702,12 @@ page 5407751 "BET FN EDI Partner Card"
                 Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
                 actionref("Order Types_Promoted"; "Order Types")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Order Types(out)_Promoted"; "Order Types(out)")
                 {
                 }
             }
