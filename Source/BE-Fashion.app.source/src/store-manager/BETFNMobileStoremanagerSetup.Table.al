@@ -27,6 +27,14 @@ table 5079317 "BET FN Mob Storemanager Setup"
         {
             Caption = 'Price Mgt Completed Date Formula';
             DataClassification = CustomerContent;
+            InitValue = '-30D';
+
+        }
+        field(12; "Pull Backs Compl Date Formula"; DateFormula)
+        {
+            Caption = 'Pull Backs Completed Date Formula';
+            DataClassification = CustomerContent;
+            InitValue = '-30D';
         }
     }
 

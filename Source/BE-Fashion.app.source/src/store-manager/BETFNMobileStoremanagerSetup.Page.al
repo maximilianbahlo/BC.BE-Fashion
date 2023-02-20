@@ -24,6 +24,14 @@ page 5407542 "BET FN Mob Storemanager Setup"
             {
                 ToolTip = 'Specifies the value of the Allow Print Shipping Label Pullback/Restacking field.';
             }
+            field("Price Mgt Compl Date Formula"; Rec."Price Mgt Compl Date Formula")
+            {
+                ToolTip = 'Specifies the value of the Price Mgt Completed Date Formula field.';
+            }
+            field("Pull Backs Compl Date Formula"; Rec."Pull Backs Compl Date Formula")
+            {
+                ToolTip = 'Specifies the value of the Pull Backs Completed Date Formula field.';
+            }
         }
     }
 

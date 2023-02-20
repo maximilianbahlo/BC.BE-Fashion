@@ -243,7 +243,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
             }
             group(PullbackCueGroups)
             {
-                Caption = 'Pullback';
+                Caption = 'Pull backs';
                 cuegroup(Pullback)
                 {
                     Caption = 'Pullback Requests';
@@ -251,12 +251,17 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Loc. Scan not started field.';
+                        ToolTip = 'Specifies the value of the Pull Backs Open field.';
                     }
                     field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Loc. Scan started and not finished field.';
+                        ToolTip = 'Specifies the value of the Pull Backs In Progress field.';
+                    }
+                    field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Pull Backs Completed field.';
                     }
                 }
                 cuegroup(PullbackActions)
@@ -329,8 +334,8 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         LocationFilter: Text;
         CentralLocationFilter: Text;
         ReplenishmentFilter: Text;
-        RejectionDateFilter: DateTime;
-        PriceMgtComplDateFilter: DateTime;
+        RejectionDateFilter, PriceMgtComplDateFilter : DateTime;
+        PullBacksComplDateFilter: Date;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
@@ -343,8 +348,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
 
         BETFNItemRequestSetup.Get();
+        BETFNMobStoremanagerSetup.Get();
         RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
+        PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
 
         Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
@@ -353,6 +360,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Replenishment Filter", ReplenishmentFilter);
         Rec.SetFilter("Rejection Date Filter", '>%1', RejectionDateFilter);
         Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
+        Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
         Rec.FilterGroup(0);
     end;
 }

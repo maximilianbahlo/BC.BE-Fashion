@@ -56,6 +56,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(17; "Pull Backs Compl Date Filter"; Date)
+        {
+            Caption = 'Pull Backs Completed Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
@@ -261,7 +267,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(false)));
-            Caption = 'Loc. Scan not started';
+            Caption = 'Pull Backs Open';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -270,7 +276,7 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(false)));
-            Caption = 'Loc. Scan started and not finished';
+            Caption = 'Pull Backs In Progress';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -279,8 +285,9 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(true),
-                                                                        "Document Finished" = const(false)));
-            Caption = 'Loc. Scan finished';
+                                                                        "Document Finished" = const(false),
+                                                                        "Scan Finished Date" = field("Pull Backs Compl Date Filter")));
+            Caption = 'Pull Backs Completed';
             Editable = false;
             FieldClass = FlowField;
         }
