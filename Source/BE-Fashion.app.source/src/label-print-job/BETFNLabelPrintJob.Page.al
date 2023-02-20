@@ -157,6 +157,8 @@ page 5079321 "BET FN Label Print Job"
                 Caption = 'Freigeben';
                 Image = ReleaseDoc;
                 ToolTip = 'Release the document to the next stage of processing. The recorded data will be checked. You must reopen the document before you can make changes to it.';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22614 Pending removal - action will be replaced by new action Release';
                 ObsoleteTag = '21.3';
