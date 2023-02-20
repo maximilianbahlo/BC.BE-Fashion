@@ -212,6 +212,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 Caption = 'Fehlmenge';
                 ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22619 Pending removal - action will be replaced by new action Missing Quantity';
                 ObsoleteTag = '21.3';
