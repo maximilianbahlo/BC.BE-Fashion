@@ -272,6 +272,8 @@ page 5079474 "BET FN IN INVRPT List"
                 Tooltip = '2 - &Verarbeite IN INVRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
                 ObsoleteTag = '21.3';
