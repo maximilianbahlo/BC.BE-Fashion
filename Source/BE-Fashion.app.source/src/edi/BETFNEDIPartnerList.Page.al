@@ -102,6 +102,8 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
                     Image = Category;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
@@ -162,6 +164,8 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Auftragsarten (IN ORDERS)';
                     Tooltip = 'Process Types (IN ORDERS)';
                     Image = Category;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Process Types (IN ORDERS)';
                     ObsoleteTag = '21.3';
@@ -182,10 +186,12 @@ page 5407750 "BET FN EDI Partner List"
                     ApplicationArea = All;
                     Caption = 'Dokumentenarten (IN INVRPT)';
                     Tooltip = 'Document Types (IN INVRPT)';
+                    Image = Category;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
                     ObsoleteTag = '21.3';
-                    Image = Category;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -211,6 +217,12 @@ page 5407750 "BET FN EDI Partner List"
                 Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
                 actionref("Order Types_Promoted"; "Order Types")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
+                    ObsoleteTag = '21.3';
+                }
+                actionref("Order Types(out)_Promoted"; "Order Types(out)")
                 {
                 }
             }
