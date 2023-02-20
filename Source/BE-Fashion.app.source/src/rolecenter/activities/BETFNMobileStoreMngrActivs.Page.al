@@ -189,7 +189,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         action("Create New Transfer Order")
                         {
                             ApplicationArea = All;
-                            Caption = 'Create New Transfer Order';
+                            Caption = 'Manual Transfer';
                             ToolTip = 'Creates New Transfer Order.';
                             Image = TileLightGreen;
                             RunObject = Page "BET FN Mobile Transfer Order";
