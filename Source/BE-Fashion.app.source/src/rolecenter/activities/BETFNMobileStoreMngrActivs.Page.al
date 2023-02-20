@@ -89,6 +89,28 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     }
                 }
             }
+            cuegroup("Warehouse Receipts")
+            {
+                Caption = 'Warehouse Receipts';
+                field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Purchase Orders.';
+                    DrillDownPageID = "Warehouse Receipts";
+                }
+                field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Transfer Orders.';
+                    DrillDownPageID = "Warehouse Receipts";
+                }
+                field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Item Requests.';
+                    DrillDownPageID = "Warehouse Receipts";
+                }
+            }
             cuegroup("Item Request")
             {
                 Caption = 'Item Request';

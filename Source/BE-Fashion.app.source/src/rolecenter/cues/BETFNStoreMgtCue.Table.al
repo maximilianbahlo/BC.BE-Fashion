@@ -315,6 +315,31 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(95; "Whse. Rcpt. from Purch. Orders"; Integer)
+        {
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
+                                                                "BET FN Source Type" = const(Database::"Purchase Line")));
+            Caption = 'Warehouse Receipts from Purchase Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(96; "Whse. Rcpt. from Trans. Orders"; Integer)
+        {
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
+                                                                "BET FN Source Type" = const(Database::"Transfer Line")));
+            Caption = 'Warehouse Receipts from Transfer Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(97; "Whse. Rcpt. from Item Requests"; Integer)
+        {
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
+                                                                "BET FN Source Type" = const(Database::"Transfer Line"),
+                                                                "BET FN TO Source Type2" = const("Item Request")));
+            Caption = 'Warehouse Receipts from Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys
