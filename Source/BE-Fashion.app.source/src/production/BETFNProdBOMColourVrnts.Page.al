@@ -127,6 +127,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     Caption = 'Sizes Consumption';
                     Tooltip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22621 Pending removal - action will be replaced by new action Sizes Consumption';
                     ObsoleteTag = '21.3';
