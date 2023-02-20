@@ -295,6 +295,8 @@ page 5079478 "BET FN IN ORDRSP"
                     Tooltip = '&Verarbeite IN ORDRSP';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22596 Pending removal - action will be replaced by new action Process IN ORDRSP';
                     ObsoleteTag = '21.3';
