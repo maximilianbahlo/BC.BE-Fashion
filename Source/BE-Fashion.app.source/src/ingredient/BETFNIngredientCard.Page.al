@@ -666,6 +666,8 @@ page 5138672 "BET FN Ingredient Card"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        Visible = false;
+                        Enabled = false;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
                         ObsoleteTag = '21.3';
