@@ -160,6 +160,8 @@ page 5079452 "BET FN IN PRICAT List"
                 Caption = '&Belege manuell archivieren';
                 Tooltip = '&Belege manuell archivieren';
                 Image = DeleteAllBreakpoints;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22599 Pending removal - action will be replaced by new action Archive Documents Manually';
                 ObsoleteTag = '21.3';
