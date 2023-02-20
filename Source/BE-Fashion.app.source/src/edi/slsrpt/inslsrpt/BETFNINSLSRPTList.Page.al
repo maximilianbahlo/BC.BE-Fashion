@@ -239,6 +239,8 @@ page 5079469 "BET FN IN SLSRPT List"
                 Tooltip = '2 - &Verarbeite IN SLSRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22601 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
                 ObsoleteTag = '21.3';
