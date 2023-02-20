@@ -32,6 +32,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
             {
                 ToolTip = 'Specifies the value of the Pull Backs Completed Date Formula field.';
             }
+            field("Restacking Compl Date Formula"; Rec."Restacking Compl Date Formula")
+            {
+                ToolTip = 'Specifies the value of the Restacking Completed Date Formula field.';
+            }
         }
     }
 

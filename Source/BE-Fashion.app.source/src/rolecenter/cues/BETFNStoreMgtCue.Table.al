@@ -62,6 +62,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(18; "Restacking Compl Date Filter"; Date)
+        {
+            Caption = 'Restacking Completed Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
@@ -240,7 +246,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(false)));
-            Caption = 'Loc. Scan not started';
+            Caption = 'Restacking Open';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -249,7 +255,7 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(false)));
-            Caption = 'Loc. Scan started and not finished';
+            Caption = 'Restacking In Progress';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -258,8 +264,9 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(true),
-                                                                        "Document finished" = const(false)));
-            Caption = 'Loc. Scan finished';
+                                                                        "Document finished" = const(false),
+                                                                        "Scan finished Date" = field("Restacking Compl Date Filter")));
+            Caption = 'Restacking Completed';
             Editable = false;
             FieldClass = FlowField;
         }

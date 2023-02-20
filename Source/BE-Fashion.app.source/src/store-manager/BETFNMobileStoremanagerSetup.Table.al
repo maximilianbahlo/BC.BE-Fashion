@@ -36,6 +36,12 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = '-30D';
         }
+        field(13; "Restacking Compl Date Formula"; DateFormula)
+        {
+            Caption = 'Restacking Completed Date Formula';
+            DataClassification = CustomerContent;
+            InitValue = '-30D';
+        }
     }
 
     keys

@@ -187,12 +187,17 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Restacking Scan Requests not started.';
+                        ToolTip = 'Specifies the amount of Restacking Open.';
                     }
                     field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of started Restacking Scan Requests not finished.';
+                        ToolTip = 'Specifies the amount of started Restacking In Progress.';
+                    }
+                    field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of started Restacking Completed.';
                     }
                 }
                 cuegroup(RestackingActions)
@@ -335,7 +340,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         CentralLocationFilter: Text;
         ReplenishmentFilter: Text;
         RejectionDateFilter, PriceMgtComplDateFilter : DateTime;
-        PullBacksComplDateFilter: Date;
+        PullBacksComplDateFilter, RestackingComplDateFilter : Date;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
@@ -352,6 +357,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
+        RestackingComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Restacking Compl Date Formula", WorkDate());
 
         Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
@@ -361,6 +367,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Rejection Date Filter", '>%1', RejectionDateFilter);
         Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
         Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
+        Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
         Rec.FilterGroup(0);
     end;
 }
