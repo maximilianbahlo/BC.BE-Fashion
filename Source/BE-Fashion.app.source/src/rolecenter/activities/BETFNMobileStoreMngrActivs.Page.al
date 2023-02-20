@@ -4,7 +4,7 @@
 /// </summary>
 page 5232668 "BET FN Mobile Storemngr Activs"
 {
-    Caption = 'Activities';
+    Caption = ' ';
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
 
@@ -12,178 +12,90 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     {
         area(content)
         {
-            cuegroup("Item Managment")
+            group(WarehouseMgt)
             {
-                Caption = 'Item Management';
-                actions
+                Caption = 'Warehouse Management';
+                cuegroup("Warehouse Receipts")
                 {
-                    action("Manager")
+                    Caption = 'Warehouse Receipts';
+                    field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Information';
-                        ToolTip = 'Item information.';
-                        Image = TileViolet;
-                        RunObject = Page "BET FN Mobile Item Search";
-                        //RunPageMode = Edit;
+                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Purchase Orders.';
+                        DrillDownPageID = "Warehouse Receipts";
                     }
-                    action("Item Search")
+                    field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item Search';
-                        ToolTip = 'Search an item.';
-                        Image = TileBlue;
+                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Transfer Orders.';
+                        DrillDownPageID = "Warehouse Receipts";
+                    }
+                    field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Item Requests.';
+                        DrillDownPageID = "Warehouse Receipts";
+                    }
+                }
+                cuegroup(Restacking)
+                {
+                    Caption = 'Restacking';
 
-                        RunObject = Page "BET FN Item Search";
-                        RunPageMode = Edit;
-                    }
-                    action("Create Item Request")
+                    field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
                     {
                         ApplicationArea = All;
-                        Caption = 'Create Item Request';
-                        ToolTip = 'Create item request.';
-                        Image = TileRed;
+                        ToolTip = 'Specifies the amount of Open Restacking.';
+                    }
+                    field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of Restackings In Progress.';
+                    }
+                    field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the amount of Completed Restackings.';
+                    }
+                }
+                cuegroup(Pullbacks)
+                {
+                    Caption = 'Pull Backs';
 
-                        RunObject = Page "BET FN Item Request";
-                        RunPageMode = Create;
-                    }
-                }
-            }
-            cuegroup("Tasks")
-            {
-                Caption = 'Tasks';
-                actions
-                {
-                    action("Open Tasks")
+                    field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
                     {
                         ApplicationArea = All;
-                        Caption = 'Open Tasks';
-                        ToolTip = 'View a list of open tasks.';
-                        Image = TileLightGreen;
-
-                        RunObject = Page "BET FN Open Tasks";
-                        RunPageMode = Edit;
+                        ToolTip = 'Specifies the amount of Open Pull Backs.';
                     }
-                }
-            }
-            cuegroup("Contact")
-            {
-                Caption = 'Contact';
-                actions
-                {
-                    action("Customer Search")
+                    field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
                     {
                         ApplicationArea = All;
-                        Caption = 'Customer Search';
-                        ToolTip = 'Search a Contact or Customer.';
-                        Image = TileGreen;
-                        RunObject = Page "BET FN Customer Search";
+                        ToolTip = 'Specifies the amount of Pull Backs In Progress.';
                     }
-                    action("Create Contact")
+                    field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
                     {
                         ApplicationArea = All;
-                        Caption = 'Create Contact';
-                        ToolTip = 'Creates new Contact.';
-                        Image = TileOrange;
-                        RunObject = Page "BET FN Mobile Contact Creation";
-                        RunPageMode = Create;
+                        ToolTip = 'Specifies the amount of Completed Pull Backs.';
                     }
                 }
-            }
-            cuegroup("Warehouse Receipts")
-            {
-                Caption = 'Warehouse Receipts';
-                field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
+                cuegroup("Item Request")
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Purchase Orders.';
-                    DrillDownPageID = "Warehouse Receipts";
-                }
-                field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Transfer Orders.';
-                    DrillDownPageID = "Warehouse Receipts";
-                }
-                field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of Warehouse Receipts created from Item Requests.';
-                    DrillDownPageID = "Warehouse Receipts";
-                }
-            }
-            cuegroup("Item Request")
-            {
-                Caption = 'Item Request';
-                field("Requested Items"; Rec."Item Request To Ship")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
-                    DrillDownPageID = "Transfer Orders";
-                }
-                field("Rejected Items"; Rec."Rejected Items")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of rejected transfer orders.';
-                    DrillDownPageID = "Transfer Orders";
-                }
-                field("Received not informed"; Rec."Received not informed")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
-                    DrillDownPageID = "BET FN Item Requests";
-                }
-                field("Canceled not informed"; Rec."Canceled not informed")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
-                    DrillDownPageID = "BET FN Item Requests";
-                }
-            }
-            cuegroup("Price Management/Restacking")
-            {
-                field("Price Management - Posted"; Rec."Price Management - Posted")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Price Mgt. - Posted';
-                    Tooltip = 'Specifies how many prices are posted.';
-                    DrillDownPageID = "BET FN Posted Price Mgt Lt";
-                }
-                field("Price Management Completed"; Rec."Price Management Completed")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Price Mgt. Completed';
-                    Tooltip = 'Specifies how many price managements are completed.';
-                    DrillDownPageID = "BET FN Price Mgt";
-                }
-            }
-            group(TransferOrderCuseGroup)
-            {
-                Caption = 'Transfer Order';
-                cuegroup("Transfer Orders")
-                {
-                    Caption = 'Transfer Orders';
-                    field("Outgoing Transfer"; Rec."Outgoing Transfer")
+                    Caption = 'Item Request';
+                    field("Requested Items"; Rec."Item Request To Ship")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Outgoing Transfer field.';
+                        ToolTip = 'Specifies the amount of Released Transfer Orders with an outstanding quantity for an Item Request.';
                         DrillDownPageID = "Transfer Orders";
                     }
-                    field("Incoming Transfer"; Rec."Incoming Transfer")
+                    field("Rejected Items"; Rec."Rejected Items")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Incoming Transfer field.';
-                        DrillDownPageID = "Transfer Orders";
-                    }
-                    field("Incoming Transfer CL"; Rec."Incoming Transfer CL")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Incoming Transfer CL field.';
+                        ToolTip = 'Specifies the amount of Rejected Transfer Orders.';
                         DrillDownPageID = "Transfer Orders";
                     }
                 }
-                cuegroup("Transfer Orders creation")
+                cuegroup(Transfer)
                 {
-                    Caption = 'Creation';
+                    Caption = 'Transfer';
                     actions
                     {
                         action("Create New Transfer Order")
@@ -191,152 +103,111 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                             ApplicationArea = All;
                             Caption = 'Manual Transfer';
                             ToolTip = 'Creates New Transfer Order.';
-                            Image = TileLightGreen;
+                            Image = TileGreen;
                             RunObject = Page "BET FN Mobile Transfer Order";
                             RunPageMode = Create;
                         }
                     }
                 }
-            }
-            group(RestackingCueGroups)
-            {
-                Caption = 'Restacking';
-
-                cuegroup(Restacking)
+                cuegroup(Return)
                 {
-                    Caption = 'Restacking Requests';
-
-                    field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
+                    Caption = 'Return';
+                    actions
                     {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Restacking Open.';
-                    }
-                    field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of started Restacking In Progress.';
-                    }
-                    field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of started Restacking Completed.';
+                        action("Create New Return")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Manual Return';
+                            ToolTip = 'Creates New Return.';
+                            Image = TileGreen;
+                            // RunObject = ;
+                            // RunPageMode = Create;
+                        }
                     }
                 }
-                cuegroup(RestackingActions)
+            }
+            group(ItemMgt)
+            {
+                Caption = 'Item Management';
+
+                cuegroup("Item Information")
                 {
-                    Caption = 'Tasks';
+
+                    Caption = 'Item Information';
 
                     actions
                     {
-                        action(ScanRestacking)
+                        action("Manager")
                         {
                             ApplicationArea = All;
-                            Caption = 'Scan Restacking Request';
-                            ToolTip = 'Scan a printed Restacking Request.';
-                            Image = TileYellow;
-
-                            trigger OnAction()
-                            var
-                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
-                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                                ActionType: Option ,"Create Transfer","Finish Document";
-                            begin
-                                Clear(BETFNScanPullBandRest);
-                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Create Transfer");
-                                BETFNScanPullBandRest.Run();
-                            end;
+                            Caption = 'Item Information';
+                            ToolTip = 'Item information.';
+                            Image = TileBlue;
+                            RunObject = Page "BET FN Mobile Item Search";
                         }
-
-                        action(FinishRestacking)
+                        action("Item Search")
                         {
                             ApplicationArea = All;
-                            Caption = 'Finish Restacking Request';
-                            ToolTip = 'Finish a scanned Restacking Request.';
-                            Image = TileGreen;
-
-                            trigger OnAction()
-                            var
-                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
-                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                                ActionType: Option ,"Create Transfer","Finish Document";
-                            begin
-                                Clear(BETFNScanPullBandRest);
-                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Finish Document");
-                                BETFNScanPullBandRest.Run();
-                            end;
+                            Caption = 'Item Search';
+                            ToolTip = 'Search an item.';
+                            Image = TileBlue;
+                            RunObject = Page "BET FN Item Search";
+                            RunPageMode = Edit;
                         }
+                    }
+                }
+                cuegroup("Price Management")
+                {
+                    Caption = 'Price Management';
+                    field("Price Management - Open"; Rec."Price Management - Open")
+                    {
+                        ApplicationArea = All;
+                        Visible = Rec."Price Management - Open" > 0;
+                        Caption = 'Price Mgt. - Open';
+                        Tooltip = 'Specifies how many price managements are open.';
+                        DrillDownPageID = "BET FN Price Mgt";
+                    }
+                    field("Price Management Completed"; Rec."Price Management Completed")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Price Mgt. Completed';
+                        Tooltip = 'Specifies how many price managements are completed.';
+                        DrillDownPageID = "BET FN Price Mgt";
                     }
                 }
             }
-            group(PullbackCueGroups)
+
+            group(CustomerMgt)
             {
-                Caption = 'Pull backs';
-                cuegroup(Pullback)
-                {
-                    Caption = 'Pullback Requests';
 
-                    field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Pull Backs Open field.';
-                    }
-                    field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Pull Backs In Progress field.';
-                    }
-                    field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the value of the Pull Backs Completed field.';
-                    }
-                }
-                cuegroup(PullbackActions)
-                {
-                    Caption = 'Tasks';
+                Caption = 'Customer Management';
 
+                cuegroup("Contact")
+                {
+                    Caption = 'Customer Information';
                     actions
                     {
-                        action(ScanPullback)
+                        action("Customer Search")
                         {
                             ApplicationArea = All;
-                            Caption = 'Scan Pullback Request';
-                            ToolTip = 'Scan a printed Pullback Request.';
+                            Caption = 'Customer Search';
+                            ToolTip = 'Search a Contact or Customer.';
                             Image = TileYellow;
-
-                            trigger OnAction()
-                            var
-                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
-                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                                ActionType: Option ,"Create Transfer","Finish Document";
-                            begin
-                                Clear(BETFNScanPullBandRest);
-                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Create Transfer");
-                                BETFNScanPullBandRest.Run();
-                            end;
+                            RunObject = Page "BET FN Customer Search";
                         }
-
-                        action(FinishPullback)
+                        action("Create Contact")
                         {
                             ApplicationArea = All;
-                            Caption = 'Finish Pullback Request';
-                            ToolTip = 'Finish a scanned Pullback Request.';
-                            Image = TileGreen;
-
-                            trigger OnAction()
-                            var
-                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
-                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-                                ActionType: Option ,"Create Transfer","Finish Document";
-                            begin
-                                Clear(BETFNScanPullBandRest);
-                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Finish Document");
-                                BETFNScanPullBandRest.Run();
-                            end;
+                            Caption = 'New Customer';
+                            ToolTip = 'Creates new Contact.';
+                            Image = TileYellow;
+                            RunObject = Page "BET FN Mobile Contact Creation";
+                            RunPageMode = Create;
                         }
                     }
                 }
             }
+
         }
     }
 
