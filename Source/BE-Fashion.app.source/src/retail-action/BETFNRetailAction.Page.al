@@ -351,6 +351,8 @@ page 5079257 "BET FN Retail Action"
                     Caption = '&Release';
                     Tooltip = '&Release';
                     Image = ReleaseDoc;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22624 Pending removal - action will be replaced by new action Release';
                     ObsoleteTag = '21.3';
