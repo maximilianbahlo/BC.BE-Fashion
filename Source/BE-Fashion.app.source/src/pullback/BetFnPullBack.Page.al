@@ -359,6 +359,8 @@ page 5594100 "BET FN Pull Back"
                 RunPageView = sorting("No.");
                 ApplicationArea = All;
                 ToolTip = 'Statistic.';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
                 ObsoleteTag = '21.3';
