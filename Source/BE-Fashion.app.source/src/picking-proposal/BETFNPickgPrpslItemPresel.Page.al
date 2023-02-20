@@ -127,6 +127,8 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 Caption = 'Get posted Whse. Receipt';
                 Tooltip = 'Get posted Whse. Receipt';
                 Image = PostedReturnReceipt;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22615 Pending removal - action will be replaced by new action Get Posted Whse. Receipt';
                 ObsoleteTag = '21.3';
