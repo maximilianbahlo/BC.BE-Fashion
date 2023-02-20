@@ -269,6 +269,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'De&lete package';
                     Tooltip = 'De&lete package';
                     Image = Delete;
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22626 Pending removal - action will be replaced by new action De&lete package';
                     ObsoleteTag = '21.3';
