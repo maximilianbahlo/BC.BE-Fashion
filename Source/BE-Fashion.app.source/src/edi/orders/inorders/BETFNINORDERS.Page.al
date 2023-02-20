@@ -466,6 +466,8 @@ page 5079458 "BET FN IN ORDERS"
                     Tooltip = '&Verarbeite IN ORDERS';
                     Image = NewDocument;
                     ShortCutKey = 'Ctrl+2';
+                    Visible = false;
+                    Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
                     ObsoleteTag = '21.3';
