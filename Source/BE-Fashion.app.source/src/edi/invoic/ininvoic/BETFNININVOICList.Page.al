@@ -462,6 +462,8 @@ page 5079491 "BET FN IN INVOIC List"
                 Tooltip = 'Verarbeite IN INVOIC (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
                 ObsoleteTag = '21.3';
@@ -520,6 +522,8 @@ page 5079491 "BET FN IN INVOIC List"
                 Caption = 'Open Document';
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
+                Visible = false;
+                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
                 ObsoleteTag = '21.3';
