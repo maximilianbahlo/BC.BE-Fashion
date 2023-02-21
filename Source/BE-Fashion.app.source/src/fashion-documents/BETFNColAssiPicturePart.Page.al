@@ -3,7 +3,7 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
-page 5079400 "BET FN Col Assi Picture Part"
+page 5407554 "BET FN Col Assi Picture Part"
 {
     Caption = 'Item Picture';
     DeleteAllowed = false;
