@@ -13,7 +13,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
 
-    [Obsolete]
+    [Obsolete('Use InitMDEProcessFromOneItemPicking() instead.', '21.4')]
     procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;

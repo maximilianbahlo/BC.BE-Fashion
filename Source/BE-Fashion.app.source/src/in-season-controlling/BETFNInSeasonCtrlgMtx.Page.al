@@ -924,31 +924,36 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         }
         area(navigation)
         {
-            action("&Open Price Management List")
+            group(Action1117300084)
             {
-                ApplicationArea = All;
-                Caption = 'Price Managements';
-                Tooltip = 'Price Managements';
-                Image = SalesPrices;
-                RunObject = Page "BET FN Price Mgt List";
-                RunPageLink = "From In-Season Controlling" = CONST(true);
-                Visible = false;
-                Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#22922 Pending removal - action will be removed in future.';
-                ObsoleteTag = '21.1';
+                ObsoleteTag = '21.4';
+
+                action("&Open Price Management List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Managements';
+                    Tooltip = 'Price Managements';
+                    Image = SalesPrices;
+                    RunObject = Page "BET FN Price Mgt List";
+                    RunPageLink = "From In-Season Controlling" = CONST(true);
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#22922 Pending removal - action will be removed in future.';
+                    ObsoleteTag = '21.1';
+                }
+
+                // action("&Open Restack List")
+                // {
+                //    ApplicationArea = All;
+                //     Caption = '&Open Restack List';
+                // Tooltip = '&Open Restack List';
+                //     Image = Shipment;
+                //     Visible = false;
+                // }
             }
-
-
-            // action("&Open Restack List")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = '&Open Restack List';
-            // Tooltip = '&Open Restack List';
-            //     Image = Shipment;
-            //     Visible = false;
-            // }
-
         }
         area(Promoted)
         {
