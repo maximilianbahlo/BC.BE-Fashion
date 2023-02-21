@@ -7,6 +7,9 @@ page 5079400 "BET FN SignatureField Demo"
 {
     PageType = Document;
     UsageCategory = None;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by wiki demo pages.';
+    ObsoleteTag = '21.4';
 
     layout
     {

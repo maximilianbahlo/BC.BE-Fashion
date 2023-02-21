@@ -8,6 +8,9 @@ page 5079401 "BET FN Scheduler Demo"
     UsageCategory = None;
     Editable = false;
     Extensible = false;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by wiki demo pages.';
+    ObsoleteTag = '21.4';
 
     layout
     {

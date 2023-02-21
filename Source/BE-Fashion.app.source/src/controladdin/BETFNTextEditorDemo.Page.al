@@ -7,6 +7,9 @@ page 5079417 "BET FN TextEditor Demo"
 {
     PageType = Card;
     UsageCategory = None;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by wiki demo pages.';
+    ObsoleteTag = '21.4';
 
     layout
     {
