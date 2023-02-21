@@ -15,6 +15,8 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                 Image = EditLines;
                 ShortCutKey = 'Shift+F7';
                 ToolTip = 'View or change detailed information about the record on the document or journal line.';
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
