@@ -509,7 +509,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Caption = 'Propose quantities for manual package';
                 Tooltip = 'Propose quantities for manual package';
-                Ellipsis = true;
                 Image = NewItem;
 
                 trigger OnAction()
