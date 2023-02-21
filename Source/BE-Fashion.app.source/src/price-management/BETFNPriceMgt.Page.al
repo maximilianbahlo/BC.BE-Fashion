@@ -251,12 +251,12 @@ page 5079252 "BET FN Price Mgt"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 action("&Post")
                 {
                     ApplicationArea = All;
-                    Caption = '&Post';
-                    Tooltip = '&Post';
+                    Caption = 'Post';
+                    Tooltip = 'Post';
                     Image = Post;
                     ShortCutKey = 'F9';
 
