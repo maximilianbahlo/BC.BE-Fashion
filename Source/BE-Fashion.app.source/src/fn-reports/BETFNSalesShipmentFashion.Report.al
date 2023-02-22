@@ -18,6 +18,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
     // beterna LS 21.06.2018 : Code-Kapselung, Footer, Layout Anpassung
     // beterna LS 25.06.2018 : Matrixdruck bei "ShowInternalInfo" deaktivieren
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesShipmentFN.rdlc';
     Caption = 'Sales - Shipment';

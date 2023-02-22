@@ -5,7 +5,7 @@
 report 5232730 "BET FN Shpg Agt Lbl GLS"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelGLS.rdlc';
     ObsoleteState = Pending;

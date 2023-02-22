@@ -18,7 +18,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung globale Variable in Fkt. "FormatAddressFields" (COD365 -> COD5079419)
 
     ApplicationArea = Warehouse;
-    UsageCategory = Documents;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedShipmentFN.rdlc';
 

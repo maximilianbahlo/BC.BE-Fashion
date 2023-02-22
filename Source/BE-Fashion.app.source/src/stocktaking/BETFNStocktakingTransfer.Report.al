@@ -6,7 +6,7 @@
 report 5079354 "BET FN Stocktaking Transfer"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Stocktaking Transfer';
     ProcessingOnly = true;
 

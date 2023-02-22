@@ -5,7 +5,7 @@
 report 5079396 "BET FN Print Replenishment Doc"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintReplenishmentDocument.rdlc';
 

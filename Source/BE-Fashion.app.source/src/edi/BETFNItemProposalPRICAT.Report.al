@@ -10,7 +10,7 @@ report 5079468 "BET FN Item Proposal PRICAT"
     // hier werden die Angebotszeilen erstellt - die Preise zu definieren ist individuell anzupassen
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Item Proposal PRICAT';
     ProcessingOnly = true;
 

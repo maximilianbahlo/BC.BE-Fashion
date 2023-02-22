@@ -11,6 +11,7 @@ report 5079398 "BET FN Transfer Shipment FN"
     // BEDAV   HW  09.09.16 Picture angepasst
     // beterna ROP 14.06.18 #1141, Anp. Transfer Shipment Header - OnAfterGetRecord()
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferShipmentFN.rdlc';
     Caption = 'Transfer Shipment';

@@ -5,7 +5,7 @@
 report 5232727 "BET FN Shpg Agt Lbl DHL"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelDHL.rdlc';
 

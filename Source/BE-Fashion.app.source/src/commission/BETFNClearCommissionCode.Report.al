@@ -5,7 +5,7 @@
 report 5079200 "BET FN Clear Commission Code"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     ProcessingOnly = true;
 
     dataset

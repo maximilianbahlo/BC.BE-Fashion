@@ -9,7 +9,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
     // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. InsertNewOrderLine)
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Whs.Rec. Ins. not Ordered Pos.';
     ProcessingOnly = true;
 

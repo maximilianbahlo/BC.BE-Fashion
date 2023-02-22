@@ -7,7 +7,7 @@ report 5079252 "BET FN Gross Sales Price Mods"
     // BEDAV TB 16.01.15 komplett Überarbeitung
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/GrossSalesPriceMod.rdlc';
 

@@ -15,6 +15,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     // beterna ROP 29.06.2018 : #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseCreditMemoFN.rdlc';
     Caption = 'Purchase - Credit Memo';

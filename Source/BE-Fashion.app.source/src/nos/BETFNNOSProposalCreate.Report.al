@@ -5,7 +5,7 @@
 report 5079387 "BET FN NOS Proposal Create"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'NOS Proposal Create';
     ProcessingOnly = true;
 

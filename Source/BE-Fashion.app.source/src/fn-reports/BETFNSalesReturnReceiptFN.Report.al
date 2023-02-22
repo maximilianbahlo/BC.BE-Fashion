@@ -9,6 +9,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
     // BEDAV   HW  12.09.16 Picture korrekt holen
     // beterna ROP 14.06.18 #1141, Anp. Return Receipt Header - OnAfterGetRecord()
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesReturnReceiptFN.rdlc';
     Caption = 'Sales - Return Receipt';

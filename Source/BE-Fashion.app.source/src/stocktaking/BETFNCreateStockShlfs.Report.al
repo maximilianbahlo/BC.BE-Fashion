@@ -6,7 +6,7 @@
 report 5079386 "BET FN Create Stock Shlfs"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Create Stocktaking Shelfs';
     ProcessingOnly = true;
 

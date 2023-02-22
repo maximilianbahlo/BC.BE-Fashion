@@ -5,7 +5,7 @@
 report 5232729 "BET FN Shpg Agt Lbl DPD"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelDPD.rdlc';
     ObsoleteState = Pending;

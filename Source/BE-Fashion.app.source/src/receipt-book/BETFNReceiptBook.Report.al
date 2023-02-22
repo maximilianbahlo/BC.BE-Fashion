@@ -5,7 +5,7 @@
 report 5079390 "BET FN Receipt Book"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReceiptBook.rdlc';
     Caption = 'Receipt Book';

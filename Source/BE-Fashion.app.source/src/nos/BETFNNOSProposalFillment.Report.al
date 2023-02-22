@@ -5,7 +5,7 @@
 report 5079284 "BET FN NOS Proposal Fillment"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'NOS Proposal Fillment';
     ProcessingOnly = true;
 

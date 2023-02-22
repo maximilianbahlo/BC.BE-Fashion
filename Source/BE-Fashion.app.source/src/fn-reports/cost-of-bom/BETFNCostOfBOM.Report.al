@@ -5,7 +5,7 @@
 report 5138644 "BET FN Cost Of BOM"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CostofBOM.rdlc';
     Caption = 'Cost of BOM';

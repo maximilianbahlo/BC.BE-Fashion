@@ -12,7 +12,7 @@ report 5079251 "BET FN Create Price Mgt Lns"
     // beterna FD 05.09.18  Kopplung In-Season <> Preisverwaltung mit Preisvorgabe
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Create Price Management Lines';
     ProcessingOnly = true;
 

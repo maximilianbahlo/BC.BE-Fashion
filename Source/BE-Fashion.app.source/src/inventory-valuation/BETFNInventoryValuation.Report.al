@@ -6,6 +6,7 @@ report 5594080 "BET FN Inventory Valuation"
 {
     // version FN,LB
 
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Inventory Valuation';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;

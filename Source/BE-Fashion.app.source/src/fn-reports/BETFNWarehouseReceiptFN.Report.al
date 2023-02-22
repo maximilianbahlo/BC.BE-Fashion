@@ -10,7 +10,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
     // beterna ROP 14.06.18 #1141, Anp. Warehouse Receipt Header - OnAfterGetRecord()
 
     ApplicationArea = Warehouse;
-    UsageCategory = Documents;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhseReceiptFN.rdlc';
 

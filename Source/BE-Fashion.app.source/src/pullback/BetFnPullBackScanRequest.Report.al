@@ -3,6 +3,7 @@
 /// </summary>
 report 5594102 "BET FN Pull Back Scan Request"
 {
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Pull Back Scan Request';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;

@@ -7,7 +7,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
     // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInventoryListFashion.rdlc';
 

@@ -13,6 +13,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     //                 - Druck Reklamationsgrundbeschreibung
     // FN ROP 15.06.18 #1141, Anp. Return Shipment Header - OnAfterGetRecord()
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseReturnShipmentFN.rdlc';
     Caption = 'Purchase - Return Shipment';

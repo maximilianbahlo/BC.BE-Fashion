@@ -31,7 +31,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     // beterna LS  04.07.2018 : Status als ReqFilterField für Sales Header
     // beterna CLI 05.11.2018 #1087 PrintSize
 
-
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrderConfirmationFN.rdlc';
     Caption = 'Order Confirmation';

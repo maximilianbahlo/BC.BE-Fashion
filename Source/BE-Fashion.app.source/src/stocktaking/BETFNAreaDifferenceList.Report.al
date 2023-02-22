@@ -6,7 +6,7 @@
 report 5079285 "BET FN Area Difference List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AreaDifferenceList.rdlc';
     Caption = 'Area Difference List';

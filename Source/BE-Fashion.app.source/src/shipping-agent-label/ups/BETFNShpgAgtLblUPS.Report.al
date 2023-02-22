@@ -5,7 +5,7 @@
 report 5232728 "BET FN Shpg Agt Lbl UPS"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelUPS.rdlc';
     Caption = 'UPS Shipping Label';

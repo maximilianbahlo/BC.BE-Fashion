@@ -8,7 +8,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
     // beterna CLI 09.12.2018 Feld "Product Group Code" aus ReqFilterFields im DataItem "Item Journal Line" im Zuge Upgrade BC 130 CU1 gelöscht
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInventoryDiffList.rdlc';
 

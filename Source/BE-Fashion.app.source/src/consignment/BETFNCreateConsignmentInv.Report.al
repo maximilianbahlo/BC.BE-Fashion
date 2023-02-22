@@ -5,7 +5,7 @@
 report 5079335 "BET FN Create Consignment Inv"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Create Consignment Invoice';
     ProcessingOnly = true;
 

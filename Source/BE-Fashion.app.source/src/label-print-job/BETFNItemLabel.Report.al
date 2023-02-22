@@ -5,7 +5,7 @@
 report 5079340 "BET FN Item Label"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemLabel.rdlc';
     Caption = 'Item Label';

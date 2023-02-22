@@ -12,6 +12,7 @@ report 5079397 "BET FN Transfer Order Fashion"
     // BEDAV   HW  12.09.16 MediaSet-Picture Umstellung
     // beterna ROP 14.06.18 #1141, Anp. Transfer Header - OnAfterGetRecord()
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferOrderFN.rdlc';
     Caption = 'Transfer Order';

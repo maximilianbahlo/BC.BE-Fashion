@@ -7,7 +7,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
     // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintItemInfomatrixRestacki.rdlc';
 

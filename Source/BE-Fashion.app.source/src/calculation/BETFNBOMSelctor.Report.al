@@ -7,7 +7,7 @@ report 5138643 "BET FN BOM Selctor"
     // BEDAV USC 24.06.16 Ticket 712 œbergabe der Filterwerte korrigiert
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'BOM Selector';
     ProcessingOnly = true;
 

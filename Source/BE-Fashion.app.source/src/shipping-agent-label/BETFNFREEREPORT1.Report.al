@@ -5,7 +5,7 @@
 report 5079461 "BET FN FREE REPORT 1"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'FASHION FREIER Report 1';
     ProcessingOnly = true;
 

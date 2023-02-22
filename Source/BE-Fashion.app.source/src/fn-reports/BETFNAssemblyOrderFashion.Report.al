@@ -5,7 +5,7 @@
 report 5079443 "BET FN Assembly Order Fashion"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AssemblyOrderFN.rdlc';
     Caption = 'Assembly Order FN';

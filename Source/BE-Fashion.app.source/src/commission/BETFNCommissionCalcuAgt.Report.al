@@ -5,7 +5,7 @@
 report 5079327 "BET FN Commission Calcu Agt"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CommissionCalculationAgent.rdlc';
     Caption = 'Commission Calculation Agent';

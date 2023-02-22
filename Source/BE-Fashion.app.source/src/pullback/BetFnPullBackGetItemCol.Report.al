@@ -3,6 +3,7 @@
 /// </summary>
 report 5594100 "BET FN Pull Back Get Item Col."
 {
+    UsageCategory = None;
     Caption = 'Pull Back Get Item Colour';
     ProcessingOnly = true;
 

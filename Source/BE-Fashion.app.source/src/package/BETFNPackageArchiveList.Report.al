@@ -1,7 +1,7 @@
 report 5079207 "BET FN Package Archive List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ArchivedPackageContentlist.rdlc';
 

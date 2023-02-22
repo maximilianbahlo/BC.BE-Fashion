@@ -7,7 +7,7 @@ report 5232714 "BET FN Picking Proposal Presel"
     // beterna MTH 26.09.18 Kundengruppe
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Picking Proposal Preselection';
     ProcessingOnly = true;
 

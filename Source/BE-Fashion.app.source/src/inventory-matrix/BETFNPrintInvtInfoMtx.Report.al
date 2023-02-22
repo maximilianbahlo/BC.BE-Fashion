@@ -5,7 +5,7 @@
 report 5079316 "BET FN Print Invt Info Mtx"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintInventoryInformMatrix.rdlc';
     Caption = 'Print Inventory Inform. Matrix';

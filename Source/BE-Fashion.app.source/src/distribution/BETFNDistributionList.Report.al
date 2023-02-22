@@ -5,7 +5,7 @@
 report 5079310 "BET FN Distribution List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DistributionList.rdlc';
     Caption = 'Distribution List';

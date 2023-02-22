@@ -11,7 +11,7 @@ report 5079326 "BET FN Create Commission Calcu"
     // beterna MTH 02.05.18 Währungsfaktor vom Beleg - nicht neu rechnen
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Create Commission Calculation';
     ProcessingOnly = true;
 

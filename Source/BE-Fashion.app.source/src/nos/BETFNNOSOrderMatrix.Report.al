@@ -7,7 +7,7 @@ report 5079395 "BET FN NOS Order Matrix"
     // BEDAV FD 29.04.16 OldColour_G Code10 -> Code35
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NOSOrderMatrix.rdlc';
 
@@ -1166,29 +1166,29 @@ report 5079395 "BET FN NOS Order Matrix"
                             PriceText_G := 'Price';
                         end;
                     else begin
-                            HintShippingAgent_G := 'Bestätigung:';
-                            LocationText_G := 'Lag.';
-                            TypeText_G := 'BESTELLUNG';
-                            VendorNoText_G := 'Kreditor Nr.:';
-                            ContactText_G := 'Kontakt:';
-                            ShipmText_G := 'Lieferung per:';
-                            PaymText_G := 'Zahlungscode';
-                            BankNameText_G := 'Bank:';
-                            BankBLZText_G := 'Bankleitzahl:';
-                            AccountText_G := 'Konto-Nr.:';
-                            HerstDateText_G := 'Herstellung bis:';
-                            HafenAbDateText_G := 'Abgang ab Hafen bis:';
-                            HafenAnDateText_G := 'Ankunft Hafen Deutschland:';
-                            AnkunftDateText_G := 'Ankunft beim Besteller bis:';
-                            VesselText_G := 'Vessel Name:';
-                            DateText_G := 'Bestellungsdatum:';
-                            ExpReceiptText_G := 'Liefg. erwartet am:';
-                            DocNoText_G := 'Bestellung Nr.:';
-                            ItemDescText_G := 'Art.Nr.';
-                            ColourText_G := 'Farbe';
-                            SizeText_G := 'Größe';
-                            PriceText_G := 'Preis';
-                        end;
+                        HintShippingAgent_G := 'Bestätigung:';
+                        LocationText_G := 'Lag.';
+                        TypeText_G := 'BESTELLUNG';
+                        VendorNoText_G := 'Kreditor Nr.:';
+                        ContactText_G := 'Kontakt:';
+                        ShipmText_G := 'Lieferung per:';
+                        PaymText_G := 'Zahlungscode';
+                        BankNameText_G := 'Bank:';
+                        BankBLZText_G := 'Bankleitzahl:';
+                        AccountText_G := 'Konto-Nr.:';
+                        HerstDateText_G := 'Herstellung bis:';
+                        HafenAbDateText_G := 'Abgang ab Hafen bis:';
+                        HafenAnDateText_G := 'Ankunft Hafen Deutschland:';
+                        AnkunftDateText_G := 'Ankunft beim Besteller bis:';
+                        VesselText_G := 'Vessel Name:';
+                        DateText_G := 'Bestellungsdatum:';
+                        ExpReceiptText_G := 'Liefg. erwartet am:';
+                        DocNoText_G := 'Bestellung Nr.:';
+                        ItemDescText_G := 'Art.Nr.';
+                        ColourText_G := 'Farbe';
+                        SizeText_G := 'Größe';
+                        PriceText_G := 'Preis';
+                    end;
                 end;
 
                 if not CurrReport.Preview() then begin

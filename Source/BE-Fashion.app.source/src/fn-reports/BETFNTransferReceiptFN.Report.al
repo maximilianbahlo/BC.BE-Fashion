@@ -10,7 +10,7 @@ report 5079399 "BET FN Transfer Receipt FN"
     // BEDAV   HW  12.09.16 Picture als MediaSet
     // beterna ROP 14.06.18 #1141, Anp. Transfer Receipt Header - OnAfterGetRecord()
 
-
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptFN.rdlc';
     Caption = 'Transfer Receipt';

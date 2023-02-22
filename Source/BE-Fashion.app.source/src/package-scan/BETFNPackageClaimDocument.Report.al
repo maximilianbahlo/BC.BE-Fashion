@@ -5,7 +5,7 @@
 report 5079205 "BET FN Package Claim Document"
 {
     ApplicationArea = All;
-    UsageCategory = Documents;
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageClaimDocument.rdlc';
 

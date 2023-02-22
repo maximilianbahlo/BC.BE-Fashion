@@ -12,6 +12,7 @@ report 5079321 "BET FN Return Order Fashion"
     //                      - Druck Reklamationsgrundbeschreibung
     // beterna ROP 14.06.18 #1141, Anp. Purchase Header - OnAfterGetRecord()
 
+    UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReturnOrderFN.rdlc';
     Caption = 'Return Order';

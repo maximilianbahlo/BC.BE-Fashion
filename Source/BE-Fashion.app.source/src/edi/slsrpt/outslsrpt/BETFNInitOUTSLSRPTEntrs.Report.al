@@ -7,7 +7,7 @@ report 5079440 "BET FN Init OUT SLSRPT Entrs"
     // Initialisiert nachträglich OUT SLSRPT Posten für einen Lieferanten
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Intialize OUT SLSRPT Entries';
     ProcessingOnly = true;
     UseRequestPage = false;

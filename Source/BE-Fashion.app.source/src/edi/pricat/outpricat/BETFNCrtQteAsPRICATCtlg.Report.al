@@ -9,7 +9,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     // beterna SCH BL 27.04.2017 : SETRECFILTER vor Erstellung PRICAT Beleg
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Create Quote as PRICAT Catalog';
     ProcessingOnly = true;
 
