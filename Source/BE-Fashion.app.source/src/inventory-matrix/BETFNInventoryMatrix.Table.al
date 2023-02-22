@@ -478,7 +478,7 @@ table 5079315 "BET FN Inventory Matrix"
         field(3001; "Show Invenory"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Show Invenory';
+            Caption = 'Show Inventory';
             Description = 'beterna DAN 18.10.17';
         }
         field(3002; "Show Sale"; Boolean)
