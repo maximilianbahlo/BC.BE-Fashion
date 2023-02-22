@@ -48,22 +48,22 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         begin
                             case ExtDocStatisticBuffer_GT."Source Doc. Type" of
                                 ExtDocStatisticBuffer_GT."Source Doc. Type"::"Purch. Invoice":
-                                    if Page.RunModal(9308, PurchaseHeader_LT) = Action::LookupOK then begin
+                                    if Page.RunModal(Page::"Purchase Invoices", PurchaseHeader_LT) = Action::LookupOK then begin
                                         ExtDocStatisticBuffer_GT."Source Doc. No." := PurchaseHeader_LT."No.";
                                         DeleteTempRec();
                                     end;
                                 ExtDocStatisticBuffer_GT."Source Doc. Type"::"Purch. Cr. Memo":
-                                    if Page.RunModal(9309, PurchaseHeader_LT) = Action::LookupOK then begin
+                                    if Page.RunModal(Page::"Purchase Credit Memos", PurchaseHeader_LT) = Action::LookupOK then begin
                                         ExtDocStatisticBuffer_GT."Source Doc. No." := PurchaseHeader_LT."No.";
                                         DeleteTempRec();
                                     end;
                                 ExtDocStatisticBuffer_GT."Source Doc. Type"::"Sales Invoice":
-                                    if Page.RunModal(9301, SalesHeader_LT) = Action::LookupOK then begin
+                                    if Page.RunModal(Page::"Sales Invoice List", SalesHeader_LT) = Action::LookupOK then begin
                                         ExtDocStatisticBuffer_GT."Source Doc. No." := SalesHeader_LT."No.";
                                         DeleteTempRec();
                                     end;
                                 ExtDocStatisticBuffer_GT."Source Doc. Type"::"Sales Cr. Memo":
-                                    if Page.RunModal(9301, SalesHeader_LT) = Action::LookupOK then begin
+                                    if Page.RunModal(Page::"Sales Invoice List", SalesHeader_LT) = Action::LookupOK then begin
                                         ExtDocStatisticBuffer_GT."Source Doc. No." := SalesHeader_LT."No.";
                                         DeleteTempRec();
                                     end;

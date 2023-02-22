@@ -480,7 +480,7 @@ page 5407556 "BET FN Mobile Transfer Order"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"TransferOrder-Post (Yes/No)", Rec);
+                        Codeunit.Run(Codeunit::"TransferOrder-Post (Yes/No)", Rec);
                     end;
                 }
                 action(PostAndPrint)
@@ -493,7 +493,7 @@ page 5407556 "BET FN Mobile Transfer Order"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"TransferOrder-Post + Print", Rec);
+                        Codeunit.Run(Codeunit::"TransferOrder-Post + Print", Rec);
                     end;
                 }
             }
@@ -685,42 +685,42 @@ page 5407556 "BET FN Mobile Transfer Order"
 
     local procedure PostingDateOnAfterValidate()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(true);
+        CurrPage.TransferLines.Page.UpdateForm(true);
     end;
 
     local procedure ShipmentDateOnAfterValidate()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure ShippingAgentServiceCodeOnAfte()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure ShippingAgentCodeOnAfterValida()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure ShippingTimeOnAfterValidate()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure OutboundWhseHandlingTimeOnAfte()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure ReceiptDateOnAfterValidate()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure InboundWhseHandlingTimeOnAfter()
     begin
-        CurrPage.TransferLines.PAGE.UpdateForm(false);
+        CurrPage.TransferLines.Page.UpdateForm(false);
     end;
 
     local procedure SetDocNoVisible()

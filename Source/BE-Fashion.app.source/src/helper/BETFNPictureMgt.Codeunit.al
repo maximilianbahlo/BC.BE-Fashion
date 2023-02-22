@@ -23,7 +23,7 @@ codeunit 5079206 "BET FN Picture Mgt"
         Index: Integer;
     begin
         case RecordRef.Number() of
-            5079329:  // Colour Entry Buffer
+            Database::"BET FN Colour Entry Buffer":  // Colour Entry Buffer
                 begin
                     FieldRefItemNo := RecordRef.Field(1);
                     FieldRefColourCode := RecordRef.Field(2);
@@ -35,7 +35,7 @@ codeunit 5079206 "BET FN Picture Mgt"
                         if BETFNColour.Get(Format(FieldRefColourCode.Value())) then
                             FieldRefPicture.Value(BETFNColour.Picture);
                 end;
-            5079202:  // Matrix Buffer
+            Database::"BET FN Matrix Buffer":  // Matrix Buffer
                 begin
                     FieldRefItemNo := RecordRef.Field(2);
                     FieldRefColourCode := RecordRef.Field(3);
@@ -72,7 +72,7 @@ codeunit 5079206 "BET FN Picture Mgt"
         FieldRefPicture: FieldRef;
     begin
         case RecRef_PRR.Number() of
-            5138714:  // Washing Labels assigned
+            Database::"BET FN Washing Labels Assigned":  // Washing Labels assigned
                 begin
                     FieldRefWashingLabelCode := RecRef_PRR.Field(2);
                     FieldRefPicture := RecRef_PRR.Field(10);

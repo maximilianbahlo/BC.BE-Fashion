@@ -282,7 +282,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
                 end;
             /*
-            RecRefToDelete_PTR.Name() = LotLine_LT.TABLENAME : BEGIN
+            RecRefToDelete_PTR.Name() = LotLine_LT.TableName() : begin
               if FindTransactions(FORMAT(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
                  Format(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
                  ErrorMessageTableCaption_L)
@@ -731,7 +731,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
                 end;
         /*
-        RecRefToModify_PTR.NAME = LotLine_LT.TABLENAME : BEGIN
+        RecRefToModify_PTR.Name() = LotLine_LT.TableName() : begin
           if FindTransactions(FORMAT(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
              Format(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
              ErrorMessageTableCaption_L)
@@ -1313,7 +1313,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                     case true of
                         (not Customer_LT.IsEmpty()):
                             TableCaption_P := Customer_LT.TableCaption();
-                        //(NOT Vendor_LT.IsEmpty()): TableCaption_P := Vendor_LT.TABLECAPTION;
+                        //(NOT Vendor_LT.IsEmpty()): TableCaption_P := Vendor_LT.TableCaption();
                         (not SalesHeader_LT.IsEmpty()):
                             TableCaption_P := SalesHeader_LT.TableCaption();
                         (not SalesLine_LT.IsEmpty()):

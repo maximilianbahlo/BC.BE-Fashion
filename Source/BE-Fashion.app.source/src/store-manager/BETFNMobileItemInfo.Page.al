@@ -339,7 +339,7 @@ page 5232693 "BET FN Mobile Item Info"
     trigger OnOpenPage()
     begin
 
-        CurrPage.ItemAttributesFactBox.PAGE.LoadItemAttributesData(Rec."Item No.");
+        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData(Rec."Item No.");
         if Rec."FDim1 Description" <> ' ' then
             FDim1Visible := true;
         if Rec."FDim2 Description" <> ' ' then

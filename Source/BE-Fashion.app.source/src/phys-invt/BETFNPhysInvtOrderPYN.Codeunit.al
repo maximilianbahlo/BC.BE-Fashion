@@ -9,7 +9,7 @@ codeunit 5079257 "BET FN Phys Invt Order-P YN"
         PhysInvtOrderHeader.Copy(Rec);
 
         if Confirm(ConfirmPostQst, false) then begin
-            // CODEUNIT.Run(CODEUNIT::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
+            // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
             // BE-Fashion ...
             Clear(PhysInvtOrderPost);
             PhysInvtOrderPost.SetSuppressCommit(true);

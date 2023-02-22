@@ -247,9 +247,9 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotification.Id := GetEvaluationNotificationId();
         //EvaluationNotification.Message := StrSubstNo(EvaluationNotificationMsg, TrialTotalDays);
         EvaluationNotification.Message := EvaluationNotificationMsg; // current message is not meant to reference the trial duration
-        EvaluationNotification.Scope := NOTIFICATIONSCOPE::LocalScope;
+        EvaluationNotification.Scope := NotificationScope::LocalScope;
         EvaluationNotification.AddAction(
-          EvaluationNotificationLinkTxt, CODEUNIT::"BET FN License Check Mgt", 'EvaluationNotificationAction');
+          EvaluationNotificationLinkTxt, Codeunit::"BET FN License Check Mgt", 'EvaluationNotificationAction');
         EvaluationNotification.Send();
     end;
 

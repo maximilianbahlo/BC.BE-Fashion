@@ -521,7 +521,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
           INPRICATLine_PT."Has Error" := true;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN PRICAT Line",INPRICATLine_PT."Document No.",INPRICATLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TABLECAPTION),EDISetup_LT.FIELDCAPTION("Create Prices"));
+                                              EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TableCaption()),EDISetup_LT.FIELDCAPTION("Create Prices"));
         end else begin
         
           // ! ToDo

@@ -714,7 +714,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
             //### bei Abt./HWG: jeweils WG/HWG ergänzen
             case ScenarioDimension_PT."Table No." of
-                27:
+                Database::Item:
                     if Item_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(4);    //### Warengruppe
                         FR_L.Value(Item_LT."Item Category Code");
@@ -724,7 +724,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                         FR_L.Value(Item_LT."BET FN Division");
                     end;
 
-                5722:   //### WG: HWG und Abteilung ergänzen
+                Database::"Item Category":   //### WG: HWG und Abteilung ergänzen
                     if ItemCat_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(102);    //### HWG
                         FR_L.Value(ItemCat_LT."BET FN Main Waregroup");
@@ -732,7 +732,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                         FR_L.Value(ItemCat_LT."BET FN Division");
                     end;
 
-                5079281: //### HWG: Abteilung ergänzen
+                Database::"BET FN Main Waregroup": //### HWG: Abteilung ergänzen
                     if MainWG_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(101);    //### Abteilung
                         FR_L.Value(MainWG_LT.Division);
@@ -741,7 +741,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                 //### Lagerortgruppe ab FN602 nicht mehr 1:n !
 
                 //### BEDAV LINK 120629... : bei Lagerort --> Lagerortgruppe + Land ergänzen
-                14:
+                Database::Location:
                     begin
                         //### Lagerortgruppe:
                         if Location_LT.Get(DimLineCode_P) then begin
@@ -761,7 +761,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
 
                 //### Kunde: Vertreter ergänzen
-                18:
+                Database::Customer:
                     if Customer_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(111);    //### Vertreter
                         FR_L.Value(Customer_LT."BET FN Agent No");
@@ -793,7 +793,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
             //### bei Abt./HWG: jeweils WG/HWG ergänzen
             case ScenarioDimension_PT."Table No." of
-                27: //### Artikel: WG, HWG und Abteilung ergänzen
+                Database::Item: //### Artikel: WG, HWG und Abteilung ergänzen
                     if Item_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(4);    //### Warengruppe
                         FR_L.Value(Item_LT."Item Category Code");
@@ -803,7 +803,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                         FR_L.Value(Item_LT."BET FN Division");
                     end;
 
-                5722:   //### WG: HWG und Abteilung ergänzen
+                Database::"Item Category":   //### WG: HWG und Abteilung ergänzen
                     if ItemCat_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(102);    //### HWG
                         FR_L.Value(ItemCat_LT."BET FN Main Waregroup");
@@ -811,7 +811,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                         FR_L.Value(ItemCat_LT."BET FN Division");
                     end;
 
-                5079281: //### HWG: Abteilung ergänzen
+                Database::"BET FN Main Waregroup": //### HWG: Abteilung ergänzen
                     if MainWG_LT.Get(DimLineCode_P) then begin
                         FR_L := RR_L.Field(101);    //### Abteilung
                         FR_L.Value(MainWG_LT.Division);
@@ -837,7 +837,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         if ItemCatCode_P <> '' then begin
             ScenarioDimension_LT.Reset();
             ScenarioDimension_LT.SetRange("Scenario Code", Scenario_P);
-            ScenarioDimension_LT.SetRange("Table No.", 5722);
+            ScenarioDimension_LT.SetRange("Table No.", Database::"Item Category");
             if ScenarioDimension_LT.FindFirst() then;
 
             ScenarioDimLine_LT.Reset();
@@ -853,7 +853,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         if MainWGCode_P <> '' then begin
             ScenarioDimension_LT.Reset();
             ScenarioDimension_LT.SetRange("Scenario Code", Scenario_P);
-            ScenarioDimension_LT.SetRange("Table No.", 5079281);
+            ScenarioDimension_LT.SetRange("Table No.", Database::"BET FN Main Waregroup");
             if ScenarioDimension_LT.FindFirst() then;
 
             ScenarioDimLine_LT.Reset();
@@ -869,7 +869,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         if DivisionCode_P <> '' then begin
             ScenarioDimension_LT.Reset();
             ScenarioDimension_LT.SetRange("Scenario Code", Scenario_P);
-            ScenarioDimension_LT.SetRange("Table No.", 5079224);
+            ScenarioDimension_LT.SetRange("Table No.", Database::"BET FN Division");
             if ScenarioDimension_LT.FindFirst() then;
 
             ScenarioDimLine_LT.Reset();

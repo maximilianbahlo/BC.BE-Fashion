@@ -329,21 +329,21 @@ page 5138634 "BET FN OTB Statistic"
                             Error(LevelDoesNotExistErr)
                         else
                             case PlanLevel_LT."Index Table No." of
-                                14:
+                                Database::Location:
                                     FiltertextArray_G[i_L] := PurchLine_LT."Location Code";   // Filiale
-                                23:
+                                Database::Vendor:
                                     FiltertextArray_G[i_L] := PurchLine_LT."Buy-from Vendor No.";  // Lieferant
-                                5722:
+                                Database::"Item Category":
                                     FiltertextArray_G[i_L] := PurchLine_LT."Item Category Code";   // Warengruppe
-                                5079224:
+                                Database::"BET FN Division":
                                     FiltertextArray_G[i_L] := PurchLine_LT."BET FN Division";   // Abteilung
-                                5079226:
+                                Database::"BET FN Brand":
                                     FiltertextArray_G[i_L] := PurchLine_LT."BET FN Brand";   // Marke
-                                5079230:
+                                Database::"BET FN Season":
                                     FiltertextArray_G[i_L] := PurchLine_LT."BET FN Season";   // Saison
-                                5079281:
+                                Database::"BET FN Main Waregroup":
                                     FiltertextArray_G[i_L] := PurchLine_LT."BET FN Main Waregroup";   // Hauptwarengruppe
-                                5138661:
+                                Database::"BET FN PDM Setup":
                                     if Season_LT.Get(PurchLine_LT."BET FN Season") then
                                         FiltertextArray_G[i_L] := Format(Season_LT."Season Type");
                             end;
@@ -416,17 +416,17 @@ page 5138634 "BET FN OTB Statistic"
                             Error(LevelDoesNotExistErr)
                         else
                             case PlanLevel_LT."Index Table No." of
-                                14:
+                                Database::Location:
                                     PlanStat_LT.SetRange(LocFilter, FiltertextArray_G[i_L]);       // Filiale
-                                23:
+                                Database::Vendor:
                                     PlanStat_LT.SetRange(VendorFilter, FiltertextArray_G[i_L]);    // Lieferant
-                                5722:
+                                Database::"Item Category":
                                     PlanStat_LT.SetRange(ItemCatFilter, FiltertextArray_G[i_L]);   // Warengruppe
-                                5079224:
+                                Database::"BET FN Division":
                                     PlanStat_LT.SetRange(DivisFilter, FiltertextArray_G[i_L]);     // Abteilung
-                                5079226:
+                                Database::"BET FN Brand":
                                     PlanStat_LT.SetRange(BrandFilter, FiltertextArray_G[i_L]);     // Marke
-                                5079281:
+                                Database::"BET FN Main Waregroup":
                                     PlanStat_LT.SetRange(MainWGFilter, FiltertextArray_G[i_L]);    // Hauptwarengruppe
                             end;
                 end;

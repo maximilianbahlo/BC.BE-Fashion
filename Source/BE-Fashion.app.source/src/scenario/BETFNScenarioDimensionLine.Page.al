@@ -157,7 +157,7 @@ page 5138656 "BET FN Scenario Dimension Line"
 
         // ### bei Verwendung von WG/HWG/Abteilung DS-Preis-Spalte anzeigen:
         case ScenarioDimension_LT."Table No." of
-            5722, 5079224, 5079281:
+            Database::"Item Category", Database::"BET FN Division", Database::"BET FN Main Waregroup":
                 begin
                     "Avg. PriceEditable" := true;
                     "Avg. PriceVisible" := true;

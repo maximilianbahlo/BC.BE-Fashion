@@ -183,12 +183,12 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         for Counter := 1 to CountMax do begin
             Clear(BETFNColour);
             BETFNColour.SetFilter(Code, ColourFilter);
-            ColourCount := BETFNColour.count;
+            ColourCount := BETFNColour.Count();
             if ColourCount <> 0 then begin
                 RandomInt := LibraryRandom.RandIntInRange(1, ColourCount);
                 BETFNColour.Next(RandomInt);
-                ColourCodeArray[Counter] := BETFNColour.code;
-                ColourFilter := strsubstno('%1&<>%2', ColourFilter, BETFNColour.Code);
+                ColourCodeArray[Counter] := BETFNColour.Code;
+                ColourFilter := StrSubstNo('%1&<>%2', ColourFilter, BETFNColour.Code);
             end;
         end;
     end;
@@ -245,11 +245,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Index: Integer;
         PictureName: Text;
     begin
-        Index := Item.Picture.count + 1;
+        Index := Item.Picture.Count() + 1;
         TempBlob.CreateOutStream(PictureOutStream);
         Base64Convert.fromBase64(PicText, PictureOutStream);
         TempBLOB.CreateInStream(PictureInStream);
-        PictureName := strsubstno('%1_%2_%3.txt', Item."No.", Item.Description, Index);
+        PictureName := StrSubstNo('%1_%2_%3.txt', Item."No.", Item.Description, Index);
         Item.Picture.ImportStream(PictureInStream, PictureName);
         Item.Modify();
     end;
@@ -427,11 +427,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Index: Integer;
         PictureName: Text;
     begin
-        Index := BETFNBrand.Picture2.count + 1;
+        Index := BETFNBrand.Picture2.Count() + 1;
         TempBlob.CreateOutStream(PictureOutStream);
         Base64Convert.fromBase64(PicText, PictureOutStream);
         TempBLOB.CreateInStream(PictureInStream);
-        PictureName := strsubstno('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
+        PictureName := StrSubstNo('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
         BETFNBrand.Picture2.ImportStream(PictureInStream, PictureName);
         BETFNBrand.Modify();
     end;
@@ -1366,7 +1366,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         PriceListDesc_Txt: Label '%1 %2 %3', Comment = '%1 = "Item No.", %2 = "Source Type", %3 = "Source No."';
     begin
         LibraryPriceCalculation.CreatePriceHeader(PriceListHeader, PriceType, SourceType, SourceNo);
-        PriceListHeader.Description := strsubstno(PriceListDesc_Txt, AssetNo, SourceType, SourceNo);
+        PriceListHeader.Description := StrSubstNo(PriceListDesc_Txt, AssetNo, SourceType, SourceNo);
         PriceListHeader.Modify();
         LibraryPriceCalculation.CreateSalesPriceLine(PriceListLine, PriceListHeader.Code, PriceListHeader."Source Type", PriceListHeader."Source No.", PriceAssetType, AssetNo);
         PriceListLine."Unit Price" := UnitPrice;
@@ -1383,7 +1383,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         PriceListDescription_Txt: Label '%1 %2 %3', Comment = '%1 = "Item No.", %2 = "Source Type", %3 = "Source No."';
     begin
         LibraryPriceCalculation.CreatePriceHeader(PriceListHeader, PriceType, SourceType, SourceNo);
-        PriceListHeader.Description := strsubstno(PriceListDescription_Txt, AssetNo, SourceType, SourceNo);
+        PriceListHeader.Description := StrSubstNo(PriceListDescription_Txt, AssetNo, SourceType, SourceNo);
         PriceListHeader.Validate("Starting Date", StartingDate);
         PriceListHeader.Validate("Ending Date", EndingDate);
         PriceListHeader.Modify();

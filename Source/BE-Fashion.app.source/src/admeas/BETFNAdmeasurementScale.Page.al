@@ -253,7 +253,7 @@ page 5138691 "BET FN Admeasurement Scale"
 
                 trigger OnAction()
                 begin
-                    Report.Run(5138645, true, true, Rec);
+                    Report.Run(Report::"BET FN Admeasurement Scale", true, true, Rec);
                 end;
             }
         }

@@ -25,7 +25,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 begin
-                    CODEUNIT.Run(CODEUNIT::"BET FN Phys Invt Order-P P", Rec);
+                    Codeunit.Run(Codeunit::"BET FN Phys Invt Order-P P", Rec);
                 end;
             }
         }
@@ -48,7 +48,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 begin
-                    CODEUNIT.Run(CODEUNIT::"BET FN Phys Invt Order-P YN", Rec);
+                    Codeunit.Run(Codeunit::"BET FN Phys Invt Order-P YN", Rec);
                 end;
             }
         }

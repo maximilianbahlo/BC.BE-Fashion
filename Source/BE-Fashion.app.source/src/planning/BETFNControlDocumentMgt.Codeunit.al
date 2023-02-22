@@ -338,52 +338,52 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 OTBEntry_LT.SetRange("Posting Date", PlanCube_LT.Date);
 
                 case PlanDocLevel_LT."Index Table No. 1" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 1");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 1");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 1");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 1");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 1");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 1");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 1");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 1");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 1");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 1");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 1");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 1");    //### Filialgruppe
                                                                                           //.... OTBEntry_LT."Fashion Grade"    //### Modegrad
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 1");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 1");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 1");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 1");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 1");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 1");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 1");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 1");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 1");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 1");   //### FDim10
 
                 // ---> hier weitere benötigte Felder eintragen
@@ -391,247 +391,247 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 end;
 
                 case PlanDocLevel_LT."Index Table No. 2" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 2");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 2");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 2");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 2");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 2");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 2");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 2");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 2");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 2");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 2");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 2");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 2");    //### Filialgruppe
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 2");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 2");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 2");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 2");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 2");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 2");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 2");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 2");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 2");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 2");   //### FDim10
                 end;
 
                 case PlanDocLevel_LT."Index Table No. 3" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 3");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 3");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 3");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 3");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 3");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 3");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 3");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 3");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 3");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 3");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 3");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 3");    //### Filialgruppe
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 3");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 3");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 3");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 3");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 3");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 3");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 3");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 3");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 3");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 3");   //### FDim10
                 end;
 
                 case PlanDocLevel_LT."Index Table No. 4" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 4");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 4");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 4");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 4");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 4");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 4");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 4");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 4");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 4");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 4");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 4");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 4");    //### Filialgruppe
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 4");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 4");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 4");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 4");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 4");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 4");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 4");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 4");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 4");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 4");   //### FDim10
                 end;
 
                 case PlanDocLevel_LT."Index Table No. 5" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 5");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 5");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 5");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 5");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 5");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 5");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 5");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 5");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 5");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 5");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 5");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 5");    //### Filialgruppe
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 5");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 5");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 5");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 5");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 5");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 5");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 5");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 5");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 5");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 5");   //### FDim10
                 end;
 
                 case PlanDocLevel_LT."Index Table No. 6" of
-                    9:
+                    Database::"Country/Region":
                         OTBEntry_LT.SetRange("Country Code", PlanCube_LT."Index 6");   //### Land
-                    14:
+                    Database::Location:
                         OTBEntry_LT.SetRange("Location Code", PlanCube_LT."Index 6");   //### Lagerort
-                    18:
+                    Database::Customer:
                         OTBEntry_LT.SetRange("Customer No.", PlanCube_LT."Index 6");    //### Debitor
-                    23:
+                    Database::Vendor:
                         OTBEntry_LT.SetRange("Vendor No.", PlanCube_LT."Index 6");    //### Kreditor
-                    27:
+                    Database::Item:
                         OTBEntry_LT.SetRange("Item No.", PlanCube_LT."Index 6");   //### Artikel
-                    5722:
+                    Database::"Item Category":
                         OTBEntry_LT.SetRange("Item Category", PlanCube_LT."Index 6");    //### Warengruppe
-                    5079224:
+                    Database::"BET FN Division":
                         OTBEntry_LT.SetRange(Division, PlanCube_LT."Index 6");   //### Abteilung
-                    5079226:
+                    Database::"BET FN Brand":
                         OTBEntry_LT.SetRange(Brand, PlanCube_LT."Index 6");   //### Marke
-                    5079239:
+                    Database::"BET FN Agent":
                         OTBEntry_LT.SetRange(Agent, PlanCube_LT."Index 6");   //### Vertreter
-                    5079241:
+                    Database::"BET FN Price Classification":
                         OTBEntry_LT.SetRange("Price Range", PlanCube_LT."Index 6");   //### Preislage
-                    5079281:
+                    Database::"BET FN Main Waregroup":
                         OTBEntry_LT.SetRange("Main Waregroup", PlanCube_LT."Index 6");    //### HWG
-                    5079408:
+                    Database::"BET FN Location Group":
                         OTBEntry_LT.SetRange("Location Group", PlanCube_LT."Index 6");    //### Filialgruppe
 
                     //### FDim:
-                    5079357:
+                    Database::"BET FN Fashion Dimension 1":
                         OTBEntry_LT.SetRange(FDim1, PlanCube_LT."Index 6");   //### FDim1
-                    5079358:
+                    Database::"BET FN Fashion Dimension 2":
                         OTBEntry_LT.SetRange(FDim2, PlanCube_LT."Index 6");   //### FDim2
-                    5079359:
+                    Database::"BET FN Fashion Dimension 3":
                         OTBEntry_LT.SetRange(FDim3, PlanCube_LT."Index 6");   //### FDim3
-                    5079360:
+                    Database::"BET FN Fashion Dimension 4":
                         OTBEntry_LT.SetRange(FDim4, PlanCube_LT."Index 6");   //### FDim4
-                    5079361:
+                    Database::"BET FN Fashion Dimension 5":
                         OTBEntry_LT.SetRange(FDim5, PlanCube_LT."Index 6");   //### FDim5
-                    5079362:
+                    Database::"BET FN Fashion Dimension 6":
                         OTBEntry_LT.SetRange(FDim6, PlanCube_LT."Index 6");   //### FDim6
-                    5079363:
+                    Database::"BET FN Fashion Dimension 7":
                         OTBEntry_LT.SetRange(FDim7, PlanCube_LT."Index 6");   //### FDim7
-                    5079364:
+                    Database::"BET FN Fashion Dimension 8":
                         OTBEntry_LT.SetRange(FDim8, PlanCube_LT."Index 6");   //### FDim8
-                    5079365:
+                    Database::"BET FN Fashion Dimension 9":
                         OTBEntry_LT.SetRange(FDim9, PlanCube_LT."Index 6");   //### FDim9
-                    5079366:
+                    Database::"BET FN Fashion Dimension 10":
                         OTBEntry_LT.SetRange(FDim10, PlanCube_LT."Index 6");   //### FDim10
                 end;
 
@@ -737,25 +737,25 @@ codeunit 5138635 "BET FN Control Document Mgt"
         //### die Feldnummer des entsprechenden Flowfilters zurück
 
         case PlanLevel_PT."Index Table No." of
-            9:
+            Database::"Country/Region":
                 exit(13);   //### Land
-            14:
+            Database::Location:
                 exit(7);    //### Filiale
-            18:
+            Database::Customer:
                 exit(69);   //### Debitor
-            23:
+            Database::Vendor:
                 exit(10);   //### Kreditor
-            5722:
+            Database::"Item Category":
                 exit(8);    //### WG
-            5079281:
+            Database::"BET FN Main Waregroup":
                 exit(24);   //### HWG
-            5079224:
+            Database::"BET FN Division":
                 exit(23);   //### Abteilung
-            5079226:
+            Database::"BET FN Brand":
                 exit(25);   //### Marke
-            5079239:
+            Database::"BET FN Agent":
                 exit(67);   //### Vertreter
-            5079408:
+            Database::"BET FN Location Group":
                 exit(9);    //### Lagerortgruppe
             else
                 exit(0);
@@ -1507,26 +1507,26 @@ codeunit 5138635 "BET FN Control Document Mgt"
                             Error(LevelDoesNotExistErr)
                         else
                             case PlanLevel_LT."Index Table No." of
-                                14:
+                                Database::Location:
                                     Filtertext_P[i_L] := PurchLine_LT."Location Code";   //Filiale
-                                23:
+                                Database::Vendor:
                                     Filtertext_P[i_L] := PurchLine_LT."Buy-from Vendor No.";  // Lieferant
-                                5722:
+                                Database::"Item Category":
                                     Filtertext_P[i_L] := PurchLine_LT."Item Category Code";   //Warengruppe = Lager
-                                5079224:
+                                Database::"BET FN Division":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Division";   //Abteilung = Lagerhauptgruppe
-                                5079226:
+                                Database::"BET FN Brand":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Brand";   //Marke
-                                5079230:
+                                Database::"BET FN Season":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Season";   //Saison
-                                5079281:
+                                Database::"BET FN Main Waregroup":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Main Waregroup";   //Hauptwarengruppe
-                                5138661:
+                                Database::"BET FN PDM Setup":
                                     begin
                                         if Season_LT.Get(PurchLine_LT."BET FN Season") then
                                             Filtertext_P[i_L] := Format(Season_LT."Season Type");
                                     end;
-                                5138653:
+                                Database::"BET FN Planning Ent Info Temp":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Brand";   // Marke (Code 20)
                             end;
                     end;
@@ -1612,21 +1612,21 @@ codeunit 5138635 "BET FN Control Document Mgt"
                             Error(LevelDoesNotExistErr)
                         else
                             case PlanLevel_LT."Index Table No." of
-                                14:
+                                Database::Location:
                                     PlanStat_LT.SetRange(LocFilter, Filtertext_P[i_L]);       //### Filiale
-                                23:
+                                Database::Vendor:
                                     PlanStat_LT.SetRange(VendorFilter, Filtertext_P[i_L]);    //### Lieferant
-                                5722:
+                                Database::"Item Category":
                                     PlanStat_LT.SetRange(ItemCatFilter, Filtertext_P[i_L]);   //### Warengruppe = Lager
-                                5079224:
+                                Database::"BET FN Division":
                                     PlanStat_LT.SetRange(DivisFilter, Filtertext_P[i_L]);     //### Abteilung
-                                5079226:
+                                Database::"BET FN Brand":
                                     PlanStat_LT.SetRange(BrandFilter, Filtertext_P[i_L]);     //### Marke
                                                                                               //### Saison wird IMMER gefiltert!
                                                                                               //5079230 : OTBBerechnung_LT.SetRange(Saisonfilter, Filtertext_G[i_L]);   //### Saison
-                                5079281:
+                                Database::"BET FN Main Waregroup":
                                     PlanStat_LT.SetRange(MainWGFilter, Filtertext_P[i_L]);    //### Hauptwarengruppe
-                                5138653:
+                                Database::"BET FN Planning Ent Info Temp":
                                     PlanStat_LT.SetRange(BrandFilter, Filtertext_P[i_L]);     //### Marke
                             end;
                     end;
@@ -1703,37 +1703,37 @@ codeunit 5138635 "BET FN Control Document Mgt"
     begin
 
         case TableNo_P of
-            14:        //### Filiale
+            Database::Location:        //### Filiale
                 begin
                     if Location_LT.Get(Code_P) then begin
                         Page.RunModal(0, Location_LT);
                     end;
                 end;
-            23:        //### Lieferant
+            Database::Vendor:        //### Lieferant
                 begin
                     if Vendor_LT.Get(Code_P) then begin
                         Page.RunModal(0, Vendor_LT);
                     end;
                 end;
-            5722:      //### WG
+            Database::"Item Category":      //### WG
                 begin
                     if ItemCat_LT.Get(Code_P) then begin
                         Page.RunModal(0, ItemCat_LT);
                     end;
                 end;
-            5079224:   //### Abteilung
+            Database::"BET FN Division":   //### Abteilung
                 begin
                     if Division_LT.Get(Code_P) then begin
                         Page.RunModal(0, Division_LT);
                     end;
                 end;
-            5079226:   //### Marke
+            Database::"BET FN Brand":   //### Marke
                 begin
                     if Brand_LT.Get(Code_P) then begin
                         Page.RunModal(0, Brand_LT);
                     end;
                 end;
-            5079281:   //### HWG
+            Database::"BET FN Main Waregroup":   //### HWG
                 begin
                     if MainWG_LT.Get(Code_P) then begin
                         Page.RunModal(0, MainWG_LT);

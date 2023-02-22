@@ -15,7 +15,7 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
         if not Confirm(ConfirmPostQst, false) then
             exit;
 
-        // CODEUNIT.Run(CODEUNIT::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
+        // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
         // BE-Fashion ...
         Clear(PhysInvtOrderPost);
         PhysInvtOrderPost.SetSuppressCommit(true);

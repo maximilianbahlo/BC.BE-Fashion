@@ -293,7 +293,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
     var
         FailureMessage_Err: Label 'For %1 are no texts recorded', Comment = '%1 = ';
     begin
-        FailureMessage := strsubstno(FailureMessage_Err, RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
+        FailureMessage := StrSubstNo(FailureMessage_Err, RecRef_PRR.Field(RecRef_PRR.SystemIdNo()).Value());
     end;
 
     procedure TraceRecordInsert(RecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer)

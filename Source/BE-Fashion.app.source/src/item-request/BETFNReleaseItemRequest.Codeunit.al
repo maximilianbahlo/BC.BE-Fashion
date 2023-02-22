@@ -20,7 +20,7 @@ codeunit 5079296 "BET FN Release Item Request"
 
     procedure PerformManualCheckAndRelease(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     begin
-        CODEUNIT.Run(CODEUNIT::"BET FN Release Item Request", BETFNItemRequestHeader);
+        Codeunit.Run(Codeunit::"BET FN Release Item Request", BETFNItemRequestHeader);
     end;
 
     local procedure Code()

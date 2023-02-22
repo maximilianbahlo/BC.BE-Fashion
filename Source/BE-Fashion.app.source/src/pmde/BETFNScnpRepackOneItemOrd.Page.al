@@ -518,26 +518,26 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(5079415, false, false, PackageHeader_LT);
+                                Report.RunModal(Report::"BET FN Package Content Label", false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::Document:                         //Auf Papier
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(5079414, false, false, PackageHeader_LT);
+                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::"Label and Document":
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(5079415, true, false, PackageHeader_LT);
+                                Report.RunModal(Report::"BET FN Package Content Label", true, false, PackageHeader_LT);
 
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(5079414, false, false, PackageHeader_LT);
+                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
                     end;
 

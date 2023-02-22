@@ -117,17 +117,17 @@ table 5138657 "BET FN Scenario Dimension"
     begin
         //### bei Verwendung von WG/HWG/Abteilung sicherstellen, daß nur eine der 3 Dimensionen enthalten ist:
         case "Table No." of
-            5722, 5079224, 5079281:
+            Database::"Item Category", Database::"BET FN Division", Database::"BET FN Main Waregroup":
                 begin
                     WGDim_LT.Reset();
                     WGDim_LT.SetRange("Scenario Code", "Scenario Code");
-                    WGDim_LT.SetRange("Table No.", 5722);
+                    WGDim_LT.SetRange("Table No.", Database::"Item Category");
                     MainWGDim_LT.Reset();
                     MainWGDim_LT.SetRange("Scenario Code", "Scenario Code");
-                    MainWGDim_LT.SetRange("Table No.", 5079281);
+                    MainWGDim_LT.SetRange("Table No.", Database::"BET FN Main Waregroup");
                     DivDim_LT.Reset();
                     DivDim_LT.SetRange("Scenario Code", "Scenario Code");
-                    DivDim_LT.SetRange("Table No.", 5079224);
+                    DivDim_LT.SetRange("Table No.", Database::"BET FN Division");
                     if WGDim_LT.FindFirst() then
                         Error(DimensionAlreadyExistsErr, WGDim_LT.Code);
                     if MainWGDim_LT.FindFirst() then

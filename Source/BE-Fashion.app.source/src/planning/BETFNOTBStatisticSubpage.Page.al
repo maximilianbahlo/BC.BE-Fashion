@@ -332,22 +332,22 @@ page 5138635 "BET FN OTB Statistic Subpage"
         MainWG_LT: Record "BET FN Main Waregroup";
     begin
         case TableNo_P of
-            14:        // ### Filiale
+            Database::Location:        // ### Filiale
                 if Location_LT.Get(Code_P) then
                     Page.RunModal(0, Location_LT);
-            23:        // ### Lieferant
+            Database::Vendor:        // ### Lieferant
                 if Vendor_LT.Get(Code_P) then
                     Page.RunModal(0, Vendor_LT);
-            5722:      // ### WG
+            Database::"Item Category":      // ### WG
                 if ItemCat_LT.Get(Code_P) then
                     Page.RunModal(0, ItemCat_LT);
-            5079224:   // ### Abteilung
+            Database::"BET FN Division":   // ### Abteilung
                 if Division_LT.Get(Code_P) then
                     Page.RunModal(0, Division_LT);
-            5079226:   // ### Marke
+            Database::"BET FN Brand":   // ### Marke
                 if Brand_LT.Get(Code_P) then
                     Page.RunModal(0, Brand_LT);
-            5079281:   // ### HWG
+            Database::"BET FN Main Waregroup":   // ### HWG
                 if MainWG_LT.Get(Code_P) then
                     Page.RunModal(0, MainWG_LT);
         end;

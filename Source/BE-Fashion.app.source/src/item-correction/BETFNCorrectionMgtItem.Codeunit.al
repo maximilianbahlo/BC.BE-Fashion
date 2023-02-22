@@ -765,7 +765,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             ReturnRecLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
 
         /*
-        Window_G.Update(2,PhysInvOrderLine_LT.TABLECAPTION);
+        Window_G.Update(2,PhysInvOrderLine_LT.TableCaption());
         PhysInvOrderLine_LT.Reset();
         PhysInvOrderLine_LT.SetCurrentKey("Document No.","Item No.");
         PhysInvOrderLine_LT.SetRange("Item No.",Item_LT."No.");
@@ -782,7 +782,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Season) then
           PhysInvOrderLine_LT.ModifyAll(Season,Item_LT.Season);
         
-        Window_G.Update(2,PhysInvRecLine_LT.TABLECAPTION);
+        Window_G.Update(2,PhysInvRecLine_LT.TableCaption());
         PhysInvRecLine_LT.Reset();
         PhysInvRecLine_LT.SetCurrentKey("Order No.","Item No.");
         PhysInvRecLine_LT.SetRange("Item No.",Item_LT."No.");
