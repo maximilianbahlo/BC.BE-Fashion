@@ -154,7 +154,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         ReturnRcptHeader.SetRecFilter();
 
         if SendReportAsEmail then
-            Error('Currently not supported.') // #todo statt: ReturnRcptHeader.EmailRecords(true)            
+            ReturnRcptHeader.EmailRecords(true)
         else
             ReturnRcptHeader.PrintRecords(false);
     end;
