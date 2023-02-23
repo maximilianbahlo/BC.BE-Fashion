@@ -26,9 +26,9 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         Item.Validate("Description 2", ItemDescription2);
 
         // Fashion AG posting groups
-        Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
-        Item.Validate("VAT Prod. Posting Group", 'MWST.19');
-        Item.Validate("VAT Bus. Posting Gr. (Price)", 'INLAND');
+        Item.Validate("Gen. Prod. Posting Group", GenProdPostGrp);
+        Item.Validate("VAT Prod. Posting Group", VATProdPostGrp);
+        Item.Validate("VAT Bus. Posting Gr. (Price)", VATBusPostGrp);
         Item.Validate("Inventory Posting Group", '1');
         Item.Validate("BET FN Brand", BrandCode);
         Item.Validate("BET FN Season", SeasonCode);
@@ -272,7 +272,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateSizeRunGroupFNDemo(var BETFNSizeRunGroup: Record "BET FN Size Run Group"; SizeRunGroupCode: Code[10]; SizeRunGroupDescription: Text[30])
     begin
-        if BETFNSizeRunGroup.Get(SizeRunGroupCode) then begin
+        if not BETFNSizeRunGroup.Get(SizeRunGroupCode) then begin
             BETFNSizeRunGroup.Init();
             BETFNSizeRunGroup.Validate(Code, SizeRunGroupCode);
             BETFNSizeRunGroup.Validate(Description, SizeRunGroupDescription);
@@ -519,7 +519,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreatePriceClassRangesFNDemo(var BETFNPriceClassRngs: Record "BET FN Price Class Rngs"; PriceClassCode: Code[10]; PriceClassArea: Integer; FromPrice: Decimal; ToPrice: Decimal; PriceClassSign: Integer)
     begin
-        if not BETFNPriceClassRngs.Get(PriceClassCode) then begin
+        if not BETFNPriceClassRngs.Get(PriceClassCode, PriceClassArea) then begin
             BETFNPriceClassRngs.Init();
             BETFNPriceClassRngs.Validate("Price Class Code", PriceClassCode);
             BETFNPriceClassRngs.Validate("Area", PriceClassArea);
@@ -1246,7 +1246,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure AssignLocationToLocationGroup(var BETFNLocationAssigned: Record "BET FN Location Assigned"; LocationGroupCode: Code[10]; LocationCode: Code[10])
     begin
-        if not BETFNLocationAssigned.Get(LocationCode) then begin
+        if not BETFNLocationAssigned.Get(LocationGroupCode, LocationCode) then begin
             BETFNLocationAssigned.Init();
             BETFNLocationAssigned.Validate("Location Group Code", LocationGroupCode);
             BETFNLocationAssigned.Validate("Location Code", LocationCode);
@@ -1436,5 +1436,57 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         BETFNBrandsAssigned.Validate("Vendor No.", VendorNo);
         BETFNBrandsAssigned.Validate("Brand Code", BrandCode);
         BETFNBrandsAssigned.Insert(true);
+    end;
+
+    procedure CreateBETFNFashionDocSrcTabs(var BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs"; TableNo: Integer)
+    begin
+        if not BETFNFashionDocSrcTabs.Get(TableNo) then begin
+            BETFNFashionDocSrcTabs.Init();
+            BETFNFashionDocSrcTabs.Validate("Source Table No.", TableNo);
+            BETFNFashionDocSrcTabs.Insert(true);
+        end;
+    end;
+
+    procedure CreateBETFNAttachmentType(var BETFNAttachmentType: Record "BET FN Attachment Type"; AttachmentTypeCode: Code[10]; AttachmentTypeDesc: Text[50])
+    begin
+        if not BETFNAttachmentType.Get(AttachmentTypeCode) then begin
+            BETFNAttachmentType.Init();
+            BETFNAttachmentType.Validate(Code, AttachmentTypeCode);
+            BETFNAttachmentType.Validate(Description, AttachmentTypeDesc);
+            BETFNAttachmentType.Insert(true);
+        end;
+    end;
+
+    procedure CreateBETFNFashionDocTypAssgd(var BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd"; TableNo: Integer; AttachmentTypeCode: Code[10]; AttachmentTypeDesc: Text[50]; StorageType: Enum "BET FN FN Doc Stg Provider Ex")
+    begin
+        if not BETFNFashionDocTypAssgd.Get(TableNo, AttachmentTypeCode) then begin
+            BETFNFashionDocTypAssgd.Init();
+            BETFNFashionDocTypAssgd.Validate("Source Table", TableNo);
+            BETFNFashionDocTypAssgd.Validate("Attachment Type", AttachmentTypeCode);
+            BETFNFashionDocTypAssgd.Validate("Storage Type Ex", StorageType);
+            BETFNFashionDocTypAssgd.Insert(true);
+        end;
+    end;
+
+    procedure CreateBETFNFashionDocument(var BETFNFashionDocument: Record "BET FN Fashion Document"; var Item: Record Item; TableNo: Integer; AttachmentTypeCode: Code[10]; StorageType: Enum "BET FN FN Doc Stg Provider Ex"; DefaultPicture: Boolean)
+    var
+        EntryNo: Integer;
+    begin
+        if BETFNFashionDocument.FindLast() then
+            EntryNo := BETFNFashionDocument."Entry No." + 1
+        else
+            EntryNo := 1;
+        BETFNFashionDocument.Init();
+        BETFNFashionDocument."Entry No." := EntryNo;
+        BETFNFashionDocument.Validate(Description, Item."No." + ' ' + Item.Description);
+        BETFNFashionDocument.Validate("File Name", Item."No." + ' ' + Item.Description + '.jpg');
+        BETFNFashionDocument.Validate("Original File Name", Item."No." + ' ' + Item.Description + '.jpg');
+        BETFNFashionDocument.Validate("Source Table", TableNo);
+        BETFNFashionDocument.Validate("Attachment Type", AttachmentTypeCode);
+        BETFNFashionDocument.Validate("Storage Type Ex", StorageType);
+        BETFNFashionDocument.Validate(Media, Item.Picture);
+        BETFNFashionDocument.Validate("Default Picture", DefaultPicture);
+        BETFNFashionDocument.Validate("Source SystemId", Item.SystemId);
+        BETFNFashionDocument.Insert(true);
     end;
 }
