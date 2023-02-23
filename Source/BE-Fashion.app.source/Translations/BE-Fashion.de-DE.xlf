@@ -165911,7 +165911,7 @@
         </trans-unit>
         <trans-unit id="Page 3781664249 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="needs-translation"/>
+          <target state="translated">Prozess</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Journal Bat - Action Category_Process - Property Caption</note>
         </trans-unit>
@@ -165920,6 +165920,12 @@
           <target state="translated">Bestandsanzeige Matrix</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 1452270138 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Available Lines</source>
+          <target state="translated">Verfügbare Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control AvailLines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>

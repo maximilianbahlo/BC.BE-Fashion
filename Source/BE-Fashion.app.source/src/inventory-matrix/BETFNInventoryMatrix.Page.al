@@ -575,7 +575,7 @@ page 5079316 "BET FN Inventory Matrix"
             }
             group(AvailLines)
             {
-                ShowCaption = false;
+                Caption = 'Available Lines';
                 part(SubForm; "BET FN Inventory Matrix Subp")
                 {
                     ApplicationArea = All;
