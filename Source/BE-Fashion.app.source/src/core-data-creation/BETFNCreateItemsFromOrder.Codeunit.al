@@ -41,7 +41,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         BETFNVendorColour: Record "BET FN Vendor Colour";
         CurrencyExchangeRate: Record "Currency Exchange Rate";
-        DefaultDimension: Record "Default Dimension";
+        //DefaultDimension: Record "Default Dimension";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         CustomerPriceGroup: Record "Customer Price Group";
         GeneralLedgerSetup: Record "General Ledger Setup";
@@ -171,12 +171,19 @@ codeunit 5079300 "BET FN Create Items From Order"
 
             OnBeforeInsertNewItemFromOrderLine(Item);
             Item.Insert();
-            DefaultDimension.Reset();
-            DefaultDimension.SetRange("Table ID", Database::Item);
-            DefaultDimension.SetRange("No.", Item."No.");
+            //DefaultDimension.Reset();
+            //DefaultDimension.SetRange("Table ID", Database::Item);
+            //DefaultDimension.SetRange("No.", Item."No.");
 
-            Item.Validate("Global Dimension 1 Code", PurchaseLine."Shortcut Dimension 1 Code");
-            Item.Validate("Global Dimension 2 Code", PurchaseLine."Shortcut Dimension 2 Code");
+            IsHandled := false;
+
+            OnBeforeCopyGlobalDimensionsFromPurchaseLine(Item, PurchaseLine, IsHandled);
+
+            if not IsHandled then begin
+                Item.Validate("Global Dimension 1 Code", PurchaseLine."Shortcut Dimension 1 Code");
+                Item.Validate("Global Dimension 2 Code", PurchaseLine."Shortcut Dimension 2 Code");
+            end;
+
             Item."BET FN FDim1" := PurchaseLine."BET FN FDim1";
             Item."BET FN FDim2" := PurchaseLine."BET FN FDim2";
             Item."BET FN FDim3" := PurchaseLine."BET FN FDim3";
@@ -761,6 +768,11 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetPriceListLineFilter2(var PriceListLine: Record "Price List Line"; PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyGlobalDimensionsFromPurchaseLine(var Item: Record Item; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }
