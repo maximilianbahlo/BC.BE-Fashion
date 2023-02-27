@@ -118,7 +118,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
     actions
     {
-        addafter(Action59)
+        addlast(navigation)
         {
             group("BET FN EDI2")
             {
@@ -128,7 +128,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                     ApplicationArea = All;
                     Caption = 'OUT PRICAT';
                     Tooltip = 'OUT PRICAT';
-                    Image = New;
+                    Image = ViewDocumentLine;
                     RunObject = Page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = CONST(36),
                                   "Source No." = FIELD("No."),
