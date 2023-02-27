@@ -162,8 +162,8 @@ page 5079257 "BET FN Retail Action"
                 action(Card)
                 {
                     ApplicationArea = All;
-                    Caption = 'Card';
-                    Tooltip = 'Card';
+                    Caption = 'Campaign Card';
+                    Tooltip = 'Campaign Card';
                     Image = Card;
                     RunObject = Page "Campaign Card";
                     RunPageLink = "No." = FIELD("No.");
