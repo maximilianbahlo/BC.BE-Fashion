@@ -116,6 +116,11 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 ToolTip = 'All Tables.';
                 RunObject = Page "Customer List";
                 Image = Table;
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#20204 Pending removal - action will be removed in future updates';
+                ObsoleteTag = '21.4';
             }
         }
         area(Promoted)
