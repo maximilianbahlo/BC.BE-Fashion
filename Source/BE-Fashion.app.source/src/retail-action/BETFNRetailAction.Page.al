@@ -9,6 +9,7 @@ page 5079257 "BET FN Retail Action"
     ApplicationArea = All;
     Caption = 'Retail Action';
     PageType = Document;
+    UsageCategory = None;
     SourceTable = Campaign;
     PopulateAllFields = true;
 
