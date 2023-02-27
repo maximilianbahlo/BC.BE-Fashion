@@ -2,7 +2,7 @@
 /// [fn-core] [install]
 /// This codeunit initializes BE-Fashion when the extensions is installed. 
 /// Modules: [be-code] [be-warehouse] [commission] [component-providing] [file-transfer] [fn-core] 
-///          [helper] [pdm] [quality-check] [shipping-agent-label]
+///          [helper] [pdm] [quality-check] [shipping-agent-label] [storemanager]
 /// </summary>
 codeunit 5079258 "BET FN Install"
 {
@@ -21,6 +21,11 @@ codeunit 5079258 "BET FN Install"
         else
             // If not a fresh install, then we are Re-installing the same version of the extension
             HandleReinstall();
+    end;
+
+    trigger OnInstallAppPerCompany()
+    begin
+        InsertCueSetup();
     end;
 
     local procedure HandleFreshInstall();
@@ -120,5 +125,22 @@ codeunit 5079258 "BET FN Install"
     begin
         // [item-request]
         // BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue(); #20158 hotfix
+    end;
+
+    local procedure InsertCueSetup()
+    var
+        BETFNStoreMgtCue: Record "BET FN Store Mgt Cue";
+        CuesAndKPIs: Codeunit "Cues And KPIs";
+    begin
+        // [storemanager]
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Whse. Rcpt. from Purch. Orders"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Whse. Rcpt. from Trans. Orders"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Whse. Rcpt. from Item Requests"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Item Request To Ship"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Rest. No of L Scan not starte"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Rest. No of L Scan start nfin"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("No. of Loc. Scan not started"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("No. of Loc. Scan startnot fin"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Price Management - Open"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
     end;
 }

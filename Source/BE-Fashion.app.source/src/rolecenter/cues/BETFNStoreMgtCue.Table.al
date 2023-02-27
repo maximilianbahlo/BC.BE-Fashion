@@ -4,7 +4,7 @@
 /// </summary>
 table 5079234 "BET FN Store Mgt Cue"
 {
-    Caption = 'Store Managment Cue';
+    Caption = 'Store Management Cue';
     DataClassification = CustomerContent;
 
     fields
