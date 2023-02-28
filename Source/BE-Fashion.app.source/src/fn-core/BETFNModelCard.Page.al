@@ -722,6 +722,8 @@ page 5138671 "BET FN Model Card"
                             BETFNAdmeasurementScale.SetRange("Item No.", Rec."No.");
                             if BETFNAdmeasurementScale.IsEmpty() then
                                 BETFNAdmeasurementScale.CreateAdmeasurement(Rec);
+                            Page.Run(Page::"BET FN Admeasurement Scale Lt", BETFNAdmeasurementScale);
+
                         end;
                     }
                     action(AdmScaleDesign)
@@ -730,9 +732,13 @@ page 5138671 "BET FN Model Card"
                         Caption = '&Design';
                         Tooltip = 'Design';
                         Image = Approve;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#22881 - Pending removal';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "BET FN Admeasurement Scale Lt";
                         RunPageLink = "Item No." = FIELD("No.");
-                        Visible = AdmScaleDesignVisible;
                     }
                     action(AdmScaleMonitoringNew)
                     {
@@ -2065,8 +2071,6 @@ page 5138671 "BET FN Model Card"
         [InDataSet]
         AdmScaleDesignNewVisible: Boolean;
         [InDataSet]
-        AdmScaleDesignVisible: Boolean;
-        [InDataSet]
         AdmScaleMonitoringNewVisible: Boolean;
         [InDataSet]
         AdmScaleMonitoringVisible: Boolean;
@@ -2258,9 +2262,9 @@ page 5138671 "BET FN Model Card"
         BETFNModelProperty: Record "BET FN Model Property";
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
-        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
         BETFNCalculationHeader: Record "BET FN Calculation Header";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecRef: RecordRef;
     begin
@@ -2333,15 +2337,12 @@ page 5138671 "BET FN Model Card"
         end;
 
         // Entwurf Maßtabelle
-        BETFNAdmeasurementScale.Reset();
-        BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
-        if BETFNAdmeasurementScale.IsEmpty() then begin
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+        if BETFNSizeRunsAssigned.IsEmpty() then
+            AdmScaleDesignNewVisible := false
+        else
             AdmScaleDesignNewVisible := true;
-            AdmScaleDesignVisible := false;
-        end else begin
-            AdmScaleDesignNewVisible := false;
-            AdmScaleDesignVisible := true;
-        end;
 
         // Produktüberwachung Maßtabelle
         BETFNAdmeasProdDvlpmt.Reset();
