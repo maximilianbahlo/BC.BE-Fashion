@@ -66,5 +66,39 @@ codeunit 5407858 "BET FN Barcode Mgt"
 
         exit(BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128(Barcode)));
     end;
+
+    /// <summary>
+    /// Create 39 Barcode as Base 64 String for Report Layout
+    /// </summary>
+    /// <param name="Barcode">Barcode as Code</param>
+    /// <param name="ScaleX">Scale X-Axis as integer</param>
+    /// <param name="ScaleY">Scale Y-Axis as integer</param>
+    /// <returns>scaled Barcodeimage as base64 stream</returns>
+    procedure CreateBarcode39AsBase64(Barcode: Code[50]; ScaleX: Integer; ScaleY: Integer): Text
+    begin
+        exit(CreateBarcode39AsBase64(Barcode, ScaleX, ScaleY, false));
+    end;
+
+    /// <summary>
+    /// Create 39 Barcode including Caption as Base 64 String for Report Layout
+    /// </summary>
+    /// <param name="Barcode">Barcode as Code</param>
+    /// <param name="ScaleX">Scale X-Axis as integer</param>
+    /// <param name="ScaleY">Scale Y- Axis as integer</param>
+    /// <param name="IncludeText">Include Barcode as text in the picture</param>
+    /// <returns>Barcodeimage as base64 stream</returns>
+    procedure CreateBarcode39AsBase64(Barcode: Code[50]; ScaleX: Integer; ScaleY: Integer; IncludeText: Boolean): Text
+    var
+        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+        BETCODFunctions: Codeunit "BET COD Functions";
+    begin
+
+        if (ScaleX <> 0) and (ScaleY <> 0) then
+            BETCODFunctions.SetScale(ScaleX, ScaleY);
+
+        BETCODFunctions.SetIncludeText(IncludeText);
+
+        exit(BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode39(Barcode)));
+    end;
 }
 
