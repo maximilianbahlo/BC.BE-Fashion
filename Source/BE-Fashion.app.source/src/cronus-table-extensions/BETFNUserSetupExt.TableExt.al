@@ -47,6 +47,12 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
+        field(5079207; "BET FN Default Printer Name"; Text[250])
+        {
+            Caption = 'Default Printer Name';
+            DataClassification = CustomerContent;
+            TableRelation = Printer;
+        }
         field(5407621; "BET FN Allowance Post Log Cor"; Boolean)
         {
             DataClassification = CustomerContent;

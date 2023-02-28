@@ -865,11 +865,15 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         case LabelType_LT."Label Type Process" of
             LabelType_LT."Label Type Process"::"Self printing":
                 begin
-                    Clear(ItemLabel_LR);
                     LabelPrintJobLine_LT.Reset();
                     LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-                    ItemLabel_LR.SetTableView(LabelPrintJobLine_LT);
-                    ItemLabel_LR.RunModal();
+                    if LabelType_LT."Report ID" <> 0 then begin
+                        Report.RunModal(LabelType_LT."Report ID", true, false, LabelPrintJobLine_LT);
+                    end else begin
+                        Clear(ItemLabel_LR);
+                        ItemLabel_LR.SetTableView(LabelPrintJobLine_LT);
+                        ItemLabel_LR.RunModal();
+                    end;
                 end;
             LabelType_LT."Label Type Process"::"Text output":
                 Message(PreviewNotPossibleMsg);

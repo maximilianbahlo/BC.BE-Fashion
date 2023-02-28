@@ -38,6 +38,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // Update sanction to deficiency
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSanctionTag()) then
             UpdateSanction();
+
+        // Default label report
+        if not UpgradeTagMgt.HasUpgradeTag(GetDefaultLabelReportIDTag()) then
+            SetDefaultLabelReportID();
     end;
 
     #region MoveBrandPictures
@@ -161,7 +165,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-19077-DefaulThumbnails-20220627');
     end;
-    # endregion
+    #endregion
 
     # region sales bonus types
     procedure UpdateSalesBonusTypes()
@@ -221,7 +225,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion price class range signs
 
-    #region label type process
+    #region [label-print-job]
     procedure UpdateLabelTypeProcess()
     var
         BETFNLabelType: Record "BET FN Label Type";
@@ -243,9 +247,27 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-18475-UpdateLabelTypeProcess-20220713');
     end;
-    # endregion label type process
 
-    # region sanction
+    local procedure SetDefaultLabelReportID()
+    var
+        BETFNLabelType: Record "BET FN Label Type";
+    begin
+        BETFNLabelType.Reset();
+        BETFNLabelType.SetFilter("Report ID", '');
+        if not BETFNLabelType.IsEmpty then
+            BETFNLabelType.ModifyAll("Report ID", Report::"BET FN Item Label");
+    end;
+
+    local procedure GetDefaultLabelReportIDTag(): Text
+    begin
+        // #23100
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BETFN-23100-DefaultLabelReportIDTag-20220228');
+    end;
+
+    #endregion [label-print-job]
+
+    #region sanction
     procedure UpdateSanction()
     var
         Vendor: Record Vendor;
@@ -352,7 +374,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdatePriceClassRangeSignsTag());
         PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
         PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
+        PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
     end;
-
 
 }

@@ -36,6 +36,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
             {
                 ToolTip = 'Specifies the value of the Restacking Completed Date Formula field.';
             }
+            field("Default Label Type"; Rec."Default Label Type")
+            {
+                ToolTip = 'Specifies the label type that is used for label print jobs created via the role center.';
+            }
         }
     }
 

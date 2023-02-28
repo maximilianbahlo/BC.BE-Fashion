@@ -586,6 +586,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNLabelType.Validate(Description, LabelTypeDesc);
             BETFNLabelType.Validate("Label Type Process", LabelTypeProcess);
             BETFNLabelType.Validate("Weighting Base", LabelTypeWeightingBase);
+            BETFNLabelType."Report ID" := Report::"BET FN Item Label";
             BETFNLabelType.Insert(true);
         end;
     end;

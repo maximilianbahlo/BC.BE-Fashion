@@ -61,6 +61,11 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the posting of Logistic Corrections is allowed.';
             }
+            field("BET FN Default Printer Name"; Rec."BET FN Default Printer Name")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the default printer name for that user.';
+            }
         }
     }
 }

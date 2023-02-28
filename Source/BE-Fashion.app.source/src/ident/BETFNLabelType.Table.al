@@ -46,6 +46,21 @@ table 5079245 "BET FN Label Type"
             DataClassification = CustomerContent;
             Caption = 'Process';
         }
+        #region [label-print-job]
+        field(6; "Report ID"; Integer)
+        {
+            Caption = 'Report ID';
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
+        }
+        field(7; "Report Caption"; Text[250])
+        {
+            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Report),
+                                                                           "Object ID" = FIELD("Report ID")));
+            Caption = 'Report Caption';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        #endregion [label-print-job]
     }
 
     keys

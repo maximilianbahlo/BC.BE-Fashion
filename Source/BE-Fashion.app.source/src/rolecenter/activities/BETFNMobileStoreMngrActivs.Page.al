@@ -109,25 +109,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     }
                 }
 
-                cuegroup(Transfer)
+                cuegroup("Create Documents")
                 {
-                    Caption = 'Transfer';
-                    actions
-                    {
-                        action("Create New Transfer Order")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Manual Transfer';
-                            ToolTip = 'Creates New Transfer Order.';
-                            Image = TileGreen;
-                            RunObject = Page "BET FN Mobile Transfer Order";
-                            RunPageMode = Create;
-                        }
-                    }
-                }
-                cuegroup(Return)
-                {
-                    Caption = 'Return';
+                    Caption = 'Create Documents';
                     actions
                     {
                         action("Create New Return")
@@ -139,18 +123,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                             // RunObject = ;
                             // RunPageMode = Create;
                         }
+                        action("Create New Transfer Order")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Manual Transfer';
+                            ToolTip = 'Creates New Transfer Order.';
+                            Image = TileGreen;
+                            RunObject = Page "BET FN Mobile Transfer Order";
+                            RunPageMode = Create;
+                        }
                     }
                 }
             }
             group(ItemMgt)
             {
                 Caption = 'Item Management';
-
                 cuegroup("Item Information")
                 {
-
                     Caption = 'Item Information';
-
                     actions
                     {
                         action("Manager")
@@ -169,6 +159,50 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                             Image = TileBlue;
                             RunObject = Page "BET FN Item Search";
                             RunPageMode = Edit;
+                        }
+                        action("Create New Print Job")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Label Print Job';
+                            ToolTip = 'Creates new Label Print Job.';
+                            Image = TileBlue;
+
+                            trigger OnAction()
+                            var
+                                BETFNFashionSetup: Record "BET FN Fashion Setup";
+                                BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
+                                BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+                                Location: Record Location;
+                                UserSetup: Record "User Setup";
+                                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                                BETFNLabelPrintJob: Page "BET FN Label Print Job";
+                                SalesCode: Code[20];
+                            begin
+                                if Rec."Location Filter" <> '' then
+                                    if Location.Get(Rec."Location Filter") then
+                                        SalesCode := Location."BET FN Location Price Group";
+
+                                if SalesCode = '' then begin
+                                    BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                                    SalesCode := BETFNFashionSetup."Retail Price Group";
+                                end;
+
+                                BETFNMobStoremanagerSetup.Get();
+                                UserSetup.Get(UserId);
+
+                                BETFNLabelPrintJobHeader.Init();
+                                BETFNLabelPrintJobHeader."No." := '';
+                                BETFNLabelPrintJobHeader.Insert(true);
+                                BETFNLabelPrintJobHeader."Sales Type" := BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group";
+                                BETFNLabelPrintJobHeader."Sales Code" := SalesCode;
+                                BETFNLabelPrintJobHeader."Label Type" := BETFNMobStoremanagerSetup."Default Label Type";
+                                BETFNLabelPrintJobHeader."Printer Name" := UserSetup."BET FN Default Printer Name";
+                                BETFNLabelPrintJobHeader.Modify();
+
+                                BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
+                                BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
+                                BETFNLabelPrintJob.Run();
+                            end;
                         }
                     }
                 }
@@ -192,12 +226,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     }
                 }
             }
-
             group(CustomerMgt)
             {
-
                 Caption = 'Customer Management';
-
                 cuegroup("Contact")
                 {
                     Caption = 'Customer Information';

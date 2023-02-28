@@ -42,6 +42,12 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = '-30D';
         }
+        field(14; "Default Label Type"; Code[10])
+        {
+            Caption = 'Default Label Type';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Label Type";
+        }
     }
 
     keys

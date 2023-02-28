@@ -37,16 +37,28 @@ page 5079245 "BET FN Label Type"
                     ObsoleteReason = 'v20 #18475 field wil be replaced by new field Label Type Process';
                     ObsoleteTag = '20.2';
                 }
-                field("Label Type Process"; Rec."Label Type Process")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Process.';
-                }
                 field("Weighting Base"; Rec."Weighting Base")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weighting Base.';
                 }
+                field("Label Type Process"; Rec."Label Type Process")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Process.';
+                }
+                #region [label-print-job]
+                field("Report ID"; Rec."Report ID")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the report id that is used to print the label.';
+                }
+                field("Report Caption"; Rec."Report Caption")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the report caption.';
+                }
+                #endregion [label-print-job]                
             }
         }
         area(factboxes)
