@@ -93,6 +93,22 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         DrillDownPageID = "Transfer Orders";
                     }
                 }
+                cuegroup("Incoming Warehouse Receipts")
+                {
+                    actions
+                    {
+                        action("Incoming Warehouse Receipt")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Warehouse Receipts';
+                            ToolTip = 'Shows open warehouse receipts for your location.';
+                            Image = TileLightGreen;
+                            RunObject = Page "BET FN Store Mgr. Whse. Rcpts.";
+                            RunPageLink = "Location code" = field("Location Filter");
+                        }
+                    }
+                }
+
                 cuegroup(Transfer)
                 {
                     Caption = 'Transfer';

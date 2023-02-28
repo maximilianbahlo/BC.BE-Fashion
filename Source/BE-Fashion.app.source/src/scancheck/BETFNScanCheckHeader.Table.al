@@ -88,8 +88,8 @@ table 5407678 "BET FN Scan Check Header"
             begin
 
                 if "Scan Finished" then begin
-                    "Scan Finished Date" := CurrentDateTime;
-                    "Scan Finished User" := UserId;
+                    "Scan Finished Date" := CurrentDateTime();
+                    "Scan Finished User" := UserId();
                 end else begin
                     Clear("Scan Finished Date");
                     "Scan Finished User" := '';
@@ -198,6 +198,11 @@ table 5407678 "BET FN Scan Check Header"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(113; "Vendor Shipment No."; Code[35])
+        {
+            Caption = 'Vendor Shipment No.';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys
@@ -221,7 +226,7 @@ table 5407678 "BET FN Scan Check Header"
     begin
         ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", "Document No.");
-        if not ScanCheckLine_LT.IsEmpty then
+        if not ScanCheckLine_LT.IsEmpty() then
             ScanCheckLine_LT.DeleteAll();
     end;
 
@@ -236,8 +241,7 @@ table 5407678 "BET FN Scan Check Header"
             "Document No." := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."Scan Check Nos.", WorkDate(), true);
         end;
 
-        "Creation Date" := CurrentDateTime;
-        "Creation User" := UserId;
+        "Creation Date" := CurrentDateTime();
+        "Creation User" := UserId();
     end;
 }
-

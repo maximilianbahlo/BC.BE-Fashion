@@ -234,6 +234,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Document Location Code" := WarehouseReceiptHeader_PT."Location Code";
         ScanCheckHeader_LT."Store Location Code" := WarehouseReceiptHeader_PT."Location Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := WarehouseReceiptLine_LT.IsEmpty;
+        if WarehouseReceiptHeader_PT."BET FN Source Type" = Database::"Purchase Line" then
+            ScanCheckHeader_LT."Vendor Shipment No." := WarehouseReceiptHeader_PT."Vendor Shipment No.";
         ScanCheckHeader_LT.Modify();
 
         if WarehouseReceiptLine_LT.FindSet() then begin
@@ -778,7 +780,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader_PT.Validate("Scan Finished", true);
         ScanCheckHeader_PT.Modify();
-
         if not ScanCheckHeader_PT."Approval needed" then
             PostScanCheck(ScanCheckHeader_PT, false);
     end;
@@ -1040,6 +1041,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.SetFilter("Qty. Recorded", '<>%1', 0);
         ScanCheckLine_LT.SetRange("Line processed", false);
         if ScanCheckLine_LT.FindSet(true, false) then begin
+
+            if (ScanCheckHeader_PT."Vendor Shipment No." <> '') AND WarehouseReceiptHeader_LT.get(ScanCheckHeader_PT."Source No.") AND
+               (ScanCheckHeader_PT."Vendor Shipment No." <> WarehouseReceiptHeader_LT."Vendor Shipment No.") and
+               (WarehouseReceiptHeader_LT."BET FN Source Type" = Database::"Purchase Line") then begin
+                WarehouseReceiptHeader_LT.Validate("Vendor Shipment No.", ScanCheckHeader_PT."Vendor Shipment No.");
+                WarehouseReceiptHeader_LT.Modify();
+            end;
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
 

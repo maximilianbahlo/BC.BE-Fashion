@@ -18,6 +18,19 @@ page 5407685 "BET FN Scan Check Brick"
             group(Item)
             {
                 Caption = 'Item';
+                field("Vendor Shipment No."; VendorShipmentNo_G)
+                {
+                    Tooltip = 'Specifies the Vendor Shipment No.';
+                    Caption = 'Vendor Shipment No.';
+                    ApplicationArea = All;
+                    Visible = VendorShipmentNoVis_G;
+
+                    trigger OnValidate()
+                    begin
+                        ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
+                        ScanCheckHeader_GT.Modify();
+                    end;
+                }
                 field(NewItemInput_G; NewItemInput_G)
                 {
                     Tooltip = 'Specifies the add item field.';
@@ -87,7 +100,6 @@ page 5407685 "BET FN Scan Check Brick"
             group(Allgemein)
             {
                 Editable = false;
-
 
                 group(Info)
                 {
@@ -702,6 +714,7 @@ page 5407685 "BET FN Scan Check Brick"
         ShowDifferenceFct_G: Boolean;
         ShowAllFct_G: Boolean;
         Scan_G: Code[35];
+        VendorShipmentNo_G: Code[35];
         Cancel_G: Boolean;
         Qty_G: Decimal;
         xNo_G: Code[20];
@@ -723,6 +736,7 @@ page 5407685 "BET FN Scan Check Brick"
         NewItemInput_G: Text;
         NewItemVisible_G: Boolean;
         ShowExp_G: Boolean;
+        VendorShipmentNoVis_G: Boolean;
         BarcodeScanCapLbl: Label 'Scan Barcode';
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
@@ -774,7 +788,6 @@ page 5407685 "BET FN Scan Check Brick"
         ShowTree_G := SumItem_G or SumColour_G or SumVariant_G;
     end;
 
-
     procedure UpdateSubFilter(SourceType_P: Integer)
     var
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
@@ -788,7 +801,6 @@ page 5407685 "BET FN Scan Check Brick"
         ShowAllFct_G := false;
         CurrPage.Update();
     end;
-
 
     procedure UpdateSubPage()
     begin
@@ -829,7 +841,6 @@ page 5407685 "BET FN Scan Check Brick"
             StyleItemDescField_G := StyleNormalField_G;
     end;
 
-
     procedure SetHeader(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     begin
         ScanCheckHeader_GT := ScanCheckHeader_PT;
@@ -841,10 +852,10 @@ page 5407685 "BET FN Scan Check Brick"
         Rec.FilterGroup(0);
     end;
 
-
     procedure SetGlobals(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
@@ -861,6 +872,7 @@ page 5407685 "BET FN Scan Check Brick"
         InfoField2Vis_G := false;
         InfoField3Vis_G := false;
         InfoField4Vis_G := false;
+        VendorShipmentNoVis_G := false;
         if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
             ShowCompleteConfirmation_G := ScanCheckSourceTable_LT."Allow complete confirmation";
             SelectVariantAllowed_G := ScanCheckSourceTable_LT."Allow to change Variant";
@@ -910,6 +922,13 @@ page 5407685 "BET FN Scan Check Brick"
                     end;
                 end;
             end;
+            if ScanCheckHeader_PT."Source Type" = Database::"Warehouse Receipt Header" then begin
+                if WarehouseReceiptHeader.get(ScanCheckHeader_PT."Source No.") and
+                (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
+                    VendorShipmentNoVis_G := true;
+                    VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
+                end;
+            end;
         end;
 
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(ScanCheckHeader_PT."Source Type");
@@ -921,4 +940,3 @@ page 5407685 "BET FN Scan Check Brick"
         ShowApprove_G := ScanCheckHeader_GT."Approval needed";
     end;
 }
-
