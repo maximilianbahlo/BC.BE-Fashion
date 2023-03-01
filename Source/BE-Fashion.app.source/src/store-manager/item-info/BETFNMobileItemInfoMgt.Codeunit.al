@@ -10,7 +10,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
 
     end;
 
-    procedure FindItemVariant(var BETFNMobileItemSearch: Record "BET FN Mobile Item Search"; LocationCode: Code[10])
+    procedure FindItemVariant(var BETFNMobileItemSearch: Record "BET FN Mobile Item Inf Scn"; LocationCode: Code[10])
     var
         BETFNEAN: Record "BET FN EAN";
         Item: Record Item;

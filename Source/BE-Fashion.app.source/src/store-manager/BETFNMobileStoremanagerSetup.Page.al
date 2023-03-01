@@ -40,6 +40,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
             {
                 ToolTip = 'Specifies the label type that is used for label print jobs created via the role center.';
             }
+            field("Show Inventory"; Rec."Show Inventory")
+            {
+                ToolTip = 'Specifies if the inventory will be calculated.';
+            }
         }
     }
 

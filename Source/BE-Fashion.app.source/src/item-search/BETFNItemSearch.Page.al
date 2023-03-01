@@ -544,6 +544,11 @@ page 5407520 "BET FN Item Search"
                 Caption = 'Create Item Request (Selection)';
                 Tooltip = 'Create an Item Request based on the found items.';
                 Image = CreateDocument;
+                Enabled = false;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#22977 Pending removal - action will be removed in future updates';
+                ObsoleteTag = '21.1';
 
                 trigger OnAction()
                 var
@@ -582,6 +587,20 @@ page 5407520 "BET FN Item Search"
                     ReleaseFilters();
                 end;
             }
+            action("CreateItemRequestSelection - new")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Item Request (Selection)';
+                Tooltip = 'Create an Item Request based on the found items.';
+                Image = CreateDocument;
+                trigger OnAction()
+                var
+                    BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+                begin
+                    CurrPage.SetSelectionFilter(Rec);
+                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(Rec, '');
+                end;
+            }
         }
         area(Promoted)
         {
@@ -596,6 +615,9 @@ page 5407520 "BET FN Item Search"
                 {
                 }
                 actionref(Card_Promoted; Card)
+                {
+                }
+                actionref("Create_Item_Request_Selection"; "CreateItemRequestSelection - new")
                 {
                 }
             }

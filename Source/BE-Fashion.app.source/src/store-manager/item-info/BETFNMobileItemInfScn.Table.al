@@ -2,7 +2,7 @@
 /// [store-manager]
 /// Modules: 
 /// </summary>
-table 5079301 "BET FN Mobile Item Search"
+table 5079301 "BET FN Mobile Item Inf Scn"
 {
     DataClassification = CustomerContent;
     TableType = Temporary;

@@ -356,6 +356,8 @@ codeunit 5079232 "BET FN Item Search Mgt."
             SearchTable_PT."Item Category Code" := Item_PT."Item Category Code";
             SearchTable_PT."Main Waregroup Code" := Item_PT."BET FN Main Waregroup";
             SearchTable_PT."Division Code" := Item_PT."BET FN Division";
+            SearchTable_PT."Season Code" := Item_PT."BET FN Season";
+            SearchTable_PT."Collection No." := Item_PT."BET FN Collection";
             SearchTable_PT.Insert();
         end;
 

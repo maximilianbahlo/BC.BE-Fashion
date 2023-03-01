@@ -48,6 +48,11 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             TableRelation = "BET FN Label Type";
         }
+        field(3; "Show Inventory"; Boolean)
+        {
+            Caption = 'Show Inventory';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

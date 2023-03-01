@@ -2,11 +2,11 @@
 /// [store-manager]
 /// Modules: 
 /// </summary>
-page 5232692 "BET FN Mobile Item Search"
+page 5232692 "BET FN Mobile Item Inf Scn"
 {
     PageType = Card;
     ApplicationArea = All;
-    SourceTable = "BET FN Mobile Item Search";
+    SourceTable = "BET FN Mobile Item Inf Scn";
     SourceTableTemporary = true;
     UsageCategory = Tasks;
     Caption = 'Item Information';
@@ -32,7 +32,7 @@ page 5232692 "BET FN Mobile Item Search"
     }
 
     var
-        Instance: Record "BET FN Mobile Item Search";
+        Instance: Record "BET FN Mobile Item Inf Scn";
         LocationCode: Code[10];
 
 
@@ -44,20 +44,18 @@ page 5232692 "BET FN Mobile Item Search"
     local procedure Init()
     var
         WarehouseEmployee: Record "Warehouse Employee";
-        p: page "Warehouse Employees";
-        Notification: Notification;
         NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        MyNotification: Notification;
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId());
         WarehouseEmployee.SetRange(Default, true);
-
         if WarehouseEmployee.FindFirst() then
             LocationCode := WarehouseEmployee."Location Code"
         else begin
-            Notification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-            Notification.Scope := NotificationScope::LocalScope;
-            Notification.Send();
+            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
         end;
     end;
 }

@@ -59,6 +59,18 @@ table 5407520 "BET FN Item Search"
             Caption = 'Division Code';
             TableRelation = "BET FN Division";
         }
+        field(11; "Season Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Season Code';
+            TableRelation = "BET FN Season";
+        }
+        field(12; "Collection No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Collection No.';
+            TableRelation = "BET FN Collection Header";
+        }
         field(100; "Item Description"; Text[100])
         {
 
@@ -80,6 +92,27 @@ table 5407520 "BET FN Item Search"
 
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(103; "Brand Description"; Text[30])
+        {
+            CalcFormula = Lookup("BET FN Brand".Description WHERE(Code = FIELD(Brand)));
+            Caption = 'Brand Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(104; "Season Description"; Text[30])
+        {
+            CalcFormula = Lookup("BET FN Season".Description WHERE(Code = FIELD("Season Code")));
+            Caption = 'Season Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(1045; "Collection Description"; Text[30])
+        {
+            CalcFormula = Lookup("BET FN Collection Header".Description WHERE("No." = FIELD("Collection No.")));
+            Caption = 'Collection Description';
             Editable = false;
             FieldClass = FlowField;
         }

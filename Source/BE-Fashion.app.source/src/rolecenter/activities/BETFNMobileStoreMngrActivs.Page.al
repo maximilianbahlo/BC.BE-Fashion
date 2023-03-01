@@ -135,7 +135,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                             Caption = 'Item Information';
                             ToolTip = 'Item information.';
                             Image = TileBlue;
-                            RunObject = Page "BET FN Mobile Item Search";
+                            RunObject = Page "BET FN Mobile Item Inf Scn";
                         }
                         action("Item Search")
                         {
@@ -143,7 +143,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                             Caption = 'Item Search';
                             ToolTip = 'Search an item.';
                             Image = TileBlue;
-                            RunObject = Page "BET FN Item Search";
+                            RunObject = Page "BET FN Item Search Mobile";
                             RunPageMode = Edit;
                         }
                         action("Create New Print Job")
