@@ -300,8 +300,8 @@ table 5079234 "BET FN Store Mgt Cue"
         }
         field(93; "Rejected Items"; Integer)
         {
-            CalcFormula = count("BET FN Trans Order Rejection" where("Location Code" = field("Location Filter"),
-                                                                    "Source Document Type" = const("Item Request"),
+            CalcFormula = count("BET FN Item Request Line" where("Location Code" = field("Location Filter"),
+                                                                    Canceled = const(true),
                                                                     SystemCreatedAt = field("Rejection Date Filter")));
             Caption = 'Rejected Items';
             Editable = false;

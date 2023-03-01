@@ -90,13 +90,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the amount of Rejected Transfer Orders.';
-                        DrillDownPageID = "Transfer Orders";
+                        DrillDownPageID = "BET FN Rejected Items";
                     }
                 }
-                cuegroup("Incoming Warehouse Receipts")
+
+                cuegroup("Documents")
                 {
+                    Caption = 'Documents';
                     actions
                     {
+                        action("Create New Transfer Order")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Manual Transfer';
+                            ToolTip = 'Creates New Transfer Order.';
+                            Image = TileGreen;
+                            RunObject = Page "BET FN Mobile Transfer Order";
+                            RunPageMode = Create;
+                        }
                         action("Incoming Warehouse Receipt")
                         {
                             ApplicationArea = All;
@@ -108,33 +119,8 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         }
                     }
                 }
-
-                cuegroup("Create Documents")
-                {
-                    Caption = 'Create Documents';
-                    actions
-                    {
-                        action("Create New Return")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Manual Return';
-                            ToolTip = 'Creates New Return.';
-                            Image = TileGreen;
-                            // RunObject = ;
-                            // RunPageMode = Create;
-                        }
-                        action("Create New Transfer Order")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Manual Transfer';
-                            ToolTip = 'Creates New Transfer Order.';
-                            Image = TileGreen;
-                            RunObject = Page "BET FN Mobile Transfer Order";
-                            RunPageMode = Create;
-                        }
-                    }
-                }
             }
+                
             group(ItemMgt)
             {
                 Caption = 'Item Management';
@@ -254,14 +240,14 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     }
                 }
             }
-
         }
     }
 
     trigger OnOpenPage()
     begin
+        Rec.Reset();
         if not Rec.Get() then begin
-            Clear(Rec);
+            Rec.Init();
             Rec.Insert();
         end;
 
@@ -299,7 +285,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
         RestackingComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Restacking Compl Date Formula", WorkDate());
 
-        Rec.FilterGroup(2);
         Rec.SetFilter("Location Filter", LocationFilter);
         Rec.SetFilter("Central Location Filter", CentralLocationFilter);
         Rec.SetFilter("Other Location Filter", '<>' + CentralLocationFilter);
@@ -308,6 +293,5 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
         Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
-        Rec.FilterGroup(0);
     end;
 }
