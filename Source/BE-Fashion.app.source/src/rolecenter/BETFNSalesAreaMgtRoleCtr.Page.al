@@ -248,7 +248,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = Page "BET FN Price Mgt Locs";
+                RunObject = Page "BET FN Price Mgt Loc List";
                 ToolTip = 'Price Management Locations';
             }
             action("Label Print Jobs")

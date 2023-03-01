@@ -8,7 +8,7 @@ page 5232628 "BET FN Price Mgt Locs"
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Price Management Locations';
     Editable = false;
     PageType = List;

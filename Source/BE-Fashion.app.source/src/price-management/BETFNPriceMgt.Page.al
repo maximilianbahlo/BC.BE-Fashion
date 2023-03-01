@@ -283,7 +283,7 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    RunObject = Page "BET FN Price Mgt Locs";
+                    RunObject = Page "BET FN Price Mgt Locations";
                     RunPageLink = "Document No." = FIELD("No.");
                 }
             }
@@ -297,13 +297,16 @@ page 5079252 "BET FN Price Mgt"
                 actionref("Create Price Management Lines_Promoted"; "Create Price Management Lines")
                 {
                 }
-                actionref("&Post_Promoted"; "&Post")
-                {
-                }
                 actionref("Finish Processing_Promoted"; "Finish Processing")
                 {
                 }
+                actionref("Open_Promoted"; Reopen)
+                {
+                }
                 actionref(Release_Promoted; Release)
+                {
+                }
+                actionref("&Post_Promoted"; "&Post")
                 {
                 }
                 actionref("Location Messages_Promoted"; "Location Messages")

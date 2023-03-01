@@ -28,7 +28,7 @@ table 5079279 "BET FN Price Mgt Location"
         field(3; "Item No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Item No.';
+            Caption = 'No.';
             TableRelation = Item;
         }
         field(4; "Colour Code"; Code[35])
@@ -40,7 +40,6 @@ table 5079279 "BET FN Price Mgt Location"
         }
         field(5; "Location Name"; Text[100])
         {
-
             CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
@@ -80,6 +79,31 @@ table 5079279 "BET FN Price Mgt Location"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(21; Indentation; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Indentation';
+        }
+        field(22; "Line Type"; Enum "BET FN Price Mgt Line Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Line Type';
+        }
+        field(23; "Entry No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Entry No.';
+        }
+        field(24; Status; Enum "BET FN Price Mgt Status")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Status';
+        }
+        field(25; Description; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Description';
+        }
     }
 
     keys
@@ -89,6 +113,9 @@ table 5079279 "BET FN Price Mgt Location"
             Clustered = true;
         }
         key(Key2; "Location Code", "Item No.", "Colour Code")
+        {
+        }
+        key(Key3; "Entry No.")
         {
         }
     }

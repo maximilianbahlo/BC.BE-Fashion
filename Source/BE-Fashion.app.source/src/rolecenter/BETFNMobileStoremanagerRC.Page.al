@@ -95,7 +95,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = Page "BET FN Price Mgt Locs";
+                RunObject = Page "BET FN Price Mgt Loc List";
                 ToolTip = 'Price Management Locations';
             }
             action(RestackingRequests)
