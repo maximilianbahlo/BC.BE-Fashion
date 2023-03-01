@@ -459,6 +459,86 @@ codeunit 5079252 "BET FN Price Mgt"
         OnAfterFinishProcessing(PriceManagement_PT);
     end;
 
+    [Obsolete('Use CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer) instead. This method will be removed.')]
+    procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
+        ValueEntry_LT: Record "Value Entry";
+        TransferRoute_LT: Record "Transfer Route";
+        PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
+        Inventory_L: Decimal;
+        TransferInventory_L: Decimal;
+        IsHandled: Boolean;
+    begin
+        // Fill location notifications (shop notifications). Creates a notifications for each location that is a shop
+        // Each notification contains information about current inventory, old price, new price etc. for a single item
+        IsHandled := false;
+        OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Central Warehouse Retail");
+
+        Location_LT.Reset();
+        Location_LT.SetRange("Use As In-Transit", false);
+        Location_LT.SetRange("BET FN Advice Location", false);
+        Location_LT.SetRange("BET FN Main Warehouse", false);
+        Location_LT.SetRange("BET FN Shop", true);
+        if Location_LT.FindSet() then begin
+            ValueEntry_LT.Reset();
+            ValueEntry_LT.SetCurrentKey("Item No.", "Location Code", "Item Ledger Entry Type", "BET FN Colour", "BET FN Season", "Posting Date");
+            ValueEntry_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
+            ValueEntry_LT.SetRange("BET FN Colour", PriceMgtDetailLine_PT."Colour Code");
+
+            repeat
+                if not PriceMgtLocation_LT.Get(PriceMgtDetailLine_PT."Document No.",
+                                               Location_LT.Code,
+                                               PriceMgtDetailLine_PT."Item No.",
+                                               PriceMgtDetailLine_PT."Colour Code")
+                then begin
+                    // Calculate inventory for location
+                    Clear(Inventory_L);
+                    ValueEntry_LT.SetRange("Location Code", Location_LT.Code);
+                    if not ValueEntry_LT.IsEmpty() then begin
+                        ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                        Inventory_L := ValueEntry_LT."Item Ledger Entry Quantity";
+                    end;
+
+                    // Check if transfer inventory exists
+                    Clear(TransferInventory_L);
+                    if TransferRoute_LT.Get(FashionSetup_LT."Central Warehouse Retail", Location_LT.Code) and
+                       (TransferRoute_LT."In-Transit Code" <> '')
+                    then begin
+                        ValueEntry_LT.SetRange("Location Code");
+                        ValueEntry_LT.SetRange("Location Code", TransferRoute_LT."In-Transit Code");
+                        if not ValueEntry_LT.IsEmpty() then begin
+                            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                            TransferInventory_L := ValueEntry_LT."Item Ledger Entry Quantity";
+                        end;
+                    end;
+
+                    // Create notification row if (transfer-) inventory exists
+                    if (Inventory_L > 0) or (TransferInventory_L > 0) then begin
+                        PriceMgtLocation_LT.Init();
+                        PriceMgtLocation_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
+                        PriceMgtLocation_LT."Location Code" := Location_LT.Code;
+                        PriceMgtLocation_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
+                        PriceMgtLocation_LT."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
+                        PriceMgtLocation_LT.Inventory := Inventory_L;
+                        PriceMgtLocation_LT."Transfer Inventory" := TransferInventory_L;
+                        PriceMgtLocation_LT."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
+                        PriceMgtLocation_LT."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+
+                        OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT, PriceMgtDetailLine_PT);
+                        PriceMgtLocation_LT.Insert();
+                    end;
+                end;
+            until Location_LT.Next() = 0;
+        end;
+    end;
+
     procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
