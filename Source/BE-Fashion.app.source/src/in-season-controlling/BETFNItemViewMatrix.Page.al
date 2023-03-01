@@ -887,14 +887,24 @@ page 5232687 "BET FN Item View Matrix"
         {
             group(Action1117300084)
             {
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23033 Pending removal - group will be removed in future.';
+                ObsoleteTag = '21.1';
                 action("&Open Gr. Sales Price Reduction List")
                 {
                     ApplicationArea = All;
-                    Caption = '&Open Gr. Sales Price Reduction List';
-                    Tooltip = 'Open Gr. Sales Price Reduction List';
+                    Caption = 'Gr. Sales Price Reduction List';
+                    Tooltip = 'Gr. Sales Price Reduction List';
                     Image = SalesPrices;
                     RunObject = Page "BET FN Price Mgt List";
                     RunPageLink = "From In-Season Controlling" = CONST(true);
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23033 Pending removal - action will be removed in future.';
+                    ObsoleteTag = '21.1';
                 }
                 action("&Open Item Restack List")
                 {
@@ -904,8 +914,23 @@ page 5232687 "BET FN Item View Matrix"
                     Image = Shipment;
                     RunObject = Page "BET FN Inventory Rstkg Lns";
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23033 Pending removal - action will be removed in future.';
+                    ObsoleteTag = '21.1';
+
                 }
             }
+            action("Gr. Sales Price Reduction List")
+            {
+                ApplicationArea = All;
+                Caption = 'Gr. Sales Price Reduction List';
+                Tooltip = 'Gr. Sales Price Reduction List';
+                Image = SalesPrices;
+                RunObject = Page "BET FN Price Mgt List";
+                RunPageLink = "From In-Season Controlling" = CONST(true);
+            }
+
         }
         area(Promoted)
         {
@@ -917,6 +942,9 @@ page 5232687 "BET FN Item View Matrix"
                 {
                 }
                 actionref("Create Reductions_Promoted"; "Create Reductions")
+                {
+                }
+                actionref("Sales Price Reduction List"; "Gr. Sales Price Reduction List")
                 {
                 }
             }
