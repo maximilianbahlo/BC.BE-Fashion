@@ -1994,6 +1994,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 else
                     PurchHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Purch. Reorder Order Type";
             end;
+
+            OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(PurchHeader_LT, DestSalesHeader_LT, ICInboxTransaction_PT);
+
             PurchHeader_LT.Modify();
 
             DestSalesHeader_LT."BET FN Intercompany Source Co" := CompanyName();
@@ -2826,7 +2829,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure UpdateICSalesHeader_OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
     begin
     end;
-    #endregion
 
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(var PurchaseHeader: Record "Purchase Header"; DestinationSalesHeader: Record "Sales Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+    #endregion
 }
 
