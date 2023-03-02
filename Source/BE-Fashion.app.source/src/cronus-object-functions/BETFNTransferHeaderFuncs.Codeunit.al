@@ -62,6 +62,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Location_LT: Record Location;
         InventorySetup_LT: Record "Inventory Setup";
+        IsHandled: Boolean;
     begin
         // "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist
         if (TransferHeader_PT."Transfer-from Code" = '') or (TransferHeader_PT."Transfer-to Code" = '') then
@@ -88,6 +89,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
 
         FashionSetup_LT.Get();
+        IsHandled := false;
+        OnCheckDirectTransferOnBeforeCheckFNDirTransfer(TransferHeader_PT, FashionSetup_LT, IsHandled);
+        If IsHandled then
+            exit;
         if FashionSetup_LT."Post direct Transfer with FN" then
             TransferHeader_PT.Validate("Direct Transfer", true);
     end;
@@ -437,6 +442,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnElseDrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckDirectTransferOnBeforeCheckFNDirTransfer(var TransferHeader: Record "Transfer Header"; BETFNFashionSetup: Record "BET FN Fashion Setup"; var IsHandeled: Boolean)
     begin
     end;
 }
