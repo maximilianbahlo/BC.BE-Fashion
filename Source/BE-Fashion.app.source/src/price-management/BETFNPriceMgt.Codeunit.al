@@ -459,7 +459,7 @@ codeunit 5079252 "BET FN Price Mgt"
         OnAfterFinishProcessing(PriceManagement_PT);
     end;
 
-    [Obsolete('Use CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer) instead. This method will be removed.')]
+    [Obsolete('Use CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer) instead. This method will be removed.', '21.4')]
     procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
