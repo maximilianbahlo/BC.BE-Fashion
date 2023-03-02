@@ -48,18 +48,16 @@ table 5407591 "BET FN Quality Check Line"
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                ItemVariant: Record "Item Variant";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
             begin
-                if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                    "Size Run" := ItemVariant_LT."BET FN Size Run";
-                    Colour := ItemVariant_LT."BET FN Colour";
-                    Size := ItemVariant_LT."BET FN Size";
+                if ItemVariant.Get("Item No.", "Variant Code") then begin
+                    "Size Run" := ItemVariant."BET FN Size Run";
+                    Colour := ItemVariant."BET FN Colour";
+                    Size := ItemVariant."BET FN Size";
 
-                    if ColoursAssigned_LT.Get("Item No.", Colour) then begin
-                        ColoursAssigned_LT.CalcFields(Picture);
-                        "Colour Picture" := ColoursAssigned_LT.Picture;
-                    end;
+                    if BETFNColoursAssigned.Get("Item No.", Colour) then
+                        "Colour Picture" := BETFNColoursAssigned.Picture;
                 end;
             end;
         }
