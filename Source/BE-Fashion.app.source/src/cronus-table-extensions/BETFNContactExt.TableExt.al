@@ -32,11 +32,18 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             Editable = false;
             FieldClass = FlowField;
         }
+        field(5079206; "BET FN Salutation Description"; Text[100])
+        {
+            CalcFormula = lookup(Salutation.Description WHERE(Code = FIELD("Salutation Code")));
+            Caption = 'Salutation Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(5079207; "BET FN Regular Branch"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Regular Branch';
-            TableRelation = Location;
+            Caption = 'Default Shop';
+            TableRelation = Location WHERE("BET FN Shop" = CONST(true));
         }
         field(5079210; "BET FN Retail Actions"; Integer)
         {
