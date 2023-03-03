@@ -6,11 +6,10 @@ page 5407571 "BET FN Price Mgt Loc List"
 {
     ApplicationArea = All;
     UsageCategory = None;
-    Caption = 'Price Management Locations';
+    Caption = 'Price Notifications';
     Editable = false;
     PageType = Worksheet;
-    SourceTable = "BET FN Price Mgt Location";
-    SourceTableTemporary = true;
+    SourceTable = "BET FN Price Notif. Buffer";
 
     layout
     {
@@ -104,8 +103,7 @@ page 5407571 "BET FN Price Mgt Loc List"
                 var
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true, false);
-                    LoadPage();
+                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
                 end;
             }
             action(Open)
@@ -119,8 +117,7 @@ page 5407571 "BET FN Price Mgt Loc List"
                 var
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false, false);
-                    LoadPage();
+                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
                 end;
             }
         }
@@ -183,77 +180,100 @@ page 5407571 "BET FN Price Mgt Loc List"
 
     local procedure LoadPage()
     var
-        BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
-        BETFNPriceMgtLocation2: Record "BET FN Price Mgt Location";
-        BETFNPriceMgtLocation3: Record "BET FN Price Mgt Location";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+        BETFNPriceNotifEntry2: Record "BET FN Price Notif. Entry";
         Location: Record Location;
         Item: Record Item;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        EntryNo, EntryNoLocation : Integer;
-        GettingPriceMgtLocationLbl: Label 'Getting Price Management Locations...';
+        EntryNo: Integer;
+        xDocumentNo: Code[20];
+        xLocationCode: Code[10];
+        GettingPriceNotificationsLbl: Label 'Getting Price Notifications...';
     begin
         if not Rec.IsTemporary() then
             exit;
 
         Rec.DeleteAll();
 
-        BETFNDialogMgt.OpenDialog(BETFNPriceMgtLocation.Count, GettingPriceMgtLocationLbl);
+        BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
 
-        EntryNo := 100;
-        BETFNPriceMgtLocation.SetRange("Line Type", BETFNPriceMgtLocation."Line Type"::Location);
+        // Filtering for the tiles
         if LocationFilter <> '' then
-            BETFNPriceMgtLocation.SetRange("Location Code", LocationFilter);
-        if BETFNPriceMgtLocation.FindSet(true, false) then
+            BETFNPriceNotifEntry.SetRange("Location Code", LocationFilter);
+
+        if Filtered then
+            BETFNPriceNotifEntry.SetRange(Status, StatusFilter);
+
+        BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");
+        if BETFNPriceNotifEntry.FindSet(true, false) then begin
+            xDocumentNo := '';
+            xLocationCode := '';
             repeat
-                Rec.SetRange("Line Type", Rec."Line Type"::Location);
-                Rec.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                if Rec.IsEmpty then begin
-                    BETFNDialogMgt.UpdateDialog(0);
-                    Rec.Reset();
+                BETFNDialogMgt.UpdateDialog(0);
+                // For each Item from Price Notif. Entry create Location as the first level line
+                if xLocationCode <> BETFNPriceNotifEntry."Location Code" then begin
                     Rec.Init();
-                    Rec := BETFNPriceMgtLocation;
-                    Rec."Entry No." := EntryNoLocation;
-                    if Location.Get(BETFNPriceMgtLocation."Location Code") then
-                        Rec.Description := Location.Name;
+                    Rec."Entry No." := EntryNo;
+                    EntryNo += 1;
+                    Rec."Location Code" := BETFNPriceNotifEntry."Location Code";
+                    Rec."Item No." := BETFNPriceNotifEntry."Location Code"; // workaround to show Location Code, Price Mgt No. and Item No. in the same column
+                    Rec."Line Type" := Rec."Line Type"::Location;
+                    Rec.Indentation := 1;
+                    Location.Get(BETFNPriceNotifEntry."Location Code");
+                    Rec.Description := Location.Name;
                     Rec.Insert();
-
-                    BETFNPriceMgtLocation2.SetRange("Line Type", BETFNPriceMgtLocation2."Line Type"::"Price Management");
-                    BETFNPriceMgtLocation2.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                    if Filtered then
-                        BETFNPriceMgtLocation2.SetRange(Status, StatusFilter);
-                    if BETFNPriceMgtLocation2.FindSet(true, false) then
-                        repeat
-                            Rec.Init();
-                            Rec := BETFNPriceMgtLocation2;
-                            Rec."Entry No." := EntryNoLocation + EntryNo;
-                            Rec.Insert();
-
-                            BETFNPriceMgtLocation3.SetRange("Line Type", BETFNPriceMgtLocation3."Line Type"::Item);
-                            BETFNPriceMgtLocation3.SetRange("Document No.", BETFNPriceMgtLocation2."Document No.");
-                            BETFNPriceMgtLocation3.SetRange("Location Code", BETFNPriceMgtLocation2."Location Code");
-                            BETFNPriceMgtLocation3.SetRange("Colour Code", BETFNPriceMgtLocation2."Colour Code");
-                            if Filtered then
-                                BETFNPriceMgtLocation3.SetRange(Status, StatusFilter);
-                            if BETFNPriceMgtLocation3.FindSet() then
-                                repeat
-                                    Rec.Init();
-                                    Rec := BETFNPriceMgtLocation3;
-                                    Rec."Entry No." := EntryNoLocation + EntryNo + 1;
-                                    if Item.Get(BETFNPriceMgtLocation3."Item No.") then
-                                        Rec.Description := Item.Description;
-                                    Rec.Insert();
-                                until BETFNPriceMgtLocation3.Next() = 0;
-                            EntryNo += 100;
-                        until BETFNPriceMgtLocation2.Next() = 0;
-                    EntryNoLocation += 10000;
                 end;
-            until BETFNPriceMgtLocation.Next() = 0;
+
+                // For each Item from Price Notif. Entry create Price Management as the second level line
+                if (xDocumentNo <> BETFNPriceNotifEntry."Document No.") or (xLocationCode <> BETFNPriceNotifEntry."Location Code") then begin
+                    Rec.Init();
+                    Rec."Entry No." := EntryNo;
+                    EntryNo += 1;
+                    Rec."Line Type" := Rec."Line Type"::"Price Management";
+                    Rec."Item No." := BETFNPriceNotifEntry."Document No."; // workaround to show Location Code, Price Mgt No. and Item No. in the same column
+                    Rec."Location Code" := BETFNPriceNotifEntry."Location Code";
+                    Rec."Document No." := BETFNPriceNotifEntry."Document No.";
+                    Rec.Indentation := 2;
+                    BETFNPriceNotifEntry2.Reset();
+                    BETFNPriceNotifEntry2.SetRange("Document No.", BETFNPriceNotifEntry."Document No.");
+                    BETFNPriceNotifEntry2.SetRange("Location Code", BETFNPriceNotifEntry."Location Code");
+                    BETFNPriceNotifEntry2.SetRange(Status, BETFNPriceNotifEntry2.Status::Open);
+                    BETFNPriceNotifEntry2.LockTable();
+                    if BETFNPriceNotifEntry2.IsEmpty() then
+                        Rec.Status := Rec.Status::Completed;
+                    Rec.Insert();
+                end;
+
+                // Insert each Item from Price Notif. Entry as the third level line
+                Rec.Init();
+                Rec."Entry No." := EntryNo;
+                EntryNo += 1;
+                Rec."Source Entry No." := BETFNPriceNotifEntry."Entry No.";
+                Rec."Line Type" := Rec."Line Type"::Item;
+                Rec.Indentation := 3;
+                Rec."Document No." := BETFNPriceNotifEntry."Document No.";
+                Rec."Location Code" := BETFNPriceNotifEntry."Location Code";
+                Rec."Item No." := BETFNPriceNotifEntry."Item No.";
+                Rec."Colour Code" := BETFNPriceNotifEntry."Colour Code";
+                Rec.Inventory := BETFNPriceNotifEntry.Inventory;
+                Rec."Transfer Inventory" := BETFNPriceNotifEntry."Transfer Inventory";
+                Rec."Current Gross Sales Price" := BETFNPriceNotifEntry."Current Gross Sales Price";
+                Rec."New Gross Sales Price" := BETFNPriceNotifEntry."New Gross Sales Price";
+                Rec.Status := BETFNPriceNotifEntry.Status;
+                Item.Get(BETFNPriceNotifEntry."Item No.");
+                Rec.Description := Item.Description;
+                Rec.Insert();
+
+                xDocumentNo := BETFNPriceNotifEntry."Document No.";
+                xLocationCode := BETFNPriceNotifEntry."Location Code";
+            until BETFNPriceNotifEntry.Next() = 0;
+        end;
 
         BETFNDialogMgt.CloseDialog();
 
         Rec.Reset();
-        Rec.SetCurrentKey("Entry No.");
-        Rec.FindSet();
+        if not Rec.IsEmpty then // Necessary check for the tile, if the number of Open/Closed entries is 0, the page should open but show nothing
+            Rec.FindSet();
     end;
 
     procedure SetLocationFilter(Location: Code[10])

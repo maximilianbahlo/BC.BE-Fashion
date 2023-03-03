@@ -142,6 +142,6 @@ codeunit 5079258 "BET FN Install"
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("No. of Loc. Scan not started"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("No. of Loc. Scan startnot fin"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Price Management - Open"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
-        CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Open Price Notifications"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+        // CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Open Price Notifications"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
     end;
 }

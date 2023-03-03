@@ -9,6 +9,9 @@ table 5079279 "BET FN Price Mgt Location"
 
     Caption = 'Price Management Location';
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#23321 Pending removal. Table will be replaced with BET FN Price Notif. Entry';
+    ObsoleteTag = '21.4';
 
     fields
     {

@@ -283,7 +283,7 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    RunObject = Page "BET FN Price Mgt Locations";
+                    RunObject = Page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = FIELD("No.");
                 }
             }

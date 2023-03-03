@@ -287,7 +287,7 @@ table 5079251 "BET FN Price Mgt Header"
     trigger OnDelete()
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        PriceManagementLocation_LT: Record "BET FN Price Mgt Location";
+        PriceNotifEntry_LT: Record "BET FN Price Notif. Entry";
     begin
         TestModStatus();
 
@@ -295,9 +295,9 @@ table 5079251 "BET FN Price Mgt Header"
         PriceManagementLine_LT.SetRange("Document No.", "No.");
         PriceManagementLine_LT.DeleteAll(true);
 
-        PriceManagementLocation_LT.Reset();
-        PriceManagementLocation_LT.SetRange("Document No.", "No.");
-        PriceManagementLocation_LT.DeleteAll(true);
+        PriceNotifEntry_LT.Reset();
+        PriceNotifEntry_LT.SetRange("Document No.", "No.");
+        PriceNotifEntry_LT.DeleteAll(true);
     end;
 
     trigger OnInsert()

@@ -13,6 +13,9 @@ page 5232628 "BET FN Price Mgt Locs"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Mgt Location";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#23321 Pending removal. Table will be replaced with BET FN Price Notif. Entry';
+    ObsoleteTag = '21.4';
 
     layout
     {

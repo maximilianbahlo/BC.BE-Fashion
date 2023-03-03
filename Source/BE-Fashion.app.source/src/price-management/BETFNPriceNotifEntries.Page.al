@@ -2,15 +2,15 @@
 /// [price-management]
 /// Modules: 
 /// </summary>
-page 5407570 "BET FN Price Mgt Locations"
+page 5407561 "BET FN Price Notif. Entries"
 {
+
     ApplicationArea = All;
-    UsageCategory = None;
-    Caption = 'Price Management Locations';
+    UsageCategory = Lists;
+    Caption = 'Price Notification Entries';
     Editable = false;
-    PageType = Worksheet;
-    SourceTable = "BET FN Price Mgt Location";
-    SourceTableView = SORTING("Entry No.");
+    PageType = List;
+    SourceTable = "BET FN Price Notif. Entry";
 
     layout
     {
@@ -18,39 +18,42 @@ page 5407570 "BET FN Price Mgt Locations"
         {
             repeater(Group)
             {
-                Editable = false;
-                IndentationColumn = Rec.Indentation;
-                ShowAsTree = true;
-                field("Line Type"; Rec."Line Type")
+                field("Entry No."; Rec."Entry No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
-                    StyleExpr = Style;
+                    Tooltip = 'Specifies the Entry No.';
+                    Visible = EntryNoVisible;
                 }
-                field("Item No."; Rec."Item No.")
+                field("Document No."; Rec."Document No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-                    StyleExpr = Style;
+                    Tooltip = 'Specifies the Document No.';
+                }
+                field("Location Code"; Rec."Location Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Name.';
-                    StyleExpr = Style;
-                    HideValue = HideLocation;
+                }
+                field("Item No."; Rec."Item No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
+                }
+                field("Colour Code"; Rec."Colour Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
                     StyleExpr = StatusColor;
-                }
-                field("Colour Code"; Rec."Colour Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
-                    HideValue = HideColorCode;
                 }
                 field(Inventory; Rec.Inventory)
                 {
@@ -66,13 +69,11 @@ page 5407570 "BET FN Price Mgt Locations"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Current Gross Sales Price.';
-                    BlankZero = true;
                 }
                 field("New Gross Sales Price"; Rec."New Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Gross Sales Price.';
-                    BlankZero = true;
                 }
             }
         }
@@ -104,7 +105,7 @@ page 5407570 "BET FN Price Mgt Locations"
                 var
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true, true);
+                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
                     CurrPage.Update(true);
                 end;
             }
@@ -119,7 +120,7 @@ page 5407570 "BET FN Price Mgt Locations"
                 var
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false, true);
+                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
                     CurrPage.Update(true);
                 end;
             }
@@ -139,35 +140,21 @@ page 5407570 "BET FN Price Mgt Locations"
             }
         }
     }
-
     trigger OnAfterGetRecord()
     begin
         SetStyle();
     end;
 
+    trigger OnOpenPage()
+    begin
+        if Rec.GetFilter("Document No.") <> '' then
+            EntryNoVisible := false
+        else
+            EntryNoVisible := true;
+    end;
+
     procedure SetStyle()
     begin
-        case Rec."Line Type" of
-            Rec."Line Type"::Location:
-                begin
-                    Style := 'Strong';
-                    HideLocation := false;
-                    HideColorCode := true;
-                end;
-            Rec."Line Type"::"Price Management":
-                begin
-                    Style := 'Standard';
-                    HideLocation := true;
-                    HideColorCode := true;
-                end;
-            Rec."Line Type"::"Item":
-                begin
-                    Style := 'Standard';
-                    HideLocation := true;
-                    HideColorCode := false;
-                end;
-        end;
-
         case Rec.Status of
             Rec.Status::Open:
                 StatusColor := 'Favorable';
@@ -177,8 +164,7 @@ page 5407570 "BET FN Price Mgt Locations"
     end;
 
     var
-        Style: Text;
-        HideLocation: Boolean;
-        HideColorCode: Boolean;
         StatusColor: Text;
+        EntryNoVisible: Boolean;
 }
+

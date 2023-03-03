@@ -313,6 +313,7 @@ codeunit 5079252 "BET FN Price Mgt"
         VATPostingSetup: Record "VAT Posting Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         CustomerPriceGroup: Record "Customer Price Group";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
@@ -331,6 +332,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
+
+        if BETFNPriceNotifEntry.FindLast() then
+            NextEntryNo := BETFNPriceNotifEntry."Entry No." + 1;
 
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
@@ -545,10 +549,7 @@ codeunit 5079252 "BET FN Price Mgt"
         Location_LT: Record Location;
         ValueEntry_LT: Record "Value Entry";
         TransferRoute_LT: Record "Transfer Route";
-        PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
-        PriceMgtLocation_LT2: Record "BET FN Price Mgt Location";
-        PriceMgtLocation_LT3: Record "BET FN Price Mgt Location";
-        PriceMgtLocation_LT4: Record "BET FN Price Mgt Location";
+        PriceNotifEntry_LT: Record "BET FN Price Notif. Entry";
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
         IsHandled: Boolean;
@@ -577,10 +578,11 @@ codeunit 5079252 "BET FN Price Mgt"
             ValueEntry_LT.SetRange("BET FN Colour", PriceMgtDetailLine_PT."Colour Code");
 
             repeat
-                if not PriceMgtLocation_LT.Get(PriceMgtDetailLine_PT."Document No.",
-                                               Location_LT.Code,
-                                               PriceMgtDetailLine_PT."Item No.",
-                                               PriceMgtDetailLine_PT."Colour Code")
+                PriceNotifEntry_LT.SetRange("Location Code", Location_LT.Code);
+                PriceNotifEntry_LT.SetRange("Document No.", PriceMgtDetailLine_PT."Document No.");
+                PriceNotifEntry_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
+                PriceNotifEntry_LT.SetRange("Colour Code", PriceMgtDetailLine_PT."Colour Code");
+                if PriceNotifEntry_LT.IsEmpty()
                 then begin
                     // Calculate inventory for location
                     Clear(Inventory_L);
@@ -605,63 +607,20 @@ codeunit 5079252 "BET FN Price Mgt"
 
                     // Create notification row if (transfer-) inventory exists
                     if (Inventory_L > 0) or (TransferInventory_L > 0) then begin
-                        PriceMgtLocation_LT.SetRange("Line Type", PriceMgtLocation_LT."Line Type"::Location);
-                        PriceMgtLocation_LT.SetRange("Location Code", Location_LT.Code);
-                        PriceMgtLocation_LT.SetRange("Document No.", PriceMgtDetailLine_PT."Document No.");
-                        if PriceMgtLocation_LT.IsEmpty() then begin
-                            PriceMgtLocation_LT.Init();
-                            PriceMgtLocation_LT."Line Type" := PriceMgtLocation_LT."Line Type"::Location;
-                            PriceMgtLocation_LT.Indentation := 1;
-                            PriceMgtLocation_LT."Entry No." := NextEntryNo;
-                            PriceMgtLocation_LT."Item No." := Location_LT.Code;
-                            PriceMgtLocation_LT."Location Code" := Location_LT.Code;
-                            PriceMgtLocation_LT."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
-                            PriceMgtLocation_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
-                            PriceMgtLocation_LT.Status := PriceMgtLocation_LT.Status::Open;
-                            OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT, PriceMgtDetailLine_PT);
-                            PriceMgtLocation_LT.Insert();
-                        end
-                        else
-                            PriceMgtLocation_LT.FindLast();
-
-                        PriceMgtLocation_LT2.Init();
-                        PriceMgtLocation_LT2."Line Type" := PriceMgtLocation_LT2."Line Type"::"Price Management";
-                        PriceMgtLocation_LT2.Indentation := 2;
-                        PriceMgtLocation_LT4.SetRange("Line Type", PriceMgtLocation_LT."Line Type"::"Price Management");
-                        PriceMgtLocation_LT4.SetRange("Location Code", Location_LT.Code);
-                        PriceMgtLocation_LT4.SetRange("Document No.", PriceMgtDetailLine_PT."Document No.");
-                        if PriceMgtLocation_LT4.IsEmpty then
-                            PriceMgtLocation_LT2."Entry No." := PriceMgtLocation_LT."Entry No." + 100
-                        else begin
-                            PriceMgtLocation_LT4.SetRange("Line Type", PriceMgtLocation_LT."Line Type"::Item);
-                            PriceMgtLocation_LT4.FindLast();
-                            PriceMgtLocation_LT2."Entry No." := PriceMgtLocation_LT4."Entry No." + 50;
-                        end;
-                        PriceMgtLocation_LT2."Item No." := PriceMgtDetailLine_PT."Document No.";
-                        PriceMgtLocation_LT2."Location Code" := Location_LT.Code;
-                        PriceMgtLocation_LT2."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
-                        PriceMgtLocation_LT2."Document No." := PriceMgtDetailLine_PT."Document No.";
-                        PriceMgtLocation_LT2.Status := PriceMgtLocation_LT2.Status::Open;
-                        OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT2, PriceMgtDetailLine_PT);
-                        PriceMgtLocation_LT2.Insert();
-
-                        PriceMgtLocation_LT3.Init();
-                        PriceMgtLocation_LT3."Line Type" := PriceMgtLocation_LT3."Line Type"::Item;
-                        PriceMgtLocation_LT3.Indentation := 3;
-                        PriceMgtLocation_LT3."Entry No." := PriceMgtLocation_LT2."Entry No." + 1;
-                        PriceMgtLocation_LT3."Item No." := PriceMgtDetailLine_PT."Item No.";
-                        PriceMgtLocation_LT3."Location Code" := Location_LT.Code;
-                        PriceMgtLocation_LT3."Document No." := PriceMgtDetailLine_PT."Document No.";
-                        PriceMgtLocation_LT3."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
-                        PriceMgtLocation_LT3.Inventory := Inventory_L;
-                        PriceMgtLocation_LT3."Transfer Inventory" := TransferInventory_L;
-                        PriceMgtLocation_LT3."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
-                        PriceMgtLocation_LT3."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-                        PriceMgtLocation_LT3.Status := PriceMgtLocation_LT3.Status::Open;
-                        OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT3, PriceMgtDetailLine_PT);
-                        PriceMgtLocation_LT3.Insert();
-
-                        NextEntryNo += 10000;
+                        PriceNotifEntry_LT.Init();
+                        PriceNotifEntry_LT."Entry No." := NextEntryNo;
+                        NextEntryNo += 1;
+                        PriceNotifEntry_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
+                        PriceNotifEntry_LT."Location Code" := Location_LT.Code;
+                        PriceNotifEntry_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
+                        PriceNotifEntry_LT."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
+                        PriceNotifEntry_LT.Inventory := Inventory_L;
+                        PriceNotifEntry_LT."Transfer Inventory" := TransferInventory_L;
+                        PriceNotifEntry_LT."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
+                        PriceNotifEntry_LT."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+                        PriceNotifEntry_LT.Status := PriceNotifEntry_LT.Status::Open;
+                        OnBeforePriceNotifEntryInsert(PriceNotifEntry_LT, PriceMgtDetailLine_PT);
+                        PriceNotifEntry_LT.Insert();
                     end;
                 end;
             until Location_LT.Next() = 0;
@@ -1634,135 +1593,205 @@ codeunit 5079252 "BET FN Price Mgt"
         exit(0);
     end;
 
-    procedure CompleteOpenYesNo(var BETFNPriceMgtLocation: Record "BET FN Price Mgt Location"; Complete: Boolean; FilteredView: Boolean)
+    /// <summary>
+    /// Changes the status in the overview page depending on the Line Type the action was called from.
+    /// </summary>
+    /// <param name="BETFNPriceNotifBuffer"></param>
+    /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
+    procedure CompleteOpenYesNo(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     var
-        BETFNPriceMgtLocation_LV: Record "BET FN Price Mgt Location";
         Selection: Integer;
-        LineNoFilter: Text;
         SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management', Locked = true;
         SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item', Locked = true;
         OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
         CompleteAllLocationQst: Label 'Do you want to complete all Price Managements for Location %1?', Comment = '%1 = Location Code';
         AllLocationQst: Text;
     begin
-        if BETFNPriceMgtLocation.IsEmpty() then
+        if BETFNPriceNotifBuffer.IsEmpty() then
             exit;
 
-        if BETFNPriceMgtLocation."Line Type" = BETFNPriceMgtLocation."Line Type"::Location then begin
+        case BETFNPriceNotifBuffer."Line Type" of
+            BETFNPriceNotifBuffer."Line Type"::Location:
+                begin
+                    if Complete then
+                        AllLocationQst := CompleteAllLocationQst
+                    else
+                        AllLocationQst := OpenAllLocationQst;
 
-            if Complete then
-                AllLocationQst := CompleteAllLocationQst
-            else
-                AllLocationQst := OpenAllLocationQst;
-
-            if Dialog.Confirm(StrSubstNo(AllLocationQst, BETFNPriceMgtLocation."Location Code")) then begin
-                BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                if FilteredView then
-                    BETFNPriceMgtLocation_LV.SetRange("Document No.", BETFNPriceMgtLocation."Document No.");
-                if Complete then
-                    BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Completed)
-                else
-                    BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Open);
-            end;
-        end
-        else
-            if BETFNPriceMgtLocation."Line Type" = BETFNPriceMgtLocation."Line Type"::"Price Management" then
-                Selection := StrMenu(SelectPriceMgtsToCompleteQst, 3)
-            else
-                if BETFNPriceMgtLocation."Line Type" = BETFNPriceMgtLocation."Line Type"::Item then
-                    Selection := StrMenu(SelectItemsToCompleteQst, 4);
+                    // If the user confirms that they want to complete/open all Price Mgts for that Location then all Entries
+                    // for that Location will be Completed/Open
+                    if Dialog.Confirm(StrSubstNo(AllLocationQst, BETFNPriceNotifBuffer."Location Code")) then begin
+                        BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
+                        if Complete then begin
+                            BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
+                            CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
+                        end
+                        else begin
+                            BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
+                            CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
+                        end;
+                        BETFNPriceNotifBuffer.Reset();
+                    end;
+                end;
+            BETFNPriceNotifBuffer."Line Type"::"Price Management":
+                Selection := StrMenu(SelectPriceMgtsToCompleteQst, 3);
+            BETFNPriceNotifBuffer."Line Type"::Item:
+                Selection := StrMenu(SelectItemsToCompleteQst, 4);
+        end;
 
         case Selection of
             1:
                 exit;
             2:
+                // If the user selects Active Location then all Price Mgts (and their respective Items) for that Location will be Completed/Open
                 begin
-                    BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                    if FilteredView then
-                        BETFNPriceMgtLocation_LV.SetRange("Document No.", BETFNPriceMgtLocation."Document No.");
-                    if Complete then
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Completed)
-                    else
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Open);
+                    BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
+                    if Complete then begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
+                    end
+                    else begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
+                    end;
+                    BETFNPriceNotifBuffer.Reset();
                 end;
             3:
+                // If the user selects Active Price Management then all Items for that PM will be Completed/Open
                 begin
-                    BETFNPriceMgtLocation_LV.SetRange("Item No.", BETFNPriceMgtLocation."Document No.");
-                    BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                    BETFNPriceMgtLocation_LV.SetRange("Colour Code", BETFNPriceMgtLocation."Colour Code");
-                    if Complete then
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Completed)
-                    else
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Open);
-                    Clear(BETFNPriceMgtLocation_LV);
-                    BETFNPriceMgtLocation_LV.Reset();
-                    BETFNPriceMgtLocation_LV.SetRange("Document No.", BETFNPriceMgtLocation."Document No.");
-                    BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-                    BETFNPriceMgtLocation_LV.SetRange("Line Type", BETFNPriceMgtLocation_LV."Line Type"::Item);
-                    BETFNPriceMgtLocation_LV.SetRange("Colour Code", BETFNPriceMgtLocation."Colour Code");
-                    if Complete then
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Completed)
-                    else
-                        BETFNPriceMgtLocation_LV.ModifyAll(Status, BETFNPriceMgtLocation_LV.Status::Open);
-                    CompleteOpenLocation(BETFNPriceMgtLocation, Complete);
+                    if Complete then begin
+                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Completed;
+                        BETFNPriceNotifBuffer.Modify();
+                    end
+                    else begin
+                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Open;
+                        BETFNPriceNotifBuffer.Modify();
+                    end;
+                    BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
+                    BETFNPriceNotifBuffer.SetRange("Document No.", BETFNPriceNotifBuffer."Document No.");
+                    BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
+                    if Complete then begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
+                    end
+                    else begin
+                        BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Open);
+                        CompleteOpenPriceNotifEntry(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
+                    end;
+                    BETFNPriceNotifBuffer.Reset();
                 end;
             4:
+                // If the user selects Active Item then just that Item will be Completed/Open
                 begin
-                    BETFNPriceMgtLocation_LV := BETFNPriceMgtLocation;
-                    if Complete then
-                        BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation_LV.Status::Completed
-                    else
-                        BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation_LV.Status::Open;
-                    BETFNPriceMgtLocation_LV.Modify();
-                    CompleteOpenPriceMgt(BETFNPriceMgtLocation, Complete);
-                    CompleteOpenLocation(BETFNPriceMgtLocation, Complete);
+                    if Complete then begin
+                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Completed;
+                        CompleteOpenPriceNotifEntryItem(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Completed);
+                    end
+                    else begin
+                        BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Open;
+                        CompleteOpenPriceNotifEntryItem(BETFNPriceNotifBuffer, BETFNPriceNotifBuffer.Status::Open);
+                    end;
+                    BETFNPriceNotifBuffer.Modify();
+                    CompleteOpenPriceMgt(BETFNPriceNotifBuffer, Complete);
                 end;
 
         end;
     end;
 
-    local procedure CompleteOpenLocation(BETFNPriceMgtLocation: Record "BET FN Price Mgt Location"; Complete: Boolean)
-    var
-        BETFNPriceMgtLocation_LV: Record "BET FN Price Mgt Location";
+    /// <summary>
+    /// After an Item is Open/Completed this function rechecks if all other Items belonging to that Price Management are Completed/Open
+    /// and changes the status for that Price Management. If all Items for the PM are completed the PM gets the status of Completed
+    /// and vice versa.
+    /// </summary>
+    /// <param name="BETFNPriceNotifBuffer"></param>
+    /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
+    local procedure CompleteOpenPriceMgt(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     begin
-        BETFNPriceMgtLocation_LV.SetRange("Document No.", BETFNPriceMgtLocation."Document No.");
-        BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-        BETFNPriceMgtLocation_LV.SetFilter("Line Type", '<>%1', BETFNPriceMgtLocation_LV."Line Type"::Location);
+        BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
+        BETFNPriceNotifBuffer.SetRange("Document No.", BETFNPriceNotifBuffer."Document No.");
+        BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
         if Complete then
-            BETFNPriceMgtLocation_LV.SetRange(Status, BETFNPriceMgtLocation_LV.Status::Open)
+            BETFNPriceNotifBuffer.SetRange(Status, BETFNPriceNotifBuffer.Status::Open)
         else
-            BETFNPriceMgtLocation_LV.SetRange(Status, BETFNPriceMgtLocation_LV.Status::Completed);
-        if BETFNPriceMgtLocation_LV.IsEmpty then begin
-            BETFNPriceMgtLocation_LV.SetRange("Line Type", BETFNPriceMgtLocation_LV."Line Type"::Location);
-            BETFNPriceMgtLocation_LV.FindLast();
-            if Complete then
-                BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation.Status::Completed
-            else
-                BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation.Status::Open;
-            BETFNPriceMgtLocation_LV.Modify();
+            BETFNPriceNotifBuffer.SetRange(Status, BETFNPriceNotifBuffer.Status::Completed);
+        if BETFNPriceNotifBuffer.IsEmpty then begin
+            BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::"Price Management");
+            if BETFNPriceNotifBuffer.FindLast() then begin
+                if Complete then
+                    BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Completed
+                else
+                    BETFNPriceNotifBuffer.Status := BETFNPriceNotifBuffer.Status::Open;
+                BETFNPriceNotifBuffer.Modify();
+                BETFNPriceNotifBuffer.Reset();
+            end;
         end;
     end;
 
-    local procedure CompleteOpenPriceMgt(BETFNPriceMgtLocation: Record "BET FN Price Mgt Location"; Complete: Boolean)
+    /// <summary>
+    /// Changes the status of all items belonging to the Location/Price Management in the
+    /// real Price Notification Entry not only in the temporary Buffer table.
+    /// </summary>
+    /// <param name="BETFNPriceNotifBuffer"></param>
+    /// <param name="Status">Completed or Open</param>
+    local procedure CompleteOpenPriceNotifEntry(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Status: Enum "BET FN Price Mgt Status")
     var
-        BETFNPriceMgtLocation_LV: Record "BET FN Price Mgt Location";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
-        BETFNPriceMgtLocation_LV.SetRange("Document No.", BETFNPriceMgtLocation."Document No.");
-        BETFNPriceMgtLocation_LV.SetRange("Location Code", BETFNPriceMgtLocation."Location Code");
-        BETFNPriceMgtLocation_LV.SetRange("Line Type", BETFNPriceMgtLocation_LV."Line Type"::Item);
-        BETFNPriceMgtLocation_LV.SetRange("Colour Code", BETFNPriceMgtLocation."Colour Code");
+        BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
+        if BETFNPriceNotifBuffer.FindSet(true, false) then
+            repeat
+                BETFNPriceNotifEntry.LockTable();
+                BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.");
+                BETFNPriceNotifEntry.Status := Status;
+                BETFNPriceNotifEntry.Modify();
+            until BETFNPriceNotifBuffer.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Changes the status of the selected item in the real Price Notification Entry not only in the temporary Buffer table.
+    /// </summary>
+    /// <param name="BETFNPriceNotifBuffer"></param>
+    /// <param name="Status">Completed or Open</param>
+    local procedure CompleteOpenPriceNotifEntryItem(BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Status: Enum "BET FN Price Mgt Status")
+    var
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+    begin
+        BETFNPriceNotifEntry.LockTable();
+        if BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.") then begin
+            BETFNPriceNotifEntry.Status := Status;
+            BETFNPriceNotifEntry.Modify();
+        end
+    end;
+
+    /// <summary>
+    /// Changes the status of the selected Item in the Price Notif. Entries.
+    /// </summary>
+    /// <param name="BETFNPriceNotifEntry"></param>
+    /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
+    procedure CompleteOpenYesNo(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry"; Complete: Boolean)
+    var
+        BETFNPriceNotifEntry_LV: Record "BET FN Price Notif. Entry";
+        Selection: Integer;
+        OpenQst: Label 'Do you want to open labeling for %1 %2 %3?', Comment = '%1 = Item No., %2 = Color Code, %3 = Location Code';
+        CompleteQst: Label 'Do you want to complete labeling for %1 %2 %3?', Comment = '%1 = Item No., %2 = Color Code, %3 = Location Code';
+        AllQst: Text;
+    begin
+        if BETFNPriceNotifEntry.IsEmpty() then
+            exit;
+
         if Complete then
-            BETFNPriceMgtLocation_LV.SetRange(Status, BETFNPriceMgtLocation_LV.Status::Open)
+            AllQst := CompleteQst
         else
-            BETFNPriceMgtLocation_LV.SetRange(Status, BETFNPriceMgtLocation_LV.Status::Completed);
-        if BETFNPriceMgtLocation_LV.IsEmpty then begin
-            BETFNPriceMgtLocation_LV.SetRange("Line Type", BETFNPriceMgtLocation_LV."Line Type"::"Price Management");
-            BETFNPriceMgtLocation_LV.FindLast();
+            AllQst := OpenQst;
+
+        if Dialog.Confirm(StrSubstNo(AllQst, BETFNPriceNotifEntry."Item No.", BETFNPriceNotifEntry."Colour Code", BETFNPriceNotifEntry."Location Code")) then begin
+            BETFNPriceNotifEntry_LV.LockTable();
+            BETFNPriceNotifEntry_LV.Get(BETFNPriceNotifEntry."Entry No.");
             if Complete then
-                BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation.Status::Completed
+                BETFNPriceNotifEntry_LV.Status := BETFNPriceNotifEntry_LV.Status::Completed
             else
-                BETFNPriceMgtLocation_LV.Status := BETFNPriceMgtLocation.Status::Open;
-            BETFNPriceMgtLocation_LV.Modify();
+                BETFNPriceNotifEntry_LV.Status := BETFNPriceNotifEntry_LV.Status::Open;
+            BETFNPriceNotifEntry_LV.Modify();
         end;
     end;
 
@@ -1806,8 +1835,14 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+    [Obsolete('Table BET FN Price Mgt Location will be replaced with table BET FN Price Notif. Entry', '21.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceMgtLocationInsert(PriceMgtLocation: Record "BET FN Price Mgt Location"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePriceNotifEntryInsert(PriceNotifEntry: Record "BET FN Price Notif. Entry"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
@@ -1848,7 +1883,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                     StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
+                                                                                                                                                                                                           StartingDate: Date;
+                                                                                                                                                                                                           GrSalesPrice: Decimal;
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
     begin
     end;
 
@@ -1859,20 +1896,26 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                          StartingDate: Date);
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10];
+                                                                                                                                   PriceSourceType: Enum "Price Source Type";
+                                                                                                                                   SourceNo: Code[20];
+                                                                                                                                   StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                              StartingDate: Date);
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10];
+                                                                                                                                                                   PriceSourceType: Enum "Price Source Type";
+                                                                                                                                                                   SourceNo: Code[20];
+                                                                                                                                                                   StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                           StartingDate: Date);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10];
+                                                                                                                                                                PriceSourceType: Enum "Price Source Type";
+                                                                                                                                                                SourceNo: Code[20];
+                                                                                                                                                                StartingDate: Date);
     begin
     end;
 

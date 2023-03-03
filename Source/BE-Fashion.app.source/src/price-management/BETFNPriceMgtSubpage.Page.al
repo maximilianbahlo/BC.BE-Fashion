@@ -286,6 +286,7 @@ page 5079253 "BET FN Price Mgt Subpage"
         CurrPage.Update();
     end;
 
+    [Obsolete('Procedure is not used. It will be removed in the future.', '21.4')]
     procedure CallReductionLineLocations()
     var
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
@@ -295,7 +296,7 @@ page 5079253 "BET FN Price Mgt Subpage"
         PriceMgtLocation_LT.SetRange("Item No.", Rec."Item No.");
         if Rec."Colour Code" <> '' then
             PriceMgtLocation_LT.SetRange("Colour Code", Rec."Colour Code");
-        Page.RunModal(Page::"BET FN Price Mgt Locations", PriceMgtLocation_LT);
+        // Page.RunModal(Page::"BET FN Price Mgt Locations", PriceMgtLocation_LT);
     end;
 
 }
