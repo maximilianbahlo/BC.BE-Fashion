@@ -469,4 +469,101 @@ codeunit 5079232 "BET FN Item Search Mgt."
         Window_G.Close();
     end;
 
+    procedure CreateLabelPrintJob(var BETFNItemSearch: Record "BET FN Item Search" temporary; LocationCode: Code[10])
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
+        Item: Record Item;
+        Location: Record Location;
+        UserSetup: Record "User Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        SalesCode: Code[20];
+        NextLineNo: Integer;
+    begin
+        if LocationCode = '' then
+            exit;
+
+        Location.Get(LocationCode);
+        SalesCode := Location."BET FN Location Price Group";
+
+        if SalesCode = '' then begin
+            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+            SalesCode := BETFNFashionSetup."Retail Price Group";
+        end;
+
+        UserSetup.Get(UserId);
+        BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
+                          1, SalesCode, WorkDate());
+        NextLineNo := 10000;
+        BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, NextLineNo, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", 0, 0,
+                                BETFNItemSearch."Item No.", '', '', 1, LocationCode, '', '', 0, 0,
+                                '');
+        Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobHeader);
+    end;
+
+    procedure CreateTransferOrder(var BETFNItemSearch: Record "BET FN Item Search" temporary; TransferFromLocationCode: Code[10])
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNMobileTransferOrder: Page "BET FN Mobile Transfer Order";
+        NextLineNo: Integer;
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        BETFNFashionSetup.TestField("Central Warehouse Retail");
+        if BETFNItemSearch.FindSet(true, false) then begin
+            NextLineNo := 10000;
+            CreateTransferHeader(TransferHeader, TransferFromLocationCode, BETFNFashionSetup."Central Warehouse Retail");
+            repeat
+                CreateTransferLine(TransferHeader, TransferLine, NextLineNo, BETFNItemSearch."Item No.");
+            until BETFNItemSearch.Next() = 0;
+        end;
+
+        BETFNMobileTransferOrder.SetRecord(TransferHeader);
+        BETFNMobileTransferOrder.Run();
+    end;
+
+    local procedure CreateTransferHeader(var TransferHeader: Record "Transfer Header"; TransferFromCode: Code[10]; TransferToCode: Code[10])
+    var
+        TransferRoute: Record "Transfer Route";
+        InTransitCode: Code[10];
+        ShippingAgentCode: Code[10];
+        ShippingAgentServiceCode: Code[10];
+        MissingInTransLocErr: Label 'The transfer order could not be created because a ''%3'' could not be found. Please setup a transfer route between location %1 and %2.', Comment = '%1 %2 %3 ';
+    begin
+        TransferRoute.GetTransferRoute(TransferFromCode, TransferToCode, InTransitCode, ShippingAgentCode, ShippingAgentServiceCode);
+
+        if InTransitCode = '' then begin
+            Error(MissingInTransLocErr, TransferFromCode, TransferToCode, TransferHeader.FieldCaption("In-Transit Code"));
+        end;
+
+        TransferHeader.Init();
+        TransferHeader."No." := '';
+        TransferHeader.Insert(true);
+        TransferHeader.Validate("Transfer-from Code", TransferFromCode);
+        TransferHeader.Validate("Transfer-to Code", TransferToCode);
+        TransferHeader."Shipment Date" := WorkDate();
+        TransferHeader.Validate("Shipping Agent Code", ShippingAgentCode);
+        TransferHeader.Validate("Shipping Agent Service Code", ShippingAgentServiceCode);
+        TransferHeader.Validate("In-Transit Code", InTransitCode);
+        TransferHeader.Modify();
+    end;
+
+    local procedure CreateTransferLine(var TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; var NextLineNo: Integer; ItemNo: Code[20])
+    var
+        ShippedQuantity: Decimal;
+    begin
+        Clear(TransferLine);
+        TransferLine.Init();
+        TransferLine."Document No." := TransferHeader."No.";
+        TransferLine."Line No." := NextLineNo;
+        NextLineNo := NextLineNo + 10000;
+        TransferLine.Validate("Item No.", ItemNo);
+        TransferLine.Validate(Quantity, 1);
+        TransferLine.Insert(true);
+    end;
+
 }

@@ -732,6 +732,37 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(Rec, '');
                 end;
             }
+            action("Create Transfer Order")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Transfer Order (Selection)';
+                Tooltip = 'Create a transfer order for the selected items.';
+                Image = CreateDocument;
+
+                trigger OnAction()
+                var
+                    BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
+                    BETFNItemSearchTemp: Record "BET FN Item Search" temporary;
+                begin
+                    BETFNItemSearchTemp.Copy(Rec, true);
+                    CurrPage.SetSelectionFilter(BETFNItemSearchTemp);
+                    BETFNItemSearchMgt.CreateTransferOrder(BETFNItemSearchTemp, LocationCode);
+                end;
+            }
+            action("Create Label Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Job';
+                Tooltip = 'Create a label print job for the item.';
+                Image = CreateSerialNo;
+
+                trigger OnAction()
+                var
+                    BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
+                begin
+                    BETFNItemSearchMgt.CreateLabelPrintJob(Rec, LocationCode);
+                end;
+            }
         }
         area(Promoted)
         {
@@ -745,14 +776,20 @@ page 5407555 "BET FN Item Search Mobile"
                 actionref("Clear Filters_Promoted"; "Clear Filters")
                 {
                 }
+                actionref("Create_Item_Request_Selection"; "CreateItemRequestSelection2")
+                {
+                }
+                actionref("Create Transfer Order_Promoted"; "Create Transfer Order")
+                {
+                }
+                actionref("CreateLabelPrintJob_Promoted"; "Create Label Print Job")
+                {
+                }
             }
             group(Category_Navigate)
             {
                 Caption = 'Navigate';
                 actionref(Card_Promoted; Card)
-                {
-                }
-                actionref("Create_Item_Request_Selection"; "CreateItemRequestSelection2")
                 {
                 }
                 actionref("Show_ItemVariants"; "Show Item Variants")
@@ -798,9 +835,10 @@ page 5407555 "BET FN Item Search Mobile"
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId());
         WarehouseEmployee.SetRange(Default, true);
-        if WarehouseEmployee.FindFirst() then
-            LocationCode := WarehouseEmployee."Location Code"
-        else begin
+        if WarehouseEmployee.FindFirst() then begin
+            LocationCode := WarehouseEmployee."Location Code";
+            ItemSearch_GT."Location Filter" := LocationCode;
+        end else begin
             MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
             MyNotification.Scope := NotificationScope::LocalScope;
             MyNotification.Send();
@@ -920,5 +958,6 @@ page 5407555 "BET FN Item Search Mobile"
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
+
 }
 

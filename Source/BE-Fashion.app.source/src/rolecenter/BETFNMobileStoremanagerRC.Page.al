@@ -11,7 +11,11 @@ page 5232590 "BET FN Mobile Storemanager RC"
     {
         area(RoleCenter)
         {
-            part("O365 Activities"; "BET FN Mobile Storemngr Activs")
+            part("BET FN Mobile Storemngr Activs"; "BET FN Mobile Storemngr Activs")
+            {
+                ApplicationArea = All;
+            }
+            part("BET FN Mobile Storemngr Act2"; "BET FN Mobile Storemngr Act2")
             {
                 ApplicationArea = All;
             }
@@ -94,6 +98,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             action("Price Management Locations")
             {
                 ApplicationArea = All;
+                visible = false;
                 Caption = 'Price Management Locations';
                 RunObject = Page "BET FN Price Mgt Loc List";
                 ToolTip = 'Price Management Locations';
@@ -119,12 +124,12 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 RunObject = Page "BET FN Label Print Jobs";
                 ToolTip = 'Label Print Jobs';
             }
-            action(Action1119402010)
+            action(PriceManagement)
             {
                 ApplicationArea = All;
-                Caption = 'Price Management';
+                Caption = 'Price Managements';
                 RunObject = Page "BET FN Price Mgt List";
-                ToolTip = 'Price Management';
+                ToolTip = 'Price Managements';
             }
             action(Campaigns)
             {
@@ -149,9 +154,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 RunObject = Page "Salespersons/Purchasers";
                 ToolTip = 'Salespeople';
             }
-
-
-
         }
         area(Processing)
         {
@@ -212,6 +214,14 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Image = Find;
                     RunObject = Page "BET FN Document Search Fashion";
                     ToolTip = 'Document Search';
+                }
+                action("Customer Search")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customer Search';
+                    Image = Find;
+                    RunObject = Page "BET FN Document Search Fashion";
+                    ToolTip = 'Customer Search';
                 }
             }
             group("Posted Documents")

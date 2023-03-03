@@ -4,268 +4,229 @@
 /// </summary>
 page 5232668 "BET FN Mobile Storemngr Activs"
 {
-    Caption = ' ';
+    Caption = 'Activities';
     PageType = CardPart;
+    RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
 
     layout
     {
         area(content)
         {
-            group(WarehouseMgt)
+            cuegroup("Warehouse Receipts")
             {
-                Caption = 'Warehouse Management';
-                cuegroup("Warehouse Receipts")
+                Caption = 'Warehouse Receipts';
+                field("Whse. Rcpts. All"; Rec."Whse. Rcpts. All")
                 {
-                    Caption = 'Warehouse Receipts';
-                    field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Purchase Orders.';
-                        DrillDownPageID = "Warehouse Receipts";
-                    }
-                    field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Transfer Orders.';
-                        DrillDownPageID = "Warehouse Receipts";
-                    }
-                    field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Warehouse Receipts created from Item Requests.';
-                        DrillDownPageID = "Warehouse Receipts";
-                    }
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of warehouse receipts for your shop (location).';
+                    DrillDownPageID = "Warehouse Receipts";
+                    Image = Receipt;
                 }
-                cuegroup(Restacking)
+                field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
                 {
-                    Caption = 'Restacking';
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of warehouse receipts created from purchase orders for your shop (location).';
+                    DrillDownPageID = "Warehouse Receipts";
+                    Image = Receipt;
+                }
+                field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of warehouse receipts created from transfer orders for your shop (location).';
+                    DrillDownPageID = "Warehouse Receipts";
+                    Image = Receipt;
+                }
+                field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of warehouse receipts created from item requests for your shop (location).';
+                    DrillDownPageID = "Warehouse Receipts";
+                    Image = Receipt;
+                }
+            }
+            cuegroup(Restacking)
+            {
+                Caption = 'Restackings';
+                field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies no. of open restackings.';
+                    Image = Document;
+                }
+                field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of restackings in progress.';
+                    Image = Time;
+                }
+                field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of completed restackings.';
+                    Image = Checklist;
+                }
+            }
+            cuegroup(Pullbacks)
+            {
+                Caption = 'Pull Backs';
 
-                    field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Open Restacking.';
-                    }
-                    field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Restackings In Progress.';
-                    }
-                    field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Completed Restackings.';
-                    }
-                }
-                cuegroup(Pullbacks)
+                field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
                 {
-                    Caption = 'Pull Backs';
-
-                    field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Open Pull Backs.';
-                    }
-                    field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Pull Backs In Progress.';
-                    }
-                    field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Completed Pull Backs.';
-                    }
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of open pull backs.';
+                    Image = Document;
                 }
-                cuegroup("Item Request")
+                field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
                 {
-                    Caption = 'Item Request';
-                    field("Requested Items"; Rec."Item Request To Ship")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Released Transfer Orders with an outstanding quantity for an Item Request.';
-                        DrillDownPageID = "Transfer Orders";
-                    }
-                    field("Rejected Items"; Rec."Rejected Items")
-                    {
-                        ApplicationArea = All;
-                        ToolTip = 'Specifies the amount of Rejected Transfer Orders.';
-                        DrillDownPageID = "BET FN Rejected Items";
-                    }
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of pull backs in progress.';
+                    Image = Time;
                 }
-
-                cuegroup("Documents")
+                field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
                 {
-                    Caption = 'Documents';
-                    actions
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of completed pull cacks.';
+                    Image = Checklist;
+                }
+            }
+            cuegroup("Item Request")
+            {
+                Caption = 'Item Requests';
+                field("Requested Items"; Rec."Item Request To Ship")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of released transfer orders with an outstanding quantity for an item request.';
+                    DrillDownPageID = "Transfer Orders";
+                    Image = Message;
+                }
+                field("Rejected Items"; Rec."Rejected Items")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of rejected item requests.';
+                    DrillDownPageID = "BET FN Rejected Items";
+                    Image = Info;
+                }
+            }
+            cuegroup("Price Management")
+            {
+                Caption = 'Price Management';
+                field("Price Management - Open"; Rec."Price Management - Open")
+                {
+                    ApplicationArea = All;
+                    Visible = Rec."Price Management - Open" > 0;
+                    Tooltip = 'Specifies how many price managements are open.';
+                    DrillDownPageID = "BET FN Price Mgt";
+                }
+                field("Price Management Completed"; Rec."Price Management Completed")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies how many price managements are completed.';
+                    DrillDownPageID = "BET FN Price Mgt";
+                }
+            }
+            cuegroup("Item")
+            {
+                Caption = 'Item';
+                Visible = false;
+                actions
+                {
+                    action("Item Information")
                     {
-                        action("Create New Transfer Order")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Manual Transfer';
-                            ToolTip = 'Creates New Transfer Order.';
-                            Image = TileGreen;
-                            RunObject = Page "BET FN Mobile Transfer Order";
-                            RunPageMode = Create;
-                        }
-                        action("Incoming Warehouse Receipt")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Warehouse Receipts';
-                            ToolTip = 'Shows open warehouse receipts for your location.';
-                            Image = TileLightGreen;
-                            RunObject = Page "BET FN Store Mgr. Whse. Rcpts.";
-                            RunPageLink = "Location code" = field("Location Filter");
-                        }
+                        ApplicationArea = All;
+                        Caption = 'Item Information';
+                        ToolTip = 'Let''s you scan a barcode and shows you available information for that item variant.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Mobile Item Inf Scn";
+                    }
+                    action("Item Search")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Item Search';
+                        ToolTip = 'Open the item search';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Item Search Mobile";
                     }
                 }
             }
-
-            group(ItemMgt)
+            cuegroup("Documents")
             {
-                Caption = 'Item Management';
-                cuegroup("Item Information")
+                Caption = 'Documents';
+                Visible = false;
+                actions
                 {
-                    Caption = 'Item Information';
-                    actions
+                    action("Create New Transfer Order")
                     {
-                        action("Manager")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Item Information';
-                            ToolTip = 'Item information.';
-                            Image = TileBlue;
-                            RunObject = Page "BET FN Mobile Item Inf Scn";
-                        }
-                        action("Item Search")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Item Search';
-                            ToolTip = 'Search an item.';
-                            Image = TileBlue;
-                            RunObject = Page "BET FN Item Search Mobile";
-                            RunPageMode = Edit;
-                        }
-                        action("Create New Print Job")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Label Print Job';
-                            ToolTip = 'Creates new Label Print Job.';
-                            Image = TileBlue;
+                        ApplicationArea = All;
+                        Caption = 'New Transfer Order';
+                        ToolTip = 'Creates a new transfer order in order to perform a manual transfer.';
+                        Image = TileNew;
+                        RunObject = Page "BET FN Mobile Transfer Order";
+                        RunPageMode = Create;
+                    }
+                    action("Create New Print Job")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Label Print Job';
+                        ToolTip = 'Create a new label print job that let''s you print price labels.';
+                        Image = TileNew;
 
-                            trigger OnAction()
-                            var
-                                BETFNFashionSetup: Record "BET FN Fashion Setup";
-                                BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
-                                BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-                                Location: Record Location;
-                                UserSetup: Record "User Setup";
-                                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                                BETFNLabelPrintJob: Page "BET FN Label Print Job";
-                                SalesCode: Code[20];
-                            begin
-                                if Rec."Location Filter" <> '' then
-                                    if Location.Get(Rec."Location Filter") then
-                                        SalesCode := Location."BET FN Location Price Group";
+                        trigger OnAction()
+                        var
+                            BETFNFashionSetup: Record "BET FN Fashion Setup";
+                            BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
+                            BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+                            Location: Record Location;
+                            UserSetup: Record "User Setup";
+                            BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                            BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+                            BETFNLabelPrintJob: Page "BET FN Label Print Job";
+                            SalesCode: Code[20];
+                        begin
+                            if LocationFilter <> '' then
+                                if Location.Get(LocationFilter) then
+                                    SalesCode := Location."BET FN Location Price Group";
 
-                                if SalesCode = '' then begin
-                                    BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-                                    SalesCode := BETFNFashionSetup."Retail Price Group";
-                                end;
-
-                                BETFNMobStoremanagerSetup.Get();
-                                UserSetup.Get(UserId);
-
-                                BETFNLabelPrintJobHeader.Init();
-                                BETFNLabelPrintJobHeader."No." := '';
-                                BETFNLabelPrintJobHeader.Insert(true);
-                                BETFNLabelPrintJobHeader."Sales Type" := BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group";
-                                BETFNLabelPrintJobHeader."Sales Code" := SalesCode;
-                                BETFNLabelPrintJobHeader."Label Type" := BETFNMobStoremanagerSetup."Default Label Type";
-                                BETFNLabelPrintJobHeader."Printer Name" := UserSetup."BET FN Default Printer Name";
-                                BETFNLabelPrintJobHeader.Modify();
-
-                                BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
-                                BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
-                                BETFNLabelPrintJob.Run();
+                            if SalesCode = '' then begin
+                                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                                SalesCode := BETFNFashionSetup."Retail Price Group";
                             end;
-                        }
-                    }
-                }
-                cuegroup("Price Management")
-                {
-                    Caption = 'Price Management';
-                    field("Price Management - Open"; Rec."Price Management - Open")
-                    {
-                        ApplicationArea = All;
-                        Visible = false;
-                        Caption = 'Price Mgt. - Open';
-                        Tooltip = 'Specifies how many price managements are open.';
-                        DrillDownPageID = "BET FN Price Mgt";
-                    }
-                    field("Price Management Completed"; Rec."Price Management Completed")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Price Mgt. Completed';
-                        Tooltip = 'Specifies how many price managements are completed.';
-                        DrillDownPageID = "BET FN Price Mgt";
-                        Visible = false;
-                    }
-                    field("Price Notifications - Open"; Rec."Open Price Notifications")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Price Notifications - Open';
-                        Tooltip = 'Specifies how many price managements are open.';
 
-                        trigger OnDrillDown()
-                        var
-                            BETFNPriceMgtLocList: Page "BET FN Price Mgt Loc List";
-                        begin
-                            BETFNPriceMgtLocList.SetLocationFilter(LocationFilterGlobal);
-                            BETFNPriceMgtLocList.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
-                        end;
-                    }
-                    field("Price Notifications - Completed"; Rec."Completed Price Notifications")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Price Notifications - Completed';
-                        Tooltip = 'Specifies how many price managements are open.';
+                            BETFNMobStoremanagerSetup.Get();
+                            UserSetup.Get(UserId);
 
-                        trigger OnDrillDown()
-                        var
-                            BETFNPriceMgtLocList: Page "BET FN Price Mgt Loc List";
-                        begin
-                            BETFNPriceMgtLocList.SetLocationFilter(LocationFilterGlobal);
-                            BETFNPriceMgtLocList.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Completed);
+                            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
+              BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
+
+                            BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
+                            BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
+                            BETFNLabelPrintJob.Run();
                         end;
                     }
                 }
             }
-            group(CustomerMgt)
+            cuegroup("Contact")
             {
-                Caption = 'Customer Management';
-                cuegroup("Contact")
+                Caption = 'Contacts';
+                Visible = false;
+                actions
                 {
-                    Caption = 'Customer Information';
-                    actions
+                    action("Customer Search")
                     {
-                        action("Customer Search")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Customer Search';
-                            ToolTip = 'Search a Contact or Customer.';
-                            Image = TileYellow;
-                            RunObject = Page "BET FN Customer Search";
-                        }
-                        action("Create Contact")
-                        {
-                            ApplicationArea = All;
-                            Caption = 'New Customer';
-                            ToolTip = 'Creates new Contact.';
-                            Image = TileYellow;
-                            RunObject = Page "BET FN Mobile Contact Creation";
-                            RunPageMode = Create;
-                        }
+                        ApplicationArea = All;
+                        Caption = 'Customer Search';
+                        ToolTip = 'Search a contact or customer.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Customer Search";
+                    }
+                    action("Create Contact")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Customer';
+                        ToolTip = 'Creates a new contact.';
+                        Image = TileNew;
+                        RunObject = Page "BET FN Mobile Contact Creation";
+                        RunPageMode = Create;
                     }
                 }
             }
@@ -283,32 +244,40 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         GetFilterValues();
     end;
 
+    var
+        LocationFilter: Text;
+        CentralLocationFilter: Text;
+
     procedure GetFilterValues()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        LocationFilter: Text;
-        CentralLocationFilter: Text;
-        ReplenishmentFilter: Text;
-        RejectionDateFilter, PriceMgtComplDateFilter : DateTime;
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         PullBacksComplDateFilter, RestackingComplDateFilter : Date;
+        PriceMgtComplDateFilter, RejectionDateFilter : DateTime;
+        ReplenishmentFilter: Text;
+        MissingWhseEmployMsg: Label 'Default location could not be found for user %1. Please define a default location in the warehouse employee list.', Comment = '%1';
+        MissingSetupMsg: Label '%1 is missing.', Comment = '%1';
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
 
-        if LocationFilter = '' then
-            LocationFilter := BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId());
+        if LocationFilter = '' then begin
+            CreateNotification(StrSubstNo(MissingWhseEmployMsg, UserId()));
+        end;
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNItemRequestSetup.Get() then begin
+            CreateNotification(StrSubstNo(MissingSetupMsg, BETFNFashionSetup.TableCaption()));
+        end;
+        if not BETFNMobStoremanagerSetup.Get() then begin
+            CreateNotification(StrSubstNo(MissingSetupMsg, BETFNMobStoremanagerSetup.TableCaption()));
+        end;
+
         CentralLocationFilter := BETFNFashionSetup."Central Warehouse Retail";
-
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
-
-        BETFNItemRequestSetup.Get();
-        BETFNMobStoremanagerSetup.Get();
         RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
@@ -322,10 +291,14 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
         Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
-
-        LocationFilterGlobal := LocationFilter;
     end;
 
+    local procedure CreateNotification(NotificationMsg: Text)
     var
-        LocationFilterGlobal: Code[10];
+        MyNotification: Notification;
+    begin
+        MyNotification.Message := StrSubstNo(NotificationMsg);
+        MyNotification.Scope := NotificationScope::LocalScope;
+        MyNotification.Send();
+    end;
 }

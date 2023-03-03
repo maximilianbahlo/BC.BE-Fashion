@@ -246,7 +246,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(false)));
-            Caption = 'Restacking Open';
+            Caption = 'Restacking - Open';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -255,7 +255,7 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Restacking Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan started" = const(true),
                                                                         "Scan finished" = const(false)));
-            Caption = 'Restacking In Progress';
+            Caption = 'Restacking - In Progress';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -266,7 +266,7 @@ table 5079234 "BET FN Store Mgt Cue"
                                                                         "Scan finished" = const(true),
                                                                         "Document finished" = const(false),
                                                                         "Scan finished Date" = field("Restacking Compl Date Filter")));
-            Caption = 'Restacking Completed';
+            Caption = 'Restacking - Completed';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -274,7 +274,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(false)));
-            Caption = 'Pull Backs Open';
+            Caption = 'Pull Backs - Open';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -283,7 +283,7 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Pull Back Scan Request" where("From Location Code" = field("Location Filter"),
                                                                         "Scan Started" = const(true),
                                                                         "Scan Finished" = const(false)));
-            Caption = 'Pull Backs In Progress';
+            Caption = 'Pull Backs - In Progress';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -294,7 +294,7 @@ table 5079234 "BET FN Store Mgt Cue"
                                                                         "Scan Finished" = const(true),
                                                                         "Document Finished" = const(false),
                                                                         "Scan Finished Date" = field("Pull Backs Compl Date Filter")));
-            Caption = 'Pull Backs Completed';
+            Caption = 'Pull Backs - Completed';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -311,7 +311,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Price Mgt Header" where(Status = CONST(Processed),
                                                                 SystemModifiedAt = field("Price Mgt Compl Date Filter")));
-            Caption = 'Price Management Completed';
+            Caption = 'Price Management - Completed';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -319,7 +319,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
                                                                 "BET FN Source Type" = const(Database::"Purchase Line")));
-            Caption = 'Warehouse Receipts from Purchase Orders';
+            Caption = 'Receipts - Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -327,7 +327,7 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
                                                                 "BET FN Source Type" = const(Database::"Transfer Line")));
-            Caption = 'Warehouse Receipts from Transfer Orders';
+            Caption = 'Receipts - Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -336,7 +336,14 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
                                                                 "BET FN Source Type" = const(Database::"Transfer Line"),
                                                                 "BET FN TO Source Type2" = const("Item Request")));
-            Caption = 'Warehouse Receipts from Item Requests';
+            Caption = 'Receipts - Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(100; "Whse. Rcpts. All"; Integer)
+        {
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter")));
+            Caption = 'Receipts - All';
             Editable = false;
             FieldClass = FlowField;
         }

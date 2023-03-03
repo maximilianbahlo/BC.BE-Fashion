@@ -1,0 +1,150 @@
+/// <summary>
+/// [store-manager]
+/// Modules:
+/// </summary>
+page 5407560 "BET FN Mobile Storemngr Act2"
+{
+    Caption = 'Actions';
+    PageType = CardPart;
+    RefreshOnActivate = true;
+    SourceTable = "BET FN Store Mgt Cue";
+
+    layout
+    {
+        area(content)
+        {
+            cuegroup("Item")
+            {
+                Caption = 'Item';
+                actions
+                {
+                    action("Item Information")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Item Information';
+                        ToolTip = 'Let''s you scan a barcode and shows you available information for that item variant.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Mobile Item Inf Scn";
+                    }
+                    action("Item Search")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Item Search';
+                        ToolTip = 'Open the item search';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Item Search Mobile";
+                    }
+                }
+            }
+            cuegroup("Documents")
+            {
+                Caption = 'Documents';
+                actions
+                {
+                    action("Create New Transfer Order")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Transfer Order';
+                        ToolTip = 'Creates a new transfer order in order to perform a manual transfer.';
+                        Image = TileNew;
+                        RunObject = Page "BET FN Mobile Transfer Order";
+                        RunPageMode = Create;
+                    }
+                    action("Create New Print Job")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Label Print Job';
+                        ToolTip = 'Create a new label print job that let''s you print price labels.';
+                        Image = TileNew;
+
+                        trigger OnAction()
+                        var
+                            BETFNFashionSetup: Record "BET FN Fashion Setup";
+                            BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
+                            BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+                            Location: Record Location;
+                            UserSetup: Record "User Setup";
+                            BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                            BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+                            BETFNLabelPrintJob: Page "BET FN Label Print Job";
+                            SalesCode: Code[20];
+                        begin
+                            if LocationFilter <> '' then
+                                if Location.Get(LocationFilter) then
+                                    SalesCode := Location."BET FN Location Price Group";
+
+                            if SalesCode = '' then begin
+                                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                                SalesCode := BETFNFashionSetup."Retail Price Group";
+                            end;
+
+                            BETFNMobStoremanagerSetup.Get();
+                            UserSetup.Get(UserId);
+
+                            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
+              BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
+
+                            BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
+                            BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
+                            BETFNLabelPrintJob.Run();
+                        end;
+                    }
+                }
+            }
+            cuegroup("Contact")
+            {
+                Caption = 'Contacts';
+                actions
+                {
+                    action("Customer Search")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Customer Search';
+                        ToolTip = 'Search a contact or customer.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Customer Search";
+                    }
+                    action("Create Contact")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Customer';
+                        ToolTip = 'Creates a new contact.';
+                        Image = TileNew;
+                        RunObject = Page "BET FN Mobile Contact Creation";
+                        RunPageMode = Create;
+                    }
+                }
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
+        end;
+
+        GetFilterValues();
+    end;
+
+    var
+        LocationFilter: Text;
+        CentralLocationFilter: Text;
+
+    procedure GetFilterValues()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
+        PullBacksComplDateFilter, RestackingComplDateFilter : Date;
+        PriceMgtComplDateFilter, RejectionDateFilter : DateTime;
+        ReplenishmentFilter: Text;
+    begin
+        LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
+    end;
+}

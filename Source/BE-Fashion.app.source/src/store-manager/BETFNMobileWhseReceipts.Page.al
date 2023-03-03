@@ -1,10 +1,11 @@
-page 5407557 "BET FN Store Mgr. Whse. Rcpts."
+page 5407557 "BET FN Mobile Whse Receipts"
 {
-    Caption = 'BET FN Store Mgr. Whse. Rcpts.';
+    Caption = 'Warehouse Receipts';
     DataCaptionFields = "No.";
     Editable = false;
     PageType = List;
     SourceTable = "Warehouse Receipt Header";
+    CardPageID = "Warehouse Receipt";
 
     layout
     {
@@ -57,30 +58,28 @@ page 5407557 "BET FN Store Mgr. Whse. Rcpts."
 
     actions
     {
-
-        area(navigation)
+        area(processing)
         {
             action("BET FN Scan Document")
             {
                 ApplicationArea = All;
-                Caption = 'Scan Document';
-                ToolTip = 'Specifies the Scan Document.';
+                Caption = 'Create Scan Document';
+                ToolTip = 'Creates a new the scan document.';
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedOnly = true;
-                Image = Check;
+                Image = NewDocument;
 
                 trigger OnAction()
                 var
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
-                    // [licensing]
-                    CheckLicence();
-
                     ScanCheckMgt_LC.CreateScanDocument(Rec, true);
                 end;
             }
-
+        }
+        area(navigation)
+        {
             group("&Receipt")
             {
                 Caption = '&Receipt';
@@ -109,11 +108,4 @@ page 5407557 "BET FN Store Mgr. Whse. Rcpts."
             }
         }
     }
-    local procedure CheckLicence(): Boolean;
-    var
-        BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
-    begin
-        // [licensing]
-        BETFNLicenseCheckMgt.CheckLicense();
-    end;
 }
