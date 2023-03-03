@@ -129,7 +129,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Open';
-                    Tooltip = 'Specifies how many price managements are open.';
+                    Tooltip = 'Specifies the no. of open price notifications.';
                     Image = Document;
 
                     trigger OnDrillDown()
@@ -144,7 +144,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Completed';
-                    Tooltip = 'Specifies how many price managements are open.';
+                    Tooltip = 'Specifies the no. of completed price notifications.';
                     Image = Checklist;
 
                     trigger OnDrillDown()

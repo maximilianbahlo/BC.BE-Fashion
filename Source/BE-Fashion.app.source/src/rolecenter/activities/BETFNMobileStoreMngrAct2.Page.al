@@ -100,14 +100,24 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     {
                         ApplicationArea = All;
                         Caption = 'Customer Search';
-                        ToolTip = 'Search a contact or customer.';
+                        ToolTip = 'Search a customer.';
+                        Visible = false;
                         Image = TileInfo;
                         RunObject = Page "BET FN Customer Search";
+                    }
+                    action("Contact List")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Contacts';
+                        ToolTip = 'Shows the contact list.';
+                        Image = TilePeople;
+                        RunObject = Page "BET FN Mobile Contact List";
+                        RunPageMode = View;
                     }
                     action("Create Contact")
                     {
                         ApplicationArea = All;
-                        Caption = 'New Customer';
+                        Caption = 'New Contact';
                         ToolTip = 'Creates a new contact.';
                         Image = TileNew;
                         RunObject = Page "BET FN Mobile Contact Creation";
