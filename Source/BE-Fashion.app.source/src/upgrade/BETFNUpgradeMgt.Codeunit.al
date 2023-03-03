@@ -8,44 +8,64 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         // Brand Pictures
         // Check whether the tag has been used before, and if so, don't run upgrade code
-        if not UpgradeTagMgt.HasUpgradeTag(GetMoveBrandPicturesUpgradeTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetMoveBrandPicturesUpgradeTag()) then begin
             MoveBrandPictures();
+            UpgradeTagMgt.SetUpgradeTag(GetMoveBrandPicturesUpgradeTag());
+        end;
 
         // CopyItemDescriptionToItemVariant
-        if not UpgradeTagMgt.HasUpgradeTag(GetSyncItemVariantDescriptionTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetSyncItemVariantDescriptionTag()) then begin
             CopyItemDescriptionToItemVariant();
+            UpgradeTagMgt.SetUpgradeTag(GetSyncItemVariantDescriptionTag());
+        end;
 
         // Sequence Size in Item Variants
-        if not UpgradeTagMgt.HasUpgradeTag(GetVariantSequenceSizeTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetVariantSequenceSizeTag()) then begin
             UpdateVariantSequenceSize();
+            UpgradeTagMgt.SetUpgradeTag(GetVariantSequenceSizeTag());
+        end;
 
         // Use thumbnails in external documents as default
-        if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetDefaulThumbnailsTag()) then begin
             UpdateUseThumbnailInExternalDocuments();
+            UpgradeTagMgt.SetUpgradeTag(GetDefaulThumbnailsTag());
+        end;
 
-        // Update sales bonus type from option to enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then
+        // Update sales bonus type from option to enum 
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then begin
             UpdateSalesBonusTypes();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateSalesBonusTypesTag());
+        end;
 
         // Update price class ranges sign from option to enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then begin
             UpdatePriceClassRangeSigns();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceClassRangeSignsTag());
+        end;
 
         // Update label type process from option to enum
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLabelTypeProcessTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateLabelTypeProcessTag()) then begin
             UpdateLabelTypeProcess();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateLabelTypeProcessTag());
+        end;
 
         // Update sanction to deficiency
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSanctionTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSanctionTag()) then begin
             UpdateSanction();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateSanctionTag());
+        end;
 
         // Default label report
-        if not UpgradeTagMgt.HasUpgradeTag(GetDefaultLabelReportIDTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetDefaultLabelReportIDTag()) then begin
             SetDefaultLabelReportID();
+            UpgradeTagMgt.SetUpgradeTag(GetDefaultLabelReportIDTag());
+        end;
 
         // Price Mgt Location
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceMgtLocationTag()) then
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceMgtLocationTag()) then begin
             UpdatePriceMgtLocation();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceMgtLocationTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -373,9 +393,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         EntryNo: Integer;
     begin
+        // delete existing entries - hotfix #22630
+        BETFNPriceNotifEntry.DeleteAll();
+
         EntryNo := 1;
         BETFNPriceMgtLocation.Reset();
-        if BETFNPriceMgtLocation.FindSet() then
+        if BETFNPriceMgtLocation.FindSet(true, false) then
             repeat
                 BETFNPriceNotifEntry.Init();
                 BETFNPriceNotifEntry."Entry No." := EntryNo;
