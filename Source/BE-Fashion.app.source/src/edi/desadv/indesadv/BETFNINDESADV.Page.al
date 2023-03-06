@@ -273,6 +273,28 @@ page 5079493 "BET FN IN DESADV"
                     Tooltip = '&Verarbeite IN DESADV';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Process IN DESADV';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
+                    begin
+                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then
+                            INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                    end;
+                }
+                action("Process IN DESADV")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Process IN DESADV';
+                    Tooltip = 'Process IN DESADV.';
+                    Image = New;
+                    ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -328,6 +350,29 @@ page 5079493 "BET FN IN DESADV"
                     Caption = '&Beleg manuell archivieren';
                     Tooltip = '&Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INDESADVHeader_LT);
+                        RecRef_LTR.GetTable(INDESADVHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+                action("Archive Document manually")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archive Document manually';
+                    Tooltip = 'Archive Document manually.';
+                    Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
                     var
@@ -378,6 +423,12 @@ page 5079493 "BET FN IN DESADV"
                 {
                 }
                 actionref("&Verarbeite IN DESADV_Promoted"; "&Verarbeite IN DESADV")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Process IN DESADV';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("Process IN DESADV_Promoted"; "Process IN DESADV")
                 {
                 }
                 actionref("Create manual Purchase Orders_Promoted"; "Create manual Purchase Orders")

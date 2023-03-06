@@ -671,6 +671,27 @@ page 5138689 "BET FN Model List"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Statistics';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+
+                        trigger OnAction()
+                        var
+                            ItemStatistics: Page "Item Statistics";
+                        begin
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
+                        end;
+                    }
+                    action("Item Statistics")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Statistics';
+                        Tooltip = 'Statistics.';
+                        Image = Statistics;
+                        ShortCutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -1036,6 +1057,20 @@ page 5138689 "BET FN Model List"
                         Caption = '&Bin Contents';
                         Tooltip = 'Bin Contents';
                         Image = BinContent;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Bin Contents';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Bin Content";
+                        RunPageLink = "Item No." = FIELD("No.");
+                    }
+                    action("Bin Contents")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Bin Contents';
+                        Tooltip = 'Bin Contents.';
+                        Image = BinContent;
                         RunObject = Page "Bin Content";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
@@ -1234,12 +1269,22 @@ page 5138689 "BET FN Model List"
                 {
                     Caption = 'Documents';
                     Image = Documents;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action(Action1117300092)
                     {
                         ApplicationArea = All;
                         Caption = 'Purchase Orders';
                         Tooltip = 'Purchase Orders';
                         Image = Document;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1250,6 +1295,38 @@ page 5138689 "BET FN Model List"
                         ApplicationArea = All;
                         Caption = 'Return Orders';
                         ToolTip = 'Open the list of ongoing return orders.';
+                        Image = ReturnOrder;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Purchase Return Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                }
+                group("Documents Group")
+                {
+                    Caption = 'Documents';
+                    Image = Documents;
+                    action("Purchase Orders")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Purchase Orders';
+                        Tooltip = 'Purchase Orders.';
+                        Image = Document;
+                        RunObject = Page "Purchase Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                    action("Return Orders2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Return Orders';
+                        ToolTip = 'Return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),

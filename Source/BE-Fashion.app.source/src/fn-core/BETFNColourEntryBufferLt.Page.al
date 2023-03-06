@@ -64,6 +64,24 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
                 Tooltip = 'Create New Colour';
                 Image = New;
                 ShortCutKey = 'Ctrl+F3';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create New Colour';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                begin
+                    CreateNewColour();
+                end;
+            }
+            action("Create New Colour")
+            {
+                ApplicationArea = All;
+                Caption = 'Create New Colour';
+                Tooltip = 'Create New Colour.';
+                Image = New;
+                ShortCutKey = 'Ctrl+F3';
 
                 trigger OnAction()
                 begin

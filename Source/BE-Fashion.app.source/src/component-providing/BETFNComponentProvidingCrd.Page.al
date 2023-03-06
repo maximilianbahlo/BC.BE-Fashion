@@ -86,7 +86,7 @@ page 5407834 "BET FN Component Providing Crd"
         {
             group("Function")
             {
-                Caption = 'F&unktion';
+                Caption = 'Function';
                 action(GetLines)
                 {
                     ApplicationArea = All;

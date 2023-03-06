@@ -264,12 +264,22 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action("<Action1906493804>")
                 {
                     ApplicationArea = All;
                     Caption = 'Allocation Proposal';
                     Tooltip = 'Allocation Proposal';
                     Image = AutofillQtyToHandle;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocation Proposal';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
 
                     trigger OnAction()
                     begin
@@ -282,6 +292,11 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Reset Allocation Proposal';
                     Tooltip = 'Reset Allocation Proposal';
                     Image = DeleteQtyToHandle;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Allocation Proposal';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
 
                     trigger OnAction()
                     begin
@@ -294,6 +309,52 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     Caption = 'Create Warehouse Shipments';
                     Tooltip = 'Create Warehouse Shipments';
                     Image = NewWarehouseShipment;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Warehouse Shipments';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    begin
+                        CallCreateWhseShipment();
+                    end;
+                }
+            }
+            group("Functions Group")
+            {
+                Caption = 'Functions';
+                Image = "Action";
+                action("Allocation Proposal")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Allocation Proposal';
+                    Tooltip = 'Allocation Proposal.';
+                    Image = AutofillQtyToHandle;
+
+                    trigger OnAction()
+                    begin
+                        CallAllocationProposal();
+                    end;
+                }
+                action("Reset Allocation Proposal")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Allocation Proposal';
+                    Tooltip = 'Reset Allocation Proposal.';
+                    Image = DeleteQtyToHandle;
+
+                    trigger OnAction()
+                    begin
+                        CallResetAllocationProposal();
+                    end;
+                }
+                action("Create Warehouse Shipments")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Warehouse Shipments';
+                    Tooltip = 'Create Warehouse Shipments.';
+                    Image = NewWarehouseShipment;
 
                     trigger OnAction()
                     begin
@@ -305,12 +366,22 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             {
                 Caption = '&Line';
                 Image = Line;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Line Functions Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action("<Action1903701704>")
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Order Lines';
                     Tooltip = 'Sales Order Lines';
                     Image = SourceDocLine;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Order Lines';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
 
                     trigger OnAction()
                     begin
@@ -322,6 +393,40 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     ApplicationArea = All;
                     Caption = 'Allocable Detail';
                     Tooltip = 'Allocable Detail';
+                    Image = View;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocable Detail';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    begin
+                        CallAllocableDetail();
+                    end;
+                }
+            }
+            group("Line Functions Group")
+            {
+                Caption = 'Line';
+                Image = Line;
+                action("Sales Order Lines")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Order Lines';
+                    Tooltip = 'Sales Order Lines.';
+                    Image = SourceDocLine;
+
+                    trigger OnAction()
+                    begin
+                        CallSalesOrderLines();
+                    end;
+                }
+                action("Allocable Detail")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Allocable Detail';
+                    Tooltip = 'Allocable Detail.';
                     Image = View;
 
                     trigger OnAction()

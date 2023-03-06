@@ -122,12 +122,22 @@ page 5079202 "BET FN Identification Nos Lt"
                 {
                     Caption = 'Posten';
                     Image = Entries;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Entries';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action("&Remaining Quantity")
                     {
                         ApplicationArea = All;
                         Caption = '&Remaining Quantity';
                         Tooltip = '&Remaining Quantity';
                         Image = ItemLedger;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Remaining Quantity2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
 
                         trigger OnAction()
                         begin
@@ -139,6 +149,40 @@ page 5079202 "BET FN Identification Nos Lt"
                         ApplicationArea = All;
                         Caption = '&All Entries';
                         Tooltip = '&All Entries';
+                        Image = ItemLedger;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &All Entries2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+
+                        trigger OnAction()
+                        begin
+                            Rec.ShowEntries(false);
+                        end;
+                    }
+                }
+                group(Entries)
+                {
+                    Caption = 'Entries';
+                    Image = Entries;
+                    action("&Remaining Quantity2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Remaining Quantity';
+                        Tooltip = 'Remaining Quantity.';
+                        Image = ItemLedger;
+
+                        trigger OnAction()
+                        begin
+                            Rec.ShowEntries(true);
+                        end;
+                    }
+                    action("&All Entries2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'All Entries';
+                        Tooltip = 'All Entries.';
                         Image = ItemLedger;
 
                         trigger OnAction()

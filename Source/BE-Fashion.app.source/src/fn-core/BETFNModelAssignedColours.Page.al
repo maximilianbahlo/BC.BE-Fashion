@@ -149,6 +149,29 @@ page 5232578 "BET FN Model Assigned Colours"
                 Caption = 'External Documents';
                 Tooltip = 'External Documents';
                 Image = ExternalDocument;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action External Documents';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    // [fashion-documents] ...
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    // ...[fashion-documents]
+                end;
+            }
+            action("External Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'External Documents';
+                Tooltip = 'External Documents.';
+                Image = ExternalDocument;
 
                 trigger OnAction()
                 var
@@ -226,6 +249,12 @@ page 5232578 "BET FN Model Assigned Colours"
                 {
                 }
                 actionref("&External Dokumente_Promoted"; "&External Dokumente")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action External Documents';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("External Documents_Promoted"; "External Documents")
                 {
                 }
             }

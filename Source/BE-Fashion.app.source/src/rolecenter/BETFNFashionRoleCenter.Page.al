@@ -351,6 +351,20 @@ page 5232620 "BET FN Fashion Role Center"
                 Caption = 'Balance';
                 Tooltip = 'Balance';
                 Image = Balance;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Balance2';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+                RunObject = Page "Vendor List";
+                RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
+            }
+            action(Balance2)
+            {
+                ApplicationArea = All;
+                Caption = 'Balance';
+                Tooltip = 'Balance.';
+                Image = Balance;
                 RunObject = Page "Vendor List";
                 RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
             }
@@ -380,6 +394,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Items';
                     Tooltip = 'Items';
+                    RunObject = Page "Item List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Item List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Items';
+                    Tooltip = 'Items.';
                     RunObject = Page "Item List";
                 }
                 action(Ingredients)
@@ -526,6 +552,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Fashion Dimensions';
                     Tooltip = 'Fashion Dimensions';
                     RunObject = Page "BET FN Fashion Dimensions";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Fashion Dimensions2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Fashion Dimensions2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Fashion Dimensions';
+                    Tooltip = 'Fashion Dimensions.';
+                    RunObject = Page "BET FN Fashion Dimensions";
                 }
             }
             group("Master Data Other")
@@ -635,6 +673,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Ingredients';
                     Tooltip = 'Ingredients';
                     RunObject = Page "BET FN Ingredient List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Ingredient List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Ingredient List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Ingredients';
+                    Tooltip = 'Ingredients.';
+                    RunObject = Page "BET FN Ingredient List";
                 }
                 action("Production BOM List (Base)")
                 {
@@ -662,13 +712,22 @@ page 5232620 "BET FN Fashion Role Center"
             {
                 Caption = 'PDM Setup';
                 Image = Setup;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group PDM Setup Group';
+                ObsoleteTag = '21.4';
                 Visible = false;
+                Enabled = false;
                 action("Washing Labels")
                 {
                     ApplicationArea = All;
                     Caption = 'Washing Labels';
                     Tooltip = 'Washing Labels';
                     RunObject = Page "BET FN Washing Labels";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Washing Labels2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Sample Types")
                 {
@@ -676,6 +735,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sample Types';
                     Tooltip = 'Sample Types';
                     RunObject = Page "BET FN Sample Type";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sample Types2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Model Procedur Taks")
                 {
@@ -683,6 +747,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Model Procedure Taks';
                     Tooltip = 'Model Procedure Taks';
                     RunObject = Page "BET FN Model Procedure Tasks";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Model Procedure Tasks';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Model Procedur Template")
                 {
@@ -690,6 +759,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Model Procedure Template';
                     Tooltip = 'Model Procedure Template';
                     RunObject = Page "BET FN Model Procedure Tmplt";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Model Procedure Template';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Admeasurement Scale Templates")
                 {
@@ -697,6 +771,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Admeasurement Scale Templates';
                     Tooltip = 'Admeasurement Scale Templates';
                     RunObject = Page "BET FN Admeasurement Tmplt Lt";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Admeasurement Scale Templates2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Admeas. Column Template")
                 {
@@ -704,6 +783,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Admeas. Column Template';
                     Tooltip = 'Admeas. Column Template';
                     RunObject = Page "BET FN Admeasurement Col Tmplt";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Admeas. Column Template2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Property Groups")
                 {
@@ -711,6 +795,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Property Groups';
                     Tooltip = 'Property Groups';
                     RunObject = Page "BET FN Property Groups";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Property Groups2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Properties)
                 {
@@ -718,6 +807,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Properties';
                     Tooltip = 'Properties';
                     RunObject = Page "BET FN Property Definition";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Model Properties2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Property Template")
                 {
@@ -725,6 +819,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Property Template';
                     Tooltip = 'Property Template';
                     RunObject = Page "BET FN Property Template";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Property Template2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Material Class")
                 {
@@ -732,6 +831,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Material Class';
                     Tooltip = 'Material Class';
                     RunObject = Page "BET FN Material Classification";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Material Class2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Ingredient Content")
                 {
@@ -739,6 +843,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Ingredient Content';
                     Tooltip = 'Ingredient Content';
                     RunObject = Page "BET FN Ingredient Content";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Ingredient Content2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Material)
                 {
@@ -746,6 +855,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Materials';
                     Tooltip = 'Materials';
                     RunObject = Page "BET FN Material List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Material2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Accessory Classes")
                 {
@@ -753,6 +867,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Accessory Classes';
                     Tooltip = 'Accessory Classes';
                     RunObject = Page "BET FN Accessory Class";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Accessory Classes2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Accessories)
                 {
@@ -760,6 +879,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Accessories';
                     Tooltip = 'Accessories';
                     RunObject = Page "BET FN Accessory";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Accessories2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Property Text Classes")
                 {
@@ -767,6 +891,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Property Text Classes';
                     Tooltip = 'Property Text Classes';
                     RunObject = Page "BET FN Property Text Class";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Property Text Classes2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Property Text")
                 {
@@ -774,6 +903,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Property Text';
                     Tooltip = 'Property Text';
                     RunObject = Page "BET FN Property Text Header";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Property Text2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Collection Themes")
                 {
@@ -781,6 +915,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Collection Themes';
                     Tooltip = 'Collection Themes';
                     RunObject = Page "BET FN Collection Themes";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Collection Themes2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Program")
                 {
@@ -788,6 +927,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Program';
                     Tooltip = 'Program';
                     RunObject = Page "BET FN Program";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Program2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Target Groups")
                 {
@@ -795,6 +939,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Target Groups';
                     Tooltip = 'Target Groups';
                     RunObject = Page "BET FN Target Group";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Target Groups2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Price Level")
                 {
@@ -802,6 +951,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Price Level';
                     Tooltip = 'Price Level';
                     RunObject = Page "BET FN Price Level";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Level2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Calculation Templates")
                 {
@@ -809,6 +963,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Calculation Templates';
                     Tooltip = 'Calculation Templates';
                     RunObject = Page "BET FN Calculation Templates";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculation Templates2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Label Type")
                 {
@@ -816,12 +975,189 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Label Type';
                     Tooltip = 'Label Type';
                     RunObject = Page "BET FN Label Type";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Label Type2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Status Colours")
                 {
                     ApplicationArea = All;
                     Caption = 'Status Colours';
                     Tooltip = 'Status Colours';
+                    RunObject = Page "BET FN Status Colours";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Status Colours2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+            }
+            group("PDM Setup Group")
+            {
+                Caption = 'PDM Setup';
+                Image = Setup;
+                Visible = false;
+                action("Washing Labels2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Washing Labels';
+                    Tooltip = 'Washing Labels.';
+                    RunObject = Page "BET FN Washing Labels";
+                }
+                action("Sample Types2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sample Types';
+                    Tooltip = 'Sample Types.';
+                    RunObject = Page "BET FN Sample Type";
+                }
+                action("Model Procedure Tasks")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Model Procedure Tasks';
+                    Tooltip = 'Model Procedure Tasks.';
+                    RunObject = Page "BET FN Model Procedure Tasks";
+                }
+                action("Model Procedure Template")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Model Procedure Template';
+                    Tooltip = 'Model Procedure Template.';
+                    RunObject = Page "BET FN Model Procedure Tmplt";
+                }
+                action("Admeasurement Scale Templates2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Admeasurement Scale Templates';
+                    Tooltip = 'Admeasurement Scale Templates.';
+                    RunObject = Page "BET FN Admeasurement Tmplt Lt";
+                }
+                action("Admeas. Column Template2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Admeas. Column Template';
+                    Tooltip = 'Admeas. Column Template.';
+                    RunObject = Page "BET FN Admeasurement Col Tmplt";
+                }
+                action("Property Groups2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Property Groups';
+                    Tooltip = 'Property Groups.';
+                    RunObject = Page "BET FN Property Groups";
+                }
+                action(Properties2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Properties';
+                    Tooltip = 'Properties.';
+                    RunObject = Page "BET FN Property Definition";
+                }
+                action("Property Template2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Property Template';
+                    Tooltip = 'Property Template.';
+                    RunObject = Page "BET FN Property Template";
+                }
+                action("Material Class2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Material Class';
+                    Tooltip = 'Material Class.';
+                    RunObject = Page "BET FN Material Classification";
+                }
+                action("Ingredient Content2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Ingredient Content';
+                    Tooltip = 'Ingredient Content.';
+                    RunObject = Page "BET FN Ingredient Content";
+                }
+                action(Material2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Materials';
+                    Tooltip = 'Materials.';
+                    RunObject = Page "BET FN Material List";
+                }
+                action("Accessory Classes2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Accessory Classes';
+                    Tooltip = 'Accessory Classes.';
+                    RunObject = Page "BET FN Accessory Class";
+                }
+                action(Accessories2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Accessories';
+                    Tooltip = 'Accessories.';
+                    RunObject = Page "BET FN Accessory";
+                }
+                action("Property Text Classes2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Property Text Classes';
+                    Tooltip = 'Property Text Classes.';
+                    RunObject = Page "BET FN Property Text Class";
+                }
+                action("Property Text2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Property Text';
+                    Tooltip = 'Property Text.';
+                    RunObject = Page "BET FN Property Text Header";
+                }
+                action("Collection Themes2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Collection Themes';
+                    Tooltip = 'Collection Themes.';
+                    RunObject = Page "BET FN Collection Themes";
+                }
+                action("Program2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Program';
+                    Tooltip = 'Program.';
+                    RunObject = Page "BET FN Program";
+                }
+                action("Target Groups2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Target Groups';
+                    Tooltip = 'Target Groups.';
+                    RunObject = Page "BET FN Target Group";
+                }
+                action("Price Level2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Level';
+                    Tooltip = 'Price Level.';
+                    RunObject = Page "BET FN Price Level";
+                }
+                action("Calculation Templates2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Calculation Templates';
+                    Tooltip = 'Calculation Templates.';
+                    RunObject = Page "BET FN Calculation Templates";
+                }
+                action("Label Type2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Label Type';
+                    Tooltip = 'Label Type.';
+                    RunObject = Page "BET FN Label Type";
+                }
+                action("Status Colours2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Status Colours';
+                    Tooltip = 'Status Colours.';
                     RunObject = Page "BET FN Status Colours";
                 }
             }
@@ -834,6 +1170,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
+                    RunObject = Page "Vendor List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action(Vendors2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Vendors';
+                    Tooltip = 'Vendors.';
                     RunObject = Page "Vendor List";
                 }
                 action(Contacts)
@@ -870,6 +1218,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Purchase Orders';
                     Tooltip = 'Purchase Orders';
                     RunObject = Page "Purchase Order List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Purchase Orders2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders.';
+                    RunObject = Page "Purchase Order List";
                 }
                 action("Purchase Return Orders")
                 {
@@ -890,6 +1250,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Purchase Invoices';
                     Tooltip = 'Purchase Invoices';
+                    RunObject = Page "Purchase Invoices";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Invoices2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Purchase Invoices2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Invoices';
+                    Tooltip = 'Purchase Invoices.';
                     RunObject = Page "Purchase Invoices";
                 }
                 action("Component Providings")
@@ -995,12 +1367,22 @@ page 5232620 "BET FN Fashion Role Center"
             {
                 Caption = 'Warehouse Receipts';
                 Image = Intrastat;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Whse. Receipts Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action(Action1117300041)
                 {
                     ApplicationArea = All;
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     RunObject = Page "Vendor List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Action1117300062)
                 {
@@ -1008,6 +1390,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Purchase Orders';
                     Tooltip = 'Purchase Orders';
                     RunObject = Page "Purchase Order List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Order List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Action1117300064)
                 {
@@ -1015,6 +1402,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Purchase Invoices';
                     Tooltip = 'Purchase Invoices';
                     RunObject = Page "Purchase Invoices";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Invoice List2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("<Page Advice List>")
                 {
@@ -1022,6 +1414,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Advices';
                     Tooltip = 'Advices';
                     RunObject = Page "BET FN Advice List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Advices';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Action1117300065)
                 {
@@ -1029,6 +1426,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Warehouse Receipts';
                     Tooltip = 'Warehouse Receipts';
                     RunObject = Page "Warehouse Receipts";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Whse. Receipts';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Receipt Book List")
                 {
@@ -1036,6 +1438,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Receipt Books';
                     Tooltip = 'Receipt Books';
                     RunObject = Page "BET FN Receipt Book List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Receipt Book List2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Sanction List")
                 {
@@ -1048,6 +1455,65 @@ page 5232620 "BET FN Fashion Role Center"
                     ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency List';
                     ObsoleteTag = '20.2';
                 }
+                action("Retail Action")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Retail Action';
+                    Tooltip = 'Retail Action';
+                    RunObject = Page "BET FN Retail Action List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Retail Action List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+            }
+            group("Whse. Receipts Group")
+            {
+                Caption = 'Warehouse Receipts';
+                Image = Intrastat;
+                action("Vendors List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Vendors';
+                    Tooltip = 'Vendors.';
+                    RunObject = Page "Vendor List";
+                }
+                action("Purchase Order List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders.';
+                    RunObject = Page "Purchase Order List";
+                }
+                action("Purchase Invoice List2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Purchase Invoices';
+                    Tooltip = 'Purchase Invoices.';
+                    RunObject = Page "Purchase Invoices";
+                }
+                action("Advices")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advices';
+                    Tooltip = 'Advices.';
+                    RunObject = Page "BET FN Advice List";
+                }
+                action("Whse. Receipts")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Warehouse Receipts';
+                    Tooltip = 'Warehouse Receipts.';
+                    RunObject = Page "Warehouse Receipts";
+                }
+                action("Receipt Book List2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Receipt Books';
+                    Tooltip = 'Receipt Books.';
+                    RunObject = Page "BET FN Receipt Book List";
+                }
                 action("Deficiency List")
                 {
                     ApplicationArea = All;
@@ -1055,11 +1521,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Deficiencies';
                     RunObject = Page "BET FN Deficiency List";
                 }
-                action("Retail Action")
+                action("Retail Action List")
                 {
                     ApplicationArea = All;
                     Caption = 'Retail Action';
-                    Tooltip = 'Retail Action';
+                    Tooltip = 'Retail Action.';
                     RunObject = Page "BET FN Retail Action List";
                 }
             }
@@ -1072,6 +1538,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
                     Tooltip = 'Posted Advices';
+                    RunObject = Page "BET FN Posted Advice List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Advices';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Posted Advices")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted Advices';
+                    Tooltip = 'Posted Advices.';
                     RunObject = Page "BET FN Posted Advice List";
                 }
                 action("Posted Purchase Receipts")
@@ -1120,6 +1598,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Customers';
                     Tooltip = 'Customers';
                     RunObject = Page "Customer List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Customer List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Customer List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customers';
+                    Tooltip = 'Customers.';
+                    RunObject = Page "Customer List";
                 }
                 action(Action1119402072)
                 {
@@ -1128,12 +1618,37 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Sales Quotes';
                     Image = Quote;
                     RunObject = Page "Sales Quotes";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Quotes2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Sales Quotes2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Quotes';
+                    Tooltip = 'Sales Quotes.';
+                    Image = Quote;
+                    RunObject = Page "Sales Quotes";
                 }
                 action(Action1119402011)
                 {
                     ApplicationArea = All;
                     Caption = 'Sales Orders';
                     Tooltip = 'Sales Orders';
+                    RunObject = Page "Sales Order List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Order List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Sales Order List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Orders';
+                    Tooltip = 'Sales Orders.';
                     RunObject = Page "Sales Order List";
                 }
                 action("Sales Return Orders")
@@ -1256,6 +1771,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Order Types';
                     Tooltip = 'Order Types';
                     RunObject = Page "BET FN Order Types";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Order Type List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Order Type List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Types';
+                    Tooltip = 'Order Types.';
+                    RunObject = Page "BET FN Order Types";
                 }
                 action("Payment Terms")
                 {
@@ -1290,6 +1817,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Shipping Units"';
                     Tooltip = 'Shipping Units"';
+                    RunObject = Page "BET FN Shipping Units";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Shipping Units';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Shipping Units")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Shipping Units';
+                    Tooltip = 'Shipping Units.';
                     RunObject = Page "BET FN Shipping Units";
                 }
                 action("Shipping Costs")
@@ -1392,12 +1931,36 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Contacts';
                     Tooltip = 'Contacts';
                     RunObject = Page "Contact List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Contact List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Contact List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Contacts';
+                    Tooltip = 'Contacts.';
+                    RunObject = Page "Contact List";
                 }
                 action(Action50037)
                 {
                     ApplicationArea = All;
                     Caption = 'Customers';
                     Tooltip = 'Customers';
+                    RunObject = Page "Customer List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Customers2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action(Customers2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customers';
+                    Tooltip = 'Customers.';
                     RunObject = Page "Customer List";
                 }
                 action(Campaign)
@@ -1558,12 +2121,22 @@ page 5232620 "BET FN Fashion Role Center"
             {
                 Caption = 'Warehouse';
                 Image = Intrastat;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Warehouse Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action(Action1119402019)
                 {
                     ApplicationArea = All;
                     Caption = 'Warehouse Receipts';
                     Tooltip = 'Warehouse Receipts';
                     RunObject = Page "Warehouse Receipts";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Receipts2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Advice)
                 {
@@ -1571,6 +2144,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Advices';
                     Tooltip = 'Advices';
                     RunObject = Page "BET FN Advice List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Advice2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Picking Proposals")
                 {
@@ -1578,6 +2156,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Picking Proposals';
                     Tooltip = 'Picking Proposals';
                     RunObject = Page "BET FN Picking Proposal List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Picking Proposal List';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action(Action1119402021)
                 {
@@ -1585,6 +2168,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Warehouse Shipments';
                     ToolTip = 'View the list of ongoing warehouse shipments.';
                     RunObject = Page "Warehouse Shipment List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Shipments';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Package List")
                 {
@@ -1592,6 +2180,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Packages';
                     Tooltip = 'Packages';
                     RunObject = Page "BET FN Package List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Packages';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Transfer Orders")
                 {
@@ -1600,6 +2193,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Transfer Orders';
                     Image = Document;
                     RunObject = Page "Transfer Orders";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Transfer Orders2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Posted Transfer Shipments")
                 {
@@ -1607,6 +2205,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Posted Transfer Shipments';
                     Tooltip = 'Posted Transfer Shipments';
                     RunObject = Page "Posted Transfer Shipments";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Transfer Shipments2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Posted Transfer Receipts")
                 {
@@ -1614,12 +2217,91 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Posted Transfer Receipts';
                     Tooltip = 'Posted Transfer Receipts';
                     RunObject = Page "Posted Transfer Receipts";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Transfer Receipts2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Quality Checks")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Checks';
                     Tooltip = 'Quality Checks';
+                    RunObject = Page "BET FN Quality Checksum";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Quality Checks2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+            }
+            group("Warehouse Group")
+            {
+                Caption = 'Warehouse';
+                Image = Intrastat;
+                action("Warehouse Receipts2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Warehouse Receipts';
+                    Tooltip = 'Warehouse Receipts.';
+                    RunObject = Page "Warehouse Receipts";
+                }
+                action(Advice2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advices';
+                    Tooltip = 'Advices.';
+                    RunObject = Page "BET FN Advice List";
+                }
+                action("Picking Proposal List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Picking Proposals';
+                    Tooltip = 'Picking Proposals.';
+                    RunObject = Page "BET FN Picking Proposal List";
+                }
+                action("Warehouse Shipments")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Warehouse Shipments';
+                    ToolTip = 'Warehouse Shipments.';
+                    RunObject = Page "Warehouse Shipment List";
+                }
+                action("Packages")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Packages';
+                    Tooltip = 'Packages.';
+                    RunObject = Page "BET FN Package List";
+                }
+                action("Transfer Orders2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Transfer Orders';
+                    Tooltip = 'Transfer Orders.';
+                    Image = Document;
+                    RunObject = Page "Transfer Orders";
+                }
+                action("Posted Transfer Shipments2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted Transfer Shipments';
+                    Tooltip = 'Posted Transfer Shipments.';
+                    RunObject = Page "Posted Transfer Shipments";
+                }
+                action("Posted Transfer Receipts2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted Transfer Receipts';
+                    Tooltip = 'Posted Transfer Receipts.';
+                    RunObject = Page "Posted Transfer Receipts";
+                }
+                action("Quality Checks2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Quality Checks';
+                    Tooltip = 'Quality Checks.';
                     RunObject = Page "BET FN Quality Checksum";
                 }
             }
@@ -1747,6 +2429,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'EDI File Browser';
                     Tooltip = 'EDI File Browser';
                     RunObject = Page "BET FN EDI File Browser";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI File Browser2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("EDI File Browser2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'EDI File Browser';
+                    Tooltip = 'EDI File Browser.';
+                    RunObject = Page "BET FN EDI File Browser";
                 }
                 action("IN ORDERS")
                 {
@@ -1822,6 +2516,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Currencies';
                     Tooltip = 'Currencies';
                     RunObject = Page Currencies;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Currencies2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action(Currencies2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Currencies';
+                    Tooltip = 'Currencies.';
+                    RunObject = Page Currencies;
                 }
                 action("Accounting Periods")
                 {
@@ -1885,12 +2591,36 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Setup Layout';
                     Tooltip = 'Setup Layout';
                     RunObject = Page "BET FN Planning Layout Tmplts";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Setup Layout';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Setup Layout")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Setup Layout';
+                    Tooltip = 'Setup Layout.';
+                    RunObject = Page "BET FN Planning Layout Tmplts";
                 }
                 action("Einrichtung Planungsebenen")
                 {
                     ApplicationArea = All;
                     Caption = 'Setup Planning Levels';
                     Tooltip = 'Setup Planning Levels';
+                    RunObject = Page "BET FN Planning Levels";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Setup Planning Levels';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Setup Planning Levels")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Setup Planning Levels';
+                    Tooltip = 'Setup Planning Levels.';
                     RunObject = Page "BET FN Planning Levels";
                 }
                 action("Einrichtung Geschäftsjahr")
@@ -1899,12 +2629,36 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Setup Fiscal Year';
                     Tooltip = 'Setup Fiscal Year';
                     RunObject = Page "BET FN Financial Year";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Setup Fiscal Year';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Setup Fiscal Year")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Setup Fiscal Year';
+                    Tooltip = 'Setup Fiscal Year.';
+                    RunObject = Page "BET FN Financial Year";
                 }
                 action("Einrichtung Planungstypen")
                 {
                     ApplicationArea = All;
                     Caption = 'Setup Planning Types';
                     Tooltip = 'Setup Planning Types';
+                    RunObject = Page "BET FN Planning Type";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Setup Planning Types';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Setup Planning Types")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Setup Planning Types';
+                    Tooltip = 'Setup Planning Types.';
                     RunObject = Page "BET FN Planning Type";
                 }
                 action("Einrichtung Export Feldreferenzen")
@@ -1913,12 +2667,36 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Setup Export Field References';
                     Tooltip = 'Setup Export Field References';
                     RunObject = Page "BET FN Planning Export Fld Ref";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Setup Export Field References';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Setup Export Field References")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Setup Export Field References';
+                    Tooltip = 'Setup Export Field References.';
+                    RunObject = Page "BET FN Planning Export Fld Ref";
                 }
                 action(Planungsposten)
                 {
                     ApplicationArea = All;
                     Caption = 'Planning Entries';
                     Tooltip = 'Planning Entries';
+                    RunObject = Page "BET FN Planning Entries DWH";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Planning Entries';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Planning Entries")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Planning Entries';
+                    Tooltip = 'Planning Entries.';
                     RunObject = Page "BET FN Planning Entries DWH";
                 }
             }
@@ -1931,6 +2709,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Journals';
                     Tooltip = 'Item Journals';
+                    RunObject = Page "Item Journal Batches";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Journals Batches';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Item Journals Batches")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Journals';
+                    Tooltip = 'Item Journals.';
                     RunObject = Page "Item Journal Batches";
                 }
                 action("Purchase Journals")
@@ -2027,6 +2817,20 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'IC General Journals';
                     Tooltip = 'IC General Journals';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IC General Journals2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "General Journal Batches";
+                    RunPageView = WHERE("Template Type" = CONST(Intercompany),
+                                        Recurring = CONST(false));
+                }
+                action("IC General Journals2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'IC General Journals';
+                    Tooltip = 'IC General Journals.';
                     RunObject = Page "General Journal Batches";
                     RunPageView = WHERE("Template Type" = CONST(Intercompany),
                                         Recurring = CONST(false));
@@ -2036,6 +2840,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
+                    RunObject = Page "Vendor List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors3';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action(Vendors3)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Vendors';
+                    Tooltip = 'Vendors.';
                     RunObject = Page "Vendor List";
                 }
                 action("Purchase Invoice List")
@@ -2057,6 +2873,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Customers';
                     Tooltip = 'Customers';
+                    RunObject = Page "Customer List";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Customers3';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action(Customers3)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customers';
+                    Tooltip = 'Customers.';
                     RunObject = Page "Customer List";
                 }
                 action("Sales Invoice List")
@@ -2151,6 +2979,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Control Lines NAS';
                     Tooltip = 'Control Lines NAS';
                     RunObject = Page "BET FN Control Lines Job Queue";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines NAS2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Control Lines NAS2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Control Lines NAS';
+                    Tooltip = 'Control Lines NAS.';
+                    RunObject = Page "BET FN Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
                 {
@@ -2164,6 +3004,19 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     Tooltip = 'Controll Line Company Setup';
+                    Image = SetupList;
+                    RunObject = Page "BET FN Control Line Co Setup";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Controll Line Company Setup2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Controll Line Company Setup';
+                    Tooltip = 'Controll Line Company Setup.';
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                 }
@@ -2189,6 +3042,18 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'User Setup';
                     Tooltip = 'User Setup';
                     RunObject = Page "User Setup";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action User Setup2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("User Setup2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'User Setup';
+                    Tooltip = 'User Setup.';
+                    RunObject = Page "User Setup";
                 }
                 action("User Settings")
                 {
@@ -2209,6 +3074,18 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Permission Sets';
                     Tooltip = 'Permission Sets';
+                    RunObject = Page "Permission Sets";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Permission Sets';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Permission Sets")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Permission Sets';
+                    Tooltip = 'Permission Sets.';
                     RunObject = Page "Permission Sets";
                 }
             }

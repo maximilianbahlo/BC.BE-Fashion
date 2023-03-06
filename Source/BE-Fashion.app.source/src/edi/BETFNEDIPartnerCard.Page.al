@@ -663,6 +663,20 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Auftragsarten (IN ORDERS)';
                     Tooltip = 'Auftragsarten (IN ORDERS)';
                     Image = Category;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Order Types (IN ORDERS)';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "BET FN EDI Partner IN Ords Typ";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+                action("Order Types (IN ORDERS)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Types (IN ORDERS)';
+                    Tooltip = 'Order Types (IN ORDERS).';
+                    Image = Category;
                     RunObject = Page "BET FN EDI Partner IN Ords Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
                 }
@@ -671,6 +685,20 @@ page 5407751 "BET FN EDI Partner Card"
                     ApplicationArea = All;
                     Caption = 'Dokumentenarten (IN INVRPT)';
                     Tooltip = 'Dokumentenarten (IN INVRPT)';
+                    Image = Category;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
+                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                }
+                action("Document Types (IN INVRPT)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Document Types (IN INVRPT)';
+                    Tooltip = 'Document Types (IN INVRPT).';
                     Image = Category;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -717,8 +745,20 @@ page 5407751 "BET FN EDI Partner Card"
 
                 actionref("Auftragsarten (IN ORDERS)_Promoted"; "Auftragsarten (IN ORDERS)")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Order Types (IN ORDERS)';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("Order Types (IN ORDERS)_Promoted"; "Order Types (IN ORDERS)")
+                {
                 }
                 actionref("Dokumentenarten (IN INVRPT)_Promoted"; "Dokumentenarten (IN INVRPT)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("Document Types (IN INVRPT)_Promoted"; "Document Types (IN INVRPT)")
                 {
                 }
             }

@@ -163,7 +163,38 @@ page 5594120 "BET FN Restacking Col. To-Loca"
             group("<Action1117300008>")
             {
                 Caption = 'Functions';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action(UpdateSalesRateSequence)
+                {
+                    Caption = 'Update sales rate && sequence';
+                    Image = UpdateDescription;
+                    ApplicationArea = All;
+                    ToolTip = 'Update sales rate && sequence.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action UpdateSalesRateSequence2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        RestackingHeader_LT: Record "BET FN Restacking Header";
+                        RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
+                    begin
+                        Rec.TestField("Document No.");
+                        RestackingHeader_LT.Get(Rec."Document No.");
+                        RestackingMgt_LC.UpdateToSeq_AllLines(RestackingHeader_LT, true);
+                    end;
+                }
+            }
+            group("Functions Group")
+            {
+                Caption = 'Functions';
+                action(UpdateSalesRateSequence2)
                 {
                     Caption = 'Update sales rate && sequence';
                     Image = UpdateDescription;

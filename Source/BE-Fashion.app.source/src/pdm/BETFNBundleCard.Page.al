@@ -713,6 +713,11 @@ page 5079217 "BET FN Bundle Card"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action(Statistics)
                     {
                         ApplicationArea = All;
@@ -720,6 +725,11 @@ page 5079217 "BET FN Bundle Card"
                         Tooltip = 'Statistics';
                         Image = Statistics;
                         ShortCutKey = 'F7';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Statistics2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
 
                         trigger OnAction()
                         var
@@ -735,6 +745,11 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Entry Statistics';
                         Tooltip = 'Entry Statistics';
                         Image = EntryStatistics;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Entry Statistics2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "Item Entry Statistics";
                         RunPageLink = "No." = FIELD("No."),
                                       "Date Filter" = FIELD("Date Filter"),
@@ -749,6 +764,61 @@ page 5079217 "BET FN Bundle Card"
                         ApplicationArea = All;
                         Caption = 'T&urnover';
                         Tooltip = 'T&urnover';
+                        Image = Turnover;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action T&urnover2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Item Turnover";
+                        RunPageLink = "No." = FIELD("No."),
+                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
+                                      "Location Filter" = FIELD("Location Filter"),
+                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                                      "Variant Filter" = FIELD("Variant Filter");
+                    }
+                }
+                group("Statistics Group")
+                {
+                    Caption = 'Statistics';
+                    Image = Statistics;
+                    action(Statistics2)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Statistics';
+                        Tooltip = 'Statistics.';
+                        Image = Statistics;
+                        ShortCutKey = 'F7';
+
+                        trigger OnAction()
+                        var
+                            ItemStatistics: Page "Item Statistics";
+                        begin
+                            ItemStatistics.SetItem(Rec);
+                            ItemStatistics.RunModal();
+                        end;
+                    }
+                    action("Entry Statistics2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Entry Statistics';
+                        Tooltip = 'Entry Statistics.';
+                        Image = EntryStatistics;
+                        RunObject = Page "Item Entry Statistics";
+                        RunPageLink = "No." = FIELD("No."),
+                                      "Date Filter" = FIELD("Date Filter"),
+                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
+                                      "Location Filter" = FIELD("Location Filter"),
+                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                                      "Variant Filter" = FIELD("Variant Filter");
+                    }
+                    action("T&urnover2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Turnover';
+                        Tooltip = 'Turnover.';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
                         RunPageLink = "No." = FIELD("No."),
@@ -1106,6 +1176,26 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Where-Used';
                         Tooltip = 'Where-Used';
                         Image = "Where-Used";
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Where Used';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+
+                        trigger OnAction()
+                        var
+                            ProdBOMWhereUsed: Page "Prod. BOM Where-Used";
+                        begin
+                            ProdBOMWhereUsed.SetItem(Rec, WorkDate());
+                            ProdBOMWhereUsed.RunModal();
+                        end;
+                    }
+                    action("Where Used 2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Where Used';
+                        Tooltip = 'Where Used.';
+                        Image = "Where-Used";
 
                         trigger OnAction()
                         var
@@ -1120,6 +1210,24 @@ page 5079217 "BET FN Bundle Card"
                         ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
                         Tooltip = 'Calc. Stan&dard Cost';
+                        Image = CalculateCost;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calc. Stan&dard Cost 2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+
+                        trigger OnAction()
+                        begin
+                            Clear(CalculateStandardCost_GC);
+                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
+                        end;
+                    }
+                    action("Calc. Stan&dard Cost 2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Stan&dard Cost.';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -1340,12 +1448,22 @@ page 5079217 "BET FN Bundle Card"
                 {
                     Caption = 'Documents';
                     Image = Documents;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action(Action1117300111)
                     {
                         ApplicationArea = All;
                         Caption = 'Purchase Orders';
                         Tooltip = 'Purchase Orders';
                         Image = Document;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1357,6 +1475,38 @@ page 5079217 "BET FN Bundle Card"
                         Caption = 'Return Orders';
                         ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Purchase Return Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                }
+                group("Documents Group")
+                {
+                    Caption = 'Documents';
+                    Image = Documents;
+                    action("Purchase Orders")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Purchase Orders';
+                        Tooltip = 'Purchase Orders.';
+                        Image = Document;
+                        RunObject = Page "Purchase Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                    action("Return Orders2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Return Orders';
+                        ToolTip = 'Return Orders.';
+                        Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1365,6 +1515,47 @@ page 5079217 "BET FN Bundle Card"
                     }
                 }
                 group(Action1117300108)
+                {
+                    Caption = 'Posted Documents';
+                    Image = PostBatch;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Posted Documents Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    action(Action1117300103)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices';
+                        Image = Invoice;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Invoices2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Posted Purchase Invoice Lines";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING(Type, "No.", "Variant Code");
+                    }
+                    action(Action1117300006)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos';
+                        Image = CreditMemo;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Credit Memos2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Posted Purchase Cr. Memo Lines";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                    }
+                }
+                group("Posted Documents Group")
                 {
                     Caption = 'Posted Documents';
                     Image = PostBatch;
@@ -1378,22 +1569,22 @@ page 5079217 "BET FN Bundle Card"
                                       "No." = FIELD("No.");
                         Image = Receipt;
                     }
-                    action(Action1117300103)
+                    action("Posted Invoices2")
                     {
                         ApplicationArea = All;
                         Caption = 'Posted Invoices';
-                        Tooltip = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices.';
                         Image = Invoice;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
                         RunPageView = SORTING(Type, "No.", "Variant Code");
                     }
-                    action(Action1117300006)
+                    action("Posted Credit Memos2")
                     {
                         ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
-                        Tooltip = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos.';
                         Image = CreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = Type = CONST(Item),

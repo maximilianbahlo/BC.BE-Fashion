@@ -397,6 +397,29 @@ page 5079467 "BET FN IN SLSRPT"
                     Caption = 'Archie Document manually';
                     Tooltip = 'Archie Document manually';
                     Image = DeleteAllBreakpoints;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
+                        RecRef_LTR.GetTable(INSLSRPTHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+                action("Archive Document manually")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archive Document manually';
+                    Tooltip = 'Archive Document manually.';
+                    Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
                     var

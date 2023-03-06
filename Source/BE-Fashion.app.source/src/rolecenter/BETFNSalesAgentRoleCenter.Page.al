@@ -249,6 +249,18 @@ page 5232601 "BET FN Sales Agent Role Center"
                 Caption = 'Customer';
                 RunObject = Page "Customer List";
                 ToolTip = 'Customer';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Customer2';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+            }
+            action(Customer2)
+            {
+                ApplicationArea = All;
+                Caption = 'Customer';
+                ToolTip = 'Customer.';
+                RunObject = Page "Customer List";
             }
             action("Sales Quotes")
             {
@@ -553,6 +565,18 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
                     ToolTip = 'Control Lines WWS';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Control Lines WWS2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Control Lines WWS';
+                    ToolTip = 'Control Lines WWS.';
+                    RunObject = Page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
@@ -589,6 +613,19 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                     ToolTip = 'Controll Line Company Setup';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Controll Line Company Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Controll Line Company Setup';
+                    ToolTip = 'Controll Line Company Setup.';
+                    Image = SetupList;
+                    RunObject = Page "BET FN Control Line Co Setup";
                 }
             }
         }

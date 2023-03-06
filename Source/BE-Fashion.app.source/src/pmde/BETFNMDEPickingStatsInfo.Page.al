@@ -122,6 +122,23 @@ page 5407726 "BET FN MDE Picking Stats Info"
                 Caption = 'Positionen';
                 Tooltip = 'Positionen';
                 Image = WarehouseRegisters;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Positions';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                begin
+                    MDEInformationMgt_GC.ShowCalcValueLines(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT);
+                end;
+            }
+            action(Positions)
+            {
+                ApplicationArea = All;
+                Caption = 'Positions';
+                Tooltip = 'Positions.';
+                Image = WarehouseRegisters;
 
                 trigger OnAction()
                 begin

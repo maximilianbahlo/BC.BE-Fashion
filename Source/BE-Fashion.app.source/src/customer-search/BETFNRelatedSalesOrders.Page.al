@@ -72,6 +72,11 @@ page 5407523 "BET FN Related Sales Orders"
             group(Verkaufsauftrag)
             {
                 Caption = 'Sales Order';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Sales Order';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action(OpenCard)
                 {
                     ApplicationArea = All;
@@ -93,6 +98,10 @@ page 5407523 "BET FN Related Sales Orders"
                         CallOrderCard();
                     end;
                 }
+            }
+            group("Sales Order")
+            {
+                Caption = 'Sales Order';
                 action(OpenCard2)
                 {
                     ApplicationArea = All;

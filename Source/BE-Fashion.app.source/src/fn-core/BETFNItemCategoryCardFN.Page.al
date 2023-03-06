@@ -182,11 +182,40 @@ page 5079410 "BET FN Item Category Card FN"
             group(Hierarchie)
             {
                 Caption = 'Hierarchie';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action("&Hierarchy")
                 {
                     ApplicationArea = All;
                     Caption = '&Hierarchy';
                     Tooltip = 'Hierarchy';
+                    Image = Hierarchy;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        ItemCategoryTreeList_LP: Page "BET FN Item Category Tree List";
+                    begin
+                        ItemCategoryTreeList_LP.SetExtRecord(Rec);
+                        ItemCategoryTreeList_LP.Run();
+                    end;
+                }
+            }
+            group("Hierarchy Group")
+            {
+                Caption = 'Hierarchy';
+                action("&Hierarchy2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Hierarchy';
+                    Tooltip = 'Hierarchy.';
                     Image = Hierarchy;
 
                     trigger OnAction()

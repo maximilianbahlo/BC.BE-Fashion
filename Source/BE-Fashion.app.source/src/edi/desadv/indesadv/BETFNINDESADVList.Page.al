@@ -191,6 +191,31 @@ page 5079495 "BET FN IN DESADV List"
                 Tooltip = '2 - &Verarbeite IN DESADV (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                var
+                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                    INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                    ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
+                begin
+                    INDESADVHeader_LT.Reset();
+                    CurrPage.SetSelectionFilter(INDESADVHeader_LT);
+                    if Confirm(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then
+                        INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
+                end;
+            }
+            action("2 - Process IN DESADV (Selection)")
+            {
+                ApplicationArea = All;
+                Caption = '2 - Process IN DESADV (Selection)';
+                Tooltip = '2 - Process IN DESADV (Selection).';
+                Image = New;
+                ShortCutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
@@ -245,6 +270,12 @@ page 5079495 "BET FN IN DESADV List"
                 {
                 }
                 actionref("2 - &Verarbeite IN DESADV (Selection)_Promoted"; "2 - &Verarbeite IN DESADV (Selection)")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("2 - Process IN DESADV (Selection)_Promoted"; "2 - Process IN DESADV (Selection)")
                 {
                 }
             }

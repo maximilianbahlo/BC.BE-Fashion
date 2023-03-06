@@ -109,6 +109,20 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Single Orders.';
                             Image = TileBlue;
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Picking Single Orders';
+                            ObsoleteTag = '21.4';
+                            Visible = false;
+                            Enabled = false;
+                        }
+                        action("Picking Single Orders")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Picking';
+                            ToolTip = 'Picking.';
+                            RunObject = Page "BET FN MDE Pick Whse Activity";
+                            RunPageMode = View;
+                            Image = TileBlue;
                         }
                         action(Action5079212)
                         {
@@ -117,6 +131,20 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunObject = Page "BET FN MDE Multi Ord WhseActiv";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Multi Orders.';
+                            Image = TileGreen;
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Picking Multi Orders';
+                            ObsoleteTag = '21.4';
+                            Visible = false;
+                            Enabled = false;
+                        }
+                        action("Picking Multi Orders")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Multi';
+                            ToolTip = 'Multi.';
+                            RunObject = Page "BET FN MDE Multi Ord WhseActiv";
+                            RunPageMode = View;
                             Image = TileGreen;
                         }
                         action("One Item")

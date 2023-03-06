@@ -65,10 +65,48 @@ page 5594121 "BET FN Restacking Qty. Stat."
     {
         area(processing)
         {
-            group("<Action1117300008>")
+            group("Functions Group")
             {
                 Caption = 'Functions';
                 action(EditQuantities)
+                {
+                    Caption = 'Edit Quantities';
+                    Image = EditAdjustments;
+                    ApplicationArea = All;
+                    ToolTip = 'Edit Quantities.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EditQuantities2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    begin
+                        EditQty();
+                    end;
+                }
+                action("Calculate Values")
+                {
+                    Caption = 'Calculate Values';
+                    ToolTip = 'Calculate Values.';
+                    Image = Calculate;
+                    ApplicationArea = All;
+
+                    trigger OnAction()
+                    begin
+                        Calculate(DocumentNo_G, FromLocation_G);
+                    end;
+                }
+            }
+            group("<Action1117300008>")
+            {
+                Caption = 'Functions';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+                action(EditQuantities2)
                 {
                     Caption = 'Edit Quantities';
                     Image = EditAdjustments;
@@ -85,9 +123,13 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 {
                     Caption = 'Calculate Values';
                     Image = Calculate;
-
                     ApplicationArea = All;
                     ToolTip = 'Calculate Values.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
 
                     trigger OnAction()
                     begin

@@ -135,6 +135,15 @@ page 5594124 "BET FN Restacking edit Inbound"
             group("<Action1117300008>")
             {
                 Caption = 'Functions';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+            }
+            group("Functions Group")
+            {
+                Caption = 'Functions';
             }
             action(SplitQuantity)
             {

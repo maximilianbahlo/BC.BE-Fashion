@@ -151,6 +151,11 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             group(Action5079249)
             {
                 Caption = 'Administration';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Administration Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action("Item Tracking")
                 {
                     ApplicationArea = All;
@@ -158,6 +163,11 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Image = Certificate;
                     RunObject = Page "BET FN In Season Ctrlg Mtx";
                     ToolTip = 'Item Tracking';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Tracking2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Item Monitoring")
                 {
@@ -166,6 +176,11 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Image = AnalysisView;
                     RunObject = Page "BET FN Item View Matrix";
                     ToolTip = 'Item Monitoring';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Monitoring2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                 }
                 action("Sales per Loc and Prd")
                 {
@@ -174,6 +189,39 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Image = Aging;
                     RunObject = Page "BET FN Sales Per Loc And Prd";
                     ToolTip = 'Sales per Location and Period';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales per Loc and Prd2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+            }
+            group("Administration Group")
+            {
+                Caption = 'Administration';
+                action("Item Tracking2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Tracking';
+                    Image = Certificate;
+                    RunObject = Page "BET FN In Season Ctrlg Mtx";
+                    ToolTip = 'Item Tracking.';
+                }
+                action("Item Monitoring2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item Monitoring';
+                    Image = AnalysisView;
+                    RunObject = Page "BET FN Item View Matrix";
+                    ToolTip = 'Item Monitoring.';
+                }
+                action("Sales per Loc and Prd2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales per Location and Period';
+                    Image = Aging;
+                    RunObject = Page "BET FN Sales Per Loc And Prd";
+                    ToolTip = 'Sales per Location and Period.';
                 }
             }
             group(History)
@@ -429,6 +477,18 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
                     ToolTip = 'Control Lines WWS';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Control Lines WWS2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Control Lines WWS';
+                    ToolTip = 'Control Lines WWS.';
+                    RunObject = Page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
@@ -465,6 +525,19 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                     ToolTip = 'Controll Line Company Setup';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Controll Line Company Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Controll Line Company Setup';
+                    ToolTip = 'Controll Line Company Setup.';
+                    Image = SetupList;
+                    RunObject = Page "BET FN Control Line Co Setup";
                 }
             }
         }

@@ -129,7 +129,19 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 RunObject = Page "BET FN Price Mgt List";
-                ToolTip = 'Price Managements';
+                ToolTip = 'Price Management';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+            }
+            action("Price Management2")
+            {
+                ApplicationArea = All;
+                Caption = 'Price Management';
+                ToolTip = 'Price Management.';
+                RunObject = Page "BET FN Price Mgt List";
             }
             action(Campaigns)
             {

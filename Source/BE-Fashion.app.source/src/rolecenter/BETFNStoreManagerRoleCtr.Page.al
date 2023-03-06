@@ -229,6 +229,18 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'Price Management';
                 RunObject = Page "BET FN Price Mgt List";
                 ToolTip = 'Price Management';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+            }
+            action("Price Management2")
+            {
+                ApplicationArea = All;
+                Caption = 'Price Management';
+                ToolTip = 'Price Management.';
+                RunObject = Page "BET FN Price Mgt List";
             }
             action(Campaigns)
             {
@@ -339,6 +351,18 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Caption = 'Control Lines WWS';
                     RunObject = Page "BET FN Control Lines WWS";
                     ToolTip = 'Control Lines WWS';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Control Lines WWS2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Control Lines WWS';
+                    ToolTip = 'Control Lines WWS.';
+                    RunObject = Page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
@@ -375,6 +399,19 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                     ToolTip = 'Controll Line Company Setup';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Controll Line Company Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Controll Line Company Setup';
+                    ToolTip = 'Controll Line Company Setup.';
+                    Image = SetupList;
+                    RunObject = Page "BET FN Control Line Co Setup";
                 }
             }
 

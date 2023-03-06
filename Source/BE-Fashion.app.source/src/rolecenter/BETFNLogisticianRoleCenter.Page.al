@@ -646,6 +646,19 @@ page 5232603 "BET FN Logistician Role Center"
                     Image = SetupList;
                     RunObject = Page "BET FN Control Line Co Setup";
                     ToolTip = 'Controll Line Company Setup';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                }
+                action("Controll Line Company Setup")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Controll Line Company Setup';
+                    ToolTip = 'Controll Line Company Setup.';
+                    Image = SetupList;
+                    RunObject = Page "BET FN Control Line Co Setup";
                 }
                 #region [pmde]
                 action("Control Lines MDE")

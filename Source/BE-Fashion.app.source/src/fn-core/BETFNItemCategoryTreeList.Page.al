@@ -151,25 +151,37 @@ page 5079242 "BET FN Item Category Tree List"
             group(Artikelkategorie)
             {
                 Caption = 'Item Category';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Item Category Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action("&Dimensions")
                 {
                     ApplicationArea = All;
                     Caption = '&Dimensions';
                     Tooltip = 'Dimensions';
-                    Enabled = IsItemCatetory;
                     Image = Dimensions;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Dimensions2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     RunObject = Page "Default Dimensions";
                     RunPageLink = "Table ID" = CONST(5722),
                                   "No." = FIELD(Code);
-                    Visible = false;
                 }
                 action("&Properties")
                 {
                     ApplicationArea = All;
                     Caption = '&Properties';
                     Tooltip = 'Properties';
-                    Enabled = IsItemCatetory;
                     Image = DimensionSets;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Properties2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     RunObject = Page "BET FN Fashion Default Dims";
                     RunPageLink = "Table ID" = CONST(5722),
                                   "No." = FIELD(Code);
@@ -180,8 +192,12 @@ page 5079242 "BET FN Item Category Tree List"
                     ApplicationArea = All;
                     Caption = 'Size Runs';
                     Tooltip = 'Size Runs';
-                    Enabled = IsItemCatetory;
                     Image = ShowMatrix;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Size Runs2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     RunObject = Page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = FIELD(Code);
                 }
@@ -190,6 +206,59 @@ page 5079242 "BET FN Item Category Tree List"
                     ApplicationArea = All;
                     Caption = 'Vendors';
                     Tooltip = 'Vendors';
+                    Image = Shipment;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "BET FN Item Category Vendor";
+                    RunPageLink = "Item Category Code" = FIELD(Code);
+                    RunPageView = SORTING("Item Category Code", "Vendor No.");
+                }
+            }
+            group("Item Category Group")
+            {
+                Caption = 'Item Category';
+                action("&Dimensions2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Dimensions';
+                    Tooltip = 'Dimensions.';
+                    Enabled = IsItemCatetory;
+                    Image = Dimensions;
+                    RunObject = Page "Default Dimensions";
+                    RunPageLink = "Table ID" = CONST(5722),
+                                  "No." = FIELD(Code);
+                    Visible = false;
+                }
+                action("&Properties2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Properties';
+                    Tooltip = 'Properties.';
+                    Enabled = IsItemCatetory;
+                    Image = DimensionSets;
+                    RunObject = Page "BET FN Fashion Default Dims";
+                    RunPageLink = "Table ID" = CONST(5722),
+                                  "No." = FIELD(Code);
+                    RunPageView = SORTING("Table ID", "No.", "Dimension Code");
+                }
+                action("Size Runs2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Size Runs';
+                    Tooltip = 'Size Runs.';
+                    Enabled = IsItemCatetory;
+                    Image = ShowMatrix;
+                    RunObject = Page "BET FN Item Category Size Runs";
+                    RunPageLink = "Item Category Code" = FIELD(Code);
+                }
+                action(Vendors2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Vendors';
+                    Tooltip = 'Vendors.';
                     Enabled = IsItemCatetory;
                     Image = Shipment;
                     RunObject = Page "BET FN Item Category Vendor";

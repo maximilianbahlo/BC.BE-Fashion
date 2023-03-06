@@ -493,6 +493,28 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 Tooltip = 'Calculate Values';
                 Image = CalculateCost;
                 ShortCutKey = 'F7';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                begin
+                    StartCalculation_G := true;
+                    CurrPage.Update(true);
+                    StartCalculation_G := false;
+
+                    //StartCalculation;
+                end;
+            }
+            action("Calculate Values")
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate Values';
+                Tooltip = 'Calculate Values.';
+                Image = CalculateCost;
+                ShortCutKey = 'F7';
 
                 trigger OnAction()
                 begin

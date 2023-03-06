@@ -785,6 +785,29 @@ page 5079489 "BET FN IN INVOIC"
                     Caption = 'Open Document';
                     Tooltip = 'Open Document';
                     Image = OpenJournal;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open Document';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        PurchaseHeader_LT: Record "Purchase Header";
+                    begin
+                        Clear(ININVOICMgt_GC);
+                        if Rec."Create Purchase Invoice" then
+                            ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::Invoice)
+                        else
+                            ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::"Credit Memo");
+                    end;
+                }
+                action("Open Document")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Open Document';
+                    Tooltip = 'Open Document.';
+                    Image = OpenJournal;
 
                     trigger OnAction()
                     var
@@ -835,6 +858,12 @@ page 5079489 "BET FN IN INVOIC"
                 Caption = 'Documents', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
                 actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open Document';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("Open Document_Promoted"; "Open Document")
                 {
                 }
             }

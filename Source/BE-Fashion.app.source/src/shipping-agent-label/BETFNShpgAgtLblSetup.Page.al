@@ -1029,6 +1029,19 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 Caption = 'URL´s';
                 Tooltip = 'URL´s';
                 Image = LinkWeb;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action URLs';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+                RunObject = Page "BET FN Shpg Agt Lbl URL";
+            }
+            action("URLs")
+            {
+                ApplicationArea = All;
+                Caption = 'URLs';
+                Tooltip = 'URLs.';
+                Image = LinkWeb;
                 RunObject = Page "BET FN Shpg Agt Lbl URL";
             }
             action("Init Default Values")

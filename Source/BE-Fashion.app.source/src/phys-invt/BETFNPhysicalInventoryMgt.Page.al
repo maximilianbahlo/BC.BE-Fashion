@@ -343,6 +343,30 @@ page 5407531 "BET FN Physical Inventory Mgt"
                     Caption = 'Archive';
                     Tooltip = 'Archive';
                     Image = Archive;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+
+                        ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
+                    begin
+                        if not Confirm(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.ArchivePhysInventoryDate(Rec);
+                    end;
+                }
+                action(Archive2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archive';
+                    Tooltip = 'Archive.';
+                    Image = Archive;
 
                     trigger OnAction()
                     var

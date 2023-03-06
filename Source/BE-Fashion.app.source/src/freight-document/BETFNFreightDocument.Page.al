@@ -351,6 +351,11 @@ page 5079332 "BET FN Freight Document"
             {
                 Caption = 'Release';
                 Image = ReleaseDoc;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Release Group';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
                 action(Release)
                 {
                     ApplicationArea = All;
@@ -358,6 +363,11 @@ page 5079332 "BET FN Freight Document"
                     Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     ShortCutKey = 'Ctrl+F9';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Release2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
 
                     trigger OnAction()
                     var
@@ -371,6 +381,45 @@ page 5079332 "BET FN Freight Document"
                     ApplicationArea = All;
                     Caption = 'Re&open';
                     Tooltip = 'Re&open';
+                    Image = ReOpen;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Re&open2';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    var
+                        FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
+                    begin
+                        FreightDocumentMgt_LC.UnReleaseDocument(Rec, true);
+                    end;
+                }
+            }
+            group("Release Group")
+            {
+                Caption = 'Release';
+                Image = ReleaseDoc;
+                action(Release2)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release';
+                    Tooltip = 'Release.';
+                    Image = ReleaseDoc;
+                    ShortCutKey = 'Ctrl+F9';
+
+                    trigger OnAction()
+                    var
+                        FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
+                    begin
+                        FreightDocumentMgt_LC.ReleaseDocument(Rec, true);
+                    end;
+                }
+                action("Re&open2")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reopen';
+                    Tooltip = 'Reopen.';
                     Image = ReOpen;
 
                     trigger OnAction()

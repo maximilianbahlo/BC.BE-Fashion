@@ -187,6 +187,27 @@ page 5138728 "BET FN Collection Line Gr Subp"
                 Caption = '&Create Item Options';
                 Tooltip = 'Create Item Options';
                 Image = NewItem;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Item Options';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                var
+                    CreateItemOptionsQst: Label 'Create Item Options?';
+                begin
+                    if not Confirm(CreateItemOptionsQst) then
+                        exit;
+                    FormCreateItems();
+                end;
+            }
+            action("Create Item Options")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Item Options';
+                Tooltip = 'Create Item Options.';
+                Image = NewItem;
 
                 trigger OnAction()
                 var

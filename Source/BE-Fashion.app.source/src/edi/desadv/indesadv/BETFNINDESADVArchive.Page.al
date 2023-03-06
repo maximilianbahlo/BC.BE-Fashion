@@ -230,12 +230,36 @@ page 5079431 "BET FN IN DESADV Archive"
     {
         area(processing)
         {
+            action("Open posted Whse. Receipts")
+            {
+                ApplicationArea = All;
+                Caption = 'Open posted Whse. Receipts';
+                Tooltip = 'Open posted Whse. Receipts.';
+                Image = OpenJournal;
+
+                trigger OnAction()
+                var
+                    PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+                begin
+                    // BEDAV OL CZ 14.11.14
+                    PostedWhseReceiptHeader_LT.Reset();
+                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",true); BEDAV BL 27.05.2016
+                    PostedWhseReceiptHeader_LT.SetRange("BET FN Source No", Rec."No."); //Statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
+                    if not PostedWhseReceiptHeader_LT.IsEmpty() then
+                        Page.Run(0, PostedWhseReceiptHeader_LT);
+                end;
+            }
             action("Öffne Geb. Wareneingänge")
             {
                 ApplicationArea = All;
                 Caption = 'Open posted Whse. Receipts';
                 Tooltip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open posted Whse. Receipts';
+                ObsoleteTag = '21.4';
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -298,6 +322,12 @@ page 5079431 "BET FN IN DESADV Archive"
                 Caption = 'Process';
 
                 actionref("Öffne Geb. Wareneingänge_Promoted"; "Öffne Geb. Wareneingänge")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open posted Whse. Receipts';
+                    ObsoleteTag = '21.4';
+                }
+                actionref("Open posted Whse. Receipts_Promoted"; "Open posted Whse. Receipts")
                 {
                 }
             }

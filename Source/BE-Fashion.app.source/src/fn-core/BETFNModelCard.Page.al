@@ -1689,6 +1689,20 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Prepayment Percentages';
                     Tooltip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Prepayment Percentages';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+                    RunObject = Page "Purchase Prepmt. Percentages";
+                    RunPageLink = "Item No." = FIELD("No.");
+                }
+                action("Prepayment Percentages")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Prepayment Percentages';
+                    Tooltip = 'Prepayment Percentages.';
+                    Image = PrepaymentPercentages;
                     RunObject = Page "Purchase Prepmt. Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
@@ -1717,12 +1731,22 @@ page 5138671 "BET FN Model Card"
                 {
                     Caption = 'Documents';
                     Image = Documents;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action(Action1117300082)
                     {
                         ApplicationArea = All;
                         Caption = 'Purchase Orders';
                         Tooltip = 'Purchase Orders';
                         Image = Document;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1733,6 +1757,38 @@ page 5138671 "BET FN Model Card"
                         ApplicationArea = All;
                         Caption = 'Return Orders';
                         ToolTip = 'Open the list of ongoing return orders.';
+                        Image = ReturnOrder;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Purchase Return Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                }
+                group("Documents Group")
+                {
+                    Caption = 'Documents';
+                    Image = Documents;
+                    action("Purchase Orders")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Purchase Orders';
+                        Tooltip = 'Purchase Orders.';
+                        Image = Document;
+                        RunObject = Page "Purchase Orders";
+                        RunPageLink = Type = CONST(Item),
+                                      "No." = FIELD("No.");
+                        RunPageView = SORTING("Document Type", Type, "No.");
+                    }
+                    action("Return Orders2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Return Orders';
+                        ToolTip = 'Return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1763,21 +1819,22 @@ page 5138671 "BET FN Model Card"
                 {
                     Caption = 'Posted Documents';
                     Image = PostBatch;
-                    action("Purchase Receipts")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Purchase Receipts';
-                        Tooltip = 'Purchase Receipts';
-                        Image = ShipmentLines;
-                        RunObject = Page "Posted Purchase Receipt Lines";
-                        RunPageLink = "No." = FIELD("No.");
-                    }
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Posted Documents Group';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
                     action(Action1117300071)
                     {
                         ApplicationArea = All;
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
                         Image = PostedVendorBill;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Invoices2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
                         RunPageView = SORTING(Type, "No.", "Variant Code");
@@ -1787,6 +1844,44 @@ page 5138671 "BET FN Model Card"
                         ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
+                        Image = PostedCreditMemo;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Credit Memos2';
+                        ObsoleteTag = '21.4';
+                        Visible = false;
+                        Enabled = false;
+                        RunObject = Page "Posted Purchase Cr. Memo Lines";
+                        RunPageLink = "No." = FIELD("No.");
+                    }
+                }
+                group("Posted Documents Group")
+                {
+                    Caption = 'Posted Documents';
+                    Image = PostBatch;
+                    action("Purchase Receipts")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Purchase Receipts';
+                        Tooltip = 'Purchase Receipts';
+                        Image = ShipmentLines;
+                        RunObject = Page "Posted Purchase Receipt Lines";
+                        RunPageLink = "No." = FIELD("No.");
+                    }
+                    action("Posted Invoices2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices.';
+                        Image = PostedVendorBill;
+                        RunObject = Page "Posted Purchase Invoice Lines";
+                        RunPageLink = "No." = FIELD("No.");
+                        RunPageView = SORTING(Type, "No.", "Variant Code");
+                    }
+                    action("Posted Credit Memos2")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos.';
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");

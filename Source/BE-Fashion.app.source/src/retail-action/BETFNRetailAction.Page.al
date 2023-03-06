@@ -385,6 +385,25 @@ page 5079257 "BET FN Retail Action"
                     Caption = 'Reset &Status';
                     Tooltip = 'Reset &Status';
                     Image = ResetStatus;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Status';
+                    ObsoleteTag = '21.4';
+                    Visible = false;
+                    Enabled = false;
+
+                    trigger OnAction()
+                    begin
+                        // beterna FD 05.09.18
+                        Clear(RetailActionMgt_GC);
+                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 1);
+                    end;
+                }
+                action("Reset Status")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Status';
+                    Tooltip = 'Reset Status.';
+                    Image = ResetStatus;
 
                     trigger OnAction()
                     begin
