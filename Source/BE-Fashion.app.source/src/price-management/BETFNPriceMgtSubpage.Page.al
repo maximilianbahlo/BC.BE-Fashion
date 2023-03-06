@@ -296,7 +296,7 @@ page 5079253 "BET FN Price Mgt Subpage"
         PriceMgtLocation_LT.SetRange("Item No.", Rec."Item No.");
         if Rec."Colour Code" <> '' then
             PriceMgtLocation_LT.SetRange("Colour Code", Rec."Colour Code");
-        // Page.RunModal(Page::"BET FN Price Mgt Locations", PriceMgtLocation_LT);
+        Page.RunModal(Page::"BET FN Price Mgt Locs", PriceMgtLocation_LT);
     end;
 
 }

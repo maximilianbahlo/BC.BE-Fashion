@@ -36,8 +36,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";
-        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee.';
-        MultipleDefaultLocationErr: Label 'Multiple default locations set up for the warehouse employee.';
+        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.';
+        MultipleDefaultLocationErr: Label 'Multiple default locations set up for the warehouse employee %1.';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId);
@@ -45,14 +45,14 @@ codeunit 5079316 "BET FN Package Scan Mgt."
 
         if not WarehouseEmployee.Find('-') then begin
             if ThrowErrors then
-                Error(NoDefaultLocationErr);
+                Error(NoDefaultLocationErr, UserId());
 
             exit('');
         end;
 
         if not (WarehouseEmployee.Next() = 0) then begin
             if ThrowErrors then
-                Error(MultipleDefaultLocationErr);
+                Error(MultipleDefaultLocationErr, UserId());
 
             exit('');
         end;

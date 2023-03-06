@@ -367,7 +367,10 @@ codeunit 5079252 "BET FN Price Mgt"
                         DialogMgt_LC.OpenDialog(PriceMgtDetailLine_LT.Count(), CalculateTxt);
                         repeat
                             // Create location notifications
-                            CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo);
+                            if BETFNFashionSetup."Use Price Notif. Entry" then
+                                CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo)
+                            else
+                                CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
                             // Create sales prices
                             UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
@@ -543,7 +546,7 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
-    procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer)
+    procedure CreatePriceNotificationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Location_LT: Record Location;
@@ -1793,6 +1796,34 @@ codeunit 5079252 "BET FN Price Mgt"
                 BETFNPriceNotifEntry_LV.Status := BETFNPriceNotifEntry_LV.Status::Open;
             BETFNPriceNotifEntry_LV.Modify();
         end;
+    end;
+
+    procedure UpdatePriceMgtLocation()
+    var
+        BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+        EntryNo: Integer;
+    begin
+        // delete existing entries - hotfix #22630
+        BETFNPriceNotifEntry.DeleteAll();
+
+        EntryNo := 1;
+        BETFNPriceMgtLocation.Reset();
+        if BETFNPriceMgtLocation.FindSet(true, false) then
+            repeat
+                BETFNPriceNotifEntry.Init();
+                BETFNPriceNotifEntry."Entry No." := EntryNo;
+                EntryNo += 1;
+                BETFNPriceNotifEntry."Document No." := BETFNPriceMgtLocation."Document No.";
+                BETFNPriceNotifEntry."Location Code" := BETFNPriceMgtLocation."Location Code";
+                BETFNPriceNotifEntry."Item No." := BETFNPriceMgtLocation."Item No.";
+                BETFNPriceNotifEntry."Colour Code" := BETFNPriceMgtLocation."Colour Code";
+                BETFNPriceNotifEntry.Inventory := BETFNPriceMgtLocation.Inventory;
+                BETFNPriceNotifEntry."Transfer Inventory" := BETFNPriceMgtLocation."Transfer Inventory";
+                BETFNPriceNotifEntry."Current Gross Sales Price" := BETFNPriceMgtLocation."Current Gross Sales Price";
+                BETFNPriceNotifEntry."New Gross Sales Price" := BETFNPriceMgtLocation."New Gross Sales Price";
+                BETFNPriceNotifEntry.Insert();
+            until BETFNPriceMgtLocation.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]

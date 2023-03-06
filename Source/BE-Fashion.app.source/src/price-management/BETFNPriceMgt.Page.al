@@ -277,13 +277,23 @@ page 5079252 "BET FN Price Mgt"
             group("Price Management")
             {
                 Caption = 'Price Management';
+                action("Price Notifications")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Notifications';
+                    Tooltip = 'Price Notifications';
+                    Image = ExportMessage;
+                    RunObject = Page "BET FN Price Notif. Entries";
+                    RunPageLink = "Document No." = FIELD("No.");
+                }
                 action("Location Messages")
                 {
                     ApplicationArea = All;
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    RunObject = Page "BET FN Price Notif. Entries";
+                    Visible = not UsePriceNotifEntry;
+                    RunObject = Page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = FIELD("No.");
                 }
             }
@@ -309,6 +319,9 @@ page 5079252 "BET FN Price Mgt"
                 actionref("&Post_Promoted"; "&Post")
                 {
                 }
+                actionref("Price Notifications_Promoted"; "Price Notifications")
+                {
+                }
                 actionref("Location Messages_Promoted"; "Location Messages")
                 {
                 }
@@ -316,10 +329,20 @@ page 5079252 "BET FN Price Mgt"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+    end;
+
     var
         PriceManagement_GT: Record "BET FN Price Mgt Header";
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         PostPriceManagment_GC: Codeunit "BET FN Posting Price Mgt";
         Barcode_G: Code[30];
+        UsePriceNotifEntry: Boolean;
 }
 

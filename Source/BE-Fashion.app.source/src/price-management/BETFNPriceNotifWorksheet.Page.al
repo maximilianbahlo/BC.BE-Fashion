@@ -2,11 +2,11 @@
 /// [price-management]
 /// Modules: 
 /// </summary>
-page 5407571 "BET FN Price Mgt Loc List"
+page 5407571 "BET FN Price Notif. Worksheet"
 {
     ApplicationArea = All;
     UsageCategory = None;
-    Caption = 'Price Notifications';
+    Caption = 'Price Notification Worksheet';
     Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Price Notif. Buffer";
@@ -174,7 +174,15 @@ page 5407571 "BET FN Price Mgt Loc List"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        FeatureNotAvailableMsg: Label 'This feature is not activated. Please use Price Management Locations instead.';
     begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Use Price Notif. Entry" then
+            Error(FeatureNotAvailableMsg);
+
         LoadPage();
     end;
 
@@ -182,12 +190,13 @@ page 5407571 "BET FN Price Mgt Loc List"
     var
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPriceNotifEntry2: Record "BET FN Price Notif. Entry";
-        Location: Record Location;
         Item: Record Item;
+        Location: Record Location;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        EntryNo: Integer;
-        xDocumentNo: Code[20];
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         xLocationCode: Code[10];
+        xDocumentNo: Code[20];
+        EntryNo: Integer;
         GettingPriceNotificationsLbl: Label 'Getting Price Notifications...';
     begin
         if not Rec.IsTemporary() then
@@ -195,17 +204,17 @@ page 5407571 "BET FN Price Mgt Loc List"
 
         Rec.DeleteAll();
 
-        BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
+        // Use default location if location filter is not set from e.g. tiles
+        if LocationFilter = '' then
+            LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), true);
 
-        // Filtering for the tiles
-        if LocationFilter <> '' then
-            BETFNPriceNotifEntry.SetRange("Location Code", LocationFilter);
-
+        BETFNPriceNotifEntry.Reset();
+        BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");
+        BETFNPriceNotifEntry.SetRange("Location Code", LocationFilter);
         if Filtered then
             BETFNPriceNotifEntry.SetRange(Status, StatusFilter);
-
-        BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");
         if BETFNPriceNotifEntry.FindSet(true, false) then begin
+            BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
             xDocumentNo := '';
             xLocationCode := '';
             repeat

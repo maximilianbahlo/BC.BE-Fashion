@@ -105,13 +105,24 @@ page 5232622 "BET FN Posted Price Mgt"
                     RunPageLink = "Document No." = FIELD("No.");
                     RunPageView = SORTING("Entry No.");
                 }
+                action("Price Notifications")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Price Notifications';
+                    Tooltip = 'Price Notifications';
+                    Image = ExportMessage;
+                    Visible = UsePriceNotifEntry;
+                    RunObject = Page "BET FN Price Notif. Entries";
+                    RunPageLink = "Document No." = FIELD("Source Document No.");
+                }
                 action("Location Messages")
                 {
                     ApplicationArea = All;
                     Caption = 'Location Messages';
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
-                    RunObject = Page "BET FN Price Notif. Entries";
+                    Visible = not UsePriceNotifEntry;
+                    RunObject = Page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = FIELD("Source Document No.");
                 }
             }
@@ -125,11 +136,25 @@ page 5232622 "BET FN Posted Price Mgt"
                 actionref(Entries_Promoted; Entries)
                 {
                 }
+                actionref("Price Notifications_Promoted"; "Price Notifications")
+                {
+                }
                 actionref("Location Messages_Promoted"; "Location Messages")
                 {
                 }
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+    end;
+
+    var
+        UsePriceNotifEntry: Boolean;
 }
 

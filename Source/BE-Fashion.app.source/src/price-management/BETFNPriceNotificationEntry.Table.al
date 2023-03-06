@@ -91,10 +91,7 @@ table 5079319 "BET FN Price Notif. Entry"
         {
             Clustered = true;
         }
-        key(Key2; "Document No.", "Location Code", "Item No.", "Colour Code")
-        {
-        }
-        key(Key3; "Location Code", "Item No.", "Colour Code")
+        key(Key2; "Document No.", "Location Code", "Item No.", "Colour Code", Status)
         {
         }
     }

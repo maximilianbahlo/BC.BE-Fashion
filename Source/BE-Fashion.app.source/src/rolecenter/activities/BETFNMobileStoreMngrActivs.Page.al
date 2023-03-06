@@ -114,7 +114,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Price Management - Open"; Rec."Price Management - Open")
                 {
                     ApplicationArea = All;
-                    Visible = false;
+                    Visible = not UsePriceNotifEntry;
                     Tooltip = 'Specifies how many price managements are open.';
                     DrillDownPageID = "BET FN Price Mgt";
                 }
@@ -123,21 +123,22 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                     Tooltip = 'Specifies how many price managements are completed.';
                     DrillDownPageID = "BET FN Price Mgt";
-                    Visible = false;
+                    Visible = not UsePriceNotifEntry;
                 }
                 field("Price Notifications - Open"; Rec."Open Price Notifications")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Open';
                     Tooltip = 'Specifies the no. of open price notifications.';
+                    Visible = UsePriceNotifEntry;
                     Image = Document;
 
                     trigger OnDrillDown()
                     var
-                        BETFNPriceMgtLocList: Page "BET FN Price Mgt Loc List";
+                        BETFNPriceNotifWorksheet: Page "BET FN Price Notif. Worksheet";
                     begin
-                        BETFNPriceMgtLocList.SetLocationFilter(LocationFilterGlobal);
-                        BETFNPriceMgtLocList.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
+                        BETFNPriceNotifWorksheet.SetLocationFilter(LocationFilterGlobal);
+                        BETFNPriceNotifWorksheet.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
                     end;
                 }
                 field("Price Notifications - Completed"; Rec."Completed Price Notifications")
@@ -145,14 +146,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Completed';
                     Tooltip = 'Specifies the no. of completed price notifications.';
+                    Visible = UsePriceNotifEntry;
                     Image = Checklist;
 
                     trigger OnDrillDown()
                     var
-                        BETFNPriceMgtLocList: Page "BET FN Price Mgt Loc List";
+                        BETFNPriceNotifWorksheet: Page "BET FN Price Notif. Worksheet";
                     begin
-                        BETFNPriceMgtLocList.SetLocationFilter(LocationFilterGlobal);
-                        BETFNPriceMgtLocList.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Completed);
+                        BETFNPriceNotifWorksheet.SetLocationFilter(LocationFilterGlobal);
+                        BETFNPriceNotifWorksheet.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Completed);
                     end;
                 }
             }
@@ -324,6 +326,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
 
         LocationFilterGlobal := LocationFilter;
+
+        // [price-management]
+        UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
     end;
 
     local procedure CreateNotification(NotificationMsg: Text)
@@ -337,4 +342,5 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
     var
         LocationFilterGlobal: Code[10];
+        UsePriceNotifEntry: Boolean;
 }

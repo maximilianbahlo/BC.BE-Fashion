@@ -1119,6 +1119,21 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Price Mgt Sales Price List';
             DataClassification = CustomerContent;
         }
+        field(5407865; "Use Price Notif. Entry"; Boolean)
+        {
+            Caption = 'Use Price Notifications';
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                BETFNPriceMgt: Codeunit "BET FN Price Mgt";
+                UsePriceNotifEntryQst: Label 'Are you sure you want to switch to the new Price Management Location design?';
+            begin
+                if Rec."Use Price Notif. Entry" = true then
+                    if Dialog.Confirm(UsePriceNotifEntryQst) then
+                        BETFNPriceMgt.UpdatePriceMgtLocation();
+            end;
+        }
         #endregion [price-management]
         #region [inventory-valuation]
         field(5594080; "Inventory Valuation Nos."; Code[20])

@@ -60,12 +60,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             SetDefaultLabelReportID();
             UpgradeTagMgt.SetUpgradeTag(GetDefaultLabelReportIDTag());
         end;
-
-        // Price Mgt Location
-        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceMgtLocationTag()) then begin
-            UpdatePriceMgtLocation();
-            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceMgtLocationTag());
-        end;
     end;
 
     #region MoveBrandPictures
@@ -386,43 +380,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion sanction
 
-    #region [price-management]
-    local procedure UpdatePriceMgtLocation()
-    var
-        BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
-        EntryNo: Integer;
-    begin
-        // delete existing entries - hotfix #22630
-        BETFNPriceNotifEntry.DeleteAll();
-
-        EntryNo := 1;
-        BETFNPriceMgtLocation.Reset();
-        if BETFNPriceMgtLocation.FindSet(true, false) then
-            repeat
-                BETFNPriceNotifEntry.Init();
-                BETFNPriceNotifEntry."Entry No." := EntryNo;
-                EntryNo += 1;
-                BETFNPriceNotifEntry."Document No." := BETFNPriceMgtLocation."Document No.";
-                BETFNPriceNotifEntry."Location Code" := BETFNPriceMgtLocation."Location Code";
-                BETFNPriceNotifEntry."Item No." := BETFNPriceMgtLocation."Item No.";
-                BETFNPriceNotifEntry."Colour Code" := BETFNPriceMgtLocation."Colour Code";
-                BETFNPriceNotifEntry.Inventory := BETFNPriceMgtLocation.Inventory;
-                BETFNPriceNotifEntry."Transfer Inventory" := BETFNPriceMgtLocation."Transfer Inventory";
-                BETFNPriceNotifEntry."Current Gross Sales Price" := BETFNPriceMgtLocation."Current Gross Sales Price";
-                BETFNPriceNotifEntry."New Gross Sales Price" := BETFNPriceMgtLocation."New Gross Sales Price";
-                BETFNPriceNotifEntry.Insert();
-            until BETFNPriceMgtLocation.Next() = 0;
-    end;
-
-    local procedure GetUpdatePriceMgtLocationTag(): Text
-    begin
-        // #23321
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('BETFN-23321-UpdatePriceMgtLocation-20230302');
-    end;
-    #endregion [price-management]
-
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -436,7 +393,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
         PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
         PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
-        PerCompanyUpgradeTags.Add(GetUpdatePriceMgtLocationTag());
     end;
 
 }

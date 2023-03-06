@@ -199,8 +199,15 @@ page 5232600 "BET FN Store Manager Role Ctr"
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = Page "BET FN Price Mgt Loc List";
+                RunObject = Page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
+            }
+            action("Price Notification Worksheet")
+            {
+                ApplicationArea = All;
+                Caption = 'Price Notification Worksheet';
+                RunObject = Page "BET FN Price Notif. Worksheet";
+                ToolTip = 'Price Notification Worksheet';
             }
             action(RestackingRequests)
             {

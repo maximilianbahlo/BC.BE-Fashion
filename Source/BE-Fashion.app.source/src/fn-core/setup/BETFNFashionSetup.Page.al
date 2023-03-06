@@ -909,6 +909,18 @@ page 5079200 "BET FN Fashion Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies which price list is used for new sales prices by the price management.';
                     }
+                    field("Use Price Notif. Entry"; Rec."Use Price Notif. Entry")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Use new Price Notification Entry table and pages instead of Price Mgt. Location';
+                        Enabled = UsePriceNotifEntryEnabled;
+
+                        trigger OnValidate()
+                        begin
+                            if Rec."Use Price Notif. Entry" then
+                                UsePriceNotifEntryEnabled := false;
+                        end;
+                    }
                 }
                 group(Migration)
                 {
@@ -1100,6 +1112,12 @@ page 5079200 "BET FN Fashion Setup"
             Rec.Init();
             Rec.Insert();
         end;
+
+        // [price-management]
+        UsePriceNotifEntryEnabled := not Rec."Use Price Notif. Entry";
     end;
+
+    var
+        UsePriceNotifEntryEnabled: Boolean;
 }
 
