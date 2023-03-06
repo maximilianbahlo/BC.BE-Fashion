@@ -581,12 +581,13 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     end;
 
     procedure CreateDimensionsForLocation(var ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
+
+        CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
         // beterna SKe 28.01.2020
-        ItemJournalLine_PT.CreateDim(
-            Database::Item, ItemJournalLine_PT."Item No.",
-            Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-            Database::"Work Center", ItemJournalLine_PT."Work Center No.");
+        ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
         CreateNewDim_FN(
           ItemJournalLine_PT,
@@ -609,13 +610,14 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     end;
 
     procedure CreateDimensionsForNewLocation(var ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna SKe 28.01.2020
         // DIM vom Lagerort
-        ItemJournalLine_PT.CreateDim(
-            Database::Item, ItemJournalLine_PT."Item No.",
-            Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
-            Database::"Work Center", ItemJournalLine_PT."Work Center No.");
+        CreateDefaultDimSourceForLocation(ItemJournalLine_PT, DefaultDimSource, ItemJournalLine_PT."Location Code");
+        // beterna SKe 28.01.2020
+        ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
         CreateNewDim_FN(
           ItemJournalLine_PT,
@@ -754,6 +756,23 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             if Vendor."Currency Code" <> '' then
                 PriceCalculationBuffer.Validate("Currency Code", Vendor."Currency Code");
         end;
+    end;
+
+    local procedure CreateDefaultDimSourceForLocation(var ItemJournalLine: Record "Item Journal Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; LocationCode: Code[20])
+    var
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::Item, ItemJournalLine."Item No.", false);
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"Salesperson/Purchaser", ItemJournalLine."Salespers./Purch. Code", false);
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"Work Center", ItemJournalLine."Work Center No.", false);
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, LocationCode, true);
+    end;
+
+    procedure AddLocation2DefDimSourceItmJnlLine(var ItemJournalLine: Record "Item Journal Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
+    var
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, ItemJournalLine."Location Code", ItemJournalLine.FieldNo("Location Code") = FieldNo);
     end;
 
 }

@@ -207,5 +207,13 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         BETFNItemJnlLineFuncs.CalcUnitAmountForPositiveAdjustment(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterInitDefaultDimensionSources', '', false, false)]
+    local procedure OnAfterInitDefaultDimensionSources_FN(var ItemJournalLine: Record "Item Journal Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
+    var
+        ItemJnlLineFuncs: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        ItemJnlLineFuncs.AddLocation2DefDimSourceItmJnlLine(ItemJournalLine, DefaultDimSource, FieldNo);
+    end;
+
 }
 
