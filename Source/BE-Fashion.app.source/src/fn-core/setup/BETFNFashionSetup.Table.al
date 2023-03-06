@@ -362,11 +362,13 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Division used';
+            InitValue = true;
         }
         field(62; "Main Waregroups used"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Main Waregroups used';
+            InitValue = true;
         }
         field(63; "Brands used"; Boolean)
         {
