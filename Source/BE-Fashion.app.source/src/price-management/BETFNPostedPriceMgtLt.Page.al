@@ -92,6 +92,7 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                     Caption = 'Price Notifications';
                     Tooltip = 'Price Notifications';
                     Image = ExportMessage;
+                    Visible = UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = FIELD("Source Document No.");
                 }

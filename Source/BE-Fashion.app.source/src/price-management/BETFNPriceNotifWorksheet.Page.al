@@ -120,6 +120,56 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
                 end;
             }
+            action(Item)
+            {
+                ApplicationArea = All;
+                Caption = 'Item';
+                Tooltip = 'Show Item Card.';
+                Image = Item;
+                RunObject = Page "Item Card";
+                RunPageLink = "No." = FIELD("Item No.");
+                Enabled = Rec."Line Type" = Rec."Line Type"::Item;
+            }
+            action("Item Information")
+            {
+                ApplicationArea = All;
+                Caption = 'Show Item Information';
+                Tooltip = 'Show Item Information.';
+                Image = ShowList;
+                Enabled = Rec."Line Type" = Rec."Line Type"::Item;
+
+                trigger OnAction()
+                var
+                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
+                    ItemVariant: Record "Item Variant";
+                begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetRange("Item No.", Rec."Item No.");
+                    ItemVariant.FindFirst();
+                    BETFNMobileItemInfoMgt.ModelInsert(ItemVariant, Rec."Location Code", '');
+                end;
+            }
+            action("Price Management Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Show Price Management Document';
+                Tooltip = 'Show Price Management Document.';
+                Image = PriceAdjustment;
+                Enabled = Rec."Line Type" <> Rec."Line Type"::Location;
+
+                trigger OnAction()
+                var
+                    BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+                    BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+                begin
+                    if BETFNPriceMgtHeader.Get(Rec."Document No.") then
+                        Page.Run(Page::"BET FN Price Mgt", BETFNPriceMgtHeader)
+                    else begin
+                        BETFNPostedPriceMgtHeader.SetRange("Source Document No.", Rec."Document No.");
+                        Page.Run(Page::"BET FN Posted Price Mgt", BETFNPostedPriceMgtHeader)
+                    end;
+                end;
+            }
         }
         area(Promoted)
         {
@@ -131,6 +181,15 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 {
                 }
                 actionref("Open Promoted"; Open)
+                {
+                }
+                actionref("Item Promoted"; Item)
+                {
+                }
+                actionref("Item Information Promoted"; "Item Information")
+                {
+                }
+                actionref("Price Management Document Promoted"; "Price Management Document")
                 {
                 }
             }
