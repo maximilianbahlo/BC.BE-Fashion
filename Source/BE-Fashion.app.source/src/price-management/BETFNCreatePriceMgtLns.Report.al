@@ -47,6 +47,9 @@ report 5079251 "BET FN Create Price Mgt Lns"
                                 PriceManagementLine_GT."New Label Price (LCY)" := PriceManagementLine_GT.Value;
                                 PriceManagementLine_GT.Validate("Perform Reduction", true);
                             end;
+
+                            OnBeforeModifyLineColour(PriceManagement, "Colours Assigned", PriceManagementLine_GT);
+
                             PriceManagementLine_GT.Modify(true);
                         end;
                     end;
@@ -76,6 +79,8 @@ report 5079251 "BET FN Create Price Mgt Lns"
                             PriceManagementLine_GT."New Label Price (LCY)" := PriceManagementLine_GT.Value;
                             PriceManagementLine_GT.Validate("Perform Reduction", true);
                         end;
+
+                        OnBeforeModifyLineItem(PriceManagement, Item, PriceManagementLine_GT);
 
                         PriceManagementLine_GT.Modify(true);
                     end;
@@ -168,6 +173,18 @@ report 5079251 "BET FN Create Price Mgt Lns"
     procedure SetProposeReductionValue(ReductionValue_P: Decimal)
     begin
         ProposeReductionValue_G := ReductionValue_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyLineColour(BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyLineItem(BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; Item: Record Item; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
+    begin
+
     end;
 }
 
