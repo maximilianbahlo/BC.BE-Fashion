@@ -11,7 +11,7 @@ page 5407555 "BET FN Item Search Mobile"
     // SKe 30.08.2021 - #15345 refactoring to cronus sales order list.
 
     ApplicationArea = All;
-    Caption = 'Mobile Item Search';
+    Caption = 'Item Search';
     DataCaptionExpression = ItemSearchLbl;
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -303,7 +303,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if not BETFNItemRequestSetup.Get() then begin
-            CreateNotification(StrSubstNo(MissingSetupMsg, BETFNFashionSetup.TableCaption()));
+            CreateNotification(StrSubstNo(MissingSetupMsg, BETFNItemRequestSetup.TableCaption()));
         end;
         if not BETFNMobStoremanagerSetup.Get() then begin
             CreateNotification(StrSubstNo(MissingSetupMsg, BETFNMobStoremanagerSetup.TableCaption()));
