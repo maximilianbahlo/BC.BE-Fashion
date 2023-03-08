@@ -22,6 +22,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ToolTip = 'Specifies the no. of warehouse receipts for your shop (location).';
                     DrillDownPageID = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
+                    StyleExpr = StyleTest;
                 }
                 field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
                 {
@@ -266,6 +267,30 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         }
     }
 
+    actions
+    {
+        area(processing)
+        {
+            action("Set Up Cues")
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Set Up Cues';
+                Image = Setup;
+                ToolTip = 'Set Up Cues';
+
+                trigger OnAction()
+                var
+                    CuesAndKPIs_LC: Codeunit "Cues And KPIs";
+                    CueRecordRef_L: RecordRef;
+                begin
+                    CueRecordRef_L.GetTable(Rec);
+                    CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
+                end;
+            }
+        }
+    }
+
+
     trigger OnOpenPage()
     begin
         Rec.Reset();
@@ -275,11 +300,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         end;
 
         GetFilterValues();
+        SetStyleOnCues();
     end;
 
     var
         LocationFilter: Text;
         CentralLocationFilter: Text;
+        LocationFilterGlobal: Code[10];
+        UsePriceNotifEntry: Boolean;
+        StyleTest: Text;
 
     procedure GetFilterValues()
     var
@@ -340,7 +369,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         MyNotification.Send();
     end;
 
-    var
-        LocationFilterGlobal: Code[10];
-        UsePriceNotifEntry: Boolean;
+    local procedure SetStyleOnCues()
+    begin
+        if Rec."Whse. Rcpts. All" > 10 then
+            StyleTest := 'Ambiguous';
+    end;
 }
