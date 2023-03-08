@@ -1782,34 +1782,28 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     /// <summary>
-    /// Changes the status of the selected Item in the Price Notif. Entries.
+    /// Changes the status of the selected Item(s) in the Price Notif. Entries.
     /// </summary>
     /// <param name="BETFNPriceNotifEntry"></param>
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
-    procedure CompleteOpenYesNo(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry"; Complete: Boolean)
+    procedure CompleteOpenSelection(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry"; Complete: Boolean)
     var
-        BETFNPriceNotifEntry_LV: Record "BET FN Price Notif. Entry";
-        Selection: Integer;
-        OpenQst: Label 'Do you want to open labeling for %1 %2 %3?', Comment = '%1 = Item No., %2 = Color Code, %3 = Location Code';
-        CompleteQst: Label 'Do you want to complete labeling for %1 %2 %3?', Comment = '%1 = Item No., %2 = Color Code, %3 = Location Code';
-        AllQst: Text;
+        OpenQst: Label 'Do you want to open labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
+        CompleteQst: Label 'Do you want to complete labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
+        Qst: Text;
     begin
-        if BETFNPriceNotifEntry.IsEmpty() then
-            exit;
-
         if Complete then
-            AllQst := CompleteQst
+            Qst := CompleteQst
         else
-            AllQst := OpenQst;
+            Qst := OpenQst;
 
-        if Dialog.Confirm(StrSubstNo(AllQst, BETFNPriceNotifEntry."Item No.", BETFNPriceNotifEntry."Colour Code", BETFNPriceNotifEntry."Location Code")) then begin
-            BETFNPriceNotifEntry_LV.LockTable();
-            BETFNPriceNotifEntry_LV.Get(BETFNPriceNotifEntry."Entry No.");
-            if Complete then
-                BETFNPriceNotifEntry_LV.Status := BETFNPriceNotifEntry_LV.Status::Completed
-            else
-                BETFNPriceNotifEntry_LV.Status := BETFNPriceNotifEntry_LV.Status::Open;
-            BETFNPriceNotifEntry_LV.Modify();
+        if Confirm(Qst, false, BETFNPriceNotifEntry.Count()) then begin
+            BETFNPriceNotifEntry.LockTable();
+            if not BETFNPriceNotifEntry.IsEmpty() then
+                if Complete then
+                    BETFNPriceNotifEntry.ModifyAll(Status, BETFNPriceNotifEntry.Status::Completed)
+                else
+                    BETFNPriceNotifEntry.ModifyAll(Status, BETFNPriceNotifEntry.Status::Open);
         end;
     end;
 

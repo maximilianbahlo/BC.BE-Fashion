@@ -97,30 +97,36 @@ page 5407561 "BET FN Price Notif. Entries"
             action(Complete)
             {
                 ApplicationArea = All;
-                Caption = 'Complete';
+                Caption = 'Complete (Selection)';
                 Tooltip = 'Mark as Complete when relabeling is done.';
                 Image = CompleteLine;
 
                 trigger OnAction()
                 var
+                    BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
+                    BETFNPriceNotifEntry.Reset();
+                    CurrPage.SetSelectionFilter(BETFNPriceNotifEntry);
+                    BETFNPriceMgt.CompleteOpenSelection(BETFNPriceNotifEntry, true);
                     CurrPage.Update(true);
                 end;
             }
             action(Open)
             {
                 ApplicationArea = All;
-                Caption = 'Open';
+                Caption = 'Open (Selection)';
                 Tooltip = 'Mark as Open.';
                 Image = NewStatusChange;
 
                 trigger OnAction()
                 var
+                    BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
                     BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
-                    BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
+                    BETFNPriceNotifEntry.Reset();
+                    CurrPage.SetSelectionFilter(BETFNPriceNotifEntry);
+                    BETFNPriceMgt.CompleteOpenSelection(BETFNPriceNotifEntry, false);
                     CurrPage.Update(true);
                 end;
             }
