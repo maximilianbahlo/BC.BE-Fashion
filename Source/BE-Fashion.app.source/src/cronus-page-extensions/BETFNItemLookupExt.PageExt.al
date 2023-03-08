@@ -5,6 +5,17 @@
 pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
 {
 
+    layout
+    {
+        addafter("No.")
+        {
+            field("BET FN No. 2"; Rec."No. 2")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the number of the item.';
+            }
+        }
+    }
     procedure BETFN_GetSelectionFilterItemNo2(): Text
     var
         Item: Record Item;

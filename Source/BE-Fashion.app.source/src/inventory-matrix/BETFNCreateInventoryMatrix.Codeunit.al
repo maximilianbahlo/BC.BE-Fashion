@@ -65,7 +65,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         FirstItem_L := true;
         Item_LT.Reset();
         Item_LT.SetFilter("No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
-
+        Item_LT.SetFilter("No. 2", InventoryMatrixFilter_PT.GetFilter("Item No. 2 Filter"));
         Item_LT.SetFilter("BET FN Division", InventoryMatrixFilter_PT.GetFilter("Division Filter"));
         Item_LT.SetFilter("BET FN Main Waregroup", InventoryMatrixFilter_PT.GetFilter("Main Waregroup Filter"));
         Item_LT.SetFilter("Item Category Code", InventoryMatrixFilter_PT.GetFilter("Item Category Filter"));
