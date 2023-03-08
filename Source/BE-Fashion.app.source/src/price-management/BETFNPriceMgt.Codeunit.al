@@ -1359,7 +1359,14 @@ codeunit 5079252 "BET FN Price Mgt"
         FieldRef_L: FieldRef;
         FieldNo_L: Integer;
         ItemVariantNotFoundErr: Label 'The Item Variant for Item %1 in %2 %3, %4 %5 and %6 %7 could not be found.', Comment = '%1 %2 %3 %4 %5 %6 %7';
+        IsHandled: Boolean;
     begin
+
+        IsHandled := false;
+        OnBeforeDisbandPriceMatrixIntoDetLine(MatrixBuffer_PTT, PriceMgtLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         MatrixBuffer_PTT.Reset();
         MatrixBuffer_PTT.SetRange("Line Type", MatrixBuffer_PTT."Line Type"::Price);
         MatrixBuffer_PTT.SetRange("Line Modified", true);
@@ -1410,7 +1417,15 @@ codeunit 5079252 "BET FN Price Mgt"
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
         OldEntryNo_L: Integer;
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+
+        IsHandled := false;
+        OnBeforeCheckIfOldPriceExist(MatrixBuffer_PTT, FieldNo_P, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         OldEntryNo_L := MatrixBuffer_PTT."Entry No.";
         MatrixBuffer_PTT.Get(OldEntryNo_L - 1);
         RecRef_LTR.GetTable(MatrixBuffer_PTT);
@@ -1953,6 +1968,18 @@ codeunit 5079252 "BET FN Price Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group"; var IsHandled: Boolean)
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDisbandPriceMatrixIntoDetLine(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; PriceMgtLine_PT: Record "BET FN Price Mgt Line"; var IsHandled: Boolean)
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfOldPriceExist(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; var FieldNo_P: Integer; var Result: Boolean; var IsHandled: Boolean)
+    begin
+
     end;
 }
 
