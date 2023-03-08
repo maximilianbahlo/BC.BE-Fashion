@@ -15,6 +15,9 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         {
             DataClassification = CustomerContent;
             Caption = 'Salesperson';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#23342 Pending removal - field will be removed in future updates';
+            ObsoleteTag = '21.1';
         }
         field(5079204; "BET FN Customer Number"; Code[20])
         {
