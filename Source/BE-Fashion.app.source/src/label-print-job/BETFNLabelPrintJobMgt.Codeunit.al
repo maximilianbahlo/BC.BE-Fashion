@@ -815,8 +815,13 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     // Ausdruck über Report
                     IsHandled_L := false;
                     OnPrintSelfPrinting(LabelPrintJobHeader_PT, LabelType_LT, HideDialog_P, IsHandled_L);
-                    if not IsHandled_L then
-                        Report.Print(Report::"BET FN Item Label", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
+                    if not IsHandled_L then begin
+                        if LabelType_LT."Report ID" <> 0 then begin
+                            Report.Print(LabelType_LT."Report ID", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
+                        end else begin
+                            Report.Print(Report::"BET FN Item Label", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
+                        end;
+                    end;
                 end;
             LabelType_LT."Label Type Process"::"Text output":
                 begin
