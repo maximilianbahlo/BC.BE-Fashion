@@ -20,28 +20,28 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of warehouse receipts for your shop (location).';
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageID = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of warehouse receipts created from purchase orders for your shop (location).';
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageID = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of warehouse receipts created from transfer orders for your shop (location).';
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageID = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of warehouse receipts created from item requests for your shop (location).';
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageID = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
             }
