@@ -120,6 +120,21 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
                 end;
             }
+            action("Create New Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Job';
+                ToolTip = 'Create a new label print job that lets you print price labels.';
+                Image = PrintForm;
+                Enabled = Rec."Line Type" = Rec."Line Type"::Item;
+
+                trigger OnAction()
+                var
+                    BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+                begin
+                    BETFNLabelPrintJobMgt.CreatePrintJobFromPriceNotifications(Rec);
+                end;
+            }
         }
         area(navigation)
         {
@@ -136,7 +151,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
             action("Item Information")
             {
                 ApplicationArea = All;
-                Caption = 'Show Item Information';
+                Caption = 'Item Information';
                 Tooltip = 'Show Item Information.';
                 Image = ShowList;
                 Enabled = Rec."Line Type" = Rec."Line Type"::Item;
@@ -155,8 +170,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
             action("Price Management Document")
             {
                 ApplicationArea = All;
-                Caption = 'Show Price Management Document';
-                Tooltip = 'Show Price Management Document.';
+                Caption = 'Price Management';
+                Tooltip = 'Show Price Management.';
                 Image = PriceAdjustment;
                 Enabled = Rec."Line Type" <> Rec."Line Type"::Location;
 
@@ -186,6 +201,14 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 actionref("Open Promoted"; Open)
                 {
                 }
+                actionref("Label Print Job Promoted"; "Create New Print Job")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'Navigate';
+
                 actionref("Item Promoted"; Item)
                 {
                 }
