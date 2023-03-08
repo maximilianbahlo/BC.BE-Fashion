@@ -239,6 +239,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
     begin
+        // [consignment]
         if (Rec."Unit Price" <> xRec."Unit Price") then
             SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
@@ -248,6 +249,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
     begin
+        // [consignment]
         if (Rec."Posting Date" <> xRec."Posting Date") then
             SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;

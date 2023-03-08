@@ -1253,6 +1253,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         UnitCost, UnitPrice : Decimal;
     begin
+        // [consignment]
         if (PurchaseLine.Type <> PurchaseLine.Type::Item) then
             exit;
 

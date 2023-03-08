@@ -88,6 +88,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         // [cronus-object-functions] Get Gross Sales Price for Posting Date.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForPostingDate(Rec, xRec);
 
+        // [consignment]
         if (Rec."Posting Date" <> xRec."Posting Date") then
             ItemJournalLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;

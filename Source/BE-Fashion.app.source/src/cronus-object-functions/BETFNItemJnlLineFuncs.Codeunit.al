@@ -539,6 +539,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
+        // [consignment]
         IsHandled := false;
         if CalcUnitCostConsignment(ItemJnlLine) then
             IsHandled := true;
@@ -552,6 +553,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         UnitCost, UnitPrice, RealizedItemJnlLineAmount : Decimal;
     begin
+        // [consignment]
         if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
             exit(false);
 

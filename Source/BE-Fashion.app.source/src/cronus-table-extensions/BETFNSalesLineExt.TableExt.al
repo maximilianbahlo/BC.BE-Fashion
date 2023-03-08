@@ -803,6 +803,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             var
                 BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
             begin
+                // [consignment]
                 if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
                     BETFNSalesLineFunctions.CalcUnitCostConsignment(Rec);
             end;

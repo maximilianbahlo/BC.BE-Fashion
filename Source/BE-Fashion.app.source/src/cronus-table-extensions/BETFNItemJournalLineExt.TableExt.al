@@ -333,6 +333,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
                 "BET FN Valuation Price" := "BET FN Gross Sales Price LCY";
 
+                // [consignment]
                 if (Rec."BET FN Gross Sales Price LCY" <> xRec."BET FN Gross Sales Price LCY") then
                     BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
             end;
@@ -413,6 +414,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     // end;  // BEDAV TK 06.07.2015
                 end;
 
+                // [consignment]
                 if (Rec."BET FN Real Gs Sales Pr LCY" <> xRec."BET FN Real Gs Sales Pr LCY") then
                     BETFNItemJnlLineFunctions.CalcUnitCostConsignment(Rec);
             end;
