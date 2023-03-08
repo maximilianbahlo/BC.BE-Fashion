@@ -90,12 +90,12 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     actions
     {
-        area(navigation)
+        area(Processing)
         {
             action(Complete)
             {
                 ApplicationArea = All;
-                Caption = 'Complete';
+                Caption = 'Set ''Completed''';
                 Tooltip = 'Mark as Complete when relabeling is done.';
                 Image = CompleteLine;
 
@@ -109,7 +109,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
             action(Open)
             {
                 ApplicationArea = All;
-                Caption = 'Open';
+                Caption = 'Set ''Open''';
                 Tooltip = 'Mark as Open.';
                 Image = NewStatusChange;
 
@@ -120,6 +120,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
                 end;
             }
+        }
+        area(navigation)
+        {
             action(Item)
             {
                 ApplicationArea = All;

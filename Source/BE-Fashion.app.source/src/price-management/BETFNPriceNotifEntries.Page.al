@@ -92,7 +92,7 @@ page 5407561 "BET FN Price Notif. Entries"
 
     actions
     {
-        area(navigation)
+        area(processing)
         {
             action(Complete)
             {
