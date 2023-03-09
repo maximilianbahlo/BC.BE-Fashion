@@ -15,6 +15,15 @@ page 5232692 "BET FN Mobile Item Inf Scn"
     {
         area(Content)
         {
+            usercontrol(FocusHandler; "BET ADD FocusHandler")
+            {
+                ApplicationArea = All;
+
+                trigger OnReady()
+                begin
+                    CurrPage.FocusHandler.Focus(Instance.FieldCaption(Instance.Barcode));
+                end;
+            }
             field(Barcode; Instance.Barcode)
             {
                 ApplicationArea = All;
@@ -35,16 +44,15 @@ page 5232692 "BET FN Mobile Item Inf Scn"
         Instance: Record "BET FN Mobile Item Inf Scn";
         LocationCode: Code[10];
 
-
     trigger OnOpenPage()
     begin
-        Init()
+        Init();
     end;
 
     local procedure Init()
     var
         WarehouseEmployee: Record "Warehouse Employee";
-        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1: user id';
         MyNotification: Notification;
     begin
         WarehouseEmployee.Reset();
