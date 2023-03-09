@@ -265,7 +265,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     TempBETFNMDEProcess."Is Stock Out" := true;
                     if not MDEPostDocuments_LC.Run(TempBETFNMDEProcess) then begin
 
-                        ClearPutBox();
+                        UpdatePutBox();
                         PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
                         TempBETFNMDEProcess."Is Stock Out" := false;
                     end;
@@ -287,7 +287,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     TempBETFNMDEProcess."Is Stock Out" := true;
                     if not MDEPostDocuments_LC.Run(TempBETFNMDEProcess) then begin
 
-                        ClearPutBox();
+                        UpdatePutBox();
                         PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
                         TempBETFNMDEProcess."Is Stock Out" := false;
                     end;
@@ -384,12 +384,11 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     begin
         if BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, '', 0) then begin
             BETFNMDEMultiPickWhseMgt.InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
-            UpdatePutBox();
         end;
 
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
-        ClearPutBox();
+        UpdatePutBox();
     end;
 
     local procedure InitializeScanField()
@@ -412,6 +411,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             DeactivateScan_G := true;
             if not BETFNMDEMultiPickWhseMgt.HandleScanFieldValidatePickMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader, Value, ErrorText) then begin
                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                UpdatePutBox();
                 exit;
             end else
                 PlaySound(Enum::"BET ADD AudioType"::Success, '');
@@ -422,11 +422,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         FillLines();
         UpdatePutBox();
         DeactivateScan_G := false;
-    end;
-
-    local procedure ClearPutBox()
-    begin
-        CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
@@ -440,14 +435,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             DeactivateScan_G := true;
             DeactivateScan_G := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
         end;
-        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure UpdatePutBox()
     begin
         CurrPage.BETFNScanField.Value('');
         CurrPage.BETFNScanField.Caption(BETFNMDEMultiPickWhseMgt.GetPutBoxLabelPickMulitOrder(TempBETFNMDEProcess));
-        CurrPage.BETFNScanField.Enable();
         CurrPage.BETFNScanField.Focus();
     end;
 
