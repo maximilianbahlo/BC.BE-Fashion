@@ -81,7 +81,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                             BETFNMobStoremanagerSetup.Get();
                             UserSetup.Get(UserId);
 
-                            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
+                            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, 0, 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
               BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
 
                             BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);

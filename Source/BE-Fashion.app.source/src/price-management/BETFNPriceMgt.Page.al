@@ -298,6 +298,21 @@ page 5079252 "BET FN Price Mgt"
                     RunPageLink = "Document No." = FIELD("No.");
                 }
             }
+            group("Print Jobs")
+            {
+                Caption = 'Label Print Jobs';
+
+                action("Label Print Jobs")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Label Print Jobs';
+                    Tooltip = 'Shows the label print jobs that have been created based on this price management.';
+                    Image = PrintForm;
+                    RunObject = Page "BET FN Label Print Jobs";
+                    RunPageLink = "Source Type" = const(5079251),
+                                  "Source No." = field("No.");
+                }
+            }
         }
         area(Promoted)
         {
