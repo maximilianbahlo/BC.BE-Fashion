@@ -129,6 +129,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         end;
 
         BETFNMobileItemInfo."Brand Code" := Item."BET FN Brand";
+        Item.CalcFields("BET FN Brand Description");
         BETFNMobileItemInfo."Brand Description" := StrSubstNo('%1', Item."BET FN Brand" + ' ' + Item."BET FN Brand Description");
 
         BETFNMobileItemInfo."Division Code" := Item."BET FN Division";
@@ -185,6 +186,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         Counter: Integer;
     begin
         ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("BET FN Sequence");
         ItemVariant.SetRange("Item No.", BETFNMobileItemInfo."Item No.");
         ItemVariant.SetRange("BET FN Colour", BETFNMobileItemInfo."Colour Code");
         if ItemVariant.FindSet() then begin
