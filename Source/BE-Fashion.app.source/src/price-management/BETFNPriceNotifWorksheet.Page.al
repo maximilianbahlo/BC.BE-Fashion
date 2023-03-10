@@ -154,6 +154,18 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNLabelPrintJobMgt.CreatePrintJobFromPriceNotifications(Rec);
                 end;
             }
+            action("Create New Print Job All")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Jobs for Location';
+                ToolTip = 'Creates new label print jobs for the location that lets you print price labels.';
+                Image = PrintForm;
+
+                trigger OnAction()
+                begin
+                    CreateNewPrintJobsForLoc();
+                end;
+            }
         }
         area(navigation)
         {
@@ -221,6 +233,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 {
                 }
                 actionref("Label Print Job Promoted"; "Create New Print Job")
+                {
+                }
+                actionref("Label Print Job All Promoted"; "Create New Print Job All")
                 {
                 }
             }
@@ -387,6 +402,23 @@ page 5407571 "BET FN Price Notif. Worksheet"
         Rec.Reset();
         if not Rec.IsEmpty then // Necessary check for the tile, if the number of Open/Closed entries is 0, the page should open but show nothing
             Rec.FindSet();
+    end;
+
+    local procedure CreateNewPrintJobsForLoc()
+    var
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        TempBETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer" temporary;
+    begin
+        TempBETFNPriceNotifBuffer.Reset();
+        TempBETFNPriceNotifBuffer.DeleteAll();
+        repeat
+            if Rec."Line Type" = Rec."Line Type"::Item then begin
+                TempBETFNPriceNotifBuffer.init;
+                TempBETFNPriceNotifBuffer.TransferFields(Rec);
+                TempBETFNPriceNotifBuffer.insert;
+            end;
+        until Rec.next() = 0;
+        BETFNLabelPrintJobMgt.CreateMultiplePrintJobsFromPriceNotifications(TempBETFNPriceNotifBuffer);
     end;
 
     procedure SetLocationFilter(Location: Code[10])
