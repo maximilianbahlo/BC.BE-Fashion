@@ -83,7 +83,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Sales Orders';
                 ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
-                RunObject = Page "Sales Orders";
+                RunObject = Page "Sales Order List";
                 RunPageMode = Edit;
             }
             action(Shops)

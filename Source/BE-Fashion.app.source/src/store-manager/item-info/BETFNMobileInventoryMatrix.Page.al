@@ -7,10 +7,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     ApplicationArea = All;
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
-    PageType = Card;
+    PageType = Worksheet;
     PromotedActionCategories = 'New,Process,Report,Keep in Stock Qty.';
     SourceTable = "BET FN Inventory Matrix";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
 
     layout
     {
@@ -190,7 +190,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                 }
             }
-            part(SubForm; "BET FN Inventory Matrix Subp")
+            part(SubForm; "BET FN Mobile Inv Matrix Subp")
             {
                 ApplicationArea = All;
             }
@@ -220,7 +220,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ShortCutKey = 'F7';
+                Gesture = RightSwipe;
 
                 trigger OnAction()
                 begin
@@ -409,7 +409,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                                                           ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
     end;
 
-    procedure GetSubform(): Page "BET FN Inventory Matrix Subp"
+    procedure GetSubform(): Page "BET FN Mobile Inv Matrix Subp"
     begin
         exit(CurrPage.SubForm.Page);
     end;

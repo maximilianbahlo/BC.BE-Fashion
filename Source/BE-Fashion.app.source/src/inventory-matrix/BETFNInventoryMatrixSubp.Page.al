@@ -13,7 +13,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     // beterna ROP 12.06.18 - #1141,"Field 21".."Field 40"
 
     AutoSplitKey = true;
-    Caption = 'by calender week';
+    Caption = 'Inventory';
     DataCaptionFields = "Item No.";
     DeleteAllowed = false;
     InsertAllowed = false;
