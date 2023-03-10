@@ -400,8 +400,9 @@ codeunit 5079252 "BET FN Price Mgt"
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Processed:
                 begin
-                    if not Confirm(StrSubstNo(ChangeStatusQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
-                        exit;
+                    if not HideDialog_G then
+                        if not Confirm(StrSubstNo(ChangeStatusQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
+                            exit;
 
                     PriceManagement_PT.Status := PriceManagement_PT.Status::Open;
                     PriceManagement_PT.Modify();
@@ -434,8 +435,9 @@ codeunit 5079252 "BET FN Price Mgt"
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
                 begin
-                    if not Confirm(StrSubstNo(FinishProcessingQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
-                        exit;
+                    if not HideDialog_G then
+                        if not Confirm(StrSubstNo(FinishProcessingQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
+                            exit;
 
                     // Check if new sales price = 0 for item exists 
                     if not CheckIfZeroPosting(PriceManagement_PT) then
