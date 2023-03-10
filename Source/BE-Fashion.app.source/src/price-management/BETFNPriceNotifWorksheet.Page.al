@@ -32,6 +32,12 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Tooltip = 'Specifies the Item No.';
                     StyleExpr = Style;
                 }
+                field("Item No. 2"; ItemNo2)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
+                    StyleExpr = Style;
+                }
                 field("Description"; Rec.Description)
                 {
                     ApplicationArea = All;
@@ -77,6 +83,11 @@ page 5407571 "BET FN Price Notif. Worksheet"
         }
         area(factboxes)
         {
+            part("BET FN Item Picture Part"; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = FIELD("Item No.");
+            }
             systempart(Control5079201; Notes)
             {
                 ApplicationArea = All;
@@ -225,6 +236,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     trigger OnAfterGetRecord()
     begin
         SetStyle();
+        SetItemNo2();
     end;
 
     procedure SetStyle()
@@ -370,6 +382,16 @@ page 5407571 "BET FN Price Notif. Worksheet"
             Rec.FindSet();
     end;
 
+    local procedure SetItemNo2()
+    var
+        Item: Record Item;
+    begin
+        ItemNo2 := '';
+        if Rec."Line Type" = Rec."Line Type"::Item then
+            if Item.Get(Rec."Item No.") then
+                ItemNo2 := Item."No. 2";
+    end;
+
     procedure SetLocationFilter(Location: Code[10])
     begin
         LocationFilter := Location;
@@ -383,6 +405,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     end;
 
     var
+        ItemNo2: Code[20];
         Style: Text;
         HideColorCode: Boolean;
         HideStatus: Boolean;
