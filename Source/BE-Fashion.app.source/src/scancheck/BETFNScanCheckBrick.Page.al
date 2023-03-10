@@ -119,14 +119,12 @@ page 5407685 "BET FN Scan Check Brick"
                             Tooltip = 'Specifies the value of the source table field.';
                             ApplicationArea = All;
                             Caption = 'Source Document';
-                            Importance = Promoted;
                         }
                         field(ScanCheckHeaderSourceNo; ScanCheckHeader_GT."Source No.")
                         {
                             Tooltip = 'Specifies the the scan check header source no.';
                             ApplicationArea = All;
                             Caption = 'Source No.';
-                            Importance = Promoted;
                         }
                         field(InfoField1; InfoField_G[1])
                         {

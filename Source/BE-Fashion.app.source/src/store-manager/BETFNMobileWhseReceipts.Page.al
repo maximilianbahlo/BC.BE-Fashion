@@ -70,6 +70,7 @@ page 5407557 "BET FN Mobile Whse Receipts"
                 PromotedIsBig = true;
                 PromotedOnly = true;
                 Image = NewDocument;
+                Gesture = RightSwipe;
 
                 trigger OnAction()
                 var
