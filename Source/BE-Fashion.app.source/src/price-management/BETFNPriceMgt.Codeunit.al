@@ -1048,7 +1048,14 @@ codeunit 5079252 "BET FN Price Mgt"
         TempSalesLine: Record "Sales Line" temporary;
         SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
         VariantPriceExists: Boolean;
+        IsHandled: Boolean;
     begin
+
+        IsHandled := false;
+        OnBeforeCheckVariantPrices(PriceManagementLine, VariantPriceExists, IsHandled);
+        if IsHandled then
+            exit(VariantPriceExists);
+
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
@@ -1974,6 +1981,12 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfOldPriceExist(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; var FieldNo_P: Integer; var Result: Boolean; var IsHandled: Boolean)
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"; var VariantPriceExists: Boolean; var IsHandled: Boolean)
     begin
 
     end;
