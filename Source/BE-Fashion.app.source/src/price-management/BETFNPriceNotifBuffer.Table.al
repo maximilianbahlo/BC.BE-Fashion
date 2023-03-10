@@ -88,6 +88,13 @@ table 5079334 "BET FN Price Notif. Buffer"
             DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
         }
+        field(15; "Item No. 2"; Code[20])
+        {
+            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            Caption = 'No. 2';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys
