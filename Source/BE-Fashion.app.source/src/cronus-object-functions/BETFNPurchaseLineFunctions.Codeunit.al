@@ -1260,6 +1260,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         if (PurchaseLine."BET FN Retail Consignment Type" = PurchaseLine."BET FN Retail Consignment Type"::" ") then
             exit;
 
+        PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
+
         UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(PurchaseLine."Buy-from Vendor No.", '', PurchaseHeader."Posting Date", PurchaseLine."VAT Bus. Posting Group", PurchaseLine."VAT Prod. Posting Group", PurchaseLine."BET FN Gross Sales Price LCY", PurchaseLine."BET FN Gross Sales Price LCY");
 
         if UnitCost <> 0 then begin
