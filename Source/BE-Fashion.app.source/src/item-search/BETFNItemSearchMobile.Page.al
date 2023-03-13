@@ -549,7 +549,7 @@ page 5407555 "BET FN Item Search Mobile"
     {
         area(navigation)
         {
-            action(Card)
+            action("Item Card")
             {
                 ApplicationArea = All;
                 Caption = 'Item Card';
@@ -564,6 +564,44 @@ page 5407555 "BET FN Item Search Mobile"
                 begin
                     if Item_LT.Get(Rec."Item No.") then
                         ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
+                end;
+            }
+            action("Item Information")
+            {
+                ApplicationArea = All;
+                Caption = 'Item Information';
+                Tooltip = 'Item Information';
+                Image = ShowList;
+
+                trigger OnAction()
+                var
+                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
+                    ItemVariant: Record "Item Variant";
+                begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetRange("Item No.", Rec."Item No.");
+                    ItemVariant.FindFirst();
+                    BETFNMobileItemInfoMgt.ModelInsert(ItemVariant, LocationCode, '');
+                end;
+            }
+            action("Item Variants")
+            {
+                ApplicationArea = All;
+                Caption = 'Item Variants';
+                Tooltip = 'Item Variants';
+                Image = ShowList;
+                // RunObject = Page "BET FN Item Search Vrnts FactB";
+                // RunPageLink = "Item No." = FIELD("Item No.");
+                // SubPageView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+
+                trigger OnAction()
+                var
+                    ItemVariant: Record "Item Variant";
+                begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetRange("Item No.", Rec."Item No.");
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                    Page.Run(Page::"BET FN Item Search Mob. Vrnts.", ItemVariant);
                 end;
             }
             action("Items b&y colours and sizes")
@@ -711,6 +749,7 @@ page 5407555 "BET FN Item Search Mobile"
                 Caption = 'Search';
                 Tooltip = 'Search';
                 Image = Find;
+                Gesture = RightSwipe;
 
                 trigger OnAction()
                 begin
@@ -724,47 +763,11 @@ page 5407555 "BET FN Item Search Mobile"
                 Caption = 'Clear Filters';
                 Tooltip = 'Clear Filters';
                 Image = ClearFilter;
+                Gesture = LeftSwipe;
 
                 trigger OnAction()
                 begin
                     ReleaseFilters();
-                end;
-            }
-            action("Show Item Information")
-            {
-                ApplicationArea = All;
-                Caption = 'Show Item Information';
-                Tooltip = 'Show Item Information';
-                Image = ShowList;
-
-                trigger OnAction()
-                var
-                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
-                    ItemVariant: Record "Item Variant";
-                begin
-                    ItemVariant.Reset();
-                    ItemVariant.SetRange("Item No.", Rec."Item No.");
-                    ItemVariant.FindFirst();
-                    BETFNMobileItemInfoMgt.ModelInsert(ItemVariant, LocationCode, '');
-                end;
-            }
-            action("Show Item Variants")
-            {
-                ApplicationArea = All;
-                Caption = 'Show Item Variants';
-                Tooltip = 'Show Item Variants';
-                Image = ShowList;
-                // RunObject = Page "BET FN Item Search Vrnts FactB";
-                // RunPageLink = "Item No." = FIELD("Item No.");
-                // SubPageView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-
-                trigger OnAction()
-                var
-                    ItemVariant: Record "Item Variant";
-                begin
-                    ItemVariant.Reset();
-                    ItemVariant.SetRange("Item No.", Rec."Item No.");
-                    Page.Run(Page::"BET FN Item Search Mob. Vrnts.", ItemVariant);
                 end;
             }
             action("CreateItemRequestSelection2")
@@ -803,7 +806,7 @@ page 5407555 "BET FN Item Search Mobile"
             {
                 ApplicationArea = All;
                 Caption = 'Create Label Print Job';
-                Tooltip = 'Create a label print job for the item.';
+                Tooltip = 'Creates a label print job for all item variants of the item.';
                 Image = CreateSerialNo;
 
                 trigger OnAction()
@@ -839,13 +842,13 @@ page 5407555 "BET FN Item Search Mobile"
             group(Category_Navigate)
             {
                 Caption = 'Navigate';
-                actionref(Card_Promoted; Card)
+                actionref(Card_Promoted; "Item Card")
                 {
                 }
-                actionref("Show_ItemVariants"; "Show Item Variants")
+                actionref("Show_ItemVariants"; "Item Variants")
                 {
                 }
-                actionref("Show_ItemInformation"; "Show Item Information")
+                actionref("Show_ItemInformation"; "Item Information")
                 {
                 }
                 actionref("EAN List_Promoted"; "EAN List")

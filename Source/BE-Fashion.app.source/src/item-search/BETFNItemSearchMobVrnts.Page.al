@@ -116,8 +116,8 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
             action("Create New Print Job")
             {
                 ApplicationArea = All;
-                Caption = 'Create Label Print Job';
-                ToolTip = 'Create a new label print job that lets you print price labels.';
+                Caption = 'Print Label Print Job';
+                ToolTip = 'Create & print a new label print job that lets you print price labels.';
                 Image = PrintForm;
 
                 trigger OnAction()
