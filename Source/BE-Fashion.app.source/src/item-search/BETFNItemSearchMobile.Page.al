@@ -47,6 +47,24 @@ page 5407555 "BET FN Item Search Mobile"
                         end;
                     end;
                 }
+                field("Item No. 2 Filter"; ItemSearch_GT."Item No. 2 Filter")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2 Filter.';
+                    Caption = 'Item No. 2 Filter';
+                    Importance = Additional;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ItemList_LP: Page "Item List";
+                    begin
+                        ItemList_LP.LookupMode(true);
+                        if ItemList_LP.RunModal() = Action::LookupOK then begin
+                            Text := ItemList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+                    end;
+                }
                 field("Item Description Filter"; ItemSearch_GT."Item Description Filter")
                 {
                     ApplicationArea = All;
@@ -119,6 +137,38 @@ page 5407555 "BET FN Item Search Mobile"
                         VendorList_LP.LookupMode(true);
                         if VendorList_LP.RunModal() = Action::LookupOK then begin
                             Text := VendorList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+                    end;
+                }
+                field("Season Code Filter"; ItemSearch_GT."Season Code Filter")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Code Filter.';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        BETFNSeason: Page "BET FN Season";
+                    begin
+                        BETFNSeason.LookupMode(true);
+                        if BETFNSeason.RunModal() = Action::LookupOK then begin
+                            Text := BETFNSeason.GetSelectionFilter_FN();
+                            exit(true);
+                        end;
+                    end;
+                }
+                field("Collection No. Filter"; ItemSearch_GT."Collection No. Filter")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Collection No. Filter.';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        BETFNCollectionsList: Page "BET FN Collections List";
+                    begin
+                        BETFNCollectionsList.LookupMode(true);
+                        if BETFNCollectionsList.RunModal() = Action::LookupOK then begin
+                            Text := BETFNCollectionsList.GetSelectionFilter();
                             exit(true);
                         end;
                     end;
@@ -864,10 +914,13 @@ page 5407555 "BET FN Item Search Mobile"
     local procedure CopyFiltersFromPage()
     begin
         SetFlowFilters(Rec.FieldNo("Item No. Filter"), ItemSearch_GT."Item No. Filter");
+        SetFlowFilters(Rec.FieldNo("Item No. 2 Filter"), ItemSearch_GT."Item No. 2 Filter");
         SetFlowFilters(Rec.FieldNo("Item Description Filter"), ItemSearch_GT."Item Description Filter");
         SetFlowFilters(Rec.FieldNo("Brand Filter"), ItemSearch_GT."Brand Filter");
         SetFlowFilters(Rec.FieldNo("Vendor Item No. Filter"), ItemSearch_GT."Vendor Item No. Filter");
         SetFlowFilters(Rec.FieldNo("Vendor No. Filter"), ItemSearch_GT."Vendor No. Filter");
+        SetFlowFilters(Rec.FieldNo("Season Code Filter"), ItemSearch_GT."Season Code Filter");
+        SetFlowFilters(Rec.FieldNo("Collection No. Filter"), ItemSearch_GT."Collection No. Filter");
         SetFlowFilters(Rec.FieldNo("Customer No. Filter"), ItemSearch_GT."Customer No. Filter");
         SetFlowFilters(Rec.FieldNo("Main Waregroup Filter"), ItemSearch_GT."Main Waregroup Filter");
         SetFlowFilters(Rec.FieldNo("Item Category Filter"), ItemSearch_GT."Item Category Filter");
@@ -918,6 +971,11 @@ page 5407555 "BET FN Item Search Mobile"
         ItemSearch_GT."Item No. Filter" := ItemFilter_P;
     end;
 
+    procedure SetItemNo2Filter(ItemNo2Filter_P: Text[1024])
+    begin
+        ItemSearch_GT."Item No. 2 Filter" := ItemNo2Filter_P;
+    end;
+
     procedure SetColourFilter(ColourFilter_P: Text[1024])
     begin
         ItemSearch_GT."Colour Filter" := ColourFilter_P;
@@ -931,6 +989,16 @@ page 5407555 "BET FN Item Search Mobile"
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
         ItemSearch_GT."Vendor No. Filter" := VendFilter_P;
+    end;
+
+    procedure SetSeasonFilter(SeasonFilter_P: Text[1024])
+    begin
+        ItemSearch_GT."Season Code Filter" := SeasonFilter_P;
+    end;
+
+    procedure SetCollectionFilter(CollectionFilter_P: Text[1024])
+    begin
+        ItemSearch_GT."Collection No. Filter" := CollectionFilter_P;
     end;
 
     procedure SetThemeFilter(ThemeFilter_P: Text[1024])

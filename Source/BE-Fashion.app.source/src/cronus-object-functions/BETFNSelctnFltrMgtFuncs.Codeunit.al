@@ -119,6 +119,15 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Season_PT.FieldNo(Code)));
     end;
 
+    procedure GetSelectionFilterForCollection_FN(var Collection_PT: Record "BET FN Collection Header"): Text
+    var
+        SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(Collection_PT);
+        exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Collection_PT.FieldNo("No.")));
+    end;
+
     procedure GetSelectionFilterForAgent_FN(var Agent_PT: Record "BET FN Agent"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;

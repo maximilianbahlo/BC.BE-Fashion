@@ -7,7 +7,7 @@ page 5138724 "BET FN Collections List"
     // BEDAV USC 07.10.13 Model Status Matrix wieder eingebaut
 
     ApplicationArea = All;
-    Caption = 'Collection Header';
+    Caption = 'Collections';
     CardPageID = "BET FN Collection";
     Editable = false;
     PageType = List;
@@ -124,5 +124,13 @@ page 5138724 "BET FN Collections List"
             }
         }
     }
+    procedure GetSelectionFilter(): Text
+    var
+        Collection_LT: Record "BET FN Collection Header";
+        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(Collection_LT);
+        exit(SelectionFilterManagement_LC.GetSelectionFilterForCollection_FN(Collection_LT));
+    end;
 }
 

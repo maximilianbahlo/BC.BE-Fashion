@@ -244,6 +244,19 @@ table 5407520 "BET FN Item Search"
             Caption = 'Sales Order No. Filter';
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
         }
+        field(1022; "Season Code Filter"; Code[10])
+        {
+
+            Caption = 'Season Code Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Season";
+        }
+        field(1023; "Collection No. Filter"; Code[20])
+        {
+            Caption = 'Collection No. Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Collection Header";
+        }
     }
 
     keys

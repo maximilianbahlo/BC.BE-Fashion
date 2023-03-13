@@ -435,6 +435,12 @@ codeunit 5079232 "BET FN Item Search Mgt."
         if SearchTable_PT.GetFilter("Vendor No. Filter") <> '' then
             Item_LT.SetFilter("Vendor No.", GetFilterString(SearchTable_PT.GetFilter("Vendor No. Filter")));
 
+        if SearchTable_PT.GetFilter("Season Code Filter") <> '' then
+            Item_LT.SetFilter("BET FN Season", GetFilterString(SearchTable_PT.GetFilter("Season Code Filter")));
+
+        if SearchTable_PT.GetFilter("Collection No. Filter") <> '' then
+            Item_LT.SetFilter("BET FN Collection", GetFilterString(SearchTable_PT.GetFilter("Collection No. Filter")));
+
         if SearchTable_PT.GetFilter("Brand Filter") <> '' then
             Item_LT.SetFilter("BET FN Brand", GetFilterString(SearchTable_PT.GetFilter("Brand Filter")));
 
