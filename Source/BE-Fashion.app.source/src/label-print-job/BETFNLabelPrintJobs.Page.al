@@ -85,6 +85,7 @@ page 5079320 "BET FN Label Print Jobs"
                 Image = Print;
                 Caption = 'Release and print all jobs';
                 ToolTip = 'Release and print all jobs.';
+                Visible = TabletActionVisible;
 
                 trigger OnAction()
                 begin
@@ -104,7 +105,12 @@ page 5079320 "BET FN Label Print Jobs"
     begin
         // [licensing]
         CheckLicence();
+
+        SetTabletActionVisible();
     end;
+
+    var
+        TabletActionVisible: Boolean;
 
     /// <summary>
     /// Check if BE-Fashion is licensed.
@@ -119,13 +125,29 @@ page 5079320 "BET FN Label Print Jobs"
 
     local procedure ReleaseAndPrintAllJobs()
     var
+        BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        CreatePrintJobsQst: Label 'Do you want to release and print %1 label print jobs?', Comment = '%1 = No. of label print jobs';
     begin
-        if Rec.FindSet() then
-            repeat
-                BETFNLabelPrintJobMgt.Release(Rec, true);
-                BETFNLabelPrintJobMgt.PrintLabels(Rec, true);
-            until Rec.Next() = 0;
+        BETFNLabelPrintJobHeader.CopyFilters(Rec);
+        BETFNLabelPrintJobHeader.SetFilter(Status, '%1|%2' , BETFNLabelPrintJobHeader.Status::Open, BETFNLabelPrintJobHeader.Status::Released);
+        if Confirm(CreatePrintJobsQst, false, BETFNLabelPrintJobHeader.Count) then
+            if BETFNLabelPrintJobHeader.FindSet(true, false) then
+                repeat
+                    if BETFNLabelPrintJobHeader.Status = BETFNLabelPrintJobHeader.Status::Open then
+                        BETFNLabelPrintJobMgt.Release(BETFNLabelPrintJobHeader, true);
+                    BETFNLabelPrintJobMgt.PrintLabels(BETFNLabelPrintJobHeader, true);
+                    Commit();
+                until BETFNLabelPrintJobHeader.Next() = 0;
+    end;
+
+    procedure SetTabletActionVisible()
+    var
+        ClientTypeManagement: Codeunit "Client Type Management";
+    begin
+        TabletActionVisible := false;
+        if ClientTypeManagement.GetCurrentClientType() = ClientType::Tablet then
+            TabletActionVisible := true;
     end;
 }
 
