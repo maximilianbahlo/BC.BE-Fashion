@@ -42,7 +42,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         Clear(BETFNGenericMatrixPage);
 
         BETFNGenericMatrixPage.LookupMode(true);
-        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", ItemNo, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Colour, WorkDate());
+        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", ItemNo, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Colour, WorkDate(), BETFNItemRequestLine."Location Code");
         BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestLine."Document No.");
 
         if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then begin
@@ -64,7 +64,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestSetup.Get();
         Clear(BETFNGenericMatrixPage);
 
-        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", BETFNItemRequestHeader."Item No.", BETFNItemRequestHeader."Size Run", BETFNItemRequestHeader.Colour, WorkDate());
+        BETFNGenericMatrixPage.CreateMatrix(BETFNItemRequestSetup."Availability Location Group", BETFNItemRequestHeader."Item No.", BETFNItemRequestHeader."Size Run", BETFNItemRequestHeader.Colour, WorkDate(), BETFNItemRequestHeader."Location Code");
         BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestHeader."No.");
 
         BETFNGenericMatrixPage.LookupMode(true);

@@ -45,7 +45,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         CancelItemRequestAndDeleteTransferOrder: Boolean;
         CalculateNewShopMsg: Label 'Calculate new providing location';
         RejectTransferOrderQst: Label 'Reject transfer order and forward to the next location?';
-        RejectTransferOrderWithoutNewLocQst: Label 'Reject transfer order and without find a new location?';
+        RejectTransferOrderWithoutNewLocQst: Label 'Are you sure to reject the transfer order definitively?';
         CantRejectErr: Label 'Transfer order cannot be rejected.';
         DeleteTransferOrderAndRejectItemRequestQst: Label 'No new location found for item %1, colour %2, size run %3, size %4. Delete transfer order and reject item request?', Comment = '%1, %2, %3, %4';
     begin

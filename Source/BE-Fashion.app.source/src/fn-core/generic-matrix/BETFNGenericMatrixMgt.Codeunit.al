@@ -13,6 +13,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         DateFilter: Date;
         SizeLineNo: Integer; // refers to the last line with sizes 
         LastSizeRun: Code[10];
+        TransferToLocation: Code[10];
 
         LocationGroupNotFoundErr: Label 'Location group %1 not found in %2.', Comment = '%1 = location group code, %2 = Table caption';
         LocationGroupCodeisEmptyErr: Label 'Location Group Code not found. Please specify a location group.';
@@ -31,13 +32,14 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <param name="SizeRunCode">Optional</param>
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
-    procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date);
+    procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
     begin
         SetLocationGroupCode(LocationGroupCode);
         SetItemNo(ItemCode);
         SetSizeRunCode(SizeRunCode);
         SetColourCode(ColourCode);
         SetDateFilter(Date);
+        SetOwnLocation(OwnLocation);
     end;
 
     local procedure SetLocationGroupCode(LocationGroupCode: Code[10])
@@ -96,6 +98,15 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
             DateFilter := Date;
     end;
 
+    /// <summary>
+    /// Set the own location to filter out the tranfer-to-location 
+    /// </summary>
+    /// <param name="OwnLocation">The location to transfer item to</param>
+    local procedure SetOwnLocation(OwnLocation: Code[10])
+    begin
+        TransferToLocation := OwnLocation;
+    end;
+
     //------------------------------------ ----------------- ------------------------------------
 
     procedure CreateMatrix(var BETFNGenericMatrix: Record "BET FN Generic Matrix") MaxNoOfSizes: Integer
@@ -139,56 +150,57 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                             repeat
                                 if Location.FindSet() then
                                     repeat
-
-                                        // 3.1. Set and unset all relevent descriptions.
-                                        TempBETFNGenericMatrixCopy."Item No." := '';
-                                        TempBETFNGenericMatrixCopy."Size Run" := '';
-                                        TempBETFNGenericMatrixCopy.Colour := BETFNColourAssigned."Colour Code";
-                                        TempBETFNGenericMatrixCopy."Colour Description" := Format(BETFNColourAssigned."Colour Code") + ' (' + BETFNColourAssigned."Colour Description" + ')';
-                                        TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
-
-                                        // 4. Insert the Quantity for the specific case.
-                                        if (Location."BET FN Active" = true) and (Location."BET FN Main Warehouse" = true) then begin // false = set inventory, true = set availability
-                                            // Availability
-                                            TempBETFNGenericMatrixCopy."Size Line No." := SizeLineNo;
-                                            // 4.1 Create a new line with all specified descriptions.
-                                            CreateNewLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy, BETFNGenericMatrix."Line Type"::Availability);
-                                            // 4.2 Get all needed information to calculate the availability.
-                                            GetSizeFields(TempBETFNGenericMatrixCopy, BETFNSizeRunAssigned."Size Run");
-                                            TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
-                                            TempBETFNGenericMatrixCopy."Item No." := Item."No.";
+                                        if Location.Code <> TransferToLocation then begin // removes Transfer-to-Location from the matrix 
+                                            // 3.1. Set and unset all relevent descriptions.
+                                            TempBETFNGenericMatrixCopy."Item No." := '';
+                                            TempBETFNGenericMatrixCopy."Size Run" := '';
                                             TempBETFNGenericMatrixCopy.Colour := BETFNColourAssigned."Colour Code";
-                                            TempBETFNGenericMatrixCopy."Size Run" := BETFNSizeRunAssigned."Size Run";
-                                            if GetAvailabilityFields(TempBETFNGenericMatrixCopy, DateFilter) then begin
-                                                TempBETFNGenericMatrixCopy."Location Code" := '';
-                                                TempBETFNGenericMatrixCopy."Item No." := '';
-                                                TempBETFNGenericMatrixCopy."Size Run" := '';
-                                                ModifyLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy);
-                                                hasQuantityLine := true;
-                                            end else
-                                                BETFNGenericMatrix.Delete();
-                                        end else
-                                            if (Location."BET FN Active" = true) and (Location."BET FN Main Warehouse" = false) then begin
-                                                // Inventory
+                                            TempBETFNGenericMatrixCopy."Colour Description" := Format(BETFNColourAssigned."Colour Code") + ' (' + BETFNColourAssigned."Colour Description" + ')';
+                                            TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
+
+                                            // 4. Insert the Quantity for the specific case.
+                                            if (Location."BET FN Active" = true) and (Location."BET FN Main Warehouse" = true) then begin // false = set inventory, true = set availability
+                                                                                                                                          // Availability
                                                 TempBETFNGenericMatrixCopy."Size Line No." := SizeLineNo;
                                                 // 4.1 Create a new line with all specified descriptions.
-                                                CreateNewLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy, BETFNGenericMatrix."Line Type"::Inventory);
-                                                // 4.2 Get all needed information to calculate the inventory.
+                                                CreateNewLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy, BETFNGenericMatrix."Line Type"::Availability);
+                                                // 4.2 Get all needed information to calculate the availability.
                                                 GetSizeFields(TempBETFNGenericMatrixCopy, BETFNSizeRunAssigned."Size Run");
                                                 TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
                                                 TempBETFNGenericMatrixCopy."Item No." := Item."No.";
-                                                TempBETFNGenericMatrixCopy."Item Description" := Item."Description";
+                                                TempBETFNGenericMatrixCopy.Colour := BETFNColourAssigned."Colour Code";
                                                 TempBETFNGenericMatrixCopy."Size Run" := BETFNSizeRunAssigned."Size Run";
-                                                if GetInventoryFields(TempBETFNGenericMatrixCopy) then begin
+                                                if GetAvailabilityFields(TempBETFNGenericMatrixCopy, DateFilter) then begin
                                                     TempBETFNGenericMatrixCopy."Location Code" := '';
                                                     TempBETFNGenericMatrixCopy."Item No." := '';
-                                                    TempBETFNGenericMatrixCopy."Item Description" := '';
                                                     TempBETFNGenericMatrixCopy."Size Run" := '';
                                                     ModifyLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy);
                                                     hasQuantityLine := true;
                                                 end else
                                                     BETFNGenericMatrix.Delete();
-                                            end;
+                                            end else
+                                                if (Location."BET FN Active" = true) and (Location."BET FN Main Warehouse" = false) then begin
+                                                    // Inventory
+                                                    TempBETFNGenericMatrixCopy."Size Line No." := SizeLineNo;
+                                                    // 4.1 Create a new line with all specified descriptions.
+                                                    CreateNewLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy, BETFNGenericMatrix."Line Type"::Inventory);
+                                                    // 4.2 Get all needed information to calculate the inventory.
+                                                    GetSizeFields(TempBETFNGenericMatrixCopy, BETFNSizeRunAssigned."Size Run");
+                                                    TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
+                                                    TempBETFNGenericMatrixCopy."Item No." := Item."No.";
+                                                    TempBETFNGenericMatrixCopy."Item Description" := Item."Description";
+                                                    TempBETFNGenericMatrixCopy."Size Run" := BETFNSizeRunAssigned."Size Run";
+                                                    if GetInventoryFields(TempBETFNGenericMatrixCopy) then begin
+                                                        TempBETFNGenericMatrixCopy."Location Code" := '';
+                                                        TempBETFNGenericMatrixCopy."Item No." := '';
+                                                        TempBETFNGenericMatrixCopy."Item Description" := '';
+                                                        TempBETFNGenericMatrixCopy."Size Run" := '';
+                                                        ModifyLine(BETFNGenericMatrix, TempBETFNGenericMatrixCopy);
+                                                        hasQuantityLine := true;
+                                                    end else
+                                                        BETFNGenericMatrix.Delete();
+                                                end;
+                                        end;
                                     until Location.Next() = 0;
                             until BETFNColourAssigned.Next() = 0;
 

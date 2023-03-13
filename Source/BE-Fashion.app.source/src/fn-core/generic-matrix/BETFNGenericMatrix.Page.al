@@ -1447,12 +1447,12 @@ page 5232667 "BET FN Generic Matrix"
     /// <param name="SizeRunCode">Optional</param>
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
-    procedure CreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date)
+    procedure CreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
     var
         BETFNGenericMatrixMgt: Codeunit "BET FN Generic Matrix Mgt";
         NoOfSizes: Integer;
     begin
-        BETFNGenericMatrixMgt.SetFilter(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date);
+        BETFNGenericMatrixMgt.SetFilter(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date, OwnLocation);
         NoOfSizes := BETFNGenericMatrixMgt.CreateMatrix(Rec);
         DisplaySizes(NoOfSizes);
     end;
