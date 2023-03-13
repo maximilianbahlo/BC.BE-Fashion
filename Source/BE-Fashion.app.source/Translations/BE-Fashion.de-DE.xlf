@@ -98190,14 +98190,12 @@
         <trans-unit id="Codeunit 1616692610 - Method 772126332 - NamedType 3115631190" size-unit="char" translate="yes" xml:space="preserve">
           <source>No default location set up for the warehouse employee %1.</source>
           <target state="translated">Kein Standardlagerort für Lagermitarbeiter %1 eingerichtet.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method GetDefaultLocation - NamedType NoDefaultLocationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 772126332 - NamedType 3768340381" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multiple default locations set up for the warehouse employee %1.</source>
           <target state="translated">Mehrere Standardlagerorte für Lagermitarbeiter %1 eingerichtet.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method GetDefaultLocation - NamedType MultipleDefaultLocationErr</note>
         </trans-unit>
@@ -99119,6 +99117,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CheckIfZeroPosting - NamedType PerformItemReductionQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1936915340 - Method 1569803831 - NamedType 461794118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to open labeling for %1 Price Notifications?</source>
+          <target state="translated"> Möchtest du die Etiketten für Preisbenachrichtigungen %1 öffnen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of Price Notifications</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenSelection - NamedType OpenQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1936915340 - Method 1569803831 - NamedType 2284122089" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to complete labeling for %1 Price Notifications?</source>
+          <target state="translated"> Möchtest du die Etiketten für Preisbenachrichtigungen %1 abschließen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of Price Notifications</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenSelection - NamedType CompleteQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 4264139298" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to open all Price Managements for Location %1?</source>
           <target state="translated">Möchten Sie alle Preisverwaltungen für Lagerort %1 öffnen?</target>
@@ -99130,18 +99140,6 @@
           <target state="translated">Möchten Sie alle Preisverwaltungen für Lagerort %1 abschließen?</target>
           <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType CompleteAllLocationQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 461794118" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to open labeling for %1 %2 %3?</source>
-          <target state="translated">Möchten Sie die Umzeichnung für %1 %2 %3 öffnen?</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Item No., %2 = Color Code, %3 = Location Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType OpenQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 2284122089" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to complete labeling for %1 %2 %3?</source>
-          <target state="translated">Möchten Sie die Umzeichnung für %1 %2 %3 abschließen?</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Item No., %2 = Color Code, %3 = Location Code</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType CompleteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 4088982592 - NamedType 2832803543" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is already recorded in Price Management document %2 line %3.</source>
@@ -100014,8 +100012,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Rej. Transfer Order Mgt - Method RejectItemRequest - NamedType RejectTransferOrderQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3198636141 - Method 1791715421 - NamedType 2086001024" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reject transfer order and without find a new location?</source>
-          <target state="translated">Umlagerungsauftrag ablehnen und zum nächsten Lagerort weiterleiten?</target>
+          <source>Are you sure to reject the transfer order definitively?</source>
+          <target state="translated">Bist du sicher, dass du den Umlagerungsauftrag endgültig ablehnen willst? </target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Rej. Transfer Order Mgt - Method RejectItemRequest - NamedType RejectTransferOrderWithoutNewLocQst</note>
         </trans-unit>
@@ -176696,7 +176695,6 @@
         <trans-unit id="Page 534604340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Search</source>
           <target state="translated">Artikelsuche</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Property Caption</note>
         </trans-unit>
@@ -189591,14 +189589,12 @@
         <trans-unit id="Page 2057442746 - Action 1743684472 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Managements.</source>
           <target state="translated">Preisverwaltungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemanager RC - Action Price Management2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2057442746 - Action 1743684472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Managements</source>
           <target state="translated">Preisverwaltungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemanager RC - Action Price Management2 - Property Caption</note>
         </trans-unit>
@@ -189617,7 +189613,6 @@
         <trans-unit id="Page 2057442746 - Action 601258626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Managements</source>
           <target state="translated">Preisverwaltungen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemanager RC - Action PriceManagement - Property ToolTip</note>
         </trans-unit>
@@ -226312,8 +226307,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Action Complete - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2034412492 - Action 2588201939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Complete</source>
+          <source>Complete (Selection)</source>
           <target state="translated">Komplettlieferung</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Action Complete - Property Caption</note>
         </trans-unit>
@@ -226324,8 +226320,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Action Open - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2034412492 - Action 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open</source>
+          <source>Open (Selection)</source>
           <target state="translated">Offen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Action Open - Property Caption</note>
         </trans-unit>
@@ -226407,6 +226404,42 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Control Transfer Inventory - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 3276313895 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Item Card.</source>
+          <target state="translated">Artikelkarte anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Item - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 3276313895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item</source>
+          <target state="translated">Artikel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 1058347179 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Item Information.</source>
+          <target state="translated">Artikelinformation anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Item Information - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 1058347179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Information</source>
+          <target state="translated">Artikelinformationen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Item Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 783729723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Price Management.</source>
+          <target state="translated">Preisverwaltung anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Price Management Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 783729723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price Management</source>
+          <target state="translated">Preisverwaltung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Price Management Document - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3099944800 - Action 2588201939 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mark as Complete when relabeling is done.</source>
           <target state="translated">Als abgeschlossen markieren, wenn die Umzeichnung abgeschlossen ist.</target>
@@ -226414,10 +226447,23 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Complete - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3099944800 - Action 2588201939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Complete</source>
+          <source>Set 'Completed'</source>
           <target state="translated">Abgeschlossen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Complete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 2890997914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create a new label print job that lets you print price labels.</source>
+          <target state="translated">Errichten Sie einen neuen Etikettendruckauftrag, mit dem Sie Preisetiketten drucken können</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Create New Print Job - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 2890997914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Label Print Job</source>
+          <target state="translated">Etikettendruckauftrag erstellen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Create New Print Job - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3099944800 - Action 4259830144 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mark as Open.</source>
@@ -226426,10 +226472,17 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Open - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3099944800 - Action 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open</source>
-          <target state="translated">Offen</target>
+          <source>Set 'Open'</source>
+          <target state="translated">Öffnen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3099944800 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Navigate</source>
+          <target state="translated">Navigieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Category_Category4 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3099944800 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
