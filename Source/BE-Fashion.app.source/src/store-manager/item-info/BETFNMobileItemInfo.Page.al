@@ -334,6 +334,33 @@ page 5232693 "BET FN Mobile Item Info"
                 end;
             }
         }
+        area(Navigation)
+        {
+            action(ModelCard)
+            {
+                ApplicationArea = All;
+                Caption = 'Model Card';
+                Image = Card;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                ToolTip = 'Shows Model Card for the current Item No.';
+                RunObject = Page "BET FN Model Card";
+                RunPageLink = "No." = FIELD("Item No.");
+            }
+            action(ItemVariants)
+            {
+                ApplicationArea = All;
+                Caption = 'Item Variants';
+                Image = ShowList;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                ToolTip = 'Shows Item Variants for current Item No.';
+                RunObject = Page "BET FN Item Search Mob. Vrnts.";
+                RunPageLink = "Item No." = FIELD("Item No.");
+            }
+        }
     }
 
     trigger OnOpenPage()
