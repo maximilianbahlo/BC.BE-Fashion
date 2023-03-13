@@ -111,6 +111,34 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
 
     actions
     {
+        area(Processing)
+        {
+            action("Create New Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Job';
+                ToolTip = 'Create a new label print job that lets you print price labels.';
+                Image = PrintForm;
+
+                trigger OnAction()
+                var
+                    BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+                begin
+                    BETFNLabelPrintJobMgt.CreatePrintJobFromItemVariant(Rec);
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Label Print Job Promoted"; "Create New Print Job")
+                {
+                }
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
