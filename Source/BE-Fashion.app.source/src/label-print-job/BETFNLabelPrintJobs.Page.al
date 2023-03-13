@@ -77,6 +77,27 @@ page 5079320 "BET FN Label Print Jobs"
 
     actions
     {
+        area(Processing)
+        {
+            action("Release and Print All Jobs")
+            {
+                ApplicationArea = All;
+                Image = Print;
+                Caption = 'Release and print all jobs';
+                ToolTip = 'Release and print all jobs.';
+
+                trigger OnAction()
+                begin
+                    ReleaseAndPrintAllJobs();
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref("Release and Print All Jobs_Promoted"; "Release and Print All Jobs")
+            {
+            }
+        }
     }
 
     trigger OnOpenPage()
@@ -94,6 +115,17 @@ page 5079320 "BET FN Label Print Jobs"
     begin
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
+    local procedure ReleaseAndPrintAllJobs()
+    var
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+    begin
+        if Rec.FindSet() then
+            repeat
+                BETFNLabelPrintJobMgt.Release(Rec, true);
+                BETFNLabelPrintJobMgt.PrintLabels(Rec, true);
+            until Rec.Next() = 0;
     end;
 }
 
