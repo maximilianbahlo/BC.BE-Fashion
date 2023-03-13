@@ -1720,6 +1720,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     end;
                     BETFNPriceNotifBuffer.Modify();
                     CompleteOpenPriceMgt(BETFNPriceNotifBuffer, Complete);
+                    BETFNPriceNotifBuffer.Reset();
                 end;
 
         end;

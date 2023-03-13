@@ -7,7 +7,6 @@ page 5407571 "BET FN Price Notif. Worksheet"
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Price Notification Worksheet';
-    Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Price Notif. Buffer";
 
@@ -17,7 +16,6 @@ page 5407571 "BET FN Price Notif. Worksheet"
         {
             repeater(Group)
             {
-                Editable = false;
                 IndentationColumn = Rec.Indentation;
                 ShowAsTree = true;
                 field("Line Type"; Rec."Line Type")
@@ -25,24 +23,28 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     StyleExpr = Style;
+                    Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                     StyleExpr = Style;
+                    Editable = false;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
                     StyleExpr = Style;
+                    Editable = false;
                 }
                 field("Description"; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Name.';
                     StyleExpr = Style;
+                    Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
@@ -50,34 +52,45 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Tooltip = 'Specifies the Status.';
                     StyleExpr = StatusColor;
                     HideValue = HideStatus;
+                    Editable = EditStatus;
+
+                    trigger OnValidate()
+                    begin
+                        CompleteOpenByStatusChange();
+                    end;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Colour Code.';
                     HideValue = HideColorCode;
+                    Editable = false;
                 }
                 field(Inventory; Rec.Inventory)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Inventory.';
+                    Editable = false;
                 }
                 field("Transfer Inventory"; Rec."Transfer Inventory")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Inventory.';
+                    Editable = false;
                 }
                 field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Current Gross Sales Price.';
                     BlankZero = true;
+                    Editable = false;
                 }
                 field("New Gross Sales Price"; Rec."New Gross Sales Price")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Gross Sales Price.';
                     BlankZero = true;
+                    Editable = false;
                 }
             }
         }
@@ -269,18 +282,21 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Style := 'Strong';
                     HideColorCode := true;
                     HideStatus := true;
+                    EditStatus := false;
                 end;
             Rec."Line Type"::"Price Management":
                 begin
                     Style := 'Standard';
                     HideColorCode := true;
                     HideStatus := false;
+                    EditStatus := true;
                 end;
             Rec."Line Type"::"Item":
                 begin
                     Style := 'Standard';
                     HideColorCode := false;
                     HideStatus := false;
+                    EditStatus := true;
                 end;
         end;
 
@@ -421,6 +437,28 @@ page 5407571 "BET FN Price Notif. Worksheet"
         BETFNLabelPrintJobMgt.CreateMultiplePrintJobsFromPriceNotifications(TempBETFNPriceNotifBuffer);
     end;
 
+    local procedure CompleteOpenByStatusChange()
+    var
+        BETFNPriceMgt: Codeunit "BET FN Price Mgt";
+    begin
+        if Rec.Status <> xRec.Status then begin
+            case Rec.Status of
+                Rec.Status::Completed:
+                    begin
+                        
+                        Rec.Status := xRec.Status;
+                        BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
+                    end;
+                Rec.Status::Open:
+                    begin
+                        Rec.Status := xRec.Status;
+                        BETFNPriceMgt.CompleteOpenYesNo(Rec, false);
+                    end;
+            end;
+            CurrPage.Update(false);
+        end;
+    end;
+
     procedure SetLocationFilter(Location: Code[10])
     begin
         LocationFilter := Location;
@@ -437,6 +475,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
         Style: Text;
         HideColorCode: Boolean;
         HideStatus: Boolean;
+        EditStatus: Boolean;
         StatusColor: Text;
         LocationFilter: Code[10];
         StatusFilter: Enum "BET FN Price Mgt Status";
