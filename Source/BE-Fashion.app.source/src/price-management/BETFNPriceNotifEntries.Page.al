@@ -100,6 +100,8 @@ page 5407561 "BET FN Price Notif. Entries"
                 Caption = 'Complete (Selection)';
                 Tooltip = 'Mark as Complete when relabeling is done.';
                 Image = CompleteLine;
+                Gesture = RightSwipe;
+                Scope = Repeater;
 
                 trigger OnAction()
                 var
@@ -118,6 +120,8 @@ page 5407561 "BET FN Price Notif. Entries"
                 Caption = 'Open (Selection)';
                 Tooltip = 'Mark as Open.';
                 Image = NewStatusChange;
+                Gesture = LeftSwipe;
+                Scope = Repeater;
 
                 trigger OnAction()
                 var
