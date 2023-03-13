@@ -129,7 +129,11 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         end;
 
         BETFNMobileItemInfo."Brand Code" := Item."BET FN Brand";
-        Item.CalcFields("BET FN Brand Description");
+
+        Item.CalcFields("BET FN Brand Description", "BET FN Division Description", "BET FN Main Waregroup Desc", "BET FN Item Category Desc",
+        "BET FN FDim1 Description", "BET FN FDim2 Description", "BET FN FDim3 Description", "BET FN FDim4 Description", "BET FN FDim5 Description",
+        "BET FN FDim6 Description", "BET FN FDim7 Description", "BET FN FDim8 Description", "BET FN FDim9 Description", "BET FN FDim10 Description");
+
         BETFNMobileItemInfo."Brand Description" := StrSubstNo('%1', Item."BET FN Brand" + ' ' + Item."BET FN Brand Description");
 
         BETFNMobileItemInfo."Division Code" := Item."BET FN Division";
