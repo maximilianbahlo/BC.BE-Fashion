@@ -491,7 +491,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         NoOfKLTs_L: Integer;
         NoOfWhseShipmentsToCollect_L: Integer;
+        IsHandled: Boolean;
+        ReturnValue: Code[20];
     begin
+        OnBeforeCollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, LocationCode_P, ReturnValue, IsHandled);
+        If IsHandled then
+            exit(ReturnValue);
         //Am Status WA Picking Typ, wird erkannt, ob ein WA Multi ist oder nicht
         //Der Status kann manuell bzw. wird noch automatisch bei Freigabe gerechnet anhand Parameter
         NoOfWhseShipmentsToCollect_L := 0; //falls in einer Einrichtung eine BEschränkung gemacht werden möchte, max N Container für einen Waagen
@@ -896,6 +901,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalcIsMultiOrder(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsMultiOrder: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCollectWhseShipmentsForMultiPicking(PickingCarriageHeader: Record "BET FN Picking Carriage Header"; LocationCode: Code[10]; var ReturnValue: Code[20]; var IsHandled: Boolean)
     begin
     end;
 }
