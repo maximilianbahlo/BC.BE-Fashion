@@ -975,6 +975,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if old Session Events should be deleted.';
                 }
+                field("Delete EDI Event Journals"; Rec."Delete EDI Event Journals")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if old EDI Event Journals should be deleted.';
+                }
                 field("Allow Trans. Ship. Del. Before"; Rec."Allow Trans. Ship. Del. Before")
                 {
                     ApplicationArea = All;

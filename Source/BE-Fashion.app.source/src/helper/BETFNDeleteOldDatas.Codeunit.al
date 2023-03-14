@@ -10,106 +10,128 @@ codeunit 5407528 "BET FN Delete Old Datas"
         ClearJobQuery();
         ClearPrintjobs();
         ClearPickingProposals();
+        ClearEDIEventJournal();
     end;
 
     procedure ClearPrintjobs()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
-        DeleteDate_L: Date;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        DeleteDate: Date;
     begin
-        FashionSetup_LT.Get();
-        if Format(FashionSetup_LT."Delete Printjobs") = '' then
+        BETFNFashionSetup.Get();
+        if Format(BETFNFashionSetup."Delete Printjobs") = '' then
             exit;
 
-        DeleteDate_L := CalcDate(FashionSetup_LT."Delete Printjobs", Today());
-        if DeleteDate_L >= Today() then
+        DeleteDate := CalcDate(BETFNFashionSetup."Delete Printjobs", Today());
+        if DeleteDate >= Today() then
             exit;
 
         // beterna THK 28.04.20...
-        LabelPrintJobHeader_LT.Reset();
-        LabelPrintJobHeader_LT.SetRange("Document Date", 0D, DeleteDate_L);
-        if not LabelPrintJobHeader_LT.IsEmpty then
-            LabelPrintJobHeader_LT.DeleteAll(true);
+        BETFNLabelPrintJobHeader.Reset();
+        BETFNLabelPrintJobHeader.SetRange("Document Date", 0D, DeleteDate);
+        if not BETFNLabelPrintJobHeader.IsEmpty then
+            BETFNLabelPrintJobHeader.DeleteAll(true);
         // ...beterna THK 28.04.20
     end;
 
     procedure ClearJobQuery()
     var
-        JobQueueEntry_LT: Record "Job Queue Entry";
-        JobQueueLogEntry_LT: Record "Job Queue Log Entry";
-        EmptyDateFormula_L: DateFormula;
-        DeleteDateTime_L: DateTime;
-        ZeroDateTime_L: DateTime;
-        DeleteDate_L: Date;
+        JobQueueEntry: Record "Job Queue Entry";
+        JobQueueLogEntry: Record "Job Queue Log Entry";
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        EmptyDateFormula: DateFormula;
+        DeleteDateTime: DateTime;
+        ZeroDateTime: DateTime;
+        DeleteDate: Date;
     begin
-        Clear(EmptyDateFormula_L);
-        JobQueueEntry_LT.Reset();
-        JobQueueEntry_LT.SetFilter("BET FN Del Date Form Job Q L", '<>%1', EmptyDateFormula_L);
-        if JobQueueEntry_LT.FindSet(false, false) then begin
+        Clear(EmptyDateFormula);
+        JobQueueEntry.Reset();
+        JobQueueEntry.SetFilter("BET FN Del Date Form Job Q L", '<>%1', EmptyDateFormula);
+        if JobQueueEntry.FindSet(false, false) then begin
             repeat
-                DeleteDate_L := CalcDate(JobQueueEntry_LT."BET FN Del Date Form Job Q L", Today());
+                DeleteDate := CalcDate(JobQueueEntry."BET FN Del Date Form Job Q L", Today());
 
-                ZeroDateTime_L := CreateDateTime(0D, 0T);
-                DeleteDateTime_L := CreateDateTime(DeleteDate_L, 0T);
-                if DeleteDate_L >= Today() then
+                ZeroDateTime := CreateDateTime(0D, 0T);
+                DeleteDateTime := CreateDateTime(DeleteDate, 0T);
+                if DeleteDate >= Today() then
                     exit;
 
-                JobQueueLogEntry_LT.Reset();
-                JobQueueLogEntry_LT.SetRange(ID, JobQueueEntry_LT.ID);
-                JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Success);
-                JobQueueLogEntry_LT.SetRange("Start Date/Time", ZeroDateTime_L, DeleteDateTime_L);
-                if not JobQueueLogEntry_LT.IsEmpty() then
-                    JobQueueLogEntry_LT.DeleteAll(true);
+                JobQueueLogEntry.Reset();
+                JobQueueLogEntry.SetRange(ID, JobQueueEntry.ID);
+                JobQueueLogEntry.SetRange(Status, JobQueueLogEntry.Status::Success);
+                JobQueueLogEntry.SetRange("Start Date/Time", ZeroDateTime, DeleteDateTime);
+                if not JobQueueLogEntry.IsEmpty() then
+                    JobQueueLogEntry.DeleteAll(false);
 
-            until JobQueueEntry_LT.Next() = 0;
+            until JobQueueEntry.Next() = 0;
         end;
     end;
 
     procedure ClearPickingProposals()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
-        DeleteDate_L: Date;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header";
+        DeleteDate: Date;
     begin
-        FashionSetup_LT.Get();
-        if Format(FashionSetup_LT."Delete Picking Proposals") = '' then
+        BETFNFashionSetup.Get();
+        if Format(BETFNFashionSetup."Delete Picking Proposals") = '' then
             exit;
 
-        DeleteDate_L := CalcDate(FashionSetup_LT."Delete Picking Proposals", Today());
-        if DeleteDate_L >= Today() then
+        DeleteDate := CalcDate(BETFNFashionSetup."Delete Picking Proposals", Today());
+        if DeleteDate >= Today() then
             exit;
 
-        PickingProposalHeader_LT.Reset();
-        PickingProposalHeader_LT.SetRange("Creation Date", 0D, DeleteDate_L);
-        if not PickingProposalHeader_LT.IsEmpty() then
-            PickingProposalHeader_LT.DeleteAll(true);
+        BETFNPickingProposalHeader.Reset();
+        BETFNPickingProposalHeader.SetRange("Creation Date", 0D, DeleteDate);
+        if not BETFNPickingProposalHeader.IsEmpty() then
+            BETFNPickingProposalHeader.DeleteAll(true);
+    end;
+
+    procedure ClearEDIEventJournal()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        DeleteDate: Date;
+    begin
+        BETFNFashionSetup.Get();
+        if Format(BETFNFashionSetup."Delete EDI Event Journals") = '' then
+            exit;
+
+        DeleteDate := CalcDate(BETFNFashionSetup."Delete EDI Event Journals", Today());
+        if DeleteDate >= Today() then
+            exit;
+
+        BETFNEDIEventJournal.Reset();
+        BETFNEDIEventJournal.SetRange(SystemCreatedAt, 0DT, CreateDateTime(DeleteDate, 0T));
+        if not BETFNEDIEventJournal.IsEmpty() then
+            BETFNEDIEventJournal.DeleteAll(true);
     end;
 
     [Obsolete('Pending removal - the records in table Session Event can be deleted by setting the parameter SessionEventTableRetainInterval on the Business Central Server Instance', '20.2')]
     procedure ClearSessionEvents()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SessionEvent_LT: Record "Session Event";
-        DeleteDate_L: Date;
-        TIme_L: Time;
-        DeleteDateTime_L: DateTime;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        SessionEvent: Record "Session Event";
+        DeleteDate: Date;
+        TIme: Time;
+        DeleteDateTime: DateTime;
     begin
-        FashionSetup_LT.Get();
-        if Format(FashionSetup_LT."Delete Session Events") = '' then
+        BETFNFashionSetup.Get();
+        if Format(BETFNFashionSetup."Delete Session Events") = '' then
             exit;
 
-        DeleteDate_L := CalcDate(FashionSetup_LT."Delete Session Events", Today());
-        if DeleteDate_L >= Today() then
+        DeleteDate := CalcDate(BETFNFashionSetup."Delete Session Events", Today());
+        if DeleteDate >= Today() then
             exit;
 
-        Clear(TIme_L);
-        DeleteDateTime_L := CreateDateTime(DeleteDate_L, TIme_L);
+        Clear(TIme);
+        DeleteDateTime := CreateDateTime(DeleteDate, TIme);
 
-        SessionEvent_LT.Reset();
-        SessionEvent_LT.SetRange("Event Datetime", 0DT, DeleteDateTime_L);
-        if not SessionEvent_LT.IsEmpty() then
-            SessionEvent_LT.DeleteAll(true);
+        SessionEvent.Reset();
+        SessionEvent.SetRange("Event Datetime", 0DT, DeleteDateTime);
+        if not SessionEvent.IsEmpty() then
+            SessionEvent.DeleteAll(false);
     end;
 }
 

@@ -677,6 +677,12 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Delete Session Events';
             Description = 'BEDAV SF 15.03.16';
         }
+        field(126; "Delete EDI Event Journals"; DateFormula)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Delete EDI Event Journals';
+            Description = 'Delete EDI Event Journals';
+        }
         field(130; "Freight List Nos."; Code[20])
         {
             Caption = 'Freight List Nos.';
