@@ -550,7 +550,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit('');
     end;
 
-    local procedure WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
+    procedure WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
@@ -567,7 +567,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
     end;
 
-    local procedure AddWhseShptHeader(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header")
+    procedure AddWhseShptHeader(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header")
     begin
         if not WarehouseShipmentHeader_PTT.Get(WarehouseShipmentHeader_LT."No.") then begin
             WarehouseShipmentHeader_PTT.Init();
@@ -577,7 +577,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
     end;
 
-    local procedure CreateWhsePickFromWhseWorksheetLine(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; LocationCode_P: Code[10]): Code[20]
+    procedure CreateWhsePickFromWhseWorksheetLine(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; LocationCode_P: Code[10]): Code[20]
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WhseShipmentsCreatePick_LR: Report "BET FN Whse Shipments Crt Pick";
