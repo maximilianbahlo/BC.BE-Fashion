@@ -1654,8 +1654,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         Customer: Record Customer;
         CustPriceGrErr: Label 'Cust. Price Group is empty on Customer %1', Comment = '%1 is Customer No. of Bill to Customer of SLSRPT Header';
     begin
-        If not Customer.Get(INSLSRPTHeader."Bill-to Customer No.") then
-            INSLSRPTLine.WriteError(INSLSRPTHeader.FieldCaption("Bill-to Customer No."));
+
+        If not Customer.Get(INSLSRPTLine."Bill-to Customer No.") then
+            If not Customer.Get(INSLSRPTHeader."Bill-to Customer No.") then
+                INSLSRPTLine.WriteError(INSLSRPTHeader.FieldCaption("Bill-to Customer No."));
 
         if Customer."Customer Price Group" = '' then
             INSLSRPTLine.WriteError(StrSubstNo(CustPriceGrErr, Customer."No."));
