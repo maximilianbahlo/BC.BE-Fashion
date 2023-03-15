@@ -28,7 +28,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         Tooltip = 'Specifies the Item No. Filter.';
                         Caption = 'Item No. Filter';
                         QuickEntry = false;
-                        Importance = Additional;
+                        ShowMandatory = true;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -54,7 +54,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         Tooltip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Filter';
                         QuickEntry = false;
-                        Importance = Additional;
+                        ShowMandatory = true;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -143,6 +143,19 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         trigger OnValidate()
                         begin
                             LocationFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Show Sale"; ShowSale_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the sales will be shown.';
+                        Caption = 'Show Sales';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                            StartCalcualtion();
                         end;
                     }
                 }
@@ -295,6 +308,32 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     CurrPage.SubForm.Page.PrintInventoryMatrix();
                 end;
             }
+            action("Clear Filters")
+            {
+                ApplicationArea = All;
+                Caption = 'Clear Filters';
+                Tooltip = 'Clear Filters';
+                Image = ClearFilter;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                Gesture = LeftSwipe;
+
+                trigger OnAction()
+                begin
+                    Clear(ItemNoFilter_G);
+                    Clear(Rec."Item No. Filter");
+
+                    Clear(ColourFilter_G);
+                    Clear(Rec."Colour Filter");
+
+                    Clear(LocationFilter_G);
+                    Clear(Rec."Location Filter");
+
+                    Clear(SizeRunFilter_G);
+                    Clear(Rec."Size Run Filter");
+                end;
+            }
         }
     }
 
@@ -403,8 +442,9 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         BETFNMobStoremanagerSetup.Get();
 
         CurrPage.SaveRecord();
+        CurrPage.SubForm.Page.SetLineTypeVisible(ShowSale_G);
         CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
-        CurrPage.SubForm.Page.SetStoremanagerLocationSorting(BETFNMobStoremanagerSetup."Type of Sorting"); // #todo add value from setup
+        CurrPage.SubForm.Page.SetStoremanagerLocationSorting(BETFNMobStoremanagerSetup."Type of Sorting");
         CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec, ShowInventory_G, ShowSale_G, ShowPurchase_G, ShowSalesOrder_G,
                                                           ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
     end;

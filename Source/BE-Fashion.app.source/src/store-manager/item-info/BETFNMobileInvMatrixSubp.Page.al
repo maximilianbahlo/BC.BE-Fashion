@@ -80,8 +80,9 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Line Type.';
                     Editable = false;
-                    Visible = false;
+                    Visible = LineTypeVisible;
                     StyleExpr = StyleTxt_G;
+                    Width = 10;
                 }
                 field(Text; Rec.Text)
                 {
@@ -676,6 +677,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         Field39Editable_G: Boolean;
         [InDataSet]
         Field40Editable_G: Boolean;
+        LineTypeVisible: Boolean;
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
 
     /// <summary>
@@ -913,6 +915,11 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
+    end;
+
+    procedure SetLineTypeVisible(LineTypeVisibleParam: Boolean)
+    begin
+        LineTypeVisible := LineTypeVisibleParam;
     end;
 }
 
