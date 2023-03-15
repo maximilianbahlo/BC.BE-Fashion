@@ -194,10 +194,16 @@ codeunit 5079300 "BET FN Create Items From Order"
             Item."BET FN FDim8" := PurchaseLine."BET FN FDim8";
             Item."BET FN FDim9" := PurchaseLine."BET FN FDim9";
             Item."BET FN FDim10" := PurchaseLine."BET FN FDim10";
+
+            OnBeforeModifyNewItem(Item, PurchaseLine);
             Item.Modify();
+            OnAfterModifyNewItem(Item, PurchaseLine);
         end;
 
-        if PurchaseLine."BET FN Size Run" <> '' then begin
+        IsHandled := false;
+        OnBeforeSizeRunHandling(Item, PurchaseLine, IsHandled);
+
+        if (not IsHandled) and (PurchaseLine."BET FN Size Run" <> '') then begin
             if not BETFNSizeRunsAssigned.Get(PurchaseLine."BET FN Size Run", NewNoItemNo) then begin
                 BETFNSizeRunsAssigned.Init();
                 BETFNSizeRunsAssigned."Size Run" := PurchaseLine."BET FN Size Run";
@@ -207,8 +213,11 @@ codeunit 5079300 "BET FN Create Items From Order"
             end;
         end;
 
+        IsHandled := false;
+        OnBeforeColourHandling(Item, PurchaseLine, IsHandled);
+
         // BEDAV USC 16.10.15 + 05.11.15...
-        if PurchaseLine."BET FN Colour" <> '' then begin
+        if (not IsHandled) and (PurchaseLine."BET FN Colour" <> '') then begin
             // Farben zugeordnet
             if not BETFNColoursAssigned.Get(Item."No.", PurchaseLine."BET FN Colour") then begin
                 BETFNColoursAssigned.Init();
@@ -773,6 +782,26 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCopyGlobalDimensionsFromPurchaseLine(var Item: Record Item; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyNewItem(var Item: Record Item; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyNewItem(var Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSizeRunHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeColourHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }
