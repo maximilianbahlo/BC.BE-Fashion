@@ -1447,7 +1447,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         end;
     end;
 
-    procedure GetInventoryQty(Company_P: Text[30]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; ColourCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationFilter_P: Text[1024]; SetItemLederEntryTypeFilter_P: Boolean; ItemLederEntryTypeFilter_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]) Quantity_RP: Decimal
+    procedure GetInventoryQty(Company_P: Text[30]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationFilter_P: Text[1024]; SetItemLederEntryTypeFilter_P: Boolean; ItemLederEntryTypeFilter_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]) Quantity_RP: Decimal
     var
         ValueEntry_LT: Record "Value Entry";
         InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
@@ -1525,7 +1525,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         end;
     end;
 
-    procedure CalcAVQ(CompanyName_P: Text[30]; ItemNo_P: Code[20]; ColourCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationCode_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]; SuspendRound_P: Boolean): Decimal
+    procedure CalcAVQ(CompanyName_P: Text[30]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationCode_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]; SuspendRound_P: Boolean): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
         Inventory_L: Decimal;
@@ -1740,7 +1740,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     end;
 
-    local procedure GetCurrentInventory(ItemNo_P: Code[20]; LocationCode_P: Code[10]; ColourCode_P: Code[10]): Decimal
+    local procedure GetCurrentInventory(ItemNo_P: Code[20]; LocationCode_P: Code[10]; ColourCode_P: Code[35]): Decimal
     var
         Item_LT: Record Item;
     begin
