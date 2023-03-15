@@ -19,6 +19,10 @@ page 5232590 "BET FN Mobile Storemanager RC"
             {
                 ApplicationArea = All;
             }
+            part("BET FN Loc. Sale Qty. per Mth."; "BET FN Loc. Sale Qty. per Mth.")
+            {
+                ApplicationArea = All;
+            }
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
