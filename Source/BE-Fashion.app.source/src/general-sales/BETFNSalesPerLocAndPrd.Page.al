@@ -344,7 +344,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
             }
             action("Previous Set")

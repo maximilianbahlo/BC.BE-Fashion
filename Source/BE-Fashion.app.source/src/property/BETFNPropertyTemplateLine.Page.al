@@ -99,12 +99,12 @@ page 5138715 "BET FN Property Template Line"
         {
             group("&Property")
             {
-                Caption = '&Property';
+                Caption = 'Property';
                 action("&Descriptions")
                 {
                     ApplicationArea = All;
-                    Caption = '&Descriptions';
-                    Tooltip = '&Descriptions';
+                    Caption = 'Descriptions';
+                    ToolTip = 'Descriptions';
                     Image = View;
                     RunObject = Page "BET FN Property Text Header";
                     RunPageLink = Code = FIELD(Code);

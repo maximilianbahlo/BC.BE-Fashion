@@ -203,8 +203,8 @@ page 5138687 "BET FN Model Procedure Card"
             action("&Create Document")
             {
                 ApplicationArea = All;
-                Caption = '&Create Document';
-                Tooltip = '&Create Document';
+                Caption = 'Create Document';
+                ToolTip = 'Create Document';
                 Image = NewDocument;
 
                 trigger OnAction()
@@ -234,8 +234,8 @@ page 5138687 "BET FN Model Procedure Card"
             action("&Show Document")
             {
                 ApplicationArea = All;
-                Caption = '&Show Document';
-                Tooltip = '&Show Document';
+                Caption = 'Show Document';
+                ToolTip = 'Show Document';
                 Image = View;
 
                 trigger OnAction()

@@ -346,12 +346,12 @@ page 5079460 "BET FN IN ORDERS List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN ORDERS (Selection)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN ORDERS (Selection)';
-                    Tooltip = 'Check &IN ORDERS (Selection)';
+                    Caption = 'Check IN ORDERS (Selection)';
+                    ToolTip = 'Check IN ORDERS (Selection)';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -385,8 +385,8 @@ page 5079460 "BET FN IN ORDERS List"
                 action("&Verarbeite IN ORDERS (Selection)")
                 {
                     ApplicationArea = All;
-                    Caption = '&Verarbeite IN ORDERS (Selection)';
-                    Tooltip = '&Verarbeite IN ORDERS (Selection)';
+                    Caption = 'Verarbeite IN ORDERS (Selection)';
+                    ToolTip = 'Verarbeite IN ORDERS (Selection)';
                     Image = NewDocument;
                     ShortCutKey = 'Ctrl+2';
                     Visible = false;
@@ -425,8 +425,8 @@ page 5079460 "BET FN IN ORDERS List"
                 action("&Process IN ORDERS (Selection)")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process IN ORDERS (Selection)';
-                    Tooltip = '&Process IN ORDERS (Selection)';
+                    Caption = 'Process IN ORDERS (Selection)';
+                    ToolTip = 'Process IN ORDERS (Selection)';
                     Image = NewDocument;
                     ShortCutKey = 'Ctrl+2';
 

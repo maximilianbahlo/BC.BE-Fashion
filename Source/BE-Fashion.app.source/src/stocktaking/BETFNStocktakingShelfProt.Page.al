@@ -97,12 +97,12 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create &Areas")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Areas';
-                    Tooltip = 'Create &Areas';
+                    Caption = 'Create Areas';
+                    ToolTip = 'Create Areas';
                     Image = NewBranch;
 
                     trigger OnAction()
@@ -138,8 +138,8 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 action("&Transfer Phys. Inventory")
                 {
                     ApplicationArea = All;
-                    Caption = '&Transfer Phys. Inventory';
-                    Tooltip = '&Transfer Phys. Inventory';
+                    Caption = 'Transfer Phys. Inventory';
+                    ToolTip = 'Transfer Phys. Inventory';
                     Image = PhysicalInventory;
 
                     trigger OnAction()
@@ -153,12 +153,12 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
             }
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("&Area Label")
                 {
                     ApplicationArea = All;
-                    Caption = '&Area Label';
-                    Tooltip = '&Area Label';
+                    Caption = 'Area Label';
+                    ToolTip = 'Area Label';
                     Image = Print;
 
                     trigger OnAction()
@@ -174,8 +174,8 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 action("Area &Difference List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Area &Difference List';
-                    Tooltip = 'Area &Difference List';
+                    Caption = 'Area Difference List';
+                    ToolTip = 'Area Difference List';
                     Image = PrintChecklistReport;
 
                     trigger OnAction()

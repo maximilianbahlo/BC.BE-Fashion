@@ -95,8 +95,8 @@ page 5407692 "BET FN MDE Warehouse Statistic"
             action("&Details")
             {
                 ApplicationArea = All;
-                Caption = '&Details';
-                Tooltip = '&Details';
+                Caption = 'Details';
+                ToolTip = 'Details';
                 Image = Statistics;
 
                 trigger OnAction()

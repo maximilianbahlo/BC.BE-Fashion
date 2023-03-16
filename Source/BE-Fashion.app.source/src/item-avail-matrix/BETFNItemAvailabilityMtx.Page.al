@@ -598,7 +598,7 @@ page 5232545 "BET FN Item Availability Mtx"
         {
             group(FnBtn)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Calculate)
                 {
                     ApplicationArea = All;

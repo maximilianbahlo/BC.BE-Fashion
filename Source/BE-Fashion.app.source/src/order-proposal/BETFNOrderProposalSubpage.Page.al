@@ -209,7 +209,7 @@ page 5232712 "BET FN Order Proposal Subpage"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("Sales Orders")
                 {
                     ApplicationArea = All;

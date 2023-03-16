@@ -78,12 +78,12 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
         {
             group("Model &BOM")
             {
-                Caption = 'Model &BOM';
+                Caption = 'Model BOM';
                 action("Prod. &BOM (Details)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Prod. &BOM (Details)';
-                    Tooltip = 'Prod. &BOM (Details)';
+                    Caption = 'Prod. BOM (Details)';
+                    ToolTip = 'Prod. BOM (Details)';
                     Image = BOM;
                     RunObject = Page "BET FN Prod BOM Variant";
                     RunPageLink = "No." = FIELD("No.");
@@ -94,8 +94,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 action("&Colour Matrix")
                 {
                     ApplicationArea = All;
-                    Caption = '&Colour Matrix';
-                    Tooltip = '&Colour Matrix';
+                    Caption = 'Colour Matrix';
+                    ToolTip = 'Colour Matrix';
                     Image = AnalysisViewDimension;
 
                     trigger OnAction()
@@ -109,8 +109,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 action("Size &matrix")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size &matrix';
-                    Tooltip = 'Size &matrix';
+                    Caption = 'Size matrix';
+                    ToolTip = 'Size matrix';
                     Image = AnalysisView;
 
                     trigger OnAction()
@@ -170,12 +170,12 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
         {
             group("&Functions")
             {
-                Caption = '&Functions';
+                Caption = 'Functions';
                 action("&BOM Model Variants create")
                 {
                     ApplicationArea = All;
-                    Caption = '&BOM Model Variants create';
-                    Tooltip = '&BOM Model Variants create';
+                    Caption = 'BOM Model Variants create';
+                    ToolTip = 'BOM Model Variants create';
                     Image = BulletList;
 
                     trigger OnAction()

@@ -215,8 +215,8 @@ page 5079469 "BET FN IN SLSRPT List"
             action("2 - Check &IN SLSRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - Check &IN SLSRPT (Selection)';
-                Tooltip = '2 - Check &IN SLSRPT (Selection)';
+                Caption = '2 - Check IN SLSRPT (Selection)';
+                ToolTip = '2 - Check IN SLSRPT (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
 
@@ -235,8 +235,8 @@ page 5079469 "BET FN IN SLSRPT List"
             action("2 - &Verarbeite IN SLSRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Verarbeite IN SLSRPT (Selection)';
-                Tooltip = '2 - &Verarbeite IN SLSRPT (Selection)';
+                Caption = '2 - Verarbeite IN SLSRPT (Selection)';
+                ToolTip = '2 - Verarbeite IN SLSRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
                 Visible = false;
@@ -260,8 +260,8 @@ page 5079469 "BET FN IN SLSRPT List"
             action("2 - &Process IN SLSRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Process IN SLSRPT (Selection)';
-                Tooltip = '2 - &Process IN SLSRPT (Selection)';
+                Caption = '2 - Process IN SLSRPT (Selection)';
+                ToolTip = '2 - Process IN SLSRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
 

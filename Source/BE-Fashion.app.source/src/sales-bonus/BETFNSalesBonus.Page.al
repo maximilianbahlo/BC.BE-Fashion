@@ -51,12 +51,12 @@ page 5079347 "BET FN Sales Bonus"
         {
             group("&Sales Bonus")
             {
-                Caption = '&Sales Bonus';
+                Caption = 'Sales Bonus';
                 action("&Item")
                 {
                     ApplicationArea = All;
-                    Caption = '&Item';
-                    Tooltip = '&Item';
+                    Caption = 'Item';
+                    ToolTip = 'Item';
                     Image = ViewPage;
                     RunObject = Page "BET FN Sales Bonus Item";
                     RunPageLink = "Bonus Code" = FIELD(Code);

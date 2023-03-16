@@ -185,8 +185,8 @@ page 5232672 "BET FN Quality Check Subpage"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "BET FN Quality Check Comments";
                     RunPageLink = "No." = FIELD("Document No."),

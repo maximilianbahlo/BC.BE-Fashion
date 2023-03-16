@@ -167,8 +167,8 @@ page 5079495 "BET FN IN DESADV List"
             action("1 - Check &IN DESADV (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '1 - Check &IN DESADV (Selection)';
-                Tooltip = '1 - Check &IN DESADV (Selection)';
+                Caption = '1 - Check IN DESADV (Selection)';
+                ToolTip = '1 - Check IN DESADV (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
 
@@ -187,8 +187,8 @@ page 5079495 "BET FN IN DESADV List"
             action("2 - &Verarbeite IN DESADV (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Verarbeite IN DESADV (Selection)';
-                Tooltip = '2 - &Verarbeite IN DESADV (Selection)';
+                Caption = '2 - Verarbeite IN DESADV (Selection)';
+                ToolTip = '2 - Verarbeite IN DESADV (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
                 ObsoleteState = Pending;

@@ -277,7 +277,7 @@ page 5232557 "BET FN Advice"
         {
             group("&Advice")
             {
-                Caption = '&Advice';
+                Caption = 'Advice';
                 action("Posted Advices")
                 {
                     ApplicationArea = All;
@@ -308,7 +308,7 @@ page 5232557 "BET FN Advice"
                 action("Create Whs. Receipt")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Whse. Receipt';
+                    Caption = 'Create Whse. Receipt';
                     ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
                     Image = NewReceipt;
 
@@ -353,7 +353,7 @@ page 5232557 "BET FN Advice"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 action("Post (Qty. to ship)")
                 {
                     ApplicationArea = All;

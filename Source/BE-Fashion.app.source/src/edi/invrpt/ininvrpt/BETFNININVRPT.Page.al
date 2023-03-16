@@ -464,8 +464,8 @@ page 5079472 "BET FN IN INVRPT"
             action("&Navigate")
             {
                 ApplicationArea = All;
-                Caption = '&Navigate';
-                Tooltip = '&Navigate';
+                Caption = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
 
                 trigger OnAction()
@@ -478,12 +478,12 @@ page 5079472 "BET FN IN INVRPT"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN INVRPT")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN INVRPT';
-                    Tooltip = 'Check &IN INVRPT';
+                    Caption = 'Check IN INVRPT';
+                    ToolTip = 'Check IN INVRPT';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 

@@ -88,12 +88,12 @@ page 5138721 "BET FN Accessory Card"
         {
             group("&Accessory")
             {
-                Caption = '&Accessory';
+                Caption = 'Accessory';
                 action("&Producer")
                 {
                     ApplicationArea = All;
-                    Caption = '&Producer';
-                    Tooltip = '&Producer';
+                    Caption = 'Producer';
+                    ToolTip = 'Producer';
                     Image = Production;
                     RunObject = Page "BET FN Material Producer";
                     RunPageLink = Type = CONST(Accessoire),
@@ -107,8 +107,8 @@ page 5138721 "BET FN Accessory Card"
             action("&External Attachments")
             {
                 ApplicationArea = All;
-                Caption = '&External Attachments';
-                Tooltip = '&External Attachments';
+                Caption = 'External Attachments';
+                ToolTip = 'External Attachments';
                 Image = Attachments;
 
                 trigger OnAction()

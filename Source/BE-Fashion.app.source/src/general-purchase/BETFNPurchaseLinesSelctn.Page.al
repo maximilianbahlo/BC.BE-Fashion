@@ -377,7 +377,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("Show Document")
                 {
                     ApplicationArea = All;
@@ -413,7 +413,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Statistic)
                 {
                     ApplicationArea = All;
@@ -436,7 +436,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
             action("&Reset Filter")
             {
                 ApplicationArea = All;
-                Caption = '&Reset Filter';
+                Caption = 'Reset Filter';
                 Tooltip = 'Reset Filter';
                 Image = ClearFilter;
 
@@ -448,7 +448,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
             action("&Activate Filter")
             {
                 ApplicationArea = All;
-                Caption = '&Activate Filter';
+                Caption = 'Activate Filter';
                 Tooltip = 'Activate Filter';
                 Image = FilterLines;
 

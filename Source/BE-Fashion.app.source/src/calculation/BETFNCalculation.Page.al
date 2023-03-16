@@ -431,7 +431,7 @@ page 5138673 "BET FN Calculation"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Fill Calculation BOM from BOM")
                 {
                     ApplicationArea = All;

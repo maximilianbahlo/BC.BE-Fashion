@@ -48,7 +48,7 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
             action("BET FN Matri&x Input")
             {
                 ApplicationArea = All;
-                Caption = 'Matri&x Input';
+                Caption = 'Matrix Input';
                 Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+M';

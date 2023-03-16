@@ -97,7 +97,7 @@ page 5407694 "BET FN MDE Package Statistic"
             action("&Details")
             {
                 ApplicationArea = All;
-                Caption = '&Details';
+                Caption = 'Details';
                 Image = Statistics;
                 ToolTip = 'Specifies the Package Line for one Package.';
 

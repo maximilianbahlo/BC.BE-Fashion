@@ -205,7 +205,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
             action(SourceDocument)
             {
                 ApplicationArea = All;
-                Caption = '&Source Document';
+                Caption = 'Source Document';
                 ToolTip = 'Source Document.';
                 Image = SourceDocLine;
 
@@ -226,13 +226,13 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
             }
             group(Functions)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action(ReleaseSelected2)
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&lease (Selected)';
-                    ToolTip = 'Re&lease (Selected).';
+                    Caption = 'Release (Selected)';
+                    ToolTip = 'Release (Selected).';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -243,8 +243,8 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 action(ReopenSelected2)
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&open (Selected)';
-                    ToolTip = 'Re&open (Selected).';
+                    Caption = 'Reopen (Selected)';
+                    ToolTip = 'Reopen (Selected).';
                     Image = ReOpen;
 
                     trigger OnAction()

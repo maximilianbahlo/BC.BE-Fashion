@@ -169,14 +169,14 @@ page 5407511 "BET FN Scanpage Package Weight"
         {
             group("&Shipment")
             {
-                Caption = '&Shipment';
+                Caption = 'Shipment';
                 Image = Shipment;
             }
             action(PackageTracking_N)
             {
                 ApplicationArea = All;
-                Caption = 'Scan &Tracking';
-                Tooltip = 'Scan &Tracking';
+                Caption = 'Scan Tracking';
+                ToolTip = 'Scan Tracking';
                 Image = Track;
 
                 trigger OnAction()

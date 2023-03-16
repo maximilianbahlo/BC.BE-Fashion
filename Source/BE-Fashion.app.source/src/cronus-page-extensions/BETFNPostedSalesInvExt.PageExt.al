@@ -146,8 +146,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             action("BET FN Sales &Orders")
             {
                 ApplicationArea = All;
-                Caption = 'Sales &Orders';
-                Tooltip = 'Sales &Orders';
+                Caption = 'Sales Orders';
+                ToolTip = 'Sales Orders';
                 Image = SalesInvoice;
 
                 trigger OnAction()
@@ -160,8 +160,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             action("BET FN A&rchived Sales Orders")
             {
                 ApplicationArea = All;
-                Caption = 'A&rchived Sales Orders';
-                Tooltip = 'A&rchived Sales Orders';
+                Caption = 'Archived Sales Orders';
+                ToolTip = 'Archived Sales Orders';
                 Image = Archive;
 
                 trigger OnAction()

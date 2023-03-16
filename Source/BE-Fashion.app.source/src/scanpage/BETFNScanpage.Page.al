@@ -120,8 +120,8 @@ page 5407507 "BET FN Scanpage"
             action(CreatePackage_N)
             {
                 ApplicationArea = All;
-                Caption = '&Create Package';
-                Tooltip = '&Create Package';
+                Caption = 'Create Package';
+                ToolTip = 'Create Package';
                 Image = NewItem;
 
                 trigger OnAction()
@@ -134,8 +134,8 @@ page 5407507 "BET FN Scanpage"
             action(RetoureScan_N)
             {
                 ApplicationArea = All;
-                Caption = '&Retoure Scanning';
-                Tooltip = '&Retoure Scanning';
+                Caption = 'Retoure Scanning';
+                ToolTip = 'Retoure Scanning';
                 Image = Delete;
 
                 trigger OnAction()
@@ -148,8 +148,8 @@ page 5407507 "BET FN Scanpage"
             action(PackageWeighing_N)
             {
                 ApplicationArea = All;
-                Caption = '&Weighing Package';
-                Tooltip = '&Weighing Package';
+                Caption = 'Weighing Package';
+                ToolTip = 'Weighing Package';
                 Image = Balance;
 
                 trigger OnAction()
@@ -162,8 +162,8 @@ page 5407507 "BET FN Scanpage"
             action(PackageTracking_N)
             {
                 ApplicationArea = All;
-                Caption = 'Scan &Tracking';
-                Tooltip = 'Scan &Tracking';
+                Caption = 'Scan Tracking';
+                ToolTip = 'Scan Tracking';
                 Image = Track;
 
                 trigger OnAction()
@@ -176,8 +176,8 @@ page 5407507 "BET FN Scanpage"
             #region [pmde]
             action("Repack &Container to Package")
             {
-                Caption = 'Repack &Container to Package';
-                ToolTip = 'Repack &Container to Package.';
+                Caption = 'Repack Container to Package';
+                ToolTip = 'Repack Container to Package.';
                 Image = PickLines;
                 ApplicationArea = All;
 
@@ -190,8 +190,8 @@ page 5407507 "BET FN Scanpage"
             }
             action("Repack &One Item Orders")
             {
-                Caption = 'Repack &One Item Orders';
-                ToolTip = 'Repack &One Item Orders.';
+                Caption = 'Repack One Item Orders';
+                ToolTip = 'Repack One Item Orders.';
                 Image = PickWorksheet;
                 ApplicationArea = All;
 
@@ -206,8 +206,8 @@ page 5407507 "BET FN Scanpage"
             action(PStatistic_N)
             {
                 ApplicationArea = All;
-                Caption = '&Pack. Statistic';
-                Tooltip = '&Pack. Statistic';
+                Caption = 'Pack. Statistic';
+                ToolTip = 'Pack. Statistic';
                 Image = Statistics;
 
                 trigger OnAction()
@@ -220,8 +220,8 @@ page 5407507 "BET FN Scanpage"
             action(Statistic_N)
             {
                 ApplicationArea = All;
-                Caption = '&WS Statistic';
-                Tooltip = '&WS Statistic';
+                Caption = 'WS Statistic';
+                ToolTip = 'WS Statistic';
                 Image = Statistics;
 
                 trigger OnAction()

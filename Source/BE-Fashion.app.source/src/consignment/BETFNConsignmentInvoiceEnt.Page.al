@@ -71,12 +71,12 @@ page 5079390 "BET FN Consignment Invoice Ent"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("&Item Ledger Entries")
                 {
                     ApplicationArea = All;
-                    Caption = '&Item Ledger Entries';
-                    Tooltip = '&Item Ledger Entries';
+                    Caption = 'Item Ledger Entries';
+                    ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");

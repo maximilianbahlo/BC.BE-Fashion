@@ -133,12 +133,12 @@ page 5079453 "BET FN OUT PRICAT"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Export to file")
                 {
                     ApplicationArea = All;
-                    Caption = '&Export to file';
-                    Tooltip = '&Export to file';
+                    Caption = 'Export to file';
+                    ToolTip = 'Export to file';
                     Image = Export;
 
                     trigger OnAction()

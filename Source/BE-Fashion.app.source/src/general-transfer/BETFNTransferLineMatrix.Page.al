@@ -803,7 +803,7 @@ page 5079368 "BET FN Transfer Line Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Disband Matrix")
                 {
                     ApplicationArea = All;

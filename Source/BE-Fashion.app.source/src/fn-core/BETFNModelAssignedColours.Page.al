@@ -119,11 +119,11 @@ page 5232578 "BET FN Model Assigned Colours"
         {
             group("&Colour")
             {
-                Caption = '&Colour';
+                Caption = 'Colour';
                 action("&Season")
                 {
                     ApplicationArea = All;
-                    Caption = '&Season';
+                    Caption = 'Season';
                     Tooltip = 'Season';
                     Image = Category;
                     RunObject = Page "BET FN Season Colours";
@@ -189,11 +189,11 @@ page 5232578 "BET FN Model Assigned Colours"
         {
             group("&Functions")
             {
-                Caption = '&Functions';
+                Caption = 'Functions';
                 action("&Delete Colour Picture")
                 {
                     ApplicationArea = All;
-                    Caption = '&Delete Colour Picture';
+                    Caption = 'Delete Colour Picture';
                     Tooltip = 'Delete Colour Picture';
                     Image = Delete;
 

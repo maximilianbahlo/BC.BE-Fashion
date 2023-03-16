@@ -74,10 +74,10 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action("Items b&y Colours and Sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items b&y Colours and Sizes';
+                    Caption = 'Items by Colours and Sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Items b&y Colours and Sizes';
+                    ToolTip = 'Items by Colours and Sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -134,10 +134,10 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action("Purchases & Payables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchases & Payables Setup';
+                    Caption = 'Purchases  Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
-                    ToolTip = 'Purchases & Payables Setup';
+                    ToolTip = 'Purchases  Payables Setup';
                 }
                 action("Fashion Setup")
                 {

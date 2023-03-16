@@ -275,12 +275,12 @@ page 5138680 "BET FN Colour Position Matrix"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("&Description")
                 {
                     ApplicationArea = All;
-                    Caption = '&Description';
-                    Tooltip = '&Description';
+                    Caption = 'Description';
+                    ToolTip = 'Description';
                     Image = Text;
                     RunObject = Page "BET FN Colour Position Mtx Txt";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -295,12 +295,12 @@ page 5138680 "BET FN Colour Position Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Initialize")
                 {
                     ApplicationArea = All;
-                    Caption = '&Initialize';
-                    Tooltip = '&Initialize';
+                    Caption = 'Initialize';
+                    ToolTip = 'Initialize';
                     Image = NewSparkle;
                     ShortCutKey = 'Ctrl+F11';
 

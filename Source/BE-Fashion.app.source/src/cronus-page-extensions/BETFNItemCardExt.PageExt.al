@@ -384,8 +384,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Create &Variants")
             {
                 ApplicationArea = All;
-                Caption = 'Create &Variants';
-                Tooltip = 'Create &Variants';
+                Caption = 'Create Variants';
+                ToolTip = 'Create Variants';
                 Image = ItemVariant;
 
                 trigger OnAction()
@@ -409,7 +409,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
                 ApplicationArea = All;
                 Caption = 'Create EAN Codes';
-                Tooltip = 'Create &EAN Numbers';
+                ToolTip = 'Create EAN Numbers';
                 Image = BarCode;
 
                 trigger OnAction()
@@ -425,8 +425,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Create &Lot's")
             {
                 ApplicationArea = All;
-                Caption = 'Create &Lot''s';
-                Tooltip = 'Create &Lot''s';
+                Caption = 'Create Lot''s';
+                ToolTip = 'Create Lot''s';
                 Image = NewLotProperties;
 
                 trigger OnAction()
@@ -542,8 +542,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Items b&y Colours And Sizes")
             {
                 ApplicationArea = All;
-                Caption = 'Items b&y colours and sizes';
-                Tooltip = 'Items b&y colours and sizes';
+                Caption = 'Items by colours and sizes';
+                ToolTip = 'Items by colours and sizes';
                 Image = ItemTrackingLines;
 
                 trigger OnAction()
@@ -653,8 +653,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN &Picture")
             {
                 ApplicationArea = All;
-                Caption = '&Picture';
-                Tooltip = '&Picture';
+                Caption = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
                 RunObject = Page "BET FN Item Picture Part";
                 RunPageLink = "No." = FIELD("No."),
@@ -698,8 +698,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Nonstoc&k Items")
             {
                 ApplicationArea = All;
-                Caption = 'Nonstoc&k Items';
-                Tooltip = 'Nonstoc&k Items';
+                Caption = 'Nonstock Items';
+                ToolTip = 'Nonstock Items';
                 Image = NonStockItem;
                 RunObject = Page "Catalog Item List";
             }
@@ -849,8 +849,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Prepa&yment Percentages")
             {
                 ApplicationArea = All;
-                Caption = 'Prepa&yment Percentages';
-                Tooltip = 'Prepa&yment Percentages';
+                Caption = 'Prepayment Percentages';
+                ToolTip = 'Prepayment Percentages';
                 Image = PrepaymentPercentages;
                 RunObject = Page "Purchase Prepmt. Percentages";
                 RunPageLink = "Item No." = FIELD("No.");
@@ -858,8 +858,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             action("BET FN Pla&nned Delivery Dates")
             {
                 ApplicationArea = All;
-                Caption = 'Pla&nned Delivery Dates';
-                Tooltip = 'Pla&nned Delivery Dates';
+                Caption = 'Planned Delivery Dates';
+                ToolTip = 'Planned Delivery Dates';
                 Image = CalendarWorkcenter;
 
                 trigger OnAction()

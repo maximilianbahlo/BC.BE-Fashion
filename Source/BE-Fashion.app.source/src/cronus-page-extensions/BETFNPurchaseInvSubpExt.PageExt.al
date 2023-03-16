@@ -76,8 +76,8 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
             action("BET FN Calculate &Invoice Discount")
             {
                 ApplicationArea = All;
-                Caption = 'Calculate &Invoice Discount';
-                Tooltip = 'Calculate &Invoice Discount';
+                Caption = 'Calculate Invoice Discount';
+                ToolTip = 'Calculate Invoice Discount';
                 Image = CalculateInvoiceDiscount;
 
                 trigger OnAction()

@@ -291,7 +291,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Print)
                 {
                     ApplicationArea = All;

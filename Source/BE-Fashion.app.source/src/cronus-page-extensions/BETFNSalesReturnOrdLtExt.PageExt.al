@@ -133,7 +133,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
@@ -150,7 +150,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;

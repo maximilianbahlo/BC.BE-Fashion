@@ -195,12 +195,12 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Update Overwatch")
                 {
                     ApplicationArea = All;
-                    Caption = '&Update Overwatch';
-                    Tooltip = '&Update Overwatch';
+                    Caption = 'Update Overwatch';
+                    ToolTip = 'Update Overwatch';
                     Image = RefreshRegister;
 
                     trigger OnAction()
@@ -211,8 +211,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 action("New &Recording")
                 {
                     ApplicationArea = All;
-                    Caption = 'New &Recording';
-                    Tooltip = 'New &Recording';
+                    Caption = 'New Recording';
+                    ToolTip = 'New Recording';
                     Image = NewToDo;
 
                     trigger OnAction()

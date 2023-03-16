@@ -879,7 +879,7 @@ page 5079485 "BET FN Required Components"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Calculate)
                 {
                     ApplicationArea = All;

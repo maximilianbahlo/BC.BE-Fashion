@@ -144,12 +144,12 @@ page 5079394 "BET FN Receipt Book List"
         {
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("&Receipt Book")
                 {
                     ApplicationArea = All;
-                    Caption = '&Receipt Book';
-                    Tooltip = '&Receipt Book';
+                    Caption = 'Receipt Book';
+                    ToolTip = 'Receipt Book';
                     Image = Print;
 
                     trigger OnAction()
@@ -166,8 +166,8 @@ page 5079394 "BET FN Receipt Book List"
             action("Sanction &Lists")
             {
                 ApplicationArea = All;
-                Caption = 'Sanction &Lists';
-                Tooltip = 'Sanction &Lists';
+                Caption = 'Sanction Lists';
+                ToolTip = 'Sanction Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Sanction List";
                 RunPageLink = "Source Type" = CONST(5079390),
@@ -180,8 +180,8 @@ page 5079394 "BET FN Receipt Book List"
             action("Deficiency &Lists")
             {
                 ApplicationArea = All;
-                Caption = 'Deficiency &Lists';
-                Tooltip = 'Deficiency &Lists';
+                Caption = 'Deficiency Lists';
+                ToolTip = 'Deficiency Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = CONST(5079390),

@@ -97,11 +97,11 @@ page 5079278 "BET FN Branch Ranking Lines"
         {
             group("&Sequence")
             {
-                Caption = '&Sequence';
+                Caption = 'Sequence';
                 action("Set Sequence in Order to &Ranking")
                 {
                     ApplicationArea = All;
-                    Caption = 'Set Sequence in Order to &Ranking';
+                    Caption = 'Set Sequence in Order to Ranking';
                     Tooltip = 'Set Sequence in Order to Ranking';
                     Image = Setup;
 
@@ -127,7 +127,7 @@ page 5079278 "BET FN Branch Ranking Lines"
                 action("Set Sequence in Order to &Standard")
                 {
                     ApplicationArea = All;
-                    Caption = 'Set Sequence in Order to &Standard';
+                    Caption = 'Set Sequence in Order to Standard';
                     Tooltip = 'Set Sequence in Order to Standard';
                     Image = Restore;
 

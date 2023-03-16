@@ -262,7 +262,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             }
             group("<Action1906587504>")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
@@ -364,7 +364,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
             }
             group("<Action1907935204>")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Line Functions Group';

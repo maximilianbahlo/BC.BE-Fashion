@@ -168,12 +168,12 @@ page 5079393 "BET FN Receipt Book Card"
         {
             group("F&unction")
             {
-                Caption = 'F&unction';
+                Caption = 'Function';
                 action("&Wareneingang errichten")
                 {
                     ApplicationArea = All;
-                    Caption = '&Wareneingang errichten';
-                    Tooltip = '&Wareneingang errichten';
+                    Caption = 'Wareneingang errichten';
+                    ToolTip = 'Wareneingang errichten';
                     Image = NewReceipt;
                     Visible = false;
                     Enabled = false;
@@ -201,8 +201,8 @@ page 5079393 "BET FN Receipt Book Card"
                 action("Create &Sanction List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Sanction List';
-                    Tooltip = 'Create &Sanction List';
+                    Caption = 'Create Sanction List';
+                    ToolTip = 'Create Sanction List';
                     Image = NewToDo;
                     Visible = false;
                     ObsoleteState = Pending;
@@ -221,8 +221,8 @@ page 5079393 "BET FN Receipt Book Card"
                 action("Create &Deficiency List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Deficiency List';
-                    Tooltip = 'Create &Deficiency List';
+                    Caption = 'Create Deficiency List';
+                    ToolTip = 'Create Deficiency List';
                     Image = NewToDo;
 
                     trigger OnAction()
@@ -240,12 +240,12 @@ page 5079393 "BET FN Receipt Book Card"
         {
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("&Receipt Book")
                 {
                     ApplicationArea = All;
-                    Caption = '&Receipt Book';
-                    Tooltip = '&Receipt Book';
+                    Caption = 'Receipt Book';
+                    ToolTip = 'Receipt Book';
                     Image = Print;
 
                     trigger OnAction()
@@ -262,8 +262,8 @@ page 5079393 "BET FN Receipt Book Card"
             action("Sanction &Lists")
             {
                 ApplicationArea = All;
-                Caption = 'Sanction &Lists';
-                Tooltip = 'Sanction &Lists';
+                Caption = 'Sanction Lists';
+                ToolTip = 'Sanction Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Sanction List";
                 RunPageLink = "Source Type" = CONST(5079390),
@@ -276,8 +276,8 @@ page 5079393 "BET FN Receipt Book Card"
             action("Deficiency &Lists")
             {
                 ApplicationArea = All;
-                Caption = 'Deficiency &Lists';
-                Tooltip = 'Deficiency &Lists';
+                Caption = 'Deficiency Lists';
+                ToolTip = 'Deficiency Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = CONST(5079390),

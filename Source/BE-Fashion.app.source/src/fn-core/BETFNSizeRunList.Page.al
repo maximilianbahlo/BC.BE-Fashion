@@ -415,7 +415,7 @@ page 5079205 "BET FN Size Run List"
         {
             group("Size &Run")
             {
-                Caption = 'Size &Run';
+                Caption = 'Size Run';
                 action(Sizes)
                 {
                     ApplicationArea = All;

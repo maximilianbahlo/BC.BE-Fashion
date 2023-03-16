@@ -285,11 +285,11 @@ page 5407735 "BET FN Advc Imp Info Buffer"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create Whs. Receipt")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Whse. Receipt';
+                    Caption = 'Create Whse. Receipt';
                     Image = NewReceipt;
                     ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
 

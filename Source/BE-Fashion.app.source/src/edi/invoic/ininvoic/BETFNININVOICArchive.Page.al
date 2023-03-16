@@ -573,7 +573,7 @@ page 5079470 "BET FN IN INVOIC Archive"
         {
             group("&IN INVOIC")
             {
-                Caption = '&IN INVOIC';
+                Caption = 'IN INVOIC';
                 action("Pre-Assigned Document")
                 {
                     ApplicationArea = All;

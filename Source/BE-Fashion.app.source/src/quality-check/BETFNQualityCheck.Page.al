@@ -326,8 +326,8 @@ page 5232671 "BET FN Quality Check"
             action("Co&mments")
             {
                 ApplicationArea = All;
-                Caption = 'Co&mments';
-                Tooltip = 'Co&mments';
+                Caption = 'Comments';
+                ToolTip = 'Comments';
                 Image = ViewComments;
                 RunObject = Page "BET FN Quality Check Comments";
                 RunPageLink = "No." = FIELD("No."),
@@ -441,8 +441,8 @@ page 5232671 "BET FN Quality Check"
             action("&External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
-                Tooltip = '&External Documents';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -491,8 +491,8 @@ page 5232671 "BET FN Quality Check"
                 action("S&hipments")
                 {
                     ApplicationArea = All;
-                    Caption = 'S&hipments';
-                    Tooltip = 'S&hipments';
+                    Caption = 'Shipments';
+                    ToolTip = 'Shipments';
                     Image = Shipment;
                     RunObject = Page "Posted Transfer Shipments";
                     RunPageLink = "BET FN Source Type" = CONST(5407591),
@@ -501,8 +501,8 @@ page 5232671 "BET FN Quality Check"
                 action("Re&ceipts")
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&ceipts';
-                    Tooltip = 'Re&ceipts';
+                    Caption = 'Receipts';
+                    ToolTip = 'Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Transfer Receipts";
                     RunPageLink = "BET FN Source Type" = CONST(5407591),

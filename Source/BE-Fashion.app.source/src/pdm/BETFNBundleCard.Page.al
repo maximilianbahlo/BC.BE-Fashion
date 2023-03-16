@@ -586,12 +586,12 @@ page 5079217 "BET FN Bundle Card"
         {
             group("&Item")
             {
-                Caption = '&Item';
+                Caption = 'Item';
                 action("Stockkeepin&g Units")
                 {
                     ApplicationArea = All;
-                    Caption = 'Stockkeepin&g Units';
-                    Tooltip = 'Stockkeepin&g Units';
+                    Caption = 'Stockkeeping Units';
+                    ToolTip = 'Stockkeeping Units';
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -599,13 +599,13 @@ page 5079217 "BET FN Bundle Card"
                 }
                 group("E&ntries")
                 {
-                    Caption = 'E&ntries';
+                    Caption = 'Entries';
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Ledger E&ntries';
-                        Tooltip = 'Ledger E&ntries';
+                        Caption = 'Ledger Entries';
+                        ToolTip = 'Ledger Entries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -615,8 +615,8 @@ page 5079217 "BET FN Bundle Card"
                     action("&Reservation Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Reservation Entries';
-                        Tooltip = '&Reservation Entries';
+                        Caption = 'Reservation Entries';
+                        ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -626,8 +626,8 @@ page 5079217 "BET FN Bundle Card"
                     action("&Phys. Inventory Ledger Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Phys. Inventory Ledger Entries';
-                        Tooltip = '&Phys. Inventory Ledger Entries';
+                        Caption = 'Phys. Inventory Ledger Entries';
+                        ToolTip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -636,8 +636,8 @@ page 5079217 "BET FN Bundle Card"
                     action("&Value Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Value Entries';
-                        Tooltip = '&Value Entries';
+                        Caption = 'Value Entries';
+                        ToolTip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -646,8 +646,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Item &Tracking Entries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item &Tracking Entries';
-                        Tooltip = 'Item &Tracking Entries';
+                        Caption = 'Item Tracking Entries';
+                        ToolTip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -660,8 +660,8 @@ page 5079217 "BET FN Bundle Card"
                     action("&Warehouse Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Warehouse Entries';
-                        Tooltip = '&Warehouse Entries';
+                        Caption = 'Warehouse Entries';
+                        ToolTip = 'Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -762,8 +762,8 @@ page 5079217 "BET FN Bundle Card"
                     action("T&urnover")
                     {
                         ApplicationArea = All;
-                        Caption = 'T&urnover';
-                        Tooltip = 'T&urnover';
+                        Caption = 'Turnover';
+                        ToolTip = 'Turnover';
                         Image = Turnover;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action T&urnover2';
@@ -836,8 +836,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Items b&y Location")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y Location';
-                        Tooltip = 'Items b&y Location';
+                        Caption = 'Items by Location';
+                        ToolTip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
                         trigger OnAction()
@@ -851,8 +851,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Items b&y colours and sizes")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y colours and sizes';
-                        Tooltip = 'Items b&y colours and sizes';
+                        Caption = 'Items by colours and sizes';
+                        ToolTip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
 
                         trigger OnAction()
@@ -867,7 +867,7 @@ page 5079217 "BET FN Bundle Card"
                 }
                 group("&Item Availability by")
                 {
-                    Caption = '&Item Availability by';
+                    Caption = 'Item Availability by';
                     Image = AvailableToPromise;
                     action("<Action110>")
                     {
@@ -977,8 +977,8 @@ page 5079217 "BET FN Bundle Card"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -1012,8 +1012,8 @@ page 5079217 "BET FN Bundle Card"
                 action("&Units of Measure")
                 {
                     ApplicationArea = All;
-                    Caption = '&Units of Measure';
-                    Tooltip = '&Units of Measure';
+                    Caption = 'Units of Measure';
+                    ToolTip = 'Units of Measure';
                     Image = UnitOfMeasure;
                     RunObject = Page "Item Units of Measure";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1021,7 +1021,7 @@ page 5079217 "BET FN Bundle Card"
                 action("Item Re&ferences")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Item Re&ferences';
+                    Caption = 'Item References';
                     Image = Change;
                     RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1030,8 +1030,8 @@ page 5079217 "BET FN Bundle Card"
                 action("Substituti&ons")
                 {
                     ApplicationArea = All;
-                    Caption = 'Substituti&ons';
-                    Tooltip = 'Substituti&ons';
+                    Caption = 'Substitutions';
+                    ToolTip = 'Substitutions';
                     Image = ItemSubstitution;
                     RunObject = Page "Item Substitution Entry";
                     RunPageLink = Type = CONST(Item),
@@ -1040,8 +1040,8 @@ page 5079217 "BET FN Bundle Card"
                 action("Nonstoc&k Items")
                 {
                     ApplicationArea = All;
-                    Caption = 'Nonstoc&k Items';
-                    Tooltip = 'Nonstoc&k Items';
+                    Caption = 'Nonstock Items';
+                    ToolTip = 'Nonstock Items';
                     Image = NonStockItem;
                     RunObject = Page "Catalog Item List";
                 }
@@ -1108,7 +1108,7 @@ page 5079217 "BET FN Bundle Card"
                 }
                 group("Assemb&ly")
                 {
-                    Caption = 'Assemb&ly';
+                    Caption = 'Assembly';
                     Image = AssemblyBOM;
                     action(AssemblyBOM)
                     {
@@ -1133,8 +1133,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Calc. Stan&dard Cost")
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
-                        Tooltip = 'Calc. Stan&dard Cost';
+                        Caption = 'Calc. Standard Cost';
+                        ToolTip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -1208,8 +1208,8 @@ page 5079217 "BET FN Bundle Card"
                     action(Action1117300077)
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
-                        Tooltip = 'Calc. Stan&dard Cost';
+                        Caption = 'Calc. Standard Cost';
+                        ToolTip = 'Calc. Standard Cost';
                         Image = CalculateCost;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calc. Stan&dard Cost 2';
@@ -1226,8 +1226,8 @@ page 5079217 "BET FN Bundle Card"
                     action("Calc. Stan&dard Cost 2")
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
-                        Tooltip = 'Calc. Stan&dard Cost.';
+                        Caption = 'Calc. Standard Cost';
+                        ToolTip = 'Calc. Standard Cost.';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -1240,7 +1240,7 @@ page 5079217 "BET FN Bundle Card"
             }
             group("S&ales")
             {
-                Caption = 'S&ales';
+                Caption = 'Sales';
                 Image = Sales;
                 action(SalesPriceLists)
                 {
@@ -1279,8 +1279,8 @@ page 5079217 "BET FN Bundle Card"
                 action("Prepa&yment Percentages")
                 {
                     ApplicationArea = All;
-                    Caption = 'Prepa&yment Percentages';
-                    Tooltip = 'Prepa&yment Percentages';
+                    Caption = 'Prepayment Percentages';
+                    ToolTip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1375,13 +1375,13 @@ page 5079217 "BET FN Bundle Card"
             }
             group("&Purchases")
             {
-                Caption = '&Purchases';
+                Caption = 'Purchases';
                 Image = Purchasing;
                 action("Ven&dors")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ven&dors';
-                    Tooltip = 'Ven&dors';
+                    Caption = 'Vendors';
+                    ToolTip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1425,8 +1425,8 @@ page 5079217 "BET FN Bundle Card"
                 action("Pla&nned Delivery Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Pla&nned Delivery Dates';
-                    Tooltip = 'Pla&nned Delivery Dates';
+                    Caption = 'Planned Delivery Dates';
+                    ToolTip = 'Planned Delivery Dates';
                     Image = CalendarWorkcenter;
                     Visible = false;
 
@@ -1597,12 +1597,12 @@ page 5079217 "BET FN Bundle Card"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create &Bundles")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Bundles';
-                    Tooltip = 'Create &Bundles';
+                    Caption = 'Create Bundles';
+                    ToolTip = 'Create Bundles';
                     Image = New;
                     RunObject = Page "BET FN Bundle Line";
                     RunPageLink = "Bundle No." = FIELD("No.");

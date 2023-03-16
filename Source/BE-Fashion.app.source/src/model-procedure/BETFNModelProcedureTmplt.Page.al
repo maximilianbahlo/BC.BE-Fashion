@@ -55,7 +55,7 @@ page 5138683 "BET FN Model Procedure Tmplt"
         {
             group("&Template")
             {
-                Caption = '&Template';
+                Caption = 'Template';
                 action(Tasks)
                 {
                     ApplicationArea = All;

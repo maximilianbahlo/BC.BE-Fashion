@@ -48,7 +48,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             action("BET FN CalcBinInventory")
             {
                 ApplicationArea = All;
-                Caption = '&Calculate Inventory - mandatory bins & directed put-away';
+                Caption = 'Calculate Inventory - mandatory bins  directed put-away';
                 Tooltip = 'Calculate Inventory';
                 Image = CalculateBinReplenishment;
                 Scope = Repeater;

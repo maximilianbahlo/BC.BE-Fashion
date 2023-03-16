@@ -292,7 +292,7 @@ page 5079431 "BET FN IN DESADV Archive"
         {
             group("&IN DESADV Archive")
             {
-                Caption = '&IN DESADV Archive';
+                Caption = 'IN DESADV Archive';
                 Visible = false;
                 action("Correction Protocol")
                 {

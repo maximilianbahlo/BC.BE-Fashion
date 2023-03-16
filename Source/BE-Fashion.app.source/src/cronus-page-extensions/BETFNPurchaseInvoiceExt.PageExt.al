@@ -156,7 +156,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             action("BET FN Consignment &Invoice Entries")
             {
                 ApplicationArea = All;
-                Caption = 'Consignment &Invoice Entries';
+                Caption = 'Consignment Invoice Entries';
                 Tooltip = 'Consignment Invoice Entries';
                 Image = EntriesList;
                 RunObject = Page "BET FN Consignment Invoice Ent";
@@ -189,8 +189,8 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             action("BET FN Get St&d. Vendor Purchase Codes")
             {
                 ApplicationArea = All;
-                Caption = 'Get St&d. Vend. Purchase Codes';
-                Tooltip = 'Get St&d. Vend. Purchase Codes';
+                Caption = 'Get Std. Vend. Purchase Codes';
+                ToolTip = 'Get Std. Vend. Purchase Codes';
                 Ellipsis = true;
                 Image = VendorCode;
 
@@ -219,8 +219,8 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             action("BET FN &Get Receipt Lines")
             {
                 ApplicationArea = All;
-                Caption = '&Get Receipt Lines';
-                Tooltip = '&Get Receipt Lines';
+                Caption = 'Get Receipt Lines';
+                ToolTip = 'Get Receipt Lines';
                 Ellipsis = true;
                 Image = GetLines;
 

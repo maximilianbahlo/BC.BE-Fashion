@@ -292,7 +292,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Calucalate Values")
                 {
                     ApplicationArea = All;

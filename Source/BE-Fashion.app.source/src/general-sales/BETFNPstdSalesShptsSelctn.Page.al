@@ -275,7 +275,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
         {
             group("&Shipment")
             {
-                Caption = '&Shipment';
+                Caption = 'Shipment';
                 Image = Shipment;
                 action(Statistics)
                 {
@@ -290,7 +290,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 action("Co&mments")
                 {
                     ApplicationArea = Comments;
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
                     RunPageLink = "Document Type" = CONST(Shipment),
@@ -343,12 +343,12 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("&Track Package")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = '&Track Package';
+                    Caption = 'Track Package';
                     Image = ItemTracking;
                     ToolTip = 'Open the shipping agent''s tracking page to track the package. ';
 
@@ -361,7 +361,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
             action("&Print")
             {
                 ApplicationArea = Basic, Suite;
-                Caption = '&Print';
+                Caption = 'Print';
                 Ellipsis = true;
                 Image = Print;
                 ToolTip = 'Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.';
@@ -378,7 +378,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
             action("&Navigate")
             {
                 ApplicationArea = Basic, Suite;
-                Caption = '&Navigate';
+                Caption = 'Navigate';
                 Image = Navigate;
                 ToolTip = 'Find all entries and documents that exist for the document number and posting date on the selected entry or document.';
                 Visible = not IsOfficeAddin;

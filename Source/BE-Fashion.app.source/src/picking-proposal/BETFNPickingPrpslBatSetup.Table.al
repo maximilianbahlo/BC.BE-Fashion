@@ -279,7 +279,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Processing Type';
-            OptionCaption = 'Allocation Proposal,Alloc. Prop. & Create Whse. Shipments';
+            OptionCaption = 'Allocation Proposal,Alloc. Prop.  Create Whse. Shipments';
             OptionMembers = "Allocation Proposal","Alloc. Prop. and Create Whse. Shipments";
         }
         field(122; Sequence; Integer)

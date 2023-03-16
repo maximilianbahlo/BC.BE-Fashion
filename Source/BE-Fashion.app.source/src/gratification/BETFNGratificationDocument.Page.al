@@ -138,7 +138,7 @@ page 5079244 "BET FN Gratification Document"
         {
             group("&Gratification")
             {
-                Caption = '&Gratification';
+                Caption = 'Gratification';
                 action("Gratification Steps")
                 {
                     ApplicationArea = All;
@@ -194,7 +194,7 @@ page 5079244 "BET FN Gratification Document"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create Gratification Detail Lines")
                 {
                     ApplicationArea = All;
@@ -217,11 +217,11 @@ page 5079244 "BET FN Gratification Document"
             }
             group("&Posting")
             {
-                Caption = '&Posting';
+                Caption = 'Posting';
                 action("&Post")
                 {
                     ApplicationArea = All;
-                    Caption = '&Post';
+                    Caption = 'Post';
                     Tooltip = 'Post Gratification Document';
                     Image = Post;
                     ShortCutKey = 'F9';

@@ -389,14 +389,14 @@ page 5407520 "BET FN Item Search"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Option.';
-                    Caption = 'Find &What';
+                    Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the search is case-sensitive.';
-                    Caption = 'Match &Case';
+                    Caption = 'Match Case';
 
                     trigger OnValidate()
                     begin
@@ -467,8 +467,8 @@ page 5407520 "BET FN Item Search"
             action("Items b&y colours and sizes")
             {
                 ApplicationArea = All;
-                Caption = 'Items b&y colours and sizes';
-                Tooltip = 'Items b&y colours and sizes';
+                Caption = 'Items by colours and sizes';
+                ToolTip = 'Items by colours and sizes';
                 Image = ItemTrackingLines;
 
                 trigger OnAction()

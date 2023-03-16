@@ -56,7 +56,7 @@ page 5232573 "BET FN Sales Channels"
                 {
                     AccessByPermission = TableData Dimension = R;
                     ApplicationArea = Dimensions;
-                    Caption = 'Dimensions-&Multiple';
+                    Caption = 'Dimensions-Multiple';
                     Image = DimensionSets;
                     ToolTip = 'View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.';
 

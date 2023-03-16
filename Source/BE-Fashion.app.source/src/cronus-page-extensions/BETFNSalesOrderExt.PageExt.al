@@ -550,8 +550,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             action("BET FN &External Procedures")
             {
                 ApplicationArea = All;
-                Caption = '&External Procedures';
-                Tooltip = '&External Procedures';
+                Caption = 'External Procedures';
+                ToolTip = 'External Procedures';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -631,8 +631,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Distribution &Shipment Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Distribution &Shipment Dates';
-                    Tooltip = 'Distribution &Shipment Dates';
+                    Caption = 'Distribution Shipment Dates';
+                    ToolTip = 'Distribution Shipment Dates';
                     Image = Calendar;
 
                     trigger OnAction()
@@ -653,8 +653,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Distribution &Assigned Orders2")
                 {
                     ApplicationArea = All;
-                    Caption = 'Distribution &Assigned Orders';
-                    Tooltip = 'Distribution &Assigned Orders';
+                    Caption = 'Distribution Assigned Orders';
+                    ToolTip = 'Distribution Assigned Orders';
                     Image = View;
 
                     trigger OnAction()
@@ -673,8 +673,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Distribution &Assigned Orders")
                 {
                     ApplicationArea = All;
-                    Caption = 'Distribution &Assigned Orders';
-                    Tooltip = 'Distribution &Assigned Orders';
+                    Caption = 'Distribution Assigned Orders';
+                    ToolTip = 'Distribution Assigned Orders';
                     Image = View;
                     RunObject = Page "Sales List";
                     RunPageLink = "Document Type" = FIELD("Document Type"),
@@ -791,8 +791,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             action("BET FN Create &Keep In Stock Qties.")
             {
                 ApplicationArea = All;
-                Caption = 'Create &Keep in Stock Qties.';
-                Tooltip = 'Create &Keep in Stock Qties.';
+                Caption = 'Create Keep in Stock Qties.';
+                ToolTip = 'Create Keep in Stock Qties.';
                 Image = CreateForm;
 
                 trigger OnAction()
@@ -818,8 +818,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN &Qty. To Receive To Outstanding Quantity")
                 {
                     ApplicationArea = All;
-                    Caption = 'Put "&Qty. to receive" to "Outstanding Qty."';
-                    Tooltip = 'Put "&Qty. to receive" to "Outstanding Qty."';
+                    Caption = 'Put "Qty. to receive" to "Outstanding Qty."';
+                    ToolTip = 'Put "Qty. to receive" to "Outstanding Qty."';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -843,8 +843,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Quantity To &receive To Zero")
                 {
                     ApplicationArea = All;
-                    Caption = 'Put "Qty. to &receive" to Zero';
-                    Tooltip = 'Put "Qty. to &receive" to Zero';
+                    Caption = 'Put "Qty. to receive" to Zero';
+                    ToolTip = 'Put "Qty. to receive" to Zero';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -868,8 +868,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Quantity To &invoice= Quantity Received Not Invoiced")
                 {
                     ApplicationArea = All;
-                    Caption = 'Put "Qty. to &invoice" = "Qty. received not invoiced"';
-                    Tooltip = 'Put "Qty. to &invoice" = "Qty. received not invoiced"';
+                    Caption = 'Put "Qty. to invoice" = "Qty. received not invoiced"';
+                    ToolTip = 'Put "Qty. to invoice" = "Qty. received not invoiced"';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -892,8 +892,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Quantity To i&nvoice = 0")
                 {
                     ApplicationArea = All;
-                    Caption = 'Put "Qty. to i&nvoice" = 0';
-                    Tooltip = 'Put "Qty. to i&nvoice" = 0';
+                    Caption = 'Put "Qty. to invoice" = 0';
+                    ToolTip = 'Put "Qty. to invoice" = 0';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -916,8 +916,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 action("BET FN Quantity To in&voice = Quantity To Receive")
                 {
                     ApplicationArea = All;
-                    Caption = 'Put "Qty. to in&voice" = "Qty. to receive"';
-                    Tooltip = 'Put "Qty. to in&voice" = "Qty. to receive"';
+                    Caption = 'Put "Qty. to invoice" = "Qty. to receive"';
+                    ToolTip = 'Put "Qty. to invoice" = "Qty. to receive"';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -946,8 +946,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             action("BET FN Posting &Batch")
             {
                 ApplicationArea = All;
-                Caption = 'Post &Batch';
-                Tooltip = 'Post &Batch';
+                Caption = 'Post Batch';
+                ToolTip = 'Post Batch';
                 Ellipsis = true;
                 Image = PostBatch;
 

@@ -633,7 +633,7 @@ page 5079451 "BET FN IN PRICAT Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action("Set ignore Line (Selection)")
                 {
                     ApplicationArea = All;

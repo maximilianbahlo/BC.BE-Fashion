@@ -55,7 +55,7 @@ page 5232546 "BET FN Location Group"
         {
             group("&Locationgroup")
             {
-                Caption = '&Locationgroup';
+                Caption = 'Locationgroup';
                 action(Locations)
                 {
                     ApplicationArea = All;

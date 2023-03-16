@@ -104,12 +104,12 @@ page 5079226 "BET FN Brands List"
             action("&Vendors")
             {
                 ApplicationArea = All;
-                Caption = '&Vendors';
+                Caption = 'Vendors';
                 Image = Vendor;
                 RunObject = Page "BET FN Brands Assigned";
                 RunPageLink = "Brand Code" = FIELD(Code);
                 RunPageView = SORTING("Brand Code");
-                ToolTip = '&Vendors';
+                ToolTip = 'Vendors';
             }
 
         }

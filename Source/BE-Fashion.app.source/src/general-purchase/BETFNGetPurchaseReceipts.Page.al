@@ -172,7 +172,7 @@ page 5232564 "BET FN Get Purchase Receipts"
         {
             group("&Receipt")
             {
-                Caption = '&Receipt';
+                Caption = 'Receipt';
                 action(Card)
                 {
                     ApplicationArea = All;
@@ -196,8 +196,8 @@ page 5232564 "BET FN Get Purchase Receipts"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
                     RunPageLink = "Document Type" = CONST(Receipt),
@@ -230,8 +230,8 @@ page 5232564 "BET FN Get Purchase Receipts"
             action("&Navigate")
             {
                 ApplicationArea = All;
-                Caption = '&Navigate';
-                Tooltip = '&Navigate';
+                Caption = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
 
                 trigger OnAction()

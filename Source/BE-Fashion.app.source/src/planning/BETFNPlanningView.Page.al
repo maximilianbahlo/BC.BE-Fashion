@@ -1080,8 +1080,8 @@ page 5138653 "BET FN Planning View"
             action(Previous)
             {
                 ApplicationArea = All;
-                Caption = '&Previous';
-                Tooltip = '&Previous';
+                Caption = 'Previous';
+                ToolTip = 'Previous';
                 Enabled = PrevNextEnabled_G;
                 Image = PreviousRecord;
 
@@ -1093,8 +1093,8 @@ page 5138653 "BET FN Planning View"
             action(Next)
             {
                 ApplicationArea = All;
-                Caption = '&Next';
-                Tooltip = '&Next';
+                Caption = 'Next';
+                ToolTip = 'Next';
                 Enabled = PrevNextEnabled_G;
                 Image = NextRecord;
 
@@ -1117,7 +1117,7 @@ page 5138653 "BET FN Planning View"
             }
             group(FunctionMenu)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(TopDown)
                 {
                     ApplicationArea = All;

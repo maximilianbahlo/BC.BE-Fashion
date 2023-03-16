@@ -245,8 +245,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             // action("Copy &Keep in Stock Qties.")
             // {
             //     ApplicationArea = All;
-            //     Caption = 'Copy &Keep in Stock Qties.';
-            //     Tooltip = 'Copy &Keep in Stock Qties.';
+            //     Caption = 'Copy Keep in Stock Qties.';
+            //     ToolTip = 'Copy Keep in Stock Qties.';
             //     Image = Copy;
             //     Promoted = true;
             //     PromotedCategory = Process;
@@ -295,8 +295,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             action("&Print")
             {
                 ApplicationArea = All;
-                Caption = '&Print';
-                Tooltip = '&Print';
+                Caption = 'Print';
+                ToolTip = 'Print';
                 Image = Print;
                 Promoted = true;
                 PromotedOnly = true;

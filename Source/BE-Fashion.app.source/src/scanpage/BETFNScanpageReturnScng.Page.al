@@ -234,7 +234,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         {
             group("&Shipment")
             {
-                Caption = '&Shipment';
+                Caption = 'Shipment';
                 Image = Shipment;
                 action("Main Scanpage")
                 {
@@ -266,8 +266,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("Paket &löschen")
                 {
                     ApplicationArea = All;
-                    Caption = 'De&lete package';
-                    Tooltip = 'De&lete package';
+                    Caption = 'Delete package';
+                    ToolTip = 'Delete package';
                     Image = Delete;
                     Visible = false;
                     Enabled = false;
@@ -283,8 +283,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("De&lete package")
                 {
                     ApplicationArea = All;
-                    Caption = 'De&lete package';
-                    Tooltip = 'De&lete package';
+                    Caption = 'Delete package';
+                    ToolTip = 'Delete package';
                     Image = Delete;
 
                     trigger OnAction()
@@ -308,8 +308,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("P&ost Shipment")
                 {
                     ApplicationArea = All;
-                    Caption = 'P&ost Shipment';
-                    Tooltip = 'P&ost Shipment';
+                    Caption = 'Post Shipment';
+                    ToolTip = 'Post Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
                     ShortCutKey = 'F9';
@@ -330,8 +330,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action(PStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic';
-                    Tooltip = '&Pack. Statistic';
+                    Caption = 'Pack. Statistic';
+                    ToolTip = 'Pack. Statistic';
                     Image = Statistics;
                     Visible = false;
 
@@ -348,8 +348,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("&Details")
                 {
                     ApplicationArea = All;
-                    Caption = '&Details';
-                    Tooltip = '&Details';
+                    Caption = 'Details';
+                    ToolTip = 'Details';
                     Image = Statistics;
                     ShortCutKey = 'F6';
 
@@ -365,8 +365,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action(Statistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic';
-                    Tooltip = '&WS Statistic';
+                    Caption = 'WS Statistic';
+                    ToolTip = 'WS Statistic';
                     Image = Statistics;
                     Visible = false;
 
@@ -383,8 +383,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 action("Shipemtn &Details")
                 {
                     ApplicationArea = All;
-                    Caption = 'Shipment &Details';
-                    Tooltip = 'Shipment &Details';
+                    Caption = 'Shipment Details';
+                    ToolTip = 'Shipment Details';
                     Image = Statistics;
                     ShortCutKey = 'F7';
 

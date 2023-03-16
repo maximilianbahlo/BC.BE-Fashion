@@ -125,8 +125,8 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
             action("&Details")
             {
                 ApplicationArea = All;
-                Caption = '&Details';
-                Tooltip = '&Details';
+                Caption = 'Details';
+                ToolTip = 'Details';
                 Image = Statistics;
 
                 trigger OnAction()

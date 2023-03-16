@@ -208,8 +208,8 @@ page 5079480 "BET FN IN ORDRSP List"
             action("2 - Check &IN ORDRSP (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - Check &IN ORDRSP (Selection)';
-                Tooltip = '2 - Check &IN ORDRSP (Selection)';
+                Caption = '2 - Check IN ORDRSP (Selection)';
+                ToolTip = '2 - Check IN ORDRSP (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
 
@@ -228,8 +228,8 @@ page 5079480 "BET FN IN ORDRSP List"
             action("2 - &Verarbeite IN ORDRSP (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Verarbeite IN ORDRSP (Selection)';
-                Tooltip = '2 - &Verarbeite IN ORDRSP (Selection)';
+                Caption = '2 - Verarbeite IN ORDRSP (Selection)';
+                ToolTip = '2 - Verarbeite IN ORDRSP (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
                 Visible = false;
@@ -253,8 +253,8 @@ page 5079480 "BET FN IN ORDRSP List"
             action("2 - &Process IN ORDRSP (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Process IN ORDRSP (Selection)';
-                Tooltip = '2 - &Process IN ORDRSP (Selection)';
+                Caption = '2 - Process IN ORDRSP (Selection)';
+                ToolTip = '2 - Process IN ORDRSP (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
 

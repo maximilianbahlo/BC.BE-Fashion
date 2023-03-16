@@ -248,12 +248,12 @@ page 5079493 "BET FN IN DESADV"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN DESADV")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN DESADV';
-                    Tooltip = 'Check &IN DESADV';
+                    Caption = 'Check IN DESADV';
+                    ToolTip = 'Check IN DESADV';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -269,8 +269,8 @@ page 5079493 "BET FN IN DESADV"
                 action("&Verarbeite IN DESADV")
                 {
                     ApplicationArea = All;
-                    Caption = '&Verarbeite IN DESADV';
-                    Tooltip = '&Verarbeite IN DESADV';
+                    Caption = 'Verarbeite IN DESADV';
+                    ToolTip = 'Verarbeite IN DESADV';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
                     ObsoleteState = Pending;
@@ -347,8 +347,8 @@ page 5079493 "BET FN IN DESADV"
                 action("&Beleg manuell archivieren")
                 {
                     ApplicationArea = All;
-                    Caption = '&Beleg manuell archivieren';
-                    Tooltip = '&Beleg manuell archivieren';
+                    Caption = 'Beleg manuell archivieren';
+                    ToolTip = 'Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';

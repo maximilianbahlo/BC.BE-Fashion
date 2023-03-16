@@ -23,7 +23,7 @@ page 5079405 "BET FN Loc Attr Filter"
                 {
                     ApplicationArea = Basic, Suite;
                     AssistEdit = true;
-                    ToolTip = 'Specifies the value of the filter. You can use single values or filter expressions, such as >,<,>=,<=,|,&, and 1..100.';
+                    ToolTip = 'Specifies the value of the filter. You can use single values or filter expressions, such as >,<,>=,<=,|,, and 1..100.';
 
                     trigger OnAssistEdit()
                     begin

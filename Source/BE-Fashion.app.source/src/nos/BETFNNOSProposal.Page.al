@@ -86,12 +86,12 @@ page 5079374 "BET FN NOS Proposal"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Get Items")
                 {
                     ApplicationArea = All;
-                    Caption = '&Get Items';
-                    Tooltip = '&Get Items';
+                    Caption = 'Get Items';
+                    ToolTip = 'Get Items';
                     Image = EditLines;
                     RunObject = Report "BET FN NOS Proposal Fillment";
                     RunPageOnRec = true;

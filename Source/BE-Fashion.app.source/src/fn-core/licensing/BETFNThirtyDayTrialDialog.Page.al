@@ -74,8 +74,8 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 field(TermsAndConditionsCheckBox; TermsAndConditionsAccepted)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'I accept the Terms & Conditions';
-                    ToolTip = 'Check this box to accept the Terms & Conditions.';
+                    Caption = 'I accept the Terms  Conditions';
+                    ToolTip = 'Check this box to accept the Terms  Conditions.';
                 }
                 field(CreateDemoDataCheckBox; CreateDemoDataCheckBoxValue)
                 {

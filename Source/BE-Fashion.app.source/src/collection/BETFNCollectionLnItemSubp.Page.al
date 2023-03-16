@@ -89,8 +89,8 @@ page 5138729 "BET FN Collection Ln Item Subp"
             action("&Model Card")
             {
                 ApplicationArea = All;
-                Caption = '&Model Card';
-                Tooltip = '&Model Card';
+                Caption = 'Model Card';
+                ToolTip = 'Model Card';
                 Image = ViewPage;
 
                 trigger OnAction()

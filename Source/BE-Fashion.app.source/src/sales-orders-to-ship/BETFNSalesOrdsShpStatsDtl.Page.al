@@ -194,12 +194,12 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Inventory Matri&x")
                 {
                     ApplicationArea = All;
-                    Caption = 'Inventory Matri&x';
-                    Tooltip = 'Inventory Matri&x';
+                    Caption = 'Inventory Matrix';
+                    ToolTip = 'Inventory Matrix';
                     Image = ItemTrackingLines;
 
                     trigger OnAction()
@@ -216,8 +216,8 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 action("&Availability")
                 {
                     ApplicationArea = All;
-                    Caption = '&Availability';
-                    Tooltip = '&Availability';
+                    Caption = 'Availability';
+                    ToolTip = 'Availability';
                     Image = CalculateLines;
 
                     trigger OnAction()

@@ -400,8 +400,8 @@ page 5232604 "BET FN Accountant Role Ctr FN"
             action("Sales && Receivables Setup")
             {
                 ApplicationArea = All;
-                Caption = 'Sales && Receivables Setup';
-                Tooltip = 'Sales && Receivables Setup';
+                Caption = 'Sales & Receivables Setup';
+                ToolTip = 'Sales & Receivables Setup';
                 RunObject = Page "Sales & Receivables Setup";
             }
             separator(History)

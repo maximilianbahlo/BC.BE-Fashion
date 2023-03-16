@@ -89,7 +89,7 @@ page 5079362 "BET FN Sets"
         {
             group("&Set")
             {
-                Caption = '&Set';
+                Caption = 'Set';
                 action("Set Variants")
                 {
                     ApplicationArea = All;
@@ -105,7 +105,7 @@ page 5079362 "BET FN Sets"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Calculate Set Unit Cost")
                 {
                     ApplicationArea = All;

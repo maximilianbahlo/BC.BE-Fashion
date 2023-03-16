@@ -367,14 +367,14 @@ page 5407529 "BET FN Customer Structure List"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Option.';
-                    Caption = 'Find &What';
+                    Caption = 'Find What';
                     OptionCaption = 'Any Part of Field,Whole Field,Beginning of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a case-sensitive search should be performed.';
-                    Caption = 'Match &Case';
+                    Caption = 'Match Case';
 
                     trigger OnValidate()
                     begin

@@ -172,7 +172,7 @@ page 5407834 "BET FN Component Providing Crd"
             action("S&hipments")
             {
                 ApplicationArea = Location;
-                Caption = 'S&hipments';
+                Caption = 'Shipments';
                 Image = Shipment;
                 RunObject = Page "Posted Transfer Shipments";
                 RunPageLink = "BET FN Source Type" = CONST(5407832),
@@ -182,7 +182,7 @@ page 5407834 "BET FN Component Providing Crd"
             action("Re&ceipts")
             {
                 ApplicationArea = Location;
-                Caption = 'Re&ceipts';
+                Caption = 'Receipts';
                 Image = PostedReceipts;
                 RunObject = Page "Posted Transfer Receipts";
                 RunPageLink = "BET FN Source Type" = CONST(5407832),

@@ -331,7 +331,7 @@ page 5079332 "BET FN Freight Document"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Get Source Documents")
                 {
                     ApplicationArea = All;
@@ -359,8 +359,8 @@ page 5079332 "BET FN Freight Document"
                 action(Release)
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&lease';
-                    Tooltip = 'Re&lease';
+                    Caption = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
                     ShortCutKey = 'Ctrl+F9';
                     ObsoleteState = Pending;
@@ -379,8 +379,8 @@ page 5079332 "BET FN Freight Document"
                 action("Re&open")
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&open';
-                    Tooltip = 'Re&open';
+                    Caption = 'Reopen';
+                    ToolTip = 'Reopen';
                     Image = ReOpen;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Re&open2';
@@ -432,13 +432,13 @@ page 5079332 "BET FN Freight Document"
             }
             group("&Registering")
             {
-                Caption = '&Registering';
+                Caption = 'Registering';
                 Image = PostOrder;
                 action("&Register")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = '&Register';
-                    Tooltip = '&Register';
+                    Caption = 'Register';
+                    ToolTip = 'Register';
                     Image = RegisterPutAway;
                     ShortCutKey = 'F9';
 
@@ -452,8 +452,8 @@ page 5079332 "BET FN Freight Document"
                 action("&Register and Print")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = '&Register and Print';
-                    Tooltip = '&Register and Print';
+                    Caption = 'Register and Print';
+                    ToolTip = 'Register and Print';
                     Image = RegisteredDocs;
                     ShortCutKey = 'F9';
 

@@ -83,12 +83,12 @@ page 5079447 "BET FN Calendar"
         {
             group("&Base Calendar")
             {
-                Caption = '&Base Calendar';
+                Caption = 'Base Calendar';
                 // action("&Monthly Calendar")
                 // {
                 //    ApplicationArea = All;
-                //     Caption = '&Monthly Calendar';
-                //     Tooltip = '&Monthly Calendar';
+                //     Caption = 'Monthly Calendar';
+                //     ToolTip = 'Monthly Calendar';
 
                 //     trigger OnAction()
                 //     var
@@ -101,7 +101,7 @@ page 5079447 "BET FN Calendar"
                 action("&Where-Used List")
                 {
                     ApplicationArea = All;
-                    Caption = '&Where-Used List';
+                    Caption = 'Where-Used List';
                     Tooltip = 'Where-Used List';
                     Image = "Where-Used";
 
@@ -121,11 +121,11 @@ page 5079447 "BET FN Calendar"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Maintain Base Calendar Changes")
                 {
                     ApplicationArea = All;
-                    Caption = '&Maintain Base Calendar Changes';
+                    Caption = 'Maintain Base Calendar Changes';
                     Tooltip = 'Maintain Base Calendar Changes';
                     Image = Calendar;
                     RunObject = Page "Base Calendar Changes";

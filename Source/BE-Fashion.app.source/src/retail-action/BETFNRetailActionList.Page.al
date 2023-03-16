@@ -83,7 +83,7 @@ page 5079289 "BET FN Retail Action List"
         {
             group("C&ampaign")
             {
-                Caption = 'C&ampaign';
+                Caption = 'Campaign';
                 Image = Campaign;
                 action(Card)
                 {
@@ -97,8 +97,8 @@ page 5079289 "BET FN Retail Action List"
                 action("E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'E&ntries';
-                    Tooltip = 'E&ntries';
+                    Caption = 'Entries';
+                    ToolTip = 'Entries';
                     Image = Entries;
                     RunObject = Page "Campaign Entries";
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -108,8 +108,8 @@ page 5079289 "BET FN Retail Action List"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Campaign),
@@ -144,8 +144,8 @@ page 5079289 "BET FN Retail Action List"
                     action("Dimensions-&Multiple")
                     {
                         ApplicationArea = All;
-                        Caption = 'Dimensions-&Multiple';
-                        Tooltip = 'Dimensions-&Multiple';
+                        Caption = 'Dimensions-Multiple';
+                        ToolTip = 'Dimensions-Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -162,8 +162,8 @@ page 5079289 "BET FN Retail Action List"
                 action("T&o-dos")
                 {
                     ApplicationArea = All;
-                    Caption = 'T&o-dos';
-                    Tooltip = 'T&o-dos';
+                    Caption = 'To-dos';
+                    ToolTip = 'To-dos';
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Campaign No." = FIELD("No."),
@@ -173,8 +173,8 @@ page 5079289 "BET FN Retail Action List"
                 action("S&egments")
                 {
                     ApplicationArea = All;
-                    Caption = 'S&egments';
-                    Tooltip = 'S&egments';
+                    Caption = 'Segments';
+                    ToolTip = 'Segments';
                     Image = Segment;
                     RunObject = Page "Segment List";
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -182,7 +182,7 @@ page 5079289 "BET FN Retail Action List"
                 }
                 group("Oppo&rtunities")
                 {
-                    Caption = 'Oppo&rtunities';
+                    Caption = 'Opportunities';
                     Image = OpportunityList;
                     action(List)
                     {
@@ -215,13 +215,13 @@ page 5079289 "BET FN Retail Action List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("&Activate Sales Prices/Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = '&Activate Sales Prices/Line Discounts';
-                    Tooltip = '&Activate Sales Prices/Line Discounts';
+                    Caption = 'Activate Sales Prices/Line Discounts';
+                    ToolTip = 'Activate Sales Prices/Line Discounts';
                     Image = ActivateDiscounts;
 
                     trigger OnAction()
@@ -232,8 +232,8 @@ page 5079289 "BET FN Retail Action List"
                 action("&Deactivate Sales Prices/Line Discounts")
                 {
                     ApplicationArea = All;
-                    Caption = '&Deactivate Sales Prices/Line Discounts';
-                    Tooltip = '&Deactivate Sales Prices/Line Discounts';
+                    Caption = 'Deactivate Sales Prices/Line Discounts';
+                    ToolTip = 'Deactivate Sales Prices/Line Discounts';
                     Image = DeactivateDiscounts;
 
                     trigger OnAction()

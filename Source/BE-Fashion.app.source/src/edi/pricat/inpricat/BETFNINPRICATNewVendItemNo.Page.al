@@ -507,7 +507,7 @@ page 5079456 "BET FN IN PRICAT NewVendItemNo"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Move filtered EAN")
                 {
                     ApplicationArea = All;

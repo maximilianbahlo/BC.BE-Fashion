@@ -878,16 +878,16 @@ page 5138690 "BET FN Model Status Matrix"
                 action("Employees &Calendar")
                 {
                     ApplicationArea = All;
-                    Caption = 'Employees &Calendar';
-                    Tooltip = 'Employees &Calendar';
+                    Caption = 'Employees Calendar';
+                    ToolTip = 'Employees Calendar';
                     Image = ProfileCalender;
                     RunObject = Page "BET FN Calendar";
                 }
                 action("Employees &Tasks")
                 {
                     ApplicationArea = All;
-                    Caption = 'Employees &Tasks';
-                    Tooltip = 'Employees &Tasks';
+                    Caption = 'Employees Tasks';
+                    ToolTip = 'Employees Tasks';
                     Image = TaskList;
                     RunObject = Page "BET FN Employees To Do List";
                 }

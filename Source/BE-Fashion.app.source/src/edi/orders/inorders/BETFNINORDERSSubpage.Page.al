@@ -220,7 +220,7 @@ page 5079459 "BET FN IN ORDERS Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action("Set ignore Line (Selection)")
                 {
                     ApplicationArea = All;

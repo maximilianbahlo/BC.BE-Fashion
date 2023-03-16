@@ -79,8 +79,8 @@ page 5079282 "BET FN Main Waregroup"
                 action("&Hierarchy")
                 {
                     ApplicationArea = All;
-                    Caption = '&Hierarchy';
-                    Tooltip = '&Hierarchy';
+                    Caption = 'Hierarchy';
+                    ToolTip = 'Hierarchy';
                     Image = Hierarchy;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';

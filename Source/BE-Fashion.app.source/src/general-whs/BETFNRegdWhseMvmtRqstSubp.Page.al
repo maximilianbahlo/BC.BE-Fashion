@@ -228,7 +228,7 @@ page 5407738 "BET FN Regd WhseMvmt Rqst Subp"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action("Bin Contents List")
                 {

@@ -52,11 +52,11 @@ page 5138668 "BET FN Locations Attributes"
         {
             group("&Attribute")
             {
-                Caption = '&Attribute';
+                Caption = 'Attribute';
                 action("Location Attribute Values")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Location Attribute &Values';
+                    Caption = 'Location Attribute Values';
                     Enabled = (Rec.Type = Rec.Type::Option);
                     Image = CalculateInventory;
                     RunObject = Page "BET FN Loc Attr Values";

@@ -81,8 +81,8 @@ page 5138702 "BET FN Admeasurement Template"
             action("&External Procedures")
             {
                 ApplicationArea = All;
-                Caption = '&External Procedures';
-                Tooltip = '&External Procedures';
+                Caption = 'External Procedures';
+                ToolTip = 'External Procedures';
                 Image = ExternalDocument;
 
                 trigger OnAction()

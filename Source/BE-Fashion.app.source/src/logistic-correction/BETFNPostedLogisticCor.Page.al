@@ -192,8 +192,8 @@ page 5407661 "BET FN Posted Logistic Cor"
             action("&Navigate")
             {
                 ApplicationArea = All;
-                Caption = '&Navigate';
-                Tooltip = '&Navigate';
+                Caption = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
 
                 trigger OnAction()

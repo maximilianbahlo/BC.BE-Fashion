@@ -165,7 +165,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 action(AllPStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic';
+                    Caption = 'Pack. Statistic';
                     Image = Statistics;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
@@ -180,7 +180,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 action("Package Statistic &Details")
                 {
                     ApplicationArea = All;
-                    Caption = 'Package Statistic &Details';
+                    Caption = 'Package Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
@@ -210,7 +210,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             {
                 ApplicationArea = All;
                 Caption = 'Fehlmenge';
-                ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
+                ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
                 Visible = false;
                 Enabled = false;
@@ -237,7 +237,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             {
                 ApplicationArea = All;
                 Caption = 'Missing Quantity';
-                ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
+                ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
 
                 trigger OnAction()

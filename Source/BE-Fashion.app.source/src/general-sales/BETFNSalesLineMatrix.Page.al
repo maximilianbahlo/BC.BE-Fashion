@@ -754,11 +754,11 @@ page 5079331 "BET FN Sales Line Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Show Price Lines")
                 {
                     ApplicationArea = All;
-                    Caption = '&Show Price Lines';
+                    Caption = 'Show Price Lines';
                     Tooltip = 'Show Price Lines';
                     Image = Price;
 
@@ -785,7 +785,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 action("&Transfer Matrix")
                 {
                     ApplicationArea = All;
-                    Caption = '&Transfer Matrix';
+                    Caption = 'Transfer Matrix';
                     Tooltip = 'Open Transfer Matrix';
                     Image = CalculateLines;
                     ShortCutKey = 'Alt+M';

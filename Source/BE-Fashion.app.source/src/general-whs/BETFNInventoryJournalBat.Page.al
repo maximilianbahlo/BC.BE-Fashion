@@ -112,7 +112,7 @@ page 5407535 "BET FN Inventory Journal Bat"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 action("Test Report")
                 {
                     ApplicationArea = All;
@@ -129,7 +129,7 @@ page 5407535 "BET FN Inventory Journal Bat"
                 action("P&ost")
                 {
                     ApplicationArea = All;
-                    Caption = 'P&ost';
+                    Caption = 'Post';
                     Tooltip = 'Post';
                     Image = Post;
                     RunObject = Codeunit "Item Jnl.-B.Post";
@@ -138,7 +138,7 @@ page 5407535 "BET FN Inventory Journal Bat"
                 action("Post and &Print")
                 {
                     ApplicationArea = All;
-                    Caption = 'Post and &Print';
+                    Caption = 'Post and Print';
                     Tooltip = 'Post and Print';
                     Image = PostPrint;
                     RunObject = Codeunit "Item Jnl.-B.Post+Print";

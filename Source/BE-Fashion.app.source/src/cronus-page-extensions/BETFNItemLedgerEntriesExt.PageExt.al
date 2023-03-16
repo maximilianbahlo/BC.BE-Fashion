@@ -71,8 +71,8 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             action("BET FN &Sales Value Entries")
             {
                 ApplicationArea = All;
-                Caption = '&Sales Value Entries';
-                Tooltip = '&Sales Value Entries';
+                Caption = 'Sales Value Entries';
+                ToolTip = 'Sales Value Entries';
                 Image = ValueLedger;
                 RunObject = Page "BET FN Stock Value Entries";
                 RunPageLink = "Item Ledger Entry No." = FIELD("Entry No.");
@@ -85,8 +85,8 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             action("BET FN CostTracing")
             {
                 ApplicationArea = All;
-                Caption = 'Cost &Tracing';
-                Tooltip = 'Cost &Tracing';
+                Caption = 'Cost Tracing';
+                ToolTip = 'Cost Tracing';
                 Image = Trace;
 
                 trigger OnAction()

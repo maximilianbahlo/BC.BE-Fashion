@@ -142,12 +142,12 @@ page 5407749 "BET FN Item Cost Tracing"
         {
             group("Ledger E&ntries")
             {
-                Caption = 'Ledger E&ntries';
+                Caption = 'Ledger Entries';
                 action("Item Ledger E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item Ledger E&ntries';
-                    Tooltip = 'Item Ledger E&ntries';
+                    Caption = 'Item Ledger Entries';
+                    ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -158,8 +158,8 @@ page 5407749 "BET FN Item Cost Tracing"
                 action("&Value Entries")
                 {
                     ApplicationArea = All;
-                    Caption = '&Value Entries';
-                    Tooltip = '&Value Entries';
+                    Caption = 'Value Entries';
+                    ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");
@@ -186,13 +186,13 @@ page 5407749 "BET FN Item Cost Tracing"
             }
             group("&Application")
             {
-                Caption = '&Application';
+                Caption = 'Application';
                 Image = Apply;
                 action("Applied E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'Applied E&ntries';
-                    Tooltip = 'Applied E&ntries';
+                    Caption = 'Applied Entries';
+                    ToolTip = 'Applied Entries';
                     Image = Approve;
 
                     trigger OnAction()
@@ -226,8 +226,8 @@ page 5407749 "BET FN Item Cost Tracing"
             action("&Navigate")
             {
                 ApplicationArea = All;
-                Caption = '&Navigate';
-                Tooltip = '&Navigate';
+                Caption = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
 
                 trigger OnAction()

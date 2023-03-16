@@ -174,8 +174,8 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             action("BET FN &External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
-                Tooltip = '&External Documents';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -217,8 +217,8 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 action("BET FN Pu&rchase Order Statistic")
                 {
                     ApplicationArea = All;
-                    Caption = 'Pu&rchase Order Statistic';
-                    Tooltip = 'Pu&rchase Order Statistic';
+                    Caption = 'Purchase Order Statistic';
+                    ToolTip = 'Purchase Order Statistic';
                     Ellipsis = true;
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";

@@ -86,7 +86,7 @@ page 5079441 "BET FN EDI File Browser"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Read from &EDI Import Path")
                 {
                     ApplicationArea = All;

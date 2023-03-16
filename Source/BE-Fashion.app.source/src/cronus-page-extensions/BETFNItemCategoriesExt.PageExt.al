@@ -44,12 +44,12 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
         {
             group("BET FN Item &Category")
             {
-                Caption = 'Item &Category';
+                Caption = 'Item Category';
                 action("BET FN &Hierarchy")
                 {
                     ApplicationArea = All;
-                    Caption = '&Hierarchy';
-                    Tooltip = '&Hierarchy';
+                    Caption = 'Hierarchy';
+                    ToolTip = 'Hierarchy';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -63,8 +63,8 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                 action("BET FN &Dimensions")
                 {
                     ApplicationArea = All;
-                    Caption = '&Dimensions';
-                    Tooltip = '&Dimensions';
+                    Caption = 'Dimensions';
+                    ToolTip = 'Dimensions';
                     Image = Dimensions;
                     RunObject = Page "Default Dimensions";
                     RunPageLink = "Table ID" = CONST(5722),
@@ -74,8 +74,8 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                 action("BET FN &Properties")
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
-                    Tooltip = '&Properties';
+                    Caption = 'Properties';
+                    ToolTip = 'Properties';
                     Image = DimensionSets;
                     RunObject = Page "BET FN Fashion Default Dims";
                     RunPageLink = "Table ID" = CONST(5722),
@@ -108,8 +108,8 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     action("BET FN NOS &Correction Factor")
                     {
                         ApplicationArea = All;
-                        Caption = 'NOS &Correction Factor';
-                        Tooltip = 'NOS &Correction Factor';
+                        Caption = 'NOS Correction Factor';
+                        ToolTip = 'NOS Correction Factor';
                         Image = ViewDetails;
                         RunObject = Page "BET FN NOS Correction Factor";
                         RunPageLink = Division = FIELD("BET FN Division");
@@ -118,8 +118,8 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     action("BET FN NOS &Default Quantities")
                     {
                         ApplicationArea = All;
-                        Caption = 'NOS &Default Quantities';
-                        Tooltip = 'NOS &Default Quantities';
+                        Caption = 'NOS Default Quantities';
+                        ToolTip = 'NOS Default Quantities';
                         Image = ViewDescription;
                         RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
                         // RunPageLink = "Entry No." = FIELD(Code);

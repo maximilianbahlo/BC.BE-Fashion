@@ -439,7 +439,7 @@ page 5079491 "BET FN IN INVOIC List"
             action("1 - Check &IN INVOIC (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '1 - Check &IN INVOIC (Selection)';
+                Caption = '1 - Check IN INVOIC (Selection)';
                 Tooltip = 'Check IN INVOIC (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
@@ -458,7 +458,7 @@ page 5079491 "BET FN IN INVOIC List"
             action("2 - &Verarbeite IN INVOIC (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Verarbeite IN INVOIC (Selection)';
+                Caption = '2 - Verarbeite IN INVOIC (Selection)';
                 Tooltip = 'Verarbeite IN INVOIC (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
@@ -482,8 +482,8 @@ page 5079491 "BET FN IN INVOIC List"
             action("2 - &Process IN INVOIC (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Process IN INVOIC (Selection)';
-                Tooltip = '2 - &Process IN INVOIC (Selection)';
+                Caption = '2 - Process IN INVOIC (Selection)';
+                ToolTip = '2 - Process IN INVOIC (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
 

@@ -190,7 +190,7 @@ page 5407739 "BET FN Regd WhseMvmt Rqst Pick"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action("Bin Contents List")
                 {

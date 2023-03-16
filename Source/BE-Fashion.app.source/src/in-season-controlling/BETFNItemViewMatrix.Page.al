@@ -739,12 +739,12 @@ page 5232687 "BET FN Item View Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Calculate)
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculate';
-                    Tooltip = '&Calculate';
+                    Caption = 'Calculate';
+                    ToolTip = 'Calculate';
                     Image = CalculateLines;
                     ShortCutKey = 'F7';
 
@@ -836,8 +836,8 @@ page 5232687 "BET FN Item View Matrix"
                 // action("Create Restack")
                 // {
                 //    ApplicationArea = All;
-                //     Caption = '&Propose Restacking';
-                //     Tooltip = '&Propose Restacking';
+                //     Caption = 'Propose Restacking';
+                //     ToolTip = 'Propose Restacking';
                 //     Image = NewWarehouseShipment;
                 //     Promoted = true;
                 //     PromotedCategory = Process;
@@ -909,7 +909,7 @@ page 5232687 "BET FN Item View Matrix"
                 action("&Open Item Restack List")
                 {
                     ApplicationArea = All;
-                    Caption = '&Open Item Restack List';
+                    Caption = 'Open Item Restack List';
                     Tooltip = 'Open Item Restack List';
                     Image = Shipment;
                     RunObject = Page "BET FN Inventory Rstkg Lns";

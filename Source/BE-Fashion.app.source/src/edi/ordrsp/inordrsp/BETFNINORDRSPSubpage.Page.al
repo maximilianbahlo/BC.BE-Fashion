@@ -346,7 +346,7 @@ page 5079479 "BET FN IN ORDRSP Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action(SetIgnoreLine)
                 {
                     ApplicationArea = All;

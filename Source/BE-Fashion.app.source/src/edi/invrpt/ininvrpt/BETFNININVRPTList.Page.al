@@ -248,8 +248,8 @@ page 5079474 "BET FN IN INVRPT List"
             action("2 - Check &IN INVRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - Check &IN INVRPT (Selection)';
-                Tooltip = '2 - Check &IN INVRPT (Selection)';
+                Caption = '2 - Check IN INVRPT (Selection)';
+                ToolTip = '2 - Check IN INVRPT (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
 
@@ -268,8 +268,8 @@ page 5079474 "BET FN IN INVRPT List"
             action("2 - &Verarbeite IN INVRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Verarbeite IN INVRPT (Selection)';
-                Tooltip = '2 - &Verarbeite IN INVRPT (Selection)';
+                Caption = '2 - Verarbeite IN INVRPT (Selection)';
+                ToolTip = '2 - Verarbeite IN INVRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
                 Visible = false;
@@ -293,8 +293,8 @@ page 5079474 "BET FN IN INVRPT List"
             action("2 - &Process IN INVRPT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '2 - &Process IN INVRPT (Selection)';
-                Tooltip = '2 - &Process IN INVRPT (Selection)';
+                Caption = '2 - Process IN INVRPT (Selection)';
+                ToolTip = '2 - Process IN INVRPT (Selection)';
                 Image = New;
                 ShortCutKey = 'Ctrl+2';
 

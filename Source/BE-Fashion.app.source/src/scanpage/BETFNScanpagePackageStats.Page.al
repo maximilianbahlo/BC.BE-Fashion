@@ -107,8 +107,8 @@ page 5407514 "BET FN Scanpage Package Stats"
             action("&Details")
             {
                 ApplicationArea = All;
-                Caption = '&Details';
-                Tooltip = '&Details';
+                Caption = 'Details';
+                ToolTip = 'Details';
                 Image = Statistics;
 
                 trigger OnAction()

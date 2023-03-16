@@ -134,11 +134,11 @@ page 5407563 "BET FN Mobile Contact List"
         {
             group("C&ontact")
             {
-                Caption = 'C&ontact';
+                Caption = 'Contact';
                 Image = ContactPerson;
                 group("Comp&any")
                 {
-                    Caption = 'Comp&any';
+                    Caption = 'Company';
                     Enabled = CompanyGroupEnabled;
                     Image = Company;
                     Visible = false;
@@ -172,7 +172,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 group("P&erson")
                 {
-                    Caption = 'P&erson';
+                    Caption = 'Person';
                     Enabled = PersonGroupEnabled;
                     Image = User;
                     Visible = false;
@@ -196,7 +196,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Pro&files")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Pro&files';
+                    Caption = 'Profiles';
                     Image = Answers;
                     ToolTip = 'Open the Profile Questionnaires window.';
 
@@ -210,7 +210,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("&Picture")
                 {
                     ApplicationArea = Suite, RelationshipMgmt;
-                    Caption = '&Picture';
+                    Caption = 'Picture';
                     Image = Picture;
                     RunObject = Page "Contact Picture";
                     RunPageLink = "No." = FIELD("No.");
@@ -219,7 +219,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Co&mments")
                 {
                     ApplicationArea = Comments;
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Contact),
@@ -229,7 +229,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 group("Alternati&ve Address")
                 {
-                    Caption = 'Alternati&ve Address';
+                    Caption = 'Alternative Address';
                     Image = Addresses;
                     action(Card)
                     {
@@ -435,7 +435,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Relate&d Contacts")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Relate&d Contacts';
+                    Caption = 'Related Contacts';
                     Image = Users;
                     RunObject = Page "Contact List";
                     RunPageLink = "Company No." = FIELD("Company No.");
@@ -444,7 +444,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Segmen&ts")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Segmen&ts';
+                    Caption = 'Segments';
                     Image = Segment;
                     RunObject = Page "Contact Segment List";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -456,7 +456,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Mailing &Groups")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Mailing &Groups';
+                    Caption = 'Mailing Groups';
                     Image = DistributionGroup;
                     RunObject = Page "Contact Mailing Groups";
                     RunPageLink = "Contact No." = FIELD("No.");
@@ -611,7 +611,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("T&asks")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'T&asks';
+                    Caption = 'Tasks';
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -623,7 +623,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Open Oppo&rtunities")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Open Oppo&rtunities';
+                    Caption = 'Open Opportunities';
                     Image = OpportunityList;
                     RunObject = Page "Opportunity List";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -637,7 +637,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Postponed &Interactions")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Postponed &Interactions';
+                    Caption = 'Postponed Interactions';
                     Image = PostponedInteractions;
                     RunObject = Page "Postponed Interactions";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -654,7 +654,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action(ShowSalesQuotes)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Sales &Quotes';
+                    Caption = 'Sales Quotes';
                     Visible = false;
                     Image = Quote;
                     RunObject = Page "Sales Quotes";
@@ -670,7 +670,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Closed Oppo&rtunities")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Closed Oppo&rtunities';
+                    Caption = 'Closed Opportunities';
                     Image = OpportunityList;
                     RunObject = Page "Opportunity List";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -683,7 +683,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Interaction Log E&ntries")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Interaction Log E&ntries';
+                    Caption = 'Interaction Log Entries';
                     Image = InteractionLog;
                     RunObject = Page "Interaction Log Entries";
                     RunPageLink = "Contact Company No." = FIELD("Company No."),
@@ -724,12 +724,12 @@ page 5407563 "BET FN Mobile Contact List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action(MakePhoneCall)
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Make &Phone Call';
+                    Caption = 'Make Phone Call';
                     Image = Calls;
                     Scope = Repeater;
                     ToolTip = 'Call the selected contact.';
@@ -744,7 +744,7 @@ page 5407563 "BET FN Mobile Contact List"
                 action("Launch &Web Source")
                 {
                     ApplicationArea = RelationshipMgmt;
-                    Caption = 'Launch &Web Source';
+                    Caption = 'Launch Web Source';
                     Image = LaunchWeb;
                     ToolTip = 'Search for information about the contact online.';
 
@@ -895,7 +895,7 @@ page 5407563 "BET FN Mobile Contact List"
             {
                 AccessByPermission = TableData Attachment = R;
                 ApplicationArea = RelationshipMgmt;
-                Caption = 'Create &Interaction';
+                Caption = 'Create Interaction';
                 Image = CreateInteraction;
                 ToolTip = 'Create an interaction with a specified contact.';
 
@@ -1085,7 +1085,7 @@ page 5407563 "BET FN Mobile Contact List"
             }
             group("Category_Prices & Discounts")
             {
-                Caption = 'Prices & Discounts';
+                Caption = 'Prices  Discounts';
 
                 actionref(PriceLists_Promoted; PriceLists)
                 {

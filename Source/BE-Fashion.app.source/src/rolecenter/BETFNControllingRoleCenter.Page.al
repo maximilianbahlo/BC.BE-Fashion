@@ -388,8 +388,8 @@ page 5232605 "BET FN Controlling Role Center"
             action("Sales && Receivables Setup")
             {
                 ApplicationArea = All;
-                Caption = 'Sales && Receivables Setup';
-                Tooltip = 'Sales && Receivables Setup';
+                Caption = 'Sales & Receivables Setup';
+                ToolTip = 'Sales & Receivables Setup';
                 RunObject = Page "Sales & Receivables Setup";
             }
             separator(History)

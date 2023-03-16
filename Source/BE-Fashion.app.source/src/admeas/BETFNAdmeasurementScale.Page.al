@@ -169,7 +169,7 @@ page 5138691 "BET FN Admeasurement Scale"
         {
             group("&Admeasurement Scale")
             {
-                Caption = '&Admeasurement Scale';
+                Caption = 'Admeasurement Scale';
                 action(Text)
                 {
                     ApplicationArea = All;
@@ -182,8 +182,8 @@ page 5138691 "BET FN Admeasurement Scale"
                 action("&External Procedures")
                 {
                     ApplicationArea = All;
-                    Caption = '&External Procedures';
-                    Tooltip = '&External Procedures';
+                    Caption = 'External Procedures';
+                    ToolTip = 'External Procedures';
                     Image = ExternalDocument;
 
                     trigger OnAction()
@@ -201,12 +201,12 @@ page 5138691 "BET FN Admeasurement Scale"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create &New Version")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &New Version';
-                    Tooltip = 'Create &New Version';
+                    Caption = 'Create New Version';
+                    ToolTip = 'Create New Version';
                     Image = NewDocument;
 
                     trigger OnAction()
@@ -247,8 +247,8 @@ page 5138691 "BET FN Admeasurement Scale"
             action("&Print")
             {
                 ApplicationArea = All;
-                Caption = '&Print';
-                Tooltip = '&Print';
+                Caption = 'Print';
+                ToolTip = 'Print';
                 Image = Print;
 
                 trigger OnAction()

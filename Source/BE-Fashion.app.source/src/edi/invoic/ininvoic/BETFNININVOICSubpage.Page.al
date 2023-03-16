@@ -421,7 +421,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action(SetIgnoreLine)
                 {
                     ApplicationArea = All;

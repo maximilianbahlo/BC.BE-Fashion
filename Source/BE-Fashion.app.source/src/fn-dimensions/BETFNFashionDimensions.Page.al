@@ -60,12 +60,12 @@ page 5079387 "BET FN Fashion Dimensions"
         {
             group("Di&mension")
             {
-                Caption = 'Di&mension';
+                Caption = 'Dimension';
                 action("&Values")
                 {
                     ApplicationArea = All;
-                    Caption = '&Values';
-                    Tooltip = '&Values';
+                    Caption = 'Values';
+                    ToolTip = 'Values';
                     Image = View;
 
                     trigger OnAction()

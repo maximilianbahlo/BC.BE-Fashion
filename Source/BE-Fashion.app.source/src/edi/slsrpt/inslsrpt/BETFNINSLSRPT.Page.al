@@ -338,12 +338,12 @@ page 5079467 "BET FN IN SLSRPT"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN SLSRPT")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN SLSRPT';
-                    Tooltip = 'Check &IN SLSRPT';
+                    Caption = 'Check IN SLSRPT';
+                    ToolTip = 'Check IN SLSRPT';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -359,8 +359,8 @@ page 5079467 "BET FN IN SLSRPT"
                 action("&Verarbeite IN SLSRPT")
                 {
                     ApplicationArea = All;
-                    Caption = '&Verarbeite IN SLSRPT';
-                    Tooltip = '&Verarbeite IN SLSRPT';
+                    Caption = 'Verarbeite IN SLSRPT';
+                    ToolTip = 'Verarbeite IN SLSRPT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
                     Visible = false;
@@ -379,8 +379,8 @@ page 5079467 "BET FN IN SLSRPT"
                 action("&Process IN SLSRPT")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process IN SLSRPT';
-                    Tooltip = '&Process IN SLSRPT';
+                    Caption = 'Process IN SLSRPT';
+                    ToolTip = 'Process IN SLSRPT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
 

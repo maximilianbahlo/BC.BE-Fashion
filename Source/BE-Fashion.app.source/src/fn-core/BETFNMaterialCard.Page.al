@@ -81,12 +81,12 @@ page 5079342 "BET FN Material Card"
         {
             group("&Material")
             {
-                Caption = '&Material';
+                Caption = 'Material';
                 action("&External Procedures")
                 {
                     ApplicationArea = All;
-                    Caption = '&External Procedures';
-                    Tooltip = '&External Procedures';
+                    Caption = 'External Procedures';
+                    ToolTip = 'External Procedures';
                     Image = ExternalDocument;
 
                     trigger OnAction()
@@ -103,8 +103,8 @@ page 5079342 "BET FN Material Card"
                 action("&Season colours")
                 {
                     ApplicationArea = All;
-                    Caption = '&Season colours';
-                    Tooltip = '&Season colours';
+                    Caption = 'Season colours';
+                    ToolTip = 'Season colours';
                     Image = Category;
                     RunObject = Page "BET FN Material Season Colours";
                     RunPageLink = "Material Code" = FIELD(Code);
@@ -113,8 +113,8 @@ page 5079342 "BET FN Material Card"
                 action("&Producer")
                 {
                     ApplicationArea = All;
-                    Caption = '&Producer';
-                    Tooltip = '&Producer';
+                    Caption = 'Producer';
+                    ToolTip = 'Producer';
                     Image = Vendor;
                     RunObject = Page "BET FN Material Producer";
                     RunPageLink = Type = CONST(Material),

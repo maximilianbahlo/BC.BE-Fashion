@@ -117,8 +117,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("1 - Check &PRICAT (Selection)")
             {
                 ApplicationArea = All;
-                Caption = '1 - Check &PRICAT (Selection)';
-                Tooltip = '1 - Check &PRICAT (Selection)';
+                Caption = '1 - Check PRICAT (Selection)';
+                ToolTip = '1 - Check PRICAT (Selection)';
                 Image = Approve;
                 ShortCutKey = 'Ctrl+1';
 
@@ -157,8 +157,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("&Belege manuell archivieren")
             {
                 ApplicationArea = All;
-                Caption = '&Belege manuell archivieren';
-                Tooltip = '&Belege manuell archivieren';
+                Caption = 'Belege manuell archivieren';
+                ToolTip = 'Belege manuell archivieren';
                 Image = DeleteAllBreakpoints;
                 Visible = false;
                 Enabled = false;
@@ -201,8 +201,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("&Item Categories")
             {
                 ApplicationArea = All;
-                Caption = '&Item Categories';
-                Tooltip = '&Item Categories';
+                Caption = 'Item Categories';
+                ToolTip = 'Item Categories';
                 Image = ItemGroup;
                 RunObject = Page "BET FN EDI Item Category Conv";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -212,8 +212,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("&Sizes")
             {
                 ApplicationArea = All;
-                Caption = '&Sizes';
-                Tooltip = '&Sizes';
+                Caption = 'Sizes';
+                ToolTip = 'Sizes';
                 Image = Segment;
                 RunObject = Page "BET FN EDI Size Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -223,8 +223,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("&Brands")
             {
                 ApplicationArea = All;
-                Caption = '&Brands';
-                Tooltip = '&Brands';
+                Caption = 'Brands';
+                ToolTip = 'Brands';
                 Image = Relationship;
                 RunObject = Page "BET FN EDI Brand Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -234,8 +234,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("Seas&ons")
             {
                 ApplicationArea = All;
-                Caption = 'Seas&ons';
-                Tooltip = 'Seas&ons';
+                Caption = 'Seasons';
+                ToolTip = 'Seasons';
                 Image = Calendar;
                 RunObject = Page "BET FN EDI Season Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -245,8 +245,8 @@ page 5079452 "BET FN IN PRICAT List"
             action("&Colours")
             {
                 ApplicationArea = All;
-                Caption = '&Colours';
-                Tooltip = '&Colours';
+                Caption = 'Colours';
+                ToolTip = 'Colours';
                 Image = Category;
                 RunObject = Page "BET FN EDI Colour Conversion";
                 RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");

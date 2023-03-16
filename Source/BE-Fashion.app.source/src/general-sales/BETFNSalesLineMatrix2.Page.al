@@ -870,7 +870,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         {
             group(Functions)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Visible = FnBtnVisible;
                 action("Delete quantities for date")
                 {

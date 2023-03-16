@@ -170,10 +170,10 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 Enabled = false;
                 action(UpdateSalesRateSequence)
                 {
-                    Caption = 'Update sales rate && sequence';
+                    Caption = 'Update sales rate & sequence';
                     Image = UpdateDescription;
                     ApplicationArea = All;
-                    ToolTip = 'Update sales rate && sequence.';
+                    ToolTip = 'Update sales rate & sequence.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action UpdateSalesRateSequence2';
                     ObsoleteTag = '21.4';
@@ -196,10 +196,10 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 Caption = 'Functions';
                 action(UpdateSalesRateSequence2)
                 {
-                    Caption = 'Update sales rate && sequence';
+                    Caption = 'Update sales rate & sequence';
                     Image = UpdateDescription;
                     ApplicationArea = All;
-                    ToolTip = 'Update sales rate && sequence.';
+                    ToolTip = 'Update sales rate & sequence.';
 
                     trigger OnAction()
                     var

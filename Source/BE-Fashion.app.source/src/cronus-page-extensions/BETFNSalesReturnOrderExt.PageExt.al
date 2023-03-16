@@ -280,8 +280,8 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             action("BET FN Cred&it Memos")
             {
                 ApplicationArea = All;
-                Caption = 'Cred&it Memos';
-                Tooltip = 'Cred&it Memos';
+                Caption = 'Credit Memos';
+                ToolTip = 'Credit Memos';
                 Image = CreditMemo;
 
                 trigger OnAction()
@@ -351,7 +351,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
@@ -371,7 +371,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;

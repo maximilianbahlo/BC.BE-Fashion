@@ -1166,12 +1166,12 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Init component sizes (if only one size included!)")
                 {
                     ApplicationArea = All;
-                    Caption = '&Init component sizes (if only one size included!)';
-                    Tooltip = '&Init component sizes (if only one size included!)';
+                    Caption = 'Init component sizes (if only one size included!)';
+                    ToolTip = 'Init component sizes (if only one size included!)';
                     Image = Insert;
 
                     trigger OnAction()

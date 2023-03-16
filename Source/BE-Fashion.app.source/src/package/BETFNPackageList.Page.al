@@ -201,8 +201,8 @@ page 5232552 "BET FN Package List"
                 action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
-                    Caption = '&External Documents';
-                    Tooltip = '&External Documents';
+                    Caption = 'External Documents';
+                    ToolTip = 'External Documents';
                     Image = Approve;
 
                     trigger OnAction()
@@ -219,7 +219,7 @@ page 5232552 "BET FN Package List"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create Shipping Label")
                 {
                     ApplicationArea = All;

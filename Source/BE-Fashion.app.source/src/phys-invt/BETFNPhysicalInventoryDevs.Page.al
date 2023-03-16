@@ -407,8 +407,8 @@ page 5407534 "BET FN Physical Inventory Devs"
                 action("Ledger E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ledger E&ntries';
-                    Tooltip = 'Ledger E&ntries';
+                    Caption = 'Ledger Entries';
+                    ToolTip = 'Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -419,8 +419,8 @@ page 5407534 "BET FN Physical Inventory Devs"
                 action("&Value Entries")
                 {
                     ApplicationArea = All;
-                    Caption = '&Value Entries';
-                    Tooltip = '&Value Entries';
+                    Caption = 'Value Entries';
+                    ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),

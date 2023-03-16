@@ -415,8 +415,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN &External Procedures")
             {
                 ApplicationArea = All;
-                Caption = '&External Procedures';
-                Tooltip = '&External Procedures';
+                Caption = 'External Procedures';
+                ToolTip = 'External Procedures';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -733,8 +733,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN Create &Keep In Stock Qties.")
             {
                 ApplicationArea = All;
-                Caption = 'Create &Keep in Stock Qties.';
-                Tooltip = 'Create &Keep in Stock Qties.';
+                Caption = 'Create Keep in Stock Qties.';
+                ToolTip = 'Create Keep in Stock Qties.';
                 Image = CreateForm;
 
                 trigger OnAction()
@@ -800,8 +800,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN &Distribute By Branch")
             {
                 ApplicationArea = All;
-                Caption = '&Distribute by Branches';
-                Tooltip = '&Distribute by Branches';
+                Caption = 'Distribute by Branches';
+                ToolTip = 'Distribute by Branches';
                 Image = OrderTracking;
 
                 trigger OnAction()
@@ -831,7 +831,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 AccessByPermission = TableData "Warehouse Receipt Header" = R;
                 ApplicationArea = all;
-                Caption = 'Create &Whse. Receipt';
+                Caption = 'Create Whse. Receipt';
                 Image = NewReceipt;
                 ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
 

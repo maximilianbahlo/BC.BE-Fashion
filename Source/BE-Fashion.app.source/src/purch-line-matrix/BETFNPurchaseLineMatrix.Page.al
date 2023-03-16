@@ -880,12 +880,12 @@ page 5079330 "BET FN Purchase Line Matrix"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Show Price Line")
                 {
                     ApplicationArea = All;
-                    Caption = '&Show Price Line';
-                    Tooltip = '&Show Price Line';
+                    Caption = 'Show Price Line';
+                    ToolTip = 'Show Price Line';
                     Image = Add;
                     Visible = false;
 
@@ -930,8 +930,8 @@ page 5079330 "BET FN Purchase Line Matrix"
                 action("&Add New Colour Line")
                 {
                     ApplicationArea = All;
-                    Caption = '&Add New Colour Line';
-                    Tooltip = '&Add New Colour Line';
+                    Caption = 'Add New Colour Line';
+                    ToolTip = 'Add New Colour Line';
                     Image = EditLines;
 
                     trigger OnAction()

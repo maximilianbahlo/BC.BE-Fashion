@@ -333,7 +333,7 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
         {
             group("BET FN F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("BET FN Create OUT DESADV")
                 {
                     ApplicationArea = All;

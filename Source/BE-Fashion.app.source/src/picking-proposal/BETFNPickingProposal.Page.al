@@ -166,7 +166,7 @@ page 5232717 "BET FN Picking Proposal"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Kom. Vorschl. Input")
                 {
                     ApplicationArea = All;

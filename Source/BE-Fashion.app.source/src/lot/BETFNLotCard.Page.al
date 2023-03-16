@@ -143,12 +143,12 @@ page 5079211 "BET FN Lot Card"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create &EAN")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &EAN';
-                    Tooltip = 'Create &EAN';
+                    Caption = 'Create EAN';
+                    ToolTip = 'Create EAN';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -165,8 +165,8 @@ page 5079211 "BET FN Lot Card"
                 action("Create &Target Quantity")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Target Quantity';
-                    Tooltip = 'Create &Target Quantity';
+                    Caption = 'Create Target Quantity';
+                    ToolTip = 'Create Target Quantity';
                     Image = CreateDocument;
 
                     trigger OnAction()

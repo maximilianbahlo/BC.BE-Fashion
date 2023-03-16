@@ -449,7 +449,7 @@ page 5407784 "BET FN IN ORDERS Archive"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
             }
             action(DownloadFile)
             {

@@ -405,7 +405,7 @@ page 5232537 "BET FN Availability List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Calculate Availability")
                 {
                     ApplicationArea = All;

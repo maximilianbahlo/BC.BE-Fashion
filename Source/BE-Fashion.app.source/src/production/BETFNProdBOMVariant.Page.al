@@ -172,12 +172,12 @@ page 5079428 "BET FN Prod BOM Variant"
         {
             group("&Prod. BOM")
             {
-                Caption = '&Prod. BOM';
+                Caption = 'Prod. BOM';
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Manufacturing Comment Sheet";
                     RunPageLink = "Table Name" = CONST("Production BOM Header"),

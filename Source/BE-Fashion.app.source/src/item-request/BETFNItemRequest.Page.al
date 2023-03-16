@@ -513,7 +513,7 @@ page 5232591 "BET FN Item Request"
             {
                 ApplicationArea = All;
                 ToolTip = 'Reopen the document. This will make the document available for modification again.';
-                Caption = 'Re&open';
+                Caption = 'Reopen';
                 Image = ReOpen;
 
                 trigger OnAction()

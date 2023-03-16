@@ -124,8 +124,8 @@ page 5232570 "BET FN Posted Order Correction"
             action("E&ntries")
             {
                 ApplicationArea = All;
-                Caption = 'E&ntries';
-                Tooltip = 'E&ntries';
+                Caption = 'Entries';
+                ToolTip = 'Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Order Correction Entrs";
                 RunPageLink = "Posted Corr. Document No." = FIELD("No.");
@@ -137,8 +137,8 @@ page 5232570 "BET FN Posted Order Correction"
             // action("&Print")
             // {
             //    ApplicationArea = All;
-            //     Caption = '&Print';
-            //     Tooltip = '&Print';
+            //     Caption = 'Print';
+            //     ToolTip = 'Print';
             //     Ellipsis = true;
             //     Image = Print;
             //     Promoted = true;

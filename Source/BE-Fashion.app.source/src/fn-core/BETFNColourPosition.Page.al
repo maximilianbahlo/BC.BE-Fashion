@@ -64,12 +64,12 @@ page 5138679 "BET FN Colour Position"
         {
             group("&Position")
             {
-                Caption = '&Position';
+                Caption = 'Position';
                 action("&Text")
                 {
                     ApplicationArea = All;
-                    Caption = '&Text';
-                    Tooltip = '&Text';
+                    Caption = 'Text';
+                    ToolTip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Colour Position Text";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -82,7 +82,7 @@ page 5138679 "BET FN Colour Position"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Copy colour positions from model")
                 {
                     ApplicationArea = All;

@@ -93,10 +93,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Items b&y colours and sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items b&y colours and sizes';
+                    Caption = 'Items by colours and sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Items b&y colours and sizes';
+                    ToolTip = 'Items by colours and sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -169,10 +169,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Purchases & Payables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchases & Payables Setup';
+                    Caption = 'Purchases  Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
-                    ToolTip = 'Purchases & Payables Setup';
+                    ToolTip = 'Purchases  Payables Setup';
                 }
                 action("Providing Setup")
                 {

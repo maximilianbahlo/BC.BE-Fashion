@@ -234,7 +234,7 @@ page 5079473 "BET FN IN INVRPT Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action("Set ignore Line (Selection)")
                 {
                     ApplicationArea = All;

@@ -208,7 +208,7 @@ page 5594090 "BET FN Deficiency Card"
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible;
@@ -225,7 +225,7 @@ page 5594090 "BET FN Deficiency Card"
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible;

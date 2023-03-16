@@ -39,7 +39,7 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
             action("BET FN Matrix Input")
             {
                 ApplicationArea = All;
-                Caption = 'Matri&x Input';
+                Caption = 'Matrix Input';
                 Tooltip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
                 ShortCutKey = 'Alt+M';

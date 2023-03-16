@@ -72,7 +72,7 @@ page 5407700 "BET FN Picking Carriage Sub"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action(Picks)
                 {

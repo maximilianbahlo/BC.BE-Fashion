@@ -149,8 +149,8 @@ page 5079216 "BET FN Assigned Colours"
             action("&External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
-                Tooltip = '&External Documents';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
 
                 trigger OnAction()

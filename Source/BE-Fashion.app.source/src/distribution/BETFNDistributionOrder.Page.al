@@ -107,7 +107,7 @@ page 5079293 "BET FN Distribution Order"
         {
             group("&Distribution")
             {
-                Caption = '&Distribution';
+                Caption = 'Distribution';
                 action("List all Distributions")
                 {
                     ApplicationArea = All;
@@ -148,7 +148,7 @@ page 5079293 "BET FN Distribution Order"
             }
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("&Order")
                 {
                     ApplicationArea = All;
@@ -180,7 +180,7 @@ page 5079293 "BET FN Distribution Order"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Init Distribution")
                 {
                     ApplicationArea = All;

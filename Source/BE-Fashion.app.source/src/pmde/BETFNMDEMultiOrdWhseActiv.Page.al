@@ -167,7 +167,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 action(AllPStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic (all)';
+                    Caption = 'Pack. Statistic (all)';
                     Image = Statistics;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
@@ -182,7 +182,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 action(PStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic (current)';
+                    Caption = 'Pack. Statistic (current)';
                     Image = Statistics;
                     ToolTip = 'Show current statistic for current package.';
 
@@ -194,7 +194,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 action("Package Statistic &Details (current)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Package Statistic &Details (current)';
+                    Caption = 'Package Statistic Details (current)';
                     Image = Statistics;
                     ShortCutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
@@ -207,7 +207,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 action(Statistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic';
+                    Caption = 'WS Statistic';
                     Image = Statistics;
                     ToolTip = 'Show current statistic from active Warhouse Shipment.';
 
@@ -219,7 +219,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 action("&WS Statistic Details")
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic Details';
+                    Caption = 'WS Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F7';
                     ToolTip = 'Show current statistic from active Warhouse Shipment incl. Lines (Item SKU)';
@@ -249,7 +249,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             {
                 ApplicationArea = All;
                 Caption = 'Fehlmenge';
-                ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
+                ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
                 Visible = false;
                 Enabled = false;
@@ -276,7 +276,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             {
                 ApplicationArea = All;
                 Caption = 'Missing Quantity';
-                ToolTip = 'Current Item & Bin ist empty and confirm. Inventory would be set to zero. ';
+                ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
 
                 trigger OnAction()

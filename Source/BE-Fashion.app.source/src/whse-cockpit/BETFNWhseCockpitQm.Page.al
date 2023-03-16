@@ -108,7 +108,7 @@ page 5594075 "BET FN Whse. Cockpit QM"
             action(QualityCheck)
             {
                 ApplicationArea = All;
-                Caption = '&Quality Check';
+                Caption = 'Quality Check';
                 ToolTip = 'Quality Check.';
                 Image = CheckList;
                 ShortCutKey = 'Ctrl+Q';

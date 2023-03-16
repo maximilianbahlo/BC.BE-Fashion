@@ -112,10 +112,10 @@ page 5232601 "BET FN Sales Agent Role Center"
                 action("Items b&y colours and sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items b&y colours and sizes';
+                    Caption = 'Items by colours and sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    ToolTip = 'Items b&y colours and sizes';
+                    ToolTip = 'Items by colours and sizes';
                 }
                 action("Advanced Inventory Information")
                 {
@@ -204,10 +204,10 @@ page 5232601 "BET FN Sales Agent Role Center"
                 action("Sales & Receivables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales & Receivables Setup';
+                    Caption = 'Sales  Receivables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Sales & Receivables Setup";
-                    ToolTip = 'Sales & Receivables Setup';
+                    ToolTip = 'Sales  Receivables Setup';
                 }
                 action("Fashion Setup")
                 {

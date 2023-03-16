@@ -240,12 +240,12 @@ page 5079429 "BET FN Prod BOM Variant Subp"
         {
             group("&Component")
             {
-                Caption = '&Component';
+                Caption = 'Component';
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
 
                     trigger OnAction()

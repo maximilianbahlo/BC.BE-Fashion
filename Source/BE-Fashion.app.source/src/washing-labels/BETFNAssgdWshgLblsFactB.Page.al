@@ -46,7 +46,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
         {
             group("<Action1117300002>")
             {
-                Caption = '&Washing Labels';
+                Caption = 'Washing Labels';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Washing Labels';
                 ObsoleteTag = '21.4';

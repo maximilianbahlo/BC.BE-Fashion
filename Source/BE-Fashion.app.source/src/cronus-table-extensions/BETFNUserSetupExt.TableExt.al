@@ -41,7 +41,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
         field(5079206; "BET FN Whse Pos Neg Adj all"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Whse. Pos. & Neg. Adj. allowed';
+            Caption = 'Whse. Pos.  Neg. Adj. allowed';
             Description = 'FN MDE';
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';

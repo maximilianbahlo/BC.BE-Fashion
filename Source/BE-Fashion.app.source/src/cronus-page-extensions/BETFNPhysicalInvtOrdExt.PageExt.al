@@ -17,7 +17,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             action("BET FN Post and &Print")
             {
                 ApplicationArea = Warehouse;
-                Caption = 'Post and &Print';
+                Caption = 'Post and Print';
                 Ellipsis = true;
                 Image = PostPrint;
                 ShortCutKey = 'Shift+F9';
@@ -40,7 +40,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             action("BET FN Post")
             {
                 ApplicationArea = Warehouse;
-                Caption = 'P&ost';
+                Caption = 'Post';
                 Ellipsis = true;
                 Image = Post;
                 ShortCutKey = 'F9';
@@ -100,7 +100,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             action("BET FN MakeNewManualRecording")
             {
                 ApplicationArea = Warehouse;
-                Caption = 'Make New Manual &Recording';
+                Caption = 'Make New Manual Recording';
                 Ellipsis = true;
                 Image = NewDocument;
                 ToolTip = 'Create a physical inventory recording document for the lines on the order. On the request page that appears, you can select to only create recording lines for items that are not already on other recordings for the order.';

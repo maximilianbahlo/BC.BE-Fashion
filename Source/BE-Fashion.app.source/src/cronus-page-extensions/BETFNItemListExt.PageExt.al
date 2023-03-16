@@ -193,8 +193,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN &Picture")
             {
                 ApplicationArea = All;
-                Caption = '&Picture';
-                Tooltip = '&Picture';
+                Caption = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
                 RunObject = Page "BET FN Item Picture Part";
                 RunPageLink = "No." = FIELD("No."),
@@ -278,8 +278,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 action("BET FN Items b&y Colours And Sizes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Items b&y colours and sizes';
-                    Tooltip = 'Items b&y colours and sizes';
+                    Caption = 'Items by colours and sizes';
+                    ToolTip = 'Items by colours and sizes';
                     Image = ItemTrackingLines;
 
                     trigger OnAction()
@@ -357,8 +357,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN &Reservation Entries")
             {
                 ApplicationArea = All;
-                Caption = '&Reservation Entries';
-                Tooltip = '&Reservation Entries';
+                Caption = 'Reservation Entries';
+                ToolTip = 'Reservation Entries';
                 Image = ReservationLedger;
                 RunObject = Page "Reservation Entries";
                 RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -368,8 +368,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN &Value Entries")
             {
                 ApplicationArea = All;
-                Caption = '&Value Entries';
-                Tooltip = '&Value Entries';
+                Caption = 'Value Entries';
+                ToolTip = 'Value Entries';
                 Image = ValueLedger;
                 RunObject = Page "Value Entries";
                 RunPageLink = "Item No." = FIELD("No.");
@@ -378,8 +378,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN Item &Tracking Entries")
             {
                 ApplicationArea = All;
-                Caption = 'Item &Tracking Entries';
-                Tooltip = 'Item &Tracking Entries';
+                Caption = 'Item Tracking Entries';
+                ToolTip = 'Item Tracking Entries';
                 Image = ItemTrackingLedger;
 
                 trigger OnAction()
@@ -392,8 +392,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             action("BET FN &Warehouse Entries")
             {
                 ApplicationArea = All;
-                Caption = '&Warehouse Entries';
-                Tooltip = '&Warehouse Entries';
+                Caption = 'Warehouse Entries';
+                ToolTip = 'Warehouse Entries';
                 Image = BinLedger;
                 RunObject = Page "Warehouse Entries";
                 RunPageLink = "Item No." = FIELD("No.");

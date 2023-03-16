@@ -84,7 +84,7 @@ page 5138724 "BET FN Collections List"
         {
             group("&Collection")
             {
-                Caption = '&Collection';
+                Caption = 'Collection';
                 action("Delivery Date")
                 {
                     ApplicationArea = All;

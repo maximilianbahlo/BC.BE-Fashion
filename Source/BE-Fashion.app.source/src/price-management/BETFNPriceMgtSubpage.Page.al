@@ -231,7 +231,7 @@ page 5079253 "BET FN Price Mgt Subpage"
             action("&Detail Lines")
             {
                 ApplicationArea = All;
-                Caption = '&Detail Lines';
+                Caption = 'Detail Lines';
                 Tooltip = 'Detail Lines';
                 Image = ViewDocumentLine;
                 RunObject = Page "BET FN Price Mgt Dtl Lns";

@@ -225,7 +225,7 @@ page 5407556 "BET FN Mobile Transfer Order"
         {
             group("O&rder")
             {
-                Caption = 'O&rder';
+                Caption = 'Order';
                 Image = "Order";
                 action(Statistics)
                 {
@@ -241,7 +241,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Co&mments")
                 {
                     ApplicationArea = Comments;
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
                     Visible = false;
                     RunObject = Page "Inventory Comment Sheet";
@@ -273,7 +273,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("S&hipments")
                 {
                     ApplicationArea = Location;
-                    Caption = 'S&hipments';
+                    Caption = 'Shipments';
                     Image = Shipment;
                     Visible = false;
                     RunObject = Page "Posted Transfer Shipments";
@@ -283,7 +283,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Re&ceipts")
                 {
                     ApplicationArea = Location;
-                    Caption = 'Re&ceipts';
+                    Caption = 'Receipts';
                     Image = PostedReceipts;
                     Visible = false;
                     RunObject = Page "Posted Transfer Receipts";
@@ -298,7 +298,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Whse. Shi&pments")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'Whse. Shi&pments';
+                    Caption = 'Whse. Shipments';
                     Image = Shipment;
                     Visible = false;
                     RunObject = Page "Whse. Shipment Lines";
@@ -311,7 +311,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("&Whse. Receipts")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = '&Whse. Receipts';
+                    Caption = 'Whse. Receipts';
                     Image = Receipt;
                     Visible = false;
                     RunObject = Page "Whse. Receipt Lines";
@@ -324,7 +324,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("In&vt. Put-away/Pick Lines")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'In&vt. Put-away/Pick Lines';
+                    Caption = 'Invt. Put-away/Pick Lines';
                     Image = PickLines;
                     Visible = false;
                     RunObject = Page "Warehouse Activity List";
@@ -340,7 +340,7 @@ page 5407556 "BET FN Mobile Transfer Order"
             action("&Print")
             {
                 ApplicationArea = Location;
-                Caption = '&Print';
+                Caption = 'Print';
                 Ellipsis = true;
                 Image = Print;
                 ToolTip = 'Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.';
@@ -359,7 +359,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Re&lease")
                 {
                     ApplicationArea = Location;
-                    Caption = 'Re&lease';
+                    Caption = 'Release';
                     Image = ReleaseDoc;
                     RunObject = Codeunit "Release Transfer Document";
                     ShortCutKey = 'Ctrl+F9';
@@ -368,7 +368,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Reo&pen")
                 {
                     ApplicationArea = Location;
-                    Caption = 'Reo&pen';
+                    Caption = 'Reopen';
                     Image = ReOpen;
                     ToolTip = 'Reopen the transfer order after being released for warehouse handling.';
 
@@ -382,13 +382,13 @@ page 5407556 "BET FN Mobile Transfer Order"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("Create Whse. S&hipment")
                 {
                     AccessByPermission = TableData "Warehouse Shipment Header" = R;
                     ApplicationArea = Warehouse;
-                    Caption = 'Create Whse. S&hipment';
+                    Caption = 'Create Whse. Shipment';
                     Image = NewShipment;
                     Visible = false;
                     ToolTip = 'Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.';
@@ -404,7 +404,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 {
                     AccessByPermission = TableData "Warehouse Receipt Header" = R;
                     ApplicationArea = Warehouse;
-                    Caption = 'Create &Whse. Receipt';
+                    Caption = 'Create Whse. Receipt';
                     Image = NewReceipt;
                     Visible = false;
                     ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
@@ -419,7 +419,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action("Create Inventor&y Put-away/Pick")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'Create Inventor&y Put-away/Pick';
+                    Caption = 'Create Inventory Put-away/Pick';
                     Ellipsis = true;
                     Image = CreateInventoryPickup;
                     Visible = false;
@@ -467,12 +467,12 @@ page 5407556 "BET FN Mobile Transfer Order"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 Image = Post;
                 action(Post)
                 {
                     ApplicationArea = Location;
-                    Caption = 'P&ost';
+                    Caption = 'Post';
                     Ellipsis = true;
                     Image = PostOrder;
                     ShortCutKey = 'F9';
@@ -486,7 +486,7 @@ page 5407556 "BET FN Mobile Transfer Order"
                 action(PostAndPrint)
                 {
                     ApplicationArea = Location;
-                    Caption = 'Post and &Print';
+                    Caption = 'Post and Print';
                     Image = PostPrint;
                     ShortCutKey = 'Shift+F9';
                     ToolTip = 'Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.';

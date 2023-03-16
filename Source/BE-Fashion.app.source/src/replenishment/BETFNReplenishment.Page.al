@@ -265,7 +265,7 @@ page 5079363 "BET FN Replenishment"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Calculate Proposal")
                 {
                     ApplicationArea = All;

@@ -397,7 +397,7 @@ page 5079404 "BET FN Item Journal Sale"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action(Dimensions)
                 {
                     ApplicationArea = All;
@@ -415,8 +415,8 @@ page 5079404 "BET FN Item Journal Sale"
                 action("Item &Tracking Lines")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item &Tracking Lines';
-                    Tooltip = 'Item &Tracking Lines';
+                    Caption = 'Item Tracking Lines';
+                    ToolTip = 'Item Tracking Lines';
                     Image = ItemTrackingLines;
 
                     trigger OnAction()
@@ -427,7 +427,7 @@ page 5079404 "BET FN Item Journal Sale"
             }
             group("&Item")
             {
-                Caption = '&Item';
+                Caption = 'Item';
                 action(Card)
                 {
                     ApplicationArea = All;
@@ -441,8 +441,8 @@ page 5079404 "BET FN Item Journal Sale"
                 action("Ledger E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ledger E&ntries';
-                    Tooltip = 'Ledger E&ntries';
+                    Caption = 'Ledger Entries';
+                    ToolTip = 'Ledger Entries';
                     Image = LedgerEntries;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No.");
@@ -520,20 +520,20 @@ page 5079404 "BET FN Item Journal Sale"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("E&xplode BOM")
                 {
                     ApplicationArea = All;
-                    Caption = 'E&xplode BOM';
-                    Tooltip = 'E&xplode BOM';
+                    Caption = 'Explode BOM';
+                    ToolTip = 'Explode BOM';
                     Image = ExplodeBOM;
                     RunObject = Codeunit "Item Jnl.-Explode BOM";
                 }
                 action("&Calculate Whse. Adjustment")
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculate Whse. Adjustment';
-                    Tooltip = '&Calculate Whse. Adjustment';
+                    Caption = 'Calculate Whse. Adjustment';
+                    ToolTip = 'Calculate Whse. Adjustment';
                     Image = CalculateWarehouseAdjustment;
                     Ellipsis = true;
 
@@ -547,7 +547,7 @@ page 5079404 "BET FN Item Journal Sale"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 action("Test Report")
                 {
                     ApplicationArea = All;
@@ -564,8 +564,8 @@ page 5079404 "BET FN Item Journal Sale"
                 action("P&ost")
                 {
                     ApplicationArea = All;
-                    Caption = 'P&ost';
-                    Tooltip = 'P&ost';
+                    Caption = 'Post';
+                    ToolTip = 'Post';
                     Image = Post;
                     ShortCutKey = 'F9';
 
@@ -579,8 +579,8 @@ page 5079404 "BET FN Item Journal Sale"
                 action("Post and &Print")
                 {
                     ApplicationArea = All;
-                    Caption = 'Post and &Print';
-                    Tooltip = 'Post and &Print';
+                    Caption = 'Post and Print';
+                    ToolTip = 'Post and Print';
                     Image = PostPrint;
                     ShortCutKey = 'Shift+F9';
 

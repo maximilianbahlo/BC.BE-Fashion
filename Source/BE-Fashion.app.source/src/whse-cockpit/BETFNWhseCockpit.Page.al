@@ -162,7 +162,7 @@ page 5594062 "BET FN Whse. Cockpit"
             action(RefreshData)
             {
                 ApplicationArea = All;
-                Caption = '&Refresh Data';
+                Caption = 'Refresh Data';
                 ToolTip = 'Refresh Data.';
                 Image = Refresh;
                 ShortCutKey = 'Shift+F5';

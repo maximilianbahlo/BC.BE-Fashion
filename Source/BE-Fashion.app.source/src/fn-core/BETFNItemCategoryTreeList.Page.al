@@ -159,7 +159,7 @@ page 5079242 "BET FN Item Category Tree List"
                 action("&Dimensions")
                 {
                     ApplicationArea = All;
-                    Caption = '&Dimensions';
+                    Caption = 'Dimensions';
                     Tooltip = 'Dimensions';
                     Image = Dimensions;
                     ObsoleteState = Pending;
@@ -174,7 +174,7 @@ page 5079242 "BET FN Item Category Tree List"
                 action("&Properties")
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
+                    Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = DimensionSets;
                     ObsoleteState = Pending;
@@ -273,7 +273,7 @@ page 5079242 "BET FN Item Category Tree List"
                 action("NOS &Correction Factor")
                 {
                     ApplicationArea = All;
-                    Caption = 'NOS &Correction Factor';
+                    Caption = 'NOS Correction Factor';
                     Tooltip = 'NOS Correction Factor';
                     Enabled = IsItemCatetory;
                     Image = ViewDetails;
@@ -284,7 +284,7 @@ page 5079242 "BET FN Item Category Tree List"
                 action("NOS &Default Quantities")
                 {
                     ApplicationArea = All;
-                    Caption = 'NOS &Default Quantities';
+                    Caption = 'NOS Default Quantities';
                     Tooltip = 'NOS Default Quantities';
                     Enabled = IsItemCatetory;
                     Image = ViewDescription;

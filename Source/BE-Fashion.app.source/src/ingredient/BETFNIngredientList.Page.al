@@ -247,12 +247,12 @@ page 5232585 "BET FN Ingredient List"
         {
             group("&Item")
             {
-                Caption = '&Item';
+                Caption = 'Item';
                 action("Stockkeepin&g Units")
                 {
                     ApplicationArea = All;
-                    Caption = 'Stockkeepin&g Units';
-                    Tooltip = 'Stockkeepin&g Units';
+                    Caption = 'Stockkeeping Units';
+                    ToolTip = 'Stockkeeping Units';
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -261,8 +261,8 @@ page 5232585 "BET FN Ingredient List"
                 action("&Bin Contents")
                 {
                     ApplicationArea = All;
-                    Caption = '&Bin Contents';
-                    Tooltip = '&Bin Contents';
+                    Caption = 'Bin Contents';
+                    ToolTip = 'Bin Contents';
                     Image = BinContent;
                     RunObject = Page "Item Bin Contents";
                     RunPageLink = "Item No." = FIELD("No."),
@@ -272,8 +272,8 @@ page 5232585 "BET FN Ingredient List"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -281,13 +281,13 @@ page 5232585 "BET FN Ingredient List"
                 }
                 group("E&ntries")
                 {
-                    Caption = 'E&ntries';
+                    Caption = 'Entries';
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Ledger E&ntries';
-                        Tooltip = 'Ledger E&ntries';
+                        Caption = 'Ledger Entries';
+                        ToolTip = 'Ledger Entries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -297,8 +297,8 @@ page 5232585 "BET FN Ingredient List"
                     action("&Reservation Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Reservation Entries';
-                        Tooltip = '&Reservation Entries';
+                        Caption = 'Reservation Entries';
+                        ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -308,7 +308,7 @@ page 5232585 "BET FN Ingredient List"
                     action("&Phys. Inventory Ledger Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Phys. Inventory Ledger Entries';
+                        Caption = 'Phys. Inventory Ledger Entries';
                         Tooltip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
@@ -318,7 +318,7 @@ page 5232585 "BET FN Ingredient List"
                     action("&Value Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Value Entries';
+                        Caption = 'Value Entries';
                         Tooltip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
@@ -328,7 +328,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Item &Tracking Entries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item &Tracking Entries';
+                        Caption = 'Item Tracking Entries';
                         Tooltip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
@@ -399,7 +399,7 @@ page 5232585 "BET FN Ingredient List"
                     action("T&urnover")
                     {
                         ApplicationArea = All;
-                        Caption = 'T&urnover';
+                        Caption = 'Turnover';
                         Tooltip = 'Turnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
@@ -418,7 +418,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Items b&y Location")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y Location';
+                        Caption = 'Items by Location';
                         Tooltip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
@@ -433,7 +433,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Items b&y colours and sizes")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y colours and sizes';
+                        Caption = 'Items by colours and sizes';
                         Tooltip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
 
@@ -465,7 +465,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 group("&Item Availability by")
                 {
-                    Caption = '&Item Availability by';
+                    Caption = 'Item Availability by';
                     Image = AvailableToPromise;
                     action(Period)
                     {
@@ -572,7 +572,7 @@ page 5232585 "BET FN Ingredient List"
                     action("&Picture")
                     {
                         ApplicationArea = All;
-                        Caption = '&Picture';
+                        Caption = 'Picture';
                         Tooltip = 'Picture';
                         Image = Picture;
                         RunObject = Page "BET FN Item Picture Part";
@@ -597,7 +597,7 @@ page 5232585 "BET FN Ingredient List"
                     action("&Units of Measure")
                     {
                         ApplicationArea = All;
-                        Caption = '&Units of Measure';
+                        Caption = 'Units of Measure';
                         Tooltip = 'Units of Measure';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
@@ -606,7 +606,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Va&riants")
                     {
                         ApplicationArea = All;
-                        Caption = 'Va&riants';
+                        Caption = 'Variants';
                         Tooltip = 'Item Variants';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
@@ -635,7 +635,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Substituti&ons")
                     {
                         ApplicationArea = All;
-                        Caption = 'Substituti&ons';
+                        Caption = 'Substitutions';
                         Tooltip = 'Substitutions';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
@@ -645,7 +645,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Nonstoc&k Items")
                     {
                         ApplicationArea = All;
-                        Caption = 'Nonstoc&k Items';
+                        Caption = 'Nonstock Items';
                         Tooltip = 'Nonstock Items';
                         Image = NonStockItem;
                         RunObject = Page "Catalog Item List";
@@ -679,8 +679,8 @@ page 5232585 "BET FN Ingredient List"
                     action("&External Documents")
                     {
                         ApplicationArea = All;
-                        Caption = '&External Documents';
-                        Tooltip = '&External Documents';
+                        Caption = 'External Documents';
+                        ToolTip = 'External Documents';
                         Image = ExternalDocument;
 
                         trigger OnAction()
@@ -722,7 +722,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 group("Manufa&cturing")
                 {
-                    Caption = 'Manufa&cturing';
+                    Caption = 'Manufacturing';
                     Image = Production;
                     action("Where-Used")
                     {
@@ -743,7 +743,7 @@ page 5232585 "BET FN Ingredient List"
                     action("Calc. Stan&dard Cost")
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
+                        Caption = 'Calc. Standard Cost';
                         Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
@@ -756,12 +756,12 @@ page 5232585 "BET FN Ingredient List"
             }
             group("&Purchases")
             {
-                Caption = '&Purchases';
+                Caption = 'Purchases';
                 Image = Purchasing;
                 action("Ven&dors")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ven&dors';
+                    Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
@@ -861,12 +861,12 @@ page 5232585 "BET FN Ingredient List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("&Create Stockkeeping Unit")
                 {
                     ApplicationArea = All;
-                    Caption = '&Create Stockkeeping Unit';
+                    Caption = 'Create Stockkeeping Unit';
                     Tooltip = 'Create Stockkeeping Unit';
                     Image = CreateSKU;
 
@@ -881,7 +881,7 @@ page 5232585 "BET FN Ingredient List"
                 action("C&alculate Counting Period")
                 {
                     ApplicationArea = All;
-                    Caption = 'C&alculate Counting Period';
+                    Caption = 'Calculate Counting Period';
                     Tooltip = 'Calculate Counting Period';
                     Image = CalculateCalendar;
 
@@ -895,7 +895,7 @@ page 5232585 "BET FN Ingredient List"
                 action("Create &Variants")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Variants';
+                    Caption = 'Create Variants';
                     Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
 
@@ -1000,7 +1000,7 @@ page 5232585 "BET FN Ingredient List"
             }
             group(Category_Category6)
             {
-                Caption = 'Special Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
+                Caption = 'Special Prices  Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
             }
             group(Category_Category7)
             {

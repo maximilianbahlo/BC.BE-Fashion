@@ -286,7 +286,7 @@ page 5407525 "BET FN Document Search Fashion"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Option.';
-                    Caption = 'Find &What';
+                    Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Direct Search"; DirectSearch_G)
@@ -306,7 +306,7 @@ page 5407525 "BET FN Document Search Fashion"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a case-sensitive search should be performed.';
-                    Caption = 'Match &Case';
+                    Caption = 'Match Case';
 
                     trigger OnValidate()
                     begin
@@ -343,8 +343,8 @@ page 5407525 "BET FN Document Search Fashion"
             action("&Search")
             {
                 ApplicationArea = All;
-                Caption = '&Search';
-                Tooltip = '&Search';
+                Caption = 'Search';
+                ToolTip = 'Search';
                 Image = Find;
                 ShortCutKey = 'F7';
 

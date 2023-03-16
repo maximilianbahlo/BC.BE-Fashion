@@ -95,12 +95,12 @@ page 5079359 "BET FN Stocktaking Depr Crd"
         {
             group("&Stockt. Depreciation")
             {
-                Caption = '&Stockt. Depreciation';
+                Caption = 'Stockt. Depreciation';
                 action("&Division")
                 {
                     ApplicationArea = All;
-                    Caption = '&Division';
-                    Tooltip = '&Division';
+                    Caption = 'Division';
+                    ToolTip = 'Division';
                     Image = Help;
                     RunObject = Page "BET FN Stocktaking Depr Div Lt";
                     RunPageLink = "No." = FIELD("No.");
@@ -108,8 +108,8 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 action("Item &Category")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item &Category';
-                    Tooltip = 'Item &Category';
+                    Caption = 'Item Category';
+                    ToolTip = 'Item Category';
                     Image = Category;
                     RunObject = Page "BET FN Stock Depr Item Cat Lt";
                     RunPageLink = "No." = FIELD("No."),
@@ -118,8 +118,8 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 action("&Items")
                 {
                     ApplicationArea = All;
-                    Caption = '&Items';
-                    Tooltip = '&Items';
+                    Caption = 'Items';
+                    ToolTip = 'Items';
                     Image = Item;
                     RunObject = Page "BET FN Stocktaking Depr Invt";
                     RunPageLink = "No." = FIELD("No.");
@@ -130,7 +130,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Prepare Evaluation")
                 {
                     ApplicationArea = All;
@@ -152,8 +152,8 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 action("&Calculate Values")
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculate Values';
-                    Tooltip = '&Calculate Values';
+                    Caption = 'Calculate Values';
+                    ToolTip = 'Calculate Values';
                     Image = Calculate;
                     Ellipsis = true;
 
@@ -166,12 +166,12 @@ page 5079359 "BET FN Stocktaking Depr Crd"
             }
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("&Print Stocktaking")
                 {
                     ApplicationArea = All;
-                    Caption = '&Print Stocktaking';
-                    Tooltip = '&Print Stocktaking';
+                    Caption = 'Print Stocktaking';
+                    ToolTip = 'Print Stocktaking';
                     Image = PrintReport;
                     Ellipsis = true;
 
@@ -185,8 +185,8 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 action("Print &Stocktaking Item Category/Season")
                 {
                     ApplicationArea = All;
-                    Caption = 'Print &Stocktaking Item Category/Season';
-                    Tooltip = 'Print &Stocktaking Item Category/Season';
+                    Caption = 'Print Stocktaking Item Category/Season';
+                    ToolTip = 'Print Stocktaking Item Category/Season';
                     Image = PrintReport;
                     Ellipsis = true;
 

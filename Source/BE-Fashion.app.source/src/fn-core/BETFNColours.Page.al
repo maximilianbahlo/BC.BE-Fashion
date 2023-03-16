@@ -94,7 +94,7 @@ page 5079215 "BET FN Colours"
         {
             group("Co&lours")
             {
-                Caption = 'Co&lours';
+                Caption = 'Colours';
                 action("Vendor Colours")
                 {
                     ApplicationArea = All;

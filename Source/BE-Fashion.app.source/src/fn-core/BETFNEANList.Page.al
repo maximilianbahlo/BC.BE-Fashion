@@ -132,7 +132,7 @@ page 5079221 "BET FN EAN List"
         {
             group("E&AN Card")
             {
-                Caption = 'E&AN Card';
+                Caption = 'EAN Card';
                 action("Ledger Entries")
                 {
                     ApplicationArea = All;

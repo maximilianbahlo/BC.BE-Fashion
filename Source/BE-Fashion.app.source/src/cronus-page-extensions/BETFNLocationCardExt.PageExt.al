@@ -428,8 +428,8 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
             action("BET FN &Opening Times")
             {
                 ApplicationArea = All;
-                Caption = '&Opening Times';
-                Tooltip = '&Opening Times';
+                Caption = 'Opening Times';
+                ToolTip = 'Opening Times';
                 Image = Timeline;
                 RunObject = Page "BET FN Opening Times";
                 RunPageLink = "Location Code" = FIELD(Code);

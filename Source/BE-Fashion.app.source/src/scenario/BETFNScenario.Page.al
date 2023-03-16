@@ -125,7 +125,7 @@ page 5138654 "BET FN Scenario"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(CreateStatistic)
                 {
                     ApplicationArea = All;

@@ -376,7 +376,7 @@ page 5079369 "BET FN Create Variants View"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Set size run as current colour")
                 {
                     ApplicationArea = All;

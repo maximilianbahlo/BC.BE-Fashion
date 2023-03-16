@@ -531,11 +531,11 @@ page 5138671 "BET FN Model Card"
         {
             group("&Model")
             {
-                Caption = '&Model';
+                Caption = 'Model';
                 action(BETFNExtDocsNew)
                 {
                     ApplicationArea = All;
-                    Caption = '&External Documents';
+                    Caption = 'External Documents';
                     Tooltip = 'Open the list of attached external documents.';
                     Image = NewSparkle;
                     Visible = ExtDocsNewVisible;
@@ -552,7 +552,7 @@ page 5138671 "BET FN Model Card"
                 action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
-                    Caption = '&External Documents';
+                    Caption = 'External Documents';
                     Tooltip = 'Open the list of attached external documents.';
                     Image = Approve;
                     Visible = ExtDocsVisible;
@@ -605,7 +605,7 @@ page 5138671 "BET FN Model Card"
                 action(PropertiesNew)
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
+                    Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = NewSparkle;
                     RunObject = Page "BET FN Model Property";
@@ -616,7 +616,7 @@ page 5138671 "BET FN Model Card"
                 action(Properties)
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
+                    Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = Approve;
                     RunObject = Page "BET FN Model Property";
@@ -627,7 +627,7 @@ page 5138671 "BET FN Model Card"
                 action(MaterialNew)
                 {
                     ApplicationArea = All;
-                    Caption = '&Main Material';
+                    Caption = 'Main Material';
                     Tooltip = 'Main Material';
                     Image = NewSparkle;
                     Visible = MaterialNewVisible;
@@ -640,7 +640,7 @@ page 5138671 "BET FN Model Card"
                 action(Material)
                 {
                     ApplicationArea = All;
-                    Caption = '&Main Material';
+                    Caption = 'Main Material';
                     Tooltip = 'Main Material';
                     Image = Approve;
                     RunObject = Page "BET FN Material Card";
@@ -649,13 +649,13 @@ page 5138671 "BET FN Model Card"
                 }
                 group("Colour Matri&x")
                 {
-                    Caption = 'Colour Matri&x';
+                    Caption = 'Colour Matrix';
                     Image = Category;
                     action(ColourPosNew)
                     {
                         ApplicationArea = All;
-                        Caption = 'Colour &Positions';
-                        Tooltip = 'Colour &Positions';
+                        Caption = 'Colour Positions';
+                        ToolTip = 'Colour Positions';
                         Image = NewSparkle;
                         RunObject = Page "BET FN Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -665,7 +665,7 @@ page 5138671 "BET FN Model Card"
                     action(ColourPos)
                     {
                         ApplicationArea = All;
-                        Caption = 'Colour &Positions';
+                        Caption = 'Colour Positions';
                         Tooltip = 'Colour Positions';
                         Image = Approve;
                         RunObject = Page "BET FN Colour Position";
@@ -676,7 +676,7 @@ page 5138671 "BET FN Model Card"
                     action(ColourMatrixNew)
                     {
                         ApplicationArea = All;
-                        Caption = 'Colour Matri&x';
+                        Caption = 'Colour Matrix';
                         Tooltip = 'Colour Matrix';
                         Image = NewSparkle;
                         RunObject = Page "BET FN Colour Position Matrix";
@@ -687,7 +687,7 @@ page 5138671 "BET FN Model Card"
                     action(ColourMatrix)
                     {
                         ApplicationArea = All;
-                        Caption = 'Colour Matri&x';
+                        Caption = 'Colour Matrix';
                         Tooltip = 'Colour Matrix';
                         Image = Approve;
                         RunObject = Page "BET FN Colour Position Matrix";
@@ -703,7 +703,7 @@ page 5138671 "BET FN Model Card"
                     action(AdmScaleDesignNew)
                     {
                         ApplicationArea = All;
-                        Caption = '&Design';
+                        Caption = 'Design';
                         Tooltip = 'Design';
                         Image = NewSparkle;
                         Visible = AdmScaleDesignNewVisible;
@@ -729,7 +729,7 @@ page 5138671 "BET FN Model Card"
                     action(AdmScaleDesign)
                     {
                         ApplicationArea = All;
-                        Caption = '&Design';
+                        Caption = 'Design';
                         Tooltip = 'Design';
                         Image = Approve;
                         ObsoleteState = Pending;
@@ -758,7 +758,7 @@ page 5138671 "BET FN Model Card"
                     action(AdmScaleMonitoring)
                     {
                         ApplicationArea = All;
-                        Caption = '&Monitoring';
+                        Caption = 'Monitoring';
                         Tooltip = 'Monitoring';
                         Image = Approve;
                         RunObject = Page "BET FN Admeas Prod Dvlpmt Lt";
@@ -811,7 +811,7 @@ page 5138671 "BET FN Model Card"
                     action("Ledger E&ntries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Ledger E&ntries';
+                        Caption = 'Ledger Entries';
                         ToolTip = 'View the history of transactions that have been posted for the selected record.';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
@@ -823,7 +823,7 @@ page 5138671 "BET FN Model Card"
                     action("&Reservation Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Reservation Entries';
+                        Caption = 'Reservation Entries';
                         Tooltip = 'View all reservations that are made for the item, either manually or automatically.';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
@@ -834,7 +834,7 @@ page 5138671 "BET FN Model Card"
                     action("&Phys. Inventory Ledger Entries")
                     {
                         ApplicationArea = Warehouse;
-                        Caption = '&Phys. Inventory Ledger Entries';
+                        Caption = 'Phys. Inventory Ledger Entries';
                         Tooltip = 'View how many units of the item you had in stock at the last physical count.';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
@@ -844,7 +844,7 @@ page 5138671 "BET FN Model Card"
                     action("&Value Entries")
                     {
                         ApplicationArea = Basic, Suite;
-                        Caption = '&Value Entries';
+                        Caption = 'Value Entries';
                         ToolTip = 'View the history of posted amounts that affect the value of the item. Value entries are created for every transaction with the item.';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
@@ -874,7 +874,7 @@ page 5138671 "BET FN Model Card"
                     action("Item &Tracking Entries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item &Tracking Entries';
+                        Caption = 'Item Tracking Entries';
                         ToolTip = 'View serial or lot numbers that are assigned to items.';
                         Image = ItemTrackingLedger;
 
@@ -1157,7 +1157,7 @@ page 5138671 "BET FN Model Card"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     ToolTip = 'View or add comments for the record.';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
@@ -1219,7 +1219,7 @@ page 5138671 "BET FN Model Card"
                     action("&Oversizes")
                     {
                         ApplicationArea = All;
-                        Caption = '&Oversizes';
+                        Caption = 'Oversizes';
                         Tooltip = 'Oversizes';
                         Image = Segment;
                         RunObject = Page "BET FN Item Oversizes";
@@ -1239,7 +1239,7 @@ page 5138671 "BET FN Model Card"
                     action("&Units of Measure")
                     {
                         ApplicationArea = All;
-                        Caption = '&Units of Measure';
+                        Caption = 'Units of Measure';
                         ToolTip = 'Set up the different units that the item can be traded in, such as piece, box, or hour.';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
@@ -1248,7 +1248,7 @@ page 5138671 "BET FN Model Card"
                     action("Va&riants")
                     {
                         ApplicationArea = All;
-                        Caption = 'Va&riants';
+                        Caption = 'Variants';
                         ToolTip = 'View or edit the item''s variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
@@ -1266,7 +1266,7 @@ page 5138671 "BET FN Model Card"
                     action("&Keep in Stock Quantities")
                     {
                         ApplicationArea = All;
-                        Caption = '&Keep in Stock Quantities';
+                        Caption = 'Keep in Stock Quantities';
                         Tooltip = 'Keep in Stock Quantities';
                         Image = SKU;
                         RunObject = Page "BET FN Keep In Stock Qty Lt";
@@ -1276,7 +1276,7 @@ page 5138671 "BET FN Model Card"
                     action("Item Re&ferences")
                     {
                         ApplicationArea = Basic, Suite;
-                        Caption = 'Item Re&ferences';
+                        Caption = 'Item References';
                         Image = Change;
                         RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1285,7 +1285,7 @@ page 5138671 "BET FN Model Card"
                     action("Substituti&ons")
                     {
                         ApplicationArea = All;
-                        Caption = 'Substituti&ons';
+                        Caption = 'Substitutions';
                         ToolTip = 'View substitute items that are set up to be sold instead of the item.';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
@@ -1295,7 +1295,7 @@ page 5138671 "BET FN Model Card"
                     action("Nonstoc&k Items")
                     {
                         ApplicationArea = All;
-                        Caption = 'Nonstoc&k Items';
+                        Caption = 'Nonstock Items';
                         ToolTip = 'View the list of items that you do not carry in inventory.';
                         Image = NonStockItem;
                         RunObject = Page "Catalog Item List";
@@ -1303,7 +1303,7 @@ page 5138671 "BET FN Model Card"
                     action("&Bin Contents")
                     {
                         ApplicationArea = All;
-                        Caption = '&Bin Contents';
+                        Caption = 'Bin Contents';
                         ToolTip = 'View the bin content. A bin can hold several different items. Each item that has been fixed to the bin, placed in the bin, or for which the bin is the default bin appears in this window as a separate line. Some of the fields on the lines contain information about the bin for which you are creating bin content, for example, the bin ranking, and you cannot change these values.';
                         Image = BinContent;
                         RunObject = Page "Bin Content";
@@ -1408,7 +1408,7 @@ page 5138671 "BET FN Model Card"
                 }
                 group("Assemb&ly")
                 {
-                    Caption = 'Assemb&ly';
+                    Caption = 'Assembly';
                     Image = AssemblyBOM;
                     action(AssemblyBOM)
                     {
@@ -1433,7 +1433,7 @@ page 5138671 "BET FN Model Card"
                     action("Calc. Stan&dard Cost")
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
+                        Caption = 'Calc. Standard Cost';
                         Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
@@ -1488,7 +1488,7 @@ page 5138671 "BET FN Model Card"
                     action(Action1117300012)
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc. Stan&dard Cost';
+                        Caption = 'Calc. Standard Cost';
                         Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
@@ -1502,7 +1502,7 @@ page 5138671 "BET FN Model Card"
             }
             group("S&ales")
             {
-                Caption = 'S&ales';
+                Caption = 'Sales';
                 Image = Sales;
                 action(SalesPriceLists)
                 {
@@ -1541,7 +1541,7 @@ page 5138671 "BET FN Model Card"
                 action("Prepa&yment Percentages")
                 {
                     ApplicationArea = All;
-                    Caption = 'Prepa&yment Percentages';
+                    Caption = 'Prepayment Percentages';
                     Tooltip = 'View or edit the percentages of the price that can be paid as a prepayment.';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
@@ -1643,7 +1643,7 @@ page 5138671 "BET FN Model Card"
             }
             group("&Purchases")
             {
-                Caption = '&Purchases';
+                Caption = 'Purchases';
                 Image = Purchasing;
                 action("Ven&dors")
                 {
@@ -1902,7 +1902,7 @@ page 5138671 "BET FN Model Card"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action(CopyItem)
                 {

@@ -270,12 +270,12 @@ page 5079478 "BET FN IN ORDRSP"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN ORDRSP")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN ORDRSP';
-                    Tooltip = 'Check &IN ORDRSP';
+                    Caption = 'Check IN ORDRSP';
+                    ToolTip = 'Check IN ORDRSP';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -291,8 +291,8 @@ page 5079478 "BET FN IN ORDRSP"
                 action("&Verarbeite IN ORDRSP")
                 {
                     ApplicationArea = All;
-                    Caption = '&Verarbeite IN ORDRSP';
-                    Tooltip = '&Verarbeite IN ORDRSP';
+                    Caption = 'Verarbeite IN ORDRSP';
+                    ToolTip = 'Verarbeite IN ORDRSP';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
                     Visible = false;
@@ -311,8 +311,8 @@ page 5079478 "BET FN IN ORDRSP"
                 action("&Process IN ORDRSP")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process IN ORDRSP';
-                    Tooltip = '&Process IN ORDRSP';
+                    Caption = 'Process IN ORDRSP';
+                    ToolTip = 'Process IN ORDRSP';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
 
@@ -326,8 +326,8 @@ page 5079478 "BET FN IN ORDRSP"
                 action("&Beleg manuell archivieren")
                 {
                     ApplicationArea = All;
-                    Caption = '&Beleg manuell archivieren';
-                    Tooltip = '&Beleg manuell archivieren';
+                    Caption = 'Beleg manuell archivieren';
+                    ToolTip = 'Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';

@@ -329,7 +329,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         {
             group("&Shipment")
             {
-                Caption = '&Shipment';
+                Caption = 'Shipment';
                 Image = Shipment;
                 action("1 Choose Package manually")
                 {
@@ -346,8 +346,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action("2 &Retoure Scanning")
                 {
                     ApplicationArea = All;
-                    Caption = '2 &Retoure Scanning';
-                    Tooltip = '2 &Retoure Scanning';
+                    Caption = '2 Retoure Scanning';
+                    ToolTip = '2 Retoure Scanning';
                     Image = UntrackedQuantity;
 
                     trigger OnAction()
@@ -403,8 +403,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action("5 P&ost Shipment")
                 {
                     ApplicationArea = All;
-                    Caption = '5 P&ost Shipment';
-                    Tooltip = '5 P&ost Shipment';
+                    Caption = '5 Post Shipment';
+                    ToolTip = '5 Post Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
                     ShortCutKey = 'F9';
@@ -417,8 +417,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action(CreatePackage_N)
                 {
                     ApplicationArea = All;
-                    Caption = '80 &Create Package manual';
-                    Tooltip = '80 &Create Package manual';
+                    Caption = '80 Create Package manual';
+                    ToolTip = '80 Create Package manual';
                     Image = NewItem;
 
                     trigger OnAction()
@@ -439,8 +439,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action(PackageWeighing_N)
                 {
                     ApplicationArea = All;
-                    Caption = '80 &Weighing Package';
-                    Tooltip = '80 &Weighing Package';
+                    Caption = '80 Weighing Package';
+                    ToolTip = '80 Weighing Package';
                     Image = Balance;
 
                     trigger OnAction()
@@ -452,8 +452,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action(PackageTracking_N)
                 {
                     ApplicationArea = All;
-                    Caption = '85 Scan &Tracking';
-                    Tooltip = '85 Scan &Tracking';
+                    Caption = '85 Scan Tracking';
+                    ToolTip = '85 Scan Tracking';
                     Image = Track;
 
                     trigger OnAction()
@@ -516,8 +516,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action(PStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic';
-                    Tooltip = '&Pack. Statistic';
+                    Caption = 'Pack. Statistic';
+                    ToolTip = 'Pack. Statistic';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -531,8 +531,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action("Package Statistic &Details")
                 {
                     ApplicationArea = All;
-                    Caption = 'Package Statistic &Details';
-                    Tooltip = 'Package Statistic &Details';
+                    Caption = 'Package Statistic Details';
+                    ToolTip = 'Package Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F6';
 
@@ -548,8 +548,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action(Statistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic';
-                    Tooltip = '&WS Statistic';
+                    Caption = 'WS Statistic';
+                    ToolTip = 'WS Statistic';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -563,8 +563,8 @@ page 5407509 "BET FN Scanpage Control Scng"
                 action("&WS Statistic Details")
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic Details';
-                    Tooltip = '&WS Statistic Details';
+                    Caption = 'WS Statistic Details';
+                    ToolTip = 'WS Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F7';
 

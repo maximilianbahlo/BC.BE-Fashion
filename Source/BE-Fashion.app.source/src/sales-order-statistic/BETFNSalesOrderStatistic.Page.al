@@ -354,7 +354,7 @@ page 5232541 "BET FN Sales Order Statistic"
         {
             group("&Order Statistic")
             {
-                Caption = '&Order Statistic';
+                Caption = 'Order Statistic';
                 action("Show Order")
                 {
                     ApplicationArea = All;

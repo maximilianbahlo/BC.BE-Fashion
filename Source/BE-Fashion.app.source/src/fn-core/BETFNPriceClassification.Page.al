@@ -112,12 +112,12 @@ page 5079240 "BET FN Price Classification"
         {
             group("&Price Classes")
             {
-                Caption = '&Price Classes';
+                Caption = 'Price Classes';
                 action("&Track")
                 {
                     ApplicationArea = All;
-                    Caption = '&Track';
-                    Tooltip = '&Track';
+                    Caption = 'Track';
+                    ToolTip = 'Track';
                     Image = ViewPage;
                     RunObject = Page "BET FN Price Class Rngs";
                     RunPageLink = "Price Class Code" = FIELD(Code);

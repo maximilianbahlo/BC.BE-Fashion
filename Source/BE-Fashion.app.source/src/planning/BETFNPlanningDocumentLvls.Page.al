@@ -129,7 +129,7 @@ page 5138644 "BET FN Planning Document Lvls"
         {
             group(Levels)
             {
-                Caption = '&Levels';
+                Caption = 'Levels';
                 action("Copy Levels from Planning Document")
                 {
                     ApplicationArea = All;
@@ -180,7 +180,7 @@ page 5138644 "BET FN Planning Document Lvls"
             }
             group("Function")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Edit Source Records")
                 {
                     ApplicationArea = All;

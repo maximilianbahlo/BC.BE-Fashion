@@ -44,7 +44,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             action("BET FN &Consignment Invoice Entries")
             {
                 ApplicationArea = All;
-                Caption = '&Consignment Invoice Entries';
+                Caption = 'Consignment Invoice Entries';
                 Tooltip = 'Consignment Invoice Entries';
                 Image = Invoice;
                 RunObject = Page "BET FN Consignment Invoice Ent";
@@ -69,7 +69,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             action("BET FN A&rchived Purchase Orders")
             {
                 ApplicationArea = All;
-                Caption = 'A&rchived Purchase Orders';
+                Caption = 'Archived Purchase Orders';
                 Tooltip = 'Archived Purchase Orders';
                 Image = Archive;
 

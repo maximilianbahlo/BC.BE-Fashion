@@ -141,7 +141,7 @@ page 5079328 "BET FN Commission Calculation"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("Commission Calculation")
                 {
@@ -181,7 +181,7 @@ page 5079328 "BET FN Commission Calculation"
                 action("Re&open")
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&open';
+                    Caption = 'Reopen';
                     Image = ReOpen;
                     ToolTip = 'Reopen the document to change it.';
 
@@ -274,7 +274,7 @@ page 5079328 "BET FN Commission Calculation"
             }
             group("P&rint")
             {
-                Caption = 'P&rint';
+                Caption = 'Print';
                 action("Commission List")
                 {
                     ApplicationArea = All;

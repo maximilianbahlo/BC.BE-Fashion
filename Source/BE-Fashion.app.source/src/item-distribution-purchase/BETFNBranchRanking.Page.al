@@ -61,7 +61,7 @@ page 5079277 "BET FN Branch Ranking"
         {
             group("&Branch Ranking")
             {
-                Caption = '&Branch Ranking';
+                Caption = 'Branch Ranking';
                 action(Shares)
                 {
                     ApplicationArea = All;
@@ -78,7 +78,7 @@ page 5079277 "BET FN Branch Ranking"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Initialize)
                 {
                     ApplicationArea = All;

@@ -10,7 +10,7 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
         {
             group("BET FN &Reports")
             {
-                Caption = '&Reports';
+                Caption = 'Reports';
                 Image = Register;
                 action("BET FN Item Register Quantity")
                 {

@@ -1038,7 +1038,7 @@ page 5079200 "BET FN Fashion Setup"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Reorganize statistic tables")
                 {
                     ApplicationArea = All;

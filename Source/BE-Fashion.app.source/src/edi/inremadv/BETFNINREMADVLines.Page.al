@@ -104,7 +104,7 @@ page 5232595 "BET FN IN REMADV Lines"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 action("Show Document")
                 {
                     ApplicationArea = All;

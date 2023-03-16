@@ -186,11 +186,11 @@ page 5079310 "BET FN Item Distribution"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Create New Distribution")
                 {
                     ApplicationArea = All;
-                    Caption = '&Create New Distribution';
+                    Caption = 'Create New Distribution';
                     Tooltip = 'Create New Distribution';
                     Image = NewWarehouseShipment;
 
@@ -229,7 +229,7 @@ page 5079310 "BET FN Item Distribution"
                 action("Distribute &rests")
                 {
                     ApplicationArea = All;
-                    Caption = 'Distribute &rests';
+                    Caption = 'Distribute rests';
                     Tooltip = 'Distribute rests';
                     Enabled = RestEnabled_G;
                     Image = Reconcile;
@@ -245,8 +245,8 @@ page 5079310 "BET FN Item Distribution"
                 action("C&opy Disribution")
                 {
                     ApplicationArea = All;
-                    Caption = 'C&opy Disribution';
-                    Tooltip = 'C&opy Disribution';
+                    Caption = 'Copy Disribution';
+                    ToolTip = 'Copy Disribution';
                     Image = CopyDocument;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
@@ -260,8 +260,8 @@ page 5079310 "BET FN Item Distribution"
                 action("Direct &Shipment Y/N")
                 {
                     ApplicationArea = All;
-                    Caption = 'Direct &Shipment Y/N';
-                    Tooltip = 'Direct &Shipment Y/N';
+                    Caption = 'Direct Shipment Y/N';
+                    ToolTip = 'Direct Shipment Y/N';
                     Image = CreateInteraction;
                     Visible = not CreateTransfOrderVisible_G;
 
@@ -275,8 +275,8 @@ page 5079310 "BET FN Item Distribution"
                 action("Change Order &Quantities")
                 {
                     ApplicationArea = All;
-                    Caption = 'Change Order &Quantities';
-                    Tooltip = 'Change Order &Quantities';
+                    Caption = 'Change Order Quantities';
+                    ToolTip = 'Change Order Quantities';
                     Image = SuggestLines;
                     Visible = not CreateTransfOrderVisible_G;
 
@@ -293,7 +293,7 @@ page 5079310 "BET FN Item Distribution"
                 action("Sa&ve (Create Direct Orders)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sa&ve (Create Direct Orders)';
+                    Caption = 'Save (Create Direct Orders)';
                     Tooltip = 'Save (Create Direct Orders)';
                     Enabled = not CreateTransfOrderVisible_G;
                     Image = NewDocument;
@@ -308,7 +308,7 @@ page 5079310 "BET FN Item Distribution"
                 action("Sa&ve (Create Transfer Order)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sa&ve (Create Transfer Order)';
+                    Caption = 'Save (Create Transfer Order)';
                     Tooltip = 'Save (Create Transfer Order)';
                     Enabled = CreateTransfOrderVisible_G;
                     Image = NewDocument;
@@ -338,7 +338,7 @@ page 5079310 "BET FN Item Distribution"
                 action("Create &Keep in Stock Qties.")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Keep in Stock Qties.';
+                    Caption = 'Create Keep in Stock Qties.';
                     Tooltip = 'Create Keep in Stock Qties.';
                     Image = CreateForm;
 
@@ -352,7 +352,7 @@ page 5079310 "BET FN Item Distribution"
             }
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("Distribution List")
                 {
                     ApplicationArea = All;

@@ -360,12 +360,12 @@ page 5079218 "BET FN Bundle Line"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Re&lease")
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&lease';
-                    Tooltip = 'Re&lease';
+                    Caption = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
                     ShortCutKey = 'F9';
 
@@ -381,8 +381,8 @@ page 5079218 "BET FN Bundle Line"
                 action("Re&set Status")
                 {
                     ApplicationArea = All;
-                    Caption = 'Re&set Status';
-                    Tooltip = 'Re&set Status';
+                    Caption = 'Reset Status';
+                    ToolTip = 'Reset Status';
                     Image = ReOpen;
 
                     trigger OnAction()

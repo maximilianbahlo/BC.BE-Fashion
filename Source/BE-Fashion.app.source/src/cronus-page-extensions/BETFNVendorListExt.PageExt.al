@@ -108,8 +108,8 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 action("BET FN Pu&rchase Order Statistic")
                 {
                     ApplicationArea = All;
-                    Caption = 'Pu&rchase Order Statistic';
-                    Tooltip = 'Pu&rchase Order Statistic';
+                    Caption = 'Purchase Order Statistic';
+                    ToolTip = 'Purchase Order Statistic';
                     Ellipsis = true;
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
@@ -142,8 +142,8 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             action("BET FN &External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
-                Tooltip = '&External Documents';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
 
                 trigger OnAction()

@@ -651,7 +651,7 @@ page 5079457 "BET FN Availability Editing"
         {
             group(FnBtn)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Visible = FnBtnVisible;
                 action("Set complete shipment date")
                 {

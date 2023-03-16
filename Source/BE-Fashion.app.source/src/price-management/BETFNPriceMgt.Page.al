@@ -161,7 +161,7 @@ page 5079252 "BET FN Price Mgt"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Create Price Management Lines")
                 {
                     ApplicationArea = All;

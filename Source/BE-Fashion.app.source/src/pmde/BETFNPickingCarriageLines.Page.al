@@ -73,7 +73,7 @@ page 5407709 "BET FN Picking Carriage Lines"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action("Show Document")
                 {

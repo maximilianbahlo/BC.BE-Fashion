@@ -345,8 +345,8 @@ page 5138640 "BET FN Planning Document"
                 action(CreateDocument)
                 {
                     ApplicationArea = All;
-                    Caption = '&Create Planning Document';
-                    Tooltip = '&Create Planning Document';
+                    Caption = 'Create Planning Document';
+                    ToolTip = 'Create Planning Document';
                     Image = CreateDocument;
 
                     trigger OnAction()
@@ -357,8 +357,8 @@ page 5138640 "BET FN Planning Document"
                 action(CalcRefValues)
                 {
                     ApplicationArea = All;
-                    Caption = '&Get Reference Values';
-                    Tooltip = '&Get Reference Values';
+                    Caption = 'Get Reference Values';
+                    ToolTip = 'Get Reference Values';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -369,8 +369,8 @@ page 5138640 "BET FN Planning Document"
                 action(ResetDoc)
                 {
                     ApplicationArea = All;
-                    Caption = '&Reset Planning Document';
-                    Tooltip = '&Reset Planning Document';
+                    Caption = 'Reset Planning Document';
+                    ToolTip = 'Reset Planning Document';
                     Image = Delete;
 
                     trigger OnAction()
@@ -381,7 +381,7 @@ page 5138640 "BET FN Planning Document"
             }
             group(DocumentMenu)
             {
-                Caption = '&Document';
+                Caption = 'Document';
                 action(OpenPlanDoc)
                 {
                     ApplicationArea = All;

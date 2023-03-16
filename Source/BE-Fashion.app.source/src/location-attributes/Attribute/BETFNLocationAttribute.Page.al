@@ -65,7 +65,7 @@ page 5079398 "BET FN Location Attribute"
             action(LocationAttributeValues)
             {
                 ApplicationArea = Basic, Suite;
-                Caption = 'Location Attribute &Values';
+                Caption = 'Location Attribute Values';
                 Enabled = ValuesDrillDownVisible;
                 Image = CalculateInventory;
                 RunObject = Page "BET FN Loc Attr Values";

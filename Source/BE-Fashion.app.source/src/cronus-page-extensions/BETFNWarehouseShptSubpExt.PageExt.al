@@ -174,8 +174,8 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             {
                 ApplicationArea = All;
                 AccessByPermission = TableData "Bin Content" = R;
-                Caption = '&Bin Contents List Picking Zone';
-                Tooltip = '&Bin Contents List Picking Zone';
+                Caption = 'Bin Contents List Picking Zone';
+                ToolTip = 'Bin Contents List Picking Zone';
                 Image = BinContent;
 
                 trigger OnAction()

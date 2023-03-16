@@ -124,7 +124,7 @@ page 5407843 "BET FN Shipping Agent Trkg Nos"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Update Tracking Status")
                 {
                     ApplicationArea = All;

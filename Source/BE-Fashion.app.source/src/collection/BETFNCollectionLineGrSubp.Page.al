@@ -184,7 +184,7 @@ page 5138728 "BET FN Collection Line Gr Subp"
             action("<Action1140003>")
             {
                 ApplicationArea = All;
-                Caption = '&Create Item Options';
+                Caption = 'Create Item Options';
                 Tooltip = 'Create Item Options';
                 Image = NewItem;
                 ObsoleteState = Pending;

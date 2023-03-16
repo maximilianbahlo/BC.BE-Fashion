@@ -87,8 +87,8 @@ page 5079335 "BET FN Reorganize Stats Tabs"
             action("&Start")
             {
                 ApplicationArea = All;
-                Caption = '&Start';
-                Tooltip = '&Start';
+                Caption = 'Start';
+                ToolTip = 'Start';
                 Image = Start;
 
                 trigger OnAction()

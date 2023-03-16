@@ -208,12 +208,12 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
         {
             group("BET FN &Distribute")
             {
-                Caption = '&Distribute';
+                Caption = 'Distribute';
                 action("BET FN &Distribute By Branch")
                 {
                     ApplicationArea = All;
-                    Caption = '&Distribute by Branches';
-                    Tooltip = '&Distribute by Branches';
+                    Caption = 'Distribute by Branches';
+                    ToolTip = 'Distribute by Branches';
                     Image = OrderTracking;
 
                     trigger OnAction()

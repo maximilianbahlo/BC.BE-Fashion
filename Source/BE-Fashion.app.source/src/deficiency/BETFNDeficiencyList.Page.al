@@ -99,7 +99,7 @@ page 5594092 "BET FN Deficiency List"
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible;
@@ -116,7 +116,7 @@ page 5594092 "BET FN Deficiency List"
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible;

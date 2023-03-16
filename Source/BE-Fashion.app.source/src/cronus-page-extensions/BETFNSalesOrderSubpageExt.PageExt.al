@@ -198,12 +198,12 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         {
             group("BET FN F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("BET FN Matrix In")
                 {
                     ApplicationArea = All;
-                    Caption = 'Matri&x Input';
+                    Caption = 'Matrix Input';
                     Tooltip = 'Open the sales line matrix.';
                     Image = CalculateLines;
                     ShortCutKey = 'Alt+M';

@@ -166,7 +166,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Show References")
                 {
                     ApplicationArea = All;
@@ -182,8 +182,8 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 action("New &Recording")
                 {
                     ApplicationArea = All;
-                    Caption = 'New &Recording';
-                    Tooltip = 'New &Recording';
+                    Caption = 'New Recording';
+                    ToolTip = 'New Recording';
                     Image = NewToDo;
 
                     trigger OnAction()

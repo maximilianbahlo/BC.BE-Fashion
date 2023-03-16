@@ -764,12 +764,12 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
         {
             group("F&unction")
             {
-                Caption = 'F&unction';
+                Caption = 'Function';
                 action("&Inititialize Qty. from Prod. BOM Base")
                 {
                     ApplicationArea = All;
-                    Caption = '&Inititialize Qty. from Prod. BOM Base';
-                    Tooltip = '&Inititialize Qty. from Prod. BOM Base';
+                    Caption = 'Inititialize Qty. from Prod. BOM Base';
+                    ToolTip = 'Inititialize Qty. from Prod. BOM Base';
                     Image = ResetStatus;
 
                     trigger OnAction()

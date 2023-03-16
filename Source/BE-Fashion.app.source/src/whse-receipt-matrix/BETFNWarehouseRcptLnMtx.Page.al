@@ -187,7 +187,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Transfer Order Quantity")
                 {
                     ApplicationArea = All;
@@ -204,8 +204,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 action("Set Shipping Qty. to &Zero")
                 {
                     ApplicationArea = All;
-                    Caption = 'Set Shipping Qty. to &Zero';
-                    Tooltip = 'Set Shipping Qty. to &Zero';
+                    Caption = 'Set Shipping Qty. to Zero';
+                    ToolTip = 'Set Shipping Qty. to Zero';
                     Image = ReturnReceipt;
                     ShortCutKey = 'Ctrl+N';
 
@@ -217,8 +217,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 action("Ship First Date &Complete")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ship First Date &Complete';
-                    Tooltip = 'Ship First Date &Complete';
+                    Caption = 'Ship First Date Complete';
+                    ToolTip = 'Ship First Date Complete';
                     Image = ReleaseShipment;
                     ShortCutKey = 'Ctrl+E';
 
@@ -242,8 +242,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 action("&Transfer Lines")
                 {
                     ApplicationArea = All;
-                    Caption = '&Transfer Lines';
-                    Tooltip = '&Transfer Lines';
+                    Caption = 'Transfer Lines';
+                    ToolTip = 'Transfer Lines';
                     Image = CalculateLines;
                     ShortCutKey = 'Alt+M';
 

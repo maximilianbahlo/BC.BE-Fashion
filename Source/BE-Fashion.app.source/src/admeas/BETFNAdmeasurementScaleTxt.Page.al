@@ -51,8 +51,8 @@ page 5138693 "BET FN Admeasurement Scale Txt"
             action(EditText)
             {
                 ApplicationArea = All;
-                Caption = 'Edit &Text';
-                Tooltip = 'Edit &Text';
+                Caption = 'Edit Text';
+                ToolTip = 'Edit Text';
                 Image = EditLines;
                 ShortCutKey = 'Ctrl+E';
 

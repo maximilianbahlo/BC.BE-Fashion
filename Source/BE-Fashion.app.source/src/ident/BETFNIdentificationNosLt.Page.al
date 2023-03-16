@@ -106,12 +106,12 @@ page 5079202 "BET FN Identification Nos Lt"
         {
             group("&Ident Number")
             {
-                Caption = '&Ident Number';
+                Caption = 'Ident Number';
                 action("&Statistics")
                 {
                     ApplicationArea = All;
-                    Caption = '&Statistics';
-                    Tooltip = '&Statistics';
+                    Caption = 'Statistics';
+                    ToolTip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "BET FN ID Crd Stats";
                     RunPageLink = "No." = FIELD("No.");
@@ -130,8 +130,8 @@ page 5079202 "BET FN Identification Nos Lt"
                     action("&Remaining Quantity")
                     {
                         ApplicationArea = All;
-                        Caption = '&Remaining Quantity';
-                        Tooltip = '&Remaining Quantity';
+                        Caption = 'Remaining Quantity';
+                        ToolTip = 'Remaining Quantity';
                         Image = ItemLedger;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Remaining Quantity2';
@@ -147,8 +147,8 @@ page 5079202 "BET FN Identification Nos Lt"
                     action("&All Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&All Entries';
-                        Tooltip = '&All Entries';
+                        Caption = 'All Entries';
+                        ToolTip = 'All Entries';
                         Image = ItemLedger;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &All Entries2';

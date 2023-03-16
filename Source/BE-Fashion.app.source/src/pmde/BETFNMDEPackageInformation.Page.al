@@ -118,7 +118,7 @@ page 5407723 "BET FN MDE Package Information"
             action(AllPStatistic_N)
             {
                 ApplicationArea = All;
-                Caption = '&Assigned Packages';
+                Caption = 'Assigned Packages';
                 Image = Statistics;
                 ToolTip = 'Show all assigned Package';
 

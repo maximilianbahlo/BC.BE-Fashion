@@ -168,8 +168,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 action(PStatistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&Pack. Statistic';
-                    Tooltip = '&Pack. Statistic';
+                    Caption = 'Pack. Statistic';
+                    ToolTip = 'Pack. Statistic';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -180,8 +180,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 action("Package Statistic &Details")
                 {
                     ApplicationArea = All;
-                    Caption = 'Package Statistic &Details';
-                    Tooltip = 'Package Statistic &Details';
+                    Caption = 'Package Statistic Details';
+                    ToolTip = 'Package Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F6';
 
@@ -193,8 +193,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 action(Statistic_N)
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic';
-                    Tooltip = '&WS Statistic';
+                    Caption = 'WS Statistic';
+                    ToolTip = 'WS Statistic';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -205,8 +205,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 action("&WS Statistic Details")
                 {
                     ApplicationArea = All;
-                    Caption = '&WS Statistic Details';
-                    Tooltip = '&WS Statistic Details';
+                    Caption = 'WS Statistic Details';
+                    ToolTip = 'WS Statistic Details';
                     Image = Statistics;
                     ShortCutKey = 'F7';
 

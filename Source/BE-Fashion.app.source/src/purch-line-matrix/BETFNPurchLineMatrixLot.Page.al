@@ -992,7 +992,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Disband Matrix")
                 {
                     ApplicationArea = All;

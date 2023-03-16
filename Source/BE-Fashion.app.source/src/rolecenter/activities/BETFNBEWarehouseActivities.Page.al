@@ -17,7 +17,7 @@ page 5232653 "BET FN BE Warehouse Activities"
         {
             cuegroup("Orders & Advices")
             {
-                Caption = 'Orders & Advices';
+                Caption = 'Orders  Advices';
                 field("Purchase Orders"; Rec."Purchase Orders")
                 {
                     Tooltip = 'Specifies the value of the Purchase Orders field.';

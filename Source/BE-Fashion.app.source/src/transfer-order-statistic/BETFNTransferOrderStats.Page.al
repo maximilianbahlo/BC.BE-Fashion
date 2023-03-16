@@ -307,7 +307,7 @@ page 5407540 "BET FN Transfer Order Stats"
         {
             group("&Purchase Order Statistic")
             {
-                Caption = '&Purchase Order Statistic';
+                Caption = 'Purchase Order Statistic';
                 action("Transfer Order")
                 {
                     ApplicationArea = All;

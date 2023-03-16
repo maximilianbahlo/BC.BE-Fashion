@@ -158,7 +158,7 @@ page 5079257 "BET FN Retail Action"
         {
             group("C&ampaign")
             {
-                Caption = 'C&ampaign';
+                Caption = 'Campaign';
                 action(Card)
                 {
                     ApplicationArea = All;
@@ -171,8 +171,8 @@ page 5079257 "BET FN Retail Action"
                 action("E&ntries")
                 {
                     ApplicationArea = All;
-                    Caption = 'E&ntries';
-                    Tooltip = 'E&ntries';
+                    Caption = 'Entries';
+                    ToolTip = 'Entries';
                     Image = EntriesList;
                     RunObject = Page "Campaign Entries";
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -182,8 +182,8 @@ page 5079257 "BET FN Retail Action"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Campaign),
@@ -239,8 +239,8 @@ page 5079257 "BET FN Retail Action"
                     action("Dimensions-Multiple")
                     {
                         ApplicationArea = All;
-                        Caption = 'Dimensions-&Multiple';
-                        Tooltip = 'Dimensions-&Multiple';
+                        Caption = 'Dimensions-Multiple';
+                        ToolTip = 'Dimensions-Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -257,8 +257,8 @@ page 5079257 "BET FN Retail Action"
                 action("T&o-dos")
                 {
                     ApplicationArea = All;
-                    Caption = 'T&o-dos';
-                    Tooltip = 'T&o-dos';
+                    Caption = 'To-dos';
+                    ToolTip = 'To-dos';
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Campaign No." = FIELD("No."),
@@ -268,8 +268,8 @@ page 5079257 "BET FN Retail Action"
                 action("S&egments")
                 {
                     ApplicationArea = All;
-                    Caption = 'S&egments';
-                    Tooltip = 'S&egments';
+                    Caption = 'Segments';
+                    ToolTip = 'Segments';
                     Image = Segment;
                     RunObject = Page Segment;
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -277,7 +277,7 @@ page 5079257 "BET FN Retail Action"
                 }
                 group("Oppo&rtunities")
                 {
-                    Caption = 'Oppo&rtunities';
+                    Caption = 'Opportunities';
                     Image = OpportunityList;
                     action(List)
                     {
@@ -310,12 +310,12 @@ page 5079257 "BET FN Retail Action"
         {
             group(Functions)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Get Items")
                 {
                     ApplicationArea = All;
-                    Caption = '&Get Items';
-                    Tooltip = '&Get Items';
+                    Caption = 'Get Items';
+                    ToolTip = 'Get Items';
                     Image = Item;
 
                     trigger OnAction()
@@ -335,8 +335,8 @@ page 5079257 "BET FN Retail Action"
                 action("&Activate Sales Prices")
                 {
                     ApplicationArea = All;
-                    Caption = '&Activate Sales Prices';
-                    Tooltip = '&Activate Sales Prices';
+                    Caption = 'Activate Sales Prices';
+                    ToolTip = 'Activate Sales Prices';
                     Image = ActivateDiscounts;
 
                     trigger OnAction()
@@ -349,8 +349,8 @@ page 5079257 "BET FN Retail Action"
                 action("&Freigeben")
                 {
                     ApplicationArea = All;
-                    Caption = '&Release';
-                    Tooltip = '&Release';
+                    Caption = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
                     Visible = false;
                     Enabled = false;
@@ -368,8 +368,8 @@ page 5079257 "BET FN Retail Action"
                 action("%Release")
                 {
                     ApplicationArea = All;
-                    Caption = '&Release';
-                    Tooltip = '&Release';
+                    Caption = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -382,8 +382,8 @@ page 5079257 "BET FN Retail Action"
                 action("Status &zurücksetzen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Reset &Status';
-                    Tooltip = 'Reset &Status';
+                    Caption = 'Reset Status';
+                    ToolTip = 'Reset Status';
                     Image = ResetStatus;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Status';

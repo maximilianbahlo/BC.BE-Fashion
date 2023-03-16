@@ -135,7 +135,7 @@ page 5138686 "BET FN Model Procedure Line"
         {
             group("&Task")
             {
-                Caption = '&Task';
+                Caption = 'Task';
                 Visible = true;
                 action("Employee Card")
                 {
@@ -152,7 +152,7 @@ page 5138686 "BET FN Model Procedure Line"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Use Template")
                 {
                     ApplicationArea = All;
@@ -175,13 +175,13 @@ page 5138686 "BET FN Model Procedure Line"
                 }
                 group("&Date calculation")
                 {
-                    Caption = '&Date calculation';
+                    Caption = 'Date calculation';
                     Image = CalculateCalendar;
                     action("&Delete Startdate and Due Date")
                     {
                         ApplicationArea = All;
-                        Caption = '&Delete Startdate and Due Date';
-                        Tooltip = '&Delete Startdate and Due Date';
+                        Caption = 'Delete Startdate and Due Date';
+                        ToolTip = 'Delete Startdate and Due Date';
                         Image = Delete;
 
                         trigger OnAction()
@@ -192,8 +192,8 @@ page 5138686 "BET FN Model Procedure Line"
                     action("Calc &forward from Start Date")
                     {
                         ApplicationArea = All;
-                        Caption = 'Calc &forward from Start Date';
-                        Tooltip = 'Calc &forward from Start Date';
+                        Caption = 'Calc forward from Start Date';
+                        ToolTip = 'Calc forward from Start Date';
                         Image = CalculateCalendar;
 
                         trigger OnAction()
@@ -223,8 +223,8 @@ page 5138686 "BET FN Model Procedure Line"
                 action("Create &Order")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Order';
-                    Tooltip = 'Create &Order';
+                    Caption = 'Create Order';
+                    ToolTip = 'Create Order';
                     Image = CreateDocument;
                     RunObject = Page "BET FN Model Procedure Card";
                     RunPageLink = "Item No." = FIELD("Item No."),

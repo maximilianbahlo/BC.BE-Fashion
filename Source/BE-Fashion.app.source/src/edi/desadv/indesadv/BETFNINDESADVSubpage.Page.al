@@ -291,7 +291,7 @@ page 5079494 "BET FN IN DESADV Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action(IgnoreLine)
                 {
                     ApplicationArea = All;

@@ -232,8 +232,8 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
             action("BET FN Re&lease (Selection)")
             {
                 ApplicationArea = All;
-                Caption = 'Re&lease (Selection)';
-                Tooltip = 'Re&lease (Selection)';
+                Caption = 'Release (Selection)';
+                ToolTip = 'Release (Selection)';
                 Image = ReleaseDoc;
                 ShortCutKey = 'Ctrl+F9';
 
@@ -250,8 +250,8 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
             action("BET FN Re&open (Selection)")
             {
                 ApplicationArea = All;
-                Caption = 'Re&open (Selection)';
-                Tooltip = 'Re&open (Selection)';
+                Caption = 'Reopen (Selection)';
+                ToolTip = 'Reopen (Selection)';
                 Image = ReOpen;
 
                 trigger OnAction()

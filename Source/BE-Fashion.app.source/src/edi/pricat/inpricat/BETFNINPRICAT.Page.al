@@ -173,12 +173,12 @@ page 5079450 "BET FN IN PRICAT"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &PRICAT")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &PRICAT';
-                    Tooltip = 'Check &PRICAT';
+                    Caption = 'Check PRICAT';
+                    ToolTip = 'Check PRICAT';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -194,8 +194,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Verarbeite IN PRICAT")
                 {
                     ApplicationArea = All;
-                    Caption = '&Verarbeite IN PRICAT';
-                    Tooltip = '&Verarbeite IN PRICAT';
+                    Caption = 'Verarbeite IN PRICAT';
+                    ToolTip = 'Verarbeite IN PRICAT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
                     Visible = false;
@@ -214,8 +214,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Process IN PRICAT")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process IN PRICAT';
-                    Tooltip = '&Process IN PRICAT';
+                    Caption = 'Process IN PRICAT';
+                    ToolTip = 'Process IN PRICAT';
                     Image = New;
                     ShortCutKey = 'Ctrl+2';
 
@@ -229,8 +229,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Process without Errors")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process without Errors';
-                    Tooltip = '&Process without Errors';
+                    Caption = 'Process without Errors';
+                    ToolTip = 'Process without Errors';
                     Image = New;
 
                     trigger OnAction()
@@ -243,8 +243,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Beleg manuell archivieren")
                 {
                     ApplicationArea = All;
-                    Caption = '&Beleg manuell archivieren';
-                    Tooltip = '&Beleg manuell archivieren';
+                    Caption = 'Beleg manuell archivieren';
+                    ToolTip = 'Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
                     Visible = false;
                     Enabled = false;
@@ -288,8 +288,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Item Categories")
                 {
                     ApplicationArea = All;
-                    Caption = '&Item Categories';
-                    Tooltip = '&Item Categories';
+                    Caption = 'Item Categories';
+                    ToolTip = 'Item Categories';
                     Image = ItemGroup;
                     RunObject = Page "BET FN EDI Item Category Conv";
                     RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
@@ -298,8 +298,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Sizes")
                 {
                     ApplicationArea = All;
-                    Caption = '&Sizes';
-                    Tooltip = '&Sizes';
+                    Caption = 'Sizes';
+                    ToolTip = 'Sizes';
                     Image = Segment;
                     RunObject = Page "BET FN EDI Size Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -309,8 +309,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Brands")
                 {
                     ApplicationArea = All;
-                    Caption = '&Brands';
-                    Tooltip = '&Brands';
+                    Caption = 'Brands';
+                    ToolTip = 'Brands';
                     Image = Relationship;
                     RunObject = Page "BET FN EDI Brand Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -320,8 +320,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("Seas&ons")
                 {
                     ApplicationArea = All;
-                    Caption = 'Seas&ons';
-                    Tooltip = 'Seas&ons';
+                    Caption = 'Seasons';
+                    ToolTip = 'Seasons';
                     Image = Calendar;
                     RunObject = Page "BET FN EDI Season Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
@@ -331,8 +331,8 @@ page 5079450 "BET FN IN PRICAT"
                 action("&Colours")
                 {
                     ApplicationArea = All;
-                    Caption = '&Colours';
-                    Tooltip = '&Colours';
+                    Caption = 'Colours';
+                    ToolTip = 'Colours';
                     Image = Category;
                     RunObject = Page "BET FN EDI Colour Conversion";
                     RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");

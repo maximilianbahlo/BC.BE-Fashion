@@ -291,7 +291,7 @@ page 5407856 "BET FN Freight Document Arch"
         {
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("Print Load List")
                 {
                     ApplicationArea = All;
@@ -313,7 +313,7 @@ page 5407856 "BET FN Freight Document Arch"
             }
             group("&Post Logistic documents")
             {
-                Caption = '&Post Logistic documents';
+                Caption = 'Post Logistic documents';
                 Image = PostOrder;
                 action(Post)
                 {

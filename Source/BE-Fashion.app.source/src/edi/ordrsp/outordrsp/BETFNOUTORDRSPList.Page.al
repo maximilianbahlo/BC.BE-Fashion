@@ -110,12 +110,12 @@ page 5079488 "BET FN OUT ORDRSP List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Selected Lines &Export to file")
                 {
                     ApplicationArea = All;
-                    Caption = 'Selected Lines &Export to file';
-                    Tooltip = 'Selected Lines &Export to file';
+                    Caption = 'Selected Lines Export to file';
+                    ToolTip = 'Selected Lines Export to file';
                     Image = Export;
 
                     trigger OnAction()

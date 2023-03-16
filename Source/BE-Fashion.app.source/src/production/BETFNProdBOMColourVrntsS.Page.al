@@ -59,8 +59,8 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 action("&Größenverbrauch")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sizes &Consumption';
-                    Tooltip = 'Sizes &Consumption';
+                    Caption = 'Sizes Consumption';
+                    ToolTip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
                     Visible = false;
                     ObsoleteState = Pending;
@@ -79,12 +79,12 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
             }
             group(Action_Functions)
             {
-                Caption = '&Functions';
+                Caption = 'Functions';
                 action("&Copy quantities to a colour")
                 {
                     ApplicationArea = All;
-                    Caption = '&Copy quantities to a colour';
-                    Tooltip = '&Copy quantities to a colour';
+                    Caption = 'Copy quantities to a colour';
+                    ToolTip = 'Copy quantities to a colour';
                     Image = CopyCostBudget;
 
                     trigger OnAction()
@@ -100,8 +100,8 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 action("Copy quantities to &all colours")
                 {
                     ApplicationArea = All;
-                    Caption = 'Copy quantities to &all colours';
-                    Tooltip = 'Copy quantities to &all colours';
+                    Caption = 'Copy quantities to all colours';
+                    ToolTip = 'Copy quantities to all colours';
                     Image = CopyCosttoGLBudget;
 
                     trigger OnAction()

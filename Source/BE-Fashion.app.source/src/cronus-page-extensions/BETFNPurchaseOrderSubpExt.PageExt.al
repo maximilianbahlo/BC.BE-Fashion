@@ -547,7 +547,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             action("BET FN Matrix Prefacing")
             {
                 ApplicationArea = All;
-                Caption = 'Matri&x Input';
+                Caption = 'Matrix Input';
                 Tooltip = 'Open the purchase line matrix.';
                 Ellipsis = true;
                 Image = CalculateLines;

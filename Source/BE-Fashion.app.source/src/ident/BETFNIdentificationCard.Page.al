@@ -231,11 +231,11 @@ page 5079438 "BET FN Identification Card"
         {
             group("&Identnumber")
             {
-                Caption = '&Identnumber';
+                Caption = 'Identnumber';
                 action("&Statistics")
                 {
                     ApplicationArea = All;
-                    Caption = '&Statistics';
+                    Caption = 'Statistics';
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "BET FN ID Crd Stats";
@@ -250,7 +250,7 @@ page 5079438 "BET FN Identification Card"
                     action("&Remaining Quantity")
                     {
                         ApplicationArea = All;
-                        Caption = '&Remaining Quantity';
+                        Caption = 'Remaining Quantity';
                         Tooltip = 'Remaining Quantity';
                         Image = ItemLedger;
 
@@ -262,7 +262,7 @@ page 5079438 "BET FN Identification Card"
                     action("&All Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&All Entries';
+                        Caption = 'All Entries';
                         Tooltip = 'All Entries';
                         Image = ItemLedger;
 

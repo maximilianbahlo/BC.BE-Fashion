@@ -227,7 +227,7 @@ page 5079468 "BET FN IN SLSRPT Subpage"
         {
             group("Fun&ction")
             {
-                Caption = 'Fun&ction';
+                Caption = 'Function';
                 action("Set ignore Line (Selection)")
                 {
                     ApplicationArea = All;

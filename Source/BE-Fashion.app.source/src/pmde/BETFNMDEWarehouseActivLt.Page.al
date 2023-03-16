@@ -64,7 +64,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action(Card)
                 {

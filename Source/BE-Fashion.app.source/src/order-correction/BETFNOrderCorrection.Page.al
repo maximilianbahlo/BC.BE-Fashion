@@ -251,8 +251,8 @@ page 5079261 "BET FN Order Correction"
             action(Release)
             {
                 ApplicationArea = All;
-                Caption = 'Re&lease';
-                Tooltip = 'Re&lease';
+                Caption = 'Release';
+                ToolTip = 'Release';
                 Image = ReleaseDoc;
                 ShortCutKey = 'Ctrl+F9';
 
@@ -266,8 +266,8 @@ page 5079261 "BET FN Order Correction"
             action("Re&open")
             {
                 ApplicationArea = All;
-                Caption = 'Re&open';
-                Tooltip = 'Re&open';
+                Caption = 'Reopen';
+                ToolTip = 'Reopen';
                 Image = ReOpen;
 
                 trigger OnAction()

@@ -272,7 +272,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Calucalate Values")
                 {
                     ApplicationArea = All;

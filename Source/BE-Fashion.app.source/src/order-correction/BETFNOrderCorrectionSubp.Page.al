@@ -159,8 +159,8 @@ page 5079262 "BET FN Order Correction Subp"
                 action("&Get All Variants")
                 {
                     ApplicationArea = All;
-                    Caption = '&Get All Variants';
-                    Tooltip = '&Get All Variants';
+                    Caption = 'Get All Variants';
+                    ToolTip = 'Get All Variants';
                     Image = ItemVariant;
 
                     trigger OnAction()

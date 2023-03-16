@@ -246,7 +246,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("Allocation Proposal")
                 {
@@ -287,7 +287,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
             }
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action("Sales Order Lines")
                 {

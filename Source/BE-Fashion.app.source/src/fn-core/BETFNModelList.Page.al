@@ -508,8 +508,8 @@ page 5138689 "BET FN Model List"
                 action(Calc)
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculation';
-                    Tooltip = '&Calculation';
+                    Caption = 'Calculation';
+                    ToolTip = 'Calculation';
                     Image = Approve;
                     RunObject = Page "BET FN Calculation List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -567,7 +567,7 @@ page 5138689 "BET FN Model List"
                     action("Ledger E&ntries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Ledger E&ntries';
+                        Caption = 'Ledger Entries';
                         Tooltip = 'Ledger Entries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
@@ -578,7 +578,7 @@ page 5138689 "BET FN Model List"
                     action("&Reservation Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Reservation Entries';
+                        Caption = 'Reservation Entries';
                         Tooltip = 'Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
@@ -589,7 +589,7 @@ page 5138689 "BET FN Model List"
                     action("&Phys. Inventory Ledger Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Phys. Inventory Ledger Entries';
+                        Caption = 'Phys. Inventory Ledger Entries';
                         Tooltip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
@@ -599,7 +599,7 @@ page 5138689 "BET FN Model List"
                     action("&Value Entries")
                     {
                         ApplicationArea = All;
-                        Caption = '&Value Entries';
+                        Caption = 'Value Entries';
                         Tooltip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
@@ -629,7 +629,7 @@ page 5138689 "BET FN Model List"
                     action("Item &Tracking Entries")
                     {
                         ApplicationArea = All;
-                        Caption = 'Item &Tracking Entries';
+                        Caption = 'Item Tracking Entries';
                         Tooltip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
@@ -719,7 +719,7 @@ page 5138689 "BET FN Model List"
                     action("T&urnover")
                     {
                         ApplicationArea = All;
-                        Caption = 'T&urnover';
+                        Caption = 'Turnover';
                         Tooltip = 'Turnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
@@ -738,7 +738,7 @@ page 5138689 "BET FN Model List"
                     action("Items b&y Location")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y Location';
+                        Caption = 'Items by Location';
                         Tooltip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
@@ -753,7 +753,7 @@ page 5138689 "BET FN Model List"
                     action("Items b&y colours and sizes")
                     {
                         ApplicationArea = All;
-                        Caption = 'Items b&y colours and sizes';
+                        Caption = 'Items by colours and sizes';
                         Tooltip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
                         RunObject = Page "BET FN Inventory Matrix";
@@ -763,7 +763,7 @@ page 5138689 "BET FN Model List"
                 }
                 group("&Item Availability by")
                 {
-                    Caption = '&Item Availability by';
+                    Caption = 'Item Availability by';
                     Image = AvailableToPromise;
                     action("<Action5>")
                     {
@@ -876,7 +876,7 @@ page 5138689 "BET FN Model List"
                 action("&Bin Contents")
                 {
                     ApplicationArea = All;
-                    Caption = '&Bin Contents';
+                    Caption = 'Bin Contents';
                     Tooltip = 'Bin Contents';
                     Image = BinContent;
                     RunObject = Page "Item Bin Contents";
@@ -888,8 +888,8 @@ page 5138689 "BET FN Model List"
                 action("Co&mments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Co&mments';
-                    Tooltip = 'Co&mments';
+                    Caption = 'Comments';
+                    ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -910,7 +910,7 @@ page 5138689 "BET FN Model List"
                 action("&Picture")
                 {
                     ApplicationArea = All;
-                    Caption = '&Picture';
+                    Caption = 'Picture';
                     Tooltip = 'Picture';
                     Image = Picture;
                     RunObject = Page "BET FN Item Picture Part";
@@ -978,7 +978,7 @@ page 5138689 "BET FN Model List"
                     action("&Oversizes")
                     {
                         ApplicationArea = All;
-                        Caption = '&Oversizes';
+                        Caption = 'Oversizes';
                         Tooltip = 'Oversizes';
                         Image = Segment;
                         RunObject = Page "BET FN Item Oversizes";
@@ -998,7 +998,7 @@ page 5138689 "BET FN Model List"
                     action("&Units of Measure")
                     {
                         ApplicationArea = All;
-                        Caption = '&Units of Measure';
+                        Caption = 'Units of Measure';
                         Tooltip = 'Units of Measure';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
@@ -1007,7 +1007,7 @@ page 5138689 "BET FN Model List"
                     action("Va&riants")
                     {
                         ApplicationArea = All;
-                        Caption = 'Va&riants';
+                        Caption = 'Variants';
                         Tooltip = 'Item Variants';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
@@ -1016,7 +1016,7 @@ page 5138689 "BET FN Model List"
                     action("&Keep in Stock Quantities")
                     {
                         ApplicationArea = All;
-                        Caption = '&Keep in Stock Quantities';
+                        Caption = 'Keep in Stock Quantities';
                         Tooltip = 'Keep in Stock Quantities';
                         Image = SKU;
                         RunObject = Page "BET FN Keep In Stock Qty Lt";
@@ -1036,7 +1036,7 @@ page 5138689 "BET FN Model List"
                     action("Substituti&ons")
                     {
                         ApplicationArea = All;
-                        Caption = 'Substituti&ons';
+                        Caption = 'Substitutions';
                         Tooltip = 'Substitutions';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
@@ -1046,7 +1046,7 @@ page 5138689 "BET FN Model List"
                     action("Nonstoc&k Items")
                     {
                         ApplicationArea = All;
-                        Caption = 'Nonstoc&k Items';
+                        Caption = 'Nonstock Items';
                         Tooltip = 'Nonstock Items';
                         Image = NonStockItem;
                         RunObject = Page "Catalog Item List";
@@ -1054,7 +1054,7 @@ page 5138689 "BET FN Model List"
                     action(Action5079203)
                     {
                         ApplicationArea = All;
-                        Caption = '&Bin Contents';
+                        Caption = 'Bin Contents';
                         Tooltip = 'Bin Contents';
                         Image = BinContent;
                         ObsoleteState = Pending;
@@ -1122,7 +1122,7 @@ page 5138689 "BET FN Model List"
             }
             group("S&ales")
             {
-                Caption = 'S&ales';
+                Caption = 'Sales';
                 Image = Sales;
                 action(SalesPriceLists)
                 {
@@ -1200,11 +1200,11 @@ page 5138689 "BET FN Model List"
             }
             group("&Purchases")
             {
-                Caption = '&Purchases';
+                Caption = 'Purchases';
                 action("Ven&dors")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ven&dors';
+                    Caption = 'Vendors';
                     Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
@@ -1248,7 +1248,7 @@ page 5138689 "BET FN Model List"
                 action("Pla&nned Delivery Dates")
                 {
                     ApplicationArea = All;
-                    Caption = 'Pla&nned Delivery Dates';
+                    Caption = 'Planned Delivery Dates';
                     Tooltip = 'Planned Delivery Dates';
                     Image = ChangeDate;
 
@@ -1401,7 +1401,7 @@ page 5138689 "BET FN Model List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(CopyItem)
                 {
                     AccessByPermission = TableData Item = I;
@@ -1418,7 +1418,7 @@ page 5138689 "BET FN Model List"
                 action("Create &Variants")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Variants';
+                    Caption = 'Create Variants';
                     Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
 
@@ -1459,7 +1459,7 @@ page 5138689 "BET FN Model List"
                 action("Create &Lot's")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &Lot''s';
+                    Caption = 'Create Lot''s';
                     Tooltip = 'Create Lot''s';
                     Image = NewLotProperties;
 

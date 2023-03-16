@@ -124,8 +124,8 @@ page 5079295 "BET FN Distribution Shipment D"
             action("&Input Quantities")
             {
                 ApplicationArea = All;
-                Caption = '&Input Quantities';
-                Tooltip = '&Input Quantities';
+                Caption = 'Input Quantities';
+                ToolTip = 'Input Quantities';
                 Image = EditLines;
 
                 trigger OnAction()

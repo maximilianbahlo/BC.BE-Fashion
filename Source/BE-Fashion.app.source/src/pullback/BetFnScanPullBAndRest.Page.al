@@ -235,7 +235,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         {
             group(Functions)
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action(StartTransferScan2)
                 {

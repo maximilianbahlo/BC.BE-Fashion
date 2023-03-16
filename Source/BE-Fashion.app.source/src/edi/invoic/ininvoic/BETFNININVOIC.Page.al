@@ -729,12 +729,12 @@ page 5079489 "BET FN IN INVOIC"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Check &IN INVOIC")
                 {
                     ApplicationArea = All;
-                    Caption = 'Check &IN INVOIC';
-                    Tooltip = 'Check &IN INVOIC';
+                    Caption = 'Check IN INVOIC';
+                    ToolTip = 'Check IN INVOIC';
                     Image = Approve;
                     ShortCutKey = 'Ctrl+1';
 
@@ -750,7 +750,7 @@ page 5079489 "BET FN IN INVOIC"
                 action("&Process IN INVOIC")
                 {
                     ApplicationArea = All;
-                    Caption = '&Process IN INVOIC';
+                    Caption = 'Process IN INVOIC';
                     Tooltip = 'Process IN INVOIC';
                     Image = New;
                     ShortCutKey = 'Ctrl+1';

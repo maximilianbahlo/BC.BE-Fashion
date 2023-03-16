@@ -211,7 +211,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("New count")
                 {
                     ApplicationArea = All;

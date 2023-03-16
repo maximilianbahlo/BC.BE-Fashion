@@ -273,7 +273,7 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
     //     {
     //         group("&Line")
     //         {
-    //             Caption = '&Line';
+    //             Caption = 'Line';
     //             Image = Line;
     //             action(Card)
     //             {
@@ -294,8 +294,8 @@ page 5407737 "BET FN Regd Whse Activ Rqsts"
     //             action("Show &Whse. Document")
     //             {
     // ApplicationArea = All;
-    //                 Caption = 'Show &Whse. Document';
-    //                 Tooltip = 'Show &Whse. Document';
+    //                 Caption = 'Show Whse. Document';
+    //                 ToolTip = 'Show Whse. Document';
     //                 Image = ViewOrder;
     //                 Promoted = true;
     //                 PromotedCategory = Process;

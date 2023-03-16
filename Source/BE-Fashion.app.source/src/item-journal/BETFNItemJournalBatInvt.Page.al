@@ -105,7 +105,7 @@ page 5232658 "BET FN Item Journal Bat Invt"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 Image = Post;
                 action("Test Report")
                 {
@@ -123,8 +123,8 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 action("P&ost")
                 {
                     ApplicationArea = All;
-                    Caption = 'P&ost';
-                    Tooltip = 'P&ost';
+                    Caption = 'Post';
+                    ToolTip = 'Post';
                     Image = Post;
                     RunObject = Codeunit "Item Jnl.-B.Post";
                     ShortCutKey = 'F9';
@@ -132,8 +132,8 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 action("Post and &Print")
                 {
                     ApplicationArea = All;
-                    Caption = 'Post and &Print';
-                    Tooltip = 'Post and &Print';
+                    Caption = 'Post and Print';
+                    ToolTip = 'Post and Print';
                     Image = PostPrint;
                     RunObject = Codeunit "Item Jnl.-B.Post+Print";
                     ShortCutKey = 'Shift+F9';

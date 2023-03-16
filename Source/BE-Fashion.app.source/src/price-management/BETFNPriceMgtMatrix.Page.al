@@ -716,7 +716,7 @@ page 5232625 "BET FN Price Mgt Matrix"
         {
             group("F&unction")
             {
-                Caption = 'F&unction';
+                Caption = 'Function';
                 action("Disband Price Matrix")
                 {
                     ApplicationArea = All;

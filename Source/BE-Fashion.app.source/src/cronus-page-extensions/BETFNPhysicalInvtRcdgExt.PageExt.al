@@ -266,7 +266,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             action("BET FN I&mport Recording Lines_FN")
             {
                 ApplicationArea = Warehouse;
-                Caption = 'I&mport Recording Lines';
+                Caption = 'Import Recording Lines';
                 Ellipsis = true;
                 Image = Import;
                 ToolTip = 'Import a list of counted inventory items from a file.';

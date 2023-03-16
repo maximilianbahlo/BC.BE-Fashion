@@ -50,12 +50,12 @@ page 5138709 "BET FN Property Template"
         {
             group("&Template")
             {
-                Caption = '&Template';
+                Caption = 'Template';
                 action("&Properties")
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
-                    Tooltip = '&Properties';
+                    Caption = 'Properties';
+                    ToolTip = 'Properties';
                     Image = View;
                     RunObject = Page "BET FN Property Template Line";
                     RunPageLink = Code = FIELD(Code);

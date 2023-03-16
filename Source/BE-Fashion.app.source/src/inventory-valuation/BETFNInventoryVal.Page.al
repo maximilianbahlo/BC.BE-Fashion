@@ -346,11 +346,11 @@ page 5594081 "BET FN Inventory Val."
                 }
                 action(Post)
                 {
-                    Caption = 'P&ost';
+                    Caption = 'Post';
                     Image = PostDocument;
                     ShortCutKey = 'F11';
                     ApplicationArea = All;
-                    ToolTip = 'P&ost';
+                    ToolTip = 'Post';
 
                     trigger OnAction()
                     begin
@@ -363,10 +363,10 @@ page 5594081 "BET FN Inventory Val."
                 }
                 action(Navigate)
                 {
-                    Caption = '&Navigate';
+                    Caption = 'Navigate';
                     Image = Navigate;
                     ApplicationArea = All;
-                    ToolTip = '&Navigate';
+                    ToolTip = 'Navigate';
 
                     trigger OnAction()
                     begin
@@ -379,10 +379,10 @@ page 5594081 "BET FN Inventory Val."
         {
             action(Print)
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 Image = "Report";
                 ApplicationArea = All;
-                ToolTip = '&Print';
+                ToolTip = 'Print';
 
                 trigger OnAction()
                 var

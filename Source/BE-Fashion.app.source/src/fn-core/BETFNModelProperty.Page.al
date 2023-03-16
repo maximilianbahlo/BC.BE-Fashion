@@ -150,12 +150,12 @@ page 5138708 "BET FN Model Property"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Get &Template")
                 {
                     ApplicationArea = All;
-                    Caption = 'Get &Template';
-                    Tooltip = 'Get &Template';
+                    Caption = 'Get Template';
+                    ToolTip = 'Get Template';
                     Image = ApplyTemplate;
 
                     trigger OnAction()

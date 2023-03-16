@@ -211,7 +211,7 @@ page 5407665 "BET FN Sanction Card"
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
@@ -228,7 +228,7 @@ page 5407665 "BET FN Sanction Card"
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;

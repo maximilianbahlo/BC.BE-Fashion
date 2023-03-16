@@ -76,12 +76,12 @@ page 5407717 "BET FN MDE Warehouse Receipts"
         {
             group("&Receipt")
             {
-                Caption = '&Receipt';
+                Caption = 'Receipt';
                 Image = Receipt;
                 action("Co&mments")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Warehouse Comment Sheet";
                     RunPageLink = "Table Name" = CONST("Whse. Receipt"),
@@ -92,7 +92,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                 action("Posted &Whse. Receipts")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'Posted &Whse. Receipts';
+                    Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
                     RunPageLink = "Whse. Receipt No." = FIELD("No.");
@@ -102,7 +102,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
             }
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action(Card)
                 {

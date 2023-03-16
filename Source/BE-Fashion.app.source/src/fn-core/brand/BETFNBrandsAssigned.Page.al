@@ -56,7 +56,7 @@ page 5079227 "BET FN Brands Assigned"
         {
             group("&Brand")
             {
-                Caption = '&Brand';
+                Caption = 'Brand';
                 action(Programs)
                 {
                     ApplicationArea = All;

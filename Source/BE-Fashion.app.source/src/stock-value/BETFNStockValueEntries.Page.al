@@ -165,8 +165,8 @@ page 5232589 "BET FN Stock Value Entries"
             action("&Navigate")
             {
                 ApplicationArea = All;
-                Caption = '&Navigate';
-                Tooltip = '&Navigate';
+                Caption = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
 
                 trigger OnAction()
@@ -179,13 +179,13 @@ page 5232589 "BET FN Stock Value Entries"
             }
             group("Ent&ry")
             {
-                Caption = 'Ent&ry';
+                Caption = 'Entry';
                 Image = Entry;
                 action("&Item Ledger Entries")
                 {
                     ApplicationArea = All;
-                    Caption = '&Item Ledger Entries';
-                    Tooltip = '&Item Ledger Entries';
+                    Caption = 'Item Ledger Entries';
+                    ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
@@ -194,8 +194,8 @@ page 5232589 "BET FN Stock Value Entries"
                 action("&Value Entries")
                 {
                     ApplicationArea = All;
-                    Caption = '&Value Entries';
-                    Tooltip = '&Value Entries';
+                    Caption = 'Value Entries';
+                    ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");

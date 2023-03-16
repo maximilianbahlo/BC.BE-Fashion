@@ -487,7 +487,7 @@ page 5407555 "BET FN Item Search Mobile"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Search Option.';
-                    Caption = 'Find &What';
+                    Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                     Enabled = false;
                     Visible = false;
@@ -496,7 +496,7 @@ page 5407555 "BET FN Item Search Mobile"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the search is case-sensitive.';
-                    Caption = 'Match &Case';
+                    Caption = 'Match Case';
                     Enabled = false;
                     Visible = false;
 
@@ -607,8 +607,8 @@ page 5407555 "BET FN Item Search Mobile"
             action("Items b&y colours and sizes")
             {
                 ApplicationArea = All;
-                Caption = 'Items b&y colours and sizes';
-                Tooltip = 'Items b&y colours and sizes';
+                Caption = 'Items by colours and sizes';
+                ToolTip = 'Items by colours and sizes';
                 Image = ItemTrackingLines;
 
                 trigger OnAction()

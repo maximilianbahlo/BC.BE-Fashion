@@ -190,7 +190,7 @@ page 5079410 "BET FN Item Category Card FN"
                 action("&Hierarchy")
                 {
                     ApplicationArea = All;
-                    Caption = '&Hierarchy';
+                    Caption = 'Hierarchy';
                     Tooltip = 'Hierarchy';
                     Image = Hierarchy;
                     ObsoleteState = Pending;
@@ -229,11 +229,11 @@ page 5079410 "BET FN Item Category Card FN"
             }
             group("Item &Category")
             {
-                Caption = 'Item &Category';
+                Caption = 'Item Category';
                 action("&Dimensions")
                 {
                     ApplicationArea = All;
-                    Caption = '&Dimensions';
+                    Caption = 'Dimensions';
                     Tooltip = 'Dimensions';
                     Image = Dimensions;
                     RunObject = Page "Default Dimensions";
@@ -244,7 +244,7 @@ page 5079410 "BET FN Item Category Card FN"
                 action("&Properties")
                 {
                     ApplicationArea = All;
-                    Caption = '&Properties';
+                    Caption = 'Properties';
                     Tooltip = 'Properties';
                     Image = DimensionSets;
                     RunObject = Page "BET FN Fashion Default Dims";
@@ -290,7 +290,7 @@ page 5079410 "BET FN Item Category Card FN"
                     action("NOS &Correction Factor")
                     {
                         ApplicationArea = All;
-                        Caption = 'NOS &Correction Factor';
+                        Caption = 'NOS Correction Factor';
                         Tooltip = 'NOS Correction Factor';
                         Image = ViewDetails;
                         RunObject = Page "BET FN NOS Correction Factor";
@@ -300,7 +300,7 @@ page 5079410 "BET FN Item Category Card FN"
                     action("NOS &Default Quantities")
                     {
                         ApplicationArea = All;
-                        Caption = 'NOS &Default Quantities';
+                        Caption = 'NOS Default Quantities';
                         Tooltip = 'NOS Default Quantities';
                         Image = ViewDescription;
                         RunObject = Page "BET FN NOS Sales Ent To Rplnsh";

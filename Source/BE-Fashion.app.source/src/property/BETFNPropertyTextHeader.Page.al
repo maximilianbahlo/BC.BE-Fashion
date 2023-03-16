@@ -56,12 +56,12 @@ page 5138706 "BET FN Property Text Header"
         {
             group("&Description")
             {
-                Caption = '&Description';
+                Caption = 'Description';
                 action("&Lines")
                 {
                     ApplicationArea = All;
-                    Caption = '&Lines';
-                    Tooltip = '&Lines';
+                    Caption = 'Lines';
+                    ToolTip = 'Lines';
                     Image = GetLines;
                     RunObject = Page "BET FN Property Text Line";
                     RunPageLink = "Text Code" = FIELD(Code);

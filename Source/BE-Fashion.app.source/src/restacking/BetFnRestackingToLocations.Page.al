@@ -97,10 +97,10 @@ page 5594119 "BET FN Restacking To-Locations"
             // }
             action(UpdateSalesRateSequence)
             {
-                Caption = 'Update sales rate && sequence';
+                Caption = 'Update sales rate & sequence';
                 Image = UpdateDescription;
                 ApplicationArea = All;
-                ToolTip = 'Update sales rate && sequence.';
+                ToolTip = 'Update sales rate & sequence.';
 
                 trigger OnAction()
                 var

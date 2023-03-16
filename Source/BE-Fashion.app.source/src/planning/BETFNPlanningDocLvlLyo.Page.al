@@ -807,7 +807,7 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Fix Layout as Global Layout.")
                 {
                     ApplicationArea = All;

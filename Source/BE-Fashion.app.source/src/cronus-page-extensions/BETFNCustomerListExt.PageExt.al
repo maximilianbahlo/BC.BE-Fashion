@@ -197,8 +197,8 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             action("BET FN &External Procedures")
             {
                 ApplicationArea = All;
-                Caption = '&External Procedures';
-                Tooltip = '&External Procedures';
+                Caption = 'External Procedures';
+                ToolTip = 'External Procedures';
                 Image = ExternalDocument;
 
                 trigger OnAction()

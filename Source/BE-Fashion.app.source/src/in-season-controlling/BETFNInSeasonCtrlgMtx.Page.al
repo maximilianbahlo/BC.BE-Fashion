@@ -756,12 +756,12 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action(Calculate)
                 {
                     ApplicationArea = All;
-                    Caption = '&Calculate';
-                    Tooltip = '&Calculate';
+                    Caption = 'Calculate';
+                    ToolTip = 'Calculate';
                     Image = CalculateLines;
                     ShortCutKey = 'F7';
 
@@ -773,8 +773,8 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 action("Propose Reduction")
                 {
                     ApplicationArea = All;
-                    Caption = 'Propose &Reduction';
-                    Tooltip = 'Propose &Reduction';
+                    Caption = 'Propose Reduction';
+                    ToolTip = 'Propose Reduction';
                     Enabled = false;
                     Image = SalesLineDisc;
                     Visible = false;
@@ -869,8 +869,8 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 // action("Create Restack")
                 // {
                 //    ApplicationArea = All;
-                //     Caption = '&Propose Restacking';
-                //     Tooltip = '&Propose Restacking';
+                //     Caption = 'Propose Restacking';
+                //     ToolTip = 'Propose Restacking';
                 //     Image = NewWarehouseShipment;
                 //     Promoted = true;
                 //     PromotedCategory = Process;
@@ -948,8 +948,8 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 // action("&Open Restack List")
                 // {
                 //    ApplicationArea = All;
-                //     Caption = '&Open Restack List';
-                // Tooltip = '&Open Restack List';
+                //     Caption = 'Open Restack List';
+                // ToolTip = 'Open Restack List';
                 //     Image = Shipment;
                 //     Visible = false;
                 // }

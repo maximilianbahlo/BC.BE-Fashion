@@ -322,7 +322,7 @@ page 5232550 "BET FN Package"
         {
             group("P&ackage")
             {
-                Caption = 'P&ackage';
+                Caption = 'Package';
                 action("Warehouse Shipment")
                 {
                     ApplicationArea = All;
@@ -335,8 +335,8 @@ page 5232550 "BET FN Package"
                 action(BETFNExtDocs)
                 {
                     ApplicationArea = All;
-                    Caption = '&External Documents';
-                    Tooltip = '&External Documents';
+                    Caption = 'External Documents';
+                    ToolTip = 'External Documents';
                     Image = Approve;
 
                     trigger OnAction()
@@ -356,7 +356,7 @@ page 5232550 "BET FN Package"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("Delete empty package")
                 {
                     ApplicationArea = All;
@@ -384,7 +384,7 @@ page 5232550 "BET FN Package"
             }
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("Create Shipping Label")
                 {
                     ApplicationArea = All;

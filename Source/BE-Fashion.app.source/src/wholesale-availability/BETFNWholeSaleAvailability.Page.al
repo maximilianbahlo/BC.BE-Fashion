@@ -291,8 +291,8 @@ page 5079307 "BET FN Whole Sale Availability"
             action(Prev10)
             {
                 ApplicationArea = All;
-                Caption = '&Prev. Location';
-                Tooltip = '&Prev. Location';
+                Caption = 'Prev. Location';
+                ToolTip = 'Prev. Location';
                 Image = PreviousSet;
                 Visible = false;
 
@@ -305,8 +305,8 @@ page 5079307 "BET FN Whole Sale Availability"
             action(Next10)
             {
                 ApplicationArea = All;
-                Caption = '&Next Location';
-                Tooltip = '&Next Location';
+                Caption = 'Next Location';
+                ToolTip = 'Next Location';
                 Description = 'none';
                 Image = NextSet;
                 Visible = false;

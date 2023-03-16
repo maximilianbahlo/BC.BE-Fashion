@@ -24,8 +24,8 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
             action("BET FN &External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
-                Tooltip = '&External Documents';
+                Caption = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
 
                 trigger OnAction()

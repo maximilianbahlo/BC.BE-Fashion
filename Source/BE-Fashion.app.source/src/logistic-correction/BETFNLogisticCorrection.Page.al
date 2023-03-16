@@ -290,7 +290,7 @@ page 5407658 "BET FN Logistic Correction"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 action("Get completly Inventory")
                 {
@@ -310,7 +310,7 @@ page 5407658 "BET FN Logistic Correction"
             }
             group("P&osting")
             {
-                Caption = 'P&osting';
+                Caption = 'Posting';
                 Image = Post;
                 action(Post)
                 {

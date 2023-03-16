@@ -66,7 +66,7 @@ page 5079388 "BET FN Sales Zone"
         {
             group("&Sales Area")
             {
-                Caption = '&Sales Area';
+                Caption = 'Sales Area';
                 action("Area")
                 {
                     ApplicationArea = All;
@@ -83,7 +83,7 @@ page 5079388 "BET FN Sales Zone"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 group("Initialize Branches")
                 {
                     Caption = 'Initialize Branches';
@@ -91,8 +91,8 @@ page 5079388 "BET FN Sales Zone"
                     action("Initialize &Sales Area level")
                     {
                         ApplicationArea = All;
-                        Caption = 'Initialize &Sales Area level';
-                        Tooltip = 'Initialize &Sales Area level';
+                        Caption = 'Initialize Sales Area level';
+                        ToolTip = 'Initialize Sales Area level';
                         Image = CreateDocument;
 
                         trigger OnAction()
@@ -124,8 +124,8 @@ page 5079388 "BET FN Sales Zone"
                     action("Initialize &Division level")
                     {
                         ApplicationArea = All;
-                        Caption = 'Initialize &Division level';
-                        Tooltip = 'Initialize &Division level';
+                        Caption = 'Initialize Division level';
+                        ToolTip = 'Initialize Division level';
                         Image = CreateDocument;
 
                         trigger OnAction()
@@ -161,8 +161,8 @@ page 5079388 "BET FN Sales Zone"
                     action("Initialize &Main Waregroup level")
                     {
                         ApplicationArea = All;
-                        Caption = 'Initialize &Main Waregroup level';
-                        Tooltip = 'Initialize &Main Waregroup level';
+                        Caption = 'Initialize Main Waregroup level';
+                        ToolTip = 'Initialize Main Waregroup level';
                         Image = CreateDocument;
 
                         trigger OnAction()
@@ -198,8 +198,8 @@ page 5079388 "BET FN Sales Zone"
                     action("Initialize &Item Category level")
                     {
                         ApplicationArea = All;
-                        Caption = 'Initialize &Item Category level';
-                        Tooltip = 'Initialize &Item Category level';
+                        Caption = 'Initialize Item Category level';
+                        ToolTip = 'Initialize Item Category level';
                         Image = CreateDocument;
 
                         trigger OnAction()

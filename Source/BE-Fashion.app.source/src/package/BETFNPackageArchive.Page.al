@@ -395,7 +395,7 @@ page 5232567 "BET FN Package Archive"
             }
             group("&Print")
             {
-                Caption = '&Print';
+                Caption = 'Print';
                 action("Print Shipping Label again")
                 {
                     Caption = 'Print Shipping Label again';

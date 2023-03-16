@@ -69,7 +69,7 @@ page 5079243 "BET FN Division"
                 action("&Hierarchy")
                 {
                     ApplicationArea = All;
-                    Caption = '&Hierarchy';
+                    Caption = 'Hierarchy';
                     Tooltip = 'Hierarchy';
                     Image = Hierarchy;
                     ObsoleteState = Pending;

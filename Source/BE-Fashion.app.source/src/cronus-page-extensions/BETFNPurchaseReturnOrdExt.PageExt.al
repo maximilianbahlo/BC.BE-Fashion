@@ -99,7 +99,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             action(BETFNExtDocsNew)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
@@ -119,7 +119,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             action(BETFNExtDocs)
             {
                 ApplicationArea = All;
-                Caption = '&External Documents';
+                Caption = 'External Documents';
                 Tooltip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;

@@ -121,13 +121,13 @@ page 5079274 "BET FN Combine Doc. Plan. List"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
 
                 action("&Increase Next Execution Date")
                 {
                     ApplicationArea = All;
-                    Caption = '&Increase Next Execution Date';
+                    Caption = 'Increase Next Execution Date';
                     Image = Add;
                     ToolTip = 'Increase the Next Execution Date by one iteration.';
 
@@ -140,7 +140,7 @@ page 5079274 "BET FN Combine Doc. Plan. List"
                 action("&Reset Next Execution Date")
                 {
                     ApplicationArea = All;
-                    Caption = '&Reset Next Execution Date';
+                    Caption = 'Reset Next Execution Date';
                     Image = Restore;
                     ToolTip = 'Reset the Next Execution Date to the closest date calculated for the current workdate.';
 

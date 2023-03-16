@@ -313,7 +313,7 @@ page 5232539 "BET FN Purchase Order Stats"
         {
             group("&Purchase Order Statistic")
             {
-                Caption = '&Purchase Order Statistic';
+                Caption = 'Purchase Order Statistic';
                 action("Purchase Order")
                 {
                     ApplicationArea = All;
