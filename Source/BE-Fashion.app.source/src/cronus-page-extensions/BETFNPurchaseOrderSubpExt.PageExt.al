@@ -603,6 +603,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         Item: Record Item;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
+        IsHandled: Boolean;
         CreateItemCardQst: Label 'Create new item?';
     begin
         CurrPage.SaveRecord();
@@ -611,8 +612,15 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         if (Rec."No." <> '') then
             Item.Get(Rec."No.")
         else begin
-            Rec.TestField("BET FN Size Run");
-            Rec.TestField("BET FN Colour");
+            IsHandled := false;
+
+            OnBETFNCreateItemBeforeTestfields(Rec, IsHandled);
+
+            if not IsHandled then begin
+                Rec.TestField("BET FN Size Run");
+                Rec.TestField("BET FN Colour");
+            end;
+
             if Confirm(CreateItemCardQst, true) then begin
                 CurrPage.SaveRecord();
                 BETFNCreateItemsFromOrder.SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
@@ -788,5 +796,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     begin
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBETFNCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
     end;
 }
