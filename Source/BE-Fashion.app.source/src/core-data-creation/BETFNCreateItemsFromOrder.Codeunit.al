@@ -113,7 +113,11 @@ codeunit 5079300 "BET FN Create Items From Order"
         if BETFNFashionSetup."Brands used" then
             PurchaseLine.TestField("BET FN Brand");
 
-        NewNoItemNo := PurchaseLine."No.";
+        if PurchaseLine."No." = '' then begin
+            PurchaseLine.TestField("Vendor Item No.");
+            NewNoItemNo := CreateNewItemNo(PurchaseLine."Item Category Code", NoSeries);
+        end else
+            NewNoItemNo := PurchaseLine."No.";
 
         OnBeforeCreateNewItemFromOrderLine(PurchaseLine);
 
@@ -295,37 +299,16 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnAfterCreateItemFromOrderLine(PurchaseLine, Item);
     end;
 
-    [Obsolete('#18446', '21.1')]
     procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
     var
-        InventorySetup_LT: Record "Inventory Setup";
-        ItemCategory2: Record "Item Category";
+        InventorySetup: Record "Inventory Setup";
         NoSeriesManagement: Codeunit NoSeriesManagement;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        case BETFNFashionSetup."Item Numbering" of
-            BETFNFashionSetup."Item Numbering"::Item:
-                begin
-                    InventorySetup_LT.Get();
-                    InventorySetup_LT.TestField("Item Nos.");
-                    NoSeriesManagement.InitSeries(InventorySetup_LT."Item Nos.", '', 0D, NewItemNo, InventorySetup_LT."Item Nos.");
-
-                    NoSeriesCode := InventorySetup_LT."Item Nos.";
-
-                    exit(NewItemNo);
-                end;
-            BETFNFashionSetup."Item Numbering"::"Item Category":
-                begin
-                    ItemCategory2.Get(ItemCategoryCode);
-                    ItemCategory2.TestField("BET FN Def No Series");
-                    NoSeriesManagement.InitSeries(ItemCategory2."BET FN Def No Series", '', 0D, NewItemNo, ItemCategory2."BET FN Def No Series");
-
-                    NoSeriesCode := ItemCategory2."BET FN Def No Series";
-
-                    exit(NewItemNo);
-                end;
-        end
+        InventorySetup.Get();
+        InventorySetup.TestField("Item Nos.");
+        NoSeriesManagement.InitSeries(InventorySetup."Item Nos.", '', 0D, NewItemNo, InventorySetup."Item Nos.");
+        NoSeriesCode := InventorySetup."Item Nos.";
+        exit(NewItemNo);
     end;
 
     procedure SetCalledFromEDI(SetToValue: Boolean)
