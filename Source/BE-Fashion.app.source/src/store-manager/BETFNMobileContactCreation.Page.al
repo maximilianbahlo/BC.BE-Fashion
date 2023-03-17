@@ -37,6 +37,11 @@ page 5232731 "BET FN Mobile Contact Creation"
                     Caption = 'Salesperson Code';
                     ToolTip = 'Specifies the name of the salesperson who is assigned to the customer.';
                 }
+                field("Default Shop"; Rec."BET FN Regular Branch")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Default Shop field.';
+                }
             }
             group(Communication)
             {
@@ -137,8 +142,30 @@ page 5232731 "BET FN Mobile Contact Creation"
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
         Rec.Type := Enum::"Contact Type"::Person;
+        Rec."BET FN Regular Branch" := DefaultLocation();
+
+    end;
+
+    procedure DefaultLocation(): Code[10]
+    var
+        WarehouseEmployee: Record "Warehouse Employee";
+        MyNotification: Notification;
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+    begin
+        WarehouseEmployee.Reset();
+        WarehouseEmployee.SetRange("User ID", UserId());
+        WarehouseEmployee.SetRange(Default, true);
+        if WarehouseEmployee.FindFirst() then begin
+            LocationCode := WarehouseEmployee."Location Code";
+            exit(LocationCode);
+        end else begin
+            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end;
     end;
 
     var
+        LocationCode: Code[10];
         ShowMapLbl: Label 'Show Map';
 }
