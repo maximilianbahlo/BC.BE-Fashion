@@ -1000,7 +1000,7 @@ page 5232585 "BET FN Ingredient List"
             }
             group(Category_Category6)
             {
-                Caption = 'Special Prices  Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
+                Caption = 'Special Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
             }
             group(Category_Category7)
             {

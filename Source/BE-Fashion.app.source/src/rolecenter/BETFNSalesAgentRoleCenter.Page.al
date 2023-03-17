@@ -204,10 +204,10 @@ page 5232601 "BET FN Sales Agent Role Center"
                 action("Sales & Receivables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales  Receivables Setup';
+                    Caption = 'Sales & Receivables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Sales & Receivables Setup";
-                    ToolTip = 'Sales  Receivables Setup';
+                    ToolTip = 'Sales & Receivables Setup';
                 }
                 action("Fashion Setup")
                 {

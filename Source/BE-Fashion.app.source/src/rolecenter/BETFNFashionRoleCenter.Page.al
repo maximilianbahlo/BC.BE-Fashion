@@ -125,16 +125,16 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Purchases & Payables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchases  Payables Setup';
-                    ToolTip = 'Purchases  Payables Setup';
+                    Caption = 'Purchases & Payables Setup';
+                    ToolTip = 'Purchases & Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
                 }
                 action("Sales & Receivables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales  Receivables Setup';
-                    ToolTip = 'Sales  Receivables Setup';
+                    Caption = 'Sales & Receivables Setup';
+                    ToolTip = 'Sales & Receivables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Sales & Receivables Setup";
                 }

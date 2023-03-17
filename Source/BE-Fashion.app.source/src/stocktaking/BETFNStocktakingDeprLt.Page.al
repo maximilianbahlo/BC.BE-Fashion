@@ -6,7 +6,7 @@
 page 5079350 "BET FN Stocktaking Depr Lt"
 {
     ApplicationArea = All;
-    Caption = 'Stocktaking  Depreciation List';
+    Caption = 'Stocktaking Depreciation List';
     CardPageID = "BET FN Stocktaking Depr Crd";
     DataCaptionFields = "No.", Description;
     Editable = false;

@@ -169,10 +169,10 @@ page 5232602 "BET FN Purchaser Role Center"
                 action("Purchases & Payables Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchases  Payables Setup';
+                    Caption = 'Purchases & Payables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Purchases & Payables Setup";
-                    ToolTip = 'Purchases  Payables Setup';
+                    ToolTip = 'Purchases & Payables Setup';
                 }
                 action("Providing Setup")
                 {

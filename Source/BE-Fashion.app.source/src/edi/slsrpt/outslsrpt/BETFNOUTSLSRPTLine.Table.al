@@ -24,7 +24,7 @@ table 5079463 "BET FN OUT SLSRPT Line"
         field(3; "Source Entry No."; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Source  Entry No.';
+            Caption = 'Source Entry No.';
             Editable = false;
         }
         field(100; "EDI Export Entry No."; Integer)

@@ -1085,7 +1085,7 @@ page 5407563 "BET FN Mobile Contact List"
             }
             group("Category_Prices & Discounts")
             {
-                Caption = 'Prices  Discounts';
+                Caption = 'Prices & Discounts';
 
                 actionref(PriceLists_Promoted; PriceLists)
                 {

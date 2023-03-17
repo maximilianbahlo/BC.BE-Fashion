@@ -1306,7 +1306,7 @@ page 5079318 "BET FN Bundle List"
             }
             group(Category_Category6)
             {
-                Caption = 'Special Prices  Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
+                Caption = 'Special Prices & Discounts', Comment = 'Generated from the PromotedActionCategories property index 5.';
             }
             group(Category_Category7)
             {

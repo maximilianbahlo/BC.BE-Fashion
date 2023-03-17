@@ -62,7 +62,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         field(5079256; "BET FN Order Season"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Order Season  Code';
+            Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
         }
         field(5079270; "BET FN Source Supplier Code"; Code[20])

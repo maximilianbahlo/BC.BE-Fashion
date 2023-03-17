@@ -84,8 +84,8 @@ page 5407535 "BET FN Inventory Journal Bat"
                 action("Stocktaking  Depreciation Card")
                 {
                     ApplicationArea = All;
-                    Caption = 'Stocktaking  Depreciation Card';
-                    Tooltip = 'Stocktaking  Depreciation Card';
+                    Caption = 'Stocktaking Depreciation Card';
+                    Tooltip = 'Stocktaking Depreciation Card';
                     Image = DepreciationBooks;
                     RunObject = Page "BET FN Stocktaking Depr Crd";
                 }
