@@ -56,11 +56,11 @@ page 5407555 "BET FN Item Search Mobile"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        ItemList_LP: Page "Item List";
+                        ItemLookup: Page "Item Lookup";
                     begin
-                        ItemList_LP.LookupMode(true);
-                        if ItemList_LP.RunModal() = Action::LookupOK then begin
-                            Text := ItemList_LP.GetSelectionFilter();
+                        ItemLookup.LookupMode(true);
+                        if ItemLookup.RunModal() = Action::LookupOK then begin
+                            Text := ItemLookup.BETFN_GetSelectionFilterItemNo2();
                             exit(true);
                         end;
                     end;
@@ -885,17 +885,18 @@ page 5407555 "BET FN Item Search Mobile"
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item Search Mobile");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search Mobile");
 
-        WarehouseEmployee.Reset();
-        WarehouseEmployee.SetRange("User ID", UserId());
-        WarehouseEmployee.SetRange(Default, true);
-        if WarehouseEmployee.FindFirst() then begin
-            LocationCode := WarehouseEmployee."Location Code";
-            ItemSearch_GT."Location Filter" := LocationCode;
-        end else begin
-            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-            MyNotification.Scope := NotificationScope::LocalScope;
-            MyNotification.Send();
-        end;
+        // Bug 23786
+        // WarehouseEmployee.Reset(); 
+        // WarehouseEmployee.SetRange("User ID", UserId());
+        // WarehouseEmployee.SetRange(Default, true);
+        // if WarehouseEmployee.FindFirst() then begin
+        //     LocationCode := WarehouseEmployee."Location Code";
+        //     ItemSearch_GT."Location Filter" := LocationCode;
+        // end else begin
+        //     MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
+        //     MyNotification.Scope := NotificationScope::LocalScope;
+        //     MyNotification.Send();
+        // end;
     end;
 
     var

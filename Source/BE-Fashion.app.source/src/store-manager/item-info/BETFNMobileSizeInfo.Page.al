@@ -21,7 +21,6 @@ page 5232694 "BET FN Mobile Size Info"
                 field("Size Run Code"; Rec."Size Run Code")
                 {
                     Caption = 'Size Run Code';
-                    Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size Run Code field.';
                 }
