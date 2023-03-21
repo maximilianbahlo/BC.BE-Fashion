@@ -184,11 +184,24 @@ page 5079450 "BET FN IN PRICAT"
 
                     trigger OnAction()
                     var
-                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        RecordVariant: Variant;
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
-                            INPRICATMgt_LC.CheckINPRICAT(Rec);
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //INPRICATMgt_LC.CheckINPRICAT(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("PRICAT Message Name");
+                            BETFNINPRICATHeader := Rec;
+                            BETFNINPRICATHeader.SetRecFilter();
+                            RecordVariant := BETFNINPRICATHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."PRICAT Message Name", RecordVariant, false);
+
+                            Rec.Find('=');  // must exist
+                        end;
                     end;
                 }
                 action("&Verarbeite IN PRICAT")
@@ -220,10 +233,11 @@ page 5079450 "BET FN IN PRICAT"
                     ShortCutKey = 'Ctrl+2';
 
                     trigger OnAction()
-                    var
-                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    //var
+                    //    INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     begin
-                        INPRICATMgt_LC.ProcessInPricat(Rec, false, false);
+                        //INPRICATMgt_LC.ProcessInPricat(Rec, false, false);
+                        ProcessINPRICAT(Rec, false);
                     end;
                 }
                 action("&Process without Errors")
@@ -234,10 +248,11 @@ page 5079450 "BET FN IN PRICAT"
                     Image = New;
 
                     trigger OnAction()
-                    var
-                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    //var
+                    //    INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     begin
-                        INPRICATMgt_LC.ProcessInPricat(Rec, true, false);
+                        //INPRICATMgt_LC.ProcessInPricat(Rec, true, false);
+                        ProcessINPRICAT(Rec, true);
                     end;
                 }
                 action("&Beleg manuell archivieren")
@@ -403,4 +418,23 @@ page 5079450 "BET FN IN PRICAT"
             }
         }
     }
+
+    local procedure ProcessINPRICAT(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; IgnoreErrorLines: Boolean)
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINPRICATHeader2: Record "BET FN IN PRICAT Header";
+        RecordVariant: Variant;
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+    begin
+        BETFNINPRICATHeader2 := BETFNINPRICATHeader;
+        BETFNINPRICATHeader2.SetRecFilter();
+
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("PRICAT Message Name");
+
+        RecordVariant := BETFNINPRICATHeader2;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, IgnoreErrorLines, false, false);
+
+        BETFNINPRICATHeader.Find('=');  // must exist
+    end;
 }

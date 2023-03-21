@@ -13,11 +13,13 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         EDISetup_LT: Record "BET FN EDI Setup";
-        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+        //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
         MessageTypeNotAllowedErr: Label 'Message Type not allowed.';
     begin
         EDISetup_LT.Get();
@@ -25,8 +27,12 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         case SourceType_G of
             EDISetup_LT."PRICAT Message Name":
                 begin
+                    /*
                     INPRICATMgt_LC.SetHideDialog(HideDialog_G);
                     INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, true, FromImport_G);
+                    */
+                    RecordVariant := INPRICATHeader_LT;
+                    BETFNINEDIMessageMgt.Process(EDISetup_LT."PRICAT Message Name", RecordVariant, true, FromImport_G, HideDialog_G);
                 end;
             EDISetup_LT."ORDRSP Message name":
                 begin
@@ -50,8 +56,8 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                     INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, FromImport_G);
                 end;
             else begin
-                    Error(MessageTypeNotAllowedErr);
-                end;
+                Error(MessageTypeNotAllowedErr);
+            end;
         end;
     end;
 

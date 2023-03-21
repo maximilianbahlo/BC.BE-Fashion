@@ -11,10 +11,11 @@ codeunit 5407704 "BET FN EDI Import Message"
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
         ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
-        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+        //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
         if FileName_G = '' then
             exit;
@@ -24,8 +25,9 @@ codeunit 5407704 "BET FN EDI Import Message"
         case SourceType_G of
             EDISetup_LT."PRICAT Message Name":
                 begin
-                    INPRICATMgt_LC.SetHideDialog(HideDialog_G);
-                    INPRICATMgt_LC.ImportFromFile(FileName_G);
+                    //INPRICATMgt_LC.SetHideDialog(HideDialog_G);
+                    //INPRICATMgt_LC.ImportFromFile(FileName_G);
+                    BETFNINEDIMessageMgt.Import(EDISetup_LT."PRICAT Message Name", FileName_G, HideDialog_G);
                 end;
             EDISetup_LT."ORDRSP Message name":
                 begin

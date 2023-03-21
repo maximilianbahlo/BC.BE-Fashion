@@ -125,13 +125,22 @@ page 5079452 "BET FN IN PRICAT List"
                 trigger OnAction()
                 var
                     INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-                    INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    RecordVariant: Variant;
                     CreateConversionsQst: Label 'Check %1 IN PRICAT Documents and create possible conversions?', Comment = '%1';
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(CreateConversionsQst, false, INPRICATHeader_LT.Count(), Rec."No.") then
-                        INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
+                    if Confirm(CreateConversionsQst, false, INPRICATHeader_LT.Count(), Rec."No.") then begin
+                        //INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("PRICAT Message Name");
+
+                        RecordVariant := INPRICATHeader_LT;
+                        BETFNINEDIMessageMgt.Check(BETFNEDISetup."PRICAT Message Name", RecordVariant, false);
+                    end;
                 end;
             }
             action("2 - Process IN PRICAT (Selection)")
@@ -145,13 +154,22 @@ page 5079452 "BET FN IN PRICAT List"
                 trigger OnAction()
                 var
                     INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-                    INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    RecordVariant: Variant;
                     ProcessInPricatDocQst: Label 'Do you want to process %1 IN PRICAT Documents?', Comment = '%1';
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(ProcessInPricatDocQst, false, INPRICATHeader_LT.Count(), Rec."No.") then
-                        INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, false, false);
+                    if Confirm(ProcessInPricatDocQst, false, INPRICATHeader_LT.Count(), Rec."No.") then begin
+                        //INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, false, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("PRICAT Message Name");
+
+                        RecordVariant := INPRICATHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, false, false, false);
+                    end;
                 end;
             }
             action("&Belege manuell archivieren")

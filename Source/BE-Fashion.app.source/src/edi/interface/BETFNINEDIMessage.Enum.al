@@ -1,0 +1,17 @@
+enum 5079244 "BET FN IN EDI Message" implements "BET FN IN EDI Message"
+{
+    Extensible = true;
+    Caption = 'IN EDI Message';
+    DefaultImplementation = "BET FN IN EDI Message" = "BET FN IN EDI Msg. Def. Impl.";
+
+    value(0; Default)
+    {
+        Caption = 'Default';
+    }
+
+    value(1; "IN PRICAT")
+    {
+        Caption = 'IN PRICAT';
+        Implementation = "BET FN IN EDI Message" = "BET FN IN PRICAT EDI Msg. Mgt.";
+    }
+}

@@ -12,8 +12,17 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     trigger OnRun()
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        RecordVariant: Variant;
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
-        ProcessBatchInPricat(INPRICATHeader_LT, false, true);
+        //ProcessBatchInPricat(INPRICATHeader_LT, false, true);
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("PRICAT Message Name");
+
+        RecordVariant := INPRICATHeader_LT;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, false, true, HideDialog_G);
+        INPRICATHeader_LT := RecordVariant;
     end;
 
     var

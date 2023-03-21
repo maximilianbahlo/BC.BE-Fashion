@@ -742,6 +742,16 @@ page 5079440 "BET FN EDI Setup"
 
     actions
     {
+        area(Navigation)
+        {
+            action(INEDIMessageImpl)
+            {
+                ApplicationArea = All;
+                Caption = 'IN EDI Message Implematations';
+                RunObject = Page "BET FN IN EDI Message Setup";
+                Image = Import;
+            }
+        }
         area(processing)
         {
             action("EDI Fehlercodes initialisieren")
@@ -828,6 +838,14 @@ page 5079440 "BET FN EDI Setup"
                 {
                 }
                 actionref("Delete History Data_Promoted"; "Delete History Data")
+                {
+                }
+            }
+
+            group(Category_Navigation)
+            {
+                Caption = 'Navigation';
+                actionref(INEDIMessageImpl_Promoted; INEDIMessageImpl)
                 {
                 }
             }
