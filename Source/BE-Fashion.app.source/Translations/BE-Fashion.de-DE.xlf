@@ -25143,6 +25143,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN DESADV Line Arch - Field Whse. Rcpt. No. (int.) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1938725708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN EDI Message Setup</source>
+          <target state="translated">IN EDI-Nachrichten-Einrichtung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1938725708 - Method 804474859 - NamedType 3435470116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Renaming is not allowed.</source>
+          <target state="translated">Umbenennen ist nicht erlaubt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Method OnRename - NamedType RenameNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1938725708 - Field 343761098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN EDI Message Implementation</source>
+          <target state="translated">IN EDI-Nachrichten-Implementierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Field IN EDI Message Implementation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1938725708 - Field 747588413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN EDI Message Name</source>
+          <target state="translated">IN EDI-Nachrichtenname</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN EDI Message Setup - Field IN EDI Message Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3033829241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN INVOIC Header Extension Archive</source>
           <target state="translated">IN INVOIC Kopf Erweiterung Archiv</target>
@@ -94737,6 +94761,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN DESADV Mgt - Method ProcessInDESADVforPurchaseOrder - NamedType PurchaseOrdersCannotBeCreatedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2671679328 - NamedType 2851628066" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The default implementation of the IN EDI Message interface does not implement anything an must not be used.</source>
+          <target state="translated">Die Standardimplementierung des Interfaces IN EDI Message stellt keine Funktionalität zur Verfügung und darf nicht verwendet werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN EDI Msg. Def. Impl. - NamedType NotImplementedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 274469466 - Method 1517081699 - NamedType 1646609768" size-unit="char" translate="yes" xml:space="preserve">
           <source>Checking: </source>
           <target state="translated">Prüfe: </target>
@@ -95240,6 +95270,18 @@
           <target state="translated">Keine Verarbeitung bei Datei Import erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDRSP Mgt - Method ProcessInORDRSP - NamedType NoProcessOnFileImportMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 751872506 - Method 1528185918 - NamedType 1452019015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid IN PRICAT Header or IN PRICAT Line record.</source>
+          <target state="translated">Die RecordVariant-Variable enthält keinen gültigen IN PRICAT-Zeile-Datensatz.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN PRICAT EDI Msg. Mgt. - Method Archive - NamedType RecordVariantIsNotINPRICATHeaderErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 751872506 - Method 208980263 - NamedType 1452019015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid IN PRICAT Header record.</source>
+          <target state="translated">Die RecordVariant-Variable enthält keinen gültigen IN PRICAT-Kopf-Datensatz.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN PRICAT EDI Msg. Mgt. - Method RecordVariant2INPRICATHeader - NamedType RecordVariantIsNotINPRICATHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2768759385 - Method 2633603756 - NamedType 3436260218" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to archive PRICAT Document %1?</source>
@@ -132861,6 +132903,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Process IN SLSRPT - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2988888992 - Action 1027404384 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN EDI Message Implematations</source>
+          <target state="translated">IN EDI-Nachrichten-Implementierungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action INEDIMessageImpl - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2988888992 - Action 2056288796 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Storage Connection.</source>
           <target state="translated">Storage-Verbindung überprüfen.</target>
@@ -132920,6 +132968,12 @@
           <target state="translated">EDI Fehlercodes initialisieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action EDI Fehlercodes initialisieren - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Action 2035395679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Navigation</source>
+          <target state="translated">Zugehörig</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Action Category_Navigation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -148322,6 +148376,18 @@
           <target state="translated">EAN ändern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV Subpage - Action UpdateEAN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1938725708 - Control 343761098 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the IN EDI Message Implementation field.</source>
+          <target state="translated">Gibt den Wert des Feldes IN EDI Message Implementation an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Control IN EDI Message Implementation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1938725708 - Control 747588413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the IN EDI Message Name field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Control IN EDI Message Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3926923820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN INVOIC</source>
@@ -187911,6 +187977,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact Creation - NamedType ShowMapLbl</note>
         </trans-unit>
+        <trans-unit id="Page 2622079958 - Method 2176029210 - NamedType 3583853223" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No default location defined for employee "%1". Please define one in "Warehouse Employee".</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact Creation - Method DefaultLocation - NamedType NoDefaultLocationLbl</note>
+        </trans-unit>
         <trans-unit id="Page 2622079958 - Control 3050372732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Communication</source>
           <target state="translated">Kommunikation</target>
@@ -188012,6 +188084,12 @@
           <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact Creation - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2622079958 - Control 3933546137 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Default Shop field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Contact Creation - Control Default Shop - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2622079958 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the name.</source>
@@ -315596,6 +315674,24 @@
           <target state="translated">Lagerort-Artikel-Größengang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Gen Matrix Line Type - EnumValue Location-Item-SizeRun - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3181591649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN EDI Message</source>
+          <target state="translated">IN EDI-Nachricht</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN IN EDI Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3181591649 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target state="translated">Standard</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN IN EDI Message - EnumValue Default - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3181591649 - EnumValue 581598326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN PRICAT</source>
+          <target state="translated">IN PRICAT</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN IN EDI Message - EnumValue IN PRICAT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 294204046 - EnumValue 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open</source>
