@@ -471,6 +471,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         SalesLine.SetFilter("No.", '<>%1', '');
         SalesLine.SetFilter("Return Reason Code", '=%1', '');
+        OnCheckReturnReasonFNOnBeforeSlsLneIsEmpty(SalesLine);
         if not SalesLine.IsEmpty() then
             Error(LinesExistWithoutReturnReasonCodeErr);
     end;
@@ -720,6 +721,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesCrMemo_FNBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckReturnReasonFNOnBeforeSlsLneIsEmpty(var SalesLine: Record "Sales Line")
     begin
     end;
 
