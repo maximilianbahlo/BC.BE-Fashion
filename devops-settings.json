@@ -1,0 +1,20 @@
+{
+    "testFolders": [
+        "Source\\BE-Fashion-Tests.app.source"
+    ],
+    "appFolders": [
+        "Source\\BE-Fashion.app.source"
+    ],
+    "enableUICop": [
+        false
+    ],
+    "enableAppSourceCop": [
+        true
+    ],
+    "enableCodeCop": [
+        false
+    ],
+    "runTestExtensionIds": [
+        "776916b8-9ccb-4b66-9272-c0542e6290de"
+    ]
+}
