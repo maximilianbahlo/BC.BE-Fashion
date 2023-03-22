@@ -190,6 +190,14 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
+        #region [package-preacquisition]
+        field(5079397; "BET FN Whse. Rcpt. Freight No."; Code[20])
+        {
+            Caption = 'Whse. Receipt Freight No.';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Whse. Rcpt. Freight H.";
+        }
+        #endregion [package-preacquisition]
         #region [quality-check]
         field(5079400; "BET FN Quality Check Doc Crtd"; Boolean)
         {

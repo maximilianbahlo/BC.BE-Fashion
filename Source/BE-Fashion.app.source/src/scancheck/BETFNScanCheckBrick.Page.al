@@ -60,7 +60,9 @@ page 5407685 "BET FN Scan Check Brick"
                     trigger OnValidate(Value: Text)
                     var
                         ScanCheckLine_LT: Record "BET FN Scan Check Line";
+                        TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
                         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
+                        BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
                         Barcode_L: Code[20];
                         Line_L: Integer;
                     begin
@@ -71,6 +73,7 @@ page 5407685 "BET FN Scan Check Brick"
                         if LineView_G = LineView_G::SKU then begin
                             if ScanCheckLine_LT.Get(Rec."Document No.", Line_L) then
                                 Rec := ScanCheckLine_LT;
+                            BETFNWhseRcptFrMgt.UpdateScanLinesFromWhseRcptPackage(Rec, TempBETFNScanCheckLine);
                         end;
 
                         Cancel_G := false;

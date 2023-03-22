@@ -66,6 +66,13 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default printer name for that user.';
             }
+            #region [package-preacquisition]
+            field("BET FN Vendor No."; Rec."BET FN Vendor No.")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the vendor no. of the user in the supplier portal';
+            }
+            #endregion [package-preacquisition]
         }
     }
 }

@@ -589,9 +589,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         IdentCard_LT: Record "BET FN Identification Card";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
+        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
+        BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
+        BETFNEAN: Record "BET FN EAN";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+        BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
         VarCode_L: Code[10];
         ItemNo_L: Code[20];
+        Colour: Code[35];
+        SizeRun: Code[10];
+        Size: Code[10];
         TableID_L: Integer;
         NoLineFoundErr: Label 'No line found for item "%1" (colour: "%2", size: "%3 - %4").', Comment = '%1 %2 %3 %4';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
@@ -626,11 +633,73 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         ScanCheckLine_LT.SetRange("Serial No.", '');
                         ScanCheckLine_LT.SetRange("Lot No.", Barcode_P);
                     end;
+
+                    Colour := IdentCard_LT.Colour;
+                    SizeRun := IdentCard_LT."Size Run";
+                    Size := IdentCard_LT.Size;
                 end;
             Database::"BET FN EAN":
                 begin
                     ScanCheckLine_LT.SetRange("Serial No.", '');
                     ScanCheckLine_LT.SetRange("Lot No.", '');
+
+                    BETFNEAN.Get(Barcode_P);
+                    Colour := BETFNEAN."Colour Code";
+                    SizeRun := BETFNEAN."Size Run";
+                    Size := BETFNEAN.Size;
+                end;
+            Database::"BET FN Whse. Receipt P. Header":
+                begin
+                    if not TempBETFNScanCheckLine.IsTemporary then
+                        Error('');
+                    TempBETFNScanCheckLine.Reset();
+                    TempBETFNScanCheckLine.DeleteAll();
+
+                    ScanCheckLine_LT.SetRange("Serial No.", '');
+                    ScanCheckLine_LT.SetRange("Lot No.", '');
+
+                    BETFNWhseReceiptPLine.Reset();
+                    BETFNWhseReceiptPLine.SetRange("Document No.", Barcode_P);
+                    if BETFNWhseReceiptPLine.FindSet(false, false) then
+                        repeat
+                            BETFNWhseReceiptPHeader.Get(BETFNWhseReceiptPLine."Document No.");
+                            ScanCheckLine_LT.SetRange("Item No.", BETFNWhseReceiptPLine."Item No.");
+                            ScanCheckLine_LT.SetRange("Variant Code", BETFNWhseReceiptPLine."Variant Code");
+                            ScanCheckLine_LT.SetRange("Source Type", Database::"Warehouse Receipt Line");
+                            ScanCheckLine_LT.SetRange("Source ID", BETFNWhseReceiptPLine."Whse. Receipt No.");
+                            ScanCheckLine_LT.SetRange("Source Ref. No.", BETFNWhseReceiptPLine."Whse. Receipt Line No.");
+                            if ScanCheckLine_LT.FindFirst() then begin
+                                ScanCheckLine_LT.TestField("Line processed", false);
+                                if Cancel_P then
+                                    ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" - BETFNWhseReceiptPLine.Quantity)
+                                else
+                                    if (ScanCheckLine_LT."Qty. Recorded" + BETFNWhseReceiptPLine.Quantity) <= ScanCheckLine_LT."Qty. Expected" then
+                                        ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + BETFNWhseReceiptPLine.Quantity)
+                                    else
+                                        if BETFNWhseReceiptPHeader."Allow Overship" then
+                                            ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + BETFNWhseReceiptPLine.Quantity)
+                                        else
+                                            Error('');
+                                ScanCheckLine_LT.Modify();
+                            end else begin
+                                Clear(Barcode_P);
+                                BETFNEAN.Reset();
+                                BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+                                BETFNEAN.SetRange("Item No.", BETFNWhseReceiptPLine."Item No.");
+                                BETFNEAN.SetRange("Variant Code", BETFNWhseReceiptPLine."Variant Code");
+                                if BETFNEAN.FindFirst() then
+                                    Barcode_P := BETFNEAN.Code;
+
+                                ItemNo_L := BETFNWhseReceiptPLine."Item No.";
+                                VarCode_L := BETFNWhseReceiptPLine."Variant Code";
+                                if ScanCheckHeader_PT."Add new Lines allowed" and not Cancel_P then
+                                    AddNewLineFromControlScan(ScanCheckLine_LT, ScanCheckHeader_PT, TableID_L, ItemNo_L, VarCode_L, Barcode_P, BETFNWhseReceiptPLine.Quantity)
+                                else
+                                    Error(NoLineFoundErr, ItemNo_L, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size);
+                            end;
+                        until BETFNWhseReceiptPLine.Next() = 0;
+
+                    exit(0);
                 end;
             else
                 Error(UnkownBarcodeErr, Barcode_P);
@@ -640,7 +709,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if ScanCheckHeader_PT."Add new Lines allowed" and not Cancel_P then
                 AddNewLineFromControlScan(ScanCheckLine_LT, ScanCheckHeader_PT, TableID_L, ItemNo_L, VarCode_L, Barcode_P, Qty_P)
             else
-                Error(NoLineFoundErr, ItemNo_L, IdentCard_LT.Colour, IdentCard_LT."Size Run", IdentCard_LT.Size);
+                Error(NoLineFoundErr, ItemNo_L, Colour, SizeRun, Size);
         end else begin
             ScanCheckLine_LT.TestField("Line processed", false);
 
@@ -1308,5 +1377,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     end;
 
     #endregion Hilfsfunktionen
+
+    var
+        TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
 }
 

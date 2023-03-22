@@ -274,12 +274,24 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
+        #region [package-preacquisition]
+        field(5407751; "BET FN Whse. Rcpt. Freight No."; Code[20])
+        {
+            Caption = 'Warehouse Receipt Freight No.';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Whse. Rcpt. Freight H.";
+        }
+        #endregion [package-preacquisition]
     }
 
     keys
     {
 
         key(BET_FN_Key5; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
+        {
+        }
+
+        key(BET_FN_Key6; "BET FN Whse. Rcpt. Freight No.")
         {
         }
     }

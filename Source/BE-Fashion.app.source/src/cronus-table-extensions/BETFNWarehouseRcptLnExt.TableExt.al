@@ -425,6 +425,14 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
+        #region [package-preacquisition]
+        field(5079397; "BET FN Whse. Rcpt. Freight No."; Code[20])
+        {
+            Caption = 'Whse. Receipt Freight No.';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Whse. Rcpt. Freight H.";
+        }
+        #endregion [package-preacquisition]
         #region [intercompany]
         field(5232600; "BET FN Shipment No"; Code[20])
         {

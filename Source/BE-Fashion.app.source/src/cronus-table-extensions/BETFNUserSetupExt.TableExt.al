@@ -58,5 +58,13 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             DataClassification = CustomerContent;
             Caption = 'Allow Post Log. Correction';
         }
+        #region [package-preacquisition]
+        field(5079200; "BET FN Vendor No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        #endregion [package-preacquisition]
     }
 }

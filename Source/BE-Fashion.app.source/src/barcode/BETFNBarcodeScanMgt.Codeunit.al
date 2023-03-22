@@ -451,7 +451,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 end;
             else begin
 
-                end;
+            end;
         end;
 
         Barcode_P := '';
@@ -659,6 +659,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     var
         EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
+        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
     begin
         ItemNo_P := '';
         VariantCode_P := '';
@@ -678,6 +679,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             exit(Database::"BET FN Identification Card");
         end;
 
+        if BETFNWhseReceiptPHeader.Get(Barcode_P) then
+            exit(Database::"BET FN Whse. Receipt P. Header");
         exit(0);
     end;
 
