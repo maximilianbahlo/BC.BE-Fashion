@@ -145,6 +145,19 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                             LocationFilterGOnAfterValidate();
                         end;
                     }
+                    field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Only show Items with Inventory';
+                        Tooltip = 'Specifies if only items with inventory will be shown.';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                            StartCalcualtion();
+                        end;
+                    }
                     field("Show Sale"; ShowSale_G)
                     {
                         ApplicationArea = All;
@@ -368,6 +381,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
         if not SetFilter_G then begin
             Rec.Reset();
+            ItemsWithInventoryOnly_G := true;
             ShowInventory_G := true;
             ColourFilter_G := '';
             Rec.SetFilter("Colour Filter", ColourFilter_G);
@@ -609,10 +623,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     //     Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
     // end;
 
-    // procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
-    // begin
-    //     ItemsWithInventoryOnly_G := ItemWithInventory_P;
-    // end;
+    procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
+    begin
+        ItemsWithInventoryOnly_G := ItemWithInventory_P;
+    end;
 
     local procedure ShowOnPush()
     begin
