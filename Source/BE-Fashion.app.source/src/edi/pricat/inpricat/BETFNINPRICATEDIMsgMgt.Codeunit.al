@@ -96,7 +96,7 @@ codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         if not RecordVariant.IsRecord() then
             Error(RecordVariantIsNotINPRICATHeaderErr);
 
-        RecordRef.GetTable(BETFNINPRICATHeader);
+        RecordRef.GetTable(RecordVariant);
 
         if RecordRef.Number <> Database::"BET FN IN PRICAT Header" then
             Error(RecordVariantIsNotINPRICATHeaderErr);
