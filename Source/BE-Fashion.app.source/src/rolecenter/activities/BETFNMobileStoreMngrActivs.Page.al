@@ -16,6 +16,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
             cuegroup("Warehouse Receipts")
             {
                 Caption = 'Warehouse Receipts';
+                Visible = WhseRcptVisible;
                 field("Whse. Rcpts. All"; Rec."Whse. Rcpts. All")
                 {
                     ApplicationArea = All;
@@ -43,6 +44,80 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of warehouse receipts created from item requests for your shop (location).';
                     DrillDownPageID = "BET FN Mobile Whse Receipts";
+                    Image = Receipt;
+                }
+            }
+            cuegroup("Scan Documents (Warehouse Receipt)")
+            {
+                Caption = 'Scan Documents (Warehouse Receipt)';
+                Visible = ScanChecksWRVisible;
+                field("Scan Checks WR All"; Rec."Scan Checks WR All")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents for your shop (location). The scan documents are based on a warehouse receipt.';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                    StyleExpr = StyleTest;
+                }
+                field("Scan Checks WR from PurchOrd"; Rec."Scan Checks WR from PurchOrd")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents for your shop (location). The scan documents are based on a warehouse receipt for a purchase order.';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                }
+                field("Scan Checks WR from TransOrd"; Rec."Scan Checks WR from TransOrd")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents for your shop (location). The scan documents are based on a warehouse receipt for a transfer order';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                }
+                field("Scan Checks WR from Item Rqst"; Rec."Scan Checks WR from Item Rqst")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents for your shop (location). The scan documents are based on a warehouse receipt for a transfer order. The transfer order has been created by an item request.';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                }
+            }
+            cuegroup("Transfer Orders")
+            {
+                Caption = 'Transfer Orders';
+                Visible = TransOrdsVisible;
+                field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of transfer orders for your shop (location).';
+                    DrillDownPageID = "Transfer Orders";
+                    Image = Receipt;
+                    StyleExpr = StyleTest;
+                }
+                field("Trans. Ords. from Item Requests"; Rec."Trans. Ords. from Item Rqsts")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of transfer orders for your shop (location).';
+                    DrillDownPageID = "Transfer Orders";
+                    Image = Receipt;
+                }
+            }
+            cuegroup("Scan Documents (Transfer Order)")
+            {
+                Caption = 'Scan Documents (Transfer Order)';
+                Visible = ScanChecksTOVisible;
+                field("Scan Checks TO All"; Rec."Scan Checks TO All")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents for your shop (location). The scan documents are based on a transfer order.';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                    StyleExpr = StyleTest;
+                }
+                field("Scan Checks TO from Item Rqst"; Rec."Scan Checks TO from Item Rqst")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents created from an item requests for your shop (location). The scan documents are based on a transfer order. The transfer order has been created by an item request.';
+                    DrillDownPageID = "BET FN Scan Check List";
                     Image = Receipt;
                 }
             }
@@ -406,6 +481,10 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         LocationFilterGlobal: Code[10];
         UsePriceNotifEntry: Boolean;
         StyleTest: Text;
+        WhseRcptVisible: Boolean;
+        TransOrdsVisible: Boolean;
+        ScanChecksWRVisible: Boolean;
+        ScanChecksTOVisible: Boolean;
 
     procedure GetFilterValues()
     var
@@ -452,6 +531,11 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
 
         LocationFilterGlobal := LocationFilter;
+
+        WhseRcptVisible := BETFNMobStoremanagerSetup."Show Warehouse Receipt tiles";
+        TransOrdsVisible := BETFNMobStoremanagerSetup."Show Transfer Order tiles";
+        ScanChecksWRVisible := BETFNMobStoremanagerSetup."Show Scan Check WR tiles";
+        ScanChecksTOVisible := BETFNMobStoremanagerSetup."Show Scan Check TO tiles";
 
         // [price-management]
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
