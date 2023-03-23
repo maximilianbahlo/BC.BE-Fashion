@@ -133,6 +133,48 @@ page 5594122 "BET FN Restacking Scan Reqs."
                     Report.RunModal(Report::"BET FN Restacking Scan Req.", false, false, RestackingScanRequest_LT);
                 end;
             }
+
+            action(OutboundQty)
+            {
+                Caption = 'Outbound Quantity';
+                Image = Open;
+                ApplicationArea = All;
+                ToolTip = 'Outbound Quantity.';
+
+                trigger OnAction()
+                var
+                    BETFNRestackingQtyStat: Page "BET FN Restacking Qty. Stat.";
+                begin
+                    Clear(BETFNRestackingQtyStat);
+                    BETFNRestackingQtyStat.SetLocations(Rec."From Location Code", Rec."To Location Code");
+                    BETFNRestackingQtyStat.SetParameter(Rec."Document No.", true);
+                    BETFNRestackingQtyStat.RunModal();
+
+                    if not Rec."Requestlist Printed" then begin
+                        Rec."Requestlist Printed" := true;
+                        Rec.Modify();
+                    end;
+                end;
+            }
+        }
+        area(Processing)
+        {
+            action(StartScan)
+            {
+                ApplicationArea = All;
+                Caption = 'Start Transfer Scan';
+                ToolTip = 'Start Transfer Scan';
+                Image = TransferOrder;
+                Visible = not Rec."Scan finished";
+
+                trigger OnAction()
+                var
+                    BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+                begin
+                    BETFNRestackingMgt.StartTransferScan(Rec);
+                    CurrPage.Close();
+                end;
+            }
         }
         area(Promoted)
         {
@@ -141,6 +183,19 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 Caption = 'Reports';
 
                 actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
+                {
+                }
+
+                actionref(OutboundQty_Promoted; OutboundQty)
+                {
+                }
+            }
+
+            group(Category_Process)
+            {
+                Caption = 'Functions';
+
+                actionref(StartScan_Promoted; StartScan)
                 {
                 }
             }

@@ -5,6 +5,9 @@ table 5594116 "BET FN Restacking Statistic"
 {
     Caption = 'Restacking Quantity Statistic';
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replace by "BET FN Restacking Stat. Temp"';
+    ObsoleteTag = '21.4';
 
     fields
     {
@@ -31,6 +34,16 @@ table 5594116 "BET FN Restacking Statistic"
         field(20; "Item Colour"; Code[35])
         {
             Caption = 'Item Colour';
+            DataClassification = CustomerContent;
+        }
+        field(21; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run';
+            DataClassification = CustomerContent;
+        }
+        field(22; Size; Code[10])
+        {
+            Caption = 'Size';
             DataClassification = CustomerContent;
         }
         field(40; Quantity; Decimal)
@@ -70,7 +83,8 @@ table 5594116 "BET FN Restacking Statistic"
         {
             Caption = 'Grouping';
             DataClassification = CustomerContent;
-            OptionMembers = ,"Location 1","Location 2","Item Colour";
+            OptionMembers = ,"Location 1","Location 2","Item Colour","Item Size";
+            OptionCaption = ',Location 1,Location 2,Item Colour,Item Size';
 
             trigger OnValidate()
             begin

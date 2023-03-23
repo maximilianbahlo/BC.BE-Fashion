@@ -271,10 +271,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
         FromLocation_LT: Record "BET FN Restacking From-Loc.";
         RestackingItemColour_LT: Record "BET FN Restacking Item Colour";
         OutboundQuantity_LT: Record "BET FN Restacking Outbound";
+        BETFNRestackingOutbound2: Record "BET FN Restacking Outbound";
+        ItemVariant: Record "Item Variant";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RestackingCalcLoop_LQ: Query "BET FN Restacking Calc Loop";
         LineNo_L: Integer;
         DistrQty_L: Decimal;
+        VariantsFound_L: Boolean;
         CalcColoursPerLocation_Qst: Label 'Would you like to calculate the colours per location?';
         CalcSortingSequence_Lbl: Label 'Calculate sorting of sequence...\';
         CalcColoursPerLocation_Lbl: Label 'Calculate colours per Location';
@@ -309,6 +312,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingCalcLoop_LQ.Open();
         while RestackingCalcLoop_LQ.Read() do begin
             LineNo_L += 10000;
+            VariantsFound_L := false;
+
             OutboundQuantity_LT.Init();
             OutboundQuantity_LT."Document No." := RestackingHeader_PT."No.";
             OutboundQuantity_LT."Line No." := LineNo_L;
@@ -320,7 +325,47 @@ codeunit 5594111 "BET FN Restacking Mgt."
             OutboundQuantity_LT."From-Company" := RestackingCalcLoop_LQ.Attached_to_Company;
             OutboundQuantity_LT."Cust. Price Group" := RestackingCalcLoop_LQ.Customer_Price_Group;
             OutboundQuantity_LT."To Ignore" := not UpdateColourFromLocation(OutboundQuantity_LT, RestackingHeader_PT);
-            OutboundQuantity_LT.Insert();
+            OutboundQuantity_LT.Size := '';
+            OutboundQuantity_LT."Size Run" := '';
+            OutboundQuantity_LT.Indentation := 0;   // colour is top level
+            OutboundQuantity_LT."Variant Code" := '';
+
+            ItemVariant.Reset();
+            ItemVariant.SetCurrentKey("BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+            ItemVariant.SetRange("Item No.", OutboundQuantity_LT."Item No.");
+            ItemVariant.SetRange("BET FN Colour", OutboundQuantity_LT.Colour);
+
+            if ItemVariant.FindSet(false, false) then begin
+                VariantsFound_L := true;
+
+                repeat
+                    LineNo_L := LineNo_L + 10000;
+
+                    Clear(BETFNRestackingOutbound2);
+                    BETFNRestackingOutbound2."Document No." := RestackingHeader_PT."No.";
+                    BETFNRestackingOutbound2."Line No." := LineNo_L;
+                    BETFNRestackingOutbound2."Item No." := RestackingCalcLoop_LQ.Item_No;
+                    BETFNRestackingOutbound2."Item No. 2" := RestackingCalcLoop_LQ.Item_No_2;
+                    BETFNRestackingOutbound2."Vendor No." := RestackingCalcLoop_LQ.Vendor_No;
+                    BETFNRestackingOutbound2.Colour := RestackingCalcLoop_LQ.Colour;
+                    BETFNRestackingOutbound2.Size := ItemVariant."BET FN Size";
+                    BETFNRestackingOutbound2."Size Run" := ItemVariant."BET FN Size Run";
+                    BETFNRestackingOutbound2."Variant Code" := ItemVariant.Code;
+                    BETFNRestackingOutbound2."From-Location Code" := RestackingCalcLoop_LQ.From_Location_Code;
+                    BETFNRestackingOutbound2."From-Company" := RestackingCalcLoop_LQ.Attached_to_Company;
+                    BETFNRestackingOutbound2."Cust. Price Group" := RestackingCalcLoop_LQ.Customer_Price_Group;
+                    BETFNRestackingOutbound2."To Ignore" := OutboundQuantity_LT."To Ignore";
+                    BETFNRestackingOutbound2.Indentation := 1;   // size is sub level
+                    UpdateColourFromLocation(BETFNRestackingOutbound2, RestackingHeader_PT);
+
+                    if BETFNRestackingOutbound2.Inventory <> 0 then
+                        BETFNRestackingOutbound2.Insert();
+                until ItemVariant.Next() = 0;
+            end;
+
+            if (OutboundQuantity_LT.Inventory <> 0) and VariantsFound_L then
+                OutboundQuantity_LT.Insert();
+
             DialogMgt_LC.UpdateQueryDialogAsDonut(100);
         end;
         DialogMgt_LC.CloseQueryDialog();
@@ -329,6 +374,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         OutboundQuantity_LT.SetCurrentKey("Document No.", "Sales Rate Colour From-Loc.");
         OutboundQuantity_LT.Ascending(true);
         OutboundQuantity_LT.SetRange("Document No.", RestackingHeader_PT."No.");
+        OutboundQuantity_LT.SetRange("Variant Code", '');    // only colours
         if OutboundQuantity_LT.FindSet(true) then begin
             LineNo_L := 10;
             Clear(DialogMgt_LC);
@@ -342,8 +388,26 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 OutboundQuantity_LT."Sorting of Sequence" := LineNo_L;
                 // Absortierreihenfolge initalisieren
                 OutboundQuantity_LT.Modify();
+
+                // modify all sizes of the colour
+                BETFNRestackingOutbound2.Reset();
+                BETFNRestackingOutbound2.SetRange("Document No.", OutboundQuantity_LT."Document No.");
+                BETFNRestackingOutbound2.SetRange("Item No.", OutboundQuantity_LT."Item No.");
+                BETFNRestackingOutbound2.SetRange(Colour, OutboundQuantity_LT.Colour);
+                BETFNRestackingOutbound2.SetRange("From-Location Code", OutboundQuantity_LT."From-Location Code");
+                BETFNRestackingOutbound2.SetFilter("Variant Code", '<>%1', '');
+
+                if BETFNRestackingOutbound2.FindSet(true, false) then
+                    repeat
+                        DistrQty_L := GetOutboundQty(FromLocation_LT, BETFNRestackingOutbound2);
+                        BETFNRestackingOutbound2.Validate("Qty. to distribute", DistrQty_L);
+                        BETFNRestackingOutbound2."Sorting of Sequence" := LineNo_L;
+                        BETFNRestackingOutbound2.Modify();
+                    until BETFNRestackingOutbound2.Next() = 0;
+
                 if OutboundQuantity_LT.Inventory > 0 then
                     LineNo_L += 10;
+
                 DialogMgt_LC.UpdateDialog(0);
             until OutboundQuantity_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
@@ -376,13 +440,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                      // Mandant
                                      ColourFromLocation_PT."Item No.",
                                      // Artikel Nr.
-                                     '',
+                                     ColourFromLocation_PT."Variant Code",
                                      // Variantcode
                                      ColourFromLocation_PT.Colour,
                                      // Farbe
                                      ColourFromLocation_PT."Size Run",
                                      // Größengang
-                                     '',
+                                     ColourFromLocation_PT.Size,
                                      // Größe
                                      ColourFromLocation_PT."From-Location Code",
                                      // Lagerort
@@ -418,6 +482,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferLine_LT.SetFilter("Transfer-from Code", ColourFromLocation_PT."From-Location Code");
         TransferLine_LT.SetRange("Item No.", ColourFromLocation_PT."Item No.");
         TransferLine_LT.SetRange("BET FN Colour", ColourFromLocation_PT.Colour);
+
+        if ColourFromLocation_PT."Variant Code" <> '' then
+            TransferLine_LT.SetRange("Variant Code", ColourFromLocation_PT."Variant Code");
+
         TransferLine_LT.CalcSums("Outstanding Qty. (Base)");
         ColourFromLocation_PT."Qty. in Transfer" := TransferLine_LT."Outstanding Qty. (Base)";
 
@@ -488,7 +556,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     // Farbcode
                     ColourFromLocation_PT."Size Run",
                     // Größengang
-                    '',
+                    ColourFromLocation_PT.Size,
                     // Größe
                     ColourFromLocation_PT."From-Location Code",
                     // Lagerort
@@ -523,6 +591,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
         // erste Variante der Farbe für Preisberechnung
         ItemVariant_LT.SetRange("Item No.", ColourFromLocation_PT."Item No.");
         ItemVariant_LT.SetRange("BET FN Colour", ColourFromLocation_PT.Colour);
+
+        if ColourFromLocation_PT."Variant Code" <> '' then
+            ItemVariant_LT.SetRange(Code, ColourFromLocation_PT."Variant Code");
+
         ItemVariant_LT.FindFirst();
 
         SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT,
@@ -569,13 +641,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                 // Mandant
                                 ColourFromLocation_PT."Item No.",
                                 // Artikel Nr.
-                                '',
+                                ColourFromLocation_PT."Variant Code",
                                 // Variantcode
                                 ColourFromLocation_PT.Colour,
                                 // Farbe
                                 ColourFromLocation_PT."Size Run",
                                 // Größengang
-                                '',
+                                ColourFromLocation_PT.Size,
                                 // Größe
                                 RestackingHeader_PT."Central Warehouse",
                                 // Lagerort
@@ -610,6 +682,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     end;
 
+    [Obsolete('obsolete, use WriteColourToLocationEx instead', '21.4')]
     procedure WriteColourToLocationLine(RestackingHeader_PT: Record "BET FN Restacking Header"; RestToLoc_PT: Record "BET FN Restacking To-Loc."; RestItemColour_PT: Record "BET FN Restacking Item Colour")
     var
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
@@ -822,6 +895,247 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     end;
 
+    procedure WriteColourToLocationLineEx(RestackingHeader_PT: Record "BET FN Restacking Header"; RestToLoc_PT: Record "BET FN Restacking To-Loc."; RestItemColour_PT: Record "BET FN Restacking Item Colour"; SizeRun_P: Code[10]; Size_P: Code[10]; VariantCode_P: Code[10])
+    var
+        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        BETFNRestackingColToLoc2: Record "BET FN Restacking Col. To-Loc.";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        SalesLine_LT: Record "Sales Line";
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
+        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+        LineNo_L: Integer;
+    begin
+        RestToLoc_PT.TestField("Customer Price Group");
+        ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestackingHeader_PT."No.");
+        if ColourToLocation_LT.FindLast() then
+            LineNo_L := ColourToLocation_LT."Line No.";
+        LineNo_L += 10000;
+        ColourToLocation_LT.Reset();
+        ColourToLocation_LT.Init();
+        ColourToLocation_LT."Document No." := RestackingHeader_PT."No.";
+        ColourToLocation_LT."Line No." := LineNo_L;
+        ColourToLocation_LT."Item No." := RestItemColour_PT."Item No.";
+        ColourToLocation_LT."Item No. 2" := RestItemColour_PT."Item No. 2";
+        ColourToLocation_LT."Vendor No." := RestItemColour_PT."Vendor No.";
+        ColourToLocation_LT.Colour := RestItemColour_PT.Colour;
+        ColourToLocation_LT."To-Location Code" := RestToLoc_PT."To-Location Code";
+        ColourToLocation_LT."To-Company" := RestToLoc_PT."Attached to Company";
+        ColourToLocation_LT."Cust. Price Group" := RestToLoc_PT."Customer Price Group";
+        ColourToLocation_LT."Size Run" := SizeRun_P;
+        ColourToLocation_LT.Size := Size_P;
+        ColourToLocation_LT."Variant Code" := VariantCode_P;
+        if VariantCode_P <> '' then
+            ColourToLocation_LT.Indentation := 1
+        else
+            ColourToLocation_LT.Indentation := 0;
+        // Bestand berechnen
+        ColourToLocation_LT.Inventory := GetInventoryQty(ColourToLocation_LT."To-Company",
+                                     // Mandant
+                                     ColourToLocation_LT."Item No.",
+                                     // Artikel Nr.
+                                     ColourToLocation_LT."Variant Code",
+                                     // Variantcode
+                                     ColourToLocation_LT.Colour,
+                                     // Farbe
+                                     ColourToLocation_LT."Size Run",
+                                     // Größengang
+                                     ColourToLocation_LT.Size,
+                                     // Größe
+                                     ColourToLocation_LT."To-Location Code",
+                                     // Lagerort
+                                     false,
+                                     // SetItemLederEntryTypeFilter_P (Boolean)
+                                     '',
+                                     // ItemLederEntryTypeFilter_P (Text1024)
+                                     false,
+                                     // SetIsICSaleFilter_P (Boolean)
+                                     false,
+                                     // IsICSale_P (Boolean)
+                                     0D,
+                                     // StartDate_P (Date)
+                                     WorkDate(),
+                                     // EndDate_P (Date)
+                                     // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
+                                     '',
+                                     // Kreditor Nr.
+                                     '',
+                                     // Externe PO ID
+                                     '',
+                                     // Reservierungsnummer LVS
+                                     '',
+                                     // Qualität Artikel
+                                     '',
+                                     // Aufmachung
+                                     ''
+                                     // Alt/Neu
+                                     );
+        // Datum
+        FirstReceiptDate_LT.Reset();
+        FirstReceiptDate_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
+        FirstReceiptDate_LT.SetRange("Colour Code", ColourToLocation_LT.Colour);
+        FirstReceiptDate_LT.SetRange("Location Code", ColourToLocation_LT."To-Location Code");
+        if FirstReceiptDate_LT.FindFirst() then
+            ColourToLocation_LT."First Receipt Date" := FirstReceiptDate_LT."First Receipt Date"
+        else
+            ColourToLocation_LT."First Receipt Date" := 0D;
+        if ColourToLocation_LT."First Receipt Date" <> 0D then
+            ColourToLocation_LT."No. of Weeks First Receipt" := Round((WorkDate() - ColourToLocation_LT."First Receipt Date") / 7, 1);
+
+        ColourToLocation_LT."Starting Date Sales Rate" := RestackingHeader_PT."Starting Date Sales Rate";
+        ColourToLocation_LT."Ending Date Sales Rate" := RestackingHeader_PT."Ending Date Sales Rate";
+        // AVQ der Farbe
+        if ColourToLocation_LT."Ending Date Sales Rate" = 0D then
+            ColourToLocation_LT."Ending Date Sales Rate" := WorkDate();
+        ColourToLocation_LT."Sales Rate Colour To-Loc." :=
+            CalcAVQ(ColourToLocation_LT."To-Company",
+                    // Mandant
+                    ColourToLocation_LT."Item No.",
+                    // Artikel Nr.
+                    ColourToLocation_LT.Colour,
+                    // Farbcode
+                    ColourToLocation_LT."Size Run",
+                    // Größengang
+                    ColourToLocation_LT.Size,
+                    // Größe
+                    ColourToLocation_LT."To-Location Code",
+                    // Lagerort
+                    false,
+                    // Is IC Sale Filter Ja/Nein
+                    false,
+                    // Is IC Sale Filter
+                    ColourToLocation_LT."Starting Date Sales Rate",
+                    // Startdatum
+                    ColourToLocation_LT."Ending Date Sales Rate",
+                    // Enddatum
+                    // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
+                    '',
+                    // Kreditor Nr.
+                    '',
+                    // Externe PO ID
+                    '',
+                    // Reservierungsnummer LVS
+                    '',
+                    // Qualität Artikel
+                    '',
+                    // Aufmachung
+                    '',
+                    // Alt/Neu
+                    false);
+
+        Item_LT.Get(ColourToLocation_LT."Item No.");
+        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
+        // erste Variante der Farbe für Preisberechnung
+        ItemVariant_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
+        ItemVariant_LT.SetRange("BET FN Colour", ColourToLocation_LT.Colour);
+
+        if ColourToLocation_LT."Variant Code" <> '' then
+            ItemVariant_LT.SetRange(Code, ColourToLocation_LT."Variant Code");
+
+        ItemVariant_LT.FindFirst();
+
+        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT,
+                                                    // VK anhand Preisgruppe im Kopf
+                                                    '',
+                                                    // Debitor Nr.
+                                                    Item_LT."No.",
+                                                    ItemVariant_LT,
+                                                    '',
+                                                    // UOM
+                                                    '',
+                                                    // Currency Code
+                                                    '',
+                                                    // Saison
+                                                    ColourToLocation_LT."Cust. Price Group",
+                                                    WorkDate());
+        ColourToLocation_LT."Gross Sales Price" := SalesLine_LT."Unit Price";
+
+        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchaseLine_LTT,
+                                                    // EK
+                                                    Item_LT."Vendor No.",
+                                                    ColourToLocation_LT."Item No.",
+                                                    ItemVariant_LT,
+                                                    '',
+                                                    WorkDate(),
+                                                    '',
+                                                    // Basiseinheit
+                                                    '');
+        // Saison
+        ColourToLocation_LT."Direct Unit Cost" := TempPurchaseLine_LTT."Direct Unit Cost";
+        if ColourToLocation_LT."Direct Unit Cost" = 0 then
+            ColourToLocation_LT."Direct Unit Cost" := Item_LT."Unit Cost";
+
+        if ColourToLocation_LT."Gross Sales Price" <> 0 then
+            // Spanne VK
+            ColourToLocation_LT."Sales Margin" := (ColourToLocation_LT."Gross Sales Price" - ColourToLocation_LT."Direct Unit Cost") / ColourToLocation_LT."Gross Sales Price";
+
+        if RestackingHeader_PT."Central Warehouse" <> '' then
+            // Menge Zentrallager (Lagerort im Kopf)
+            ColourToLocation_LT."Qty. Central Whse." :=
+                GetInventoryQty('',
+                                // Mandant
+                                ColourToLocation_LT."Item No.",
+                                // Artikel Nr.
+                                ColourToLocation_LT."Variant Code",
+                                // Variantcode
+                                ColourToLocation_LT.Colour,
+                                // Farbe
+                                ColourToLocation_LT."Size Run",
+                                // Größengang
+                                ColourToLocation_LT.Size,
+                                // Größe
+                                RestackingHeader_PT."Central Warehouse",
+                                // Lagerort
+                                false,
+                                // SetItemLederEntryTypeFilter_P (Boolean)
+                                '',
+                                // ItemLederEntryTypeFilter_P (Text1024)
+                                false,
+                                // SetIsICSaleFilter_P (Boolean)
+                                false,
+                                // IsICSale_P (Boolean)
+                                0D,
+                                // StartDate_P (Date)
+                                WorkDate(),
+                                // - aktuell ausschließlich Retail Fkt., so dass hier nur leere Parameter übergeben werden können
+                                '',
+                                // Kreditor Nr.
+                                '',
+                                // Externe PO ID
+                                '',
+                                // Reservierungsnummer LVS
+                                '',
+                                // Qualität Artikel
+                                '',
+                                // Aufmachung
+                                ''
+                                // Alt/Neu
+                                )
+        else
+            ColourToLocation_LT."Qty. Central Whse." := 0;
+        ColourToLocation_LT.Insert();
+
+        if VariantCode_P <> '' then
+            exit;
+
+        ColourToLocation_LT.TestField("Item No.");
+        ColourToLocation_LT.TestField(Colour);
+
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetCurrentKey("BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Sequence", "BET FN Sequence Size");
+        ItemVariant_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
+        ItemVariant_LT.SetRange("BET FN Colour", ColourToLocation_LT.Colour);
+
+        if not ItemVariant_LT.FindSet(false, false) then
+            exit;
+
+        repeat
+            WriteColourToLocationLineEx(RestackingHeader_PT, RestToLoc_PT, RestItemColour_PT, ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code);
+        until ItemVariant_LT.Next() = 0;
+    end;
+
     procedure UpdateColourToLocation(var RestToLoc_PT: Record "BET FN Restacking To-Loc."; var RestItemColour_PT: Record "BET FN Restacking Item Colour"; InsertColour_P: Boolean; InsertLocation_P: Boolean)
     var
         RestackingHeader_LT: Record "BET FN Restacking Header";
@@ -832,7 +1146,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if InsertColour_P then begin
             RestackingHeader_LT.Get(RestItemColour_PT."Document No.");
             if InsertLocation_P then
-                WriteColourToLocationLine(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT)
+                WriteColourToLocationLineEx(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT, '', '', '')
             else
                 if RestToLoc_PT.FindSet() then
                     repeat
@@ -843,36 +1157,43 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             ColourToLocation_LT.SetRange(ColourToLocation_LT."To-Location Code", RestToLoc_PT."To-Location Code");
                             ColourToLocation_LT.SetRange(ColourToLocation_LT."Item No.", RestItemColour_PT."Item No.");
                             ColourToLocation_LT.SetRange(ColourToLocation_LT.Colour, RestItemColour_PT.Colour);
-                            if not ColourToLocation_LT.IsEmpty then begin
-                                ColourToLocation2_LT := ColourToLocation_LT;
-                                ColourToLocation2_LT.Delete(true);
-                            end;
+
+                            if ColourToLocation_LT.FindSet(true, false) then
+                                repeat
+                                    ColourToLocation2_LT := ColourToLocation_LT;
+                                    ColourToLocation2_LT.Delete(true);
+                                until ColourToLocation_LT.Next() = 0
                         end else
-                            WriteColourToLocationLine(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT);
+                            WriteColourToLocationLineEx(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT, '', '', '');
                     until RestToLoc_PT.Next() = 0;
         end else
             if RestItemColour_PT.FindSet() then begin
                 RestackingHeader_LT.Get(RestItemColour_PT."Document No.");
+
                 repeat
                     RestItemColour_PT.TestField("Document No.", RestackingHeader_LT."No.");
+
                     if InsertLocation_P then
-                        WriteColourToLocationLine(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT)
+                        WriteColourToLocationLineEx(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT, '', '', '')
                     else
                         if RestToLoc_PT.FindSet() then
                             repeat
                                 RestToLoc_PT.TestField("Document No.", RestackingHeader_LT."No.");
+
                                 if (InsertColour_P = false) and (InsertLocation_P = false) then begin
                                     ColourToLocation_LT.SetCurrentKey(ColourToLocation_LT."To-Location Code");
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestToLoc_PT."Document No.");
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT."To-Location Code", RestToLoc_PT."To-Location Code");
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT."Item No.", RestItemColour_PT."Item No.");
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT.Colour, RestItemColour_PT.Colour);
-                                    if not ColourToLocation_LT.IsEmpty then begin
-                                        ColourToLocation2_LT := ColourToLocation_LT;
-                                        ColourToLocation2_LT.Delete(true);
-                                    end;
+
+                                    if ColourToLocation_LT.FindSet(true, false) then
+                                        repeat
+                                            ColourToLocation2_LT := ColourToLocation_LT;
+                                            ColourToLocation2_LT.Delete(true);
+                                        until ColourToLocation_LT.Next() = 0
                                 end else
-                                    WriteColourToLocationLine(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT);
+                                    WriteColourToLocationLineEx(RestackingHeader_LT, RestToLoc_PT, RestItemColour_PT, '', '', '');
                             until RestToLoc_PT.Next() = 0;
                 until RestItemColour_PT.Next() = 0;
             end;
@@ -882,11 +1203,21 @@ codeunit 5594111 "BET FN Restacking Mgt."
             ColourToLocation_LT.SetCurrentKey(ColourToLocation_LT."Sales Rate Colour To-Loc.");
             ColourToLocation_LT.Ascending(false);
             ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestackingHeader_LT."No.");
+            ColourToLocation_LT.SetRange("Variant Code", '');    // only colour lines here
             if ColourToLocation_LT.FindSet(true) then
                 repeat
                     Seqence_L += 10;
                     ColourToLocation_LT.Sequence := Seqence_L;
                     ColourToLocation_LT.Modify();
+
+                    ColourToLocation2_LT.Reset();
+                    ColourToLocation2_LT.SetRange("Document No.", ColourToLocation_LT."Document No.");
+                    ColourToLocation2_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
+                    ColourToLocation2_LT.SetRange(Colour, ColourToLocation_LT.Colour);
+                    ColourToLocation2_LT.SetRange("To-Location Code", ColourToLocation_LT."To-Location Code");
+                    ColourToLocation2_LT.SetFilter("Variant Code", '<>%1', '');
+
+                    ColourToLocation2_LT.ModifyAll(Sequence, ColourToLocation_LT.Sequence);
                 until ColourToLocation_LT.Next() = 0;
         end;
 
@@ -895,6 +1226,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure CalcInboundQty(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
         OutboundQuantity_LT: Record "BET FN Restacking Outbound";
+        BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
         InboundQuantity_LT: Record "BET FN Restacking Inbound";
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         RestackToLocation_LT: Record "BET FN Restacking To-Loc.";
@@ -926,6 +1258,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         OutboundQuantity_LT.SetRange("To Ignore", false);
         OutboundQuantity_LT.SetRange("To distribute", true);
+        OutboundQuantity_LT.SetRange("Variant Code", '');    // only colour lines here
+
         if OutboundQuantity_LT.FindSet() then begin
             InboundQuantity_LT.Reset();
             InboundQuantity_LT.SetRange("Document No.", RestackingHeader_PT."No.");
@@ -942,6 +1276,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 ColourToLocation_LT.SetRange("Item No.", OutboundQuantity_LT."Item No.");
                 ColourToLocation_LT.SetRange(Colour, OutboundQuantity_LT.Colour);
                 ColourToLocation_LT.SetFilter("Sales Rate Colour To-Loc.", '>%1', RestackingHeader_PT."Mini. Sales Rate greater then");
+                ColourToLocation_LT.SetRange("Variant Code", OutboundQuantity_LT."Variant Code");
+
                 if ColourToLocation_LT.FindSet() then
                     repeat
                         RestackToLocation_LT.Get(RestackingHeader_PT."No.", ColourToLocation_LT."To-Location Code");
@@ -976,7 +1312,39 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             InboundQuantity_LT.Colour := OutboundQuantity_LT.Colour;
                             InboundQuantity_LT."Quantity (calc.)" := OutboundQuantity_LT."Qty. to distribute";
                             InboundQuantity_LT.Quantity := OutboundQuantity_LT."Qty. to distribute";
+                            InboundQuantity_LT.Size := OutboundQuantity_LT.Size;
+                            InboundQuantity_LT."Variant Code" := OutboundQuantity_LT."Variant Code";
+                            InboundQuantity_LT.Indentation := 0;    // colour is top level
                             InboundQuantity_LT.Insert();
+
+                            BETFNRestackingOutbound.Reset();
+                            BETFNRestackingOutbound.SetRange("Document No.", OutboundQuantity_LT."Document No.");
+                            BETFNRestackingOutbound.SetRange("Item No.", OutboundQuantity_LT."Item No.");
+                            BETFNRestackingOutbound.SetRange(Colour, OutboundQuantity_LT.Colour);
+                            BETFNRestackingOutbound.SetRange("From-Location Code", OutboundQuantity_LT."From-Location Code");
+                            BETFNRestackingOutbound.SetFilter("Variant Code", '<>%1', '');
+
+                            BETFNRestackingOutbound.FindSet(false, false);   // must exist
+
+                            repeat
+                                LineNo_L += 10000;
+                                Clear(InboundQuantity_LT);
+                                InboundQuantity_LT."Document No." := RestackingHeader_PT."No.";
+                                InboundQuantity_LT."Line No." := LineNo_L;
+                                InboundQuantity_LT."Split Line No." := InboundQuantity_LT."Line No.";
+                                InboundQuantity_LT."From-Location Code" := BETFNRestackingOutbound."From-Location Code";
+                                InboundQuantity_LT."To-Location Code" := RestackToLocation_LT."To-Location Code";
+                                InboundQuantity_LT."Item No." := BETFNRestackingOutbound."Item No.";
+                                InboundQuantity_LT."Item No. 2" := BETFNRestackingOutbound."Item No. 2";
+                                InboundQuantity_LT."Size Run" := BETFNRestackingOutbound."Size Run";
+                                InboundQuantity_LT.Colour := BETFNRestackingOutbound.Colour;
+                                InboundQuantity_LT."Quantity (calc.)" := BETFNRestackingOutbound."Qty. to distribute";
+                                InboundQuantity_LT.Quantity := BETFNRestackingOutbound."Qty. to distribute";
+                                InboundQuantity_LT.Size := BETFNRestackingOutbound.Size;
+                                InboundQuantity_LT."Variant Code" := BETFNRestackingOutbound."Variant Code";
+                                InboundQuantity_LT.Indentation := 1;    // size is second level
+                                InboundQuantity_LT.Insert();
+                            until BETFNRestackingOutbound.Next() = 0;
                         end;
                     until (ColourToLocation_LT.Next() = 0) or MaxInboundOk_L;
                 DialogMgt_LC.UpdateDialog(0);
@@ -1038,8 +1406,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferQty_LT.Reset();
         TransferQty_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         TransferQty_LT.SetRange("To Ignore", false);
+        TransferQty_LT.SetFilter("Variant Code", '');    // only sizes
         TransferQty_LT.FindSet();
+
         DialogMgt_LC.OpenDialog(TransferQty_LT.Count, CreateScanRequests_Lbl);
+
         repeat
             // da hier verschiedene Lagerorte an verschiedene Lagerorte schicken können
             if not ScanRequest_LT.Get(TransferQty_LT."Document No.",
@@ -1066,8 +1437,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 ScanRequest_LT.Insert(true);
 
             end;
+
             DialogMgt_LC.UpdateDialog(0);
         until TransferQty_LT.Next() = 0;
+
         DialogMgt_LC.CloseDialog();
 
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
@@ -1237,13 +1610,15 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
         RestackingInboundQuantity2_LT: Record "BET FN Restacking Inbound";
         RestackingInboundQuantity3_LT: Record "BET FN Restacking Inbound";
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
         SaveRecPos_LT: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         LineNo_L: Integer;
         SplitTransferQty_Qst: Label 'Do you want to split the transfer quantities for %1?', Comment = '%1 = RestackingInboundQuantity_PT."Document No."';
     begin
         SaveRecPos_LT := RestackingInboundQuantity_PT;
-        RestackingInboundQuantity_PT.TestField(RestackingInboundQuantity_PT."Document No.");
+        RestackingInboundQuantity_PT.TestField("Document No.");
+
         if not Confirm(SplitTransferQty_Qst, true, RestackingInboundQuantity_PT."Document No.") then
             exit;
 
@@ -1251,11 +1626,16 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if not RestackingScanRequest_LT.IsEmpty then
             Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption, RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
 
+        RestackingInboundQuantity_LT.Reset();
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
-        if RestackingInboundQuantity_LT.FindSet() then begin
+        RestackingInboundQuantity_LT.SetRange("Variant Code", '');  // only colour lines here
+
+        if RestackingInboundQuantity_LT.FindSet(true, false) then begin
             RestackingInboundQuantity2_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
+
             if RestackingInboundQuantity2_LT.FindLast() then
                 LineNo_L := RestackingInboundQuantity2_LT."Line No.";
+
             repeat
                 if (RestackingInboundQuantity_LT."Add. To-Location Code" <> '') and
                       (RestackingInboundQuantity_LT."To Ignore" = false) and
@@ -1266,14 +1646,48 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     RestackingInboundQuantity2_LT."To-Location Code" := RestackingInboundQuantity_LT."Add. To-Location Code";
                     RestackingInboundQuantity2_LT."Add. To-Location Code" := '';
                     RestackingInboundQuantity2_LT.Comment := '';
+
                     if RestackingInboundQuantity2_LT."Split Line No." = 0 then
                         RestackingInboundQuantity2_LT."Split Line No." := RestackingInboundQuantity_LT."Line No.";
+
                     RestackingInboundQuantity2_LT.Insert();
+
                     RestackingInboundQuantity3_LT := RestackingInboundQuantity_LT;
                     RestackingInboundQuantity3_LT."Add. To-Location Code" := '';
                     RestackingInboundQuantity3_LT.Validate("To Ignore", false);
                     RestackingInboundQuantity3_LT.Modify();
+
+                    BETFNRestackingInbound.Reset();
+                    BETFNRestackingInbound.SetRange("Document No.", RestackingInboundQuantity_LT."Document No.");
+                    BETFNRestackingInbound.SetRange("Item No.", RestackingInboundQuantity_LT."Item No.");
+                    BETFNRestackingInbound.SetRange(Colour, RestackingInboundQuantity_LT.Colour);
+                    BETFNRestackingInbound.SetRange("From-Location Code", RestackingInboundQuantity_LT."From-Location Code");
+                    BETFNRestackingInbound.SetRange("To-Location Code", RestackingInboundQuantity_LT."To-Location Code");
+                    BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+
+                    BETFNRestackingInbound.FindSet(true, false); // must exist
+
+                    repeat
+                        if (BETFNRestackingInbound."To Ignore" = false) and (BETFNRestackingInbound.Quantity > 1) then begin
+                            LineNo_L += 10000;
+                            RestackingInboundQuantity2_LT := BETFNRestackingInbound;
+                            RestackingInboundQuantity2_LT."Line No." := LineNo_L;
+                            RestackingInboundQuantity2_LT."To-Location Code" := RestackingInboundQuantity_LT."Add. To-Location Code";
+                            RestackingInboundQuantity2_LT."Add. To-Location Code" := '';
+                            RestackingInboundQuantity2_LT.Comment := '';
+
+                            if RestackingInboundQuantity2_LT."Split Line No." = 0 then
+                                RestackingInboundQuantity2_LT."Split Line No." := BETFNRestackingInbound."Line No.";
+
+                            RestackingInboundQuantity2_LT.Insert();
+
+                            RestackingInboundQuantity3_LT := BETFNRestackingInbound;
+                            RestackingInboundQuantity3_LT.Validate("To Ignore", false);
+                            RestackingInboundQuantity3_LT.Modify();
+                        end;
+                    until BETFNRestackingInbound.Next() = 0;
                 end;
+
                 RestackingInboundQuantity2_LT.Get(RestackingInboundQuantity_LT."Document No.", RestackingInboundQuantity_LT."Line No.");
                 if RestackingInboundQuantity2_LT."Add. To-Location Code" <> '' then begin
                     RestackingInboundQuantity2_LT."Add. To-Location Code" := '';
@@ -1281,13 +1695,16 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 end;
             until RestackingInboundQuantity_LT.Next() = 0;
         end;
-        RestackingInboundQuantity_PT.Get(SaveRecPos_LT."Document No.", SaveRecPos_LT."Line No.");
 
+        RestackingInboundQuantity_PT.Get(SaveRecPos_LT."Document No.", SaveRecPos_LT."Line No.");
     end;
 
     procedure ChangeInboundLocation(var RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound")
     var
         SaveRecPos_LT: Record "BET FN Restacking Inbound";
+        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+        BETFNRestackingInbound2: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         ChangeInboundLocation_Qst: Label 'Do you want to change the inbound locations for %1?', Comment = '%1 = RestackingInboundQuantity_PT."Document No."';
     begin
@@ -1296,22 +1713,47 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if not Confirm(ChangeInboundLocation_Qst, true, RestackingInboundQuantity_PT."Document No.") then
             exit;
 
+        RestackingScanRequest_LT.Reset();
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
+
         if not RestackingScanRequest_LT.IsEmpty then
             Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption, RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
 
-        RestackingInboundQuantity_PT.SetRange(RestackingInboundQuantity_PT."Document No.", RestackingInboundQuantity_PT."Document No.");
-        if RestackingInboundQuantity_PT.FindSet(true) then
+        RestackingInboundQuantity_LT.Reset();
+        RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
+        RestackingInboundQuantity_LT.SetRange("Variant Code", '');   // only colour lines here
+
+        if RestackingInboundQuantity_LT.FindSet(true) then
             repeat
-                if (RestackingInboundQuantity_PT."Add. To-Location Code" <> '') and (RestackingInboundQuantity_PT."To Ignore" = false) then begin
-                    RestackingInboundQuantity_PT.Validate(RestackingInboundQuantity_PT."To-Location Code", RestackingInboundQuantity_PT."Add. To-Location Code");
-                    RestackingInboundQuantity_PT."Add. To-Location Code" := '';
-                    RestackingInboundQuantity_PT.Modify();
+                if (RestackingInboundQuantity_LT."Add. To-Location Code" <> '') and (RestackingInboundQuantity_LT."To Ignore" = false) then begin
+                    BETFNRestackingInbound := RestackingInboundQuantity_LT;
+                    BETFNRestackingInbound.Validate("To-Location Code", RestackingInboundQuantity_LT."Add. To-Location Code");
+                    BETFNRestackingInbound."Add. To-Location Code" := '';
+                    BETFNRestackingInbound.Modify();
+
+                    BETFNRestackingInbound.Reset();
+                    BETFNRestackingInbound.SetRange("Document No.", RestackingInboundQuantity_LT."Document No.");
+                    BETFNRestackingInbound.SetRange("Item No.", RestackingInboundQuantity_LT."Item No.");
+                    BETFNRestackingInbound.SetRange(Colour, RestackingInboundQuantity_LT.Colour);
+                    BETFNRestackingInbound.SetRange("From-Location Code", RestackingInboundQuantity_LT."From-Location Code");
+                    BETFNRestackingInbound.SetRange("To-Location Code", RestackingInboundQuantity_LT."To-Location Code");
+                    BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+
+                    BETFNRestackingInbound.FindSet(true, false); // must exist
+
+                    repeat
+                        if BETFNRestackingInbound."To Ignore" = false then begin
+                            BETFNRestackingInbound2 := BETFNRestackingInbound;
+                            BETFNRestackingInbound2.Validate("To-Location Code", RestackingInboundQuantity_LT."Add. To-Location Code");
+                            BETFNRestackingInbound2."Add. To-Location Code" := '';
+                            BETFNRestackingInbound2.Modify();
+                        end;
+                    until BETFNRestackingInbound.Next() = 0;
+
                 end;
-            until RestackingInboundQuantity_PT.Next() = 0;
+            until RestackingInboundQuantity_LT.Next() = 0;
 
         RestackingInboundQuantity_PT.Get(SaveRecPos_LT."Document No.", SaveRecPos_LT."Line No.");
-
     end;
 
     procedure UpdateAvqToLocation(RestackingHeader_PT: Record "BET FN Restacking Header"; ColourToLocation_PT: Record "BET FN Restacking Col. To-Loc.")
@@ -1331,9 +1773,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                         // Artikel Nr.
                         ColourToLocation_PT.Colour,
                         // Farbcode
-                        '',
+                        ColourToLocation_PT."Size Run",
                         // Größengang
-                        '',
+                        ColourToLocation_PT.Size,
                         // Größe
                         ColourToLocation_PT."To-Location Code",
                         // Lagerort
@@ -1367,6 +1809,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure UpdateToSeq_OutQty(RestackingHeader_PT: Record "BET FN Restacking Header"; OutboundQuantity_PT: Record "BET FN Restacking Outbound")
     var
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        BETFNRestackingColToLoc: Record "BET FN Restacking Col. To-Loc.";
         Seqence_L: Integer;
     begin
         ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", OutboundQuantity_PT."Document No.");
@@ -1378,19 +1821,29 @@ codeunit 5594111 "BET FN Restacking Mgt."
             until ColourToLocation_LT.Next() = 0;
 
         ColourToLocation_LT.SetCurrentKey(ColourToLocation_LT."Sales Rate Colour To-Loc.");
+        ColourToLocation_LT.SetRange("Variant Code", '');    // only colour lines here
         ColourToLocation_LT.Ascending(false);
+
         if ColourToLocation_LT.FindSet(true) then
             repeat
                 Seqence_L += 10;
                 ColourToLocation_LT.Sequence := Seqence_L;
                 ColourToLocation_LT.Modify();
-            until ColourToLocation_LT.Next() = 0;
 
+                BETFNRestackingColToLoc.Reset();
+                BETFNRestackingColToLoc.SetRange("Document No.", ColourToLocation_LT."Document No.");
+                BETFNRestackingColToLoc.SetRange("Item No.", ColourToLocation_LT."Item No.");
+                BETFNRestackingColToLoc.SetRange(Colour, ColourToLocation_LT.Colour);
+                BETFNRestackingColToLoc.SetRange("To-Location Code", ColourToLocation_LT."To-Location Code");
+                BETFNRestackingColToLoc.SetFilter("Variant Code", '<>%1', '');
+                BETFNRestackingColToLoc.ModifyAll(Sequence, ColourToLocation_LT.Sequence);
+            until ColourToLocation_LT.Next() = 0;
     end;
 
     procedure UpdateToSeq_AllLines(RestackingHeader_PT: Record "BET FN Restacking Header"; ShowDialog_P: Boolean)
     var
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        BETFNRestackingColToLoc: Record "BET FN Restacking Col. To-Loc.";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         Seqence_L: Integer;
         CalcSalesQuote_Lbl: Label 'Calculate sales quote...\';
@@ -1416,6 +1869,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ColourToLocation_LT.SetCurrentKey(ColourToLocation_LT."Sales Rate Colour To-Loc.");
         ColourToLocation_LT.Ascending(false);
         ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestackingHeader_PT."No.");
+        ColourToLocation_LT.SetRange("Variant Code", '');    // only colours
         if ColourToLocation_LT.FindSet(true) then begin
             if ShowDialog_P then
                 Dialog_LC.OpenDialog(Count_L, CalcSequence_Lbl);
@@ -1425,6 +1879,15 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 Seqence_L += 10;
                 ColourToLocation_LT.Sequence := Seqence_L;
                 ColourToLocation_LT.Modify();
+
+                BETFNRestackingColToLoc.Reset();
+                BETFNRestackingColToLoc.SetRange("Document No.", ColourToLocation_LT."Document No.");
+                BETFNRestackingColToLoc.SetRange("Item No.", ColourToLocation_LT."Item No.");
+                BETFNRestackingColToLoc.SetRange(Colour, ColourToLocation_LT.Colour);
+                BETFNRestackingColToLoc.SetRange("To-Location Code", ColourToLocation_LT."To-Location Code");
+                BETFNRestackingColToLoc.SetFilter("Variant Code", '<>%1', '');
+
+                BETFNRestackingColToLoc.ModifyAll(Sequence, ColourToLocation_LT.Sequence);
             until ColourToLocation_LT.Next() = 0;
             if ShowDialog_P then
                 Dialog_LC.CloseDialog();
@@ -1528,6 +1991,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure CalcAVQ(CompanyName_P: Text[30]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationCode_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]; SuspendRound_P: Boolean): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
+        ItemVariant: Record "Item Variant";
         Inventory_L: Decimal;
         Sale_L: Decimal;
         AVQ_L: Decimal;
@@ -1535,9 +1999,20 @@ codeunit 5594111 "BET FN Restacking Mgt."
         AVQ_L := 0;
         //Verkauf Menge
         Sale_L := 0;
-        Sale_L := -GetInventoryQty(CompanyName_P,                                         // CompanyName_P (Text30)
+
+        if Size_P <> '' then begin
+            ItemVariant.Reset();
+            ItemVariant.SetRange("Item No.", ItemNo_P);
+            ItemVariant.SetRange("BET FN Colour", ColourCode_P);
+            ItemVariant.SetRange("BET FN Size Run", SizeRun_P);
+            ItemVariant.SetRange("BET FN Size", Size_P);
+            ItemVariant.FindFirst();    // must exist
+        end else
+            Clear(ItemVariant);
+
+        Sale_L := -GetInventoryQty(CompanyName_P,                                          // CompanyName_P (Text30)
                                    ItemNo_P,                                               // ItemNo_P (Code20)
-                                   '',                                                     // VariantCode (Code10)
+                                   ItemVariant.Code,                                       // VariantCode (Code10)
                                    ColourCode_P,                                           // ColourCode_P (Code10)
                                    SizeRun_P,                                              // SizeRun_P (Code10)
                                    Size_P,                                                 // Size_P (Code10)
@@ -1559,7 +2034,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Inventory_L := 0;
         Inventory_L := GetInventoryQty(CompanyName_P,
                                        ItemNo_P,
-                                       '',
+                                       ItemVariant.Code,
                                        ColourCode_P,
                                        SizeRun_P,
                                        Size_P,
@@ -1628,7 +2103,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 begin
                     ColourFromLocation_LT.Reset();
                     ColourFromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-                    ColourFromLocation_LT.DeleteAll(true);
+                    ColourFromLocation_LT.DeleteAll();
 
                     RestackingHeader_PT."Update outbound Qty. Date" := 0D;
                     RestackingHeader_PT."Update outbound Qty. Time" := 0T;
@@ -1752,6 +2227,168 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Item_LT.SetRange("BET FN Colour Filter", ColourCode_P);
         Item_LT.CalcFields(Inventory);
         exit(Item_LT.Inventory);
+    end;
+
+    procedure AddTransferLines(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+        BETFNRestackingHeader: Record "BET FN Restacking Header";
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+        LineNo: Integer;
+    begin
+        BETFNRestackingScanRequest.TestField("Document No.");
+        BETFNRestackingScanRequest.TestField("Sub Document No.");
+        BETFNRestackingScanRequest.TestField("From Location Code");
+        BETFNRestackingScanRequest.TestField("To Location Code");
+
+        TransferHeader.TestField("No.");
+        TransferHeader.TestField("Transfer-from Code", BETFNRestackingScanRequest."From Location Code");
+        TransferHeader.TestField("Transfer-to Code", BETFNRestackingScanRequest."To Location Code");
+        TransferHeader.TestField(Status, TransferHeader.Status::Open);
+
+        BETFNRestackingHeader.Get(BETFNRestackingScanRequest."Document No.");   // must exist
+
+        if BETFNRestackingHeader."No Item and Quantity Check" then
+            exit;
+
+        TransferHeader."BET FN Scan into Qty. to Ship" := true;
+        TransferHeader.Modify();
+
+        BETFNRestackingInbound.Reset();
+        BETFNRestackingInbound.SetRange("Document No.", BETFNRestackingScanRequest."Document No.");
+        BETFNRestackingInbound.SetRange("From-Location Code", BETFNRestackingScanRequest."From Location Code");
+        BETFNRestackingInbound.SetRange("To-Location Code", BETFNRestackingScanRequest."To Location Code");
+        BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+        BETFNRestackingInbound.SetRange("To Ignore", false);
+        BETFNRestackingInbound.SetFilter(Quantity, '<>%1', 0);
+        BETFNRestackingInbound.FindSet(false, false);    // must exist
+
+        LineNo := 10000;
+
+        repeat
+            Clear(TransferLine);
+            TransferLine."Document No." := TransferHeader."No.";
+            TransferLine."Line No." := LineNo;
+            TransferLine.Validate("Item No.", BETFNRestackingInbound."Item No.");
+            TransferLine.Validate("Variant Code", BETFNRestackingInbound."Variant Code");
+            TransferLine.Validate(Quantity, BETFNRestackingInbound.Quantity);
+            TransferLine.Validate("Qty. to Ship", 0);    // 0 here, since we want to scan into this field
+            TransferLine."BET FN Source Type" := TransferHeader."BET FN Source Type";
+            TransferLine."BET FN Source Subtype" := TransferHeader."BET FN Source Type";
+            transferline."BET FN Source No" := TransferHeader."BET FN Source No";
+            TransferLine.Insert(true);
+
+            LineNo := LineNo + 10000;
+        until BETFNRestackingInbound.Next() = 0;
+    end;
+
+    procedure ScanIntoTransferQtytoShip(var TransferHeader: Record "Transfer Header"; ItemNo: Code[20]; VariantCode: Code[10]; IsCancel: Boolean): Boolean
+    var
+        TransferLine: Record "Transfer Line";
+        LineDoesNotExistErr: Label 'There is no transfer line with Item No. %1 and Variant Code %2 in the transfer document %3.';
+        QtyToShipTooHigh: Label 'The maximum Qty. to Ship is %1.';
+        QtyToShipIsZeroErr: Label 'The minimum Qty. to Ship is 0.';
+    begin
+        if not TransferHeader."BET FN Scan into Qty. to Ship" then
+            exit(false);
+
+        TransferHeader.TestField("No.");
+
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetRange("Item No.", ItemNo);
+        TransferLine.SetRange("Variant Code", VariantCode);
+        TransferLine.SetRange("Derived From Line No.", 0);
+        TransferLine.LockTable();
+
+        if not TransferLine.FindFirst() then
+            error(LineDoesNotExistErr, ItemNo, VariantCode, TransferHeader."No.");
+
+        if IsCancel then begin
+            if TransferLine."Qty. to Ship" <= 0 then
+                Error(QtyToShipIsZeroErr);
+
+            TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship" - 1);
+        end else begin
+            if TransferLine."Qty. to Ship" >= TransferLine."Outstanding Quantity" then
+                Error(QtyToShipTooHigh, TransferLine."Outstanding Quantity");
+
+            TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship" + 1);
+        end;
+
+        TransferLine.Modify();
+        exit(true);
+    end;
+
+    procedure AdjustTransferOrderQuantities(var TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+    begin
+        TransferHeader.TestField("No.");
+
+        if not TransferHeader."BET FN Scan into Qty. to Ship" then
+            exit;
+
+        TransferHeader.TestField(Status, TransferHeader.Status::Open);
+
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetRange("Derived From Line No.", 0);
+
+        if not TransferLine.FindSet(true, false) then
+            exit;
+
+        repeat
+            if TransferLine."Qty. to Ship" < TransferLine."Outstanding Quantity" then begin
+                TransferLine.Validate(Quantity, TransferLine."Qty. to Ship" + TransferLine."Quantity Shipped");
+                TransferLine.Validate("Qty. to Ship", TransferLine.Quantity - TransferLine."Quantity Shipped");
+                TransferLine.TestField("Outstanding Quantity", TransferLine."Qty. to Ship");
+                TransferLine.Modify();
+            end;
+        until TransferLine.Next() = 0;
+    end;
+
+    procedure StartTransferScan(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
+    var
+        TransferHeader: Record "Transfer Header";
+        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
+        NoTransferDocumentErr: Label 'No Transfer Document was created.';
+    begin
+        BETFNRestackingScanRequest.TestField("Document No.");
+        BETFNRestackingScanRequest.TestField("Sub Document No.");
+
+        PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
+
+        if TransferHeader."No." <> '' then
+            Page.Run(Page::"BET FN Mob Transf Order Card", TransferHeader)         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+        else
+            Error(NoTransferDocumentErr);
+    end;
+
+    procedure FinishScan(TransferHeader: Record "Transfer Header")
+    var
+        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
+        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
+    begin
+        TransferHeader.TestField("No.");
+
+        if TransferHeader."BET FN Source Type" <> Database::"BET FN Restacking Scan Request" then
+            exit;
+
+        TransferHeader.TestField("BET FN Source No");
+
+        BETFNRestackingScanRequest.Reset();
+        BETFNRestackingScanRequest.SetCurrentKey("Sub Document No.");
+        BETFNRestackingScanRequest.SetRange("Sub Document No.", TransferHeader."BET FN Source No");
+        BETFNRestackingScanRequest.LockTable();
+        BETFNRestackingScanRequest.FindFirst(); // must exist
+
+        TransferHeader.TestField("Transfer-from Code", BETFNRestackingScanRequest."From Location Code");
+        TransferHeader.TestField("Transfer-to Code", BETFNRestackingScanRequest."To Location Code");
+
+        PullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", false, false);
     end;
 
     [IntegrationEvent(false, false)]

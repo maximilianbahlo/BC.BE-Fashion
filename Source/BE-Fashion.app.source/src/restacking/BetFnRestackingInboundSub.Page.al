@@ -7,7 +7,6 @@ page 5594123 "BET FN Restacking Inbound Sub"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Restacking Inbound";
-    SourceTableView = sorting("From-Location Code", "Item No.", Colour, "To-Location Code");
 
     layout
     {
@@ -15,6 +14,9 @@ page 5594123 "BET FN Restacking Inbound Sub"
         {
             repeater(Group)
             {
+                ShowAsTree = true;
+                IndentationColumn = Rec.Indentation;
+
                 field(ItemNo; Rec."Item No.")
                 {
                     Editable = false;
@@ -48,6 +50,22 @@ page 5594123 "BET FN Restacking Inbound Sub"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Colour Description.';
+                }
+                field("Size Run"; Rec."Size Run")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size Run Code field.';
+                }
+                field(Size; Rec.Size)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
+                    Visible = false;
                 }
                 field(FromLocationCode; Rec."From-Location Code")
                 {
@@ -107,6 +125,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the To Ignore.';
+                    Editable = Rec."Variant Code" <> '';
 
                     trigger OnValidate()
                     begin
@@ -128,6 +147,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Additional To-Location Code.';
+                    Editable = Rec."Variant Code" = '';
                 }
             }
         }
@@ -173,23 +193,6 @@ page 5594123 "BET FN Restacking Inbound Sub"
     trigger OnModifyRecord(): Boolean
     begin
         Rec."Modified manually" := true;
-    end;
-
-    trigger OnOpenPage()
-    begin
-        ShowDim();
-    end;
-
-    var
-        DimCaption_G: array[10] of Text[100];
-        DimCapDescr_G: array[10] of Text[100];
-
-    local procedure ShowDim()
-    var
-        FashionDefDim_LT: Record "BET FN Fashion Default Dim";
-    begin
-        FashionDefDim_LT.FashDimCaptions(DimCaption_G);
-        FashionDefDim_LT.FashDimCapDescr(DimCapDescr_G);
     end;
 }
 

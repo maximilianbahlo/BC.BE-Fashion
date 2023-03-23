@@ -128,7 +128,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferShipmentHeader_PT."BET FN Source Type2" := TransferHeader_PT."BET FN Source Type2";
         TransferShipmentHeader_PT."BET FN Source Subtype" := TransferHeader_PT."BET FN Source Subtype";
         TransferShipmentHeader_PT."BET FN Source No" := TransferHeader_PT."BET FN Source No";
-
+        TransferShipmentHeader_PT."BET FN Scan into Qty. to Ship" := TransferHeader_PT."BET FN Scan into Qty. to Ship";
     end;
 
     procedure CopyFromTransHeaderToTransRecHeader(var TransferReceiptHeader_PT: Record "Transfer Receipt Header"; TransferHeader_PT: Record "Transfer Header")
@@ -432,11 +432,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                     Page.Run(0, BETFNItemRequestHeader);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseDrillDownSourceNo(SourceNo, SourceType, IsHandled);
-                    if IsHandled then
-                        exit;
-                end;
+                IsHandled := false;
+                OnElseDrillDownSourceNo(SourceNo, SourceType, IsHandled);
+                if IsHandled then
+                    exit;
+            end;
         end;
     end;
 

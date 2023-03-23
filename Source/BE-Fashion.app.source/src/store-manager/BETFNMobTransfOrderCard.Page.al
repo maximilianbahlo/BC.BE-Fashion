@@ -95,7 +95,6 @@ page 5407543 "BET FN Mob Transf Order Card"
                 usercontrol(PostAndPrint; "BET ADD Button")
                 {
                     ApplicationArea = All;
-                    Visible = AllowPrintShippingLabel;
 
                     trigger OnReady()
                     var

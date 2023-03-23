@@ -9,7 +9,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
-    SourceTable = "BET FN Restacking Statistic";
+    SourceTable = "BET FN Restacking Stat. Temp";
     SourceTableTemporary = true;
 
     layout
@@ -156,13 +156,24 @@ page 5594121 "BET FN Restacking Qty. Stat."
         CalcValuesNow_Qst: Label 'Calculate values now?';
     begin
         if DocumentNo_G <> '' then
-            if Confirm(CalcValuesNow_Qst, true) then
-                Calculate(DocumentNo_G, FromLocation_G);
+            if (FromLocationCode <> '') or (ToLocationCode <> '') then
+                Calculate(DocumentNo_G, FromLocation_G)
+            else
+                if Confirm(CalcValuesNow_Qst, true) then
+                    Calculate(DocumentNo_G, FromLocation_G);
     end;
 
     var
         DocumentNo_G: Code[20];
         FromLocation_G: Boolean;
+        FromLocationCode: Code[10];
+        ToLocationCode: Code[10];
+
+    procedure SetLocations(FromLocationCode2: Code[10]; ToLocationCode2: Code[10])
+    begin
+        FromLocationCode := FromLocationCode2;
+        ToLocationCode := ToLocationCode2;
+    end;
 
     procedure SetParameter(DocumentNo_P: Code[20]; FromLocation_P: Boolean)
     begin
@@ -185,7 +196,14 @@ page 5594121 "BET FN Restacking Qty. Stat."
         Rec.DeleteAll();
         RestackingInboundQuantity_LT.SetRange("Document No.", DocumentNo_P);
         RestackingInboundQuantity_LT.SetRange("To Ignore", false);
-        // hier ev. weitere Filter einbauen
+        RestackingInboundQuantity_LT.SetFilter("Variant Code", '<>%1', '');   // only size lines here
+
+        if FromLocationCode <> '' then
+            RestackingInboundQuantity_LT.SetRange("From-Location Code", FromLocationCode);
+
+        if ToLocationCode <> '' then
+            RestackingInboundQuantity_LT.SetRange("To-Location Code", ToLocationCode);
+
         if RestackingInboundQuantity_LT.FindSet() then begin
             Dia_L.Open(CalcValues_Lbl);
             TotalCount_L := RestackingInboundQuantity_LT.Count;
@@ -209,13 +227,15 @@ page 5594121 "BET FN Restacking Qty. Stat."
         Loc1_L: Code[10];
         Loc2_L: Code[10];
         Col_L: Code[21];
-        Des_L: array[3] of Text;
-        Cod_L: array[3] of Code[50];
+        Des_L: array[4] of Text;
+        Cod_L: array[4] of Code[50];
         TransQty_L: Decimal;
-        Inv_L: array[3] of Decimal;
+        Inv_L: array[4] of Decimal;
+        ItemNo: Code[20];
         From_Lbl: Label 'from';
         To_Lbl: Label 'to';
         Colour_Lbl: Label 'Colour';
+        Size_Lbl: Label 'Size';
     begin
         // Gruppierung erstellen
         if FromLoc_P then begin
@@ -225,10 +245,17 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Loc2_L := InQty_PT."From-Location Code";
             Loc1_L := InQty_PT."To-Location Code";
         end;
-        Col_L := InQty_PT."Item No. 2" + ' ' + InQty_PT.Colour;
+
+        if InQty_PT."Item No. 2" <> '' then
+            ItemNo := InQty_PT."Item No. 2"
+        else
+            ItemNo := InQty_PT."Item No.";
+
+        Col_L := ItemNo + ' ' + InQty_PT.Colour;
 
         // Beschreibungen erstellen
         InQty_PT.CalcFields("From-Location Name", "To-Location Name", "Item Description", "Colour Description");
+
         if FromLoc_P then begin
             Des_L[1] := From_Lbl + ' ' + InQty_PT."From-Location Code" + ' ' + InQty_PT."From-Location Name";
             Des_L[2] := To_Lbl + ' ' + InQty_PT."To-Location Code" + ' ' + InQty_PT."To-Location Name";
@@ -236,10 +263,18 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Des_L[2] := From_Lbl + ' ' + InQty_PT."From-Location Code" + ' ' + InQty_PT."From-Location Name";
             Des_L[1] := To_Lbl + ' ' + InQty_PT."To-Location Code" + ' ' + InQty_PT."To-Location Name";
         end;
-        Des_L[3] := InQty_PT."Item No. 2" + ' ' +
+
+        Des_L[3] := ItemNo + ' ' +
                                 InQty_PT."Item Description" + ' - ' +
                                 Colour_Lbl + ' ' + InQty_PT.Colour + ' ' +
                                 InQty_PT."Colour Description";
+
+        Des_L[4] := ItemNo + ' ' +
+                                InQty_PT."Item Description" + ' - ' +
+                                Colour_Lbl + ' ' + InQty_PT.Colour + ' ' +
+                                InQty_PT."Colour Description" + ' ' +
+                                InQty_PT."Size Run" + ' ' +
+                                InQty_PT.Size;
 
         // Codes erstellen
         if FromLoc_P then begin
@@ -249,7 +284,9 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Cod_L[2] := InQty_PT."From-Location Code";
             Cod_L[1] := InQty_PT."To-Location Code";
         end;
-        Cod_L[3] := InQty_PT."Item No. 2" + ' ' + InQty_PT.Colour;
+
+        Cod_L[3] := ItemNo + ' ' + InQty_PT.Colour;
+        Cod_L[4] := ItemNo + ' ' + InQty_PT.Colour + ' ' + InQty_PT."Size Run" + ' ' + InQty_PT.Size;
 
         // Mengen berechnen
         TransQty_L := InQty_PT.Quantity;
@@ -259,55 +296,93 @@ page 5594121 "BET FN Restacking Qty. Stat."
             OutQty_LT.SetCurrentKey("From-Location Code");
             OutQty_LT.SetRange("Document No.", InQty_PT."Document No.");
             OutQty_LT.SetRange("From-Location Code", InQty_PT."From-Location Code");
+            OutQty_LT.SetRange("Variant Code", '');
+
             if not OutQty_LT.IsEmpty then begin
                 OutQty_LT.CalcSums(Inventory);
                 Inv_L[1] := OutQty_LT.Inventory;
+                /*
+                                OutQty_LT.SetRange("Item No.", InQty_PT."Item No.");
+                                OutQty_LT.SetRange(Colour, InQty_PT.Colour);
+                                OutQty_LT.SetRange("Variant Code", '');
+                                if not OutQty_LT.FindFirst() then
+                                    Clear(OutQty_LT);
 
-                OutQty_LT.SetRange("Item No.", InQty_PT."Item No.");
-                OutQty_LT.SetRange(Colour, InQty_PT.Colour);
-                if not OutQty_LT.FindFirst() then
-                    Clear(OutQty_LT);
-                Inv_L[2] := OutQty_LT.Inventory;
+                                Inv_L[2] := OutQty_LT.Inventory;
+                */
             end;
+
             ColToLoc_LT.SetCurrentKey("Item No.", Colour, Sequence);
             ColToLoc_LT.SetRange("Document No.", InQty_PT."Document No.");
             ColToLoc_LT.SetRange("To-Location Code", InQty_PT."To-Location Code");
             ColToLoc_LT.SetRange("Item No.", InQty_PT."Item No.");
+            ColToLoc_LT.SetRange("Variant Code", '');
+            ColToLoc_LT.CalcSums(Inventory);
+
+            Inv_L[2] := ColToLoc_LT.Inventory;
+
             ColToLoc_LT.SetRange(Colour, InQty_PT.Colour);
+
             if not ColToLoc_LT.FindFirst() then
                 Clear(ColToLoc_LT);
+
             Inv_L[3] := ColToLoc_LT.Inventory;
+
+            ColToLoc_LT.SetRange("Variant Code", InQty_PT."Variant Code");
+
+            if not ColToLoc_LT.FindFirst() then
+                Clear(ColToLoc_LT);
+
+            Inv_L[4] := ColToLoc_LT.Inventory;
         end else begin
             ColToLoc_LT.SetCurrentKey("To-Location Code");
             ColToLoc_LT.SetRange("Document No.", InQty_PT."Document No.");
             ColToLoc_LT.SetRange("To-Location Code", InQty_PT."To-Location Code");
-            if not ColToLoc_LT.IsEmpty then begin
+            ColToLoc_LT.SetRange("Variant Code", '');
+
+            if not ColToLoc_LT.IsEmpty() then begin
                 ColToLoc_LT.CalcSums(Inventory);
-                Inv_L[1] := OutQty_LT.Inventory;
+                Inv_L[1] := ColToLoc_LT.Inventory;
 
                 ColToLoc_LT.SetRange("Item No.", InQty_PT."Item No.");
                 ColToLoc_LT.SetRange(Colour, InQty_PT.Colour);
+                ColToLoc_LT.SetRange("Variant Code", '');
+
                 if not ColToLoc_LT.FindFirst() then
                     Clear(ColToLoc_LT);
+
                 Inv_L[3] := ColToLoc_LT.Inventory;
+
+                ColToLoc_LT.SetRange("Variant Code", InQty_PT."Variant Code");
+
+                if not ColToLoc_LT.FindFirst() then
+                    Clear(ColToLoc_LT);
+
+                Inv_L[4] := ColToLoc_LT.Inventory;
             end;
+
             OutQty_LT.SetCurrentKey("From-Location Code");
             OutQty_LT.SetRange("Document No.", InQty_PT."Document No.");
             OutQty_LT.SetRange("From-Location Code", InQty_PT."From-Location Code");
             OutQty_LT.SetRange("Item No.", InQty_PT."Item No.");
             OutQty_LT.SetRange(Colour, InQty_PT.Colour);
+            OutQty_LT.SetRange("Variant Code", '');
+
             if not OutQty_LT.FindFirst() then
                 Clear(OutQty_LT);
+
             Inv_L[2] := OutQty_LT.Inventory;
         end;
 
         // Zeilen schreiben
-        InsEntry(Rec.Grouping::"Item Colour", InQty_PT, Cod_L[3], Des_L[3], Loc1_L, Loc2_L, Col_L, Inv_L[3], TransQty_L, FromLoc_P);
-        InsEntry(Rec.Grouping::"Location 2", InQty_PT, Cod_L[2], Des_L[2], Loc1_L, Loc2_L, '', Inv_L[2], TransQty_L, FromLoc_P);
-        InsEntry(Rec.Grouping::"Location 1", InQty_PT, Cod_L[1], Des_L[1], Loc1_L, '', '', Inv_L[1], TransQty_L, FromLoc_P);
+        InsEntryEx(Rec.Grouping::"Item Size", InQty_PT, Cod_L[4], Des_L[4], Loc1_L, Loc2_L, Col_L, Inv_L[4], TransQty_L, FromLoc_P, InQty_PT."Size Run", InQty_PT.Size);
+        InsEntryEx(Rec.Grouping::"Item Colour", InQty_PT, Cod_L[3], Des_L[3], Loc1_L, Loc2_L, Col_L, Inv_L[3], TransQty_L, FromLoc_P, '', '');
+        InsEntryEx(Rec.Grouping::"Location 2", InQty_PT, Cod_L[2], Des_L[2], Loc1_L, Loc2_L, '', Inv_L[2], TransQty_L, FromLoc_P, '', '');
+        InsEntryEx(Rec.Grouping::"Location 1", InQty_PT, Cod_L[1], Des_L[1], Loc1_L, '', '', Inv_L[1], TransQty_L, FromLoc_P, '', '');
     end;
 
-    procedure InsEntry(Grouping_P: Integer; InQty_PT: Record "BET FN Restacking Inbound"; Code_P: Code[50]; Description_P: Text; Loc1_P: Code[10]; Loc2_P: Code[10]; Col_P: Code[21]; Inv_P: Decimal; TransQty_P: Decimal; FromLoc_P: Boolean)
+    [Obsolete('Replaced by InsEntryEx', '21.4')]
+    procedure InsEntry(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound"; Code_P: Code[50]; Description_P: Text; Loc1_P: Code[10]; Loc2_P: Code[10]; Col_P: Code[21]; Inv_P: Decimal; TransQty_P: Decimal; FromLoc_P: Boolean)
     var
         LocCount_L: Integer;
     begin
@@ -326,10 +401,47 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Rec.Colour := InQty_PT.Colour;
             Rec."Inventory old" := Inv_P;
 
-            if FromLoc_P and (Grouping_P = 1) then
+            if FromLoc_P and (Grouping_P = Grouping_P::"Location 1") then
                 LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc1_P);
-            if (FromLoc_P = false) and (Grouping_P = 2) then
+            if (FromLoc_P = false) and (Grouping_P = Grouping_P::"Location 2") then
                 LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc2_P);
+
+            Rec."No. of To-Locations" := LocCount_L;
+
+            Rec.Validate(Quantity, TransQty_P);
+            Rec.Insert();
+        end else begin
+            Rec.Validate(Quantity, Rec.Quantity + TransQty_P);
+            Rec.Modify();
+        end;
+    end;
+
+    local procedure InsEntryEx(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound"; Code_P: Code[50]; Description_P: Text; Loc1_P: Code[10]; Loc2_P: Code[10]; Col_P: Code[21]; Inv_P: Decimal; TransQty_P: Decimal; FromLoc_P: Boolean; SizeRun_P: Code[10]; Size_P: Code[10])
+    var
+        LocCount_L: Integer;
+    begin
+        if not Rec.Get(InQty_PT."Document No.", Loc1_P, Loc2_P, Col_P, SizeRun_P, Size_P) then begin
+            Rec.Init();
+            Rec.Validate(Grouping, Grouping_P);
+            Rec."Document No." := InQty_PT."Document No.";
+            Rec."Location Code 1" := Loc1_P;
+            Rec."Location Code 2" := Loc2_P;
+            Rec."Item Colour" := Col_P;
+            Rec.Code := Code_P;
+            Rec.Description := Description_P;
+            Rec."From-Location Code" := InQty_PT."From-Location Code";
+            Rec."To-Location Code" := InQty_PT."To-Location Code";
+            Rec."Item No." := InQty_PT."Item No.";
+            Rec.Colour := InQty_PT.Colour;
+            Rec."Inventory old" := Inv_P;
+            Rec."Size Run" := SizeRun_P;
+            Rec.Size := Size_P;
+
+            if FromLoc_P and (Grouping_P = Grouping_P::"Location 1") then
+                LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc1_P);
+            if (FromLoc_P = false) and (Grouping_P = Grouping_P::"Location 2") then
+                LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc2_P);
+
             Rec."No. of To-Locations" := LocCount_L;
 
             Rec.Validate(Quantity, TransQty_P);

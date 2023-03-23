@@ -41,11 +41,13 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Item No.';
             DataClassification = CustomerContent;
             TableRelation = Item."No.";
+            Editable = false;
         }
         field(21; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
             DataClassification = CustomerContent;
+            Editable = false;
 
             trigger OnLookup()
             var
@@ -86,12 +88,14 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Size Run Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            Editable = false;
         }
         field(32; Colour; Code[35])
         {
             Caption = 'Colour Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            Editable = false;
         }
         field(33; "Colour Description"; Text[100])
         {
@@ -100,6 +104,27 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(34; Size; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size';
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            Editable = false;
+        }
+        field(35; "Variant Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            Caption = 'Variant Code';
+            Editable = false;
+        }
+        field(36; Indentation; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Indentation';
+            Editable = false;
+            BlankZero = true;
         }
         field(40; Quantity; Decimal)
         {
@@ -110,6 +135,9 @@ table 5594117 "BET FN Restacking Inbound"
 
             trigger OnValidate()
             begin
+                if CurrFieldNo <> 0 then
+                    Rec.TestField("Variant Code");
+
                 if Quantity > "Quantity (calc.)" then
                     Error(MustNotBeGreater_Err, FieldCaption(Quantity), "Quantity (calc.)");
             end;
@@ -120,6 +148,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Quantity (calc.)';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
+            Editable = false;
         }
         field(52; "From-Location Name"; Text[100])
         {
@@ -181,6 +210,11 @@ table 5594117 "BET FN Restacking Inbound"
                 TestField("Document No.");
                 TestField("Item No.");
                 TestField(Colour);
+
+                // split location only on colour level
+                if CurrFieldNo <> 0 then
+                    Rec.TestField("Variant Code", '');
+
                 if "Add. To-Location Code" = "To-Location Code" then
                     "Add. To-Location Code" := '';
                 if "Add. To-Location Code" <> '' then begin
@@ -210,6 +244,7 @@ table 5594117 "BET FN Restacking Inbound"
                                                                    "To Ignore" = const(false)));
             Caption = 'Split Qty. for No. of Location';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(109; "Modified manually"; Boolean)
         {
@@ -226,6 +261,9 @@ table 5594117 "BET FN Restacking Inbound"
             var
                 DiffSplitCount_L: Integer;
             begin
+                if CurrFieldNo <> 0 then
+                    Rec.TestField("Variant Code");
+
                 if not "To Ignore" then begin
                     case true of
                         "To Ignore" = xRec."To Ignore":
@@ -270,6 +308,10 @@ table 5594117 "BET FN Restacking Inbound"
         key(Key4; "Split Line No.")
         {
         }
+        key(Key6; "Document No.", "Item No.", Colour, "Variant Code", "From-Location Code", "To-Location Code")
+        {
+            IncludedFields = Quantity, "Quantity (calc.)";
+        }
     }
 
     fieldgroups
@@ -288,6 +330,9 @@ table 5594117 "BET FN Restacking Inbound"
             Error(DeleteNotAllowed_Err, TableCaption, GetPosition(), RestackingScanRequest_LT.TableCaption);
 
         Validate("To Ignore", true); // für Update der Splitmengen
+
+        UpdateColourRecord(true);
+        DeleteSizesFromColour();
     end;
 
     trigger OnInsert()
@@ -296,7 +341,13 @@ table 5594117 "BET FN Restacking Inbound"
         TestField("Line No.");
     end;
 
+    trigger OnModify()
+    begin
+        UpdateColourRecord(false);
+    end;
+
     var
+        SkipColourUpdate: Boolean;
         InboundLocation_Err: Label 'A inbound location must not simultaneously be a outbound location.';
         InboundLocationExists_Err: Label 'The inbound location %1 already exists for item %2 colour %3 and the outbound location %4.', Comment = '%1 = Rec."Add. To-Location Code"; %2 = Rec."Item No."; %3 = Rec.Colour; %4 = Rec."From-Location Code"';
         MustNotBeGreater_Err: Label '%1 must not be greater than %2.', Comment = '%1 = Rec.FieldCaption(Quantity); %2 = Rec."Quantity (calc.)"';
@@ -339,6 +390,119 @@ table 5594117 "BET FN Restacking Inbound"
                 RestackingInboundQuantity_LT.Validate(Quantity, RestackingInboundQuantity_LT.GetSplitQty(DiffSplitCount_L));
                 RestackingInboundQuantity_LT.Modify();
             until RestackingInboundQuantity_LT.Next() = 0;
+    end;
+
+    procedure SetSkipColourUpdate(SkipColourUpdate2: Boolean)
+    begin
+        SkipColourUpdate := SkipColourUpdate2;
+    end;
+
+    local procedure UpdateColourRecord(FromDelete: Boolean)
+    var
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+        BETFNRestackingInboundColour: Record "BET FN Restacking Inbound";
+    begin
+        if SkipColourUpdate or (Rec."Variant Code" = '') then
+            exit;
+
+        Rec.TestField("Document No.");
+        Rec.TestField("Line No.");
+
+        if FromDelete then begin
+            // if the last size is delete, delete the whole colour
+            BETFNRestackingInbound.Reset();
+            BETFNRestackingInbound.SetRange("Document No.", Rec."Document No.");
+            BETFNRestackingInbound.SetFilter("Line No.", '<>%1', Rec."Line No.");
+            BETFNRestackingInbound.SetRange("Item No.", Rec."Item No.");
+            BETFNRestackingInbound.SetRange(Colour, Rec.Colour);
+            BETFNRestackingInbound.SetRange("From-Location Code", Rec."From-Location Code");
+            BETFNRestackingInbound.SetRange("To-Location Code", Rec."To-Location Code");
+            BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+
+            if BETFNRestackingInbound.IsEmpty() then begin
+                BETFNRestackingInboundColour.Reset();
+                BETFNRestackingInboundColour.SetRange("Document No.", Rec."Document No.");
+                BETFNRestackingInboundColour.SetRange("Item No.", Rec."Item No.");
+                BETFNRestackingInboundColour.SetRange(Colour, Rec.Colour);
+                BETFNRestackingInboundColour.SetRange("From-Location Code", Rec."From-Location Code");
+                BETFNRestackingInboundColour.SetRange("To-Location Code", Rec."To-Location Code");
+                BETFNRestackingInboundColour.SetRange("Variant Code", '');
+                BETFNRestackingInboundColour.LockTable();
+                BETFNRestackingInboundColour.FindFirst();    // must exist
+
+                BETFNRestackingInboundColour.Delete(true);
+                exit;
+            end;
+        end;
+
+        // recalculate sums and checkmarks that can be manually set
+        BETFNRestackingInbound.Reset();
+        BETFNRestackingInbound.SetRange("Document No.", Rec."Document No.");
+        BETFNRestackingInbound.SetFilter("Line No.", '<>%1', Rec."Line No.");
+        BETFNRestackingInbound.SetRange("Item No.", Rec."Item No.");
+        BETFNRestackingInbound.SetRange(Colour, Rec.Colour);
+        BETFNRestackingInbound.SetRange("From-Location Code", Rec."From-Location Code");
+        BETFNRestackingInbound.SetRange("To-Location Code", Rec."To-Location Code");
+        BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+        BETFNRestackingInbound.CalcSums(Quantity, "Quantity (calc.)");
+
+        BETFNRestackingInboundColour.Reset();
+        BETFNRestackingInboundColour.SetRange("Document No.", Rec."Document No.");
+        BETFNRestackingInboundColour.SetRange("Item No.", Rec."Item No.");
+        BETFNRestackingInboundColour.SetRange(Colour, Rec.Colour);
+        BETFNRestackingInboundColour.SetRange("From-Location Code", Rec."From-Location Code");
+        BETFNRestackingInboundColour.SetRange("To-Location Code", Rec."To-Location Code");
+        BETFNRestackingInboundColour.SetRange("Variant Code", '');
+        BETFNRestackingInboundColour.LockTable();
+        BETFNRestackingInboundColour.FindFirst();    // must exist
+
+        if not FromDelete then begin
+            BETFNRestackingInbound.Quantity := BETFNRestackingInbound.Quantity + Rec.Quantity;
+            BETFNRestackingInbound."Quantity (calc.)" := BETFNRestackingInbound."Quantity (calc.)" + Rec."Quantity (calc.)";
+        end;
+
+        BETFNRestackingInboundColour.Quantity := BETFNRestackingInbound.Quantity;
+        BETFNRestackingInboundColour."Quantity (calc.)" := BETFNRestackingInbound."Quantity (calc.)";
+
+        BETFNRestackingInbound.Reset();
+        BETFNRestackingInbound.SetRange("Document No.", Rec."Document No.");
+        BETFNRestackingInbound.SetFilter("Line No.", '<>%1', Rec."Line No.");
+        BETFNRestackingInbound.SetRange("Item No.", Rec."Item No.");
+        BETFNRestackingInbound.SetRange(Colour, Rec.Colour);
+        BETFNRestackingInbound.SetRange("From-Location Code", Rec."From-Location Code");
+        BETFNRestackingInbound.SetRange("To-Location Code", Rec."To-Location Code");
+        BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+        BETFNRestackingInbound.SetRange("To Ignore", false);
+
+        if FromDelete then
+            BETFNRestackingInboundColour."To Ignore" := BETFNRestackingInbound.IsEmpty()
+        else
+            BETFNRestackingInboundColour."To Ignore" := BETFNRestackingInbound.IsEmpty() and Rec."To Ignore";
+
+        BETFNRestackingInboundColour.Modify(true);
+    end;
+
+    local procedure DeleteSizesFromColour()
+    var
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+    begin
+        if SkipColourUpdate or (Rec."Variant Code" <> '') then
+            exit;
+
+        Rec.TestField("Document No.");
+        Rec.TestField("Line No.");
+
+        BETFNRestackingInbound.Reset();
+        BETFNRestackingInbound.SetRange("Document No.", Rec."Document No.");
+        BETFNRestackingInbound.SetFilter("Line No.", '<>%1', Rec."Line No.");
+        BETFNRestackingInbound.SetRange("Item No.", Rec."Item No.");
+        BETFNRestackingInbound.SetRange(Colour, Rec.Colour);
+        BETFNRestackingInbound.SetRange("From-Location Code", Rec."From-Location Code");
+        BETFNRestackingInbound.SetRange("To-Location Code", Rec."To-Location Code");
+        BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+
+        if not BETFNRestackingInbound.IsEmpty() then
+            BETFNRestackingInbound.DeleteAll();    // no true here since we don't want to have any other automatic deletes
     end;
 }
 

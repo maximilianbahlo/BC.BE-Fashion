@@ -81,6 +81,19 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'From-Locationgroup Filter';
             DataClassification = CustomerContent;
         }
+        field(13; "No Item and Quantity Check"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'No Item and Quantity Check';
+
+            trigger OnValidate()
+            var
+                AlreadyReleasedErr: Label 'The Restacking Document is already released.';
+            begin
+                if Rec.Status >= Rec.Status::Released then
+                    Error(AlreadyReleasedErr);
+            end;
+        }
         field(14; Status; Option)
         {
             Caption = 'Status';
@@ -394,30 +407,35 @@ table 5594111 "BET FN Restacking Header"
         RestackColourFromLocation_LT: Record "BET FN Restacking Outbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         RestackingTransferQuantity_LT: Record "BET FN Restacking Inbound";
+        BETFNRestackingColToLoc: Record "BET FN Restacking Col. To-Loc.";
     begin
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", "No.");
-        RestackingItemColour_LT.DeleteAll(true);
+        RestackingItemColour_LT.DeleteAll;
 
         RestackingFromLocation_LT.Reset();
         RestackingFromLocation_LT.SetRange("Document No.", "No.");
-        RestackingFromLocation_LT.DeleteAll(true);
+        RestackingFromLocation_LT.DeleteAll;
 
         RestackingToLocation_LT.Reset();
         RestackingToLocation_LT.SetRange("Document No.", "No.");
-        RestackingToLocation_LT.DeleteAll(true);
+        RestackingToLocation_LT.DeleteAll;
 
         RestackColourFromLocation_LT.Reset();
         RestackColourFromLocation_LT.SetRange("Document No.", "No.");
-        RestackColourFromLocation_LT.DeleteAll(true);
+        RestackColourFromLocation_LT.DeleteAll;
 
         RestackingTransferQuantity_LT.Reset();
         RestackingTransferQuantity_LT.SetRange("Document No.", "No.");
-        RestackingTransferQuantity_LT.DeleteAll(true);
+        RestackingTransferQuantity_LT.DeleteAll;
 
         RestackingScanRequest_LT.Reset();
         RestackingScanRequest_LT.SetRange("Document No.", "No.");
-        RestackingScanRequest_LT.DeleteAll(true);
+        RestackingScanRequest_LT.DeleteAll;
+
+        BETFNRestackingColToLoc.Reset();
+        BETFNRestackingColToLoc.SetRange("Document No.", "No.");
+        BETFNRestackingColToLoc.DeleteAll();
     end;
 
     trigger OnInsert()

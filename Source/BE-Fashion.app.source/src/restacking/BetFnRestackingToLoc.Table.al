@@ -125,7 +125,8 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             CalcFormula = sum("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
-                                                                          "To-Location Code" = field("To-Location Code")));
+                                                                          "To-Location Code" = field("To-Location Code"),
+                                                                          "Variant Code" = const('')));
             Caption = 'Inbound Qty.';
             DecimalPlaces = 0 : 2;
             Editable = false;

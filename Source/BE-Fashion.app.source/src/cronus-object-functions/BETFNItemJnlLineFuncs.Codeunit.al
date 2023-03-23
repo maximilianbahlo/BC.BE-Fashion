@@ -283,7 +283,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     JournalLine_PT."Variant Code" := '';
             end else
                 if JournalLine_PT."Variant Code" <> '' then begin
-                    Variant_LT.Get(Variant_LT."Item No.", JournalLine_PT."Variant Code");
+                    JournalLine_PT.TestField("Item No.");
+                    Variant_LT.Get(JournalLine_PT."Item No.", JournalLine_PT."Variant Code");
                     JournalLine_PT.TestField("BET FN Colour", Variant_LT."BET FN Colour");
                     JournalLine_PT.TestField("BET FN Size Run", Variant_LT."BET FN Size Run");
                     JournalLine_PT.TestField("BET FN Size", Variant_LT."BET FN Size");

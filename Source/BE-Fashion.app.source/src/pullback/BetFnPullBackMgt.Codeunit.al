@@ -700,6 +700,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         PullBackHeader_LT: Record "BET FN Pull Back Header";
+        BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
         DocTypeNotDefined_Err: Label 'Document Type not defined.';
         OpenNewTransferDoc_Qst: Label 'There exists a Transfer Order / Posted Transfer Order. Open a new Transfer Document. Continue?';
         StartTransferForDoc_Qst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
@@ -760,6 +761,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
             SourceDocumentType_P::"Restacking Document":
                 begin
+                    // init lines if necessary
+                    BETFNRestackingMgt.AddTransferLines(RestackingScanRequest_LT, TransferHeader_LT);
+
                     RestackingScanRequest_LT.Validate("Scan started", true);
                     RestackingScanRequest_LT.Modify();
                 end;

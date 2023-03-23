@@ -46,49 +46,146 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     Image = Receipt;
                 }
             }
-            cuegroup(Restacking)
+            group(Restacking)
             {
-                Caption = 'Restackings';
-                field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
+                cuegroup(Restackings)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies no. of open restackings.';
-                    Image = Document;
+                    Caption = 'Restackings';
+                    field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies no. of open restackings.';
+                        Image = Document;
+                    }
+                    field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the no. of restackings in progress.';
+                        Image = Time;
+                    }
+                    field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the no. of completed restackings.';
+                        Image = Checklist;
+                    }
                 }
-                field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
+                cuegroup(RestackingActions)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of restackings in progress.';
-                    Image = Time;
-                }
-                field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of completed restackings.';
-                    Image = Checklist;
+                    Caption = 'Tasks';
+
+                    actions
+                    {
+                        action(ScanRestacking)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Scan Restacking Request';
+                            ToolTip = 'Scan a printed Restacking Request.';
+                            Image = TileYellow;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Create Transfer");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+
+                        action(FinishRestacking)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Finish Restacking Request';
+                            ToolTip = 'Finish a scanned Restacking Request.';
+                            Image = TileGreen;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Restacking Document", ActionType::"Finish Document");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+                    }
                 }
             }
-            cuegroup(Pullbacks)
-            {
-                Caption = 'Pull Backs';
 
-                field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
+            group(Pullback)
+            {
+                cuegroup(Pullbacks)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of open pull backs.';
-                    Image = Document;
+                    Caption = 'Pull Backs';
+
+                    field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the no. of open pull backs.';
+                        Image = Document;
+                    }
+                    field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the no. of pull backs in progress.';
+                        Image = Time;
+                    }
+                    field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the no. of completed pull cacks.';
+                        Image = Checklist;
+                    }
                 }
-                field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
+                cuegroup(PullbackActions)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of pull backs in progress.';
-                    Image = Time;
-                }
-                field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of completed pull cacks.';
-                    Image = Checklist;
+                    Caption = 'Tasks';
+
+                    actions
+                    {
+                        action(ScanPullback)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Scan Pullback Request';
+                            ToolTip = 'Scan a printed Pullback Request.';
+                            Image = TileYellow;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Create Transfer");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+
+                        action(FinishPullback)
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Finish Pullback Request';
+                            ToolTip = 'Finish a scanned Pullback Request.';
+                            Image = TileGreen;
+
+                            trigger OnAction()
+                            var
+                                BETFNScanPullBandRest: page "BET FN Scan PB and Rest. MDE";
+                                SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling";
+                                ActionType: Option ,"Create Transfer","Finish Document";
+                            begin
+                                Clear(BETFNScanPullBandRest);
+                                BETFNScanPullBandRest.SetActionType(SourceDocumentType::"Pull Back Document", ActionType::"Finish Document");
+                                BETFNScanPullBandRest.Run();
+                            end;
+                        }
+                    }
                 }
             }
             cuegroup("Item Request")

@@ -163,6 +163,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IdentCard_LT: Record "BET FN Identification Card";
         BETFNPullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+        BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
         ItemNo_L: Code[20];
@@ -180,6 +181,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         // ..beterna DAN 27.09.17
 
         BETFNPullBackMgt_LC.CheckPullBackTransferScan(TransferHeader_PT, ItemNo_L, VariantCode_L, IsCancel_P); // beterna MM FD 29.10.2021
+
+        if BETFNRestackingMgt.ScanIntoTransferQtytoShip(TransferHeader_PT, ItemNo_L, VariantCode_L, IsCancel_P) then
+            exit;   // everything was handled by the function
 
         TransferLine_LT.Reset();
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");

@@ -122,6 +122,9 @@ report 5594111 "BET FN Restacking Scan Req."
                 column(PrintUser_Caption; PrintUser_Lbl)
                 {
                 }
+                column(SizeRun_Caption; SizeRun_Lbl)
+                {
+                }
                 column(Size_Caption; Size_Lbl)
                 {
                 }
@@ -158,20 +161,26 @@ report 5594111 "BET FN Restacking Scan Req."
                 {
                     DataItemLink = "Document No." = field("Document No."), "From-Location Code" = field("From Location Code"), "To-Location Code" = field("To Location Code");
                     DataItemLinkReference = "Restacking Scan Request";
-                    DataItemTableView = sorting("From-Location Code", "Item No.", Colour);
+                    DataItemTableView = sorting("From-Location Code", "Item No.", Colour) where("Variant Code" = filter(<> ''));
                     column(Line_IsLine; true)
                     {
                     }
                     column(Line_ItemCatCode; ItemCategory_GT.Code)
                     {
                     }
-                    column(Line_ItemNo2; "Item No. 2")
+                    column(Line_ItemNo2; ItemNo)
                     {
                     }
                     column(Line_Colour; Colour)
                     {
                     }
                     column(Line_ColourText; ColoursAssigned_GT."Colour Description")
+                    {
+                    }
+                    column(Line_SizeRun; "Size Run")
+                    {
+                    }
+                    column(Line_Size; Size)
                     {
                     }
                     column(Line_Description; LineDescription_G)
@@ -201,6 +210,11 @@ report 5594111 "BET FN Restacking Scan Req."
 
                         if LineDescription_G = '' then
                             LineDescription_G := Item_GT.Description;
+
+                        if "Item No. 2" <> '' then
+                            ItemNo := "Item No. 2"
+                        else
+                            ItemNo := "Item No.";
                     end;
                 }
 
@@ -318,7 +332,7 @@ report 5594111 "BET FN Restacking Scan Req."
         SKUCalcAtDate_G: Text;
         CopyText_G: Text;
         ItemCategory_Lbl: Label 'Item Category';
-        ItemNo2_Lbl: Label 'Item No. 2';
+        ItemNo2_Lbl: Label 'Item No.';
         Colour_Lbl: Label 'Colour';
         Description_Lbl: Label 'Description';
         QtyCalc_Lbl: Label 'Quantity (calc.)';
@@ -337,6 +351,7 @@ report 5594111 "BET FN Restacking Scan Req."
         PrintTime_Lbl: Label 'Print Time';
         PrintUser_Lbl: Label 'Print User';
         Size_Lbl: Label 'Size';
+        SizeRun_Lbl: Label 'Size Run';
         Page_Lbl: Label 'Page';
         TotalQtyCalc_Lbl: Label 'Total Quantity (calc.):';
         Of_Lbl: Label 'of';
@@ -345,6 +360,7 @@ report 5594111 "BET FN Restacking Scan Req."
         Complete_Lbl: Label 'complete';
         Proportionally_Lbl: Label 'proportionally';
         DocNoBarcodeBase64: Text;
+        ItemNo: Code[20];
 
     local procedure GetQty(RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound"): Text
     begin

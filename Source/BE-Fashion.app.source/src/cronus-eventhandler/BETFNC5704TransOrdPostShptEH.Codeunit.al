@@ -61,5 +61,14 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         // [item-request] Update "Quantity Shipped" on item request line
         BETFNItemRequestProcess.UpdateItemRequestOnTransferShipment(TransferLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnAfterTransferOrderPostShipment', '', false, false)]
+    local procedure OnAfterTransferOrderPostShipment(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
+    var
+        BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+    begin
+        // [restacking] finish restacking scan request
+        BETFNRestackingMgt.FinishScan(TransferHeader);
+    end;
 }
 

@@ -64,6 +64,12 @@ page 5594111 "BET FN Restacking"
                     ToolTip = 'Specifies the Purchaser Code.';
                     ApplicationArea = All;
                 }
+                field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
+                    Editable = Rec.Status < Rec.Status::Released;
+                }
             }
             group(CalculationFilter)
             {

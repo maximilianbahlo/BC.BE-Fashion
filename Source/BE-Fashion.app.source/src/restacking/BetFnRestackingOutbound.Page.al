@@ -14,6 +14,9 @@ page 5594115 "BET FN Restacking Outbound"
         {
             repeater(Group)
             {
+                ShowAsTree = true;
+                IndentationColumn = Rec.Indentation;
+
                 field(ItemNo; Rec."Item No.")
                 {
                     ToolTip = 'Specifies the Item No..';
@@ -34,6 +37,11 @@ page 5594115 "BET FN Restacking Outbound"
                 {
                     ToolTip = 'Specifies the Colour Code.';
                     ApplicationArea = All;
+                }
+                field(Size; Rec.Size)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
                 }
                 field(ColourDescription; Rec."Colour Description")
                 {
@@ -86,18 +94,19 @@ page 5594115 "BET FN Restacking Outbound"
                 }
                 field(QtyToDistribute; Rec."Qty. to distribute")
                 {
-                    Editable = not Rec."To Ignore";
+                    Editable = (not Rec."To Ignore") and (Rec."Variant Code" <> '');
                     ToolTip = 'Specifies the Qty. to distribute.';
                     ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
                         Rec.CheckMaxDistrQty(Rec."Qty. to distribute", xRec."Qty. to distribute");
+                        CurrPage.Update(false);
                     end;
                 }
                 field(ToDistribute; Rec."To distribute")
                 {
-                    Editable = not Rec."To Ignore";
+                    Editable = (not Rec."To Ignore") and (Rec."Variant Code" <> '');
                     ToolTip = 'Specifies the To distribute.';
                     ApplicationArea = All;
 
@@ -110,11 +119,12 @@ page 5594115 "BET FN Restacking Outbound"
                 {
                     ToolTip = 'Specifies the To Ignore.';
                     ApplicationArea = All;
-                }
-                field(SortingOfSequence; Rec."Sorting of Sequence")
-                {
-                    ToolTip = 'Specifies the Sorting of Sequence.';
-                    ApplicationArea = All;
+                    Editable = Rec."Variant Code" <> '';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(false);
+                    end;
                 }
                 field(FirstToLocation; Rec."First To-Location")
                 {

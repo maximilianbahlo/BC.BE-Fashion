@@ -101,6 +101,27 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             Editable = false;
             TableRelation = Location;
         }
+        field(17; Size; Code[10])
+        {
+            Caption = 'Size';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+        }
+        field(18; "Variant Code"; Code[10])
+        {
+            Caption = 'Variant Code';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+        }
+        field(19; Indentation; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Indentation';
+            Editable = false;
+            BlankZero = true;
+        }
         field(50; "Colour Description"; Text[100])
         {
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
@@ -232,7 +253,8 @@ table 5594119 "BET FN Restacking Col. To-Loc."
             CalcFormula = sum("BET FN Restacking Inbound".Quantity where("Document No." = field("Document No."),
                                                                           "To-Location Code" = field("To-Location Code"),
                                                                           "Item No." = field("Item No."),
-                                                                          Colour = field(Colour)));
+                                                                          Colour = field(Colour),
+                                                                          "Variant Code" = field("Variant Code")));
             Caption = 'Qty. to distribute';
             DecimalPlaces = 0 : 2;
             Editable = false;

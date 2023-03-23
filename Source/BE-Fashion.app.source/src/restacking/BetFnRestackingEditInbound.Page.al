@@ -15,6 +15,9 @@ page 5594124 "BET FN Restacking edit Inbound"
         {
             repeater(Group)
             {
+                ShowAsTree = true;
+                IndentationColumn = Rec.Indentation;
+
                 field(ItemNo; Rec."Item No.")
                 {
                     Editable = false;
@@ -43,6 +46,22 @@ page 5594124 "BET FN Restacking edit Inbound"
                 {
                     ToolTip = 'Specifies the Colour Description.';
                     ApplicationArea = All;
+                }
+                field("Size Run"; Rec."Size Run")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size Run Code field.';
+                }
+                field(Size; Rec.Size)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
+                    Visible = false;
                 }
                 field(FromLocationCode; Rec."From-Location Code")
                 {
@@ -123,6 +142,7 @@ page 5594124 "BET FN Restacking edit Inbound"
                 {
                     ToolTip = 'Specifies the Additional To-Location Code.';
                     ApplicationArea = All;
+                    Editable = Rec."Variant Code" = '';
                 }
             }
         }

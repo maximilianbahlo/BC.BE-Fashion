@@ -188,6 +188,12 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Caption = 'Buchen als VK';
             DataClassification = CustomerContent;
         }
+        field(5079201; "BET FN Scan into Qty. to Ship"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Scan into Qty. to Ship';
+            Editable = false;
+        }
     }
 
     keys

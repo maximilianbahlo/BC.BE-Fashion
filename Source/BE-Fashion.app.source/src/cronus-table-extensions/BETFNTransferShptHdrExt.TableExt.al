@@ -70,6 +70,12 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
             Caption = 'Source No.';
             Editable = false;
         }
+        field(5079201; "BET FN Scan into Qty. to Ship"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Scan into Qty. to Ship';
+            Editable = false;
+        }
     }
 
     trigger OnBeforeDelete()

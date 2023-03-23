@@ -8,9 +8,11 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
     local procedure OnBeforeReleaseTransferDoc_FN(var TransferHeader: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
+        BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
     begin
         // [general whs] Fill zone fields on transfer header on release.
         WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(TransferHeader);
+        BETFNRestackingMgt.AdjustTransferOrderQuantities(TransferHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", 'OnBeforeReopenTransferDoc', '', true, true)]

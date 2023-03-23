@@ -91,6 +91,11 @@ page 5594112 "BET FN Restacking List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Created by user.';
                 }
+                field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
+                }
             }
         }
         area(factboxes)

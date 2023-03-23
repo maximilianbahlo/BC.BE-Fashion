@@ -17,6 +17,9 @@ page 5594120 "BET FN Restacking Col. To-Loca"
         {
             repeater(Group)
             {
+                ShowAsTree = true;
+                IndentationColumn = Rec.Indentation;
+
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
@@ -55,6 +58,17 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Colour Code.';
+                }
+                field(Size; Rec.Size)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
+                    Visible = false;
                 }
                 field(ColourDescription; Rec."Colour Description")
                 {
