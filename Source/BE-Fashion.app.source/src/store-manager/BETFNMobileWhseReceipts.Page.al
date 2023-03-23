@@ -65,11 +65,8 @@ page 5407557 "BET FN Mobile Whse Receipts"
             {
                 ApplicationArea = All;
                 Caption = 'Create Scan Document';
-                ToolTip = 'Creates a new the scan document.';
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedOnly = true;
-                Image = NewDocument;
+                ToolTip = 'Creates a new scan document.';
+                Image = Check;
                 Gesture = RightSwipe;
 
                 trigger OnAction()
@@ -106,6 +103,32 @@ page 5407557 "BET FN Mobile Whse Receipts"
                     RunPageLink = "Whse. Receipt No." = FIELD("No.");
                     RunPageView = SORTING("Whse. Receipt No.");
                     ToolTip = 'View the quantity that has been posted as received.';
+                }
+            }
+            action("Scan Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Scan Documents';
+                Image = ShowList;
+                RunObject = Page "BET FN Scan Check List";
+                RunPageLink = "Source No." = field("No.");
+                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+            }
+        }
+        area(Promoted)
+        {
+            group(Navigate)
+            {
+                Caption = 'Navigate';
+                actionref("Scan Checks_Promoted"; "Scan Documents")
+                {
+                }
+            }
+            group(Process)
+            {
+                Caption = 'Process';
+                actionref("Scan Document_Promoted"; "BET FN Scan Document")
+                {
                 }
             }
         }

@@ -305,6 +305,18 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 }
             }
         }
+        addlast(navigation)
+        {
+            action("BET FN Scan Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Scan Documents';
+                Image = ShowList;
+                RunObject = Page "BET FN Scan Check List";
+                RunPageLink = "Source No." = field("No.");
+                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+            }
+        }
         addlast(Category_New)
         {
             actionref("BET FN Copy Document_Promoted"; "BET FN Copy Document")

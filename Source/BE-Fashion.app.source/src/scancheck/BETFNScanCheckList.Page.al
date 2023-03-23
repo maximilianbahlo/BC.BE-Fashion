@@ -4,12 +4,13 @@
 /// </summary>
 page 5407681 "BET FN Scan Check List"
 {
-    Caption = 'Scan Check';
+    Caption = 'Scan Documents';
     CardPageID = "BET FN Scan Check";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Scan Check Header";
-    UsageCategory = None;
+    UsageCategory = Lists;
+    ApplicationArea = All;
 
     layout
     {
@@ -41,7 +42,6 @@ page 5407681 "BET FN Scan Check List"
                     ApplicationArea = All;
                     Caption = 'Source Document';
                     Importance = Promoted;
-                    Visible = false;
                 }
                 field("Source No."; Rec."Source No.")
                 {
@@ -113,7 +113,6 @@ page 5407681 "BET FN Scan Check List"
                 {
                     Tooltip = 'Specifies the value of the Scan Finished field.';
                     ApplicationArea = All;
-                    Visible = false;
                 }
                 field("Scan Finished Date"; Rec."Scan Finished Date")
                 {
@@ -133,6 +132,76 @@ page 5407681 "BET FN Scan Check List"
 
     actions
     {
+        area(Navigation)
+        {
+            action("Open Source Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Open Source Document';
+
+                trigger OnAction()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    TranferReceiptHeader: Record "Transfer Receipt Header";
+                    WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+                    BETFNLabelPrintJobJeader: Record "BET FN Label Print Job Header";
+                    PhysInvtRecordHeader: Record "Phys. Invt. Record Header";
+                begin
+                    case Rec."Source Type" of
+                        Database::"Transfer Header":
+                            begin
+                                TransferHeader.Reset();
+                                TransferHeader.Get(Rec."Source No.");
+                                TransferHeader.SetRecFilter();
+                                Page.Run(Page::"Transfer Order", TransferHeader);
+                            end;
+                        Database::"Transfer Receipt Header":
+                            begin
+                                Message('Transfer Receipt Header');
+                                TranferReceiptHeader.Reset();
+                                TranferReceiptHeader.Get(Rec."Source No.");
+                                TranferReceiptHeader.SetRecFilter();
+                                Page.Run(Page::"Posted Transfer Receipt", TranferReceiptHeader);
+                            end;
+                        Database::"Warehouse Receipt Header":
+                            begin
+                                Message('Warehouse Receipt Header');
+                                WarehouseReceiptHeader.Reset();
+                                WarehouseReceiptHeader.Get(Rec."Source No.");
+                                WarehouseReceiptHeader.SetRecFilter();
+                                Page.Run(Page::"Warehouse Receipt", WarehouseReceiptHeader);
+                            end;
+                        Database::"BET FN Label Print Job Header":
+                            begin
+                                Message('BET FN Label Print Job Header');
+                                BETFNLabelPrintJobJeader.Reset();
+                                BETFNLabelPrintJobJeader.Get(Rec."Source No.");
+                                BETFNLabelPrintJobJeader.SetRecFilter();
+                                Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobJeader);
+                            end;
+                        Database::"Phys. Invt. Record Header":
+                            begin
+                                Message('Phys. Invt. Record Header');
+                                PhysInvtRecordHeader.Reset();
+                                PhysInvtRecordHeader.Get(Rec."Source No.");
+                                PhysInvtRecordHeader.SetRecFilter();
+                                Page.Run(Page::"Phys. Inventory Recording");
+                            end;
+                    end;
+                end;
+            }
+
+        }
+        area(Promoted)
+        {
+            group(Navigate)
+            {
+                Caption = 'Navigate';
+                actionref("Open Source Document_Promoted"; "Open Source Document")
+                {
+                }
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
@@ -241,8 +310,10 @@ page 5407681 "BET FN Scan Check List"
             InfoField4Vis_G := false;
         end;
 
-        RecordRef_LRR.Open(SourceTable_L);
-        CurrPage.Caption(RecordRef_LRR.Caption);
+        if SourceTable_L <> 0 then begin
+            RecordRef_LRR.Open(SourceTable_L);
+            CurrPage.Caption(RecordRef_LRR.Caption);
+        end;
     end;
 }
 
