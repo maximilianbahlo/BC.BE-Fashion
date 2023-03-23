@@ -87,7 +87,8 @@ page 5232591 "BET FN Item Request"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the location where the item request was accepted.';
-                    Editable = false;
+                    Importance = Additional;
+                    Editable = true;
 
                     trigger OnValidate()
                     begin

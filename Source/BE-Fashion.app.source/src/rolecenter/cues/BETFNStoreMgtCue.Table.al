@@ -363,6 +363,74 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(102; "Trans. Ords. from Item Rqsts"; Integer)
+        {
+            CalcFormula = count("Transfer Header" where("Transfer-to Code" = field("Location Filter"),
+                                                        "BET FN Source Type" = const(Database::"BET FN Item Request Header"),
+                                                         Status = FILTER(Released)));
+            Caption = 'Transfer Orders - Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(103; "Scan Checks WR All"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Warehouse Receipt Header"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks WR - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(104; "Scan Checks WR from PurchOrd"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Warehouse Receipt Header"),
+                                                                "Origin Source Type" = const(Database::"Purchase Line"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks WR - Purchase Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(105; "Scan Checks WR from TransOrd"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Warehouse Receipt Header"),
+                                                                "Origin Source Type" = const(Database::"Transfer Line"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks WR - Transfer Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(106; "Scan Checks WR from Item Rqst"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Warehouse Receipt Header"),
+                                                                "Origin Source Type" = const(Database::"Transfer Line"),
+                                                                "Origin Source Type2" = const("Item Request"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks WR - Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(107; "Scan Checks TO All"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Transfer Header"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks TO - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(108; "Scan Checks TO from Item Rqst"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Transfer Header"),
+                                                                "Origin Source Type" = const(Database::"BET FN Item Request Header"),
+                                                                "Scan Finished" = const(false)));
+            Caption = 'Scan Checks TO - Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
     }
 
     keys

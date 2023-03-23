@@ -52,6 +52,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
             WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Purchase Line")
         else begin
             WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
+            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
             AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
             WarehouseReceiptHeader_PT.Modify();
         end;
@@ -88,6 +89,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
             WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Transfer Line")
         else begin
             WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Transfer Line";
+            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
             AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
             WarehouseReceiptHeader_PT.Modify();
         end;
@@ -104,6 +106,8 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
             WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Sales Line")
         else begin
             WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Sales Line";
+            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
+            WarehouseReceiptHeader_PT."BET FN Source Subtype" := WarehouseRequest_PT."Source Subtype";
             AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
             WarehouseReceiptHeader_PT.Modify();
         end;

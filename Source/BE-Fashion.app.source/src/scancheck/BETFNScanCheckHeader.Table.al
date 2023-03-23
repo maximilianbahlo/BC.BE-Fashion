@@ -59,6 +59,16 @@ table 5407678 "BET FN Scan Check Header"
             TableRelation = Location;
             DataClassification = CustomerContent;
         }
+        field(18; "Origin Source Type"; Integer)
+        {
+            Caption = 'Origin Source Type';
+            DataClassification = CustomerContent;
+        }
+        field(19; "Origin Source Type2"; Enum "BET FN Trans Order Source Type")
+        {
+            Caption = 'Origin Source Type 2';
+            DataClassification = CustomerContent;
+        }
         field(20; "Creation Date"; DateTime)
         {
             Caption = 'Creation Date';

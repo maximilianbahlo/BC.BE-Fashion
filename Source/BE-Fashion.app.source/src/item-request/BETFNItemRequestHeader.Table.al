@@ -44,7 +44,7 @@ table 5079283 "BET FN Item Request Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = "Warehouse Employee"."Location Code";
+            TableRelation = Location;
 
             trigger OnValidate()
             begin

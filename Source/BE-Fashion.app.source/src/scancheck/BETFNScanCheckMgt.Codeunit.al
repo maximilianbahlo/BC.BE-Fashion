@@ -101,6 +101,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."New Document Location Code" := TransferHeader_PT."Transfer-to Code";
         ScanCheckHeader_LT."Store Location Code" := TransferHeader_PT."Transfer-from Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := TransferLine_LT.IsEmpty;
+        ScanCheckHeader_LT."Origin Source Type" := TransferHeader_PT."BET FN Source Type";
+        ScanCheckHeader_LT."Origin Source Type2" := TransferHeader_PT."BET FN Source Type2";
         ScanCheckHeader_LT.Modify();
 
         if TransferLine_LT.FindSet() then begin
@@ -236,6 +238,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Only Qty. Recorded avail." := WarehouseReceiptLine_LT.IsEmpty;
         if WarehouseReceiptHeader_PT."BET FN Source Type" = Database::"Purchase Line" then
             ScanCheckHeader_LT."Vendor Shipment No." := WarehouseReceiptHeader_PT."Vendor Shipment No.";
+        ScanCheckHeader_LT."Origin Source Type" := WarehouseReceiptHeader_PT."BET FN Source Type";
+        ScanCheckHeader_LT."Origin Source Type2" := WarehouseReceiptHeader_PT."BET FN TO Source Type2";
         ScanCheckHeader_LT.Modify();
 
         if WarehouseReceiptLine_LT.FindSet() then begin

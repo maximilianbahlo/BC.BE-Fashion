@@ -317,9 +317,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079451; "BET FN TO Source Type2"; Enum "BET FN Trans Order Source Type")
         {
             FieldClass = FlowField;
-            CalcFormula = Lookup("Transfer Header"."BET FN Source Type2" WHERE("BET FN Source No" = FIELD("No."),
-                                                                              "BET FN Source Type" = CONST(Database::"Transfer Line"),
-                                                                              "BET FN Source Type2" = CONST("Item Request")));
+            CalcFormula = Lookup("Transfer Header"."BET FN Source Type2" WHERE("No." = FIELD("BET FN Source No")));
             Caption = 'Transfer Order Source Type';
             Editable = false;
         }

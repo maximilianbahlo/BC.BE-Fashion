@@ -44,6 +44,22 @@ page 5407542 "BET FN Mob Storemanager Setup"
             {
                 ToolTip = 'Specifies if the inventory will be calculated.';
             }
+            field("Show Warehouse Receipt tiles"; Rec."Show Warehouse Receipt tiles")
+            {
+                ToolTip = 'Specifies if Warehouse Receipt tiles will be shown in the Role Center.';
+            }
+            field("Show Transfer Order tiles"; Rec."Show Transfer Order tiles")
+            {
+                ToolTip = 'Specifies if Transfer Order tiles will be shown in the Role Center.';
+            }
+            field("Show Scan Check WR tiles"; Rec."Show Scan Check WR tiles")
+            {
+                ToolTip = 'Specifies if Scan Check (Warehouse Receipt) tiles will be shown in the Role Center.';
+            }
+            field("Show Scan Check TO tiles"; Rec."Show Scan Check TO tiles")
+            {
+                ToolTip = 'Specifies if Scan Check (Transfer Order) tiles will be shown in the Role Center.';
+            }
         }
     }
 

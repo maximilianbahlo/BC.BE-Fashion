@@ -19,6 +19,11 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             Caption = 'Type of Location Sorting';
         }
+        field(3; "Show Inventory"; Boolean)
+        {
+            Caption = 'Show Inventory';
+            DataClassification = CustomerContent;
+        }
         field(10; "Allow Pr. Ship. Lbl Pb./Rest."; Boolean)
         {
             DataClassification = CustomerContent;
@@ -29,7 +34,6 @@ table 5079317 "BET FN Mob Storemanager Setup"
             Caption = 'Price Mgt Completed Date Formula';
             DataClassification = CustomerContent;
             InitValue = '-30D';
-
         }
         field(12; "Pull Backs Compl Date Formula"; DateFormula)
         {
@@ -49,10 +53,29 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             TableRelation = "BET FN Label Type";
         }
-        field(3; "Show Inventory"; Boolean)
+        field(15; "Show Warehouse Receipt tiles"; Boolean)
         {
-            Caption = 'Show Inventory';
+            Caption = 'Show Warehouse Receipt tiles';
             DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(16; "Show Transfer Order tiles"; Boolean)
+        {
+            Caption = 'Show Transfer Order tiles';
+            DataClassification = CustomerContent;
+            InitValue = false;
+        }
+        field(17; "Show Scan Check WR tiles"; Boolean)
+        {
+            Caption = 'Show Scan Check (Warehouse Receipt) tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(18; "Show Scan Check TO tiles"; Boolean)
+        {
+            Caption = 'Show Scan Check (Transfer Order) tiles';
+            DataClassification = CustomerContent;
+            InitValue = false;
         }
     }
 
