@@ -36,7 +36,7 @@ page 5581080 "BET FN Whse. Rcpt. Fr. Sub"
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the total quantity of items that are in the goods receipt package.';
+                    ToolTip = 'Specifies the total quantity of items that are in the whse. receipt package.';
                     Editable = false;
                 }
             }

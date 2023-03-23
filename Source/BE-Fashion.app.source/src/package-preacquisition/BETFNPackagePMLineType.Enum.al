@@ -5,7 +5,7 @@ enum 5581062 "BET FN Package P. M. Line Type"
 
     value(0; Empty)
     {
-        Caption = '';
+        Caption = ' ';
     }
 
     value(1; "Order Quantity")

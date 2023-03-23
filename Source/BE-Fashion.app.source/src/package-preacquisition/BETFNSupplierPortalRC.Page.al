@@ -1,7 +1,7 @@
 page 5581077 "BET FN Supplier Portal RC"
 {
     PageType = RoleCenter;
-    Caption = 'Suppier Portal';
+    Caption = 'Supplier Portal';
 
     layout
     {
@@ -57,7 +57,7 @@ page 5581077 "BET FN Supplier Portal RC"
             action("BET FN Whse. Rcpt. Fr. Lists")
             {
                 Caption = 'Warehouse Receipt Freight Lists';
-                ToolTip = 'Opens a list of Warehouse Rreceipt Freight Lists';
+                ToolTip = 'Opens a list of Warehouse Receipt Freight Lists.';
                 ApplicationArea = All;
                 RunObject = page "BET FN Whse. Rcpt. Fr. Lists";
             }

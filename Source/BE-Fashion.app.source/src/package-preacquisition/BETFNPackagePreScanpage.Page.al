@@ -81,7 +81,7 @@ page 5581071 "BET FN Package Pre. Scanpage"
                 field("Gross Weight"; Rec."Gross Weight")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies which default net gross the packages should have in kg.';
+                    ToolTip = 'Specifies which default gross weight the packages should have in kg.';
                     QuickEntry = false;
                 }
                 field("Quantity Factor"; Rec."Quantity Factor")

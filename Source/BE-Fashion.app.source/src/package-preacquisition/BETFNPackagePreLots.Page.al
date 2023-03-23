@@ -28,7 +28,7 @@ page 5581067 "BET FN Package Pre. Lots"
                 field("Qty. per Package Unit"; Rec."Qty. per Package Unit")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the quantity of items in this.';
+                    ToolTip = 'Specifies the quantity of items per package.';
                     Editable = false;
                 }
                 field("No. of Lots"; Rec."No. of Lots")

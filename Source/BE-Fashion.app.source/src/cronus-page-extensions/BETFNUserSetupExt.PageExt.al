@@ -70,7 +70,7 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             field("BET FN Vendor No."; Rec."BET FN Vendor No.")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the vendor no. of the user in the supplier portal';
+                ToolTip = 'Specifies the vendor no. of the user in the supplier portal.';
             }
             #endregion [package-preacquisition]
         }
