@@ -126,6 +126,15 @@ page 5594115 "BET FN Restacking Outbound"
                         CurrPage.Update(false);
                     end;
                 }
+                field(SortingOfSequence; Rec."Sorting of Sequence")
+                {
+                    ToolTip = 'Specifies the Sorting of Sequence.';
+                    ApplicationArea = All;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '21.4';
+                    ObsoleteReason = 'Page is a tree view an cannot be sorted.';
+                }
                 field(FirstToLocation; Rec."First To-Location")
                 {
                     ToolTip = 'Specifies the First To-Location.';
