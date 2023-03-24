@@ -24,6 +24,16 @@ table 5079317 "BET FN Mob Storemanager Setup"
             Caption = 'Show Inventory';
             DataClassification = CustomerContent;
         }
+        field(4; "Contact Statistic Source Type"; Enum "BET FN Cont Stat Source Type")
+        {
+            Caption = 'Contact Statistic Source Type';
+            DataClassification = CustomerContent;
+        }
+        field(5; "Show Setup"; Boolean)
+        {
+            Caption = 'Show Setup Tile';
+            DataClassification = CustomerContent;
+        }
         field(10; "Allow Pr. Ship. Lbl Pb./Rest."; Boolean)
         {
             DataClassification = CustomerContent;

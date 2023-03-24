@@ -19,10 +19,10 @@ page 5232692 "BET FN Mobile Item Inf Scn"
             {
                 ApplicationArea = All;
 
-                trigger OnReady()
-                begin
-                    CurrPage.FocusHandler.Focus(Instance.FieldCaption(Instance.Barcode));
-                end;
+                // trigger OnReady()
+                // begin
+                //     CurrPage.FocusHandler.Focus(Instance.FieldCaption(Instance.Barcode));
+                // end;
             }
             field(Barcode; Instance.Barcode)
             {

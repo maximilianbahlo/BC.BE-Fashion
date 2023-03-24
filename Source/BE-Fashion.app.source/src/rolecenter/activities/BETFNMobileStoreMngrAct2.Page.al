@@ -61,7 +61,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         var
                             BETFNFashionSetup: Record "BET FN Fashion Setup";
                             BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
-                            BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
                             Location: Record Location;
                             UserSetup: Record "User Setup";
                             BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -78,7 +77,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                                 SalesCode := BETFNFashionSetup."Retail Price Group";
                             end;
 
-                            BETFNMobStoremanagerSetup.Get();
                             UserSetup.Get(UserId);
 
                             BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, 0, 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
@@ -123,6 +121,16 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         RunObject = Page "BET FN Mobile Contact Creation";
                         RunPageMode = Create;
                     }
+                    action("Mobile Storemanager Setup")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Setup';
+                        ToolTip = 'Opens the mobile storemanager setup.';
+                        Image = TileSettings;
+                        RunObject = Page "BET FN Mob Storemanager Setup";
+                        RunPageMode = View;
+                        Visible = SetupVisible;
+                    }
                 }
             }
         }
@@ -136,25 +144,22 @@ page 5407560 "BET FN Mobile Storemngr Act2"
             Rec.Insert();
         end;
 
+        BETFNMobStoremanagerSetup.Get();
         GetFilterValues();
     end;
 
     var
-        LocationFilter: Text;
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+        SetupVisible: Boolean;
         CentralLocationFilter: Text;
+        LocationFilter: Text;
 
     procedure GetFilterValues()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
-        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
-        PullBacksComplDateFilter, RestackingComplDateFilter : Date;
-        PriceMgtComplDateFilter, RejectionDateFilter : DateTime;
-        ReplenishmentFilter: Text;
     begin
         LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
+
+        SetupVisible := BETFNMobStoremanagerSetup."Show Setup";
     end;
 }

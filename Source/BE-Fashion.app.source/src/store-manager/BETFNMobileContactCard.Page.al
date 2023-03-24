@@ -206,6 +206,12 @@ page 5407562 "BET FN Mobile Contact Card"
             {
                 ApplicationArea = Basic, Suite;
             }
+            part(BETFNContactFactBox; "BET FN Contact FactBox")
+            {
+                ApplicationArea = RelationshipMgmt;
+                SubPageLink = "No." = field("No."),
+                              "Date Filter" = field("Date Filter");
+            }
         }
     }
 

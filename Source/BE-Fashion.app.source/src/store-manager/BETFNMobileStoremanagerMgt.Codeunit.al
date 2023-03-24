@@ -1,0 +1,307 @@
+codeunit 5594150 "BET FN Mobile Storemanager Mgt"
+{
+    trigger OnRun()
+    begin
+
+    end;
+
+    procedure GetContactSalesValues(SourceType: Enum "BET FN Cont Stat Source Type"; ContactNo: Code[20]; var Qty: Decimal; var Amount: Decimal; DateFrom: Date; DateTo: Date)
+    var
+        ValueEntry: Record "Value Entry";
+    begin
+        Qty := 0;
+        Amount := 0;
+
+        FilterEntries(ValueEntry, Database::Contact, SourceType, ContactNo, DateFrom, DateTo);
+
+        if not ValueEntry.IsEmpty then begin
+            ValueEntry.CalcSums("Item Ledger Entry Quantity", "Sales Amount (Actual)", "Sales Amount (Expected)");
+            Qty := ValueEntry."Item Ledger Entry Quantity" * -1;
+            Amount := ValueEntry."Sales Amount (Actual)" + ValueEntry."Sales Amount (Expected)";
+        end;
+    end;
+
+    procedure GetContactStatistic(SourceType: Enum "BET FN Cont Stat Source Type"; ContactNo: Code[20]; var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; DateFrom: Date; DateTo: Date)
+    var
+        ValueEntry: Record "Value Entry";
+        Item: Record Item;
+        SizesAssigned: Record "BET FN Sizes Assigned";
+        ItemCategory: Record "Item Category";
+        Location: Record Location;
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        LastEntry: Integer;
+        Qty: Decimal;
+        Amount: Decimal;
+    begin
+        if not BETFNContactStatisticView.IsTemporary then
+            exit;
+        BETFNContactStatisticView.Reset;
+        BETFNContactStatisticView.DeleteAll;
+
+        FilterEntries(ValueEntry, Database::Contact, SourceType, ContactNo, DateFrom, DateTo);
+
+        if ValueEntry.FindSet then begin
+            repeat
+                Qty := ValueEntry."Item Ledger Entry Quantity" * -1;
+                Amount := ValueEntry."Sales Amount (Actual)" + ValueEntry."Sales Amount (Expected)";
+
+                if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::Item, ValueEntry."Item No.", '', Qty, Amount, LastEntry) then begin
+                    if Item."No." <> ValueEntry."Item No." then begin
+                        Item.Get(ValueEntry."Item No.");
+                        Item.CalcFields("BET FN Item Category Desc");
+                    end;
+                    BETFNContactStatisticView.Description := Item.Description;
+                    BETFNContactStatisticView."Brick View 1" := Item."No.";
+                    BETFNContactStatisticView."Brick View 2" := Item.Description;
+                    BETFNContactStatisticView."Brick View 3" := Qty;
+                    BETFNContactStatisticView."Brick View 4" := Item."BET FN Item Category Desc";
+                    BETFNContactStatisticView."Brick View 5" := Amount;
+                    BETFNContactStatisticView."Brick View 6" := '';
+                    BETFNContactStatisticView.Modify;
+                end;
+                if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"BET FN Sizes Assigned", ValueEntry."BET FN Size Run", ValueEntry."BET FN Size", Qty, Amount, LastEntry) then begin
+                    if (SizesAssigned."Size Run" <> ValueEntry."BET FN Size Run") and (SizesAssigned.Size <> ValueEntry."BET FN Size") then
+                        SizesAssigned.Get(ValueEntry."BET FN Size Run", ValueEntry."BET FN Size");
+                    BETFNContactStatisticView.Description := SizesAssigned."Size Run" + ' ' + SizesAssigned.Size;
+                    BETFNContactStatisticView."Brick View 1" := SizesAssigned."Size Run";
+                    BETFNContactStatisticView."Brick View 2" := SizesAssigned.Size;
+                    BETFNContactStatisticView."Brick View 3" := Qty;
+                    BETFNContactStatisticView."Brick View 4" := '';
+                    BETFNContactStatisticView."Brick View 5" := Amount;
+                    BETFNContactStatisticView."Brick View 6" := '';
+                    BETFNContactStatisticView.Modify;
+                end;
+                if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"Item Category", ValueEntry."BET FN Item Category Code", '', Qty, Amount, LastEntry) then begin
+                    if ItemCategory.Code <> ValueEntry."BET FN Item Category Code" then begin
+                        ItemCategory.Get(ValueEntry."BET FN Item Category Code");
+                        // ItemCategory.CalcFields("Main Waregroup Description");
+                    end;
+                    BETFNMainWaregroup.Get(ItemCategory."BET FN Main Waregroup");
+                    BETFNContactStatisticView.Description := ItemCategory.Description;
+                    BETFNContactStatisticView."Brick View 1" := ItemCategory.Code;
+                    BETFNContactStatisticView."Brick View 2" := ItemCategory.Description;
+                    BETFNContactStatisticView."Brick View 3" := Qty;
+                    // BETFNContactStatisticView."Brick View 4" := ItemCategory."Main Waregroup Description";
+                    BETFNContactStatisticView."Brick View 4" := BETFNMainWaregroup.Description;
+                    BETFNContactStatisticView."Brick View 5" := Amount;
+                    BETFNContactStatisticView."Brick View 6" := '';
+                    BETFNContactStatisticView.Modify;
+                end;
+                if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::Location, ValueEntry."Location Code", '', Qty, Amount, LastEntry) then begin
+                    if Location.Code <> ValueEntry."Location Code" then
+                        Location.Get(ValueEntry."Location Code");
+                    BETFNContactStatisticView.Description := Location.Name;
+                    BETFNContactStatisticView."Brick View 1" := Location.Code;
+                    BETFNContactStatisticView."Brick View 2" := Location.Name;
+                    BETFNContactStatisticView."Brick View 3" := Qty;
+                    BETFNContactStatisticView."Brick View 4" := Location."Name 2";
+                    BETFNContactStatisticView."Brick View 5" := Amount;
+                    BETFNContactStatisticView."Brick View 6" := '';
+                    BETFNContactStatisticView.Modify;
+                end;
+                if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"Item Ledger Entry", Format(ValueEntry."Entry No."), '', Qty, Amount, LastEntry) then begin
+                    if Item."No." <> ValueEntry."Item No." then
+                        Item.Get(ValueEntry."Item No.");
+                    BETFNContactStatisticView.Description := ValueEntry.Description;
+                    BETFNContactStatisticView."Item No." := ValueEntry."Item No.";
+                    BETFNContactStatisticView."Variant Code" := ValueEntry."Variant Code";
+                    BETFNContactStatisticView."Posting Date" := ValueEntry."Posting Date";
+                    BETFNContactStatisticView."Location Code" := ValueEntry."Location Code";
+                    BETFNContactStatisticView."Brick View 1" := Format(ValueEntry."Posting Date");
+                    BETFNContactStatisticView."Brick View 2" := Item.Description;
+                    BETFNContactStatisticView."Brick View 3" := Qty;
+                    BETFNContactStatisticView."Brick View 4" := ValueEntry."BET FN Size";
+                    BETFNContactStatisticView."Brick View 5" := Amount;
+                    if (ColoursAssigned."Item No." <> ValueEntry."Item No.") and (ColoursAssigned."Colour Code" <> ValueEntry."BET FN Colour") then
+                        if ColoursAssigned.Get(ValueEntry."Item No.", ValueEntry."BET FN Colour") then
+                            BETFNContactStatisticView."Brick View 6" := ColoursAssigned."Colour Description";
+                    BETFNContactStatisticView.Modify;
+                end;
+            //IF CheckStoreStatisticEntry(BETFNContactStatisticView,DATABASE::"POS Receipt",FORMAT(ValueEntry."Receipt No."),FORMAT(ValueEntry."POS Process No."),Qty,Amount,LastEntry) THEN BEGIN
+            // if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"POS Receipt", Format(ValueEntry."Document No."), Format(ValueEntry."External Document No."), Qty, Amount, LastEntry) then begin
+            //     BETFNContactStatisticView."Posting Date" := ValueEntry."Posting Date";
+            //     BETFNContactStatisticView."Location Code" := ValueEntry."Location Code";
+            //     Location.Get(ValueEntry."Location Code");
+            //     BETFNContactStatisticView."Source No." := Location.Name;
+            //     BETFNContactStatisticView.Description := Format(ValueEntry."Posting Date");
+            //     BETFNContactStatisticView."Brick View 1" := Format(ValueEntry."Posting Date");
+            //     BETFNContactStatisticView."Brick View 2" := ValueEntry."Location Code";
+            //     BETFNContactStatisticView."Brick View 3" := Qty;
+            //     BETFNContactStatisticView."Brick View 4" := '';
+            //     BETFNContactStatisticView."Brick View 5" := Amount;
+            //     BETFNContactStatisticView."Brick View 6" := '';
+            //     BETFNContactStatisticView.Modify;
+            // end;
+            until ValueEntry.Next = 0;
+        end;
+    end;
+
+    procedure GetNoOfStoreStatisticEntries(var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; SourceTable: Integer): Integer
+    begin
+        BETFNContactStatisticView.Reset;
+        BETFNContactStatisticView.SetRange("Source Table", SourceTable);
+        exit(BETFNContactStatisticView.Count);
+    end;
+
+    procedure GetSalesperson(ShowError: Boolean): Code[20]
+    var
+        UserSetup: Record "User Setup";
+        SalespersonPurchaser: Record "Salesperson/Purchaser";
+        UserNotFoundErr: Label 'No %2 found for User %1.';
+        NoSalesPerErr: Label 'User %1 has no salesperson assigned in %2.';
+        SalesPersNotFoundErr: Label 'Salesperson %1 not found.';
+    begin
+        if not UserSetup.Get(UserId()) then begin
+            if ShowError then
+                Error(UserNotFoundErr, UserSetup.TableCaption(), UserId())
+            else
+                exit('');
+        end;
+
+        if UserSetup."Salespers./Purch. Code" = '' then begin
+            if ShowError then
+                Error(NoSalesPerErr, UserId(), UserSetup.TableCaption())
+            else
+                exit('');
+        end;
+
+        if not SalespersonPurchaser.Get(UserSetup."Salespers./Purch. Code") then begin
+            if ShowError then
+                Error(SalesPersNotFoundErr)
+            else
+                exit('');
+        end;
+
+        exit(SalespersonPurchaser.Code);
+    end;
+
+    procedure GetStore(ShowError: Boolean): Code[10]
+    var
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+    begin
+        exit(BETFNPackageScanMgt.GetDefaultLocation(UserId(), ShowError));
+    end;
+
+    procedure OpenItemInfoMatrix(var Item: Record Item; ShowInventory: Boolean; ShowSales: Boolean; ShowPurchOrder: Boolean)
+    var
+        BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
+    begin
+        Clear(BETFNMobileInventoryMatrix);
+        BETFNMobileInventoryMatrix.SetItemNoFilter(Item."No.");
+        if Item.GetFilter("BET FN Colour Filter") <> '' then
+            BETFNMobileInventoryMatrix.SetColourFilter(Item.GetFilter("BET FN Colour Filter"));
+
+        if Item.GetFilter("BET FN Size Run Filter") <> '' then
+            BETFNMobileInventoryMatrix.SetSizeRunFilter(Item.GetFilter("BET FN Size Run Filter"));
+
+        if Item.GetFilter("Location Filter") <> '' then
+            BETFNMobileInventoryMatrix.SetSizeRunFilter(Item.GetFilter("Location Filter"));
+
+        BETFNMobileInventoryMatrix.SetSkipSales(not ShowSales);
+        BETFNMobileInventoryMatrix.SetSkipPurchases(not ShowPurchOrder);
+        BETFNMobileInventoryMatrix.Run();
+    end;
+
+    procedure ShowStoreStatisticEntries(var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; SourceTable: Integer; Contact: Code[20])
+    var
+        BETFNContactStatisticViewPage: Page "BET FN Contact Statistic View";
+        BETFNTempItemList: Page "BET FN Temp Item List";
+    begin
+        if SourceTable = Database::Item then begin
+            BETFNTempItemList.SetItemsFromStatisticView(BETFNContactStatisticView);
+            BETFNTempItemList.Run;
+            exit;
+        end;
+
+        BETFNContactStatisticView.Reset;
+        BETFNContactStatisticViewPage.SetParam(BETFNContactStatisticView, SourceTable, Contact);
+        if SourceTable = Database::"Item Ledger Entry" then begin
+            BETFNContactStatisticViewPage.LookupMode(true);
+            if BETFNContactStatisticViewPage.RunModal = Action::LookupOK then;
+        end else
+            BETFNContactStatisticViewPage.Run;
+    end;
+
+    local procedure CheckStoreStatisticEntry(var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; SourceTable: Integer; SourceNo: Code[20]; SourceNo2: Code[20]; Qty: Decimal; Amount: Decimal; var LastEntry: Integer): Boolean
+    begin
+        if (SourceTable = 0) then
+            exit(false);
+
+        if SourceNo = '' then
+            exit(false);
+
+        case SourceTable of
+            Database::"BET FN Sizes Assigned":
+                if SourceNo2 = '' then
+                    exit(false);
+        end;
+
+        if LastEntry = 0 then begin
+            BETFNContactStatisticView.Reset;
+            if BETFNContactStatisticView.FindLast then
+                LastEntry := BETFNContactStatisticView."Entry No.";
+        end;
+
+        BETFNContactStatisticView.Reset;
+        // if SourceTable = Database::"POS Receipt" then begin
+        //     BETFNContactStatisticView.SetRange("Receipt No.", SourceNo + SourceNo2);
+        // end else begin
+        BETFNContactStatisticView.SetRange("Source No.", SourceNo);
+        BETFNContactStatisticView.SetRange("Source No. 2", SourceNo2);
+        // end;
+        BETFNContactStatisticView.SetRange("Source Table", SourceTable);
+        if not BETFNContactStatisticView.Find('-') then begin
+            BETFNContactStatisticView.Init;
+            LastEntry += 1;
+            BETFNContactStatisticView."Entry No." := LastEntry;
+            BETFNContactStatisticView."Source Table" := SourceTable;
+            // if SourceTable = Database::"POS Receipt" then begin
+            //     BETFNContactStatisticView."Receipt No." := SourceNo + SourceNo2;
+            // end else begin
+            BETFNContactStatisticView."Source No." := SourceNo;
+            BETFNContactStatisticView."Source No. 2" := SourceNo2;
+            // end;
+            BETFNContactStatisticView.Quantity := Qty;
+            BETFNContactStatisticView."Sales Amount" := Amount;
+            BETFNContactStatisticView.Insert;
+            exit(true);
+        end else begin
+            BETFNContactStatisticView.Quantity += Qty;
+            BETFNContactStatisticView."Sales Amount" += Amount;
+            BETFNContactStatisticView.Modify;
+            exit(false);
+        end;
+    end;
+
+    local procedure FilterEntries(var ValueEntry: Record "Value Entry"; SourceTable: Integer; SourceType: Enum "BET FN Cont Stat Source Type"; SourceNo: Code[20]; DateFrom: Date; DateTo: Date)
+    begin
+        case SourceTable of
+            Database::Contact:
+                begin
+                    case SourceType of
+                        SourceType::Contact:
+                            begin
+                                ValueEntry.SetRange("BET FN Contact No", SourceNo);
+                            end;
+                        SourceType::Customer:
+                            begin
+                                ValueEntry.SetRange("Source Type", ValueEntry."Source Type"::Customer);
+                                ValueEntry.SetRange("Source No.", SourceNo);
+                            end;
+                    end;
+                    ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+                end;
+            Database::Location:
+                begin
+                    ValueEntry.SetRange("Location Code", SourceNo);
+                    ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::Sale);
+                end;
+        end;
+        if (DateFrom <> 0D) or (DateTo <> 0D) then begin
+            if DateTo = 0D then
+                DateTo := Today;
+            ValueEntry.SetRange("Posting Date", DateFrom, DateTo);
+        end;
+    end;
+}
