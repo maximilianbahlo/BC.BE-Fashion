@@ -429,7 +429,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
 
-    local procedure CreateItemColourLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; ColourCode_P: Code[10]; Qty_P: Decimal; var LineNo_P: Integer): Boolean
+    local procedure CreateItemColourLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ScanCheckHeader_PT: Record "BET FN Scan Check Header"; ItemNo_P: Code[20]; ColourCode_P: Code[35]; Qty_P: Decimal; var LineNo_P: Integer): Boolean
     begin
         ScanCheckLine_PT.Reset();
         ScanCheckLine_PT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
