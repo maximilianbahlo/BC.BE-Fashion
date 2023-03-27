@@ -95,6 +95,11 @@ table 5079334 "BET FN Price Notif. Buffer"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(16; "Reduction Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Reduction Date';
+        }
     }
 
     keys

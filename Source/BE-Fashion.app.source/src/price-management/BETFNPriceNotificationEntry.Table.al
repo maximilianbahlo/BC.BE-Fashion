@@ -83,6 +83,11 @@ table 5079319 "BET FN Price Notif. Entry"
             DataClassification = CustomerContent;
             Caption = 'Status';
         }
+        field(13; "Reduction Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Reduction Date';
+        }
     }
 
     keys

@@ -65,6 +65,11 @@ page 5407561 "BET FN Price Notif. Entries"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Transfer Inventory.';
                 }
+                field("Reduction Date"; Rec."Reduction Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Date.';
+                }
                 field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
                     ApplicationArea = All;

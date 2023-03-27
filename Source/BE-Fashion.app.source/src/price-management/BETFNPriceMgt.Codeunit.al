@@ -624,6 +624,7 @@ codeunit 5079252 "BET FN Price Mgt"
                         PriceNotifEntry_LT."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
                         PriceNotifEntry_LT."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
                         PriceNotifEntry_LT.Status := PriceNotifEntry_LT.Status::Open;
+                        PriceNotifEntry_LT."Reduction Date" := PriceMgtDetailLine_PT."Reduction Date";
                         OnBeforePriceNotifEntryInsert(PriceNotifEntry_LT, PriceMgtDetailLine_PT);
                         PriceNotifEntry_LT.Insert();
                     end;

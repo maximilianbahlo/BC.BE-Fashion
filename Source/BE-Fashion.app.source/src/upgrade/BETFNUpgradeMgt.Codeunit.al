@@ -60,6 +60,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             SetDefaultLabelReportID();
             UpgradeTagMgt.SetUpgradeTag(GetDefaultLabelReportIDTag());
         end;
+
+        // Add Reduction Date to Price Notification Entries
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceNotifReductionDateTag()) then begin
+            UpdatePriceNotifReductionDate();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceNotifReductionDateTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -380,6 +386,36 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion sanction
 
+    #region price notification entries
+    local procedure UpdatePriceNotifReductionDate()
+    var
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+    begin
+        if BETFNPriceNotifEntry.FindSet(true, false) then
+            repeat
+                if BETFNPriceNotifEntry."Reduction Date" = 0D then begin
+                    if BETFNPriceMgtHeader.Get(BETFNPriceNotifEntry."Document No.") then
+                        BETFNPriceNotifEntry."Reduction Date" := BETFNPriceMgtHeader."Reduction Date"
+                    else begin
+                        BETFNPostedPriceMgtHeader.SetRange("Source Document No.", BETFNPriceNotifEntry."Document No.");
+                        if BETFNPostedPriceMgtHeader.FindLast() then
+                            BETFNPriceNotifEntry."Reduction Date" := BETFNPostedPriceMgtHeader."Reduction Date";
+                    end;
+                    BETFNPriceNotifEntry.Modify();
+                end;
+            until BETFNPriceNotifEntry.Next() = 0;
+    end;
+
+    local procedure GetUpdatePriceNotifReductionDateTag(): Text
+    begin
+        // #24068
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-24068-AddReductionDate-20230327');
+    end;
+    #endregion price notification entries
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -393,6 +429,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateLabelTypeProcessTag());
         PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
         PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
+        PerCompanyUpgradeTags.Add(GetUpdatePriceNotifReductionDateTag());
     end;
 
 }

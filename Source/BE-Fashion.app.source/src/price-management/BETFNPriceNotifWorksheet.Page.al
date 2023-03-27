@@ -78,6 +78,12 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Tooltip = 'Specifies the Transfer Inventory.';
                     Editable = false;
                 }
+                field("Reduction Date"; Rec."Reduction Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Date.';
+                    Editable = false;
+                }
                 field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
                     ApplicationArea = All;
@@ -365,6 +371,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Rec.Indentation := 1;
                     Location.Get(BETFNPriceNotifEntry."Location Code");
                     Rec.Description := Location.Name;
+                    Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
                     Rec.Insert();
                 end;
 
@@ -385,6 +392,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     BETFNPriceNotifEntry2.LockTable();
                     if BETFNPriceNotifEntry2.IsEmpty() then
                         Rec.Status := Rec.Status::Completed;
+                    Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
                     Rec.Insert();
                 end;
 
@@ -406,6 +414,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Rec.Status := BETFNPriceNotifEntry.Status;
                 Item.Get(BETFNPriceNotifEntry."Item No.");
                 Rec.Description := Item.Description;
+                Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
                 Rec.Insert();
 
                 xDocumentNo := BETFNPriceNotifEntry."Document No.";
@@ -429,9 +438,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
         TempBETFNPriceNotifBuffer.DeleteAll();
         repeat
             if Rec."Line Type" = Rec."Line Type"::Item then begin
-                TempBETFNPriceNotifBuffer.init;
+                TempBETFNPriceNotifBuffer.Init();
                 TempBETFNPriceNotifBuffer.TransferFields(Rec);
-                TempBETFNPriceNotifBuffer.insert;
+                TempBETFNPriceNotifBuffer.Insert();
             end;
         until Rec.next() = 0;
         BETFNLabelPrintJobMgt.CreateMultiplePrintJobsFromPriceNotifications(TempBETFNPriceNotifBuffer);
@@ -445,7 +454,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
             case Rec.Status of
                 Rec.Status::Completed:
                     begin
-                        
+
                         Rec.Status := xRec.Status;
                         BETFNPriceMgt.CompleteOpenYesNo(Rec, true);
                     end;
