@@ -118,10 +118,16 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     end;
 
     procedure CheckPurchRcptLine_FN(var PurchRcptLine_PT: Record "Purch. Rcpt. Line")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        AutoRepostingErr: Label 'Automatic reposting must not be undone for consignment returns.';
     begin
         // beterna SKe 15.07.2019
         // Fashion Checks
         PurchRcptLine_PT.TestField("BET FN Quantity In Invoice", 0);
+        BETFNEDISetup.Get();
+        if PurchRcptLine_PT."BET FN Order Type Variable" = BETFNEDISetup."Def. Order Type Purch. Diff" then
+            Error(AutoRepostingErr);
     end;
 }
 

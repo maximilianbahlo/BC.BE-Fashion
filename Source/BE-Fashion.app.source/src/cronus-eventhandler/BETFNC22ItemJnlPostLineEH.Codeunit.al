@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 22 "Item Jnl.-Post Line".
-/// Modules: [cronus-object-functions] [stock-value] [edi] [replenishment] [advice] [LDIFF] [in-season-controlling]
+/// Modules: [cronus-object-functions] [consignment] [stock-value] [edi] [replenishment] [advice] [LDIFF] [in-season-controlling]
 /// </summary>
 codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
 {

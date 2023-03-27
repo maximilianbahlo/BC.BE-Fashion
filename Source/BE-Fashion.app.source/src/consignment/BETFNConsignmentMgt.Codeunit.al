@@ -1385,7 +1385,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
             PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
             if PurchaseLine_LT.FindLast() then
-                NextLineNo_P := NextLineNo_P + 10000
+                NextLineNo_P := PurchaseLine_LT."Line No." + 10000
             else
                 NextLineNo_P := 10000;
         end;
@@ -1419,7 +1419,73 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         PurchaseLine_LT."Return Reason Code" := ReturnReasonCode_P;
 
+        PurchaseLine_LT.Validate("Appl.-to Item Entry", EDIExportEntry_PT."Item Ledger Entry No.");
+
         PurchaseLine_LT.Insert();
+    end;
+
+    procedure CheckApplToItemLedgEntry(var PurchaseLine: Record "Purchase Line") Result: Code[10]
+    var
+        ItemLedgEntry: Record "Item Ledger Entry";
+        ApplyRec: Record "Item Application Entry";
+        UOMMgt: Codeunit "Unit of Measure Management";
+        ReturnedQty: Decimal;
+        RemainingtobeReturnedQty: Decimal;
+        Text001: Label 'must be positive.';
+        Text002: Label 'must be negative.';
+        Text003: Label '%1 units for %2 %3 have already been returned or transferred. Therefore, only %4 units can be returned.';
+        Text004: Label 'You cannot return more than the %1 units that you have received for %2 %3.';
+    begin
+        if PurchaseLine."Appl.-to Item Entry" = 0 then
+            exit;
+
+        if PurchaseLine."Receipt No." <> '' then
+            exit;
+
+        PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
+        PurchaseLine.TestField(Quantity);
+        if PurchaseLine.Signed(PurchaseLine.Quantity) > 0 then
+            PurchaseLine.TestField("Prod. Order No.", '');
+        if (PurchaseLine.IsCreditDocType()) and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then begin
+            if PurchaseLine.Quantity < 0 then
+                PurchaseLine.FieldError(Quantity, Text001);
+        end else begin
+            if PurchaseLine.Quantity > 0 then
+                PurchaseLine.FieldError(Quantity, Text002);
+        end;
+        ItemLedgEntry.Get(PurchaseLine."Appl.-to Item Entry");
+        ItemLedgEntry.TestField(Positive, true);
+        ItemLedgEntry.CheckTrackingDoesNotExist(PurchaseLine.RecordId, PurchaseLine.FieldCaption("Appl.-to Item Entry"));
+
+        ItemLedgEntry.TestField("Item No.", PurchaseLine."No.");
+        ItemLedgEntry.TestField("Variant Code", PurchaseLine."Variant Code");
+
+        // Track qty in both alternative and base UOM for better error checking and reporting
+        if Abs(PurchaseLine."Quantity (Base)") > ItemLedgEntry.Quantity then
+            Error(
+              Text004,
+              ItemLedgEntry.Quantity, ItemLedgEntry.FieldCaption("Document No."),
+              ItemLedgEntry."Document No.");
+
+        if (PurchaseLine.IsCreditDocType()) and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then
+            if Abs(PurchaseLine."Outstanding Qty. (Base)") > ItemLedgEntry."Remaining Quantity" then begin
+                ReturnedQty := ApplyRec.Returned(ItemLedgEntry."Entry No.");
+                RemainingtobeReturnedQty := ItemLedgEntry.Quantity - ReturnedQty;
+                if not (PurchaseLine."Qty. per Unit of Measure" = 0) then begin
+                    ReturnedQty := Round(ReturnedQty / PurchaseLine."Qty. per Unit of Measure", UOMMgt.QtyRndPrecision());
+                    RemainingtobeReturnedQty := Round(RemainingtobeReturnedQty / PurchaseLine."Qty. per Unit of Measure", UOMMgt.QtyRndPrecision());
+                end;
+
+                if (((PurchaseLine."Qty. per Unit of Measure" = 0) and (RemainingtobeReturnedQty < Abs(PurchaseLine."Outstanding Qty. (Base)"))) or
+                    ((PurchaseLine."Qty. per Unit of Measure" <> 0) and (RemainingtobeReturnedQty < Abs(PurchaseLine."Outstanding Quantity"))))
+                then
+                    Error(
+                      Text003,
+                      ReturnedQty, ItemLedgEntry.FieldCaption("Document No."),
+                      ItemLedgEntry."Document No.", RemainingtobeReturnedQty);
+            end;
+
+        exit(ItemLedgEntry."Location Code");
     end;
 
     procedure PostPurchHeader(var PurchaseHeader_PT: Record "Purchase Header")

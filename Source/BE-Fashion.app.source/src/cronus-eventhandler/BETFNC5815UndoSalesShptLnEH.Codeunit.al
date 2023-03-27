@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5815 "Undo Sales Shipment Line".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [consignment]
 /// </summary>
 codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
 {

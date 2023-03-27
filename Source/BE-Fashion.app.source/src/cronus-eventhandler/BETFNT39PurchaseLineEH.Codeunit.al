@@ -409,11 +409,22 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     // OnValidateLineDiscountPercentOnAfterTestStatusOpen
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateLineDiscountPercentOnAfterTestStatusOpen', '', false, false)]
     local procedure OnValidateLineDisc_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
-
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
         PurchaseLineFunctions_LC.SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(PurchaseLine, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeCheckApplToItemLedgEntry', '', false, false)]
+    local procedure OnBeforeCheckApplToItemLedgEntry(var PurchaseLine: Record "Purchase Line"; ItemLedgEntry: Record "Item Ledger Entry"; var Result: Code[10]; var IsHandled: Boolean)
+    var
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        if IsHandled then
+            exit;
+
+        Result := BETFNConsignmentMgt.CheckApplToItemLedgEntry(PurchaseLine);
+        IsHandled := true;
     end;
 
 

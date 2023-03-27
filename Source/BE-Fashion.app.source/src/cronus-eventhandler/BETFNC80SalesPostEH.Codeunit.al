@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 80 "Sales-Post".
-/// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany]
+/// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany] [consignment]
 /// </summary>
 codeunit 5407797 "BET FN C80SalesPostEH"
 {
@@ -9,12 +9,16 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNCustomerBlockReasonMgt: Codeunit "BET FN Customer Block Rsn Mgt";
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
+        BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
         // [cronus-object-functions] Allgemeine FN Prüfungen.
         BETFNSalesPostFunctions.CheckBeforeSalesPost_FN(SalesHeader);
 
         // [customer-block] Prüfen, ob Debitor geblockt ist.
         BETFNCustomerBlockReasonMgt.CheckCustomerBlockedOnBeforePostSalesDoc(SalesHeader);
+
+        // [consignment]
+        BETFNConsgtReturnMgt.ClearBuffer();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterPostSalesDoc', '', false, false)]
@@ -23,6 +27,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
         // [edi] EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
         BETFNEDIExportMgt.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
@@ -35,6 +40,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
         // [cronus-object-functions] "Returned Not Credited" auf Rücksendung setzen
         BETFNSalesPostFunctions.SetReturnedNotCreditedOnReturnReceiptHeader(RetRcpHdrNo, SalesCrMemoHdrNo);
+
+        // [consignment]
+        BETFNConsgtReturnMgt.PostShipmentAndReceive();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterCheckSalesDoc', '', false, false)]
