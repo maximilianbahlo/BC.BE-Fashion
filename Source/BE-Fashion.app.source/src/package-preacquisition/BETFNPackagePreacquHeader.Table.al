@@ -267,7 +267,7 @@ table 5581070 "BET FN Package Preacqu. Header"
         OnInsertPackagePreHeaderBeforeUserSetup(Rec, IsHandled);
 
         if not IsHandled then begin
-            UserSetup.get(CopyStr(UserId, 50));
+            UserSetup.get(CopyStr(UserId, 1, 50));
             UserSetup.TestField("BET FN Vendor No.");
             Validate("Vendor No.", UserSetup."BET FN Vendor No.");
         end;
