@@ -12,5 +12,14 @@ codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
         // [cronus-object-functions] FN-Felder füllen in PostItemJnlLine_PT().
         UndoRetShipLineFunctions_LC.FillFNFieldsInPostItemJnlLine(ReturnShipmentLine, ItemJournalLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", 'OnBeforeCheckReturnShptLine', '', false, false)]
+    local procedure OnBeforeCheckReturnShptLine_FN(var ReturnShptLine: Record "Return Shipment Line"; var IsHandled: Boolean)
+    var
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        // [consignment] Prevent false item postings
+        BETFNConsignmentMgt.CheckPostUndoReturnShptLn(ReturnShptLine);
+    end;
 }
 

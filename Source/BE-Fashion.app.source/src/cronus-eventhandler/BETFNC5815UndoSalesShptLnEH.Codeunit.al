@@ -17,9 +17,13 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     local procedure OnBeforeCheckSalesShptLine_FN(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
         // [cronus-object-functions] Fashion Checks.
         UndoSalesShipLineFunction_LC.CheckSalesShptLine_FN(SalesShipmentLine);
+
+        // [consignment] Prevent false item postings
+        BETFNConsignmentMgt.CheckPostUndoSalesShptLn(SalesShipmentLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnAfterCopyItemJnlLineFromSalesShpt', '', false, false)]

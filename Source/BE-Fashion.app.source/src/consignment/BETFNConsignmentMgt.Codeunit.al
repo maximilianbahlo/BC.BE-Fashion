@@ -500,6 +500,43 @@ codeunit 5407705 "BET FN Consignment Mgt"
         exit(true);
     end;
 
+    procedure CheckPostItemJnlLine(ItemJnlLine: Record "Item Journal Line")
+    var
+        ConsignmentPositiveAdjErr: Label 'Positive adjustment with positive quantity can''t be posted for consignment items.';
+        ConsignmentPurchaseErr: Label 'Purchase without document type and document no. can''t be posted for consignment items.';
+        ConsignmentTransferErr: Label 'Transfer with positive or negative quantity can''t be posted for consignment (no inventory) items.';
+    begin
+        if ItemJnlLine."BET FN Retail Consignment Type" <> ItemJnlLine."BET FN Retail Consignment Type"::" " then begin
+            if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::"Positive Adjmt.") and (ItemJnlLine.Quantity > 0) then
+                Error(ConsignmentPositiveAdjErr);
+            if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Purchase) and ((ItemJnlLine."Document Type" = ItemJnlLine."Document Type"::" ") or (ItemJnlLine."Document No." = '')) then
+                Error(ConsignmentPurchaseErr);
+        end;
+        if ItemJnlLine."BET FN Retail Consignment Type" = ItemJnlLine."BET FN Retail Consignment Type"::"Consignment (No Inventory)" then
+            if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Transfer) and (ItemJnlLine.Quantity <> 0) then
+                Error(ConsignmentTransferErr);
+    end;
+
+    procedure CheckPostUndoReturnShptLn(ReturnShptLine: Record "Return Shipment Line")
+    var
+        ConsignmentUndoReturnShipmentErr: Label 'Undo return shipment can''t be posted for consignment items.';
+    begin
+        if ReturnShptLine."BET FN Retail Consignment Type" <> ReturnShptLine."BET FN Retail Consignment Type"::" " then
+            Error(ConsignmentUndoReturnShipmentErr);
+    end;
+
+    procedure CheckPostUndoSalesShptLn(SalesShptLine: Record "Sales Shipment Line")
+    var
+        Item: Record Item;
+        ConsignmentUndoSalesShipmentErr: Label 'Undo sales shipment can''t be posted for consignment items.';
+    begin
+        if SalesShptLine.Type = SalesShptLine.Type::Item then begin
+            Item.Get(SalesShptLine."No.");
+            if Item."BET FN Retail Consignment Type" <> Item."BET FN Retail Consignment Type"::" " then
+                Error(ConsignmentUndoSalesShipmentErr);
+        end;
+    end;
+
     procedure CalcPropertiesOutSlsrptEntry(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";

@@ -8,9 +8,13 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     local procedure OnBeforePostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
         // [cronus-object-functions] FN-Prüfungen vor Buchung einer Item Journal Line.
         ItemJnlPostLineFunctions_LC.CheckBeforePostItemJnlLine_FN(ItemJournalLine);
+
+        // [consignment] Prevent false item postings
+        BETFNConsignmentMgt.CheckPostItemJnlLine(ItemJournalLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInitItemLedgEntry', '', false, false)]
