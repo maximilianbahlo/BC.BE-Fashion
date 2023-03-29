@@ -1241,6 +1241,16 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Consignment Calculation';
         }
+        field(5594111; "Advanced Consignment Handling"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Advanced Consignment Handling';
+        }
+        field(5594112; "Consignment Invoicing"; Enum "BET FN Consignment Invoicing")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Consignment Invoicing';
+        }
     }
 
     keys

@@ -28,8 +28,9 @@ codeunit 5079328 "BET FN Consgt Calc Mgt Def"
     local procedure GetInterface(var BETFNConsignmentCalculation: Interface "BET FN Consignment Calculation")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        BETFNFashionSetup.Get();
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         BETFNConsignmentCalculation := BETFNFashionSetup."Consignment Calculation";
     end;
 }

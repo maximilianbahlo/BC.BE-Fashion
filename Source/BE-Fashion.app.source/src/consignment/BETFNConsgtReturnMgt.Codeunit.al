@@ -4,10 +4,16 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
 
     var
         TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNC22ItemJnlPostLineManEH: Codeunit "BET FN C22ItemJnlPostLineManEH";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
 
     procedure ClearBuffer()
     begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Advanced Consignment Handling" then
+            exit;
+
         TempItemLedgerEntry.Reset();
         TempItemLedgerEntry.DeleteAll();
         BindSubscription(BETFNC22ItemJnlPostLineManEH);
@@ -15,6 +21,10 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
 
     procedure AddItemLedgerEntryToBuffer(ItemLedgerEntry: Record "Item Ledger Entry")
     begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Advanced Consignment Handling" then
+            exit;
+
         if (ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)")
          and (ItemLedgerEntry."Entry Type" = ItemLedgerEntry."Entry Type"::Sale) and (ItemLedgerEntry.Quantity > 0) then begin
             TempItemLedgerEntry.Init();
@@ -29,6 +39,10 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         TempBETFNEDIExportEntry: Record "BET FN EDI Export Entry" temporary;
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Advanced Consignment Handling" then
+            exit;
+
         UnbindSubscription(BETFNC22ItemJnlPostLineManEH);
         if TempItemLedgerEntry.FindSet(true, false) then
             repeat

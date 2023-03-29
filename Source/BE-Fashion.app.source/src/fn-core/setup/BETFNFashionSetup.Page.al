@@ -955,6 +955,16 @@ page 5079200 "BET FN Fashion Setup"
                         ApplicationArea = All;
                         Tooltip = 'Specifies consignment calculation.';
                     }
+                    field("Advanced Consignment Handling "; Rec."Advanced Consignment Handling")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if advanced consignment handling should be used.';
+                    }
+                    field("Consignment Invoicing"; Rec."Consignment Invoicing")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies consignment invoicing.';
+                    }
                 }
             }
             group("Delete Old Data")

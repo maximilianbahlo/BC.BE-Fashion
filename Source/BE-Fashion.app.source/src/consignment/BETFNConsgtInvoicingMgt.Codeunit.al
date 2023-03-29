@@ -1,0 +1,151 @@
+codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment Invoicing"
+{
+    procedure FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary; var TempReturnShptLine: Record "Return Shipment Line" temporary)
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp";
+        UnknownDocumentTypeErr: Label 'Document type is unknown.';
+    begin
+        EDIExportEntry.TestField("EDI Export Entry Type", EDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        EDIExportEntry.TestField(Invoiced, false);
+        EDIExportEntry.TestField("Item Ledger Entry No.");
+        PurchaseHeader.TestField("No.");
+        PurchaseHeader.TestField("Buy-from Vendor No.");
+        ItemLedgerEntry.Get(EDIExportEntry."Item Ledger Entry No.");
+        ItemLedgerEntry.TestField(Open, false);
+        BETFNItemLedgerEntryTemp.Reset();
+        BETFNItemLedgerEntryTemp.DeleteAll();
+        TempPurchRcptLine.Reset();
+        TempPurchRcptLine.DeleteAll();
+        TempReturnShptLine.Reset();
+        TempReturnShptLine.DeleteAll();
+        FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp);
+
+        case PurchaseHeader."Document Type" of
+            PurchaseHeader."Document Type"::Invoice:
+                begin
+                    BETFNItemLedgerEntryTemp.FindSet();
+                    repeat
+                        ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
+                        ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+                        ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+                        ItemLedgerEntry.TestField("Document No.");
+                        ItemLedgerEntry.TestField("Document Line No.");
+                        PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+                        if not TempPurchRcptLine.Get(PurchRcptLine."Document No.", PurchRcptLine."Line No.") then begin
+                            TempPurchRcptLine.Init();
+                            TempPurchRcptLine := PurchRcptLine;
+                            if PurchRcptLine.Quantity > 0 then
+                                TempPurchRcptLine.Quantity := BETFNItemLedgerEntryTemp."Applied Quantity"
+                            else
+                                TempPurchRcptLine.Quantity := -BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempPurchRcptLine.Insert();
+                        end else begin
+                            if PurchRcptLine.Quantity > 0 then
+                                TempPurchRcptLine.Quantity += BETFNItemLedgerEntryTemp."Applied Quantity"
+                            else
+                                TempPurchRcptLine.Quantity -= BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempPurchRcptLine.Modify();
+                        end;
+                    until BETFNItemLedgerEntryTemp.Next() = 0;
+                end;
+            PurchaseHeader."Document Type"::"Credit Memo":
+                begin
+                    BETFNItemLedgerEntryTemp.FindSet();
+                    repeat
+                        ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
+                        ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+                        ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Return Shipment");
+                        ItemLedgerEntry.TestField("Document No.");
+                        ItemLedgerEntry.TestField("Document Line No.");
+                        ReturnShipmentLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+                        if not TempReturnShptLine.Get(ReturnShipmentLine."Document No.", ReturnShipmentLine."Line No.") then begin
+                            TempReturnShptLine.Init();
+                            TempReturnShptLine := ReturnShipmentLine;
+                            TempReturnShptLine.Quantity := BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempReturnShptLine.Insert();
+                        end
+                        else begin
+                            TempReturnShptLine.Quantity += BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempReturnShptLine.Modify();
+                        end;
+                    until BETFNItemLedgerEntryTemp.Next() = 0;
+                end
+            else
+                Error(UnknownDocumentTypeErr);
+        end;
+    end;
+
+    local procedure FindAllAppliedEntries(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp")
+    var
+        ItemApplicationEntry: Record "Item Application Entry";
+        ItemApplicationEntry2: Record "Item Application Entry";
+        InboundItemLedgerEntry: Record "Item Ledger Entry";
+        AppliedQuantity: Decimal;
+    begin
+        if ItemLedgerEntry.Positive then begin
+            ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemApplicationEntry.Reset();
+            ItemApplicationEntry.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.");
+            ItemApplicationEntry.SetRange("Inbound Item Entry No.", ItemLedgerEntry."Entry No.");
+            ItemApplicationEntry.SetFilter("Outbound Item Entry No.", '<>0');
+            ItemApplicationEntry.FindSet();
+            repeat
+                BETFNItemLedgerEntryTemp.Init();
+                BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
+                BETFNItemLedgerEntryTemp."Applied Quantity" := ItemApplicationEntry.Quantity;
+                BETFNItemLedgerEntryTemp.Insert();
+            until ItemApplicationEntry.Next() = 0;
+        end else begin
+            ItemApplicationEntry.Reset();
+            ItemApplicationEntry.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.");
+            ItemApplicationEntry.SetFilter("Inbound Item Entry No.", '<>0');
+            ItemApplicationEntry.SetRange("Outbound Item Entry No.", ItemLedgerEntry."Entry No.");
+            ItemApplicationEntry.FindSet();
+            repeat
+                InboundItemLedgerEntry.Get(ItemApplicationEntry."Inbound Item Entry No.");
+                InboundItemLedgerEntry.TestField(Positive, true);
+                if InboundItemLedgerEntry."Entry Type" <> InboundItemLedgerEntry."Entry Type"::Transfer then begin
+                    InboundItemLedgerEntry.TestField("Entry Type", InboundItemLedgerEntry."Entry Type"::Purchase);
+                    InboundItemLedgerEntry.TestField("Document Type", InboundItemLedgerEntry."Document Type"::"Purchase Receipt");
+                    BETFNItemLedgerEntryTemp.Init();
+                    BETFNItemLedgerEntryTemp."Item Ledger Entry No." := InboundItemLedgerEntry."Entry No.";
+                    BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
+                    BETFNItemLedgerEntryTemp.Insert();
+                end else begin
+                    ItemApplicationEntry2.Reset();
+                    ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
+                    ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
+                    ItemApplicationEntry2.SetRange("Inbound Item Entry No.", InboundItemLedgerEntry."Entry No.");
+                    ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
+                    ItemApplicationEntry2.FindFirst();
+                    ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
+                    AppliedQuantity := ItemApplicationEntry2.Quantity;
+                    repeat
+                        ItemApplicationEntry2.Reset();
+                        ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
+                        ItemApplicationEntry2.SetRange("Item Ledger Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                        ItemApplicationEntry2.SetRange("Inbound Item Entry No.", ItemApplicationEntry2."BET FN Fashion Old Entry No");
+                        ItemApplicationEntry2.FindFirst();
+                        if ItemApplicationEntry2.Quantity < AppliedQuantity then
+                            AppliedQuantity := ItemApplicationEntry2.Quantity;
+                    until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
+                    ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No.");
+                    ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+                    ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+                    if not BETFNItemLedgerEntryTemp.Get(ItemLedgerEntry."Entry No.") then begin
+                        BETFNItemLedgerEntryTemp.Init();
+                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
+                        BETFNItemLedgerEntryTemp."Applied Quantity" := AppliedQuantity;
+                        BETFNItemLedgerEntryTemp.Insert();
+                    end else begin
+                        BETFNItemLedgerEntryTemp."Applied Quantity" += AppliedQuantity;
+                        BETFNItemLedgerEntryTemp.Modify();
+                    end;
+                end;
+            until ItemApplicationEntry.Next() = 0;
+        end;
+    end;
+}

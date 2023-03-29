@@ -850,6 +850,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
         TempPurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
         Vendor_LT: Record Vendor;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
@@ -888,27 +890,38 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // !! PurchaseHeader_PT.Reset();
                 // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
+                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
                 if TempEDIExportEntry_LTT."Retail Consigment Type" = TempEDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then begin
                     // Bestandsgeführter Konsignationswarelieferant
                     case PurchaseHeader_PT."Document Type" of
                         PurchaseHeader_PT."Document Type"::Invoice:
-                            CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
-                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
-                                                             '',                                         // zugeh. Buchungszeitraum
-                                                             '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                             TempPurchRcptLine_LTT,
-                                                             ShowRequest_P,
-                                                             CreateRcptReturnShptLines_P);
+                            begin
+                                if BETFNFashionSetup."Advanced Consignment Handling" then
+                                    CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
+                                else
+                                    CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                         // zugeh. EK-Rechnung
+                                                                     TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
+                                                                     '',                                         // zugeh. Buchungszeitraum
+                                                                     '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
+                                                                     TempPurchRcptLine_LTT,
+                                                                     ShowRequest_P,
+                                                                     CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.);
+                            end;
 
                         PurchaseHeader_PT."Document Type"::"Credit Memo":
-                            CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
-                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
-                                                             '',                                         // zugeh. Buchungszeitraum
-                                                             '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                             TempReturnShipmentLine_LTT,
-                                                             ShowRequest_P,
-                                                             CreateRcptReturnShptLines_P);
+                            begin
+                                if BETFNFashionSetup."Advanced Consignment Handling" then
+                                    CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
+                                else
+                                    CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
+                                                                     TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
+                                                                     '',                                         // zugeh. Buchungszeitraum
+                                                                     '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
+                                                                     TempReturnShipmentLine_LTT,
+                                                                     ShowRequest_P,
+                                                                     CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.
+                            end;
                     end;
                 end else begin
                     // Nicht Bestandsgeführter Konsignationswarelieferant
@@ -951,6 +964,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
+    [Obsolete('Pending removal - replaced by procedure CreateInvoiceLinesFromSLSRPTEntryEx', '21.4')]
     procedure CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -1042,6 +1056,22 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
+    local procedure CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")
+    var
+        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
+        TempReturnShipmentLine: Record "Return Shipment Line" temporary;
+        NextLineNo: Integer;
+    begin
+        BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
+        TempPurchRcptLine.FindSet(true, false);
+        repeat
+            PurchRcptLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
+            CreatePurchInvLine(PurchaseHeader, PurchRcptLine, TempPurchRcptLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
+        until TempPurchRcptLine.Next() = 0;
+    end;
+
     procedure CreatePurchInvLine(PurchaseHeader_PT: Record "Purchase Header"; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -1102,6 +1132,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT.Modify();
     end;
 
+    [Obsolete('Pending removal - replaced by procedure CreateCrMemoLinesFromSLSRPTEntryEx', '21.4')]
     procedure CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var ReturnShipmentLine_PT: Record "Return Shipment Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
@@ -1176,6 +1207,22 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
 
         end;
+    end;
+
+    local procedure CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")
+    var
+        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
+        TempReturnShipmentLine: Record "Return Shipment Line" temporary;
+        NextLineNo: Integer;
+    begin
+        BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
+        TempReturnShipmentLine.FindSet(true, false);
+        repeat
+            ReturnShipmentLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
+            CreatePurchCrMemoLine(PurchaseHeader, ReturnShipmentLine, TempReturnShipmentLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
+        until TempReturnShipmentLine.Next() = 0;
     end;
 
     procedure CreatePurchCrMemoLine(PurchaseHeader_PT: Record "Purchase Header"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
