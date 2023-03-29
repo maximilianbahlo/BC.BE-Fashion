@@ -35,7 +35,7 @@ extends:
     BCMemoryLimit: '10G' 
     SQLMemoryLimit: '10G'
     PW: 'Nlsystem!1'
-    DatabaseBackup: ''
+    DatabaseBackup: 'D:\Demo Databases\21.5\'
     downloadDevToolkit:
     - task: UniversalPackages@0
       displayName: Get DevToolkit
