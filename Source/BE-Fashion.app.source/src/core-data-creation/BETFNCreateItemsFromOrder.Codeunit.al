@@ -467,6 +467,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListBETFNSourceId // BET FN Source ID
                                     );
         // end;
+        OnAfterInsertSalesPrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PurchaseLine: Record "Purchase Line")
@@ -661,6 +662,8 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No
                                     PriceListBETFNSourceId // BET FN Source ID
                                     );
+
+        OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
     [IntegrationEvent(false, false)]
@@ -785,6 +788,16 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeColourHandling(var Item: Record Item; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertSalesPrice(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPurchasePrice(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 }
