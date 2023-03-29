@@ -12,7 +12,7 @@ extends:
   template: /Pipeline/templates/InstallNavContainer.yml@BC-DevToolkit
   parameters:
     BaseFolder: 'D:\Apps\'
-    ArtifactVersion: '21.4'
+    ArtifactVersion: '21.5'
     ArtifactCountry: 'de'
     ArtifactType: 'sandbox'
     ArtifactStorageAccount: 'bcartifacts'
@@ -35,7 +35,7 @@ extends:
     BCMemoryLimit: '10G' 
     SQLMemoryLimit: '10G'
     PW: 'Nlsystem!1'
-    DatabaseBackup: 'D:\Demo Databases\21.4\'
+    DatabaseBackup: 'D:\Demo Databases\21.5\'
     downloadDevToolkit:
     - task: UniversalPackages@0
       displayName: Get DevToolkit
