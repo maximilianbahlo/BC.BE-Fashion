@@ -1592,6 +1592,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBETFNPrintDocuments(ShippingNo_P: Code[20]; Print: Boolean; var TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
     local procedure BETFNOnBeforeRun(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
@@ -1802,7 +1807,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
         BETFNWarehousePstdShptFN: Report "BET FN Warehouse Pstd Shpt FN";
+        IsHandled: Boolean;
     begin
+        OnBeforeBETFNPrintDocuments(ShippingNo_P, Print, TempSalesInvoiceHeader_GTT, IsHandled);
+        if IsHandled then
+            exit;
+
         if Print then begin
             Commit();
 
