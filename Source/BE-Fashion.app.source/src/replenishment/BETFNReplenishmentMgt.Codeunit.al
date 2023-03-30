@@ -760,24 +760,32 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
 
         //Bestellungen freigeben
-        TempPurchHeaderToRelease_LTT.Reset();
-        if TempPurchHeaderToRelease_LTT.FindSet() then
-            repeat
-                PurchHeader_LT.Reset();
-                PurchHeader_LT.Get(TempPurchHeaderToRelease_LTT."Document Type", TempPurchHeaderToRelease_LTT."No.");
-                Clear(ReleasePurchOrder_LC);
-                ReleasePurchOrder_LC.PerformManualRelease(PurchHeader_LT);
-            until TempPurchHeaderToRelease_LTT.Next() = 0;
+        IsHandled := false;
+        OnBeforeReleasePurchHeaders_CreateDocuments(TempPurchHeaderToRelease_LTT, IsHandled);
+        if not IsHandled then begin
+            TempPurchHeaderToRelease_LTT.Reset();
+            if TempPurchHeaderToRelease_LTT.FindSet() then
+                repeat
+                    PurchHeader_LT.Reset();
+                    PurchHeader_LT.Get(TempPurchHeaderToRelease_LTT."Document Type", TempPurchHeaderToRelease_LTT."No.");
+                    Clear(ReleasePurchOrder_LC);
+                    ReleasePurchOrder_LC.PerformManualRelease(PurchHeader_LT);
+                until TempPurchHeaderToRelease_LTT.Next() = 0;
+        end;
 
         //Umlagerungsaufträge freigeben
-        TempTransferHeaderToRelease_LTT.Reset();
-        if TempTransferHeaderToRelease_LTT.FindSet() then
-            repeat
-                TransferHeader_LT.Reset();
-                TransferHeader_LT.Get(TempTransferHeaderToRelease_LTT."No.");
-                Clear(ReleaseTransferDocument_LC);
-                ReleaseTransferDocument_LC.Run(TransferHeader_LT);
-            until TempTransferHeaderToRelease_LTT.Next() = 0;
+        IsHandled := false;
+        OnBeforeReleaseTransferHeaders_CreateDocuments(TempTransferHeaderToRelease_LTT, IsHandled);
+        if not IsHandled then begin
+            TempTransferHeaderToRelease_LTT.Reset();
+            if TempTransferHeaderToRelease_LTT.FindSet() then
+                repeat
+                    TransferHeader_LT.Reset();
+                    TransferHeader_LT.Get(TempTransferHeaderToRelease_LTT."No.");
+                    Clear(ReleaseTransferDocument_LC);
+                    ReleaseTransferDocument_LC.Run(TransferHeader_LT);
+                until TempTransferHeaderToRelease_LTT.Next() = 0;
+        end;
 
         //Aufträge freigeben
         IsHandled := false;
@@ -1221,6 +1229,18 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyReplenishmentLine(var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header"; var TransferHeader: Record "Transfer Header");
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReleasePurchHeaders_CreateDocuments(var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var IsHandled: Boolean);
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReleaseTransferHeaders_CreateDocuments(var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean);
+    begin
+
     end;
 }
 
