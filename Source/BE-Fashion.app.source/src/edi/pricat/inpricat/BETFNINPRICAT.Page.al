@@ -200,7 +200,7 @@ page 5079450 "BET FN IN PRICAT"
                             RecordVariant := BETFNINPRICATHeader;
                             BETFNINEDIMessageMgt.Check(BETFNEDISetup."PRICAT Message Name", RecordVariant, false);
 
-                            Rec.Find('=');  // must exist
+                            if Rec.Find('=') then;
                         end;
                     end;
                 }
@@ -435,6 +435,6 @@ page 5079450 "BET FN IN PRICAT"
         RecordVariant := BETFNINPRICATHeader2;
         BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, IgnoreErrorLines, false, false);
 
-        BETFNINPRICATHeader.Find('=');  // must exist
+        if BETFNINPRICATHeader.Find('=') then;
     end;
 }
