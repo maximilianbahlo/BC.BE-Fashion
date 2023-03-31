@@ -190,7 +190,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         Counter: Integer;
     begin
         ItemVariant.Reset();
-        ItemVariant.SetCurrentKey("BET FN Sequence");
+        ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Sequence", "BET FN Sequence Size");
         ItemVariant.SetRange("Item No.", BETFNMobileItemInfo."Item No.");
         ItemVariant.SetRange("BET FN Colour", BETFNMobileItemInfo."Colour Code");
         if ItemVariant.FindSet() then begin
