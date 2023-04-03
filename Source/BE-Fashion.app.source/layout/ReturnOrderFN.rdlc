@@ -1484,7 +1484,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!No_PurchLineCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!No_TempPurchLineCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -1515,7 +1515,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_PurchLineCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!Description_TempPurchLineCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -1645,7 +1645,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Quantity_PurchLineCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!Quantity_TempPurchLineCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -1677,7 +1677,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitofMeasure_PurchLineCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!UnitofMeasure_TempPurchLineCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -1937,7 +1937,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!Description_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2042,7 +2042,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!No_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!No_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2072,7 +2072,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Description_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!Description_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2203,12 +2203,12 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Quantity_PurchLine.Value)</Value>
+                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Quantity_TempPurchLine.Value)</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!Quantity_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!Quantity_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2235,7 +2235,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!UnitofMeasure_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!UnitofMeasure_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2265,12 +2265,12 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!DirectUnitCost_PurchLine.Value)</Value>
+                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!DirectUnitCost_TempPurchLine.Value)</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!DirectUnitCost_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!DirectUnitCost_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2298,12 +2298,12 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!LineDiscount_PurchLine.Value)</Value>
+                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!LineDiscount_TempPurchLine.Value)</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!LineDiscount_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!LineDiscount_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2331,12 +2331,12 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!LineAmt_PurchLine.Value)</Value>
+                                                    <Value EvaluationMode="Auto">=Code.BlankZero(Fields!LineAmt_TempPurchLine.Value)</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!LineAmt_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!LineAmt_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -2361,14 +2361,14 @@ Cstr(Fields!PageCaption.Value)
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="ReturnReasonDescription_PurchLineCaption">
+                                          <Textbox Name="ReturnReasonDescription_TempPurchLineCaption">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ReturnReasonDescription_PurchLineCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ReturnReasonDescription_TempPurchLineCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2382,7 +2382,7 @@ Cstr(Fields!PageCaption.Value)
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>ReturnReasonDescription_PurchLineCaption</rd:DefaultName>
+                                            <rd:DefaultName>ReturnReasonDescription_TempPurchLineCaption</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Top</VerticalAlign>
                                               <PaddingRight>2pt</PaddingRight>
@@ -2394,14 +2394,14 @@ Cstr(Fields!PageCaption.Value)
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="ReturnReasonDescription_PurchLine">
+                                          <Textbox Name="ReturnReasonDescription_TempPurchLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ReturnReasonDescription_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ReturnReasonDescription_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2414,7 +2414,7 @@ Cstr(Fields!PageCaption.Value)
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>ReturnReasonDescription_PurchLine</rd:DefaultName>
+                                            <rd:DefaultName>ReturnReasonDescription_TempPurchLine</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Top</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
@@ -2856,7 +2856,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!LineAmt_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!LineAmt_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3369,7 +3369,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!LineAmt_PurchLineFormat.Value</Format>
+                                                      <Format>=Fields!LineAmt_TempPurchLineFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3551,7 +3551,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PurchLineInvDiscAmtCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempPurchLineInvDiscAmtCaption.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3590,7 +3590,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!PurchLineInvDiscountAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempPurchLineInvDiscountAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3601,7 +3601,7 @@ Cstr(Fields!PageCaption.Value)
                                             </Paragraphs>
                                             <ZIndex>18</ZIndex>
                                             <Visibility>
-                                              <Hidden>=iif(Fields!PurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                              <Hidden>=iif(Fields!TempPurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
                                             </Visibility>
                                             <DataElementOutput>NoOutput</DataElementOutput>
                                             <Style>
@@ -4403,7 +4403,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!PurchLineLnAmtInvDiscAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempPurchLineLnAmtInvDiscAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -4696,7 +4696,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!PurchLineLnAmtInvDiscAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempPurchLineLnAmtInvDiscAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -4917,7 +4917,7 @@ Cstr(Fields!PageCaption.Value)
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
-                                                      <Format>=Fields!PurchLineLnAmtInvDiscAmtFormat.Value</Format>
+                                                      <Format>=Fields!TempPurchLineLnAmtInvDiscAmtFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -8091,24 +8091,24 @@ Cstr(Fields!PageCaption.Value)
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=iif(Fields!PurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                      <Hidden>=iif(Fields!TempPurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
                                     </Visibility>
                                     <KeepTogether>true</KeepTogether>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=iif(Fields!PurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                      <Hidden>=iif(Fields!TempPurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=iif(Fields!PurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                      <Hidden>=iif(Fields!TempPurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
                                     </Visibility>
                                     <KeepTogether>true</KeepTogether>
                                   </TablixMember>
                                   <TablixMember>
                                     <Visibility>
-                                      <Hidden>=iif(Fields!PurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
+                                      <Hidden>=iif(Fields!TempPurchLineInvDiscountAmt.Value&lt;&gt;0,false,true)</Hidden>
                                     </Visibility>
                                     <KeepTogether>true</KeepTogether>
                                   </TablixMember>
@@ -19017,14 +19017,14 @@ Cstr(Fields!PageCaption.Value)
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="MatrixLine_Size_PurchLine">
+                                          <Textbox Name="MatrixLine_Size_TempPurchLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_Size_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_Size_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -19151,14 +19151,14 @@ Cstr(Fields!PageCaption.Value)
                                       </TablixCell>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="MatrixLine_Size_PurchLine2">
+                                          <Textbox Name="MatrixLine_Size_TempPurchLine2">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_Size_PurchLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_Size_TempPurchLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -20743,7 +20743,7 @@ Cstr(Fields!PageCaption.Value)
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_PurchLineInvDiscAmtCaption.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!MatrixLine_TempPurchLineInvDiscAmtCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
