@@ -836,7 +836,7 @@ codeunit 5079410 "BET FN Item Functions"
             BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Main Waregroup"), xItem."BET FN Main Waregroup", Item."BET FN Main Waregroup");
             BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Division"), xItem."BET FN Division", Item."BET FN Division");
         end;
-
+        OnAfterFuncOnAfterValidateItemCategoryCode_FN(Item, xItem, CurrFieldNo_P);
     end;
 
     procedure OnAfterValidateVendorNo_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
@@ -883,6 +883,11 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfItemNo2IsUnique(Item_PT: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFuncOnAfterValidateItemCategoryCode_FN(var Item: Record Item; xItem: Record Item; CurrFieldNo_P: Integer)
     begin
     end;
 }
