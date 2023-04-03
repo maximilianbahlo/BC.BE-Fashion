@@ -249,7 +249,6 @@ report 5581062 "BET FN Whse Rcpt Freight List"
                                 Size := SizesAssigned."Print Size";
 
                         ItemNo := FashionLayoutMgt.GetItemNo("BET FN Whse. Receipt P. Line"."Item No.");
-                        Quantity := Quantity * "BET FN Whse. Rcpt. Freight L.".Quantity;
                     end;
                 }
             }
@@ -332,7 +331,7 @@ report 5581062 "BET FN Whse Rcpt Freight List"
             repeat
                 BETFNWhseReceiptPHeader.Get(BETFNWhseRcptFreightL."Whse. Rcpt. Package No.");
                 BETFNWhseReceiptPHeader.CalcFields("Total Quantity");
-                TotalQty += BETFNWhseRcptFreightL.Quantity * BETFNWhseReceiptPHeader."Total Quantity";
+                TotalQty += BETFNWhseReceiptPHeader."Total Quantity";
             until BETFNWhseRcptFreightL.Next() = 0;
     end;
 }

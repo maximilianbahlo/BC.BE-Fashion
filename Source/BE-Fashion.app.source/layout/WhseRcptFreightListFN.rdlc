@@ -1069,7 +1069,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Fields!SizeRunCaption.Value</Value>
+                                                    <Value>=Fields!SizeCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -1140,7 +1140,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Left</TextAlign>
+                                                  <TextAlign>Center</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -1152,6 +1152,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -2392,7 +2393,6 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                             </Border>
                           </Style>
                         </Rectangle>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>

@@ -127,6 +127,7 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
+                BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
             begin
@@ -138,6 +139,11 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
 
                     Clear(PackageNoBarcodeBase64);
                     PackageNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("BET FN Whse. Receipt P. Header"."No."));
+                end;
+
+                if BETFNWhseReceiptPHeader.Get("No.") then begin
+                    BETFNWhseReceiptPHeader."Shipping Label printed" := true;
+                    BETFNWhseReceiptPHeader.Modify();
                 end;
             end;
         }
