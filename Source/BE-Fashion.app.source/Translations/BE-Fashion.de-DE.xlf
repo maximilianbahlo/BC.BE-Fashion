@@ -182303,7 +182303,7 @@
         </trans-unit>
         <trans-unit id="Page 2351905796 - Action 2675496269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="translated">Preisklassifizierungstext</target>
+          <target state="translated">Verarbeiten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Loc Attr Values - Action Process - Property Caption</note>
         </trans-unit>
@@ -230801,7 +230801,7 @@
         </trans-unit>
         <trans-unit id="Page 3099944800 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="translated">Preisklassifizierungstext</target>
+          <target state="translated">Verarbeiten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Action Category_Process - Property Caption</note>
         </trans-unit>
