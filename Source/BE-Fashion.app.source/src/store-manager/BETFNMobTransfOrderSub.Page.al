@@ -1,7 +1,7 @@
 page 5407548 "BET FN Mob. Transf. Order Sub"
 {
     PageType = ListPart;
-    ApplicationArea = None;
+    ApplicationArea = All;
     UsageCategory = None;
     SourceTable = "Transfer Line";
     Caption = 'Transfer Lines';
@@ -16,6 +16,7 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
                 field("Item No."; Rec."Item No.")
                 {
                     ToolTip = 'Specifies the number of the item that is transferred.';
+
                 }
                 field("BET FN Item No 2"; Rec."BET FN Item No 2")
                 {
