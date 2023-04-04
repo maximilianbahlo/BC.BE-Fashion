@@ -612,7 +612,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
         }
 
-        addafter(History)
+        addlast("O&rder")
         {
             group("BET FN Distribution")
             {
@@ -699,7 +699,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 }
             }
         }
-
         addlast(Approval)
         {
             action("BET FN SetCustomerBlockReason")
