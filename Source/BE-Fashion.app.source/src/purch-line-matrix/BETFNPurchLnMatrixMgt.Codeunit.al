@@ -1196,6 +1196,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 PurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
                 PurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
                 PurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+
+                OnBeforeModifyPurchLineAtDisband(PurchLine_LT);
+
                 PurchLine_LT.Modify();
             end;
             //.. BEDAV CLI 12.08.15
@@ -1255,6 +1258,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
                         NewPurchLine_LT."BET FN EAN Code" := ItemIdentifier_LT.Code;
                 end;
+
+                OnBeforeModifyPurchLineAtDisband(NewPurchLine_LT);
+
                 NewPurchLine_LT.Modify();
             end;
         end;
@@ -1487,4 +1493,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchLineAtDisband(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
 }
