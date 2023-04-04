@@ -195,9 +195,6 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         if Item.GetFilter("BET FN Size Run Filter") <> '' then
             BETFNMobileInventoryMatrix.SetSizeRunFilter(Item.GetFilter("BET FN Size Run Filter"));
 
-        if Item.GetFilter("Location Filter") <> '' then
-            BETFNMobileInventoryMatrix.SetSizeRunFilter(Item.GetFilter("Location Filter"));
-
         BETFNMobileInventoryMatrix.SetSkipSales(not ShowSales);
         BETFNMobileInventoryMatrix.SetSkipPurchases(not ShowPurchOrder);
         BETFNMobileInventoryMatrix.Run();
@@ -303,5 +300,89 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
                 DateTo := Today;
             ValueEntry.SetRange("Posting Date", DateFrom, DateTo);
         end;
+    end;
+
+    procedure GetInventorySelectionLoc(var Item: Record Item): Decimal
+    var
+        SelectionLocationFilter: Code[250];
+    begin
+        SelectionLocationFilter := GetSelectionLocation;
+        if SelectionLocationFilter <> '' then
+            exit(GetInventory(Item, SelectionLocationFilter))
+        else
+            exit(0);
+    end;
+
+    local procedure GetInventory(var Item: Record Item; LocationFilter: Code[250]): Decimal
+    begin
+        if LocationFilter <> '' then
+            Item.SetFilter("Location Filter", LocationFilter);
+        Item.CalcFields(Inventory);
+        exit(Item.Inventory);
+    end;
+
+    procedure GetSelectionLocation(): Code[10]
+    var
+    // CashRegisterSetup_LT: Record 80021;
+    begin
+        // CashRegisterSetup_LT.SetRange(Location, GetStore(true));
+        // CashRegisterSetup_LT.SetFilter("Selection Slip Inventory", '<>%1');
+        // if CashRegisterSetup_LT.FindFirst then
+        //     exit(CashRegisterSetup_LT."Selection Slip Inventory");
+    end;
+
+    procedure GetCentralLocation(): Code[250]
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get;
+        exit(BETFNFashionSetup."Central Warehouse Retail");
+    end;
+
+    procedure GetInventoryCentralLoc(var Item: Record Item): Decimal
+    var
+        CentralLocationFilter: Code[250];
+    begin
+        CentralLocationFilter := GetCentralLocation;
+        if CentralLocationFilter <> '' then
+            exit(GetInventory(Item, CentralLocationFilter))
+        else
+            exit(0);
+    end;
+
+    procedure ShowItemVariants(ItemNo: Code[20])
+    var
+        ItemVariant: Record "Item Variant";
+        BETFNItemSearchMobVrnts: Page "BET FN Item Search Mob. Vrnts.";
+    begin
+        ItemVariant.Reset();
+        ItemVariant.SetRange(ItemVariant."Item No.", ItemNo);
+        Page.RunModal(Page::"BET FN Item Search Mob. Vrnts.", ItemVariant);
+    end;
+
+    procedure ShowItemColours(ItemNo: Code[20])
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNAssignedColours: Page "BET FN Mobile Assigned Colours";
+    begin
+        BETFNColoursAssigned.FilterGroup(2);
+        BETFNColoursAssigned.SetRange("Item No.", ItemNo);
+        BETFNColoursAssigned.FilterGroup(0);
+
+        BETFNAssignedColours.SetTableView(BETFNColoursAssigned);
+        BETFNAssignedColours.RunModal();
+    end;
+
+    procedure OpenMatrix(ItemNo: Code[20]; LocationFilter: Code[250]; ShowInventory: Boolean; ShowSales: Boolean; ShowPurchOrder: Boolean)
+    var
+        Item: Record Item;
+    begin
+        if not Item.Get(ItemNo) then
+            exit;
+
+        if LocationFilter <> '' then
+            Item.SetFilter("Location Filter", LocationFilter);
+
+        OpenItemInfoMatrix(Item, ShowInventory, ShowSales, ShowPurchOrder);
     end;
 }

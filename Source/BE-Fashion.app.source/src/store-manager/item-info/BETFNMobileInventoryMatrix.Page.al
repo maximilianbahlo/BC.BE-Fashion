@@ -456,7 +456,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         BETFNMobStoremanagerSetup.Get();
 
         CurrPage.SaveRecord();
-        CurrPage.SubForm.Page.SetLineTypeVisible(ShowSale_G);
+        CurrPage.SubForm.Page.SetLineTypeVisible(ShowSale_G or ShowPurchase_G);
         CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
         CurrPage.SubForm.Page.SetStoremanagerLocationSorting(BETFNMobStoremanagerSetup."Type of Sorting");
         CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec, ShowInventory_G, ShowSale_G, ShowPurchase_G, ShowSalesOrder_G,

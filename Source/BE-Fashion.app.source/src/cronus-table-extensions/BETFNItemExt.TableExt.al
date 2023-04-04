@@ -864,6 +864,18 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             "Unit of Measure";
         }
         #endregion FN KBS
+        field(5079200; "BET FN Qty. on Transfer"; Decimal)
+        {
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = Sum("Transfer Line"."Outstanding Quantity" WHERE("Derived From Line No." = CONST(0),
+                                                                            "Item No." = FIELD("No."),
+                                                                            "Transfer-to Code" = FIELD("Location Filter"),
+                                                                            "Variant Code" = FIELD("Variant Filter"),
+                                                                            "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
+                                                                            "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
+                                                                            "Receipt Date" = FIELD("Date Filter")));
+        }
     }
 
     keys

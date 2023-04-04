@@ -542,6 +542,12 @@ page 5407555 "BET FN Item Search Mobile"
                 Visible = false;
                 Enabled = false;
             }
+            part(ItemDetailPart; "BET FN Mobile Item Dtl. FactB")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = field("Item No. Filter"),
+                              "Location Filter" = field("Location Filter");
+            }
         }
     }
 

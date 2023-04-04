@@ -226,6 +226,12 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
             }
+            part(ItemDetailPart; "BET FN Mobile Item Dtl. FactB")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = field("Item No."),
+                              "Location Filter" = field("Location Code");
+            }
         }
 
     }
