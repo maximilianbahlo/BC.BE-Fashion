@@ -59,6 +59,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 {
                     ApplicationArea = all;
                     ToolTip = 'Specifies the Expected Receipt Date.';
+                    ShowMandatory = true;
                 }
 
                 field("BET FN Lead Time Calculation"; Rec."Lead Time Calculation")
