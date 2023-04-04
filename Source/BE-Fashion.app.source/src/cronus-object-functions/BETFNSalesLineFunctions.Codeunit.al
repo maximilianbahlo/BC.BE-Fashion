@@ -480,7 +480,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         ItemVariant_LT.Get(SalesLine_PT."No.", SalesLine_PT."Variant Code");
         Clear(AvailabilityCalcMgt_LC);
-        AvailQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, SalesLine_PT."Shipment Date", SalesLine_PT."Location Code");
+
+        AvailQty_L := AvailabilityCalcMgt_LC.GetVariantAvailabilityForSalesLine(SalesLine_PT, ItemVariant_LT, SalesLine_PT."Shipment Date", SalesLine_PT."Location Code");
 
         if SalesLine_PT."Outstanding Quantity" > AvailQty_L then
             Error(AvailableQuantityErr, SalesLine_PT."No.", SalesLine_PT."Variant Code", AvailQty_L);

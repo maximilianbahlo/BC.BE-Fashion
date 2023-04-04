@@ -2110,6 +2110,35 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(QtyAvailable_L);
     end;
 
+    procedure GetVariantAvailabilityForSalesLine(SalesLine_PT: record "Sales Line"; ItemVariant_PT: Record "Item Variant"; ShipmentDate_P: Date; LocationCode_P: Code[10]): Decimal
+    var
+        SalesLine_LT: Record "Sales Line";
+        TempAvailabilityMatrixLine_LTT: Record "BET FN Availability Matrix Ln" temporary;
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        QtyAvailable_L: Decimal;
+        DecimalBuffer_L: Decimal;
+    begin
+        FashionSetup_LT.Get();
+
+        ToSkipSkipCalculation_G := true;
+
+        InitCalculation(SalesLine_PT, TempAvailabilityMatrixLine_LTT, false, ItemVariant_PT."BET FN Size");
+
+        TempAvailabilityMatrixLine_LTT.Reset();
+        TempAvailabilityMatrixLine_LTT.SetRange("Line Type", TempAvailabilityMatrixLine_LTT."Line Type"::Available);
+        TempAvailabilityMatrixLine_LTT.SetFilter("Start Date", '..%1', ShipmentDate_P);
+        if TempAvailabilityMatrixLine_LTT.Find('-') then begin
+            repeat
+                if not Evaluate(DecimalBuffer_L, TempAvailabilityMatrixLine_LTT."Field 1") then
+                    DecimalBuffer_L := 0;
+                QtyAvailable_L := QtyAvailable_L + DecimalBuffer_L;
+            until TempAvailabilityMatrixLine_LTT.Next() = 0;
+        end;
+
+        exit(QtyAvailable_L);
+    end;
+
+
     procedure GetAllocatedQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
