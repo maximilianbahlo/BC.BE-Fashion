@@ -95,7 +95,7 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
             repeat
                 BETFNItemLedgerEntryTemp.Init();
                 BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
-                BETFNItemLedgerEntryTemp."Applied Quantity" := ItemApplicationEntry.Quantity;
+                BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                 BETFNItemLedgerEntryTemp.Insert();
             until ItemApplicationEntry.Next() = 0;
         end else begin
@@ -115,6 +115,8 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                     BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                     BETFNItemLedgerEntryTemp.Insert();
                 end else begin
+                    AppliedQuantity := -ItemApplicationEntry.Quantity;
+
                     ItemApplicationEntry2.Reset();
                     ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.");
                     ItemApplicationEntry2.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
@@ -122,7 +124,10 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                     ItemApplicationEntry2.SetFilter("Outbound Item Entry No.", '<>0');
                     ItemApplicationEntry2.FindFirst();
                     ItemApplicationEntry2.TestField("BET FN Fashion Old Entry No");
-                    AppliedQuantity := ItemApplicationEntry2.Quantity;
+
+                    if ItemApplicationEntry2.Quantity < AppliedQuantity then
+                        AppliedQuantity := ItemApplicationEntry2.Quantity;
+
                     repeat
                         ItemApplicationEntry2.Reset();
                         ItemApplicationEntry2.SetCurrentKey("Item Ledger Entry No.", "Inbound Item Entry No.");
@@ -132,6 +137,7 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                         if ItemApplicationEntry2.Quantity < AppliedQuantity then
                             AppliedQuantity := ItemApplicationEntry2.Quantity;
                     until ItemApplicationEntry2."BET FN Fashion Old Entry No" = 0;
+
                     ItemLedgerEntry.Get(ItemApplicationEntry2."Item Ledger Entry No.");
                     ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
                     ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");

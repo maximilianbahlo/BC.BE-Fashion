@@ -1411,6 +1411,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         PurchaseLine_LT."Return Reason Code" := ReturnReasonCode_P;
 
+        PurchaseLine_LT.Validate("Qty. to Receive", PurchaseLine_LT."Outstanding Quantity");
+
         PurchaseLine_LT.Insert();
 
         NextLineNo_P := NextLineNo_P + 10000;
@@ -1465,6 +1467,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
 
         PurchaseLine_LT."Return Reason Code" := ReturnReasonCode_P;
+
+        if PurchaseLine_LT."Document Type" = PurchaseLine_LT."Document Type"::Order then
+            PurchaseLine_LT.Validate("Qty. to Receive", PurchaseLine_LT."Outstanding Quantity")
+        else
+            PurchaseLine_LT.Validate("Return Qty. to Ship", PurchaseLine_LT."Outstanding Quantity");
 
         PurchaseLine_LT.Validate("Appl.-to Item Entry", EDIExportEntry_PT."Item Ledger Entry No.");
 
