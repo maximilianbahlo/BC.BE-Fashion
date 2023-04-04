@@ -34,13 +34,18 @@ page 5079245 "BET FN Label Type"
                     Tooltip = 'Specifies the Process.';
                     Visible = false;
                     ObsoleteState = Pending;
-                    ObsoleteReason = 'v20 #18475 field wil be replaced by new field Label Type Process';
+                    ObsoleteReason = 'v20 #18475 field will be replaced by new field Label Type Process';
                     ObsoleteTag = '20.2';
                 }
                 field("Weighting Base"; Rec."Weighting Base")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Weighting Base.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#23920 field wil be replaced in the future';
+                    ObsoleteTag = '21.5';
                 }
                 field("Label Type Process"; Rec."Label Type Process")
                 {

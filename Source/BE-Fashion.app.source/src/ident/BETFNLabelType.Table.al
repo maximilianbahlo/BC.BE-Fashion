@@ -33,13 +33,16 @@ table 5079245 "BET FN Label Type"
             OptionCaption = 'Self printing,Text output';
             OptionMembers = "Self printing","Text output";
             ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18475 field wil be replaced by new field Label Type Process';
+            ObsoleteReason = 'v20 #18475 field will be replaced by new field Label Type Process';
             ObsoleteTag = '20.2';
         }
         field(4; "Weighting Base"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Weighting Base';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#23920 field will be replaced in the future';
+            ObsoleteTag = '21.5';
         }
         field(5; "Label Type Process"; Enum "BET FN Label Type Process")
         {
