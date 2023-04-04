@@ -410,16 +410,23 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Qty. Difference Reason Code" := SalesLine_PT."BET FN Cancel Reason Code";
         OUTORDRSPLine_LT."Changing Reason Code" := '';
         OUTORDRSPLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price");
-        OUTORDRSPLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Gross Sales Price LCY");
+        OUTORDRSPLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price");
         OUTORDRSPLine_LT."Cancelling Reason Code" := '';
         OUTORDRSPLine_LT."GLN Branch" := '';
         OUTORDRSPLine_LT."Miscellaneous Text" := '';
         OUTORDRSPLine_LT."Price Base" := '';
+        OnCreateORDRSPLineFromSalesLineBeforeModifeORDRSPLine(OUTORDRSPLine_LT, OUTORDRSPHeader_PT, SalesHeader_PT, SalesLine_PT);
+
         OUTORDRSPLine_LT.Modify();
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateORDRSPLineFromSalesLineBeforeModifeORDRSPLine(var OUTORDRSPLine: Record "BET FN OUT ORDRSP Line"; var BETFNOUTORDRSPHeader: Record "BET FN OUT ORDRSP Header"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    begin
     end;
 }
