@@ -490,18 +490,19 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         CurrPage.SetSelectionFilter(SalesLine_LT);
         if SalesLine_LT.FindFirst() then begin
             SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+            OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine_LT, SalesHeader_LT, IsCancel_P);
             SalesHeader_LT.TestStatusOpen();
 
             if IsCancel_P then
                 if not (Page.RunModal(Page::"BET FN Cancel Reason", CancelReason_LT) = Action::LookupOK) then
                     exit;
 
-            if IsCancel_P then
+            if IsCancel_P then begin
                 if not Confirm(ActivatingCancelQst, false, SalesLine_LT.Count()) then
-                    exit
-                else
-                    if not Confirm(DeactivatingCancelQst, false, SalesLine_LT.Count()) then
-                        exit;
+                    exit;
+            end else
+                if not Confirm(DeactivatingCancelQst, false, SalesLine_LT.Count()) then
+                    exit;
 
             SalesLine_LT.FindSet(true, false);
             //BEDAV LT 20.04.15...
@@ -584,4 +585,8 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: boolean)
+    begin
+    end;
 }
