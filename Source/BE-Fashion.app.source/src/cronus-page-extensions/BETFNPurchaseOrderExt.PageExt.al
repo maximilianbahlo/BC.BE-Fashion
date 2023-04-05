@@ -835,6 +835,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'Create Whse. Receipt';
                 Image = NewReceipt;
                 ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#24274 - Pending removal - action will be replaced in the future';
+                ObsoleteTag = '21.5';
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -850,7 +855,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 end;
             }
         }
-
         addlast("O&rder")
         {
             action("BET FN Order Split List")
