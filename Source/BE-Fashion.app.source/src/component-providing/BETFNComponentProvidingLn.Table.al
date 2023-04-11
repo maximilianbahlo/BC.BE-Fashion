@@ -168,7 +168,7 @@ table 5407833 "BET FN Component Providing Ln"
                     VerfiyFashionAttributes();
             end;
         }
-        field(23; Colour; Code[10])
+        field(23; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

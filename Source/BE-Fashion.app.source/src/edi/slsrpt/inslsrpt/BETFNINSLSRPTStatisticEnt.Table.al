@@ -128,7 +128,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
             Caption = 'Size';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
-        field(24; Colour; Code[10])
+        field(24; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

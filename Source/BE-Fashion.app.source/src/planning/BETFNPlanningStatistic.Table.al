@@ -31,7 +31,7 @@ table 5138652 "BET FN Planning Statistic"
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
-        field(4; ColourFilter; Code[10])
+        field(4; ColourFilter; Code[35])
         {
 
             Caption = 'Colour Filter';

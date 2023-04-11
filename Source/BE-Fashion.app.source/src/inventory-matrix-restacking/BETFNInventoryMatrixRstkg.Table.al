@@ -24,7 +24,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(4; Colour; Code[10])
+        field(4; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

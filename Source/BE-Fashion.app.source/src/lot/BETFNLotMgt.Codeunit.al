@@ -87,7 +87,7 @@ codeunit 5079210 "BET FN Lot Mgt"
             LotDetailLine_LT.Delete(true);
     end;
 
-    procedure GetItemVariant(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]): Code[10]
+    procedure GetItemVariant(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]): Code[10]
     var
         ItemVar_LT: Record "Item Variant";
     begin
@@ -199,7 +199,7 @@ codeunit 5079210 "BET FN Lot Mgt"
         end;
     end;
 
-    local procedure CreateLotColourLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; var LotLine_PT: Record "BET FN Lot Line"; var NextLineNo_P: Integer; SizeLineNo_P: Integer; var RecRefSize_PTR: RecordRef; Colour_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Quantity_P: Decimal)
+    local procedure CreateLotColourLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; var LotLine_PT: Record "BET FN Lot Line"; var NextLineNo_P: Integer; SizeLineNo_P: Integer; var RecRefSize_PTR: RecordRef; Colour_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; Quantity_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         RecRefColour_LTR: RecordRef;
@@ -315,7 +315,7 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotHeader_PT.Modify();
     end;
 
-    local procedure GetTotalsLotColourLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; Colour_P: Code[10]; SizeRun_P: Code[10]): Decimal
+    local procedure GetTotalsLotColourLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; Colour_P: Code[35]; SizeRun_P: Code[10]): Decimal
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
     begin

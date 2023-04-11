@@ -3063,7 +3063,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         EntryNoSize_L: Integer;
         CalcPrices_L: Boolean;
         VendorNo_L: Code[20];
-        Colour_L: Code[10];
+        Colour_L: Code[35];
         SizeRun_L: Code[10];
         LocationCode_L: Code[10];
     begin

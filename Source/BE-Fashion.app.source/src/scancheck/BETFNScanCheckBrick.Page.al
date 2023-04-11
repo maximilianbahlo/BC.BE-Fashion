@@ -502,7 +502,7 @@ page 5407685 "BET FN Scan Check Brick"
 
                 trigger OnAction()
                 var
-                    Colour_L: Code[10];
+                    Colour_L: Code[35];
                 begin
                     // Colour_L := Colour;
                     // BEStoreManagement_GC.GetItemColour("Item No.",Colour_L);

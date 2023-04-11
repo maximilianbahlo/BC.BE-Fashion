@@ -172,7 +172,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
             Description = 'Order / AVIS';
             DataClassification = CustomerContent;
         }
-        field(103; Colour; Code[10])
+        field(103; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'Order / AVIS';

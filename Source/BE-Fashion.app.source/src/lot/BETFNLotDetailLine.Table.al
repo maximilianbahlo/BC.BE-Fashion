@@ -66,7 +66,7 @@ table 5079210 "BET FN Lot Detail Line"
             DataClassification = CustomerContent;
             Caption = 'Prev. Quantity';
         }
-        field(6; Colour; Code[10])
+        field(6; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

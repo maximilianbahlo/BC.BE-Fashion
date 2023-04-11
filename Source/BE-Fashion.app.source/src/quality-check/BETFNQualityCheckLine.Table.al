@@ -61,7 +61,7 @@ table 5407591 "BET FN Quality Check Line"
                 end;
             end;
         }
-        field(7; Colour; Code[10])
+        field(7; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

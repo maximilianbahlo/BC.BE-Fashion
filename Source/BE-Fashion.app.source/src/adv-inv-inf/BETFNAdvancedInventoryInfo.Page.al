@@ -824,7 +824,7 @@ page 5232691 "BET FN Advanced Inventory Info"
         FilterSet_G := true;
     end;
 
-    procedure SetColourFilter(FilterValue_P: Code[10])
+    procedure SetColourFilter(FilterValue_P: Code[35])
     begin
         //SCH AxS 04.11.15
         ColourFilter_G := FilterValue_P;

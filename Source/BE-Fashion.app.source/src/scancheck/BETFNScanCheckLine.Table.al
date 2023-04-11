@@ -357,7 +357,7 @@ table 5407679 "BET FN Scan Check Line"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
         i_L: Integer;
-        Colour_L: Code[10];
+        Colour_L: Code[35];
     begin
         //Mediaset vom Artikel kopieren - Insert damit MEDIA nach Löschen der Suchergebnisse nicht mit gelöscht wird
         if not Item_LT.Get("Item No.") then

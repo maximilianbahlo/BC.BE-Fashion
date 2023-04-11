@@ -243,7 +243,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         end;
     end;
 
-    local procedure CreateBufferLine(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; var NextCounter_P: Integer; SourceType_P: Integer; SourceNo_P: Code[20]; LocationCode_P: Code[10]; TargetLocationCode_P: Code[10]; ExpectedReceiptDate_P: Date; Indentation_P: Integer; BuyFromVendorNo_P: Code[20]; BuyFromVendorName_P: Text[50]; BuyfromCountryRegionCode_P: Code[10]; OrderTypeVariable_P: Code[80]; PurchaserCode_P: Code[10]; ShippingAgent_P: Code[10]; TransportMethod_P: Code[10]; ItemNo_P: Code[20]; Colour_P: Code[10]; OustandingQuantity_P: Decimal)
+    local procedure CreateBufferLine(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; var NextCounter_P: Integer; SourceType_P: Integer; SourceNo_P: Code[20]; LocationCode_P: Code[10]; TargetLocationCode_P: Code[10]; ExpectedReceiptDate_P: Date; Indentation_P: Integer; BuyFromVendorNo_P: Code[20]; BuyFromVendorName_P: Text[50]; BuyfromCountryRegionCode_P: Code[10]; OrderTypeVariable_P: Code[80]; PurchaserCode_P: Code[10]; ShippingAgent_P: Code[10]; TransportMethod_P: Code[10]; ItemNo_P: Code[20]; Colour_P: Code[35]; OustandingQuantity_P: Decimal)
     var
         Item_LT: Record Item;
         i: Integer;

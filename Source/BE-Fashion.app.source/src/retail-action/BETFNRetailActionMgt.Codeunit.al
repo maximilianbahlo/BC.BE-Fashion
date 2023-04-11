@@ -277,7 +277,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             GetRetailActionFromItem(Item_LT."No.", '', PurchHeader_LT."Expected Receipt Date", CampaignNo_P, CampaignText_P);
     end;
 
-    procedure GetRetailActionFromPurchOrderLine(PurchOrderNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[10]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
+    procedure GetRetailActionFromPurchOrderLine(PurchOrderNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
     var
         PurchHeader_LT: Record "Purchase Header";
         Item_LT: Record Item;
@@ -291,7 +291,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             GetRetailActionFromItem(Item_LT."No.", Colour_P, PurchHeader_LT."Expected Receipt Date", CampaignNo_P, CampaignText_P);
     end;
 
-    procedure GetRetailActionFromItem(ItemNo_P: Code[20]; Colour_P: Code[10]; Date_P: Date; var CampaignNo_P: Code[20]; var CampaignText_P: Text): Boolean
+    procedure GetRetailActionFromItem(ItemNo_P: Code[20]; Colour_P: Code[35]; Date_P: Date; var CampaignNo_P: Code[20]; var CampaignText_P: Text): Boolean
     var
         TempCampaign_LTT: Record Campaign temporary;
         Campaign_LT: Record Campaign;

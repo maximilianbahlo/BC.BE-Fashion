@@ -616,7 +616,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             exit(PullBackHeader_PT."No. of Loc. Scan finished" / PullBackHeader_PT."No. of From Locations" * 10000);
     end;
 
-    procedure GetInventoryQtyForMoreCompanies(var Company_PT: Record Company; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; ColourCode_P: Code[10]; Date_P: Date): Decimal
+    procedure GetInventoryQtyForMoreCompanies(var Company_PT: Record Company; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; ColourCode_P: Code[35]; Date_P: Date): Decimal
     var
         Value_L: Decimal;
     begin
@@ -636,7 +636,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         exit(Value_L);
     end;
 
-    procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[10]; Date_P: Date) Quantity_RP: Decimal
+    procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[35]; Date_P: Date) Quantity_RP: Decimal
     var
         InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
     begin

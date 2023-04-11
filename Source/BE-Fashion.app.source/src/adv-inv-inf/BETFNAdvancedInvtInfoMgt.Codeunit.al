@@ -64,7 +64,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             exit(true);
     end;
 
-    procedure CheckIfVariantExist(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; var ItemVariant_RTT: Record "Item Variant" temporary): Boolean
+    procedure CheckIfVariantExist(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var ItemVariant_RTT: Record "Item Variant" temporary): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
     begin
@@ -124,7 +124,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(false);
     end;
 
-    procedure CheckIfSalesQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    procedure CheckIfSalesQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
     begin
@@ -139,7 +139,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationSO_LQ.Read());
     end;
 
-    procedure CheckIfPurchaseQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    procedure CheckIfPurchaseQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
     begin
@@ -156,7 +156,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationPO_LQ.Read());
     end;
 
-    local procedure CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationAC_LQ: Query "BET FN Advanced Invt Info AC";
     begin
@@ -173,7 +173,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationAC_LQ.Read());
     end;
 
-    local procedure CheckIfAssemblyOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfAssemblyOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationAO_LQ: Query "BET FN Advanced Invt Info AO";
     begin
@@ -190,7 +190,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationAO_LQ.Read());
     end;
 
-    local procedure CheckIfTransferShipmentQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfTransferShipmentQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationTS_LQ: Query "BET FN Advanced Invt Info TR";
     begin
@@ -207,7 +207,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationTS_LQ.Read());
     end;
 
-    local procedure CheckIfTransferReceiptQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfTransferReceiptQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
         QutstQtyFound_L: Boolean;
@@ -244,7 +244,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(QutstQtyFound_L or TransferQtyFound_L);
     end;
 
-    procedure CheckIfAdviceQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    procedure CheckIfAdviceQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
     begin
@@ -261,7 +261,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationAD_LQ.Read());
     end;
 
-    procedure CheckIfProductionOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    procedure CheckIfProductionOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
     begin
@@ -278,7 +278,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(AdvancedInvInformationPRO_LQ.Read());
     end;
 
-    procedure CheckIfProductionConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]): Boolean
+    procedure CheckIfProductionConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
     var
         AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
     begin
@@ -670,7 +670,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         AdvancedInvInformationPRL_LQ.Close();
     end;
 
-    procedure InsertItemInventoryLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; var NextEntryNo_P: Integer; var ItemVariant_PTT: Record "Item Variant"; Item_PT: Record Item)
+    procedure InsertItemInventoryLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var NextEntryNo_P: Integer; var ItemVariant_PTT: Record "Item Variant"; Item_PT: Record Item)
     var
         InventoryForColourTxt: Label 'Inventory for colour %1 %2', Comment = '%1, %2';
     begin

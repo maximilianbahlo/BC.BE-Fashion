@@ -815,7 +815,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         RecRef_L.Modify();
     end;
 
-    procedure CreateWhsShipLine(ItemNo_P: Code[20]; Colour_P: Code[10]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
+    procedure CreateWhsShipLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";

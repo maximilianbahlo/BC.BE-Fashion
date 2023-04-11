@@ -310,7 +310,7 @@ table 5079283 "BET FN Item Request Header"
             FieldClass = FlowField;
             CalcFormula = Lookup(Item.Description where("No." = field("Item No.")));
         }
-        field(63; Colour; Code[10])
+        field(63; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';

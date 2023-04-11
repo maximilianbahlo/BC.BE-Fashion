@@ -334,7 +334,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
         DocumentNoFilter_G: Code[100];
         VendorNoFilter_G: Code[50];
         ItemNoFilter_G: Code[50];
-        ColourFilter_G: Code[10];
+        ColourFilter_G: Code[35];
         SizeRunFilter_G: Code[10];
         LocationCodeFilter_G: Code[50];
         OrderTypeFilter_G: Code[50];

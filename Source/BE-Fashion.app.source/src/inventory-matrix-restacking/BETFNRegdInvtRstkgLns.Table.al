@@ -79,7 +79,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             Caption = 'Vendor Item Form';
             Description = 'AC FLB 220207';
         }
-        field(15; Colour; Code[10])
+        field(15; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';

@@ -51,7 +51,7 @@ table 5079429 "BET FN Contact Statistic View"
         {
             Caption = 'Variant Code';
         }
-        field(22; Colour; Code[10])
+        field(22; Colour; Code[35])
         {
             CalcFormula = lookup("Item Variant"."BET FN Colour" where("Item No." = field("Item No."),
                                                               Code = field("Variant Code")));
