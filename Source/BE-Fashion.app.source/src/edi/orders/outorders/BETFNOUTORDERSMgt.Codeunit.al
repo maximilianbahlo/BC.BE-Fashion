@@ -284,6 +284,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
         OUTORDERSHeader_PT.Modify();
+        OnAfterCreateOUTORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT);
     end;
 
     procedure CreateORDERSLineFromPurchLine(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var NextLineNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
@@ -420,4 +421,10 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     begin
         HideDialog_G := HideDialog_P;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
+    begin
+    end;
+
 }

@@ -1196,7 +1196,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt";
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         //zugehörige Wareneingänge aus IN DESADV evtl. buchen,
         //siehe Einstellung EDI Partner Code
