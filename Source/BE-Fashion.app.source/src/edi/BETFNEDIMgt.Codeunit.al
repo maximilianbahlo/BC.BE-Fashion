@@ -561,8 +561,14 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean): Boolean
     var
         FieldRef_LFR: FieldRef;
+        IsHandled: Boolean;
         ColIndex_L: Integer;
+        EventPubReturn: Boolean;
     begin
+        OnBeforeCreateLine(RecRef_PTR, Line_P, StartFieldNo_P, EndFieldNo_P, ConstSeparator_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
+        if IsHandled then
+            exit(EventPubReturn);
+
         Line_P := '';
 
         if StartFieldNo_P = 0 then
@@ -2170,6 +2176,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetLastFieldNo(RecRef_LTR: RecordRef; var LastFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean; var EventPubReturn: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
