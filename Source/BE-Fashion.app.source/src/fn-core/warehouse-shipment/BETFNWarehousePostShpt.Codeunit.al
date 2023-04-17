@@ -1597,6 +1597,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBETFNPostSalesInvoice(var SalesInvoicesToPost_PTT: Record "Sales Header" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
     local procedure BETFNOnBeforeRun(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
@@ -1722,7 +1727,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         SalesHeader_LT: Record "Sales Header";
         SalesHeaderToPost_LT: Record "Sales Header";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        IsHandled: Boolean;
     begin
+        OnBeforeBETFNPostSalesInvoice(SalesInvoicesToPost_PTT, IsHandled);
+        if IsHandled then
+            exit;
+
         // BEDAV SF 29.03.16
         // Buchung Verkaufsrechnung
         SalesInvoicesToPost_PTT.Reset();
