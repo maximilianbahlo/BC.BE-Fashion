@@ -814,6 +814,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Source No." := SalesLine_PT."Document No.";
         OUTPRICATLine_LT."Source Line No." := SalesLine_PT."Line No.";
 
+        OnCreatePRICATLineSlsLnBeforePRICATModify(OUTPRICATHeader_PT, OUTPRICATLine_LT, SalesLine_PT);
         OUTPRICATLine_LT.Modify();
     end;
 
@@ -998,5 +999,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 end;
                 SalesLineTemp_PTT.Insert();
             until SalesShipmentLine_LT.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePRICATLineSlsLnBeforePRICATModify(BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; SalesLine: Record "Sales Line");
+    begin
     end;
 }
