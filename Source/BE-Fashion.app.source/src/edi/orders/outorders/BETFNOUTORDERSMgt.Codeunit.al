@@ -319,6 +319,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSLine_LT."Source No." := PurchaseLine_PT."Document No.";
         OUTORDERSLine_LT."Source Line No." := PurchaseLine_PT."Line No.";
 
+        OnBeforeModifyOUTORDERSLine(OUTORDERSLine_LT, PurchaseLine_PT);
+
         OUTORDERSLine_LT.Modify();
     end;
 
@@ -427,4 +429,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTORDERSLine(var BETFNOUTORDERSLine: Record "BET FN OUT ORDERS Line"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
 }
