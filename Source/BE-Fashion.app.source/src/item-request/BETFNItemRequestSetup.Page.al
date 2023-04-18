@@ -15,10 +15,10 @@ page 5232651 "BET FN Item Request Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Availability Location Group"; Rec."Availability Location Group")
+                field("Location Group"; Rec."Availability Location Group")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location group that is used to determine the transfer-from location for an item based on the availability';
+                    ToolTip = 'Specifies the location group that is used to determine the displayed locations on the item request matrix.';
                 }
                 field("Open Matrix for Scan"; Rec."Open Matrix for Scan")
                 {

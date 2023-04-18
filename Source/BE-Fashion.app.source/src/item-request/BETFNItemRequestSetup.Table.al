@@ -12,7 +12,7 @@ table 5079288 "BET FN Item Request Setup"
         field(2; "Availability Location Group"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Availability Location Group';
+            Caption = 'Location Group';
             TableRelation = "BET FN Location Group";
 
         }

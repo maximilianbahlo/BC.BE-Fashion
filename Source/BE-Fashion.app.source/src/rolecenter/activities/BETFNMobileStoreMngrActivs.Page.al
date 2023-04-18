@@ -271,6 +271,15 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of released transfer orders with an outstanding quantity for an item request.';
                     DrillDownPageID = "Transfer Orders";
+                    Visible = not TabletClientUsed;
+                    Image = Message;
+                }
+                field("Requested Items Tablet"; Rec."Item Request To Ship")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of released transfer orders with an outstanding quantity for an item request.';
+                    DrillDownPageID = "BET FN Mobile Transfer Orders";
+                    Visible = TabletClientUsed;
                     Image = Message;
                 }
                 field("Rejected Items"; Rec."Rejected Items")
@@ -480,6 +489,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         CentralLocationFilter: Text;
         LocationFilterGlobal: Code[10];
         UsePriceNotifEntry: Boolean;
+        TabletClientUsed: Boolean;
         StyleTest: Text;
         WhseRcptVisible: Boolean;
         TransOrdsVisible: Boolean;
@@ -516,7 +526,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         CentralLocationFilter := BETFNFashionSetup."Central Warehouse Retail";
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
-        RejectionDateFilter := CreateDateTime(CalcDate(BETFNItemRequestSetup."Rejection Date Formula", WorkDate()), 0T);
+        RejectionDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Rejected Items Date Formula", WorkDate()), 0T);
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
         RestackingComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Restacking Compl Date Formula", WorkDate());
@@ -539,6 +549,12 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         // [price-management]
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+
+        // [tablet client]
+        if CurrentClientType() = ClientType::Tablet then
+            TabletClientUsed := true
+        else
+            TabletClientUsed := false;
     end;
 
     local procedure CreateNotification(NotificationMsg: Text)

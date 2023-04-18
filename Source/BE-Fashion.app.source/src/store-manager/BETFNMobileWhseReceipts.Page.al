@@ -1,3 +1,7 @@
+/// <summary>
+/// [store-manager]
+/// Modules: 
+/// </summary>
 page 5407557 "BET FN Mobile Whse Receipts"
 {
     Caption = 'Warehouse Receipts';

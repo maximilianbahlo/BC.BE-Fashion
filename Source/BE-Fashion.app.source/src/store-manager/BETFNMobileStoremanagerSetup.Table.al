@@ -87,6 +87,13 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = false;
         }
+        field(20; "Rejected Items Date Formula"; DateFormula)
+        {
+            Caption = 'Rejected Items Date Formula';
+            DataClassification = CustomerContent;
+            InitValue = '-30D';
+        }
+
     }
 
     keys
@@ -96,5 +103,4 @@ table 5079317 "BET FN Mob Storemanager Setup"
             Clustered = true;
         }
     }
-
 }

@@ -611,8 +611,21 @@ page 5232591 "BET FN Item Request"
                     ToolTip = 'View transfer orders.';
                     Caption = 'Transfer Orders';
                     Image = ShowList;
+                    Visible = not TabletClientUsed;
 
                     RunObject = Page "Transfer Orders";
+                    RunPageLink = "BET FN Source Type2" = const("Item Request"),
+                                  "BET FN Source No" = field("No.");
+                }
+                action(TransferMobileHeader)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'View transfer orders.';
+                    Caption = 'Transfer Orders';
+                    Image = ShowList;
+                    Visible = TabletClientUsed;
+
+                    RunObject = Page "BET FN Mobile Transfer Orders";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
                                   "BET FN Source No" = field("No.");
                 }
@@ -690,6 +703,9 @@ page 5232591 "BET FN Item Request"
                 actionref(TransferHeader_Promoted; TransferHeader)
                 {
                 }
+                actionref(TransferMobileHeader_Promoted; TransferMobileHeader)
+                {
+                }
                 actionref(PostedTransferShipments_Promoted; PostedTransferShipments)
                 {
                 }
@@ -724,6 +740,12 @@ page 5232591 "BET FN Item Request"
     begin
         CheckArchiveFields();
         ContactFieldsMgt();
+
+        // [tablet client]
+        if CurrentClientType() = ClientType::Tablet then
+            TabletClientUsed := true
+        else
+            TabletClientUsed := false;
     end;
 
     trigger OnAfterGetRecord()
@@ -755,6 +777,7 @@ page 5232591 "BET FN Item Request"
         CountryRegionIsMandatory: Boolean;
         EMailIsMandatory: Boolean;
         PhoneNoIsMandatory: Boolean;
+        TabletClientUsed: Boolean;
 
         OptionalContactFieldsVisible: Boolean;
 

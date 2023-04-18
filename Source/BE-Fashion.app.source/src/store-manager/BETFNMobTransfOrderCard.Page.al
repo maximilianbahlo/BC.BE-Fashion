@@ -1,3 +1,7 @@
+/// <summary>
+/// [store-manager]
+/// Modules: 
+/// </summary>
 page 5407543 "BET FN Mob Transf Order Card"
 {
     PageType = Card;

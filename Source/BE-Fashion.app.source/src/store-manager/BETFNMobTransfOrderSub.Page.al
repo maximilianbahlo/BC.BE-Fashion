@@ -1,3 +1,7 @@
+/// <summary>
+/// [store-manager]
+/// Modules: 
+/// </summary>
 page 5407548 "BET FN Mob. Transf. Order Sub"
 {
     PageType = ListPart;

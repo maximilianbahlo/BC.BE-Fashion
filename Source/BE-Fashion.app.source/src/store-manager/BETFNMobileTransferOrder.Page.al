@@ -1,4 +1,8 @@
-page 5407556 "BET FN Mobile Transfer Order"
+/// <summary>
+/// [store-manager]
+/// Modules: 
+/// </summary>
+page 5407574 "BET FN Mobile Transfer Order"
 {
     Caption = 'Transfer Order';
     PageType = Document;
@@ -464,6 +468,21 @@ page 5407556 "BET FN Mobile Transfer Order"
                         Rec.GetReceiptLines();
                     end;
                 }
+                action("BET FN Reject Item Request Def")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reject definitively';
+                    ToolTip = 'Reject this transfer order definitively. Do not forward the request to the next location. The Outstanding Qty. will be cancelled on the item request.';
+                    Image = Cancel;
+
+                    trigger OnAction()
+                    var
+                        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+                    begin
+                        RejectTransferOrderMgt.SetCancelTransferOrderDefinitively(true);
+                        RejectTransferOrderMgt.Run(Rec);
+                    end;
+                }
             }
             group("P&osting")
             {
@@ -527,6 +546,8 @@ page 5407556 "BET FN Mobile Transfer Order"
                     actionref(PostAndPrint_Promoted; PostAndPrint)
                     {
                     }
+                    actionref(RejectDef_Promoted; "BET FN Reject Item Request Def")
+                    { }
                 }
                 actionref("Create Whse. S&hipment_Promoted"; "Create Whse. S&hipment")
                 {
