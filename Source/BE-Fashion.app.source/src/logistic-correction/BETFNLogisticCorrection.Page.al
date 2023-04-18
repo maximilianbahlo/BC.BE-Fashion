@@ -125,7 +125,7 @@ page 5407658 "BET FN Logistic Correction"
                         Clear(LogisticCorrectionMgt_LC);
                         LogisticCorrectionMgt_LC.InsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_L, Cancel_G, Rec);
                         Barcode_L := Value;
-                        LogisticCorrectionMgt_LC.GetLastScanInformation(Rec, Barcode_L,
+                        LogisticCorrectionMgt_LC.GetLastScanInfo(Rec, Barcode_L,
                                                                         LastScanItemNo_G,
                                                                         LastScanItemDescription_G,
                                                                         LastScanSize_G,
