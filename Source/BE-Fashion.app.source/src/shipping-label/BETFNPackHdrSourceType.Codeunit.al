@@ -1,5 +1,13 @@
 codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type Handler"
 {
+
+    procedure CheckReturnLabelCreationBySourceType(var RecordVariant: Variant; var CreateReturnLabel: Boolean)
+    var
+        PackageHeader: Record "BET FN Package Header";
+    begin
+        CheckPackageHeader(RecordVariant, PackageHeader);
+    end;
+
     procedure FillLabelDataFromRecord(var RecordVariant: Variant; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var ShippingAgentServices: Record "Shipping Agent Services"; var ShipmentDate: Date): Boolean
     var
         PackageHeader: Record "BET FN Package Header";
@@ -75,13 +83,6 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
         exit(IsHandled);
     end;
 
-    procedure CheckReturnLabelCreationBySourceType(var RecordVariant: Variant; var CreateReturnLabel: Boolean)
-    var
-        PackageHeader: Record "BET FN Package Header";
-    begin
-        CheckPackageHeader(RecordVariant, PackageHeader);
-    end;
-
     procedure PackageTracking(var RecordVariant: Variant; var BETSALRequestLog: Record "BET SAL Request Log"; BETSALRequestShippingLabel: Record "BET SAL Request Shipping Label")
     var
         PackageHeader: Record "BET FN Package Header";
@@ -94,6 +95,8 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
             RecordVariant := PackageHeader;   // Datensatz wurde geändert und muss aktuell an die aufrufende Funktion zurückkommen
         end;
+
+        OnAfterPackageTracking(PackageHeader, RecordVariant, BETSALRequestLog, BETSALRequestShippingLabel);
     end;
 
     local procedure CheckPackageHeader(var RecordVariant: Variant; var PackageHeader: Record "BET FN Package Header")
@@ -204,6 +207,11 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCalcCODAmountFromPackageHeader(PackageHeader: Record "BET FN Package Header"; BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header"; var CODAmount: Decimal; var CODCurrencyCode: Code[10]; var CODText: Text[100]; var CODBankAccountNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
@@ -214,7 +222,7 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: boolean)
+    local procedure OnAfterPackageTracking(var PackageHeader: Record "BET FN Package Header"; var RecordVariant: Variant; var BETSALRequestLog: Record "BET SAL Request Log"; BETSALRequestShippingLabel: Record "BET SAL Request Shipping Label")
     begin
     end;
 }
