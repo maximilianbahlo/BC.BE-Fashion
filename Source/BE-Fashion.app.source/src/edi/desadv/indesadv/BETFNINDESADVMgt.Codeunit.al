@@ -1222,7 +1222,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     end;
                 until WarehouseReceiptHeader_LT.Next() = 0;
             end;
-        end;
+        end else
+            OnAfterImportINDESADVWithoutWhseRecPosting(INDESADVHeader_PT);
+
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)
@@ -1301,6 +1303,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 INDESADVHeader_LT."Document Creation Date" := 0D;
                 INDESADVHeader_LT.Modify();
             end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterImportINDESADVWithoutWhseRecPosting(var INDESADVHeader_PT: Record "BET FN IN DESADV Header");
+    begin
     end;
 
 }

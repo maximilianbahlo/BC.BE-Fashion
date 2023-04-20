@@ -423,7 +423,6 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     begin
         HideDialog_G := HideDialog_P;
     end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateOUTORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
     begin
@@ -433,4 +432,5 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     local procedure OnBeforeModifyOUTORDERSLine(var BETFNOUTORDERSLine: Record "BET FN OUT ORDERS Line"; var PurchaseLine: Record "Purchase Line")
     begin
     end;
+
 }
