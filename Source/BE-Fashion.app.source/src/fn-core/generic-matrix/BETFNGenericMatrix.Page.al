@@ -1677,7 +1677,7 @@ page 5232667 "BET FN Generic Matrix"
     /// Insert the Records from BETFNGenericMatrixSaveSelection in the item request lines.
     /// </summary>
     /// <param name="DocumentNo"></param>
-    procedure InsertSelectionInItemRequest(DocumentNo: Code[10])
+    procedure InsertSelectionInItemRequest(DocumentNo: Code[20])
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         ItemRequestHeader: Record "BET FN Item Request Header";
@@ -1844,7 +1844,7 @@ page 5232667 "BET FN Generic Matrix"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertSelectionInItemRequest(DocumentNo: Code[10]; var BETFNGenericMatrix: Record "BET FN Generic Matrix"; var IsHandled: Boolean)
+    local procedure OnBeforeInsertSelectionInItemRequest(DocumentNo: Code[20]; var BETFNGenericMatrix: Record "BET FN Generic Matrix"; var IsHandled: Boolean)
     begin
     end;
 
