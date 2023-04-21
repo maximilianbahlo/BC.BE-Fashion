@@ -534,6 +534,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         if not CalculateUnitPrice(INSLSPRTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
             INSLSPRTHeader_PT."Has Error" := true;
 
+        OnCheckINSLSRPTLineBeforeSLSRPTLnModify(INSLSPRTHeader_PT, INSLSRPTLine_PT);
         INSLSRPTLine_PT.Modify();
         exit(not INSLSRPTLine_PT."Has Error");
     end;
@@ -1665,6 +1666,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetConstKeyVariables(var ConstKeyInformation: Text[6]; var ConstKeyHeader: Text[6]; var ConstKeyLine: Text[6])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINSLSRPTLineBeforeSLSRPTLnModify(var INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line")
     begin
     end;
 }
