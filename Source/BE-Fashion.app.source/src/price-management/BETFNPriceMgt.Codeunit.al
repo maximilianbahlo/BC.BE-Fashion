@@ -1893,7 +1893,7 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePriceNotifEntryInsert(PriceNotifEntry: Record "BET FN Price Notif. Entry"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    local procedure OnBeforePriceNotifEntryInsert(var PriceNotifEntry: Record "BET FN Price Notif. Entry"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
