@@ -484,7 +484,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         SetStyleOnCues();
     end;
 
-    var
+    protected var
         LocationFilter: Text;
         CentralLocationFilter: Text;
         LocationFilterGlobal: Code[10];
