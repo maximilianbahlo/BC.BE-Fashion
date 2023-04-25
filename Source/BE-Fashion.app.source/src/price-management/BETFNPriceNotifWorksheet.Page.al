@@ -354,6 +354,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
         BETFNPriceNotifEntry.SetRange("Location Code", LocationFilter);
         if Filtered then
             BETFNPriceNotifEntry.SetRange(Status, StatusFilter);
+        OnAfterSetFilterOnBETFNPriceNotifEntry(BETFNPriceNotifEntry);
+
         if BETFNPriceNotifEntry.FindSet(true, false) then begin
             BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
             xDocumentNo := '';
@@ -489,4 +491,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
         LocationFilter: Code[10];
         StatusFilter: Enum "BET FN Price Mgt Status";
         Filtered: Boolean;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilterOnBETFNPriceNotifEntry(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")
+    begin
+    end;
 }
