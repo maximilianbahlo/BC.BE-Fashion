@@ -1567,24 +1567,29 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     local procedure UpdatePurchasePriceV16(INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
         PriceListLine: Record "Price List Line";
+        IsHandled: Boolean;
     begin
-        PriceListLine.Reset();
-        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
-        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
-        PriceListLine.SetRange("Source No.", INPRICATLine_PT."Vendor No.");
-        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        PriceListLine.SetRange("Asset No.", INPRICATLine_PT."Item No. (internal)");
-        PriceListLine.SetRange("Variant Code", INPRICATLine_PT."Variant Code (internal)");
-        PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, INPRICATLine_PT."Starting Date Price (int.)");
-        PriceListLine.SetRange("Currency Code", INPRICATLine_PT."Currency Code (Purchase)");
-        PriceListLine.LockTable();
-        if PriceListLine.FindLast() then begin
-            // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
-            if (PriceListLine."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
-               (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
-            then begin
-                PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
-                PriceListLine.Modify();
+        IsHandled := false;
+        OnBeforeUpdatePurchasePrice(INPRICATLine_PT, IsHandled);
+        if not IsHandled then begin
+            PriceListLine.Reset();
+            PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
+            PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+            PriceListLine.SetRange("Source No.", INPRICATLine_PT."Vendor No.");
+            PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+            PriceListLine.SetRange("Asset No.", INPRICATLine_PT."Item No. (internal)");
+            PriceListLine.SetRange("Variant Code", INPRICATLine_PT."Variant Code (internal)");
+            PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, INPRICATLine_PT."Starting Date Price (int.)");
+            PriceListLine.SetRange("Currency Code", INPRICATLine_PT."Currency Code (Purchase)");
+            PriceListLine.LockTable();
+            if PriceListLine.FindLast() then begin
+                // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
+                if (PriceListLine."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
+                (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
+                then begin
+                    PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                    PriceListLine.Modify();
+                end;
             end;
         end;
     end;
@@ -2019,6 +2024,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateVariant(var INPRICATLine: Record "BET FN IN PRICAT Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchasePrice(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean);
     begin
     end;
 }
