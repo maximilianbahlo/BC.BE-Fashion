@@ -84,5 +84,14 @@ codeunit 5407901 "BET FN C5750WhseCreateSrcDocEH"
         // [value-added-services]
         BETFNValueAddedServMgt_LC.VASSalesLine2WhseShptLine(SalesLine, WarehouseShipmentLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnBeforePurchLine2ReceiptLine', '', false, false)]
+    local procedure OnBeforePurchLine2ReceiptLine(WhseReceiptHeader: Record "Warehouse Receipt Header"; var PurchLine: Record "Purchase Line"; var IsHandled: Boolean; var Result: Boolean)
+    var
+        BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
+    begin
+        // [edi] Skip warehouse line creation in report 5753 if called from in desadv processing.
+        BETFNINDESADVMgt.SetSkipWhseRecLineCreation(IsHandled);
+    end;
 }
 

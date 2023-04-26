@@ -1069,6 +1069,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         WhseRqst_LT: Record "Warehouse Request";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         GetSourceDocuments_LR: Report "Get Source Documents";
+        BETFNSkipWhseRcptLineCr: Codeunit "BET FN Skip Whse Rcpt Line Cr";
     begin
         //WE-Köpfe werden erstellt
         INDESADVLine_PT.Reset();
@@ -1106,7 +1107,13 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
                     GetSourceDocuments_LR.SetHideDialog(true);
                     GetSourceDocuments_LR.SetSuppressCommit(true);
+
+                    Clear(BETFNSkipWhseRcptLineCr);
+                    BETFNSkipWhseRcptLineCr.SetSkipLineCreation(true); // skip warehouse receipt line creation via single instance codeunit
                     GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
+                    BETFNSkipWhseRcptLineCr.SetSkipLineCreation(false);
+                    Clear(BETFNSkipWhseRcptLineCr);
+
                     GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
 
 
@@ -1303,6 +1310,17 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 INDESADVHeader_LT."Document Creation Date" := 0D;
                 INDESADVHeader_LT.Modify();
             end;
+    end;
+
+    /// <summary>
+    /// Skip warehouse line creation in report 5753 if called from in desadv processing
+    /// </summary>
+    /// <param name="IsHandled"></param>
+    procedure SetSkipWhseRecLineCreation(var IsHandled: Boolean)
+    var
+        BETFNSkipWhseRcptLineCr: Codeunit "BET FN Skip Whse Rcpt Line Cr";
+    begin
+        IsHandled := BETFNSkipWhseRcptLineCr.GetSkipLineCreation();
     end;
 
     [IntegrationEvent(false, false)]
