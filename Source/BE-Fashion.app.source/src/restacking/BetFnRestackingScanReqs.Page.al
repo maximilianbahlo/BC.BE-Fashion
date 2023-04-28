@@ -201,4 +201,22 @@ page 5594122 "BET FN Restacking Scan Reqs."
             }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeOnOpenPage(Rec, IsHandled);
+        if IsHandled then
+            exit;
+        Rec.SetFilter("From Location Code", WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId()));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnOpenPage(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean)
+    begin
+    end;
 }
+
