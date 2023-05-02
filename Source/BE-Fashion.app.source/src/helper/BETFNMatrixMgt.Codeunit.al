@@ -65,6 +65,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DisbandMatrixLbl: Label 'Disband Matrix:';
         CalculateMatrixLbl: Label 'Calculate Matrix:';
         SingleQuantitiesLbl: Label 'Single Quantities:';
+        MatrixLocationFilter: Text;
 
     procedure CreateMatrixFromItem(ItemNo_P: Code[20]; ColourFilter_P: Text; LocationCode_P: Code[10]; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
@@ -1767,6 +1768,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         OneLoop_L := Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default;
         if SizeRunsAssigned_LT.Find('-') or OneLoop_L then begin
             GetLocationFilter(SalesLine_PT."Location Code", LocationFilter_L);  // beterna THK 07.07.17
+            OnCreateMatrixFromSlsLineOnAfterGetLocFilter(SalesLine_PT, MatrixBuffer_PT, LocationFilter_L,
+            MatrixLocationFilter);
             if not (IsCompleteDocument_P or NoWindows_G) then begin
                 Clear(DialogMgt_GC);
                 Clear(Counter_G);
@@ -8546,6 +8549,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
             CaptionRange := CaptionSet[1] + '..' + CaptionSet[CurrSetLength];
     end;
 
+    procedure SetMatrixLocation(LocationFilterMatrix: Text)
+    begin
+        MatrixLocationFilter := LocationFilterMatrix;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnFillPrintContainerFromT38_FNOnBeforePrintMatrixContainerFindFirst(var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var TempPurchaseLine: Record "Purchase Line" temporary)
     begin
@@ -8554,6 +8562,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnFillPrintContainerFromT38_FNOnBeforeCreateConatinerLine_FN(var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var TempPurchaseLine: Record "Purchase Line" temporary)
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateMatrixFromSlsLineOnAfterGetLocFilter(var SalesLine: Record "Sales Line"; var BETFNMatrixBuffer: Record "BET FN Matrix Buffer"; var LocationFilter: Text; LocationFilterMatrix: Text)
+    begin
+
     end;
 }
 
