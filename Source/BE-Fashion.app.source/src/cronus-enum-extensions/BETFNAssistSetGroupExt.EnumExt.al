@@ -4,4 +4,8 @@ enumextension 5079206 "BET FN Assist Set Group Ext" extends "Assisted Setup Grou
     {
         Caption = 'Set up BE-Fashion';
     }
+    value(5407614; "BET FN Setup BE OLAP")
+    {
+        Caption = 'Set up BE OLAP';
+    }
 }

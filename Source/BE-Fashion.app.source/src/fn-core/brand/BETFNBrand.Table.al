@@ -13,7 +13,7 @@ table 5079226 "BET FN Brand"
 
     fields
     {
-        field(1; "Code"; Code[10])
+        field(1; "Code"; Code[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Code';

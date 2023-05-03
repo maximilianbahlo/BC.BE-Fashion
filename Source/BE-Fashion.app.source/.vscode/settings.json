@@ -1,14 +1,19 @@
 {
-  "al.enableCodeAnalysis":  true,
-  "al.incrementalBuild":  true,
-  "al.enableCodeActions":  false,
-  "al.assemblyProbingPaths":  [
-      ".netpackages"
+  "al.enableCodeAnalysis": true,
+  "al.incrementalBuild": true,
+  "al.enableCodeActions": true,
+  "al.assemblyProbingPaths": [
+    ".netpackages"
   ],
   "al.compilationOptions": {
     "generateReportLayout": false,
   },
-  "al.packageCachePath":  ".alpackages",
-  "editor.codeLens": false,
+  "al.packageCachePath": ".alpackages",
+  "editor.codeLens": true,
   "git.ignoreLimitWarning": true,
+  "al.codeAnalyzers": [
+    "${AppSourceCop}",
+    "${CodeCop}",
+    "${UICop}"
+  ],
 }

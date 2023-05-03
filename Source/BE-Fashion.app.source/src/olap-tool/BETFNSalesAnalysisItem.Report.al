@@ -1,0 +1,567 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
+report 5407610 "BET FN Sales Analysis Item"
+{
+    // FN CLI 18.01.15 RDLC-Layout angepasst
+    // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
+    // FN CLI 27.01.16 Ausführungsmodus geändert
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/SalesAnalysisItem.rdlc';
+
+    Caption = 'Sales Analysis Item';
+
+    dataset
+    {
+        dataitem("Integer"; "Integer")
+        {
+            DataItemTableView = SORTING(Number);
+            MaxIteration = 1;
+            column(ReportName; ReportName)
+            {
+            }
+            column(ServerName; ServerName)
+            {
+            }
+            column(CompanyName; CompanyName)
+            {
+            }
+            column(ObjectID; ObjectID)
+            {
+            }
+        }
+        dataitem("Param. Sales Analysis Item"; "BET FN Param Sales Analy Item")
+        {
+            DataItemTableView = SORTING("Request ID");
+            column(StartDateParameter; "Param. Sales Analysis Item"."Start Date")
+            {
+            }
+            column(EndDateParameter; "Param. Sales Analysis Item"."End Date")
+            {
+            }
+            column(TopParameter; "Param. Sales Analysis Item".Top)
+            {
+            }
+            column(SortOrderParameter; "Param. Sales Analysis Item"."Sort Order")
+            {
+            }
+            column(SortKeyParameter; "Param. Sales Analysis Item"."Sort Key")
+            {
+            }
+            column(ItemFilterTextParameter; "Param. Sales Analysis Item"."Item Filter Text")
+            {
+            }
+            column(BrandFilterTextParameter; "Param. Sales Analysis Item"."Brand Filter Text")
+            {
+            }
+            column(LocationFilterTextParameter; "Param. Sales Analysis Item"."Location Filter Text")
+            {
+            }
+            column(SeasonFilterTextParameter; "Param. Sales Analysis Item"."Season Filter Text")
+            {
+            }
+            column(ItemCategoryFilterTextParameter; "Param. Sales Analysis Item"."Item Category Filter Text")
+            {
+            }
+            column(MainWaregroupFilterTextParameter; "Param. Sales Analysis Item"."Main Waregroup Filter Text")
+            {
+            }
+            column(DivisionFilterTextParameter; "Param. Sales Analysis Item"."Division Filter Text")
+            {
+            }
+            column(VendorFilterTextParameter; "Param. Sales Analysis Item"."Vendor Filter Text")
+            {
+            }
+            dataitem("Results Sales Analysis Item"; "BET FN Rslts Sales Analy Item")
+            {
+                DataItemLink = "Request ID" = FIELD("Request ID");
+                DataItemTableView = SORTING("Rec ID");
+                column(RecIDResults; "Results Sales Analysis Item"."Rec ID")
+                {
+                }
+                column(RequestIDResults; "Results Sales Analysis Item"."Request ID")
+                {
+                }
+                column(ItemNoResults; "Results Sales Analysis Item"."Item No.")
+                {
+                }
+                column(DescriptionResults; "Results Sales Analysis Item".Description)
+                {
+                }
+                column(ColourResults; "Results Sales Analysis Item".Colour)
+                {
+                }
+                column(ColourDescriptionResults; "Results Sales Analysis Item"."Colour Description")
+                {
+                }
+                column(StartDateResults; "Results Sales Analysis Item"."Start Date")
+                {
+                }
+                column(EndDateResults; "Results Sales Analysis Item"."End Date")
+                {
+                }
+                column(SaleQuantityResults; "Results Sales Analysis Item"."Sale Quantity")
+                {
+                }
+                column(SaleCostAmountResults; "Results Sales Analysis Item"."Sale Cost Amount")
+                {
+                }
+                column(SaleRealizedAmountGrossResults; "Results Sales Analysis Item"."Sale Realized Amount Gross")
+                {
+                }
+                column(SaleGrossAmountLPResults; "Results Sales Analysis Item"."Sale Gross Amount %LP")
+                {
+                }
+                column(InventoryQuantityResults; "Results Sales Analysis Item"."Closing Inventory Quantity")
+                {
+                }
+                column(InventoryCostAmountResults; "Results Sales Analysis Item"."Closing Inventory Cost Amount")
+                {
+                }
+                column(InventorySaleAmountResults; "Results Sales Analysis Item"."Closing Inventory Sale Amount")
+                {
+                }
+                column(InventorySaleAmountLPResults; "Results Sales Analysis Item"."Closing Inv Sale Amount %LP")
+                {
+                }
+                column(KeyFigureSaleRateCostAmountResults; "Results Sales Analysis Item"."Sale Rate Cost Amount")
+                {
+                }
+                column(KeyFigureSaleMarginSalesResults; "Results Sales Analysis Item"."Sale Margin Sales")
+                {
+                }
+                column(KeyFigureLUGResults; "Results Sales Analysis Item".LUG)
+                {
+                }
+                column(PYStartDateResults; "Results Sales Analysis Item"."PY Start Date")
+                {
+                }
+                column(PYEndDateResults; "Results Sales Analysis Item"."PY End Date")
+                {
+                }
+                column(PYSaleQuantityResults; "Results Sales Analysis Item"."PY Sale Quantity")
+                {
+                }
+                column(PYSaleCostAmountResults; "Results Sales Analysis Item"."PY Sale Cost Amount")
+                {
+                }
+                column(PYSaleRealizedAmountGrossResults; "Results Sales Analysis Item"."PY Sale Realized Amount Gross")
+                {
+                }
+                column(PYInventoryQuantityResults; "Results Sales Analysis Item"."PY Closing Inventory Quantity")
+                {
+                }
+                column(PYInventoryCostAmountResults; "Results Sales Analysis Item"."PY Closing Inventory Cost Amt")
+                {
+                }
+                column(PYInventorySaleAmountResults; "Results Sales Analysis Item"."PY Closing Inventory Sale Amt")
+                {
+                }
+                column(PYKeyFigureSaleRateCostAmountResults; "Results Sales Analysis Item"."PY Sale Rate Cost Amount")
+                {
+                }
+                column(PYKeyFigureSaleMarginSalesResults; "Results Sales Analysis Item"."PY Sale Margin Sales")
+                {
+                }
+                column(PYKeyFigureLUGResults; "Results Sales Analysis Item"."PY LUG")
+                {
+                }
+
+                trigger OnPreDataItem()
+                begin
+                    Reset();
+                    SetRange("Request ID", BETFNParamSalesAnalyItem."Request ID");
+                end;
+            }
+
+            trigger OnPreDataItem()
+            begin
+                Reset();
+                SetRange("Request ID", BETFNParamSalesAnalyItem."Request ID");
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+            area(content)
+            {
+                group("Evaluation Period")
+                {
+                    Caption = 'Evaluation Period';
+                    field(From; StartDate)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'From';
+                        NotBlank = true;
+                        ToolTip = 'Specifies the value of the From field.';
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckStartDate(StartDate);
+                        end;
+                    }
+                    field("To"; EndDate)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'To';
+                        NotBlank = true;
+                        ToolTip = 'Specifies the value of the To field.';
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckEndDate(StartDate, EndDate);
+                        end;
+                    }
+                }
+                group("Filter")
+                {
+                    Caption = 'Filter';
+                    field(Item; ItemFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Item';
+                        Editable = true;
+                        HideValue = false;
+                        ToolTip = 'Specifies the value of the Item field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemList: Page "Item List";
+                        begin
+                            ItemList.LookupMode(true);
+                            if ItemList.RunModal() = Action::LookupOK then begin
+                                Text := ItemList.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckItemFilter(ItemFilterText);
+                        end;
+                    }
+                    field(Brand; BrandFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Brand';
+                        ToolTip = 'Specifies the value of the Brand field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            BrandsList: Page "BET FN Brands List";
+                        begin
+                            BrandsList.LookupMode(true);
+                            if BrandsList.RunModal() = Action::LookupOK then begin
+                                Text := BrandsList.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckBrandFilter(BrandFilterText);
+                        end;
+                    }
+                    field(Division; DivisionFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Division';
+                        ToolTip = 'Specifies the value of the Division field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Division: Page "BET FN Division";
+                        begin
+                            Division.LookupMode(true);
+                            if Division.RunModal() = Action::LookupOK then begin
+                                Text := Division.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckDivisionFilter(DivisionFilterText);
+                        end;
+                    }
+                    field("Item Category"; ItemCategoryFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Item Category';
+                        ToolTip = 'Specifies the value of the Item Category field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemCategories: Page "Item Categories";
+                        begin
+                            ItemCategories.LookupMode(true);
+                            if ItemCategories.RunModal() = Action::LookupOK then begin
+                                Text := ItemCategories.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckItemCategoryFilter(ItemCategoryFilterText);
+                        end;
+                    }
+                    field(Location; LocationFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Location';
+                        ToolTip = 'Specifies the value of the Location field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            LocationList: Page "Location List";
+                        begin
+                            LocationList.LookupMode(true);
+                            if LocationList.RunModal() = Action::LookupOK then begin
+                                Text := LocationList.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckLocationFilter(LocationFilterText);
+                        end;
+                    }
+                    field("Main Waregroup"; MainWaregroupFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Main Waregroup';
+                        ToolTip = 'Specifies the value of the Main Waregroup field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            MainWaregroup: Page "BET FN Main Waregroup";
+                        begin
+                            MainWaregroup.LookupMode(true);
+                            if MainWaregroup.RunModal() = Action::LookupOK then begin
+                                Text := MainWaregroup.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckMainWaregroupFilter(MainWaregroupFilterText);
+                        end;
+                    }
+                    field(Season; SeasonFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Season';
+                        ToolTip = 'Specifies the value of the Season field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Season: Page "BET FN Season";
+                        begin
+                            Season.LookupMode(true);
+                            if Season.RunModal() = Action::LookupOK then begin
+                                Text := Season.GetSelectionFilter_FN();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckSeasonFilter(SeasonFilterText);
+                        end;
+                    }
+                    field(Vendor; VendorFilterText)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Vendor';
+                        ToolTip = 'Specifies the value of the Vendor field.';
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            VendorList: Page "Vendor List";
+                        begin
+                            VendorList.LookupMode(true);
+                            if VendorList.RunModal() = Action::LookupOK then begin
+                                Text := VendorList.GetSelectionFilter();
+                                exit(true);
+                            end;
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            Clear(BETFNOLAPMgt);
+                            BETFNOLAPMgt.CheckVendorFilter(VendorFilterText);
+                        end;
+                    }
+                }
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field(Top; TopVar)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Top';
+                        ToolTip = 'Specifies the value of the Top field.';
+                        trigger OnValidate()
+                        begin
+                            if TopVar = 0 then
+                                TopVar := 10;
+                        end;
+                    }
+                    field("Sort Order"; SortOrder)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Sort Order';
+                        ToolTip = 'Specifies the value of the Sort Order field.';
+                    }
+                    field("Sort Key"; SortKey)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Sort Key';
+                        ToolTip = 'Specifies the value of the Sort Key field.';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+
+        trigger OnInit()
+        begin
+            Clear(BETFNOLAPMgt);
+            BETFNOLAPMgt.SetInitDate(StartDate, EndDate);
+
+            TopVar := 10;
+            SortOrder := SortOrder::Ascending;
+            SortKey := SortKey::"Item No.";
+        end;
+    }
+
+    labels
+    {
+        AmountLbl = 'Amount';
+        BrandFilterTextLbl = 'Brand Filter';
+        CodeLbl = 'Code';
+        DescriptionLbl = 'Description';
+        DivisionFilterTextLbl = 'Division Filter';
+        EvaluationPeriodLbl = 'Evaluation Period';
+        InventoryLbl = 'Inventory';
+        InventoryTurnoverLbl = 'Invt. Turno.';
+        ItemLbl = 'Item';
+        ItemCategoryFilterTextLbl = 'Item Category Filter';
+        ItemColourLbl = 'Item / Colour';
+        ItemFilterTextLbl = 'Item Filter';
+        LocationFilterTextLbl = 'Location Filter';
+        MainWaregroupFilterTextLbl = 'Main Waregroup Filter';
+        MarginLbl = 'Margin';
+        OfLbl = 'of';
+        PageLbl = 'Page';
+        ProfitRatioLbl = 'Profit Ratio';
+        QuantityLbl = 'Quantity';
+        RateLbl = 'Prev. Year %';
+        SalesQuoteLbl = 'Sales Quote';
+        SeasonFilterTextLbl = 'Season Filter';
+        ShareLbl = 'Share %';
+        SortOrderLbl = 'Sort Order';
+        TopLbl = 'Top';
+        TurnoverLbl = 'Turnover';
+        VendorFilterTextLbl = 'Vendor Filter';
+    }
+
+    trigger OnPostReport()
+    begin
+        BETFNRsltsSalesAnalyItem.SetRange("Request ID", BETFNParamSalesAnalyItem."Request ID");
+        BETFNRsltsSalesAnalyItem.DeleteAll();
+    end;
+
+    trigger OnPreReport()
+    var
+        CompanyTxt: Label 'Company';
+        TopTxt: Label 'Top';
+        ItemTxt: Label 'Item';
+        ObjectIdTxt: Label '5407610';
+    begin
+        RequestID := 0;
+        ReportName := StrSubstNo('%1 %2 %3', TopTxt, TopVar, ItemTxt);
+        CompanyName := StrSubstNo('%1: %2', CompanyTxt, CompanyName());
+        ServerName := StrSubstNo('%1', WorkDate());
+        ObjectID := ObjectIdTxt;
+
+        //Setuptabelle auf Pflichtfelder prüfen
+        BETFNOLAPSetup.Get();
+        BETFNOLAPSetup.TestField("OLEDB User");
+        BETFNOLAPSetup.TestField("OLEDB PW");
+        BETFNOLAPSetup.TestField("Connection Timeout");
+        BETFNOLAPSetup.TestField("Command Timeout");
+
+        //Steuerzeichen zum Ersetzen der Hochkommas
+        Apostrophe := 39;
+
+        //neuen Datensatz in Parametertabelle anlegen
+        BETFNParamSalesAnalyItem.Reset();
+        BETFNParamSalesAnalyItem.LockTable();
+        if BETFNParamSalesAnalyItem.FindLast() then
+            RequestID := BETFNParamSalesAnalyItem."Request ID";
+        RequestID := RequestID + 1;
+
+        BETFNParamSalesAnalyItem.Init();
+        BETFNParamSalesAnalyItem."Request ID" := RequestID;
+        BETFNParamSalesAnalyItem."List ID" := ListID;
+        BETFNParamSalesAnalyItem."Start Date" := StartDate;
+        BETFNParamSalesAnalyItem."End Date" := EndDate;
+        BETFNParamSalesAnalyItem.Top := TopVar;
+        BETFNParamSalesAnalyItem."Sort Order" := SortOrder;
+        BETFNParamSalesAnalyItem."Sort Key" := SortKey;
+        BETFNParamSalesAnalyItem."Brand Filter Text" := DelChr(BrandFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Division Filter Text" := DelChr(DivisionFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Item Filter Text" := DelChr(ItemFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Item Category Filter Text" := DelChr(ItemCategoryFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Location Filter Text" := DelChr(LocationFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Main Waregroup Filter Text" := DelChr(MainWaregroupFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Season Filter Text" := DelChr(SeasonFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem."Vendor Filter Text" := DelChr(VendorFilterText, '=', Format(Apostrophe));
+        BETFNParamSalesAnalyItem.Insert();
+
+        //Trigger ansteuern
+        BETFNParamSalesAnalyItem.Processed := true;
+        BETFNParamSalesAnalyItem.Modify();
+    end;
+
+    var
+        BETFNRsltsSalesAnalyItem: Record "BET FN Rslts Sales Analy Item";
+        BETFNParamSalesAnalyItem: Record "BET FN Param Sales Analy Item";
+        BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
+        Apostrophe: Char;
+        EndDate: Date;
+        StartDate: Date;
+        ListID: Integer;
+        RequestID: Integer;
+        BrandFilterText: Text[250];
+        DivisionFilterText: Text[250];
+        ItemFilterText: Text[250];
+        ItemCategoryFilterText: Text[250];
+        LocationFilterText: Text[250];
+        MainWaregroupFilterText: Text[250];
+        SeasonFilterText: Text[250];
+        VendorFilterText: Text[250];
+        ReportName: Text;
+        ServerName: Text;
+        CompanyName: Text;
+        TopVar: Integer;
+        SortOrder: Enum "BET FN Sort Order";
+        SortKey: Enum "BET FN Sales Any Dyn Sort Key";
+        ObjectID: Text;
+}
+
