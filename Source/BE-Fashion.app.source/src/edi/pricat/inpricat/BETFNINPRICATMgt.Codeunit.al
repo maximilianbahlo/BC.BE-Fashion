@@ -1848,13 +1848,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Description: Text[250];
     begin
         IsHandled := false;
-        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice);
+        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled);
         if IsHandled then
             exit;
 
         // use gross sales price if suggested retail price is zero
         if SuggestedRetailPrice <= 0 then
             SuggestedRetailPrice := GrSalesPrice;
+
+        if CustomerPriceGroup.get(SourceNo) then;       // Init!
 
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                     NextLineNo, // LineNo = 0
@@ -2008,7 +2010,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;
                                                                                                                                                                                                            GrSalesPrice: Decimal;
-                                                                                                                                                                                                           SuggestedRetailPrice: Decimal);
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal;
+                                                                                                                                                                                                           var IsHandled: Boolean);
     begin
     end;
 
