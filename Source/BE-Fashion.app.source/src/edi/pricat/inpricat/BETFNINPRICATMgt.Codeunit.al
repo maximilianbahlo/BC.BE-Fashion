@@ -1510,7 +1510,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
                     Clear(PriceManagementMgt_LC);
                     PriceManagementMgt_LC.SetCreatedFromParameter(Database::"BET FN IN PRICAT Header");
-
+                    PriceManagementMgt_LC.SetReductionDate(INPRICATLine_PT."Starting Date Price (int.)");
                     PriceManagementMgt_LC.CreatePriceMgtDoc(INPRICATLine_PT."Item No. (internal)",
                                                             INPRICATLine_PT."Variant Code (internal)",
                                                             INPRICATLine_PT."Suggested Retail Price (int.)",
