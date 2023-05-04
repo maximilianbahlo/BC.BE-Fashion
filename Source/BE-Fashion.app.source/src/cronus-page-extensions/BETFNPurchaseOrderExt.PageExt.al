@@ -894,16 +894,20 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
             }
         }
-        addfirst(Category_Category5)
+        addafter(Category_Category8)
         {
-            actionref("BET FN Order Split Single Sizes_Promoted"; "BET FN Order Split Single Sizes")
+            group(BETFNOrderSplit)
             {
-            }
-            actionref("BET FN Order Split List_Promoted"; "BET FN Order Split List")
-            {
-            }
-            actionref("BET FN Splited Purchase Orders_Promoted"; "BET FN Splited Purchase Orders")
-            {
+                Caption = 'Order Split';
+                actionref("BET FN Order Split Single Sizes_Promoted"; "BET FN Order Split Single Sizes")
+                {
+                }
+                actionref("BET FN Order Split List_Promoted"; "BET FN Order Split List")
+                {
+                }
+                actionref("BET FN Splited Purchase Orders_Promoted"; "BET FN Splited Purchase Orders")
+                {
+                }
             }
         }
     }
