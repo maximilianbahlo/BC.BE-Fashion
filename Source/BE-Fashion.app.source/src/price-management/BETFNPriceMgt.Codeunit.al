@@ -1595,6 +1595,8 @@ codeunit 5079252 "BET FN Price Mgt"
         if (PriceManagement_LT.Status = PriceManagement_LT.Status::Processed)
             and ReleaseDocument_P then
             ReleasePriceManagement(PriceManagement_LT);
+
+        OnAfterCreatePriceMgtDoc(PriceManagement_LT);
     end;
 
     procedure SetCreatedFromParameter(SourceParameter_P: Integer)
@@ -1991,6 +1993,12 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"; var VariantPriceExists: Boolean; var IsHandled: Boolean)
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePriceMgtDoc(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
     begin
 
     end;
