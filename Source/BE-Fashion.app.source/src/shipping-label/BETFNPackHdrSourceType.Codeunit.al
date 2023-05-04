@@ -38,7 +38,7 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
         BETSALShLabelBufHeader.Insert();
 
-        BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeader."No.", 0, '', '', '', '', 0, 0);
+        BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeader."No.", PackageHeader.Weight, '', '', '', '', 0, 0);
 
         exit(true);
     end;
