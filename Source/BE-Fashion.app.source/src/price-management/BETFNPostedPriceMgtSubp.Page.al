@@ -113,6 +113,17 @@ page 5232623 "BET FN Posted Price Mgt Subp"
     {
         area(processing)
         {
+            action("&Detail Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Detail Lines';
+                Tooltip = 'Detail Lines';
+                Image = ViewDocumentLine;
+                RunObject = Page "BET FN Posted Pr Mgt Dtl Lns";
+                RunPageLink = "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
+                RunPageView = SORTING("Document No.", "Line No.", "Entry No.");
+            }
             action(SalesPriceLists)
             {
                 AccessByPermission = TableData "Sales Price Access" = R;
