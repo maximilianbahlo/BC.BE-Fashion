@@ -33,9 +33,13 @@ table 5594103 "BET FN Pull Back SKU per Loc."
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
                     "Item Description" := Item_LT.Description;
+                    "Vendor No." := Item_LT."Vendor No.";
+                    "Vendor Item No." := Item_LT."Vendor Item No.";
                 end else begin
                     "Item No. 2" := '';
                     "Item Description" := '';
+                    "Vendor No." := '';
+                    "Vendor Item No." := '';
                 end;
             end;
         }
@@ -181,6 +185,25 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Editable = false;
             FieldClass = FlowField;
         }
+        field(110; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            DataClassification = CustomerContent;
+            TableRelation = Vendor;
+            ValidateTableRelation = true;
+        }
+        field(111; "Vendor Name"; Text[100])
+        {
+            Caption = 'Vendor Name';
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(120; "Vendor Item No."; Text[50])
+        {
+            Caption = 'Vendor Item No.';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys
@@ -224,10 +247,37 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         PullBackHeader_LT.Get(PullBackSKUPerLocation_PT."Document No.");
-        if not (PullBackHeader_LT.Status in [PullBackHeader_LT.Status::Open, PullBackHeader_LT.Status::Prepared,
-                                                                                  PullBackHeader_LT.Status::"SKU per Location calculated"])
-        then
+        CheckHeaderStatus(PullBackHeader_LT);
+    end;
+
+    procedure CheckHeaderStatus(PullBackHeader_PT: Record "BET FN Pull Back Header")
+    var
+        Vendor: Record Vendor;
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
+    begin
+        if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared, PullBackHeader_PT.Status::"SKU per Location calculated"]) then
             Error(StatusNotOpenOrPrepared_Err);
+
+        PullBackHeader_PT.TestField(Startdate);
+        PullBackHeader_PT.TestField(Enddate);
+
+        case PullBackHeader_PT."Document Type" of
+            PullBackHeader_PT."Document Type"::"Pull back-to Location":
+                begin
+                    if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
+                        Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
+                                                PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
+                end;
+            PullBackHeader_PT."Document Type"::"Pull back-to Vendor":
+                begin
+                    PullBackHeader_PT.TestField("Pullback to Vendor No.");
+                    Vendor.GET(PullBackHeader_PT."Pullback to Vendor No.");
+                    if Vendor.Blocked = Vendor.Blocked::All then
+                        error(VendorBlocked_Err, Vendor."No.");
+                end;
+        end;
     end;
 
     procedure GetVariant_FN(var PullBackSKUPerLocation_PT: Record "BET FN Pull Back SKU per Loc.")

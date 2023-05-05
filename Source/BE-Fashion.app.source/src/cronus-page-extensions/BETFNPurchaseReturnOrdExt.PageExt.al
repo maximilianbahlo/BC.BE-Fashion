@@ -80,6 +80,32 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     Editable = false;
                 }
             }
+            group("BET FN Pull Back-to Vendor")
+            {
+                Caption = 'Pull Back-to Vendor';
+                Visible = PullBackVisible_G;
+                Enabled = PullBackVisible_G;
+                Editable = PullBackVisible_G;
+                field("BET FN Source No"; Rec."BET FN Source No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
+                    Caption = 'Source No.';
+                }
+                field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Freight Charge Code.';
+                    Caption = 'Freight Charge Code';
+                }
+                field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    Tooltip = 'Specifies the Freight Charge.';
+                    Caption = 'Freight Charge';
+                }
+            }
         }
         addfirst(factboxes)
         {
@@ -159,6 +185,16 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         SetActionsVisible();
     end;
 
+    trigger OnOpenPage()
+    begin
+        SetPullBackVisible();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetPullBackVisible();
+    end;
+
     var
         Barcode_G: Code[20];
         Cancel_G: Boolean;
@@ -166,6 +202,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         ExtDocsNewVisible_G: Boolean;
         ReturnReason_G: Code[10];
         ReturnReasonText_G: Text[30];
+        PullBackVisible_G: Boolean;
 
     local procedure SetActionsVisible()
     var
@@ -180,6 +217,11 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             ExtDocsNewVisible_G := true;
             ExtDocsVisible_G := false;
         end;
+    end;
+
+    local procedure SetPullBackVisible();
+    begin
+        PullBackVisible_G := Rec."BET FN Source Type" = DATABASE::"BET FN Pull Back Scan Request";
     end;
 
     /// <summary>

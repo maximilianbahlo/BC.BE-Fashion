@@ -249,6 +249,55 @@ table 5594100 "BET FN Pull Back Header"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(100; "Document Type"; enum "BET FN Pull Back Doc Types")
+        {
+            Caption = 'Document Type';
+            DataClassification = CustomerContent;
+            InitValue = "Pull back-to Vendor";
+
+            trigger OnValidate()
+            begin
+                CheckIfLinesExists(Rec, true);
+                if "Document Type" <> xRec."Document Type" then
+                    case "Document Type" of
+                        "Document Type"::"Pull back-to Vendor":
+                            begin
+                                Validate("Pull Back to Location", '');
+                                "Scan allow only this Items" := true;
+                            end;
+                        "Document Type"::"Pull back-to Location":
+                            Validate("Pullback to Vendor No.", '');
+                        else
+                            "Scan allow only this Items" := false;
+                    end;
+            end;
+        }
+        field(110; "Pullback to Vendor No."; Code[20])
+        {
+            Caption = 'Pullback to Vendor No.';
+            DataClassification = CustomerContent;
+            TableRelation = Vendor;
+            ValidateTableRelation = true;
+
+            trigger OnValidate()
+            var
+                Vendor: Record Vendor;
+            begin
+                CheckIfLinesExists(Rec, true);
+                if "Document Type" = "Document Type"::"Pull back-to Vendor" then begin
+                    if not Vendor.Get("Pullback to Vendor No.") then
+                        Clear(Vendor);
+                end else
+                    "Pullback to Vendor No." := '';
+            end;
+        }
+        field(111; "Pullback to Vendor Name"; Text[100])
+        {
+            Caption = 'Pullback to Vendor Name';
+            CalcFormula = lookup(Vendor.Name where("No." = field("Pullback to Vendor No.")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(200; "Purchaser Code"; Code[10])
         {
             Caption = 'Purchaser Code';

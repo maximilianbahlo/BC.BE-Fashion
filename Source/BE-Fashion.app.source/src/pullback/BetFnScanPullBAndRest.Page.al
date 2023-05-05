@@ -27,7 +27,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                 }
                 field(ActionType_G2; ActionType_G)
                 {
-                    OptionCaption = ' ,Scan Transfer Document,Finish Document';
                     Caption = 'Action Type';
                     Editable = false;
                     Enabled = false;
@@ -303,7 +302,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         ToLocation_GT: Record Location;
         PullBackScanRequest_GT: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest_GT: Record "BET FN Restacking Scan Request";
-        ActionType_G: Option ,"Create Transfer","Finish Document";
+        ActionType_G: Enum "BET FN Pull Back Action Types";
         SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
         SourceDocumentNo_G: Code[35];
         IsEditable_G: Boolean;
@@ -311,7 +310,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         PullBackVis_G: Boolean;
         RestackVis_G: Boolean;
 
-    procedure SetActionType(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; ActionType_P: Option ,"Create Transfer","Finish Document")
+    procedure SetActionType(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; ActionType_P: Enum "BET FN Pull Back Action Types")
     begin
         ActionType_G := ActionType_P;
         SourceDocumentType_G := SourceDocumentType_P;
@@ -330,6 +329,8 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         case ActionType_G of
             ActionType_G::"Create Transfer":
                 StartTransferScan();
+            ActionType_G::"Create Return Order":
+                StartScanReturnOrder();
             ActionType_G::"Finish Document":
                 FinishScan();
         end;
@@ -338,9 +339,9 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     procedure StartTransferScan()
     var
         TransferHeader_LT: Record "Transfer Header";
-        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        PullBackMgt_LC.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader_LT, true);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader_LT, true);
         Commit();
 
         if TransferHeader_LT."No." <> '' then
@@ -349,27 +350,52 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         CurrPage.Close();
     end;
 
+    procedure StartScanReturnOrder();
+    var
+        PurchaseHeader: Record "Purchase Header";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+    begin
+        BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
+        Commit();
+
+        IF PurchaseHeader."No." <> '' THEN
+            Page.Run(Page::"Purchase Return Order", PurchaseHeader);
+
+        CurrPage.Close();
+    end;
+
     procedure FinishScan()
     var
-        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        PullBackMgt_LC.FinishPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, true, true);
+        BETFNPullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, true, true);
         CurrPage.Close();
     end;
 
     procedure ValidateSourcDocumentNo()
     var
-        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
     begin
         SetIsEditable();
 
-        PullBackMgt_LC.FindSourcePullBackOrRestackingDocument(SourceDocumentType_G,
+        BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(SourceDocumentType_G,
                                                               SourceDocumentNo_G,
                                                               FromLocation_GT.Code,
                                                               ToLocation_GT.Code,
                                                               PullBackScanRequest_GT,
                                                               RestackingScanRequest_GT,
                                                               true);
+
+        if (PullBackScanRequest_GT."Document No." <> '') and (ActionType_G <> ActionType_G::"Finish Document") then begin
+            BETFNPullBackHeader.Get(PullBackScanRequest_GT."Document No.");
+            case BETFNPullBackHeader."Document Type" of
+                BETFNPullBackHeader."Document Type"::"Pull back-to Location":
+                    ActionType_G := ActionType_G::"Create Transfer";
+                BETFNPullBackHeader."Document Type"::"Pull back-to Vendor":
+                    ActionType_G := ActionType_G::"Create Return Order";
+            end;
+        end;
 
         if not ToLocation_GT.Get(ToLocation_GT.Code) then
             Clear(ToLocation_GT);

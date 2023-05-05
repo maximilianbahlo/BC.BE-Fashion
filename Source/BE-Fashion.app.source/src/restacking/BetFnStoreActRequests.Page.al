@@ -78,9 +78,10 @@ page 5594125 "BET FN Store Act. Requests"
                             trigger OnAction()
                             var
                                 ScanPagePullBackandRest_LP: Page "BET FN Scan Pull B. and Rest.";
+                                BETFNPullBackActionTypes: Enum "BET FN Pull Back Action Types";
                             begin
                                 Clear(ScanPagePullBackandRest_LP);
-                                ScanPagePullBackandRest_LP.SetActionType(1, 1);
+                                ScanPagePullBackandRest_LP.SetActionType(1, BETFNPullBackActionTypes::"Create Transfer");
                                 ScanPagePullBackandRest_LP.Run();
                             end;
                         }
@@ -94,9 +95,10 @@ page 5594125 "BET FN Store Act. Requests"
                             trigger OnAction()
                             var
                                 ScanPagePullBackandRest_LP: Page "BET FN Scan Pull B. and Rest.";
+                                BETFNPullBackActionTypes: Enum "BET FN Pull Back Action Types";
                             begin
                                 Clear(ScanPagePullBackandRest_LP);
-                                ScanPagePullBackandRest_LP.SetActionType(1, 2);
+                                ScanPagePullBackandRest_LP.SetActionType(1, BETFNPullBackActionTypes::"Finish Document");
                                 ScanPagePullBackandRest_LP.Run();
                             end;
                         }
@@ -174,9 +176,10 @@ page 5594125 "BET FN Store Act. Requests"
                             trigger OnAction()
                             var
                                 ScanPagePullBackandRest_LP: Page "BET FN Scan Pull B. and Rest.";
+                                BETFNPullBackActionTypes: Enum "BET FN Pull Back Action Types";
                             begin
                                 Clear(ScanPagePullBackandRest_LP);
-                                ScanPagePullBackandRest_LP.SetActionType(2, 1);
+                                ScanPagePullBackandRest_LP.SetActionType(2, BETFNPullBackActionTypes::"Create Transfer");
                                 ScanPagePullBackandRest_LP.Run();
                             end;
                         }
@@ -190,9 +193,10 @@ page 5594125 "BET FN Store Act. Requests"
                             trigger OnAction()
                             var
                                 ScanPagePullBackandRest_LP: Page "BET FN Scan Pull B. and Rest.";
+                                BETFNPullBackActionTypes: Enum "BET FN Pull Back Action Types";
                             begin
                                 Clear(ScanPagePullBackandRest_LP);
-                                ScanPagePullBackandRest_LP.SetActionType(2, 2);
+                                ScanPagePullBackandRest_LP.SetActionType(2, BETFNPullBackActionTypes::"Finish Document");
                                 ScanPagePullBackandRest_LP.Run();
                             end;
                         }

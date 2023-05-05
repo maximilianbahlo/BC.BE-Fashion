@@ -22,6 +22,11 @@ page 5594101 "BET FN Pull Back List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the No..';
                 }
+                field("Document Type";Rec."Document Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Document Type.';
+                }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;

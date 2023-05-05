@@ -66,9 +66,13 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     local procedure OnAfterTransferOrderPostShipment(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
     var
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
         // [restacking] finish restacking scan request
         BETFNRestackingMgt.FinishScan(TransferHeader);
+
+        // [pullback] finish pull back scan requst
+        BETFNPullBackMgt.FinishTransferScan(TransferHeader);
     end;
 }
 

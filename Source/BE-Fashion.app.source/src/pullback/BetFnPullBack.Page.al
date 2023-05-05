@@ -30,12 +30,17 @@ page 5594100 "BET FN Pull Back"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
+                field("Document Type"; Rec."Document Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Document Type.';
+                }
                 field(PullBackToLocation; Rec."Pull Back to Location")
                 {
                     ShowMandatory = true;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Pull Back to Location.';
-
+                    Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -46,6 +51,19 @@ page 5594100 "BET FN Pull Back"
                     Importance = Promoted;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Pull Back to Location Name.';
+                    Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
+                }
+                field(PullBackToVendorNo; Rec."Pullback to Vendor No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Vendor No.';
+                    Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
+                }
+                field(PullBackToVendorName; Rec."Pullback to Vendor Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Vendor Name.';
+                    Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
                 }
                 field(ReturnReasonCode; Rec."Return Reason Code")
                 {
@@ -75,11 +93,13 @@ page 5594100 "BET FN Pull Back"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Start date.';
+                    ShowMandatory = true;
                 }
                 field(Enddate; Rec.Enddate)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the End date.';
+                    ShowMandatory = true;
                 }
                 field(AllSizes; Rec."All Sizes")
                 {

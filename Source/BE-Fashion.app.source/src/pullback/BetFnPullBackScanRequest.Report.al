@@ -143,6 +143,9 @@ report 5594102 "BET FN Pull Back Scan Request"
                 column(Head_DoNotPost; DoNotPost_G)
                 {
                 }
+                column(ShowVendor; ShowVendor_G)
+                {
+                }
                 column(BarcodeBlob; EANBarcodeBase64)
                 {
                 }
@@ -177,6 +180,15 @@ report 5594102 "BET FN Pull Back Scan Request"
                     {
                     }
                     column(Line_ItemNo2; TempPullBackSKUperLocation_GTT."Item No.")
+                    {
+                    }
+                    column(Line_VendorItemNo; TempPullBackSKUperLocation_GTT."Vendor Item No.")
+                    {
+                    }
+                    column(Line_VendorNo; TempPullBackSKUperLocation_GTT."Vendor No.")
+                    {
+                    }
+                    column(Line_VendorName; TempPullBackSKUperLocation_GTT."Vendor Name")
                     {
                     }
                     column(Line_Colour; TempPullBackSKUperLocation_GTT.Colour)
@@ -253,6 +265,9 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                         if LineDescription_G = '' then
                             LineDescription_G := Item_GT.Description;
+
+                        if ShowVendor_G then
+                            TempPullBackSKUperLocation_GTT.CalcFields("Vendor Name");
                     end;
 
                     trigger OnPreDataItem()
@@ -309,6 +324,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                     DoNotPost_G := '';
 
                 PullBackHeader_GT.CalcFields("Return Reason Description");
+                ShowVendor_G := PullBackHeader_GT."Document Type" = PullBackHeader_GT."Document Type"::"Pull back-to Vendor";
 
                 // Barcode
                 BETFNFashionSetup.Get();
@@ -348,10 +364,21 @@ report 5594102 "BET FN Pull Back Scan Request"
                             TempPullBackSKUperLocation_GTT."Item No. 2" := PullBackSKUPerLocation_LT."Item No. 2";
                             TempPullBackSKUperLocation_GTT.Colour := PullBackSKUPerLocation_LT.Colour;
                             TempPullBackSKUperLocation_GTT."Size Run" := PullBackSKUPerLocation_LT."Size Run";
+                            TempPullBackSKUperLocation_GTT."Vendor No." := PullBackSKUPerLocation_LT."Vendor No.";
+                            TempPullBackSKUperLocation_GTT."Vendor Item No." := PullBackSKUPerLocation_LT."Vendor Item No.";
                             TempPullBackSKUperLocation_GTT.Insert();
                         end;
                         TempPullBackSKUperLocation_GTT."Inventory Quantity" += PullBackSKUPerLocation_LT."Inventory Quantity";
                         TempPullBackSKUperLocation_GTT.Modify();
+
+                        if PullBackHeader_GT."Document Type" = PullBackHeader_GT."Document Type"::"Pull back-to Vendor" then begin
+                            ToLocCaption_Txt := ToVendor_Lbl;
+                            PullBackHeader_GT.CALCFIELDS("Pullback to Vendor Name");
+                            ToLocation_Txt := PullBackHeader_GT."Pullback to Vendor No." + ' ' + PullBackHeader_GT."Pullback to Vendor Name";
+                        end else begin
+                            ToLocCaption_Txt := ToLocation_Lbl;
+                            ToLocation_Txt := TempPullBackSKUperLocation_GTT."To Location Code" + ' ' + TempPullBackSKUperLocation_GTT."To Location Name";
+                        end;
                     until PullBackSKUPerLocation_LT.Next() = 0;
             end;
 
@@ -456,5 +483,11 @@ report 5594102 "BET FN Pull Back Scan Request"
         NoOfLoops_G: Integer;
         PrintSizes_G: Boolean;
         FirstSize_G: Boolean;
+        ToVendor_Lbl: Label 'To Vendor:';
+        ToLocCaption_Txt: Text;
+        ToLocation_Txt: Text;
+        ShowVendor_G: Boolean;
+        Vendor_Lbl: Label 'Vendor:';
+        FirstRcptDate_Lbl: Label 'First Receipt:';
 }
 

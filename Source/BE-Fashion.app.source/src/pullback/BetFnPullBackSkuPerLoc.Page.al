@@ -27,6 +27,11 @@ page 5594104 "BET FN Pull Back SKU per Loc."
                     ToolTip = 'Specifies the Item No. 2.';
                     ApplicationArea = All;
                 }
+                field(VendorItemNo; Rec."Vendor Item No.")
+                {
+                    ToolTip = 'Specifies the Vendor Item No..';
+                    ApplicationArea = All;
+                }
                 field(ItemDescription; Rec."Item Description")
                 {
                     ToolTip = 'Specifies the Item Description.';
@@ -89,6 +94,16 @@ page 5594104 "BET FN Pull Back SKU per Loc."
                 field(InventoryQuantity; Rec."Inventory Quantity")
                 {
                     ToolTip = 'Specifies the Inventory Quantity.';
+                    ApplicationArea = All;
+                }
+                field(VendorNo; Rec."Vendor No.")
+                {
+                    ToolTip = 'Specifies the Vendor No.';
+                    ApplicationArea = All;
+                }
+                field(VendorName; Rec."Vendor Name")
+                {
+                    ToolTip = 'Specifies the Vendor Name.';
                     ApplicationArea = All;
                 }
             }

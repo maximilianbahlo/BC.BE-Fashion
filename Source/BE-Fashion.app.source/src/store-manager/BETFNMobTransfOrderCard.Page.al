@@ -43,7 +43,6 @@ page 5407543 "BET FN Mob Transf Order Card"
                                 PlaySound(Enum::"BET ADD AudioType"::Success, '')
                             else
                                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
-
                         end;
 
                         DeactivateScan := false;
@@ -195,7 +194,7 @@ page 5407543 "BET FN Mob Transf Order Card"
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         TransferOrder: Page "Transfer Order";
     begin
-        BETFNMobStoremanagerSetup.Get();
+        // BETFNMobStoremanagerSetup.Get();
         //AllowPrintShippingLabel := BETFNMobStoremanagerSetup."Allow Pr. Ship. Lbl Pb./Rest.";
     end;
 

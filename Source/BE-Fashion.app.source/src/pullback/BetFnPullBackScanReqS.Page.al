@@ -120,8 +120,29 @@ page 5594107 "BET FN Pull Back Scan Req.s"
 
     actions
     {
-        area(navigation)
+        area(Processing)
         {
+            action(StartScan)
+            {
+                ApplicationArea = All;
+                Caption = 'Start Return Scan';
+                ToolTip = 'Start Return Scan';
+                Image = ReturnOrder;
+                Visible = not Rec."Scan finished";
+
+                trigger OnAction()
+                var
+                    BETFNPullBackHeader: Record "BET FN Pull Back Header";
+                    BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+                begin
+                    BETFNPullBackHeader.Get(Rec."Document No.");
+                    if BETFNPullBackHeader."Document Type" = BETFNPullBackHeader."Document Type"::"Pull back-to Vendor" then
+                        BETFNPullBackMgt.StartReturnOrderScan(Rec)
+                    else
+                        BETFNPullBackMgt.StartTransferScan(Rec);
+                    CurrPage.Close();
+                end;
+            }
         }
         area(reporting)
         {

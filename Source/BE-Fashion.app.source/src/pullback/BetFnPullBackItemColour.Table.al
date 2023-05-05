@@ -23,12 +23,23 @@ table 5594101 "BET FN Pull Back Item Colour"
             trigger OnValidate()
             var
                 Item_LT: Record Item;
+                PullBackHeader: Record "BET FN Pull Back Header";
             begin
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
                     "Item No. 2" := Item_LT."No. 2";
-                end else
+
+                    "Vendor No." := Item_LT."Vendor No.";
+                    "Vendor Item No." := Item_LT."Vendor Item No.";
+                    PullBackHeader.Get("Document No.");
+                    if PullBackHeader."Document Type" = PullBackHeader."Document Type"::"Pull back-to Vendor" then begin
+                        PullBackHeader.TestField("Pullback to Vendor No.");
+                        TestField("Vendor No.", PullBackHeader."Pullback to Vendor No.");
+                    end;
+                end else begin
                     "Item No. 2" := '';
+                    "Vendor Item No." := '';
+                end;
             end;
         }
         field(3; "Colour Code"; Code[35])
@@ -85,6 +96,56 @@ table 5594101 "BET FN Pull Back Item Colour"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(110; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            DataClassification = CustomerContent;
+            TableRelation = Vendor;
+            ValidateTableRelation = true;
+        }
+        field(111; "Vendor Name"; Text[100])
+        {
+            Caption = 'Vendor Name';
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(120; "Vendor Item No."; Text[50])
+        {
+            Caption = 'Vendor Item No.';
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Item: Record Item;
+                VendorItemNoNotUnique_Err: Label 'Vendor Item No. is not unique!';
+            begin
+                if "Vendor Item No." <> '' then begin
+                    Item.Reset();
+                    Item.SetCurrentKey("Vendor Item No.");
+                    Item.SetRange(Item."Vendor Item No.", "Vendor Item No.");
+                    if Item.Find('-') and (Item.Next = 0) then
+                        Validate("Item No.", Item."No.")
+                    else
+                        Error(VendorItemNoNotUnique_Err);
+                end;
+            end;
+
+            trigger OnLookup()
+            var
+                Item: Record Item;
+                PullBackHeader: Record "BET FN Pull Back Header";
+            begin
+                if "Item No." <> '' then
+                    Item.Get("Item No.")
+                else
+                    If PullBackHeader.Get("Document No.") then
+                        Item.SetFilter("Vendor No.", PullBackHeader."Pullback to Vendor No.");
+
+                if Page.RunModal(0, Item) = Action::LookupOK then
+                    Validate("Item No.", Item."No.");
+            end;
+        }
     }
 
     keys
@@ -128,6 +189,8 @@ table 5594101 "BET FN Pull Back Item Colour"
 
     procedure CheckHeaderStatus(PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
+        Vendor: Record Vendor;
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
     begin
@@ -137,9 +200,21 @@ table 5594101 "BET FN Pull Back Item Colour"
         PullBackHeader_PT.TestField(Startdate);
         PullBackHeader_PT.TestField(Enddate);
 
-        if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
-            Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
-                                            PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
+        case PullBackHeader_PT."Document Type" of
+            PullBackHeader_PT."Document Type"::"Pull back-to Location":
+                begin
+                    if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
+                        Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
+                                                        PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
+                end;
+            PullBackHeader_PT."Document Type"::"Pull back-to Vendor":
+                begin
+                    PullBackHeader_PT.TestField("Pullback to Vendor No.");
+                    Vendor.GET(PullBackHeader_PT."Pullback to Vendor No.");
+                    if Vendor.Blocked = Vendor.Blocked::All then
+                        error(VendorBlocked_Err, Vendor."No.");
+                end;
+        end;
     end;
 
     procedure SetStatusPrepared(PullBackItemColour_PT: Record "BET FN Pull Back Item Colour")

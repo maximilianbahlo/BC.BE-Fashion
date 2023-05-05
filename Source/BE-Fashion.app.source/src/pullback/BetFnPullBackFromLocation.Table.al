@@ -88,6 +88,8 @@ table 5594102 "BET FN Pull Back From Location"
     procedure CheckStatus(PullBackFromLocation_PT: Record "BET FN Pull Back From Location")
     var
         PullBackHeader_LT: Record "BET FN Pull Back Header";
+        Vendor: Record Vendor;
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_LT.FieldCaption("Pull Back to Location"), %2 = PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc.")';
     begin
@@ -99,9 +101,21 @@ table 5594102 "BET FN Pull Back From Location"
         PullBackHeader_LT.TestField(Startdate);
         PullBackHeader_LT.TestField(Enddate);
 
-        if (PullBackHeader_LT."Pull Back to Location" = '') and not PullBackHeader_LT."Pull Back to all. Block. Loc." then
-            Error(InsertFields_Err, PullBackHeader_LT.FieldCaption("Pull Back to Location"),
-                                            PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc."));
+        case PullBackHeader_LT."Document Type" of
+            PullBackHeader_LT."Document Type"::"Pull back-to Location":
+                begin
+                    if (PullBackHeader_LT."Pull Back to Location" = '') and not PullBackHeader_LT."Pull Back to all. Block. Loc." then
+                        Error(InsertFields_Err, PullBackHeader_LT.FieldCaption("Pull Back to Location"),
+                                                        PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc."));
+                end;
+            PullBackHeader_LT."Document Type"::"Pull back-to Vendor":
+                begin
+                    PullBackHeader_LT.TestField("Pullback to Vendor No.");
+                    Vendor.GET(PullBackHeader_LT."Pullback to Vendor No.");
+                    if Vendor.Blocked = Vendor.Blocked::All then
+                        error(VendorBlocked_Err, Vendor."No.");
+                end;
+        end;
     end;
 
     procedure SetStatusPrepared(PullBackFromLocation_PT: Record "BET FN Pull Back From Location")
