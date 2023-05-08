@@ -51,46 +51,66 @@ codeunit 5079419 "BET FN Format Address Funcs"
     procedure PackageShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
+        IsHandled: Boolean;
     begin
-        FormatAddress_LC.FormatAddr(
-              AddrArray, PackageHeader_PT."Ship-to Name", PackageHeader_PT."Ship-to Name 2", PackageHeader_PT."Ship-to Contact", PackageHeader_PT."Ship-to Address", PackageHeader_PT."Ship-to Address 2",
-              PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
+        IsHandled := false;
+        OnBeforePackageShipToAddr(AddrArray, PackageHeader_PT, IsHandled);
+        if not IsHandled then
+            FormatAddress_LC.FormatAddr(
+                  AddrArray, PackageHeader_PT."Ship-to Name", PackageHeader_PT."Ship-to Name 2", PackageHeader_PT."Ship-to Contact", PackageHeader_PT."Ship-to Address", PackageHeader_PT."Ship-to Address 2",
+                  PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
     end;
 
     procedure PackageReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
+        IsHandled: Boolean;
     begin
-        FormatAddress_LC.FormatAddr(
-              AddrArray, PackageHeader_PT."BET FN Receiving Name", PackageHeader_PT."BET FN Receiving Name 2", PackageHeader_PT."BET FN Receiving Contact", PackageHeader_PT."BET FN Receiving Address", PackageHeader_PT."BET FN Receiving Address 2",
-              PackageHeader_PT."BET FN Receiving City", PackageHeader_PT."BET FN Receiving Post Code", PackageHeader_PT."BET FN Receiving County", PackageHeader_PT."BET FN Rec. Country/Region");
+        IsHandled := false;
+        OnBeforePackageReceivingAddr(AddrArray, PackageHeader_PT, IsHandled);
+        if not IsHandled then
+            FormatAddress_LC.FormatAddr(
+                  AddrArray, PackageHeader_PT."BET FN Receiving Name", PackageHeader_PT."BET FN Receiving Name 2", PackageHeader_PT."BET FN Receiving Contact", PackageHeader_PT."BET FN Receiving Address", PackageHeader_PT."BET FN Receiving Address 2",
+                  PackageHeader_PT."BET FN Receiving City", PackageHeader_PT."BET FN Receiving Post Code", PackageHeader_PT."BET FN Receiving County", PackageHeader_PT."BET FN Rec. Country/Region");
     end;
 
     procedure PackageArchiveShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         FormatAddress_LC: Codeunit "Format Address";
+        IsHandled: Boolean;
     begin
-        FormatAddress_LC.FormatAddr(
-              AddrArray, PackageHeaderArchive_PT."Ship-to Name", PackageHeaderArchive_PT."Ship-to Name 2", PackageHeaderArchive_PT."Ship-to Contact", PackageHeaderArchive_PT."Ship-to Address", PackageHeaderArchive_PT."Ship-to Address 2",
-              PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
+        IsHandled := false;
+        OnBeforePackageArchiveShipToAddr(AddrArray, PackageHeaderArchive_PT, IsHandled);
+        if not IsHandled then
+            FormatAddress_LC.FormatAddr(
+                  AddrArray, PackageHeaderArchive_PT."Ship-to Name", PackageHeaderArchive_PT."Ship-to Name 2", PackageHeaderArchive_PT."Ship-to Contact", PackageHeaderArchive_PT."Ship-to Address", PackageHeaderArchive_PT."Ship-to Address 2",
+                  PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
     end;
 
     procedure PackageArchiveReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         FormatAddress_LC: Codeunit "Format Address";
+        IsHandled: Boolean;
     begin
-        FormatAddress_LC.FormatAddr(
-              AddrArray, PackageHeaderArchive_PT."BET FN Receiving Name", PackageHeaderArchive_PT."BET FN Receiving Name 2", PackageHeaderArchive_PT."BET FN Receiving Contact", PackageHeaderArchive_PT."BET FN Receiving Address", PackageHeaderArchive_PT."BET FN Receiving Address 2",
-              PackageHeaderArchive_PT."BET FN Receiving City", PackageHeaderArchive_PT."BET FN Receiving Post Code", PackageHeaderArchive_PT."BET FN Receiving County", PackageHeaderArchive_PT."BET FN Rec. Country/Region");
+        IsHandled := false;
+        OnBeforePackageArchiveReceivingAddr(AddrArray, PackageHeaderArchive_PT, IsHandled);
+        if not IsHandled then
+            FormatAddress_LC.FormatAddr(
+                  AddrArray, PackageHeaderArchive_PT."BET FN Receiving Name", PackageHeaderArchive_PT."BET FN Receiving Name 2", PackageHeaderArchive_PT."BET FN Receiving Contact", PackageHeaderArchive_PT."BET FN Receiving Address", PackageHeaderArchive_PT."BET FN Receiving Address 2",
+                  PackageHeaderArchive_PT."BET FN Receiving City", PackageHeaderArchive_PT."BET FN Receiving Post Code", PackageHeaderArchive_PT."BET FN Receiving County", PackageHeaderArchive_PT."BET FN Rec. Country/Region");
     end;
 
     procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
+        IsHandled: Boolean;
     begin
-        FormatAddress_LC.FormatAddr(
-              AddrArray, PostedWhseShipmentHeader_PT."BET FN Ship To Name", PostedWhseShipmentHeader_PT."BET FN Ship To Name 2", PostedWhseShipmentHeader_PT."BET FN Ship To Contact", PostedWhseShipmentHeader_PT."BET FN Ship To Address", PostedWhseShipmentHeader_PT."BET FN Ship To Address 2",
-              PostedWhseShipmentHeader_PT."BET FN Ship To City", PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code", PostedWhseShipmentHeader_PT."BET FN Ship To County", PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code");
+        IsHandled := false;
+        OnBeforePostedWhseShipmentAddr(AddrArray, PostedWhseShipmentHeader_PT, IsHandled);
+        if not IsHandled then
+            FormatAddress_LC.FormatAddr(
+                  AddrArray, PostedWhseShipmentHeader_PT."BET FN Ship To Name", PostedWhseShipmentHeader_PT."BET FN Ship To Name 2", PostedWhseShipmentHeader_PT."BET FN Ship To Contact", PostedWhseShipmentHeader_PT."BET FN Ship To Address", PostedWhseShipmentHeader_PT."BET FN Ship To Address 2",
+                  PostedWhseShipmentHeader_PT."BET FN Ship To City", PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code", PostedWhseShipmentHeader_PT."BET FN Ship To County", PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code");
     end;
 
     procedure Location_FN(var AddrArray: array[8] of Text[50]; var Location: Record Location)
@@ -100,5 +120,32 @@ codeunit 5079419 "BET FN Format Address Funcs"
         // Fashion BEDAV SF 25.05.16
         FormatAddress_LC.FormatAddr(AddrArray, Location.Name, Location."Name 2", Location.Contact, Location.Address, Location."Address 2", Location.City, Location."Post Code", Location.County, Location."Country/Region Code");
     end;
+
+    // Events    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePackageShipToAddr(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePackageReceivingAddr(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePackageArchiveShipToAddr(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePackageArchiveReceivingAddr(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostedWhseShipmentAddr(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
