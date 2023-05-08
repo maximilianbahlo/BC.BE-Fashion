@@ -13,13 +13,24 @@ codeunit 5407749 "BET FN C311ItemCheckAvailEH"
         ItemJnlLineFunctions_LC.CheckAvailabilityAfterItemNetChange(ItemJournalLine, ItemNetChange, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnBeforeSalesLineShowWarning', '', false, false)]
-    local procedure OnBeforeSalesLineShowWarning_FN(SalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean)
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnBeforeSalesLineShowWarning', '', false, false)]
+    // local procedure OnBeforeSalesLineShowWarning_FN(SalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean)
+    // var
+    //     ItemCheckAvailFN_LC: Codeunit "BET FN Item Check Available FN";
+    // begin
+    //     // [cronus-object-functions] Replaces SalesLineShowWarning() from cod 311 "Item-Check Avail."
+    //     ItemCheckAvailFN_LC.SalesLineShowWarning(SalesLine, IsWarning, IsHandled);
+    // end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnSalesLineShowWarningOnBeforeShowWarning', '', false, false)]
+    local procedure OnSalesLineShowWarningOnBeforeShowWarning(SalesLine: Record "Sales Line"; var ContextInfo: Dictionary of [Text, Text]; OldSalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean; var OldItemNetChange: Decimal)
     var
-        ItemCheckAvailFN_LC: Codeunit "BET FN Item Check Available FN";
+        FNItemCheckAvailableFN: Codeunit "BET FN Item Check Available FN";
     begin
         // [cronus-object-functions] Replaces SalesLineShowWarning() from cod 311 "Item-Check Avail."
-        ItemCheckAvailFN_LC.SalesLineShowWarning(SalesLine, IsWarning, IsHandled);
+        FNItemCheckAvailableFN.SalesLineShowWarning2(SalesLine, OldSalesLine, IsWarning, IsHandled);
     end;
+
+
 }
 
