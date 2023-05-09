@@ -1194,6 +1194,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             if not HideDialog_G then
                 DialogMgt_LC.CloseDialog();
+
+            OnAfterInPricatProcessed(INPRICATHeader_PT);
         end;
 
         //Prüfen, ob Beleg keine Zeilen mehr enthält --> Archivieren...
@@ -2032,6 +2034,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdatePurchasePrice(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInPricatProcessed(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header")
     begin
     end;
 }
