@@ -49,23 +49,37 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure CreateDocumentFromCamera(RecRef: RecordRef)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Camera: Codeunit Camera;
-        TempBlob: Codeunit "Temp Blob";
         PictureInStream: InStream;
         PictureName: Text;
         CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
+        CamNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
+        // Test
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        OutStream: OutStream;
+        Data: text;
     begin
-        TempBlob.CreateInStream(PictureInStream);
+        if not Camera.IsAvailable() then
+            Error(CamNotAvailableErr);
 
         if Camera.GetPicture(PictureInStream, PictureName) then begin
             BETFNFashionDocument := CreateDocument(RecRef);
-            BETFNFashionDocument.Media.ImportStream(PictureInStream, PictureName, 'image/jpeg');
-            BETFNFashionDocument.Description := PictureName;
-            BETFNFashionDocument."Storage Pointer" := '';
-            BETFNFashionDocument."File Name" := PictureName;
-            BETFNFashionDocument."Original File Name" := PictureName;
-            // TODO: Storage type by assigned type
-            BETFNFashionDocument."Storage Type Ex" := BETFNFashionDocument."Storage Type Ex"::Database;
+
+            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+            case BETFNFashionDocument."Source Table" of
+                Database::"Purchase Line":
+                    if BETFNFashionSetup."Img Attachment Type (Purchase)" <> '' then
+                        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionSetup."Img Attachment Type (Purchase)");
+                Database::"Sales Line":
+                    if BETFNFashionSetup."Img Attachment Type (Sales)" <> '' then
+                        BETFNFashionDocument.Validate("Attachment Type", BETFNFashionSetup."Img Attachment Type (Sales)");
+            end;
+
+            UploadFromStream(BETFNFashionDocument, PictureInStream, 'Camera');
+
             BETFNFashionDocument.Modify(true);
         end else
             Error(CouldNotTakePictureErr);

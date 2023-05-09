@@ -592,10 +592,23 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     BETFNCancelSelectedLines(false);
                 end;
             }
+            action("BET FN Take Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Take Picture';
+                Tooltip = 'Takes a photo via the device''s camera and assigns it to this data record.';
+                Image = Camera;
+
+                trigger OnAction()
+                begin
+                    TakePicture();
+                end;
+            }
         }
     }
 
     var
+        SourceRef: RecordRef;
         [InDataSet]
         BETFNShowVendorColours: Boolean;
 
@@ -636,6 +649,28 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             end;
         end;
     end;
+
+    procedure TakePicture()
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        PurchaseLine: Record "Purchase Line";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        MyNotification: Notification;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+    begin
+
+        if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(Rec);
+            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
+
+
 
     procedure BETFNCallPurchaseLineMatrix()
     var

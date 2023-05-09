@@ -321,6 +321,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Default Rounded Price Code.';
                 }
+                field("Img Attachment Type (Sales)"; Rec."Img Attachment Type (Sales)")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the attachment type for external documents that is beeing used when taking a picture based on a sales document.';
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';
@@ -379,6 +384,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Calendar is used for Purchase.';
                     Visible = false; // currently deprec. in purchase line
+                }
+                field("Img Attachment Type (Purchase)"; Rec."Img Attachment Type (Purchase)")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the attachment type for external documents that is beeing used when taking a picture based on a purchase document.';
                 }
                 group(Control5079318)
                 {

@@ -421,6 +421,18 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Filter empty lines (Purchase)';
         }
+        field(14; "Img Attachment Type (Purchase)"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Img Attachment Type (Purchase)';
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" WHERE("Source Table" = CONST(Database::"Purchase Line"));
+        }
+        field(20; "Img Attachment Type (Sales)"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Img Attachment Type (Sales)';
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" WHERE("Source Table" = CONST(Database::"Sales Line"));
+        }
         field(79; "Filter empty lines (Sales)"; Boolean)
         {
             DataClassification = CustomerContent;

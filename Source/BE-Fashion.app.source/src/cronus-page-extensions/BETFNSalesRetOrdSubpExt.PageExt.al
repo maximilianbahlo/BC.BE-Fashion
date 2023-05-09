@@ -179,6 +179,21 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                 end;
             }
         }
+        addlast("F&unctions")
+        {
+            action("BET FN Take Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Take Picture';
+                Tooltip = 'Takes a photo via the device''s camera and assigns it to this data record.';
+                Image = Camera;
+
+                trigger OnAction()
+                begin
+                    TakePicture();
+                end;
+            }
+        }
     }
 
     // local procedure NoOnAfterValidate()
@@ -196,6 +211,29 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     //     then
     //         CurrPage.SaveRecord();
     // end;
+
+    var
+        SourceRef: RecordRef;
+
+    procedure TakePicture()
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        SalesLine: Record "Sales Line";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        MyNotification: Notification;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+    begin
+
+        if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(Rec);
+            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
 
     procedure BETFNGetSelectionFilter(var SalesLine_PT: Record "Sales Line")
     begin
