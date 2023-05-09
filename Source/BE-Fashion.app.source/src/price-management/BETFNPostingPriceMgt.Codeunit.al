@@ -145,7 +145,12 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
         if GuiAllowed() then begin
             DialogMgt_LC.CloseDialog();
-            Message(DocumentPostedMsg);
+
+            IsHandled := false;
+            OnBeforeDocumentWasPostedMessage(PriceManagement_PT, PstdPriceManagement_LT, IsHandled);
+
+            if not IsHandled then
+                Message(DocumentPostedMsg);
         end;
 
         OnAfterPostPriceManagement(PriceManagement_PT);
@@ -294,6 +299,11 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePstdPriceMgtDetailLineInsert(PstdPriceMgtDetailLine: Record "BET FN Posted Price Mgt Dtl Ln"; var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDocumentWasPostedMessage(BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 }
