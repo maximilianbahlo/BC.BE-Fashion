@@ -521,14 +521,48 @@ page 5079316 "BET FN Inventory Matrix"
                     field("Show Keep In Stock Qty."; ShowKeepInStockQty_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies if the Keep In Stock quantity will be shown.';
                         Caption = 'Keep in Stock Quantity';
+                        Tooltip = 'Specifies if the Keep In Stock quantity will be shown in the matrix. The line shows only the latest keep in stock qty!';
                         QuickEntry = false;
 
                         trigger OnValidate()
                         begin
                             ShowOnPush();
+                            if ShowKeepInStockQty_G then begin
+                                Rec."Start Date Keep in Stock Qty." := Today();
+                                Rec."Ending Date Keep in Stock Qty." := 0D;
+                            end;
+                            CurrPage.Update();
                         end;
+                    }
+                    group("")
+                    {
+                        Visible = ShowKeepInStockQty_G;
+                        ShowCaption = false;
+                        field("Start Date Keep in Stock Qty."; Rec."Start Date Keep in Stock Qty.")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Start Date Keep in Stock Qty.';
+                            ToolTip = 'Specifies the start date to be saved for the keep in stock qty. Only the qty with this specific start date will be saved later.';
+                            ShowMandatory = true;
+
+                            trigger OnValidate()
+                            begin
+                                ShowOnPush();
+                                CurrPage.Update();
+                            end;
+                        }
+                        field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'End Date Keep in Stock Qty.';
+                            ToolTip = 'Specifies the end date to be saved for the keep in stock qty. If specified only the Qty with this specific end date will be saved later.';
+
+                            trigger OnValidate()
+                            begin
+                                CurrPage.Update();
+                            end;
+                        }
                     }
                 }
                 group(Item)
@@ -598,6 +632,13 @@ page 5079316 "BET FN Inventory Matrix"
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
+            part(Control; "BET FN Keep In Stock Qty FactB")
+            {
+                ApplicationArea = All;
+                Provider = SubForm;
+                SubPageLink = "Item No." = FIELD("Item No."), "Location Code" = field("Location Code"), Colour = field(Colour), "Size Run" = field("Size Run");
+                Visible = ShowKeepInStockQty_G;
+            }
             systempart(Control1900383207; Links)
             {
                 ApplicationArea = All;
@@ -636,6 +677,9 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Copy Keep in Stock Qties.';
                 ToolTip = 'Copy Keep in Stock Qties.';
                 Image = Copy;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by new action Copy Keep in Stock Qties.';
+                ObsoleteTag = '21.5';
 
                 trigger OnAction()
                 var
@@ -657,12 +701,41 @@ page 5079316 "BET FN Inventory Matrix"
                     CopyKeepInStockQty_LR.RunModal();
                 end;
             }
+            action("Copy Keep in Stock Qties.")
+            {
+                ApplicationArea = All;
+                Caption = 'Copy Keep in Stock Qties.';
+                ToolTip = 'Copy Keep in Stock Qties.';
+                Image = Copy;
+                Enabled = ShowKeepInStockQty_G;
+
+                trigger OnAction()
+                var
+                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+                    TempInventoryMatrixRec_LTT: Record "BET FN Inventory Matrix" temporary;
+                    BETFNCopyKeepInStckQty: Report "BET FN Copy Keep In Stck Qty";
+                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+                begin
+                    Clear(CreateInventoryMatrix_LC);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+
+                    if TempInventoryMatrix_LTT.IsEmpty() then
+                        Error('Please Create a Matrix with Keep in Stock Quantity lines first!');
+
+                    BETFNCopyKeepInStckQty.SetMatrix(Rec, TempInventoryMatrix_LTT);
+                    BETFNCopyKeepInStckQty.RunModal();
+
+                    StartCalcualtion();
+                    CurrPage.SubForm.Page.ActivateFirstLine();
+                end;
+            }
             action("Save keep in stock quantity")
             {
                 ApplicationArea = All;
                 Caption = 'Save keep in stock quantity';
                 Tooltip = 'Save keep in stock quantity';
                 Image = Save;
+                Enabled = ShowKeepInStockQty_G;
 
                 trigger OnAction()
                 var
@@ -671,7 +744,9 @@ page 5079316 "BET FN Inventory Matrix"
                 begin
                     Clear(CreateInventoryMatrix_LC);
                     CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, true);
+                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, Rec, true);
+                    StartCalcualtion();
+                    CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
             }
             action("&Print")
@@ -697,10 +772,14 @@ page 5079316 "BET FN Inventory Matrix"
                 actionref("Create Inventory Matrix_Promoted"; "Create Inventory Matrix")
                 {
                 }
-                actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
+                actionref("Save keep in stock quantity_Promoted"; "Save keep in stock quantity")
                 {
                 }
-                actionref("Save keep in stock quantity_Promoted"; "Save keep in stock quantity")
+                actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
+                {
+                    Visible = false;
+                }
+                actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")
                 {
                 }
                 actionref("&Print_Promoted"; "&Print")

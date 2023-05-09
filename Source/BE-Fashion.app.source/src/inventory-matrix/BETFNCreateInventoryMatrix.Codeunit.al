@@ -200,7 +200,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                                                             if ShowKeepInStockQty_P then
                                                                 CreateKeepInStockQtyLine(Item_LT."No.", ColourAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run",
-                                                                                         Location_LT.Code, InventoryMatrix_PT, NextLineNo_P, Sizes_L);
+                                                                                         Location_LT.Code, InventoryMatrix_PT, InventoryMatrixFilter_PT,
+                                                                                         NextLineNo_P, Sizes_L);
 
                                                             if ShowPurchaseOrder_P then
                                                                 CreatePurchaseOrderLine(Item_LT."No.", ColourAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run",
@@ -923,6 +924,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Insert();
     end;
 
+    [Obsolete('Pending removal, replaced by CreateKeepInStockQtyLine() with additional parameter', '21.5')]
     procedure CreateKeepInStockQtyLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
         Location_LT: Record Location;
@@ -1017,6 +1019,116 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
     end;
 
+    procedure CreateKeepInStockQtyLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
+        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
+        ItemVariant_LT: Record "Item Variant";
+        Item_LT: Record Item;
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        RecRef_L: RecordRef;
+        FieldRef_L: FieldRef;
+        QtyBuffer_L: Decimal;
+        i_L: Integer;
+    begin
+        // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+        // FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
+        NextLineNo_P := NextLineNo_P + 10000;
+        InventoryMatrix_PT.Reset();
+        InventoryMatrix_PT.Init();
+        InventoryMatrix_PT."Line No." := NextLineNo_P;
+        InventoryMatrix_PT.Insert();
+
+        BETFNFashionSetup.Get();
+
+        InventoryMatrix_PT."Item No." := ItemNo_P;
+        InventoryMatrix_PT.Colour := Colour_P;
+
+        Item_LT.Get(InventoryMatrix_PT."Item No.");
+        InventoryMatrix_PT."Item No. 2" := Item_LT."No. 2";
+
+        if ColoursAssigned_LT.Get(InventoryMatrix_PT."Item No.", InventoryMatrix_PT.Colour) then
+            InventoryMatrix_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
+
+        InventoryMatrix_PT."Line Type" := InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities";
+        InventoryMatrix_PT."Size Run" := SizeRun_P;
+        InventoryMatrix_PT."Location Code" := Location_P;
+        // BEDAV USC 01.11.13 ...
+        if Location_LT.Get(Location_P) then
+            InventoryMatrix_PT."Location Name" := Location_LT.Name;
+        // ..BEDAV USC 01.11.13
+        InventoryMatrix_PT."Item Description" := Item_LT.Description;
+        InventoryMatrix_PT.Text := CopyStr(InventoryMatrix_PT.Colour + '  ' + InventoryMatrix_PT."Colour Description", 1, 50);  // beterna USC 14.02.18 COPYSTR eingefügt
+        InventoryMatrix_PT."Size Line No." := CurrSizeLineNo_G;  // BEDAV USC USC 28.03.14
+        InventoryMatrix_PT.Modify();
+
+        RecRef_L.GetTable(InventoryMatrix_PT);
+
+        for i_L := 1 to ArrayLen(Sizes_P) do begin
+            if Sizes_P[i_L] <> '' then begin
+                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                    ItemVariant_LT.Reset();
+                    ItemVariant_LT.SetCurrentKey("Item No.", Code);
+                    ItemVariant_LT.SetRange("Item No.", ItemNo_P);
+                    ItemVariant_LT.SetRange(Code, Sizes_P[i_L]);
+                end else begin
+                    ItemVariant_LT.Reset();
+                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                    ItemVariant_LT.SetRange("Item No.", ItemNo_P);
+                    ItemVariant_LT.SetRange("BET FN Size Run", SizeRun_P);
+                    ItemVariant_LT.SetRange("BET FN Size", Sizes_P[i_L]);
+                    ItemVariant_LT.SetRange("BET FN Colour", Colour_P);
+                end;
+                if ItemVariant_LT.FindFirst() then begin
+                    // only finds the specific record in keep in stock qty (not a range of start dates)
+                    KeepInStockQty_LT.Reset();
+                    KeepInStockQty_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Starting Date");
+                    KeepInStockQty_LT.SetRange("Item No.", ItemVariant_LT."Item No.");
+                    KeepInStockQty_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+                    KeepInStockQty_LT.SetRange("Location Code", Location_P);
+                    KeepInStockQty_LT.SetFilter("Keep in Stock Quantity", '>%1', 0);
+                    //KeepInStockQty_LT.SetFilter("Starting Date", '..%1|%2', InventoryMatrixFilter_PT."Start Date Keep in Stock Qty.", 0D);
+                    KeepInStockQty_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
+                    if KeepInStockQty_LT.FindLast() then begin
+                        FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
+                        FieldRef_L.Value(Format(KeepInStockQty_LT."Keep in Stock Quantity"));
+                        QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+                    end;
+                end else begin
+                    FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
+                    FieldRef_L.Value(Format(BETFNFashionSetup."Symb. Invalid Variants Matrix"));
+                end;
+            end else begin
+                FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
+                FieldRef_L.Value(Format(BETFNFashionSetup."Symb. Invalid Variants Matrix"));
+            end;
+        end;
+
+        if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+            ItemVariant_LT.SetCurrentKey("Item No.", Code);
+            ItemVariant_LT.SetRange("Item No.", ItemNo_P);
+            if ItemVariant_LT.IsEmpty() then begin
+                if KeepInStockQty_LT.Get(ItemVariant_LT."Item No.", '', Location_P, InventoryMatrix_PT."Start Date Keep in Stock Qty.") and
+                  (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
+                then begin
+                    FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1"));
+                    FieldRef_L.Value(Format(KeepInStockQty_LT."Keep in Stock Quantity"));
+                    QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
+                end;
+            end;
+        end;
+
+        FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Total Quantity"));
+        FieldRef_L.Value(QtyBuffer_L);
+        RecRef_L.Modify();
+
+        // InventoryMatrix_PT.Get(InventoryMatrix_PT."Line No.");
+        // InventoryMatrix_PT."Start Date Keep in Stock Qty." := KeepInStockQty_LT."Starting Date";
+        // InventoryMatrix_PT.Modify();
+    end;
+
+    [Obsolete('Pending removal, replaced by WriteKeepInStockQty() with additional parameter', '21.5')]
     procedure WriteKeepInStockQty(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; SetConfirm_P: Boolean)
     var
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -1150,6 +1262,143 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         end;
     end;
 
+    procedure WriteKeepInStockQty(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; SetConfirm_P: Boolean)
+    var
+        KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
+        ItemVariant_LT: Record "Item Variant";
+        Item_LT: Record Item;
+        TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+        RecRef_L: RecordRef;
+        FieldRef_L: FieldRef;
+        Sizes_L: array[40] of Code[10];
+        i_L: Integer;
+        Count_L: Integer;
+        DecimalBuffer_L: Decimal;
+        Window_L: Dialog;
+        Index_L: Integer;
+        CountDialog_L: Integer;
+        SaveKeepInStockQuantitiesLabel: Label 'Save the keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+        SaveKeepInStockQst: Label 'Save the keep in stock quantities?';
+    begin
+        //FN ROP 12.09.18 Size_L 20--> 40
+        if SetConfirm_P then begin
+            if not Confirm(SaveKeepInStockQst) then
+                exit;
+        end;
+        // BEDAV TK 06.05.13..
+        TempInventoryMatrix_LTT.Reset();
+        TempInventoryMatrix_LTT.DeleteAll();
+        InventoryMatrix_PT.Reset();
+        if InventoryMatrix_PT.FindSet() then begin
+            repeat
+                TempInventoryMatrix_LTT.Init();
+                TempInventoryMatrix_LTT := InventoryMatrix_PT;
+                TempInventoryMatrix_LTT.Insert();
+            until InventoryMatrix_PT.Next() = 0;
+        end;
+        // ..BEDAV TK 06.05.13
+
+        InventoryMatrix_PT.Reset();
+        InventoryMatrix_PT.SetRange("Line Type", InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities");
+        if InventoryMatrix_PT.FindSet() then begin
+            Window_L.Open(SaveKeepInStockQuantitiesLabel);
+            CountDialog_L := InventoryMatrix_PT.Count();
+            repeat
+                Index_L := Index_L + 1;
+                Count_L := 0;
+                Window_L.Update(1, Round(Index_L / CountDialog_L * 10000, 1));
+
+                // BEDAV TK 06.05.13..
+                //GetSizes(InventoryMatrix_PT,InventoryMatrix_PT."Item No.",InventoryMatrix_PT."Size Run",Sizes_L); statt dessen
+                TempInventoryMatrix_LTT.Get(InventoryMatrix_PT."Line No.");
+                GetSizes(TempInventoryMatrix_LTT, TempInventoryMatrix_LTT."Item No.", TempInventoryMatrix_LTT."Size Run", Sizes_L);
+                // ..BEDAV TK 06.05.13
+                RecRef_L.GetTable(InventoryMatrix_PT);
+
+                for i_L := InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 1") to
+                            //FN ROP 12.06.18...
+                            InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 40") do begin
+                    //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") do
+                    // ...FN ROP 12.06.18
+                    Count_L := Count_L + 1;
+                    Item_LT.Get(InventoryMatrix_PT."Item No.");
+                    if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                        ItemVariant_LT.Reset();
+                        ItemVariant_LT.SetCurrentKey("Item No.", Code);
+                        ItemVariant_LT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
+                        ItemVariant_LT.SetRange(Code, Sizes_L[Count_L]);
+                    end else begin
+                        ItemVariant_LT.Reset();
+                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                        ItemVariant_LT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
+                        ItemVariant_LT.SetRange("BET FN Size Run", InventoryMatrix_PT."Size Run");
+                        ItemVariant_LT.SetRange("BET FN Size", Sizes_L[Count_L]);
+                        ItemVariant_LT.SetRange("BET FN Colour", InventoryMatrix_PT.Colour);
+                    end;
+                    if ItemVariant_LT.FindFirst() then begin
+                        DecimalBuffer_L := 0;
+                        FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + Count_L - 1);
+
+                        if Evaluate(DecimalBuffer_L, Format(FieldRef_L.Value())) then begin
+                            if not KeepinStockQuantities_LT.Get(ItemVariant_LT."Item No.", ItemVariant_LT.Code, InventoryMatrix_PT."Location Code", InventoryMatrixFilter_PT."Start Date Keep in Stock Qty.") then begin
+                                KeepinStockQuantities_LT.Init();
+                                KeepinStockQuantities_LT.Validate("Item No.", ItemVariant_LT."Item No.");
+                                KeepinStockQuantities_LT.Validate("Variant Code", ItemVariant_LT.Code);
+                                KeepinStockQuantities_LT.Validate("Location Code", InventoryMatrix_PT."Location Code");
+                                KeepinStockQuantities_LT.Validate("Starting Date", InventoryMatrixFilter_PT."Start Date Keep in Stock Qty.");
+
+                                if InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty." <> 0D then
+                                    KeepinStockQuantities_LT."Ending Date" := InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty.";
+                                KeepinStockQuantities_LT.Insert(true);
+                            end;
+                            if KeepinStockQuantities_LT."Keep in Stock Quantity" <> DecimalBuffer_L then begin
+                                KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                                KeepinStockQuantities_LT.Modify();
+
+                                if KeepinStockQuantities_LT."Keep in Stock Quantity" = 0 then
+                                    KeepinStockQuantities_LT.Delete();
+                            end;
+                            if KeepinStockQuantities_LT."Ending Date" <> InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty." then begin
+                                KeepinStockQuantities_LT."Ending Date" := InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty.";
+                                KeepinStockQuantities_LT.Modify();
+                            end;
+                        end
+                    end;
+                end;
+
+                if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                    Clear(ItemVariant_LT);
+                    ItemVariant_LT.SetCurrentKey("Item No.", Code);
+                    ItemVariant_LT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
+                    if ItemVariant_LT.IsEmpty() then begin
+                        DecimalBuffer_L := 0;
+                        FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1"));
+
+                        if Evaluate(DecimalBuffer_L, Format(FieldRef_L.Value())) and (DecimalBuffer_L <> 0)
+                        then begin
+                            if not KeepinStockQuantities_LT.Get('', InventoryMatrix_PT."Item No.", InventoryMatrix_PT."Location Code")
+                            then begin
+                                KeepinStockQuantities_LT.Init();
+                                KeepinStockQuantities_LT."Item No." := InventoryMatrix_PT."Item No.";
+                                KeepinStockQuantities_LT."Variant Code" := '';
+                                KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+                                KeepinStockQuantities_LT.Insert(true);
+                            end;
+
+                            // KeepinStockQuantities_LT."Starting Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";
+                            KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
+                            KeepinStockQuantities_LT.Modify();
+                        end else begin
+                            if KeepinStockQuantities_LT.Get(InventoryMatrix_PT."Item No.", '', InventoryMatrix_PT."Location Code", 0D) then
+                                KeepinStockQuantities_LT.Delete(true);
+                        end;
+                    end;
+                end;
+            until InventoryMatrix_PT.Next() = 0;
+            Window_L.Close();
+        end;
+    end;
+
     procedure GetSizes(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; SizeRun_P: Code[10]; var Sizes_P: array[40] of Code[10])
     var
         RecRef_L: RecordRef;
@@ -1228,6 +1477,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             exit(false);
     end;
 
+    [Obsolete('Pending removal, replaced by CopyKeepInStockQty() in "BET FN Copy Keep In Stck Qty"', '21.5')]
     procedure CopyKeepInStockQty(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var Item_PT: Record Item; IgnoreColours_P: Boolean; DeleteExistingQuantities_P: Boolean; LocationFilter_P: Code[50])
     var
         KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
@@ -1351,6 +1601,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Message(KeepInStockQuantitiesCopiedMsg, CountItemVariants_L);
     end;
 
+    [Obsolete('Pending removal, replaced by CopyKeepInStockQty() in "BET FN Copy Keep In Stck Qty"', '21.5')]
     procedure CreateKeepInStockQtyFromCopy(SourceKeepInStockQty_PT: Record "BET FN Keep In Stock Qties"; NewItemVariant_PT: Record "Item Variant")
     var
         KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
@@ -1367,6 +1618,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         KeepInStockQty_LT.Modify();
     end;
 
+    [Obsolete('Pending removal, replaced by CopyKeepInStockQty() in "BET FN Copy Keep In Stck Qty"', '21.5')]
     procedure DeleteKeepInStockQtyFromCopy(var Item_PT: Record Item; SourceItemNo_P: Code[20])
     var
         KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -1549,7 +1801,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     end;
 
                     if ShowKeepInStockQty_P then
-                        CreateKeepInStockQtyLine(Item_PT."No.", '', '', Location_LT.Code, InventoryMatrix_PT, NextLineNo_P, Sizes_L);
+                        CreateKeepInStockQtyLine(Item_PT."No.", '', '', Location_LT.Code, InventoryMatrix_PT, InventoryMatrixFilter_PT, NextLineNo_P, Sizes_L);
 
                     if ShowPurchaseOrder_P then
                         CreatePurchaseOrderLine(Item_PT."No.", '', '', Location_LT.Code, InventoryMatrix_PT,

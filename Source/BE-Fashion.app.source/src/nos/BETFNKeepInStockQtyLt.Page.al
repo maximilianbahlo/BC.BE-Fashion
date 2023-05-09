@@ -41,6 +41,12 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Starting Date.';
                 }
+                field("Ending Date"; Rec."Ending Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Ending Date.';
+                    Visible = false;
+                }
                 field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;

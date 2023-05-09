@@ -5,13 +5,14 @@
 page 5079409 "BET FN Keep In Stock Qties"
 {
     // Fashion NOS
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Keep in Stock Quantities';
     PageType = List;
     SourceTable = "BET FN Keep In Stock Qties";
-
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by 5079366 "BET FN Keep In Stock Qty Lt"';
+    ObsoleteTag = '21.5';
     layout
     {
         area(content)

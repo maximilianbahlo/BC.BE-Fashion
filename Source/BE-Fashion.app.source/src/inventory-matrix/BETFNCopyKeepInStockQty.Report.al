@@ -8,6 +8,9 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
     UsageCategory = None;
     Caption = 'Copy Keep in Stock Quantity';
     ProcessingOnly = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by BETFNCopyKeepInStckQty.Report.al';
+    ObsoleteTag = '21.5';
 
     dataset
     {

@@ -99,6 +99,11 @@ table 5079315 "BET FN Inventory Matrix"
             DataClassification = CustomerContent;
             Caption = 'Start Date Keep in Stock Qty.';
         }
+        field(18; "Ending Date Keep in Stock Qty."; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'End Date Keep in Stock Qty.';
+        }
         field(30; "Field 1"; Code[10])
         {
             DataClassification = CustomerContent;

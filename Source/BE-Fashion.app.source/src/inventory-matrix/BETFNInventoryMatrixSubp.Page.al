@@ -728,9 +728,10 @@ page 5079315 "BET FN Inventory Matrix Subp"
 
     procedure GetTmpRec(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
+        InventoryMatrix_PT.Reset();
         InventoryMatrix_PT.DeleteAll();
         Rec.Reset();
-        if Rec.Find('-') then
+        if Rec.FindSet() then
             repeat
                 InventoryMatrix_PT.Init();
                 InventoryMatrix_PT.TransferFields(Rec);
@@ -741,7 +742,9 @@ page 5079315 "BET FN Inventory Matrix Subp"
 
     procedure GetTmpRecSingle(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
-        InventoryMatrix_PT := Rec;
+        InventoryMatrix_PT.Reset();
+        InventoryMatrix_PT.DeleteAll();
+        InventoryMatrix_PT.TransferFields(Rec);
     end;
 
     procedure CheckIfLineTypeEditable(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Boolean
