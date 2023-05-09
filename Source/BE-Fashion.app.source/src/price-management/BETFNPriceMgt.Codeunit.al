@@ -138,6 +138,7 @@ codeunit 5079252 "BET FN Price Mgt"
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
 
         OnBeforeInsertItemVariant(PriceManagementLine_PT, PriceMgtDetailLine_LT);
+        OnBeforeInsertItemVariantVar(PriceManagementLine_PT, PriceMgtDetailLine_LT);
         PriceMgtDetailLine_LT.Insert();
     end;
 
@@ -1848,8 +1849,14 @@ codeunit 5079252 "BET FN Price Mgt"
             until BETFNPriceMgtLocation.Next() = 0;
     end;
 
+    [Obsolete('replaced by event OnBeforeInsertItemVariantVar', '21.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertItemVariant(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertItemVariantVar(BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
