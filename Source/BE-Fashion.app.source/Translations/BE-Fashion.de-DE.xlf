@@ -5369,43 +5369,43 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3829960157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 334347022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 1203562418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 730356642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Inventory Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 2675859209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Inventory Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 448678688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Inventory Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3059527670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Inventory Quantity - Property Caption</note>
         </trans-unit>
@@ -5417,25 +5417,25 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 1240393702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Order Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 2376240109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Order Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 562301604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Order Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 1074183250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Order Quantity - Property Caption</note>
         </trans-unit>
@@ -5477,7 +5477,7 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3863272457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field BI Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
@@ -5603,25 +5603,25 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 2557945563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 46105020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3267147536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3681574944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Inventory Cost Amount - Property Caption</note>
         </trans-unit>
@@ -5633,13 +5633,13 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 2442177730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Inventory Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 4003531492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Inventory Quantity - Property Caption</note>
         </trans-unit>
@@ -5651,7 +5651,7 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3224170340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Order Cost Amount - Property Caption</note>
         </trans-unit>
@@ -5663,7 +5663,7 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 1280181574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Order Margin Sale - Property Caption</note>
         </trans-unit>
@@ -5711,7 +5711,7 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 3756006007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
@@ -5723,25 +5723,25 @@
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 526675602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Average Gross Price</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf DVK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Sale Average Gross Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 1594807719 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Sale Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 2504484659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Disc Amount Gross</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Rabatt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Sale Disc Amount Gross - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 542227040 - Field 4166880568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BI Test Tool Results - Field NAV Sale Gross Amount - Property Caption</note>
         </trans-unit>
@@ -41820,7 +41820,6 @@
         <trans-unit id="Table 391622340 - Field 606446693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Group</source>
           <target state="needs-adaptation">Verfügbare Lagerortgruppe</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Setup - Field Availability Location Group - Property Caption</note>
         </trans-unit>
@@ -75058,6 +75057,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back From Location - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1145158306 - Method 961547678 - NamedType 1067653290" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor %1 is blocked for all actions.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back From Location - Method CheckStatus - NamedType VendorBlocked_Err</note>
+        </trans-unit>
         <trans-unit id="Table 1145158306 - Method 961547678 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status not open or prepared!</source>
           <target state="translated">Status muss offen oder vorbereitet sein!</target>
@@ -75544,6 +75549,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 1067653290" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor %1 is blocked for all actions.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType VendorBlocked_Err</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status not open or prepared!</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType StatusNotOpenOrPrepared_Err</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 216254520" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please insert one of the fields: %1, %2!</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType InsertFields_Err</note>
+        </trans-unit>
         <trans-unit id="Table 1067014259 - Method 961547678 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status not open or prepared!</source>
           <target state="translated">Status muss offen oder vorbereitet sein!</target>
@@ -75657,6 +75680,24 @@
           <target state="translated">Variantencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 2903269170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Item No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Name</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2051210267 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Line</source>
@@ -105385,7 +105426,6 @@
         <trans-unit id="Codeunit 4063393663 - Method 1733290946 - NamedType 1644876342" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no order / posted order for the scan request %1. Close the Scan request. Continue?</source>
           <target state="needs-adaptation">Es gibt keinen Umlagerungsbeleg / geb. Umlagerungsausgangsbeleg zu dieser Scananforderung. Wollen Sie die Scananforderung abschließen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishPullBackOrRestackingDocument - NamedType CloseScanRequests_Qst</note>
         </trans-unit>
@@ -116605,13 +116645,13 @@
         </trans-unit>
         <trans-unit id="Page 115503450 - Control 582949935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BET FN BI Test Tool CardPart</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vergleich Verkauf und Wareneingang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool - Control Control5079221 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 115503450 - Control 2496039786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BET FN BI Test Tool CardPart 2</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vergleich Bestand, Order und Kennzahlen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool - Control Control5079222 - Property Caption</note>
         </trans-unit>
@@ -116755,73 +116795,73 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Goods receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wareneingang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Purchase - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3620545582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount (incl. Rearrangement)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wert (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Amount (incl. Rearrangement) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2008248850 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Quantity Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Menge (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Quantity Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2008248850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Quantity Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Menge (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Quantity Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 4106794256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Quantity Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Menge (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Quantity Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 4106794256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Quantity Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Menge (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Quantity Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 456629844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Quantity (incl. Credit Memo)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Purchase Quantity (incl. Credit Memo) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3863272457 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Quantity Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Menge (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Quantity Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3863272457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3756006007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Quantity Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Menge (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Quantity Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3756006007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1819896398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Span (incl. Rearrangement)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Spanne (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Span (incl. Rearrangement) - Property Caption</note>
         </trans-unit>
@@ -116857,55 +116897,55 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2092756514 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Margin Sale Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Spanne (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Margin Sale Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2092756514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Margin Sale Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Spanne (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Margin Sale Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2582192976 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Margin Sale Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Spanne (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Margin Sale Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2582192976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Margin Sale Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Spanne (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Margin Sale Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 4281532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value EP (incl. Rearrangement)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wert EP (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Value EP (incl. Rearrangement) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3705431986 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Cost Amt Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert EP (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Cost Amt Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 3705431986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Cost Amt Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert EP (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Cost Amt Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 417246832 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Cost Amt Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert EP (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Cost Amt Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 417246832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Cost Amt Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert EP (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Cost Amt Incl Trans - Property Caption</note>
         </trans-unit>
@@ -116941,31 +116981,31 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 590118652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value VK (incl. Rearrangement)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wert VK (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Value VK (incl. Rearrangement) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2198439043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Gross Value Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert VK (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Gross Value Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2198439043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Gross Value Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert VK (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Gross Value Incl Tra - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 140163157 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Gross Value Incl Transfer field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert VK (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Gross Value Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 140163157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Gross Value Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert VK (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Gross Value Incl Tra - Property Caption</note>
         </trans-unit>
@@ -116977,25 +117017,25 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1602725190 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Gross Value Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert VK (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Gross Value Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1602725190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Gross Value Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert VK (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Purch Gross Value Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1258041524 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Gross Value Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert VK (inkl. Rückgabe)'.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Gross Value Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1258041524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Gross Value Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert VK (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Purch Gross Value Incl CrM - Property Caption</note>
         </trans-unit>
@@ -117025,19 +117065,19 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 526675602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Sale Average Gross Price field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Verkauf DVK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Sale Average Gross Price - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 526675602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Average Gross Price</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf DVK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Sale Average Gross Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 252543704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sale Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkauf Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Sale Cost Amount - Property Caption</note>
         </trans-unit>
@@ -117067,7 +117107,7 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 1241229508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sale Discount Amount Gross</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkauf Rabatt VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Sale Disc Amount Gross - Property Caption</note>
         </trans-unit>
@@ -117097,31 +117137,31 @@
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 2487724975 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sale Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control Sale Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 462253626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Sale Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 462253626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control BI Sale Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 4166880568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Sale Gross Value field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Sale Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 77212911 - Control 4166880568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart - Control NAV Sale Gross Amount - Property Caption</note>
         </trans-unit>
@@ -117205,25 +117245,25 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3059527670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3059527670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 4003531492 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 4003531492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Quantity - Property Caption</note>
         </trans-unit>
@@ -117235,25 +117275,25 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 448678688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 448678688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2442177730 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2442177730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Margin Sale - Property Caption</note>
         </trans-unit>
@@ -117265,25 +117305,25 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 730356642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 730356642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3681574944 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3681574944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Cost Amount - Property Caption</note>
         </trans-unit>
@@ -117295,25 +117335,25 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2675859209 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Gross Value field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2675859209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Inventory Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 708652759 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Gross Value field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 708652759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Inventory Gross Amount - Property Caption</note>
         </trans-unit>
@@ -117331,85 +117371,85 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 797737167 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Gross Profit Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Rohertrag' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Sale Rate Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 797737167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Gross Profit Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Rohertrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Sale Rate Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 4261483377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Gross Profit Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Rohertrag' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Sale Rate Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 4261483377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Gross Profit Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Rohertrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Sale Rate Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2206662100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copies % to Sale Value VK</source>
-          <target state="needs-translation"/>
+          <target state="translated">Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control Copies % to Sale Value VK - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3829960157 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Deducer Amt Expected Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Abschriften % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Deducer Amt Expected Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3829960157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2557945563 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Deducer Amt Expected Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Abschriften % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Deducer Amt Expected Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2557945563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2199606698 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Discount % to Sale Value VK</source>
-          <target state="needs-translation"/>
+          <target state="translated">Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control Discount % to Sale Value VK - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1203562418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Disc Amt Gross Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Rabatt % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Disc Amt Gross Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1203562418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3267147536 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Disc Amt Gross Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Rabatt % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Disc Amt Gross Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3267147536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
@@ -117475,31 +117515,31 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1687480835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sum Discounts und Copies</source>
-          <target state="needs-translation"/>
+          <target state="translated">Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control Sum Discounts und Copies - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 334347022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Disc Amt Gross Incl Deduce field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Summe Rabatt und Abschriften' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Disc Amt Gross Incl Deduce - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 334347022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 46105020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Disc Amt Gross Incl Deduce field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Summe Rabatt und Abschriften' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Disc Amt Gross Incl Deduce - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 46105020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
@@ -117547,25 +117587,25 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1240393702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1240393702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3224170340 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 3224170340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Cost Amount - Property Caption</note>
         </trans-unit>
@@ -117577,55 +117617,55 @@
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2376240109 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Gross Value field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2376240109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2670033723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Gross Value field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2670033723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Gross Value</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 2631414988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Span</source>
-          <target state="needs-translation"/>
+          <target state="translated">Span</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control Control5079242 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 562301604 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 562301604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control BI Order Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1280181574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2670773553 - Control 1280181574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool CardPart 2 - Control NAV Order Margin Sale - Property Caption</note>
         </trans-unit>
@@ -117793,91 +117833,91 @@
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3829960157 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Deducer Amt Expected Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Abschriften % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Deducer Amt Expected Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3829960157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 334347022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Disc Amt Gross Incl Deduce field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Summe Rabatt und Abschriften' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Disc Amt Gross Incl Deduce - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 334347022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1203562418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Disc Amt Gross Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Rabatt % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Disc Amt Gross Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1203562418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 730356642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 730356642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2675859209 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2675859209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 448678688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 448678688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3059527670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Inventory Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Bestand Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3059527670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Inventory Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2556893455 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI LUG field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI LUG' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI LUG - Property ToolTip</note>
         </trans-unit>
@@ -117889,241 +117929,241 @@
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1240393702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1240393702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2376240109 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2376240109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 562301604 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 562301604 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1074183250 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Order Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Order Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1074183250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Order Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Order Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Order Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1196043945 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Cost Amt Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert EP (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Cost Amt Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1196043945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Cost Amt Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert EP (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Cost Amt Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3705431986 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Cost Amt Incl Trans field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert EP (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Cost Amt Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3705431986 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Cost Amt Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert EP (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Cost Amt Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1602725190 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Gross Value Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert VK (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Gross Value Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1602725190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Gross Value Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert VK (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Gross Value Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2198439043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Gross Value Incl Tra field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Wert VK (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Gross Value Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2198439043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Gross Value Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Wert VK (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Gross Value Incl Tra - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2092756514 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Margin Sale Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Spanne (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Margin Sale Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2092756514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Margin Sale Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Spanne (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Margin Sale Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3615709279 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Margin Sale Incl Tra field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Spanne (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Margin Sale Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3615709279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Margin Sale Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Spanne (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Margin Sale Incl Tra - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3863272457 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Quantity Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Menge (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Quantity Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3863272457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2008248850 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Purch Quantity Incl Trans field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Wareneingang Menge (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Quantity Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2008248850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Purch Quantity Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Wareneingang Menge (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Purch Quantity Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1069376544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Average Gross Price field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf DVK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Average Gross Price - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1069376544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Average Gross Price</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf DVK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Average Gross Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3086198489 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3086198489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3089144421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Disc Amount Gross field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Rabatt' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Disc Amount Gross - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3089144421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Disc Amount Gross</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Rabatt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Disc Amount Gross - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 462253626 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 462253626 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4068450768 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Gross Profit field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Rohertrag' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Gross Profit - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4068450768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Gross Profit</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Rohertrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Gross Profit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4240513434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Margin field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Margin - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4240513434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Margin</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Margin - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2581946373 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2581946373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 797737167 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the BI Sale Rate Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'BI Verkauf AVQ Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Rate Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 797737167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BI Sale Rate Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">BI Verkauf AVQ Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control BI Sale Rate Cost Amount - Property Caption</note>
         </trans-unit>
@@ -118225,277 +118265,277 @@
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2557945563 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Deducer Amt Expected Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Abschriften % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Deducer Amt Expected Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2557945563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Deducer Amt Expected Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Abschriften % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Deducer Amt Expected Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 46105020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Disc Amt Gross Incl Deduce field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Summe Rabatt und Abschriften' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Disc Amt Gross Incl Deduce - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 46105020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Incl Deduce</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Summe Rabatt und Abschriften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Disc Amt Gross Incl Deduce - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3267147536 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Disc Amt Gross Rate field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Rabatt % zu Verkauf Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Disc Amt Gross Rate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3267147536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Disc Amt Gross Rate</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Rabatt % zu Verkauf Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Disc Amt Gross Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3681574944 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3681574944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 708652759 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 708652759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2442177730 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2442177730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4003531492 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Inventory Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Bestand Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4003531492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Inventory Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Bestand Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Inventory Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3422474257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV LUG field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV LUG' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV LUG - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3422474257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV LUG</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV LUG</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV LUG - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3224170340 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3224170340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2670033723 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Gross Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Wert VK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Gross Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2670033723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Gross Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Wert VK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Gross Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1280181574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Margin Sale field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Spanne' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Margin Sale - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1280181574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Margin Sale</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Spanne</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Margin Sale - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3891940544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Order Quantity field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Order Menge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3891940544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Order Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Order Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Order Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1901057495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Cost Amt Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert EP (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Cost Amt Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1901057495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Cost Amt Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert EP (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Cost Amt Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 417246832 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Cost Amt Incl Trans field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert EP (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Cost Amt Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 417246832 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Cost Amt Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert EP (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Cost Amt Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1258041524 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Gross Value Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert VK (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Gross Value Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1258041524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Gross Value Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert VK (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Gross Value Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 140163157 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Gross Value Incl Tra field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Wert VK (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Gross Value Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 140163157 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Gross Value Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Wert VK (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Gross Value Incl Tra - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2582192976 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Margin Sale Incl CrM field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Spanne (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Margin Sale Incl CrM - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2582192976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Margin Sale Incl CrM</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Spanne (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Margin Sale Incl CrM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2391553521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Margin Sale Incl Tra field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Spanne (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Margin Sale Incl Tra - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2391553521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Margin Sale Incl Tra</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Spanne (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Margin Sale Incl Tra - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3756006007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Quantity Incl CrMemo field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Menge (inkl. Rückgabe)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Quantity Incl CrMemo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 3756006007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Quantity Incl CrMemo</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Menge (inkl. Rückgabe)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Quantity Incl CrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4106794256 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Purch Quantity Incl Trans field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Wareneingang Menge (inkl. Umlagerung)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Quantity Incl Trans - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 4106794256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Purch Quantity Incl Trans</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Wareneingang Menge (inkl. Umlagerung)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Purch Quantity Incl Trans - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 526675602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Sale Average Gross Price field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Verkauf DVK' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Average Gross Price - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 526675602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Average Gross Price</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf DVK</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Average Gross Price - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1594807719 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Sale Cost Amount field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Verkauf Wert EP' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Cost Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 1594807719 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Cost Amount</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Wert EP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Cost Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2504484659 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the NAV Sale Disc Amount Gross field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'NAV Verkauf Rabatt' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Disc Amount Gross - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2218273365 - Control 2504484659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NAV Sale Disc Amount Gross</source>
-          <target state="needs-translation"/>
+          <target state="translated">NAV Verkauf Rabatt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BI Test Tool ListPart - Control NAV Sale Disc Amount Gross - Property Caption</note>
         </trans-unit>
@@ -235631,6 +235671,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Control Vendor Item No. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1420528751 - Action 4191430702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detail Lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Action &amp;Detail Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1420528751 - Action 4191430702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detail Lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Action &amp;Detail Lines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1420528751 - Action 3730920496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show existing sales prices.</source>
           <target state="translated">Vorhandene VK-Preise anzeigen.</target>
@@ -241133,6 +241185,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control Description - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 75671095 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Document Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control Document Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 75671095 - Control 2884976045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the End date.</source>
           <target state="translated">Gibt 'Enddatum' an.</target>
@@ -241168,6 +241226,18 @@
           <target state="translated">Gibt 'Rückzug nach Lagerortname' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToLocationName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 75671095 - Control 2066509530 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToVendorName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 75671095 - Control 701369300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToVendorNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 75671095 - Control 3575727120 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Purchaser Code.</source>
@@ -241463,6 +241533,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control ItemNo2 - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 73128260 - Control 2903269170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Item No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 73128260 - Control 3119688693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 73128260 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 872851201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pull Back Documents</source>
           <target state="translated">Rückzugbelege</target>
@@ -241498,6 +241586,12 @@
           <target state="translated">Gibt 'Beschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back List - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 872851201 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Document Type.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back List - Control Document Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 872851201 - Control 2884976045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the End date.</source>
@@ -241769,6 +241863,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Control ToLocationCode - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3559653129 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Return Scan</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3559653129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Return Scan</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3345375891 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reports</source>
           <target state="translated">Berichte</target>
@@ -242002,6 +242108,24 @@
           <target state="translated">Gibt 'Variantencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VariantCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 1714454220 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Item No..</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorItemNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 779730061 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 1607295407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1540076276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pull Back Statistic Detail</source>
@@ -261880,12 +262004,6 @@
           <target state="translated"> Aktionsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Pull B. and Rest. - Control ActionType_G2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1499222476 - Control 4193407480 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Scan Transfer Document,Finish Document</source>
-          <target state="translated">,Beleg Umlagerung scannen,Beleg abschließen / zurückmelden</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Pull B. and Rest. - Control ActionType_G2 - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Page 1499222476 - Control 294671410 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the From Location.</source>
@@ -285413,6 +285531,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType FinishedFromSignature_Lbl</note>
         </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 4051325586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>First Receipt:</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType FirstRcptDate_Lbl</note>
+        </trans-unit>
         <trans-unit id="Report 2158419773 - NamedType 379047186" size-unit="char" translate="yes" xml:space="preserve">
           <source>From Location:</source>
           <target state="translated">Von Lagerort:</target>
@@ -285502,6 +285626,18 @@
           <target state="translated">Gesamtmenge:</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType TotalQty_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 2392609782" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Vendor:</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType ToVendor_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 107516723" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor:</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType Vendor_Lbl</note>
         </trans-unit>
         <trans-unit id="Report 2158419773 - ReportLabel 454179766" size-unit="char" translate="yes" xml:space="preserve">
           <source>Return Reason</source>
@@ -303581,6 +303717,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 1270303337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Order Split</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BETFNOrderSplit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3326755838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Receipt Lines</source>
           <target state="translated">Wareneingangszeilen</target>
@@ -304900,6 +305042,48 @@
           <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN ScanField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 2792564801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Pull Back-to Vendor</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Pull Back-to Vendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 3813142574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Freight Charge.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 3813142574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Freight Charge</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 1042001609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Freight Charge Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 1042001609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Freight Charge Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 618464921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Source No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 618464921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Source No - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2220690724 - Control 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2087903843">
           <source>Specifies the Item No. 2.</source>

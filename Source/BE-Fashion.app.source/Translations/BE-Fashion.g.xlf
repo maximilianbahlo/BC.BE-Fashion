@@ -62548,6 +62548,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back From Location - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1145158306 - Method 961547678 - NamedType 1067653290" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor %1 is blocked for all actions.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back From Location - Method CheckStatus - NamedType VendorBlocked_Err</note>
+        </trans-unit>
         <trans-unit id="Table 1145158306 - Method 961547678 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status not open or prepared!</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -62953,6 +62958,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 1067653290" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor %1 is blocked for all actions.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Vendor No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType VendorBlocked_Err</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status not open or prepared!</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType StatusNotOpenOrPrepared_Err</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Method 887410487 - NamedType 216254520" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please insert one of the fields: %1, %2!</source>
+          <note from="Developer" annotates="general" priority="2">%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Method CheckHeaderStatus - NamedType InsertFields_Err</note>
+        </trans-unit>
         <trans-unit id="Table 1067014259 - Method 961547678 - NamedType 3978588441" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status not open or prepared!</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -63047,6 +63067,21 @@
           <source>Variant Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 2903269170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Vendor No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2051210267 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Line</source>
@@ -196358,6 +196393,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Control Vendor Item No. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1420528751 - Action 4191430702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detail Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Action &amp;Detail Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1420528751 - Action 4191430702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Detail Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Price Mgt Subp - Action &amp;Detail Lines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1420528751 - Action 3730920496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show existing sales prices.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -200943,6 +200988,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control Description - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 75671095 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Document Type.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control Document Type - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 75671095 - Control 2884976045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the End date.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -200972,6 +201022,16 @@
           <source>Specifies the Pull Back to Location Name.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToLocationName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 75671095 - Control 2066509530 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToVendorName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 75671095 - Control 701369300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control PullBackToVendorNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 75671095 - Control 3575727120 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Purchaser Code.</source>
@@ -201218,6 +201278,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control ItemNo2 - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 73128260 - Control 2903269170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 73128260 - Control 3119688693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 73128260 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Item Colour - Control Vendor No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 872851201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pull Back Documents</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -201247,6 +201322,11 @@
           <source>Specifies the Description.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back List - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 872851201 - Control 2363328873 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Document Type.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back List - Control Document Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 872851201 - Control 2884976045 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the End date.</source>
@@ -201473,6 +201553,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Control ToLocationCode - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3559653129 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Return Scan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3559653129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Return Scan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3345375891 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reports</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -201667,6 +201757,21 @@
           <source>Specifies the Variant Code.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VariantCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 1714454220 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Item No..</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorItemNo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 779730061 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Name.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 1607295407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control VendorNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1540076276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pull Back Statistic Detail</source>
@@ -218232,11 +218337,6 @@
           <source>Action Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Pull B. and Rest. - Control ActionType_G2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1499222476 - Control 4193407480 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Scan Transfer Document,Finish Document</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Pull B. and Rest. - Control ActionType_G2 - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Page 1499222476 - Control 294671410 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the From Location.</source>
@@ -237843,6 +237943,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType FinishedFromSignature_Lbl</note>
         </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 4051325586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>First Receipt:</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType FirstRcptDate_Lbl</note>
+        </trans-unit>
         <trans-unit id="Report 2158419773 - NamedType 379047186" size-unit="char" translate="yes" xml:space="preserve">
           <source>From Location:</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -237917,6 +238022,16 @@
           <source>Total Quantity:</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType TotalQty_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 2392609782" size-unit="char" translate="yes" xml:space="preserve">
+          <source>To Vendor:</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType ToVendor_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2158419773 - NamedType 107516723" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor:</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType Vendor_Lbl</note>
         </trans-unit>
         <trans-unit id="Report 2158419773 - ReportLabel 454179766" size-unit="char" translate="yes" xml:space="preserve">
           <source>Return Reason</source>
@@ -252983,6 +253098,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Splited Purchase Orders - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 1270303337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Order Split</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BETFNOrderSplit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3326755838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Receipt Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -254082,6 +254202,41 @@
           <source>Scan</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN ScanField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 2792564801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Pull Back-to Vendor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Pull Back-to Vendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 3813142574 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Freight Charge.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 3813142574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Freight Charge</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 1042001609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Freight Charge Code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 1042001609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Freight Charge Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Freight Charge Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 618464921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Specifies the Source No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Source No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 618464921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Source No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN Source No - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2220690724 - Control 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2087903843">
           <source>Specifies the Item No. 2.</source>
