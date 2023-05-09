@@ -591,7 +591,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
     procedure CreateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
     var
         RecRefTotal_LTR: RecordRef;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateTotals(MatrixBuffer_PT, EntryNoSize_P, IsHandled);
+        if IsHandled then
+            exit;
+
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         // Fashion beterna SFI 01.08.18 Ansonsten werden die Mengen von dem aktuellen GG auf die Summe geschrieben MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
@@ -8568,6 +8573,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
     local procedure OnCreateMatrixFromSlsLineOnAfterGetLocFilter(var SalesLine: Record "Sales Line"; var BETFNMatrixBuffer: Record "BET FN Matrix Buffer"; var LocationFilter: Text; LocationFilterMatrix: Text)
     begin
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
