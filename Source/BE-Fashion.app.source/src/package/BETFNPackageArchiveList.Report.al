@@ -28,7 +28,7 @@ report 5079207 "BET FN Package Archive List"
                 column(Recipient_Caption; Recipient_CaptionLbl)
                 {
                 }
-                column(DestinationNo_WhsShipHeader; PostedWhseShipmentHeader_GT."BET FN Destination No")
+                column(DestinationNo_WhsShipHeader; GetDestinationNo(PostedWhseShipmentHeader_GT))
                 {
                 }
                 column(ShipToAddr1; ShipToAddr[1])
@@ -834,5 +834,29 @@ report 5079207 "BET FN Package Archive List"
         exit(ItemNo_P);
         //...BEDAV SF 28.03.15
     end;
+
+    local procedure GetDestinationNo(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header") DestNo: code[20]
+    var
+        PostedWhseShipmentLine: record "Posted Whse. Shipment Line";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetDestinationNo(PostedWhseShipmentHeader, DestNo, IsHandled);
+        if IsHandled then
+            exit(DestNo);
+
+        PostedWhseShipmentLine.Reset();
+        PostedWhseShipmentLine.SetRange("No.", PostedWhseShipmentHeader."No.");
+        if PostedWhseShipmentLine.FindFirst() then
+            exit(PostedWhseShipmentLine."Destination No.");
+
+        exit(PostedWhseShipmentHeader_GT."BET FN Destination No");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDestinationNo(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header"; var DestNo: code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
