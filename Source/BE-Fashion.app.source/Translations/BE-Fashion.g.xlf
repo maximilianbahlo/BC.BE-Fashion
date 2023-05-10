@@ -277543,6 +277543,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Rcpt Bk. Src. Doc. Type - EnumValue Sales Return Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2166752268 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Replenishment By - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2166752268 - EnumValue 1784866585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Keep on Stock Quantities</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Replenishment By - EnumValue Keep on Stock Quantities - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2166752268 - EnumValue 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Replenishment By - EnumValue Sales - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 22376698 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Restacking Statistics Grouping</source>
           <note from="Developer" annotates="general" priority="2"></note>
