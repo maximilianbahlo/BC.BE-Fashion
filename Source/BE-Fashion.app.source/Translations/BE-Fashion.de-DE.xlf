@@ -8235,12 +8235,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Restocking by - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4108424049 - Field 4228467792 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <target state="translated"> ,Sollbestand,Abverkauf</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Restocking by - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 4108424049 - Field 1164807496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>RGB Value</source>
           <target state="translated">RGB Wert</target>
@@ -8624,12 +8618,6 @@
           <target state="translated">Nachsortierung über</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Restocking by - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2444194716 - Field 4228467792 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <target state="translated"> ,Sollbestand,Abverkauf</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Restocking by - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2444194716 - Field 1164807496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>RGB Value</source>
@@ -97769,25 +97757,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 1203049335 - NamedType 2026325191" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase without document type and document no. can't be posted for consignment items.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ein Einkauf ohne Belegart und Belegnummer kann für Konsignationsartikel nicht gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckPostItemJnlLine - NamedType ConsignmentPurchaseErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 1203049335 - NamedType 3969380071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer with positive or negative quantity can't be posted for consignment (no inventory) items.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für Konsignationsartikel (kein Lagerbestand) kann keine Umlagerung mit positiver oder negativer Menge gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckPostItemJnlLine - NamedType ConsignmentTransferErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 864789259 - NamedType 717275888" size-unit="char" translate="yes" xml:space="preserve">
           <source>Undo return shipment can't be posted for consignment items.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für Konsignationsartikel kann keine rückgängig gemachte Rücksendung gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckPostUndoReturnShptLn - NamedType ConsignmentUndoReturnShipmentErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 3625230677 - NamedType 3116348146" size-unit="char" translate="yes" xml:space="preserve">
           <source>Undo sales shipment can't be posted for consignment items.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für Konsignationsartikel kann keine rückgängig gemachte Verkaufslieferung gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckPostUndoSalesShptLn - NamedType ConsignmentUndoSalesShipmentErr</note>
         </trans-unit>
@@ -148703,7 +148691,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 230690334 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if advanced consignment handling should be used.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die erweiterte Konsignationsverarbeitung verwendet werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Advanced Consignment Handling  - Property ToolTip</note>
         </trans-unit>
@@ -148715,7 +148703,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1169464865 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies consignment invoicing.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt Konsignationsfakturierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Consignment Invoicing - Property ToolTip</note>
         </trans-unit>
@@ -149627,7 +149615,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1266830404 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type for external documents that is beeing used when taking a picture based on a purchase document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anlagenart für Externe Dokumente an, die bei der Aufnahme eines Bildes auf der Grundlage eines Einkaufsbelegs verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Img Attachment Type (Purchase) - Property ToolTip</note>
         </trans-unit>
@@ -149717,7 +149705,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 564008645 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the attachment type for external documents that is beeing used when taking a picture based on a sales document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anlagenart für Externe Dokumente an, die bei der Aufnahme eines Bildes auf der Grundlage eines Einkaufsbelegs verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Img Attachment Type (Sales) - Property ToolTip</note>
         </trans-unit>
@@ -198407,13 +198395,13 @@
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 2105307182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the inventory of the item.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Lagerbestand für den Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control Inventory - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 607370916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the used sizes.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die verwendeten Größen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control ItemSizesInTextNo - Property ToolTip</note>
         </trans-unit>
@@ -198425,13 +198413,13 @@
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 3088348941 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of assigned colours.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anzahl der Farben an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control NoOfColours - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 1159722832 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Cross-Selling items.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Cross-Selling-Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control NoOfCrossSellingItems2 - Property ToolTip</note>
         </trans-unit>
@@ -198443,13 +198431,13 @@
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 2361450280 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the number of assigned variants.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Anzahl zugeordneter Varianten an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control NoOfVariants - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 2890360887 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the quantity in the company.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge im Unternehmen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control QtyCentralLoc2 - Property ToolTip</note>
         </trans-unit>
@@ -198461,37 +198449,37 @@
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 295408413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies quantity in flow.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge in Bewegung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control QtyInFlow2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 295408413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. in flow</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge in Bewegung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control QtyInFlow2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 2299280907 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the quantity in the location of choice.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge am gewünschten Lagerort an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control QtyInSelection2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 2299280907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. in Choice Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge in Auswahllager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control QtyInSelection2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 3226109488 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sales quantity.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Verkaufsmenge an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control SalesQty - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3038832578 - Control 3625705173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the price for one unit of the item, in LCY. You can enter a price manually or have it entered according to the Price/Profit Calculation field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld „VK-Preis/DB - Berechnung“ auf der entsprechenden Karte eingeben lassen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Item Dtl. FactB - Control UnitPrice - Property ToolTip</note>
         </trans-unit>
@@ -304931,7 +304919,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Action 2867720344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Takes a photo via the device's camera and assigns it to this data record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nimmt über die Kamera des Geräts ein Foto auf und ordnet es diesem Datensatz zu.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Action BET FN Take Picture - Property ToolTip</note>
         </trans-unit>
@@ -308063,7 +308051,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Action 2867720344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Takes a photo via the device's camera and assigns it to this data record.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nimmt über die Kamera des Geräts ein Foto auf und ordnet es diesem Datensatz zu.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Action BET FN Take Picture - Property ToolTip</note>
         </trans-unit>
@@ -313790,12 +313778,6 @@
           <target state="translated">Nachsortierung über</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Replenishment By - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2254860393 - Field 2166752268 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <target state="translated"> ,Sollbestand,Abverkauf</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Replenishment By - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2254860393 - Field 626673873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Retail Consignment Type</source>

@@ -6863,11 +6863,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Restocking by - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4108424049 - Field 4228467792 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colour Entry Buffer - Field Restocking by - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 4108424049 - Field 1164807496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>RGB Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7187,11 +7182,6 @@
           <source>Restocking by</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Restocking by - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 2444194716 - Field 4228467792 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Colours Assigned - Field Restocking by - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2444194716 - Field 1164807496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>RGB Value</source>
@@ -261492,11 +261482,6 @@
           <source>Replenishment by</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Replenishment By - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2254860393 - Field 2166752268 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ext - Field BET FN Replenishment By - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2254860393 - Field 626673873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Retail Consignment Type</source>
