@@ -205,6 +205,7 @@ codeunit 5079410 "BET FN Item Functions"
             end;
     end;
 
+    [Obsolete('Function is obsolete', '21.5')]
     procedure CheckValidateFDim_FN(ItemNo_P: Code[20])
     var
         SalesLine_LT: Record "Sales Line";
@@ -544,8 +545,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim1 - OnValidate().
 
-        if Item_PT."BET FN FDim1" <> xItem_PT."BET FN FDim1" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
 
         // [item-correction]
         if Item_PT."BET FN FDim1" <> xItem_PT."BET FN FDim1" then
@@ -560,9 +559,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim2 - OnValidate().
 
-        if Item_PT."BET FN FDim2" <> xItem_PT."BET FN FDim2" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
-
         // [item-correction]
         if Item_PT."BET FN FDim2" <> xItem_PT."BET FN FDim2" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim2"), xItem_PT."BET FN FDim2", Item_PT."BET FN FDim2");
@@ -575,9 +571,6 @@ codeunit 5079410 "BET FN Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim3 - OnValidate().
-
-        if Item_PT."BET FN FDim3" <> xItem_PT."BET FN FDim3" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
 
         // [item-correction]
         if Item_PT."BET FN FDim3" <> xItem_PT."BET FN FDim3" then
@@ -592,8 +585,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim4 - OnValidate().
 
-        if Item_PT."BET FN FDim4" <> xItem_PT."BET FN FDim4" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim4" <> xItem_PT."BET FN FDim4" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim4"), xItem_PT."BET FN FDim4", Item_PT."BET FN FDim4");
@@ -607,8 +598,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim5 - OnValidate().
 
-        if Item_PT."BET FN FDim5" <> xItem_PT."BET FN FDim5" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim5" <> xItem_PT."BET FN FDim5" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim5"), xItem_PT."BET FN FDim5", Item_PT."BET FN FDim5");
@@ -622,8 +611,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim6 - OnValidate().
 
-        if Item_PT."BET FN FDim6" <> xItem_PT."BET FN FDim6" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim6" <> xItem_PT."BET FN FDim6" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim6"), xItem_PT."BET FN FDim6", Item_PT."BET FN FDim6");
@@ -637,8 +624,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim7 - OnValidate().
 
-        if Item_PT."BET FN FDim7" <> xItem_PT."BET FN FDim7" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim7" <> xItem_PT."BET FN FDim7" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim7"), xItem_PT."BET FN FDim7", Item_PT."BET FN FDim7");
@@ -652,8 +637,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim8 - OnValidate().
 
-        if Item_PT."BET FN FDim8" <> xItem_PT."BET FN FDim8" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim8" <> xItem_PT."BET FN FDim8" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim8"), xItem_PT."BET FN FDim8", Item_PT."BET FN FDim8");
@@ -667,8 +650,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim9 - OnValidate().
 
-        if Item_PT."BET FN FDim9" <> xItem_PT."BET FN FDim9" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim9" <> xItem_PT."BET FN FDim9" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim9"), xItem_PT."BET FN FDim9", Item_PT."BET FN FDim9");
@@ -682,8 +663,6 @@ codeunit 5079410 "BET FN Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 FDim10 - OnValidate().
 
-        if Item_PT."BET FN FDim10" <> xItem_PT."BET FN FDim10" then
-            ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
         // Correction
         if Item_PT."BET FN FDim10" <> xItem_PT."BET FN FDim10" then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN FDim10"), xItem_PT."BET FN FDim10", Item_PT."BET FN FDim10");
