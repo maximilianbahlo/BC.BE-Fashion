@@ -44,88 +44,94 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         WriteStatus: Boolean;
         StartTime: Time;
         ExportingToFileLbl: Label 'Exporting to file';
+        IsHandled: Boolean;
     begin
-        if TempOUTSLSRPTHeader_GTT.IsEmpty() then
-            exit;
+        IsHandled := false;
+        OnBeforeExportGlobalTempRecToFile(SummarizedExport_P, TempOUTSLSRPTHeader_GTT, HideDialog_G, IsHandled);
+        if not IsHandled then begin
 
-        EDISetup_LT.Get();
-        EDISetup_LT.TestField(Separator);
-        ConstSeparator_L := EDISetup_LT.Separator;
-        StartTime := Time();
+            if TempOUTSLSRPTHeader_GTT.IsEmpty() then
+                exit;
 
-        TempOUTSLSRPTHeader_GTT.Reset();
-        TempOUTSLSRPTHeader_GTT.SetCurrentKey("ID Receiver");
-        if TempOUTSLSRPTHeader_GTT.FindSet(true, false) then
-            repeat
-                if (not TempGLN_LTT.Get(TempOUTSLSRPTHeader_GTT."ID Receiver")) or
-                   (not SummarizedExport_P)
-                then begin
-                    // Datei Kopfsatz
+            EDISetup_LT.Get();
+            EDISetup_LT.TestField(Separator);
+            ConstSeparator_L := EDISetup_LT.Separator;
+            StartTime := Time();
+
+            TempOUTSLSRPTHeader_GTT.Reset();
+            TempOUTSLSRPTHeader_GTT.SetCurrentKey("ID Receiver");
+            if TempOUTSLSRPTHeader_GTT.FindSet(true, false) then
+                repeat
+                    if (not TempGLN_LTT.Get(TempOUTSLSRPTHeader_GTT."ID Receiver")) or
+                    (not SummarizedExport_P)
+                    then begin
+                        // Datei Kopfsatz
+                        RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
+                        LastFieldNo_L := TempOUTSLSRPTHeader_GTT.FieldNo("ID Sender");
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                            ExportFileList.Add(Line_L);
+
+                        if SummarizedExport_P then begin      //beterna DAN 18.09.17
+                            TempGLN_LTT.Init();
+                            TempGLN_LTT.GLN := TempOUTSLSRPTHeader_GTT."ID Receiver";
+                            TempGLN_LTT.Insert();
+                        end;                                  //beterna DAN 18.09.17
+                    end;
+
+                    // Kopfsatz des Beleges
                     RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
-                    LastFieldNo_L := TempOUTSLSRPTHeader_GTT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTSLSRPTHeader_GTT);
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
                         ExportFileList.Add(Line_L);
 
-                    if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        TempGLN_LTT.Init();
-                        TempGLN_LTT.GLN := TempOUTSLSRPTHeader_GTT."ID Receiver";
-                        TempGLN_LTT.Insert();
-                    end;                                  //beterna DAN 18.09.17
-                end;
-
-                // Kopfsatz des Beleges
-                RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTSLSRPTHeader_GTT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
-                    ExportFileList.Add(Line_L);
-
-                // Positionsdaten
-                OUTSLSRPTLine_LT.Reset();
-                OUTSLSRPTLine_LT.SetRange("Document No.", TempOUTSLSRPTHeader_GTT."No.");
-                if OUTSLSRPTLine_LT.FindSet() then begin
-                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTSLSRPTLine_LT);
-                    if not HideDialog_G then
-                        DialogMgt_LC.OpenDialog(OUTSLSRPTLine_LT.Count(), ExportingToFileLbl);
-                    repeat
-                        RecRef_LTR.GetTable(OUTSLSRPTLine_LT);
-                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTSLSRPTLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                            ExportFileList.Add(Line_L);
+                    // Positionsdaten
+                    OUTSLSRPTLine_LT.Reset();
+                    OUTSLSRPTLine_LT.SetRange("Document No.", TempOUTSLSRPTHeader_GTT."No.");
+                    if OUTSLSRPTLine_LT.FindSet() then begin
+                        LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTSLSRPTLine_LT);
                         if not HideDialog_G then
-                            DialogMgt_LC.UpdateDialog(0);
-                    until OUTSLSRPTLine_LT.Next() = 0;
-                    if not HideDialog_G then
-                        DialogMgt_LC.CloseDialog();
-                end;
+                            DialogMgt_LC.OpenDialog(OUTSLSRPTLine_LT.Count(), ExportingToFileLbl);
+                        repeat
+                            RecRef_LTR.GetTable(OUTSLSRPTLine_LT);
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTSLSRPTLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                                ExportFileList.Add(Line_L);
+                            if not HideDialog_G then
+                                DialogMgt_LC.UpdateDialog(0);
+                        until OUTSLSRPTLine_LT.Next() = 0;
+                        if not HideDialog_G then
+                            DialogMgt_LC.CloseDialog();
+                    end;
 
-                FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."No.");
-                BETFNEDIStorage := EDISetup_LT."Storage Provider";
-                WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
-                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
+                    FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."No.");
+                    BETFNEDIStorage := EDISetup_LT."Storage Provider";
+                    WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
+                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
 
-                OUTSLSRPTHeader_LT.LockTable();
-                OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeader_GTT."No.");
-                OUTSLSRPTHeader_LT."File created" := true;
-                OUTSLSRPTHeader_LT."File Creation Date" := Today;
-                OUTSLSRPTHeader_LT."File Creation Time" := System.Time();
-                OUTSLSRPTHeader_LT."File Name" := FullFileName;
-                OUTSLSRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
-                OUTSLSRPTHeader_LT.Modify();
+                    OUTSLSRPTHeader_LT.LockTable();
+                    OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeader_GTT."No.");
+                    OUTSLSRPTHeader_LT."File created" := true;
+                    OUTSLSRPTHeader_LT."File Creation Date" := Today;
+                    OUTSLSRPTHeader_LT."File Creation Time" := System.Time();
+                    OUTSLSRPTHeader_LT."File Name" := FullFileName;
+                    OUTSLSRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                    OUTSLSRPTHeader_LT.Modify();
 
-                EDIExportEntry_LT.Reset();
-                EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTSLSRPTHeader_GTT."No.");
-                if not EDIExportEntry_LT.IsEmpty() then
-                    EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
+                    EDIExportEntry_LT.Reset();
+                    EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTSLSRPTHeader_GTT."No.");
+                    if not EDIExportEntry_LT.IsEmpty() then
+                        EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
 
-                // BEDAV CZ 15.03.16 ...
-                OUTSLSRPTHeader2_LT.Reset();
-                OUTSLSRPTHeader2_LT.SetFilter("No.", '<>%1', OUTSLSRPTHeader_LT."No.");
-                OUTSLSRPTHeader2_LT.SetRange("Export Entry No.", OUTSLSRPTHeader_LT."Export Entry No.");
-                OUTSLSRPTHeader2_LT.SetRange("File created", false);
-                if OUTSLSRPTHeader2_LT.IsEmpty() then
-                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
-            // ... BEDAV CZ 15.03.16
+                    // BEDAV CZ 15.03.16 ...
+                    OUTSLSRPTHeader2_LT.Reset();
+                    OUTSLSRPTHeader2_LT.SetFilter("No.", '<>%1', OUTSLSRPTHeader_LT."No.");
+                    OUTSLSRPTHeader2_LT.SetRange("Export Entry No.", OUTSLSRPTHeader_LT."Export Entry No.");
+                    OUTSLSRPTHeader2_LT.SetRange("File created", false);
+                    if OUTSLSRPTHeader2_LT.IsEmpty() then
+                        EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                // ... BEDAV CZ 15.03.16
 
-            until TempOUTSLSRPTHeader_GTT.Next() = 0;
+                until TempOUTSLSRPTHeader_GTT.Next() = 0;
+        end;
     end;
 
     procedure AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header")
@@ -666,4 +672,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
     begin
         HideDialog_G := HideDialog_P;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportGlobalTempRecToFile(SummarizedExport: Boolean; var TempOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header" temporary; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
 }
