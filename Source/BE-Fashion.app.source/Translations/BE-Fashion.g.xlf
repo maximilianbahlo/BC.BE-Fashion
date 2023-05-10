@@ -107129,47 +107129,47 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control Colour - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 269517031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Farbbeschreibung field.</source>
+          <source>Specifies the value of the Colour Description field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control ColourText - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Beschreibung field.</source>
+          <source>Specifies the value of the Description field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 4112877437 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Artikelbezeichnung field.</source>
+          <source>Specifies the value of the Item Description field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control ItemDescription - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 332802016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Artikelnr. field.</source>
+          <source>Specifies the value of the Item No. field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control ItemNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 39415292 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Lagerort field.</source>
+          <source>Specifies the value of the Location Code field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control LocationCode - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 2563728230 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Lagerortname field.</source>
+          <source>Specifies the value of the Location Name field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control LocationName - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 3037438984 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Buchungsdatum field.</source>
+          <source>Specifies the value of the Posting Date field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control PostingDate - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Menge field.</source>
+          <source>Specifies the value of the Quantity field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 594021928 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Verkaufsbetrag field.</source>
+          <source>Specifies the value of the Sales Amount field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control SalesAmount - Property ToolTip</note>
         </trans-unit>
@@ -107184,12 +107184,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control SizeRun - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 1900957152 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Herkunftsnr. field.</source>
+          <source>Specifies the value of the Source No. field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control SourceNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 3084548490 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Herkunftsnr. 2 field.</source>
+          <source>Specifies the value of the Source No. 2 field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control SourceNo2 - Property ToolTip</note>
         </trans-unit>
@@ -163799,7 +163799,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Assigned Colours - Control StatisticColourCode - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 549437452 - Action 2896096548 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Executes the ShowInventoryAll action.</source>
+          <source>Show the inventory for the whole company.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Assigned Colours - Action ShowInventoryAll - Property ToolTip</note>
         </trans-unit>
@@ -163819,7 +163819,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Assigned Colours - Action ShowInventoryLoc - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 549437452 - Action 3998965838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Executes the ShowItemInformation action.</source>
+          <source>Shows the Item Info Matrix.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Assigned Colours - Action ShowItemInformation - Property ToolTip</note>
         </trans-unit>

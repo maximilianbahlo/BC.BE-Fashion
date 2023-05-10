@@ -18,32 +18,32 @@ page 5407567 "BET FN Contact Statistic View"
                 {
                     CaptionClass = SourceCaption;
                     Visible = ShowSource;
-                    ToolTip = 'Specifies the value of the Herkunftsnr. field.';
+                    ToolTip = 'Specifies the value of the Source No. field.';
                     ApplicationArea = All;
                 }
                 field(SourceNo2; Rec."Source No. 2")
                 {
                     CaptionClass = Source2Caption;
                     Visible = ShowSource2;
-                    ToolTip = 'Specifies the value of the Herkunftsnr. 2 field.';
+                    ToolTip = 'Specifies the value of the Source No. 2 field.';
                     ApplicationArea = All;
                 }
                 field(Description; Rec.Description)
                 {
                     Visible = ShowDescription;
-                    ToolTip = 'Specifies the value of the Beschreibung field.';
+                    ToolTip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                 }
                 field(ItemNo; Rec."Item No.")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Artikelnr. field.';
+                    ToolTip = 'Specifies the value of the Item No. field.';
                     ApplicationArea = All;
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Artikelbezeichnung field.';
+                    ToolTip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;
                 }
                 field(Colour; Rec.Colour)
@@ -55,7 +55,7 @@ page 5407567 "BET FN Contact Statistic View"
                 field(ColourText; Rec."Colour Text")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Farbbeschreibung field.';
+                    ToolTip = 'Specifies the value of the Colour Description field.';
                     ApplicationArea = All;
                 }
                 field(SizeRun; Rec."Size Run")
@@ -73,31 +73,31 @@ page 5407567 "BET FN Contact Statistic View"
                 field(PostingDate; Rec."Posting Date")
                 {
                     Visible = ShowPostingDate;
-                    ToolTip = 'Specifies the value of the Buchungsdatum field.';
+                    ToolTip = 'Specifies the value of the Posting Date field.';
                     ApplicationArea = All;
                 }
                 field(LocationCode; Rec."Location Code")
                 {
                     Visible = ShowLocation;
-                    ToolTip = 'Specifies the value of the Lagerort field.';
+                    ToolTip = 'Specifies the value of the Location Code field.';
                     ApplicationArea = All;
                 }
                 field(LocationName; Rec."Location Name")
                 {
                     Visible = ShowLocation;
-                    ToolTip = 'Specifies the value of the Lagerortname field.';
+                    ToolTip = 'Specifies the value of the Location Name field.';
                     ApplicationArea = All;
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     Visible = ShowQuantity;
-                    ToolTip = 'Specifies the value of the Menge field.';
+                    ToolTip = 'Specifies the value of the Quantity field.';
                     ApplicationArea = All;
                 }
                 field(SalesAmount; Rec."Sales Amount")
                 {
                     Visible = ShowAmount;
-                    ToolTip = 'Specifies the value of the Verkaufsbetrag field.';
+                    ToolTip = 'Specifies the value of the Sales Amount field.';
                     ApplicationArea = All;
                 }
             }

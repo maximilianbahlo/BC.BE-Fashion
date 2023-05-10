@@ -88,7 +88,7 @@ page 5407570 "BET FN Mobile Assigned Colours"
                 PromotedIsBig = true;
                 PromotedOnly = true;
                 Scope = Repeater;
-                ToolTip = 'Executes the ShowInventoryAll action.';
+                ToolTip = 'Show the inventory for the whole company.';
                 ApplicationArea = All;
 
                 trigger OnAction()
@@ -105,7 +105,7 @@ page 5407570 "BET FN Mobile Assigned Colours"
                 PromotedIsBig = true;
                 PromotedOnly = true;
                 Scope = Repeater;
-                ToolTip = 'Executes the ShowItemInformation action.';
+                ToolTip = 'Shows the Item Info Matrix.';
                 ApplicationArea = All;
 
                 trigger OnAction()
