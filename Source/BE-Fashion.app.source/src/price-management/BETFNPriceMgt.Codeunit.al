@@ -250,6 +250,9 @@ codeunit 5079252 "BET FN Price Mgt"
                                     PriceMgtDetailLine_LT."Use Rounded Prices Table" := PriceManagementLine_PT."Use Rounded Prices Table";
                             end;
                             RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
+
+                            OnBeforeModifyDetailLine(PriceManagementLine_PT, PriceMgtDetailLine_LT);
+
                             PriceMgtDetailLine_LT.Modify();
                         until PriceMgtDetailLine_LT.Next() = 0;
                 PriceManagementLine_PT.FieldNo("New Label Price (LCY)"):
@@ -1406,6 +1409,9 @@ codeunit 5079252 "BET FN Price Mgt"
                                 PriceMgtDetailLine2_LT.Get(PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.", PriceMgtDetailLine_LT."Entry No.");
                                 Evaluate(PriceMgtDetailLine2_LT.Value, Format(FieldRef_L));
                                 RecalcDetailLine(PriceMgtDetailLine2_LT, PriceMgtLine_PT);
+
+                                OnBeforeModifyDetailLine(PriceMgtLine_PT, PriceMgtDetailLine2_LT);
+
                                 PriceMgtDetailLine2_LT.Modify();
                             end else
                                 Error(ItemVariantNotFoundErr,
@@ -1582,6 +1588,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" := SalesPrice_P;
             PriceManagementDetailLine_LT.Value := SalesPrice_P;
             RecalcDetailLine(PriceManagementDetailLine_LT, PriceManagementLine_LT);
+
+            OnBeforeModifyDetailLine(PriceManagementLine_LT, PriceManagementDetailLine_LT);
+
             PriceManagementDetailLine_LT.Modify();
 
             if not PriceManagementLine_LT."Perform Reduction" then
@@ -2007,7 +2016,11 @@ codeunit 5079252 "BET FN Price Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreatePriceMgtDoc(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
     begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyDetailLine(BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
     end;
 }
 
