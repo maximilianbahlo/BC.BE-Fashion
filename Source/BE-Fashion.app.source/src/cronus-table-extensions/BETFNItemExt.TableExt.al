@@ -96,14 +96,11 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             end;
         }
         #region [nos]
-        field(5079266; "BET FN Replenishment By"; Option)
+        field(5079266; "BET FN Replenishment By"; Enum "BET FN Replenishment By")
         {
             DataClassification = CustomerContent;
             Caption = 'Replenishment by';
             Description = 'FN NOS';
-            OptionCaption = ' ,Keep on Stock Quantities,Sales';
-            OptionMembers = " ","Keep on Stock Quantities",Sales;
-
             trigger OnValidate()
             begin
                 OnAfterValidateReplenishmentBy(Rec);

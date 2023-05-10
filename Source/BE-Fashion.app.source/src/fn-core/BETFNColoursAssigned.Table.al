@@ -179,13 +179,11 @@ table 5079216 "BET FN Colours Assigned"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(33; "Restocking by"; Option)
+        field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
             DataClassification = CustomerContent;
             Caption = 'Restocking by';
             Description = 'NOS';
-            OptionCaption = ' ,Keep on Stock Quantities,Sales';
-            OptionMembers = " ","Keep on Stock Quantities",Sales;
         }
         field(34; NOS; Boolean)
         {

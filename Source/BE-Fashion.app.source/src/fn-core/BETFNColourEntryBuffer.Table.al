@@ -168,12 +168,10 @@ table 5079329 "BET FN Colour Entry Buffer"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(33; "Restocking by"; Option)
+        field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
             DataClassification = CustomerContent;
             Caption = 'Restocking by';
-            OptionCaption = ' ,Keep on Stock Quantities,Sales';
-            OptionMembers = " ","Keep on Stock Quantities",Sales;
         }
         field(34; NOS; Boolean)
         {
