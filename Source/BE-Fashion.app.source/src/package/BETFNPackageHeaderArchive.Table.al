@@ -449,11 +449,17 @@ table 5079423 "BET FN Package Header Archive"
         PackageHeaderArchiv_LT."Archived from user" := UserId();
         PackageHeaderArchiv_LT."Archived at Date" := WorkDate();
         PackageHeaderArchiv_LT."Archived at Time" := Time();
+        OnArchivePackageBeforePackHeaderInsert(PackageHeaderArchiv_LT, PackageHeader_PT);
         PackageHeaderArchiv_LT.Insert();
 
         PackageHeaderArchiv_LT.CopyLinks(PackageHeader_PT); // ... BEDAV FN SAL ...
 
         PackageHeader_PT.Delete(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnArchivePackageBeforePackHeaderInsert(var PackageHeaderArchive: Record "BET FN Package Header Archive"; PackageHeader: Record "BET FN Package Header")
+    begin
     end;
 }
 
