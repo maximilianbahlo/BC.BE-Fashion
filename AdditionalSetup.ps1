@@ -46,7 +46,7 @@ az extension add --name azure-devops
 az upgrade
 
 Write-Host "Get latest BE-Fashion stack..." -ForegroundColor Magenta
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "21.5.*" --path $SourcePath
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "22.0.*" --path $SourcePath
 
 
 
