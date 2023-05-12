@@ -7901,7 +7901,7 @@
         </trans-unit>
         <trans-unit id="Table 301477236 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Hdr - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -7991,7 +7991,7 @@
         </trans-unit>
         <trans-unit id="Table 1323046800 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Collective Inv Lt Ln - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -9083,7 +9083,7 @@
         </trans-unit>
         <trans-unit id="Table 3609354440 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Calcu Ln - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -9401,7 +9401,7 @@
         </trans-unit>
         <trans-unit id="Table 2708046606 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Commission Entry - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -11411,7 +11411,7 @@
         </trans-unit>
         <trans-unit id="Table 2710713775 - Field 2837372666 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-To Customer No.</source>
-          <target state="translated">Rech.-an Debitornr.</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Customer Blk Chglog Ent - Field Bill-To Customer No. - Property Caption</note>
         </trans-unit>
@@ -11705,7 +11705,7 @@
         </trans-unit>
         <trans-unit id="Table 4213559893 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Customer Structure Buf - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -29381,7 +29381,7 @@
         </trans-unit>
         <trans-unit id="Table 4040560584 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -29843,7 +29843,7 @@
         </trans-unit>
         <trans-unit id="Table 268086264 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Header Arch - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -30785,7 +30785,7 @@
         </trans-unit>
         <trans-unit id="Table 3741917858 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -31181,7 +31181,7 @@
         </trans-unit>
         <trans-unit id="Table 743296434 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -36737,7 +36737,7 @@
         </trans-unit>
         <trans-unit id="Table 642805899 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -37013,7 +37013,7 @@
         </trans-unit>
         <trans-unit id="Table 3990956019 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Header Arch - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -37301,7 +37301,7 @@
         </trans-unit>
         <trans-unit id="Table 1052468324 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -37619,7 +37619,7 @@
         </trans-unit>
         <trans-unit id="Table 3896865126 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Line Archive - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -37949,7 +37949,7 @@
         </trans-unit>
         <trans-unit id="Table 847448913 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN SLSRPT Statistic Ent - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -86327,7 +86327,7 @@
         </trans-unit>
         <trans-unit id="Table 2378900221 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Order Statistic - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
@@ -86657,13 +86657,13 @@
         </trans-unit>
         <trans-unit id="Table 3320942357 - Field 2965034906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Ords Shp Stats - Field Bill-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3320942357 - Field 3966149082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Ords Shp Stats - Field Bill-to Customer No. Filter - Property Caption</note>
         </trans-unit>
@@ -258575,7 +258575,7 @@
         </trans-unit>
         <trans-unit id="Page 3320942357 - Control 2709184909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Ords Shp Stats - Control Bill to Customer No. Filter - Property Caption</note>
         </trans-unit>
@@ -289985,7 +289985,7 @@
         </trans-unit>
         <trans-unit id="Report 581480608 - NamedType 3197625709" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType BillToCustLbl</note>
         </trans-unit>
@@ -290531,7 +290531,7 @@
         </trans-unit>
         <trans-unit id="Report 437230258 - NamedType 425884062" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Invoice Fashion - NamedType BillToCustNoLbl</note>
         </trans-unit>
@@ -291515,7 +291515,7 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 2826661945" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType BillToCustomerNoLbl</note>
         </trans-unit>
@@ -292511,7 +292511,7 @@
         </trans-unit>
         <trans-unit id="Report 2246622481 - NamedType 2826661945" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Customer No.</source>
-          <target state="translated">Rech. an Deb.-Nr.-Filter</target>
+          <target state="translated">Rech. an Deb.-Nr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Shipment Fashion - NamedType BillToCustomerNoLbl</note>
         </trans-unit>
@@ -333359,7 +333359,7 @@
         </trans-unit>
         <trans-unit id="Enum 18584636 - EnumValue 1584260312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bill-to Receiver</source>
-          <target state="translated">Rechnung an Empfänge</target>
+          <target state="translated">Rechnung an Empfänger</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Shpg Agt Lbl Frt Payer - EnumValue Bill-to Receiver - Property Caption</note>
         </trans-unit>
