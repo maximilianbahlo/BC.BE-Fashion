@@ -34,7 +34,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 if ItemLedgerEntry_LT.Find('-') then
                     repeat
                         NOSSalesEntryToReplenish_LT.Reset();
+                        NOSSalesEntryToReplenish_LT.SetCurrentKey("Item Ledger Entry No.");
                         NOSSalesEntryToReplenish_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_LT."Entry No.");
+
                         if NOSSalesEntryToReplenish_LT.IsEmpty() then
                             InsertSalesQtyToReplenish(true, ItemLedgerEntry_LT, ReplenishmentLineDummy_LT);
                     until ItemLedgerEntry_LT.Next() = 0;
@@ -113,68 +115,83 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 case TempReplenishmentLineBuffer_LTT."Restocking by" of
                     TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
                         begin
-                            //Bestand für Lagerort der nachsortiert werden soll
-                            InventoryQty_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
-                                                              TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                              TempReplenishmentLineBuffer_LTT."Location Code",
-                                                              CompanyName());
-                            TempReplenishmentLineBuffer_LTT."Inventory Quantity" := InventoryQty_L;
-                            if InventoryQty_L < 0 then
-                                InventoryQty_L := 0;
+                            IsHandled := false;
 
-                            //Bestand Transitlagerort für Lagerort der nachsortiert werden soll
-                            TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
-                            if TransitLocation_LT."BET FN Allocated Transtloc" <> '' then begin
-                                QtyInTransit_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
+                            OnBeforeCalcValuesReplByKSQ(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, CorrFactor_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
+
+                            if not IsHandled then begin
+                                //Bestand für Lagerort der nachsortiert werden soll
+                                InventoryQty_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                   TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                                  TransitLocation_LT."BET FN Allocated Transtloc",
+                                                                  TempReplenishmentLineBuffer_LTT."Location Code",
                                                                   CompanyName());
-                                TempReplenishmentLineBuffer_LTT."Quantity in Transit Location" := QtyInTransit_L;
-                                if QtyInTransit_L < 0 then
-                                    QtyInTransit_L := 0;
-                            end;
+                                TempReplenishmentLineBuffer_LTT."Inventory Quantity" := InventoryQty_L;
+                                if InventoryQty_L < 0 then
+                                    InventoryQty_L := 0;
 
-                            //Umlagerungsaufträge für Lagerort der nachsortiert werden soll
-                            QtyTransferOrder_L := GetQtyTransferOrder(TempReplenishmentLineBuffer_LTT."Item No.",
+                                //Bestand Transitlagerort für Lagerort der nachsortiert werden soll
+                                TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
+                                if TransitLocation_LT."BET FN Allocated Transtloc" <> '' then begin
+                                    QtyInTransit_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                       TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                                      TempReplenishmentLineBuffer_LTT."Location Code");
-                            TempReplenishmentLineBuffer_LTT."Quantity in Transfer Order" := QtyTransferOrder_L;
+                                                                      TransitLocation_LT."BET FN Allocated Transtloc",
+                                                                      CompanyName());
+                                    TempReplenishmentLineBuffer_LTT."Quantity in Transit Location" := QtyInTransit_L;
+                                    if QtyInTransit_L < 0 then
+                                        QtyInTransit_L := 0;
+                                end;
 
-                            // Verkaufsmenge für Umlagerungsdebitoren
-                            SalesLineQty := CalcSalesOrderQtyForTransferCust(TempReplenishmentLineBuffer_LTT);
-                            TempReplenishmentLineBuffer_LTT."Sales Quantity" := SalesLineQty;
+                                //Umlagerungsaufträge für Lagerort der nachsortiert werden soll
+                                QtyTransferOrder_L := GetQtyTransferOrder(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                          TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                          TempReplenishmentLineBuffer_LTT."Location Code");
+                                TempReplenishmentLineBuffer_LTT."Quantity in Transfer Order" := QtyTransferOrder_L;
+
+                                // Verkaufsmenge für Umlagerungsdebitoren
+                                SalesLineQty := CalcSalesOrderQtyForTransferCust(TempReplenishmentLineBuffer_LTT);
+                                TempReplenishmentLineBuffer_LTT."Sales Quantity" := SalesLineQty;
 
 
-                            //Bestellmengen für Lagerort der nachsortiert werden soll
-                            PurchaseOrderQty_L := GetPurchOrderQty(ReplenishmentHeader_PT,
-                                                                   TempReplenishmentLineBuffer_LTT."Item No.",
-                                                                   TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                                   TempReplenishmentLineBuffer_LTT."Location Code");
-                            TempReplenishmentLineBuffer_LTT."Purchase Order Quantity" := PurchaseOrderQty_L;
+                                //Bestellmengen für Lagerort der nachsortiert werden soll
+                                PurchaseOrderQty_L := GetPurchOrderQty(ReplenishmentHeader_PT,
+                                                                       TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                       TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                       TempReplenishmentLineBuffer_LTT."Location Code");
+                                TempReplenishmentLineBuffer_LTT."Purchase Order Quantity" := PurchaseOrderQty_L;
 
 
-                            //Korrekturfaktor
-                            CorrFactor_L := GetCorrectionFactor(TempReplenishmentLineBuffer_LTT."Item No.",
-                                                                TempReplenishmentLineBuffer_LTT.Colour,
-                                                                TempReplenishmentLineBuffer_LTT."Location Code");
-                            if (CorrFactor_L <> 1) and (CorrFactor_L <> 0) then  // BEDAV USC 25.13 CORRfACTOR <> 0 ergänzt
-                                KeepinStockQtySurcharge_L := Round((TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" * CorrFactor_L) -
-                                                                    TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity", 1);
-                            TempReplenishmentLineBuffer_LTT."Correction Factor" := CorrFactor_L;
+                                //Korrekturfaktor
+                                CorrFactor_L := GetCorrectionFactor(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                    TempReplenishmentLineBuffer_LTT.Colour,
+                                                                    TempReplenishmentLineBuffer_LTT."Location Code");
+                                if (CorrFactor_L <> 1) and (CorrFactor_L <> 0) then  // BEDAV USC 25.13 CORRfACTOR <> 0 ergänzt
+                                    KeepinStockQtySurcharge_L := Round((TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" * CorrFactor_L) -
+                                                                        TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity", 1);
+                                TempReplenishmentLineBuffer_LTT."Correction Factor" := CorrFactor_L;
+                            end;
                         end;
 
                     TempReplenishmentLineBuffer_LTT."Restocking by"::Sales:
                         begin
-                            //nicht nachsortierbare Mengen aus letzter Verarbeitungen holen
-                            QtyNotReplLastDoc_L := GetQtyNotReplLastDoc(TempReplenishmentLineBuffer_LTT,
-                                                                        TempReplenishmentLineBuffer_LTT."Item No.",
-                                                                        TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                                        TempReplenishmentLineBuffer_LTT."Location Code");
+                            IsHandled := false;
 
-                            TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc." := QtyNotReplLastDoc_L;
-                            TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" +
-                                                                                            TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc.";
+                            OnBeforeCalcValuesReplBySales(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, CorrFactor_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
+
+                            if not IsHandled then begin
+                                //nicht nachsortierbare Mengen aus letzter Verarbeitungen holen
+                                QtyNotReplLastDoc_L := GetQtyNotReplLastDoc(TempReplenishmentLineBuffer_LTT,
+                                                                            TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                            TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                            TempReplenishmentLineBuffer_LTT."Location Code");
+
+                                TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc." := QtyNotReplLastDoc_L;
+                                TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" +
+                                                                                                TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc.";
+                            end;
                         end;
+
+                    else
+                        OnCalcValuesRepl(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, CorrFactor_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L);
                 end;
 
                 case ReplenishmentHeader_PT."Type of Replenishment" of
@@ -200,13 +217,30 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 end;
 
 
-                //tatsächliche Bedarsmenge berechnen
+                //tatsächliche Bedarsmenge berechnen                
                 case TempReplenishmentLineBuffer_LTT."Restocking by" of
                     TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
-                        Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L - InventoryQty_L - QtyInTransit_L
-                                    - QtyTransferOrder_L - SalesLineQty - PurchaseOrderQty_L;
+                        begin
+                            IsHandled := false;
+
+                            OnBeforeCalcQtyReplByKSQ(TempReplenishmentLineBuffer_LTT, Qty_L, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
+
+                            if not IsHandled then
+                                Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L - InventoryQty_L - QtyInTransit_L - QtyTransferOrder_L - SalesLineQty - PurchaseOrderQty_L;
+                        end;
+
                     TempReplenishmentLineBuffer_LTT."Restocking by"::Sales:
-                        Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L;
+                        begin
+                            IsHandled := false;
+
+                            OnBeforeCalcQtyReplBySales(TempReplenishmentLineBuffer_LTT, Qty_L, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L, IsHandled);
+
+                            if not IsHandled then
+                                Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L;
+                        end;
+
+                    else
+                        OnCalcQtyRepl(TempReplenishmentLineBuffer_LTT, Qty_L, InventoryQty_L, QtyInTransit_L, QtyTransferOrder_L, SalesLineQty, PurchaseOrderQty_L, KeepinStockQtySurcharge_L, QtyNotReplLastDoc_L);
                 end;
 
                 //Griffeinheit
@@ -289,69 +323,75 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 DialogMgt_LC.UpdateDialog(10);
                 if ReplenishmentLocations_LT.Find('-') then
                     repeat
-                        case ColoursAssigned_PT."Restocking by" of
+                        IsHandled := false;
 
-                            //Sollmengen
-                            ColoursAssigned_PT."Restocking by"::"Keep on Stock Quantities":
-                                begin
-                                    KeepInStockQuantities_LT.Reset();
-                                    KeepInStockQuantities_LT.SetCurrentKey("Item No.", Colour, "Location Code");
-                                    KeepInStockQuantities_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
-                                    KeepInStockQuantities_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
-                                    KeepInStockQuantities_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
-                                    KeepInStockQuantities_LT.SetFilter("Keep in Stock Quantity", '>%1', 0);
-                                    KeepInStockQuantities_LT.SetFilter("Starting Date", '..%1|%2', WorkDate(), 0D);
-                                    KeepInStockQuantities_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
-                                    if not KeepInStockQuantities_LT.IsEmpty() then begin
-                                        KeepInStockQuantities_LT.Find('-');
-                                        repeat
-                                            NextLineNo_L := NextLineNo_L + 10000;
-                                            CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
-                                                                          ReplenishmentLineBuffer_PT,
-                                                                          KeepInStockQuantities_LT."Item No.",
-                                                                          KeepInStockQuantities_LT."Variant Code",
-                                                                          ReplenishmentLocations_LT."Location Code",
-                                                                          KeepInStockQuantities_LT."Keep in Stock Quantity",
-                                                                          1,
-                                                                          NextLineNo_L);
+                        OnBeforeHandleColoursAssigned_CalcReplenishmentBuffer(ReplenishmentHeader_PT, ColoursAssigned_PT, ReplenishmentLocations_LT, ReplenishmentLineBuffer_PT, NextLineNo_L, IsHandled);
 
-                                        until KeepInStockQuantities_LT.Next() = 0;
+                        if not IsHandled then begin
+                            case ColoursAssigned_PT."Restocking by" of
+
+                                //Sollmengen
+                                ColoursAssigned_PT."Restocking by"::"Keep on Stock Quantities":
+                                    begin
+                                        KeepInStockQuantities_LT.Reset();
+                                        KeepInStockQuantities_LT.SetCurrentKey("Item No.", Colour, "Location Code");
+                                        KeepInStockQuantities_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
+                                        KeepInStockQuantities_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
+                                        KeepInStockQuantities_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
+                                        KeepInStockQuantities_LT.SetFilter("Keep in Stock Quantity", '>%1', 0);
+                                        KeepInStockQuantities_LT.SetFilter("Starting Date", '..%1|%2', WorkDate(), 0D);
+                                        KeepInStockQuantities_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
+                                        if not KeepInStockQuantities_LT.IsEmpty() then begin
+                                            KeepInStockQuantities_LT.Find('-');
+                                            repeat
+                                                NextLineNo_L := NextLineNo_L + 10000;
+                                                CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
+                                                                              ReplenishmentLineBuffer_PT,
+                                                                              KeepInStockQuantities_LT."Item No.",
+                                                                              KeepInStockQuantities_LT."Variant Code",
+                                                                              ReplenishmentLocations_LT."Location Code",
+                                                                              KeepInStockQuantities_LT."Keep in Stock Quantity",
+                                                                              ColoursAssigned_PT."Restocking by",
+                                                                              NextLineNo_L);
+
+                                            until KeepInStockQuantities_LT.Next() = 0;
+                                        end;
                                     end;
-                                end;
-                            //Abverkauf
-                            ColoursAssigned_PT."Restocking by"::Sales:
-                                begin
-                                    ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula"); //beterna MTH 15.02.17
+                                //Abverkauf
+                                ColoursAssigned_PT."Restocking by"::Sales:
+                                    begin
+                                        ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula"); //beterna MTH 15.02.17
 
-                                    NOSSalesEntryToReplenish_LT.Reset();
-                                    NOSSalesEntryToReplenish_LT.SetCurrentKey("Posting Date", "Location Code", "Item No.", Colour);
-                                    NOSSalesEntryToReplenish_LT.SetFilter("Posting Date", '%1..%2',
-                                                              CalcDate(ReplenishmentHeader_PT."Turnover Time Calc. Formula", WorkDate()), WorkDate());
-                                    NOSSalesEntryToReplenish_LT.SetRange("Entry Type", NOSSalesEntryToReplenish_LT."Entry Type"::Sale);
-                                    NOSSalesEntryToReplenish_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
-                                    NOSSalesEntryToReplenish_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
-                                    NOSSalesEntryToReplenish_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
-                                    NOSSalesEntryToReplenish_LT.SetRange("In Replenishment No.", '');
-                                    if not NOSSalesEntryToReplenish_LT.IsEmpty() then begin
-                                        NOSSalesEntryToReplenish_LT.LockTable();
-                                        NOSSalesEntryToReplenish_LT.FindSet(true, false);
-                                        repeat
-                                            NextLineNo_L := NextLineNo_L + 10000;
-                                            CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
-                                                                          ReplenishmentLineBuffer_PT,
-                                                                          NOSSalesEntryToReplenish_LT."Item No.",
-                                                                          NOSSalesEntryToReplenish_LT."Variant Code",
-                                                                          ReplenishmentLocations_LT."Location Code",
-                                                                          NOSSalesEntryToReplenish_LT.Quantity,
-                                                                          2,
-                                                                          NextLineNo_L);
+                                        NOSSalesEntryToReplenish_LT.Reset();
+                                        NOSSalesEntryToReplenish_LT.SetCurrentKey("Posting Date", "Location Code", "Item No.", Colour);
+                                        NOSSalesEntryToReplenish_LT.SetFilter("Posting Date", '%1..%2',
+                                                                  CalcDate(ReplenishmentHeader_PT."Turnover Time Calc. Formula", WorkDate()), WorkDate());
+                                        NOSSalesEntryToReplenish_LT.SetRange("Entry Type", NOSSalesEntryToReplenish_LT."Entry Type"::Sale);
+                                        NOSSalesEntryToReplenish_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
+                                        NOSSalesEntryToReplenish_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
+                                        NOSSalesEntryToReplenish_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
+                                        NOSSalesEntryToReplenish_LT.SetRange("In Replenishment No.", '');
+                                        if not NOSSalesEntryToReplenish_LT.IsEmpty() then begin
+                                            NOSSalesEntryToReplenish_LT.LockTable();
+                                            NOSSalesEntryToReplenish_LT.FindSet(true);
+                                            repeat
+                                                NextLineNo_L := NextLineNo_L + 10000;
+                                                CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
+                                                                              ReplenishmentLineBuffer_PT,
+                                                                              NOSSalesEntryToReplenish_LT."Item No.",
+                                                                              NOSSalesEntryToReplenish_LT."Variant Code",
+                                                                              ReplenishmentLocations_LT."Location Code",
+                                                                              NOSSalesEntryToReplenish_LT.Quantity,
+                                                                              ColoursAssigned_PT."Restocking by",
+                                                                              NextLineNo_L);
 
-                                            NOSSalesEntryToReplenish_LT."In Replenishment No." := ReplenishmentLineBuffer_PT."Document No.";
-                                            NOSSalesEntryToReplenish_LT."In Replenishment Line No." := ReplenishmentLineBuffer_PT."Line No.";
-                                            NOSSalesEntryToReplenish_LT.Modify();
-                                        until NOSSalesEntryToReplenish_LT.Next() = 0;
+                                                NOSSalesEntryToReplenish_LT."In Replenishment No." := ReplenishmentLineBuffer_PT."Document No.";
+                                                NOSSalesEntryToReplenish_LT."In Replenishment Line No." := ReplenishmentLineBuffer_PT."Line No.";
+                                                NOSSalesEntryToReplenish_LT.Modify();
+                                            until NOSSalesEntryToReplenish_LT.Next() = 0;
+                                        end;
                                     end;
-                                end;
+                            end;
                         end;
                     until ReplenishmentLocations_LT.Next() = 0;
             until ColoursAssigned_PT.Next() = 0;
@@ -359,27 +399,34 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Option " ",KeepInStockQty,Sales; var NextLineNo_P: Integer)
+    procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Enum "BET FN Replenishment By"; var NextLineNo_P: Integer)
     var
         Location_LT: Record Location;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         CreateNewLine_L: Boolean;
+        IsHandled: Boolean;
     begin
-        if ReplenishBy_P = ReplenishBy_P::Sales then begin
-            ReplenishmentLineBuffer_PT.Reset();
-            ReplenishmentLineBuffer_PT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
-            ReplenishmentLineBuffer_PT.SetRange("Item No.", ItemNo_P);
-            ReplenishmentLineBuffer_PT.SetRange("Variant Code", VariantCode_P);
-            ReplenishmentLineBuffer_PT.SetRange("Location Code", Location_P);
-            if ReplenishmentLineBuffer_PT.Find('-') then begin
-                ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" := ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" + Qty_P;
-                ReplenishmentLineBuffer_PT.Modify();
+        IsHandled := false;
+        CreateNewLine_L := false;
+
+        OnBeforeSetCreateNewLine_CreateReplenishmentBufferLine(ReplenishmentHeader_PT, ReplenishmentLineBuffer_PT, ItemNo_P, VariantCode_P, Location_P, Qty_P, ReplenishBy_P, CreateNewLine_L, IsHandled);
+
+        if not IsHandled then
+            if ReplenishBy_P = ReplenishBy_P::Sales then begin
+                ReplenishmentLineBuffer_PT.Reset();
+                ReplenishmentLineBuffer_PT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+                ReplenishmentLineBuffer_PT.SetRange("Item No.", ItemNo_P);
+                ReplenishmentLineBuffer_PT.SetRange("Variant Code", VariantCode_P);
+                ReplenishmentLineBuffer_PT.SetRange("Location Code", Location_P);
+                if ReplenishmentLineBuffer_PT.Find('-') then begin
+                    ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" := ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" + Qty_P;
+                    ReplenishmentLineBuffer_PT.Modify();
+                end else
+                    CreateNewLine_L := true;
             end else
                 CreateNewLine_L := true;
-        end else
-            CreateNewLine_L := true;
 
         if CreateNewLine_L then begin
             ItemVariant_LT.Get(ItemNo_P, VariantCode_P);
@@ -680,7 +727,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
         ReplenishmentLine_LT.SetRange("Document Created", false);
         ReplenishmentLine_LT.SetRange("Not to Replenish", false);
-        if ReplenishmentLine_LT.FindSet(true, false) then begin
+        if ReplenishmentLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(ReplenishmentLine_LT.Count(), CreateDocumentsLbl);
             repeat
                 DialogMgt_LC.UpdateDialog(20);
@@ -792,7 +839,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         OnBeforeReleaseSalesHeaders_CreateDocuments(TempSalesHeaderToRelease, IsHandled);
         if not IsHandled then begin
             TempSalesHeaderToRelease.Reset();
-            if TempSalesHeaderToRelease.FindSet(false, false) then
+            if TempSalesHeaderToRelease.FindSet(false) then
                 repeat
                     SalesHeader.Reset();
                     SalesHeader.Get(TempSalesHeaderToRelease."Document Type", TempSalesHeaderToRelease."No.");
@@ -869,7 +916,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", ReplenishmentLine_PT."Item No.");
         PurchLine_LT.SetRange("Variant Code", ReplenishmentLine_PT."Variant Code");
-        if not PurchLine_LT.FindSet(true, false) then begin
+        if not PurchLine_LT.FindSet(true) then begin
             PurchLine_LT.Reset();
             PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
             PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
@@ -1234,13 +1281,51 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleasePurchHeaders_CreateDocuments(var TempPurchHeaderToRelease: Record "Purchase Header" temporary; var IsHandled: Boolean);
     begin
-
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleaseTransferHeaders_CreateDocuments(var TempTransferHeaderToRelease: Record "Transfer Header" temporary; var IsHandled: Boolean);
     begin
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcValuesReplByKSQ(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var InventoryQty: Decimal; var QtyInTransit: Decimal; var QtyTransferOrder: Decimal; var SalesLineQty: Decimal; var PurchaseOrderQty: Decimal; var CorrFactor: Decimal; var KeepInStockQtySurcharge: Decimal; var QtyNotReplLastDoc: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcValuesReplBySales(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var InventoryQty: Decimal; var QtyInTransit: Decimal; var QtyTransferOrder: Decimal; var SalesLineQty: Decimal; var PurchaseOrderQty: Decimal; var CorrFactor: Decimal; var KeepInStockQtySurcharge: Decimal; var QtyNotReplLastDoc: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcValuesRepl(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var InventoryQty: Decimal; var QtyInTransit: Decimal; var QtyTransferOrder: Decimal; var SalesLineQty: Decimal; var PurchaseOrderQty: Decimal; var CorrFactor: Decimal; var KeepInStockQtySurcharge: Decimal; var QtyNotReplLastDoc: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcQtyReplByKSQ(var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var Qty: Decimal; InventoryQty: Decimal; QtyInTransit: Decimal; QtyTransferOrder: Decimal; SalesLineQty: Decimal; PurchaseOrderOty: Decimal; KeepInStockQtySurcharge: Decimal; QtyNotReplLastDoc: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcQtyReplBySales(var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var Qty: Decimal; InventoryQty: Decimal; QtyInTransit: Decimal; QtyTransferOrder: Decimal; SalesLineQty: Decimal; PurchaseOrderOty: Decimal; KeepInStockQtySurcharge: Decimal; QtyNotReplLastDoc: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcQtyRepl(var TempBETFNReplenishmentLine: Record "BET FN Replenishment Line" temporary; var Qty: Decimal; InventoryQty: Decimal; QtyInTransit: Decimal; QtyTransferOrder: Decimal; SalesLineQty: Decimal; PurchaseOrderOty: Decimal; KeepInStockQtySurcharge: Decimal; QtyNotReplLastDoc: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleColoursAssigned_CalcReplenishmentBuffer(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNReplenishmentLocations: Record "BET FN Replenishment Locations"; var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetCreateNewLine_CreateReplenishmentBufferLine(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Qty: Decimal; ReplenishBy: Enum "BET FN Replenishment By"; var CreateNewLine: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 

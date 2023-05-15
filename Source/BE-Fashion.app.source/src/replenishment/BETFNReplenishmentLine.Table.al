@@ -67,12 +67,10 @@ table 5079397 "BET FN Replenishment Line"
             Caption = 'Replenishment from Location';
             TableRelation = Location;
         }
-        field(18; "Restocking by"; Option)
+        field(18; "Restocking by"; Enum "BET FN Replenishment By")
         {
             DataClassification = CustomerContent;
             Caption = 'Restocking by';
-            OptionCaption = ' ,Keep on Stock Quantities,Sales';
-            OptionMembers = " ","Keep on Stock Quantities",Sales;
         }
         field(19; "Variant Code"; Code[10])
         {
@@ -256,7 +254,7 @@ table 5079397 "BET FN Replenishment Line"
             NOSSalesEntryToReplenish_LT.SetRange("In Replenishment No.", "Document No.");
             NOSSalesEntryToReplenish_LT.SetRange("In Replenishment Line No.", "Line No.");
             if not NOSSalesEntryToReplenish_LT.IsEmpty() then begin
-                NOSSalesEntryToReplenish_LT.FindSet(true, false);
+                NOSSalesEntryToReplenish_LT.FindSet(true);
                 repeat
                     NOSSalesEntryToReplenish_LT."In Replenishment No." := '';
                     NOSSalesEntryToReplenish_LT."In Replenishment Line No." := 0;

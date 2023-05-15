@@ -130,6 +130,9 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
         key(Key5; "Source Type", "Item No.", "Variant Code", "Location Code")
         {
         }
+        key(Key6; "Item Ledger Entry No.")
+        {
+        }
     }
 
     fieldgroups
