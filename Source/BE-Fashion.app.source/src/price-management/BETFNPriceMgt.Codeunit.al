@@ -337,8 +337,15 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         CustomerPriceGroup.Get(PriceManagement_PT."Customer Price Group");
 
-        if BETFNPriceNotifEntry.FindLast() then
-            NextEntryNo := BETFNPriceNotifEntry."Entry No." + 1;
+        NextEntryNo := 0;
+
+        if BETFNFashionSetup."Use Price Notif. Entry" then begin
+            BETFNPriceNotifEntry.Reset();
+            BETFNPriceNotifEntry.LockTable();
+
+            if BETFNPriceNotifEntry.FindLast() then
+                NextEntryNo := BETFNPriceNotifEntry."Entry No." + 1;
+        end;
 
         case PriceManagement_PT.Status of
             PriceManagement_PT.Status::Open:
@@ -567,6 +574,14 @@ codeunit 5079252 "BET FN Price Mgt"
         // Each notification contains information about current inventory, old price, new price etc. for a single item
         IsHandled := false;
         OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        IsHandled := false;
+
+        OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, NextEntryNo, IsHandled);
+
         if IsHandled then
             exit;
 
@@ -1901,6 +1916,11 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
