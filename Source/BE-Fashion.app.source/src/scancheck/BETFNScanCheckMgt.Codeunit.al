@@ -105,15 +105,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Origin Source Type2" := TransferHeader_PT."BET FN Source Type2";
         ScanCheckHeader_LT.Modify();
 
-        if TransferLine_LT.FindSet() then begin
+        if TransferLine_LT.FindSet() then
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
-                    CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT.Quantity, LineNo_L);
+                    CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Outstanding Quantity", LineNo_L);
                 if ScanCheckSourceTable_LT."Scan Check Sum Item Colour" then
-                    CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."BET FN Colour", TransferLine_LT.Quantity, LineNo_L);
+                    CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."BET FN Colour", TransferLine_LT."Outstanding Quantity", LineNo_L);
                 if ScanCheckSourceTable_LT."Scan Check Sum Item Variant" then
-                    CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", TransferLine_LT.Quantity, LineNo_L);
+                    CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", TransferLine_LT."Outstanding Quantity", LineNo_L);
 
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
@@ -122,7 +122,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                   if ItemLedgerEntry_LTT.FindSet() then begin
                     repeat
                       if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) then begin
+                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Outstanding Quantity",TransferReceiptLine_LT."Line No.",LineNo_L) then begin
                         AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
                         AddSumLineFields(ScanCheckLine_LT,ScanCheckLineItem_LT."Line No.",ScanCheckLineColour_LT."Line No.",ScanCheckLineVariant_LT."Line No.");
                         ScanCheckLine_LT.Modify();
@@ -132,14 +132,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 end else begin
                 */
                 if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", '',
-                              '', TransferLine_LT.Quantity, TransferLine_LT."Line No.", LineNo_L) then begin
+                              '', TransferLine_LT."Outstanding Quantity", TransferLine_LT."Line No.", LineNo_L) then begin
                     AddFieldsFromTransOrderLine(ScanCheckLine_LT, TransferLine_LT);
                     AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                     ScanCheckLine_LT.Modify();
                 end;
             //end;
             until TransferLine_LT.Next() = 0;
-        end;
         exit(ScanCheckHeader_LT."Document No.");
 
     end;
@@ -242,15 +241,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Origin Source Type2" := WarehouseReceiptHeader_PT."BET FN TO Source Type2";
         ScanCheckHeader_LT.Modify();
 
-        if WarehouseReceiptLine_LT.FindSet() then begin
+        if WarehouseReceiptLine_LT.FindSet() then
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
-                    CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT.Quantity, LineNo_L);
+                    CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Qty. Outstanding", LineNo_L);
                 if ScanCheckSourceTable_LT."Scan Check Sum Item Colour" then
-                    CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."BET FN Colour", WarehouseReceiptLine_LT.Quantity, LineNo_L);
+                    CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."BET FN Colour", WarehouseReceiptLine_LT."Qty. Outstanding", LineNo_L);
                 if ScanCheckSourceTable_LT."Scan Check Sum Item Variant" then
-                    CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", WarehouseReceiptLine_LT.Quantity, LineNo_L);
+                    CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", WarehouseReceiptLine_LT."Qty. Outstanding", LineNo_L);
 
                 //Prüfe Identnummern
                 Item_LT.Get(WarehouseReceiptLine_LT."Item No.");
@@ -260,7 +259,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     if ItemLedgerEntry_LTT.FindSet() then begin
                       repeat
                         if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                      ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
+                                      ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Qty. Outstanding",WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
                           AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
                           ScanCheckLine_LT.Modify();
                         end;
@@ -269,14 +268,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     */
                 end else begin
                     if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", '',
-                                  '', WarehouseReceiptLine_LT.Quantity, WarehouseReceiptLine_LT."Line No.", LineNo_L) then begin
+                                  '', WarehouseReceiptLine_LT."Qty. Outstanding", WarehouseReceiptLine_LT."Line No.", LineNo_L) then begin
                         AddFieldsFromWhseReceiptLine(ScanCheckLine_LT, WarehouseReceiptLine_LT);
                         AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                         ScanCheckLine_LT.Modify();
                     end;
                 end;
             until WarehouseReceiptLine_LT.Next() = 0;
-        end;
         exit(ScanCheckHeader_LT."Document No.");
 
     end;
@@ -543,7 +541,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure AddFieldsFromWhseReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
         ScanCheckLine_PT."Location Code" := WarehouseReceiptLine_PT."Location Code";
-        ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine_PT.Quantity);
+        ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine_PT."Qty. Outstanding");
         ScanCheckLine_PT."EAN-Code" := WarehouseReceiptLine_PT."BET FN EAN Code";
     end;
 
