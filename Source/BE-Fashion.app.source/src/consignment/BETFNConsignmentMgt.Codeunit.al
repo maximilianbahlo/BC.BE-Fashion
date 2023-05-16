@@ -1512,7 +1512,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine.TestField(Quantity);
         if PurchaseLine.Signed(PurchaseLine.Quantity) > 0 then
             PurchaseLine.TestField("Prod. Order No.", '');
-        if (PurchaseLine.IsCreditDocType()) and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then begin
+        if PurchaseLine.IsCreditDocType() then begin
             if PurchaseLine.Quantity < 0 then
                 PurchaseLine.FieldError(Quantity, Text001);
         end else begin
@@ -1533,7 +1533,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
               ItemLedgEntry.Quantity, ItemLedgEntry.FieldCaption("Document No."),
               ItemLedgEntry."Document No.");
 
-        if (PurchaseLine.IsCreditDocType()) and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then
+        if PurchaseLine.IsCreditDocType() and (PurchaseLine."BET FN Retail Consignment Type" <> PurchaseLine."BET FN Retail Consignment Type"::"Consignment (Inventory)") then
             if Abs(PurchaseLine."Outstanding Qty. (Base)") > ItemLedgEntry."Remaining Quantity" then begin
                 ReturnedQty := ApplyRec.Returned(ItemLedgEntry."Entry No.");
                 RemainingtobeReturnedQty := ItemLedgEntry.Quantity - ReturnedQty;
@@ -1581,6 +1581,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 end;
 
                 Clear(PurchPost_LC);
+                PurchPost_LC.SetSuppressCommit(true);
                 PurchPost_LC.Run(PurchaseHeader_LT);
 
             until PurchaseHeader_PT.Next() = 0;
