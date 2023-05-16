@@ -668,7 +668,7 @@ page 5407574 "BET FN Mobile Transfer Order"
         WarehouseEmployee.SetRange("User ID", UserId());
         WarehouseEmployee.SetRange(Default, true);
         if WarehouseEmployee.FindFirst() then
-            Rec."Transfer-from Code" := WarehouseEmployee."Location Code";
+            Rec.Validate("Transfer-from Code", WarehouseEmployee."Location Code");
     end;
 
     var
