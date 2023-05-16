@@ -622,7 +622,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             if not Confirm(ChangeRetailConsignmentTypeQst, false) then
                 Error(QuitErr);
 
-        Item_LT.FindSet(true, false);
+        Item_LT.FindSet(true);
         repeat
             Item_LT.Validate("BET FN Retail Consignment Type", Vendor_PT."BET FN Retail Consignment Type");
             Item_LT.Modify();
@@ -633,13 +633,24 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CheckPurchLineConsignementDiffPostingGroups(var PurchaseHeader_PT: Record "Purchase Header"; ShowError_P: Boolean): Boolean
     var
         RetailConignPurchlineCheck_LQ: Query "BET FN Rtl Consgt Purch Ln Chk";
+        IsHandled: Boolean;
+        Result: Boolean;
         PostingGroupsAreNotTheSameErr: Label 'Item %1 is a Consignment Item. Prod. Posting Group / Inventor Posting Group are not the same as the base datas.', Comment = '%1';
     begin
+        IsHandled := false;
+        Result := false;
+
+        OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader_PT, ShowError_P, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
+
         Clear(RetailConignPurchlineCheck_LQ);
         RetailConignPurchlineCheck_LQ.SetRange(Document_Type_Filter, PurchaseHeader_PT."Document Type");
         RetailConignPurchlineCheck_LQ.SetRange(Document_No_Filter, PurchaseHeader_PT."No.");
-        RetailConignPurchlineCheck_LQ.SetFilter(Retail_Consigment_Type_Filter, '%1|%2', 1, 2);
+        RetailConignPurchlineCheck_LQ.SetFilter(Retail_Consigment_Type_Filter, '%1|%2', RetailConignPurchlineCheck_LQ.Retail_Consigment_Type::"Consignment (Inventory)", RetailConignPurchlineCheck_LQ.Retail_Consigment_Type::"Consignment (No Inventory)");
         RetailConignPurchlineCheck_LQ.Open();
+
         while RetailConignPurchlineCheck_LQ.Read() do begin
             if (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.T27_Gen_Prod_Posting_Group) or
              (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.Retail_Con_Def_Gen_P_P_G) or
@@ -651,6 +662,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 else
                     exit(true);
         end;
+
         RetailConignPurchlineCheck_LQ.Close();
 
         exit(false);
@@ -1065,7 +1077,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         NextLineNo: Integer;
     begin
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
-        TempPurchRcptLine.FindSet(true, false);
+        TempPurchRcptLine.FindSet(true);
         repeat
             PurchRcptLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
             CreatePurchInvLine(PurchaseHeader, PurchRcptLine, TempPurchRcptLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
@@ -1218,7 +1230,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         NextLineNo: Integer;
     begin
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
-        TempReturnShipmentLine.FindSet(true, false);
+        TempReturnShipmentLine.FindSet(true);
         repeat
             ReturnShipmentLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
             CreatePurchCrMemoLine(PurchaseHeader, ReturnShipmentLine, TempReturnShipmentLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
@@ -1294,7 +1306,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         EDIExportEntry_PT.SetFilter("Posting Date", PostingDateFilter_P);
         EDIExportEntry_PT.SetFilter("Location Code", LocationCodeFilter_P);
         EDIExportEntry_PT.SetFilter("Vendor No.", VendorNoFilter_P);
-        if EDIExportEntry_PT.FindSet(true, false) then begin
+        if EDIExportEntry_PT.FindSet(true) then begin
             // Pro Kreditorennr., Buchungsdatum und Lagerort wird eine EK-Reklamation erstellt und alle Posten werden zur EK-Reklamation hinzugefügt ...
             // Anschließend wird die EK-Reklamation gebucht ...
 
@@ -1591,6 +1603,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 end;
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 
