@@ -72,7 +72,7 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
         field(18; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
         }
         field(19; "Total Stock Turnover"; Decimal)
         {

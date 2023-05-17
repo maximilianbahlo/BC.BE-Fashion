@@ -103,7 +103,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),
                                                                                 "Item No." = FIELD("Item No.")));
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Description = 'AC FLB 220207';
             Editable = false;
             FieldClass = FlowField;

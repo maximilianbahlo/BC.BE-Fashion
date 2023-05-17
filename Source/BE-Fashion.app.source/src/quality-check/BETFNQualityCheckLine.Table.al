@@ -303,7 +303,7 @@ table 5407591 "BET FN Quality Check Line"
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
         }

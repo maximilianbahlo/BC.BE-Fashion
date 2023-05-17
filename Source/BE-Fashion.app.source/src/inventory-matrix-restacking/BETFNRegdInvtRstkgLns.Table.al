@@ -103,7 +103,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         field(18; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Description = 'AC FLB 220207 RM 12.10.2007 Item No ergänzt';
             Editable = false;
         }

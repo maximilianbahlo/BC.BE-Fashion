@@ -180,7 +180,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(18; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Editable = false;
         }
         field(19; "Total Stock Turnover"; Decimal)

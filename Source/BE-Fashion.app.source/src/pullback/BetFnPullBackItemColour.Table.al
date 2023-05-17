@@ -92,7 +92,7 @@ table 5594101 "BET FN Pull Back Item Colour"
         {
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("Colour Code")));
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
         }

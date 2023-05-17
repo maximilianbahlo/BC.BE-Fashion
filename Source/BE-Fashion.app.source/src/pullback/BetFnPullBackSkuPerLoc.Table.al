@@ -174,7 +174,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
         }

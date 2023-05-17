@@ -96,7 +96,7 @@ table 5079282 "BET FN Advanced Inventory Info"
         field(17; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Editable = false;
         }
         field(18; "Order Type (variable)"; Code[10])

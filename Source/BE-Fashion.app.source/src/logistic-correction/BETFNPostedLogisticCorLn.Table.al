@@ -83,7 +83,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
 
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
             Description = 'BEDAV USC 19.01.17 Text30=>Text50';
             Editable = false;
             FieldClass = FlowField;

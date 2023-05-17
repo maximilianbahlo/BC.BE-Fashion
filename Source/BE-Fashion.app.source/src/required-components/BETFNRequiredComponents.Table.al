@@ -100,7 +100,7 @@ table 5138710 "BET FN Required Components"
         field(17; "Colour Description"; Text[50])
         {
             DataClassification = CustomerContent;
-            Caption = 'Colour Text';
+            Caption = 'Colour Description';
         }
         field(400; "1."; Text[10])
         {
