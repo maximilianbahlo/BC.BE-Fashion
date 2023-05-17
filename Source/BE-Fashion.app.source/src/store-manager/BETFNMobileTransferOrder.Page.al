@@ -660,7 +660,7 @@ page 5407574 "BET FN Mobile Transfer Order"
         ActivateFields();
     end;
 
-    trigger OnNewRecord(BelowxRec: Boolean)
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
