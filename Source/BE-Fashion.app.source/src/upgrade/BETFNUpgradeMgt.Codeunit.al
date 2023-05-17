@@ -66,6 +66,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdatePriceNotifReductionDate();
             UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceNotifReductionDateTag());
         end;
+
+        // insert EDI IN Interface implementations
+        if not UpgradeTagMgt.HasUpgradeTag(GetInsertEDIINInterfaceImplematationsTag()) then begin
+            InsertEDIINInterfaceImplementations();
+            UpgradeTagMgt.SetUpgradeTag(GetInsertEDIINInterfaceImplematationsTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -121,7 +127,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
-        if ItemVariant.FindSet(true, false) then begin
+        if ItemVariant.FindSet(true) then begin
             repeat
                 if Item."No." <> ItemVariant."Item No." then
                     Item.Get(ItemVariant."Item No.");
@@ -154,7 +160,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
-        if ItemVariant.FindSet(true, false) then begin
+        if ItemVariant.FindSet(true) then begin
             repeat
                 if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
                     BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
@@ -371,7 +377,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
         Vendor.Reset();
         Vendor.SetFilter("BET FN Sanction Template No", '<>%1', '');
-        if Vendor.FindSet(true, false) then
+        if Vendor.FindSet(true) then
             repeat
                 Vendor."BET FN Deficiency Tmplt No" := Vendor."BET FN Sanction Template No";
                 Vendor.Modify(true);
@@ -393,7 +399,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
     begin
-        if BETFNPriceNotifEntry.FindSet(true, false) then
+        if BETFNPriceNotifEntry.FindSet(true) then
             repeat
                 if BETFNPriceNotifEntry."Reduction Date" = 0D then begin
                     if BETFNPriceMgtHeader.Get(BETFNPriceNotifEntry."Document No.") then
@@ -416,6 +422,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion price notification entries
 
+    #region edi interface
+    local procedure InsertEDIINInterfaceImplementations()
+    var
+        BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
+    begin
+        BETFNINEDIMessageSetup.InsertEDIINInterfaceImplementations();
+    end;
+
+    local procedure GetInsertEDIINInterfaceImplematationsTag(): Text
+    begin
+        // #25438
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-25438-InsertEDIINInterfaceImplementations-20230517');
+    end;
+    #endregion edi interface
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -430,6 +452,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateSanctionTag());
         PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
         PerCompanyUpgradeTags.Add(GetUpdatePriceNotifReductionDateTag());
+        PerCompanyUpgradeTags.Add(GetInsertEDIINInterfaceImplematationsTag());
     end;
 
 }

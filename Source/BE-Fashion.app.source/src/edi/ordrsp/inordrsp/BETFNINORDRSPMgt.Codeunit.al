@@ -14,8 +14,15 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     trigger OnRun()
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        RecordVariant: Variant;
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
-        BatchProcessInORDRSP(INORDRSPHeader_LT, true);
+        //BatchProcessInORDRSP(INORDRSPHeader_LT, true);
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("ORDRSP Message name");
+        RecordVariant := INORDRSPHeader_LT;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, true, true, HideDialog_G);
     end;
 
     var
@@ -218,7 +225,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         HideDialog_L: Boolean;
         CheckDocumentsTxt: Label 'Check Documents: ';
     begin
-        if INORDRSPHeader_PT.FindSet(true, false) then begin
+        if INORDRSPHeader_PT.FindSet(true) then begin
 
             Clear(DialogMgt_LC);
             if not HideDialog_G then
@@ -270,7 +277,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLine_LT.Reset();
         INORDRSPLine_LT.SetRange("Document No.", INORDRSPHeader_PT."No.");
         INORDRSPLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if INORDRSPLine_LT.FindSet(true, false) then begin
+        if INORDRSPLine_LT.FindSet(true) then begin
 
             // Prüfen, ob ORDRSP im akt. Mandant verarbeitet werden darf
             if not EDIMgt_LC.CheckProcess(ErrorText_L, Database::"BET FN IN ORDRSP Header") then begin
@@ -618,7 +625,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     begin
         //Neue Funktion zur Stapelvserarbeitung IN ORDRSP
 
-        if INORDRSPHeader_PT.FindSet(true, false) then begin
+        if INORDRSPHeader_PT.FindSet(true) then begin
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(INORDRSPHeader_PT.Count(), ProcessINORDRSPTxt);
@@ -763,7 +770,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLine_PT.Reset();
         INORDRSPLine_PT.SetRange("Document No.", INORDRSPHeader_PT."No.");
         INORDRSPLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if INORDRSPLine_PT.FindSet(true, false) then begin
+        if INORDRSPLine_PT.FindSet(true) then begin
 
             //Verarbeitung Für EK-Kopf finden + löschen
             if not CreatePurchOrder(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT) then
@@ -786,7 +793,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                 PurchaseLine_LT.SetRange("Location Code", INORDRSPLine_PT."Location Code");
                 if INORDRSPLine_PT."Net Price (internal)" <> 0 then
                     PurchaseLine_LT.SetRange("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)");
-                if not PurchaseLine_LT.FindSet(true, false) then begin
+                if not PurchaseLine_LT.FindSet(true) then begin
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
                     PurchaseLine_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
@@ -1099,7 +1106,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
     begin
         //beterna BL 10.05.2017
-        if INORDRSPLine_PT.FindSet(true, false) then begin
+        if INORDRSPLine_PT.FindSet(true) then begin
             if INORDRSPHeader_LT."No." <> INORDRSPLine_PT."Document No." then begin
                 INORDRSPHeader_LT.Get(INORDRSPLine_PT."Document No.");
                 INORDRSPHeader_LT.TestField("Document created", false);

@@ -281,11 +281,26 @@ page 5079478 "BET FN IN ORDRSP"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
+                        RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
-                            INORDRSPMgt_LC.CheckINORDRSP(Rec);
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //INORDRSPMgt_LC.CheckINORDRSP(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("ORDRSP Message name");
+
+                            BETFNINORDRSPHeader := Rec;
+                            BETFNINORDRSPHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINORDRSPHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."ORDRSP Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Verarbeite IN ORDRSP")
@@ -303,9 +318,22 @@ page 5079478 "BET FN IN ORDRSP"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        RecordVariant: Variant;
                         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
-                        INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
+                        //INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("ORDRSP Message name");
+
+                        BETFNINORDRSPHeader := Rec;
+                        BETFNINORDRSPHeader.SetRecFilter();
+                        RecordVariant := BETFNINORDRSPHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, false, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("&Process IN ORDRSP")
@@ -318,9 +346,22 @@ page 5079478 "BET FN IN ORDRSP"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        RecordVariant: Variant;
                         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
-                        INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
+                        //INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("ORDRSP Message name");
+
+                        BETFNINORDRSPHeader := Rec;
+                        BETFNINORDRSPHeader.SetRecFilter();
+                        RecordVariant := BETFNINORDRSPHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, false, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("&Beleg manuell archivieren")

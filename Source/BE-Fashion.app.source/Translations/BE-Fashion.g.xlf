@@ -66988,11 +66988,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Line - Field Restocking by - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3393701327 - Field 4228467792 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,Keep on Stock Quantities,Sales</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Replenishment Line - Field Restocking by - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 3393701327 - Field 1086807421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Quantity</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -84107,6 +84102,16 @@
           <source>IN ORDERS %1 has already been processed.</source>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method ProcessInORDERS - NamedType INORDERSAlreadyProcessedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3461227621 - Method 1528185918 - NamedType 78623644" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid IN ORDRSP Header or IN ORDRSP Line record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDRSP EDI Msg. Mgt. - Method Archive - NamedType RecordVariantIsNotINORDRSPHeaderErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3461227621 - Method 158503057 - NamedType 2254636689" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The given RecordVariant is not a valid IN ORDRSP Header record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDRSP EDI Msg. Mgt. - Method RecordVariant2ORDRSPHeader - NamedType RecordVariantIsNotORDRSPHeaderErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1064146806 - Method 4066757719 - NamedType 3847791294" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Documents: </source>
@@ -130642,6 +130647,16 @@
           <source>Specifies the value of the IN EDI Message Name field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Control IN EDI Message Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1938725708 - Action 4102214791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialize IN EDI Message Implentations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Action InitSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1938725708 - Action 4102214791 - Method 1377591017 - NamedType 1772363272" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Really init the implementations of the IN EDI Message Interface? (existing setups are not overwritten)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN EDI Message Setup - Action InitSetup - Method OnAction - NamedType ReallyInitSetupQst</note>
         </trans-unit>
         <trans-unit id="Page 3926923820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN INVOIC</source>
@@ -276937,6 +276952,11 @@
           <source>Default</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN IN EDI Message - EnumValue Default - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3181591649 - EnumValue 1545622345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IN ORDRSP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN IN EDI Message - EnumValue IN ORDRSP - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3181591649 - EnumValue 581598326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN PRICAT</source>

@@ -18,7 +18,7 @@ interface "BET FN IN EDI Message"
     /// Processes one or more imported EDI records.
     /// </summary>
     /// <param name="RecordVariant">provides the filters of all records to process</param>
-    /// <param name="IgnoreErrorLines">true if error lines should be ignored, false otherwise</param>
+    /// <param name="IgnoreErrorLines">true if error lines should be ignored, false otherwise (can be ignored by implementations)</param>
     /// <param name="AutomaticFileImport">true indicates, that the call comes from the automatic file import</param>
     /// <param name="HideDialog">true if no progess dialog should be used, false otherwise</param>
     procedure Process(var RecordVariant: Variant; IgnoreErrorLines: Boolean; AutomaticFileImport: Boolean; HideDialog: Boolean)

@@ -36,8 +36,12 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                 end;
             EDISetup_LT."ORDRSP Message name":
                 begin
+                    /*
                     INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
                     INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT, FromImport_G);
+                    */
+                    RecordVariant := INORDRSPHeader_LT;
+                    BETFNINEDIMessageMgt.Process(EDISetup_LT."ORDRSP Message name", RecordVariant, true, FromImport_G, HideDialog_G);
                 end;
             EDISetup_LT."DESADV Message name":
                 begin

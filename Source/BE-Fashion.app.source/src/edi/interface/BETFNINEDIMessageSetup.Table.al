@@ -33,4 +33,26 @@ table 5079343 "BET FN IN EDI Message Setup"
         Error(RenameNotAllowedErr);
     end;
 
+    procedure InsertEDIINInterfaceImplementations()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINEDIMessageSetup: Record "BET FN IN EDI Message Setup";
+    begin
+        if not BETFNEDISetup.Get() then
+            exit;
+
+        if BETFNEDISetup."PRICAT Message Name" <> '' then begin
+            Clear(BETFNINEDIMessageSetup);
+            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."PRICAT Message Name";
+            BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN PRICAT";
+            if BETFNINEDIMessageSetup.Insert() then;
+        end;
+
+        if BETFNEDISetup."ORDRSP Message Name" <> '' then begin
+            Clear(BETFNINEDIMessageSetup);
+            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."ORDRSP Message Name";
+            BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDRSP";
+            if BETFNINEDIMessageSetup.Insert() then;
+        end;
+    end;
 }
