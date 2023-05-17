@@ -71,25 +71,28 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
     /// "Letzte archivierte Version" setzen.
     /// </summary>
     /// <param name="PurchHeaderArchive_PT"></param>
-    procedure ResetLastPurchArchiv_FN(var PurchHeaderArchive_PT: Record "Purchase Header Archive")
+    procedure ResetLastPurchArchiv_FN(var PurchaseHeaderArchive_PT: Record "Purchase Header Archive")
     var
-        PurchHeaderArchive_LT: Record "Purchase Header Archive";
-        PurchLineArchive_LT: Record "Purchase Line Archive";
+        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
+        PurchaseLineArchive_LT: Record "Purchase Line Archive";
     begin
-        PurchHeaderArchive_LT.LockTable();
-        if PurchHeaderArchive_LT.Get(PurchHeaderArchive_PT."Document Type",
-          PurchHeaderArchive_PT."No.",
-          PurchHeaderArchive_PT."Doc. No. Occurrence",
-          PurchHeaderArchive_PT."Version No." - 1) then begin
+        PurchaseHeaderArchive_LT.LockTable();
+        if PurchaseHeaderArchive_LT.Get(PurchaseHeaderArchive_PT."Document Type",
+          PurchaseHeaderArchive_PT."No.",
+          PurchaseHeaderArchive_PT."Doc. No. Occurrence",
+          PurchaseHeaderArchive_PT."Version No." - 1) then begin
 
-            PurchHeaderArchive_LT."BET FN Last Archived Version" := false;
-            PurchHeaderArchive_LT.Modify();
-            PurchLineArchive_LT.SetRange("Document Type", PurchHeaderArchive_LT."Document Type");
-            PurchLineArchive_LT.SetRange("Document No.", PurchHeaderArchive_LT."No.");
-            PurchLineArchive_LT.SetRange("Doc. No. Occurrence", PurchHeaderArchive_LT."Doc. No. Occurrence");
-            PurchLineArchive_LT.SetRange("Version No.", PurchHeaderArchive_LT."Version No.");
-            if not PurchHeaderArchive_LT.IsEmpty() then
-                PurchLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
+            PurchaseHeaderArchive_LT."BET FN Last Archived Version" := false;
+            PurchaseHeaderArchive_LT.Modify();
+            PurchaseLineArchive_LT.Reset();
+            PurchaseLineArchive_LT.SetCurrentKey("Document Type", "Document No.", "Doc. No. Occurrence", "Version No.", "BET FN Last Archived Version");
+            PurchaseLineArchive_LT.SetRange("Document Type", PurchaseHeaderArchive_LT."Document Type");
+            PurchaseLineArchive_LT.SetRange("Document No.", PurchaseHeaderArchive_LT."No.");
+            PurchaseLineArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_LT."Doc. No. Occurrence");
+            PurchaseLineArchive_LT.SetRange("Version No.", PurchaseHeaderArchive_LT."Version No.");
+            PurchaseLineArchive_LT.SetRange("BET FN Last Archived Version", true);
+            if not PurchaseLineArchive_LT.IsEmpty() then
+                PurchaseLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
         end;
     end;
 
@@ -110,10 +113,13 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
 
             SalesHeaderArchive_LT."BET FN Last Archived Version" := false;
             SalesHeaderArchive_LT.Modify();
+            SalesLineArchive_LT.Reset();
+            SalesLineArchive_LT.SetCurrentKey("Document Type", "Document No.", "Doc. No. Occurrence", "Version No.", "BET FN Last Archived Version");
             SalesLineArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type");
             SalesLineArchive_LT.SetRange("Document No.", SalesHeaderArchive_LT."No.");
             SalesLineArchive_LT.SetRange("Doc. No. Occurrence", SalesHeaderArchive_LT."Doc. No. Occurrence");
             SalesLineArchive_LT.SetRange("Version No.", SalesHeaderArchive_LT."Version No.");
+            SalesLineArchive_LT.SetRange("BET FN Last Archived Version", true);
             if not SalesLineArchive_LT.IsEmpty() then
                 SalesLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
         end;
