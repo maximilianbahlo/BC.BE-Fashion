@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="en-US" original="BE-Fashion Demo Data">
+    <body>
+      <group id="body">
+        <trans-unit id="Table 1547424737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demo Data Setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - NamedType 2498813585" size-unit="char" translate="yes" xml:space="preserve">
+          <source>RETAIL</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - NamedType XRETAIL</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 284764054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country/Region Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Country/Region Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 3696261049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Language ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Data Language ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 3745286607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Language Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Data Language Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 2145620180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Data Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 2273653569 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Language Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Language Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 34877017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Year</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Starting Year - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1547424737 - Field 2099156127 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Working Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Demo Data Setup - Field Working Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2098913464 - NamedType 2571518238" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Demonstration Data was successfully created.\Elapsed time: %1s</source>
+          <note from="Developer" annotates="general" priority="2">%1 = seconds</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Demo Data - NamedType DemoDataCreatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3809181733 - Method 2271006514 - NamedType 2837793888" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The function "%1" is not activated. In order to be able to create fashion demo data, you must activate the function on the page "%2".</source>
+          <note from="Developer" annotates="general" priority="2">%1 = FeatureKey.ID, %2 = FeatureManagement.Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Fashion Data - Method CheckNewSalesPriceFeatureEnabled - NamedType FeatureSalesPriceNotEnabledErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4054395314 - Method 1000643081 - NamedType 3489222166" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating BE-Fashion Demo Data...</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Create Data 2 - Method CreateFNDemoData - NamedType CreateFNDemoData_Lbl</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Demonstration Data Tool</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 4148176377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country/Region</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Country/Region - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 284764054 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Country/Region Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Country/Region Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 4198939294 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Currency Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Currency Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 2273653569 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Language Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Language Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 3696261049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Data Language ID field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Data Language ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 3745286607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Data Language Name field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Data Language Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 2145620180 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Data Type field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Data Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 34877017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Starting Year field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Starting Year - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Control 2099156127 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Working Date field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Control Working Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Action 4149708355 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Executes the &amp;Create Demo Data action.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Action &amp;Create Demo Data - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Action 4149708355 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Create Demo Data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Action &amp;Create Demo Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Action 4149708355 - Method 1377591017 - NamedType 1861320917" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demonstration data can only be created in test database.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Action &amp;Create Demo Data - Method OnAction - NamedType NotTestDatabaseErr</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Action 4149708355 - Method 1377591017 - NamedType 2146620684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to create Fashion demo data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Action &amp;Create Demo Data - Method OnAction - NamedType CreateDemoData1Qst</note>
+        </trans-unit>
+        <trans-unit id="Page 4027233252 - Action 4149708355 - Method 1377591017 - NamedType 4149111581" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to create Fashion demo data? This action cannot be undone and creating demo data can take a couple of minutes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Demo Data Tool - Action &amp;Create Demo Data - Method OnAction - NamedType CreateDemoData2Qst</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141789133 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Data Type - EnumValue Standard - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

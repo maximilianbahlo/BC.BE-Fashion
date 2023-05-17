@@ -1,0 +1,63 @@
+codeunit 50503 "BET FN Create Branch Ranking"
+{
+    trigger OnRun()
+    begin
+        CreateBranchRankings();
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo branch rankings
+    /// </summary>
+    local procedure CreateBranchRanking(var BETFNBranchRanking: Record "BET FN Branch Ranking"; BranchRankingCode: Code[10]; Desc: Text[30]; PurchaserCode: Code[20])
+    begin
+        BETFNBranchRanking.Init();
+        BETFNBranchRanking.Code := BranchRankingCode;
+        BETFNBranchRanking.Description := Desc;
+        BETFNBranchRanking."Purchaser Code" := PurchaserCode;
+        BETFNBranchRanking.Insert();
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo branch ranking lines
+    /// </summary>
+    local procedure CreateBranchRankingLines(var BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)
+    begin
+        BETFNBranchRankingLines.Init();
+        BETFNBranchRankingLines.Code := BranchRankingCode;
+        BETFNBranchRankingLines."Location Code" := LocationCode;
+        BETFNBranchRankingLines.Validate(Ranking, Ranking);
+        BETFNBranchRankingLines."Creation Date" := CreateDate;
+        BETFNBranchRankingLines.Sequence := Sequence;
+        BETFNBranchRankingLines.Insert(true);
+    end;
+
+    /// <summary>
+    /// Create branch rankings
+    /// </summary>
+    local procedure CreateBranchRankings()
+    var
+        BETFNBranchRanking: Record "BET FN Branch Ranking";
+        BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines";
+    begin
+        // 1. Branch Ranking  
+        Clear(BETFNBranchRanking);
+        CreateBranchRanking(BETFNBranchRanking, '122', 'Röcke', 'LG');
+        Clear(BETFNBranchRanking);
+        CreateBranchRanking(BETFNBranchRanking, '123', 'Hosen indiv. Verteiler', 'SS');
+
+        // 2. Branch Ranking Lines
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '122', '101', 3.00, 20181012D, 3);
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '122', '102', 4.00, 20181012D, 1);
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '122', '103', 3.00, 20181012D, 2);
+
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '123', '101', 3.00, 20151215D, 3);
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '123', '102', 4.00, 20151215D, 1);
+        Clear(BETFNBranchRankingLines);
+        CreateBranchRankingLines(BETFNBranchRankingLines, '123', '103', 3.00, 20151215D, 2);
+    end;
+}

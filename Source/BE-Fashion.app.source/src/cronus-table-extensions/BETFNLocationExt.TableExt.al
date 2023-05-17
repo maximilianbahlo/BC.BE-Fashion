@@ -120,7 +120,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 Route_LT: Record "Transfer Route";
                 IsHandled: Boolean;
                 TransLocationString_L: Code[10];
-                CreateTransitLocationQst: Label 'Create Transit Location %1 ?', Comment = '%1';
+                CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
                 IsHandled := false;
                 OnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
@@ -128,7 +128,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     exit;
                 if "BET FN Deliver With IN Transt" then begin
                     TestField("Use As In-Transit", false);
-                    TransLocationString_L := '#' + CopyStr(Code, 1, 9);
+                    TransLocationString_L := CopyStr(Code, 1, 9) + '#';
                     if TransLocation_LT.Get(TransLocationString_L) then
                         TransLocation_LT.TestField("Use As In-Transit")
                     else

@@ -1,0 +1,75 @@
+codeunit 50502 "BET FN Create Agent"
+{
+    trigger OnRun()
+    begin
+        CreateAgents();
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo agents
+    /// </summary>
+    local procedure CreateAgent(var BETFNAgent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
+    begin
+        if not BETFNAgent.Get(AgentCode) then begin
+            BETFNAgent.Init();
+            BETFNAgent.Code := AgentCode;
+
+            if CommissionCode = '' then
+                BETFNAgent.Validate("Commission %", CommissionPctg)
+            else
+                BETFNAgent.Validate("Commission Code", CommissionCode);
+
+            BETFNAgent.Description := Description;
+            BETFNAgent."Accounting Type" := AccountingType;
+            BETFNAgent."Assigned No." := AssignedNo;
+            BETFNAgent."G/L Account Commission" := AccountCommission;
+            BETFNAgent.Insert(true);
+        end;
+    end;
+
+    /// <summary>
+    /// Assigns BE-Fashion Demo agents
+    /// </summary>
+    local procedure AssignAgents(var BETFNAgentsAssigned: Record "BET FN Agents Assigned"; MainAgentCodeCode: Code[20]; SubAgentCodeCode: Code[20])
+    begin
+        if not BETFNAgentsAssigned.Get(MainAgentCodeCode, SubAgentCodeCode) then begin
+            BETFNAgentsAssigned.Init();
+            BETFNAgentsAssigned."Main Agent No." := MainAgentCodeCode;
+            BETFNAgentsAssigned.Validate("Sub Agent No.", SubAgentCodeCode);
+            BETFNAgentsAssigned.Insert(true);
+        end;
+    end;
+
+
+    /// <summary>
+    /// Create agents
+    /// </summary>
+    local procedure CreateAgents()
+    var
+        BETFNAgents: Record "BET FN Agent";
+        BETFNAgentsAssigned: Record "BET FN Agents Assigned";
+    begin
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '001', 3, '', 'Sieger Wernbacher KG', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10000', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '002', 0, 'F1', 'Orfanidis Vasilios', BETFNAgents."Accounting Type"::"Sales Credit Memo", '20000', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '003', 1, '', 'Esbjerg Skind', BETFNAgents."Accounting Type"::"Sales Credit Memo", '90000', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '004', 0, 'N1', 'Huelshoff Leather-Fur-Fashion', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10200', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '005', 3.5, '', 'Meyer Roland', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10300', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '006', 0, 'N3', 'Jean Drescher', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10300', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '010', 0, 'N3', 'Roland Grafner', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10200', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '020', 5, '', 'Siegmar Junghans', BETFNAgents."Accounting Type"::"Sales Credit Memo", '90000', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '666', 0, 'E1', 'Max Muster', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10000', '8508');
+        Clear(BETFNAgents);
+        CreateAgent(BETFNAgents, '999', 0, '', 'Zentralbearbeitung', BETFNAgents."Accounting Type"::"Sales Credit Memo", '10000', '8508');
+
+        AssignAgents(BETFNAgentsAssigned, '005', '003');
+    end;
+}

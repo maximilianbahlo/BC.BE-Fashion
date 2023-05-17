@@ -256,7 +256,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             var
                 Customer_LT: Record Customer;
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
-                CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not be get a head establishment.', Comment = '%1, %2';
+                CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not get a head establishment.', Comment = '%1, %2';
             begin
                 if "BET FN Head Establishment No" <> '' then begin
                     Customer_LT.Reset();

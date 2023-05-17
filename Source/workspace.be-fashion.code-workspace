@@ -5,6 +5,9 @@
 		},
 		{
 			"path": "BE-Fashion-Tests.app.source"
+		},
+		{
+			"path": "BE-Fashion-Demo-Data.app.source"
 		}
 	],
 	"settings": {

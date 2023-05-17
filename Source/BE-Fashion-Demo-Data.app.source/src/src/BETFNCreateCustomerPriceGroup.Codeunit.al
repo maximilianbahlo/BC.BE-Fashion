@@ -1,0 +1,96 @@
+codeunit 50511 "BET FN Create Cust. Price Gr."
+{
+    trigger OnRun()
+    begin
+        CreateCustomerPriceGroups();
+    end;
+
+    /// <summary>
+    /// Create Customer Price Group
+    /// </summary>
+    /// <param name="CustomerPriceGroup"></param>
+    /// <param name="Code"></param>
+    /// <param name="Description_P"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="VATProdPostGrPrice_P"></param>
+    /// <param name="AllowInvoiceDisc_P"></param>
+    /// <param name="AllowLineDisc_P"></param>
+    /// <param name="PriceInclVAT_P"></param>
+    local procedure CreateCustomerPriceGroup(var CustomerPriceGroup: Record "Customer Price Group"; Code: Code[10]; Description_P: Text[100]; CurrencyCode: Code[10]; VATProdPostGrPrice_P: Code[10]; AllowInvoiceDisc_P: Boolean; AllowLineDisc_P: Boolean; PriceInclVAT_P: Boolean)
+    begin
+        CustomerPriceGroup.Init();
+        CustomerPriceGroup.Code := Code;
+        CustomerPriceGroup.Description := Description_P;
+        CustomerPriceGroup.Validate("Price Includes VAT", PriceInclVAT_P);
+        CustomerPriceGroup."Allow Invoice Disc." := AllowInvoiceDisc_P;
+        CustomerPriceGroup."Allow Line Disc." := AllowLineDisc_P;
+        if VATProdPostGrPrice_P <> '' then
+            CustomerPriceGroup."VAT Bus. Posting Gr. (Price)" := VATProdPostGrPrice_P;
+        CustomerPriceGroup.Insert(true);
+
+        if CurrencyCode <> '' then
+            CustomerPriceGroup."BET FN Currency Code" := CurrencyCode;
+        CustomerPriceGroup.Modify(true);
+    end;
+
+    /// <summary>
+    /// Create Customer Discount Group
+    /// </summary>
+    /// <param name="Code"></param>
+    /// <param name="Description"></param>
+    local procedure CreateCustomerDiscGroup(var CustomerDiscountGroup: Record "Customer Discount Group"; Code: Code[20]; Description: Text[100])
+    begin
+        CustomerDiscountGroup.Init();
+        CustomerDiscountGroup.Code := Code;
+        CustomerDiscountGroup.Description := Description;
+        CustomerDiscountGroup.Insert(true);
+    end;
+
+    /// <summary>
+    /// Create Fashion Customer Price Groups
+    /// </summary>
+    local procedure CreateCustomerPriceGroups()
+    var
+        CustomerPriceGroup: Record "Customer Price Group";
+        CustomerDiscountGroup: Record "Customer Discount Group";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_AT', 'Outlet AT', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_CH', 'Outlet CH', 'CHF', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_DE', ' Outlet DE', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL', 'Einzelhandel Deutschland', '', 'INLAND', false, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_AT', 'Retail AT', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_CH', 'Retail CH', 'CHF', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_DE', 'Retail DE', '', '', true, true, true);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'WS', 'Großhandel Deutschland', '', '', true, true, false);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-AT', 'Großhandel Österreich', '', '', true, true, false);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
+        Clear(CustomerPriceGroup);
+        CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
+
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Retail Price Group" := 'RETAIL';
+        BETFNFashionSetup."Whole Sale Price List" := 'PRICELIST';
+        BETFNFashionSetup.Modify();
+
+        // Customer Discount Group
+        Clear(CustomerDiscountGroup);
+        CreateCustomerDiscGroup(CustomerDiscountGroup, 'RETAIL', 'Retail');
+    end;
+}

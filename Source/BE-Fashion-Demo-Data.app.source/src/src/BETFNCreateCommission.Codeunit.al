@@ -1,0 +1,84 @@
+codeunit 50507 "BET FN Create Commission"
+{
+    trigger OnRun()
+    begin
+        CreateCommissions();
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo commissions
+    /// </summary>
+    local procedure CreateCommission(var BETFNCommission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
+    begin
+        BETFNCommission.Init();
+        BETFNCommission.Code := CommissionCode;
+        BETFNCommission.Description := Description;
+        BETFNCommission.Type := CommissionType;
+        BETFNCommission.Insert(true);
+    end;
+
+    /// <summary>
+    /// creates BE-Fashion Demo commission lines
+    /// </summary>
+    local procedure CreateCommissionLine(var BETFNCommissionLine: Record "BET FN Commission Line"; CommissionCode: Code[10]; MinAmount: Decimal; MaxAmount: Decimal; CommissionPctg: Decimal)
+    begin
+        BETFNCommissionLine.Init();
+        BETFNCommissionLine."Commission Code" := CommissionCode;
+        BETFNCommissionLine."Minimum Amount (Document)" := MinAmount;
+        BETFNCommissionLine."Maximum Line Discount %" := MaxAmount;
+        BETFNCommissionLine."Commission %" := CommissionPctg;
+        BETFNCommissionLine.Insert();
+    end;
+
+    /// <summary>
+    /// Create commissions
+    /// </summary>
+    local procedure CreateCommissions()
+    var
+        BETFNCommission: Record "BET FN Commission";
+        BETFNCommissionLine: Record "BET FN Commission Line";
+    begin
+        // 1. Commissions:
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'E1', 'Betrag', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'F1', 'Formel', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'N1', 'Nettoumsatz 1%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'N3', 'Nettoumsatz 3%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'N4', 'Nettoumsatz 4%', BETFNCommission.Type::"Net Turnover");
+        Clear(BETFNCommission);
+        CreateCommission(BETFNCommission, 'N5', 'Brutto', BETFNCommission.Type::"Gross Turnover");
+
+        // 2. Commission Lines
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'E1', 15, 10, 6);
+
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'F1', 0, 0, 5);
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'F1', 0, 5, 3);
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'F1', 1000, 3, 7);
+
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N1', 0, 0, 1);
+
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N3', 0, 0, 3);
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N3', 1000, 0, 3.5);
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N3', 2000, 0, 4);
+
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N4', 0, 0, 4);
+
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N5', 0, 0, 2);
+        Clear(BETFNCommissionLine);
+        CreateCommissionLine(BETFNCommissionLine, 'N5', 2000, 0, 3);
+    end;
+}
