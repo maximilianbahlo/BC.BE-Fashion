@@ -89,7 +89,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         //ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");    //beterna MTH 15.02.17 Nur relevant wenn Nachsortierung über Abverkauf
 
         //temp. Tabelle füllen mit notwendigen Werten u. anschließend entsprechend des Rankings über Tabelle zu laufen u. die Werte zu berechnen
-        CalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ColoursAssigned_LT);
+        IsHandled := false;
+
+        OnBeforeCalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, IsHandled);
+
+        if not IsHandled then
+            CalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ColoursAssigned_LT);
 
         //Werte berechnen ->tmp. Buffer sortiert nach Ranking der Filialen -->notwendig bei Nachsortierung aus Lagerort u. wenn Bestand nicht ausreichend!
         TempReplenishmentLineBuffer_LTT.Reset();
@@ -454,6 +459,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentLineBuffer_PT."Ranking Location" := Location_LT."BET FN Sequence For Distrn";
             ReplenishmentLineBuffer_PT."Restocking by" := ReplenishBy_P;
             ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" := Qty_P;
+
+            OnBeforeInsertReplenishmentLineBuffer(ReplenishmentHeader_PT, ReplenishmentLineBuffer_PT);
             ReplenishmentLineBuffer_PT.Insert(true);
         end;
     end;
@@ -1325,6 +1332,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetCreateNewLine_CreateReplenishmentBufferLine(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var BETFNReplenishmentLine: Record "BET FN Replenishment Line"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Qty: Decimal; ReplenishBy: Enum "BET FN Replenishment By"; var CreateNewLine: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcReplenishmentBuffer(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var TempBETFNReplenishmentLineBuffer: Record "BET FN Replenishment Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertReplenishmentLineBuffer(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var BETFNReplenishmentLineBuffer: Record "BET FN Replenishment Line")
     begin
     end;
 }
