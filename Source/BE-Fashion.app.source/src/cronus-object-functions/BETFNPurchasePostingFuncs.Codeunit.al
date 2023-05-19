@@ -11,6 +11,20 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     begin
     end;
 
+    /// <summary>
+    /// Run codeunit "Purch.-Post" without commits
+    /// </summary>
+    /// <param name="PurchaseHeader">record to be posted.</param>
+    procedure CallPurchPostWithSupressedCommit(var PurchaseHeader: Record "Purchase Header")
+    var
+        PurchPost: Codeunit "Purch.-Post";
+    begin
+        // beterna CLI 13.05.19
+        // Buchung CU 90 ohne COMMIT.
+        PurchPost.SetSuppressCommit(true);
+        PurchPost.Run(PurchaseHeader);
+    end;
+
     procedure FilterEmptyPurchaseLines(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -587,6 +601,15 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure FillFNFieldsInInsertReturnShipmentLine(var ReturnShptLine_PT: Record "Return Shipment Line"; ReturnShptHeader_PT: Record "Return Shipment Header")
     begin
         ReturnShptLine_PT."BET FN Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
+    end;
+
+    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    var
+        NoSuppressCommitErr: Label 'The purchase posting codeunit must be called with SuppressCommit set to true.';
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        if not SuppressCommit then
+            Error(NoSuppressCommitErr);
     end;
 
 }

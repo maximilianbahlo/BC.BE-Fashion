@@ -11,6 +11,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        BETFNSalesPostFunctions.ShowNoSuppressCommitError(CommitIsSuppressed);
+
         // [cronus-object-functions] Allgemeine FN Prüfungen.
         BETFNSalesPostFunctions.CheckBeforeSalesPost_FN(SalesHeader);
 

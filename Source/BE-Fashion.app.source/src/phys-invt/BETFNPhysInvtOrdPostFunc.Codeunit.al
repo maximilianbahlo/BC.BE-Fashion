@@ -55,5 +55,23 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
         ItemJournalLine."BET FN Valuation Price" := ItemJournalLine."BET FN Gross Sales Price LCY";
         ItemJournalLine."BET FN Retail Consignment Type" := PhysInvtOrderLine."BET FN Retail Consignment Type";  // Fashion BEDAV CZ 12.02.16			
     end;
+
+    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    var
+        NoSuppressCommitErr: Label 'The physical inventory order posting codeunit must be called with SuppressCommit set to true.';
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        if not SuppressCommit then
+            Error(NoSuppressCommitErr);
+    end;
+
+    procedure CallPhysInvtOrdPostWithSupressedCommit(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header")
+    var
+        PhysInvtOrderPost: Codeunit "Phys. Invt. Order-Post";
+    begin
+        PhysInvtOrderPost.SetSuppressCommit(true);
+        PhysInvtOrderPost.Run(PhysInvtOrderHeader_PT);
+    end;
+
 }
 

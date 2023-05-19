@@ -17,9 +17,9 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
     var
         TransLine_LT: Record "Transfer Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        TransferPostShipment_LC: Codeunit "TransferOrder-Post Shipment";
-        TransferPostReceipt_LC: Codeunit "TransferOrder-Post Receipt";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
+        BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         DefaultNumber_L: Integer;
         Selection_L: Option " ",Shipment,Receipt,WithoutTransit;
         ShipReceiveWithoutTransitTxt: Label '&Ship,&Receive,&Without Transit';
@@ -57,10 +57,10 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
                 end;
             end else begin
                 // ..beterna DAN 10.04.18
-                TransferPostShipment_LC.SetSuppressCommit(true);
-                TransferPostShipment_LC.Run(TransHeader_PT);
-                TransferPostReceipt_LC.SetSuppressCommit(true);
-                TransferPostReceipt_LC.Run(TransHeader_PT);
+                Clear(BETFNTransOrdPostShptFct);
+                BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransHeader_PT);
+                Clear(BETFNTransOrdPostRcptFct);
+                BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader_PT);
                 PrintReport(TransHeader_PT, Selection_L::Receipt);
             end;
             // beterna DAN 10.04.18
@@ -73,13 +73,13 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
                     exit;
                 Selection_L::Shipment:
                     begin
-                        TransferPostShipment_LC.SetSuppressCommit(true);
-                        TransferPostShipment_LC.Run(TransHeader_PT);
+                        Clear(BETFNTransOrdPostShptFct);
+                        BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransHeader_PT);
                     end;
                 Selection_L::Receipt:
                     begin
-                        TransferPostReceipt_LC.SetSuppressCommit(true);
-                        TransferPostReceipt_LC.Run(TransHeader_PT);
+                        Clear(BETFNTransOrdPostRcptFct);
+                        BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader_PT);
                     end;
                 Selection_L::WithoutTransit:
                     TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);

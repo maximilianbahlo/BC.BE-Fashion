@@ -7,6 +7,9 @@ codeunit 5407683 "BET FN Test Functions"
     // beterna CLI 18.11.2018 Variable Session_LT in Funktion SalesOrder_Random gelöscht
     // beterna KWE 10.07.19 - Fkt. CreateDummyInventoryForWhseShptDocument, CreateDummyInventoryForZone entfernt
 
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced with demo data module.';
+    ObsoleteTag = '22.0';
 
     trigger OnRun()
     begin
@@ -74,6 +77,7 @@ codeunit 5407683 "BET FN Test Functions"
         // ...BEDAV FL 18.03.16
     end;
 
+    [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random_WithRequestPage(AskQuestion_P: Boolean)
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -142,6 +146,7 @@ codeunit 5407683 "BET FN Test Functions"
         Post_Random(ItemJournalLine_LT."Entry Type", Item_LT, Location_LT.Code, MaxNoOfItemVariants_LT.Number, MaxNoOfPostingEntriesPerItemVariant_LT.Number, MaxQtyPerPosting_LT.Number, true);
     end;
 
+    [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random(EntryType_P: Enum "Item Ledger Entry Type"; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -212,6 +217,7 @@ codeunit 5407683 "BET FN Test Functions"
             Message(ProcessFinishedMsg);
     end;
 
+    [Obsolete('replaced with demo data module', '22.0')]
     procedure PurchOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; PostPurch_P: Boolean)
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -221,6 +227,7 @@ codeunit 5407683 "BET FN Test Functions"
         PurchPost_LC: Codeunit "Purch.-Post";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         I_L: Integer;
         l_L: Integer;
         "Const": Text;
@@ -313,8 +320,8 @@ codeunit 5407683 "BET FN Test Functions"
                 DialogMgt_LC.UpdateDialog(0);
                 PurchaseHeader_LT.Receive := true;
 
-                Clear(PurchPost_LC);
-                PurchPost_LC.Run(PurchaseHeader_LT);
+                Clear(BETFNPurchasePostingFuncs);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);
                 Commit();
             until PurchaseHeader_LT.Next() = 0;
         end;
@@ -322,6 +329,7 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
+    [Obsolete('replaced with demo data module', '22.0')]
     procedure SalesOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; CustomerNo_P: Code[20]; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; CreateWhseShpt_P: Boolean; PostSale_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
@@ -329,10 +337,10 @@ codeunit 5407683 "BET FN Test Functions"
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         Customer_LT: Record Customer;
-        SalesPost: Codeunit "Sales-Post";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         GetSourceDocOutbound_LC: Codeunit "Get Source Doc. Outbound";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         "Const": Text;
         GetItemVariant_L: Integer;
         NextLineNo_L: Integer;
@@ -449,8 +457,8 @@ codeunit 5407683 "BET FN Test Functions"
             repeat
                 DialogMgt_LC.UpdateDialog(0);
 
-                Clear(SalesPost);
-                SalesPost.Run(SalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
                 Commit();
             until SalesHeader_LT.Next() = 0;
 
@@ -459,6 +467,7 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
+    [Obsolete('replaced with demo data module', '22.0')]
     procedure PostedSales_Random(ItemNo_P: Code[20])
     var
         ItemVariant_LT: Record "Item Variant";

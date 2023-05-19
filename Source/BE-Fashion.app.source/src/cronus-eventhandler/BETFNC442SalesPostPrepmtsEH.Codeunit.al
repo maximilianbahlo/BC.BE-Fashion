@@ -31,5 +31,14 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
         SalesPostPrepaymentFunctions_LC.FillFNFieldsInLineBuffer(PrepaymentInvLineBuffer, SalesHeader, SalesLine);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", 'OnBeforePostPrepayments', '', false, false)]
+    local procedure OnBeforePostPrepayments_FN(var SalesHeader: Record "Sales Header"; DocumentType: Option Invoice,"Credit Memo"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
+    var
+        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        SalesPostPrepaymentFunctions_LC.ShowNoSuppressCommitError(CommitIsSuppressed);
+    end;
+
 }
 

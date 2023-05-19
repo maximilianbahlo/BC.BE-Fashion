@@ -87,14 +87,14 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
     procedure PostTransferOrder(TransferHeader_PT: Record "Transfer Header")
     var
         TransferOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
-        TransferOrderPostShipment_LC: Codeunit "TransferOrder-Post Shipment";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
     begin
         if TransferHeader_PT."In-Transit Code" = '' then
             TransferOrderWithoutTransfer_LC.Run(TransferHeader_PT)
         else begin
-            TransferOrderPostShipment_LC.SetSuppressCommit(true);  // beterna CLI 02.07.2019
-            TransferOrderPostShipment_LC.Run(TransferHeader_PT);
-        end;  // beterna CLI 02.07.2019
+            Clear(BETFNTransOrdPostShptFct);
+            BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader_PT);  // beterna CLI 02.07.2019
+        end;
     end;
 }
 

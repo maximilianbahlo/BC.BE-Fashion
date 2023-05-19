@@ -1130,7 +1130,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesHeader_LT: Record "Sales Header";
         ReturnSalesHeader_LT: Record "Sales Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         NextLineNo_L: Integer;
         NextReturnLineNo_L: Integer;
         HeaderCreated_L: Boolean;
@@ -1203,15 +1203,15 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
                 SalesHeader_LT.Invoice := false;
                 SalesHeader_LT.Ship := true;
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(SalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
             end;
             if ReturnHeaderCreated_L then begin
                 ReturnSalesHeader_LT.Get(ReturnSalesHeader_LT."Document Type", ReturnSalesHeader_LT."No.");
                 ReturnSalesHeader_LT.Invoice := false;
                 ReturnSalesHeader_LT.Receive := true;
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(ReturnSalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
             end;
         end;
         if UpdateHeader_P then begin
@@ -1340,7 +1340,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ItemJournalLine_LT: Record "Item Journal Line";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
         NextReturnLineNo_L: Integer;
@@ -1424,8 +1424,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
                 SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
                 SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(SalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
             end;
             if ININVRPTHeader_PT."Post INVRPT Correction as Sale" and ReturnHeaderCreated_L then begin
                 ReturnSalesHeader_LT.Get(ReturnSalesHeader_LT."Document Type", ReturnSalesHeader_LT."No.");
@@ -1435,8 +1435,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
                 SalesLine_LT.SetRange("Document No.", ReturnSalesHeader_LT."No.");
                 SalesLine_LT.SetRange("Document Type", ReturnSalesHeader_LT."Document Type");
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(ReturnSalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(ReturnSalesHeader_LT);
             end;
 
         end;
@@ -1454,7 +1454,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         SalesHeader_LT: Record "Sales Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
         ProcessReturnToVendorTxt: Label 'Process Return to Vendor';
@@ -1486,8 +1486,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                 SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
                 SalesHeader_LT.Invoice := false;
                 SalesHeader_LT.Receive := true;
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(SalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
             end;
         end;
         if UpdateHeader_P then begin
@@ -1507,6 +1507,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         PhysInvtRecFinish_LC: Codeunit "Phys. Invt. Rec.-Finish";
         PhysInvtOrderFinish_LC: Codeunit "Phys. Invt. Order-Finish";
         PhysInvtOrderPost_LC: Codeunit "Phys. Invt. Order-Post";
+        PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
         ProcessPhysicalInventoryLbl: Label 'Process Physical Inventory';
@@ -1566,8 +1567,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             if ININVRPTHeader_PT."Post INVRPT Inventory Imm." then begin
                 Clear(PhysInvtOrderPost_LC);
                 PhysInventoryOrderHeader_LT.Find('=');
-                PhysInvtOrderPost_LC.SetSuppressCommit(true);
-                PhysInvtOrderPost_LC.Run(PhysInventoryOrderHeader_LT);
+                Clear(PhysInvtOrderPostFunct_LC);
+                PhysInvtOrderPostFunct_LC.CallPhysInvtOrdPostWithSupressedCommit(PhysInventoryOrderHeader_LT);
             end;
 
         end;

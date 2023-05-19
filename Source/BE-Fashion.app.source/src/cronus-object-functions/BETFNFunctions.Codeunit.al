@@ -8,6 +8,10 @@ codeunit 5079431 "BET FN Functions"
     // beterna CLI 13.05.19 CallPurchPostWithSupressedCommit eingefügt
     // beterna CLI 14.05.19 keine Änderung
 
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending Removal';
+    ObsoleteTag = '22.0';
+
 
     trigger OnRun()
     begin
@@ -16,14 +20,14 @@ codeunit 5079431 "BET FN Functions"
     var
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
 
+    [Obsolete('moved to codeunit "BET FN Purchase Posting Funcs"', '22.0')]
     procedure CallPurchPostWithSupressedCommit(var PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchPost_LC: Codeunit "Purch.-Post";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
     begin
         // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.
-        PurchPost_LC.SetSuppressCommit(true);
-        PurchPost_LC.Run(PurchaseHeader_PT);
+        BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
     [Obsolete('#18569', '20.4')]

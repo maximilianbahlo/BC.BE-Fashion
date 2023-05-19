@@ -25,14 +25,15 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
     end;
 
+    [Obsolete('moved to codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         DirectTransferErr: Label 'Direct Transfer must be posted using COD "TransferOrder-Without Transfer".';
     begin
         // beterna SKe 25.07.2019
-        // Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
-        // Stattdessen muss COD "TransferOrder-Without Transfer" verwendet werden
+        // Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
+        // Instead, codeunit "TransferOrder-Without Transfer" must be used
         if not TransferHeader_PT."Direct Transfer" then
             exit;
 

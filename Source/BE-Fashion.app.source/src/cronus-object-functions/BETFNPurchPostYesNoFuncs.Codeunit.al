@@ -39,7 +39,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     local procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
-        PurchasePostFunctions_LC: Codeunit "BET FN Functions";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         FunctionalityNotSupportedErr: Label 'Posting without a COMMIT is currently not supported.';
     begin
         // beterna CLI 13.05.19
@@ -50,7 +50,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
             Error(FunctionalityNotSupportedErr)
         // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
         else
-            PurchasePostFunctions_LC.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
+            BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
     local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"): Boolean

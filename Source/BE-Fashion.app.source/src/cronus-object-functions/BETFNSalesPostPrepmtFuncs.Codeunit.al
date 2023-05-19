@@ -22,6 +22,16 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         end;
     end;
 
+    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    var
+        NoSuppressCommitErr: Label 'The sales prepayment posting codeunit must be called with SuppressCommit set to true.';
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        if not SuppressCommit then
+            Error(NoSuppressCommitErr);
+    end;
+
+    [Obsolete('replaced with CallSalesPostPrepaymentsForInvoiceWithSuppressCommit without Handled param', '22.0')]
     procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
@@ -32,6 +42,7 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         Handled := true;
     end;
 
+    [Obsolete('replaced with CallSalesPostPrepaymentsForCrMemoWithSuppressCommit without Handled param', '22.0')]
     procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
@@ -40,6 +51,22 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         SalesPostPrepayments_LC.SetSuppressCommit(true);
         SalesPostPrepayments_LC.CreditMemo(SalesHeader);
         Handled := true;
+    end;
+
+    procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header")
+    var
+        SalesPostPrepayments: Codeunit "Sales-Post Prepayments";
+    begin
+        SalesPostPrepayments.SetSuppressCommit(true);
+        SalesPostPrepayments.Invoice(SalesHeader);
+    end;
+
+    procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header")
+    var
+        SalesPostPrepayments: Codeunit "Sales-Post Prepayments";
+    begin
+        SalesPostPrepayments.SetSuppressCommit(true);
+        SalesPostPrepayments.CreditMemo(SalesHeader);
     end;
 
     procedure FillFNFieldsInSalesInvLine(var SalesInvLine_PT: Record "Sales Invoice Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")

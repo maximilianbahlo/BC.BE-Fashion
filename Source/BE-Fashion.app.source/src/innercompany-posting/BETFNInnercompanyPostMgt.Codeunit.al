@@ -123,8 +123,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
         SourceLocation_LT: Record Location;
         TempLocation_LTT: Record Location temporary;
         Item_LT: Record Item;
-        PurchPost_LC: Codeunit "Purch.-Post";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         ItemCostManagement_LC: Codeunit ItemCostManagement;
         BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
@@ -315,12 +315,12 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
 
                     PostAsInvoiceSalesLine_LT.TestField("VAT Calculation Type", PostAsInvoicePurchLine_LT."VAT Calculation Type");
                 until TransferLine_LT.Next() = 0;
-                Clear(SalesPost_LC);
-                SalesPost_LC.SetSuppressCommit(true);
-                SalesPost_LC.Run(PostAsInvoiceSalesHeader_LT);
-                Clear(PurchPost_LC);
-                PurchPost_LC.SetSuppressCommit(true);
-                PurchPost_LC.Run(PostAsInvoicePurchHeader_LT);
+
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(PostAsInvoiceSalesHeader_LT);
+
+                Clear(BETFNPurchasePostingFuncs);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PostAsInvoicePurchHeader_LT);
             end;
         end;
     end;

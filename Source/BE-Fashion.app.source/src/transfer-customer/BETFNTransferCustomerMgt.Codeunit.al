@@ -335,8 +335,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         PostAsInvoiceSalesHeader_LT: Record "Sales Header";
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         Location_LT: Record Location;
-        SalesPost_LC: Codeunit "Sales-Post";
-        PurchPost_LC: Codeunit "Purch.-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         TransferCustomerBuffer_LC: Codeunit "BET FN Transfer Customer Buf";
         DocsNotFountErr: Label '''%1'' could not be posted because the documents could not have been created.', Comment = '%1';
     begin
@@ -355,12 +355,11 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         if (PostAsInvoicePurchHeader_LT."No." = '') or (PostAsInvoicePurchHeader_LT."No." = '') then
             Error(DocsNotFountErr, Location_LT.FieldCaption("BET FN Trans With Inv Cr Memo"));
 
-        Clear(SalesPost_LC);
-        SalesPost_LC.SetSuppressCommit(true);
-        SalesPost_LC.Run(PostAsInvoiceSalesHeader_LT);
-        Clear(PurchPost_LC);
-        PurchPost_LC.SetSuppressCommit(true);
-        PurchPost_LC.Run(PostAsInvoicePurchHeader_LT);
+        Clear(BETFNSalesPostingFunctions);
+        BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(PostAsInvoiceSalesHeader_LT);
+
+        Clear(BETFNPurchasePostingFuncs);
+        BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PostAsInvoicePurchHeader_LT);
 
         TransferCustomerBuffer_LC.ClearBuffer();
     end;

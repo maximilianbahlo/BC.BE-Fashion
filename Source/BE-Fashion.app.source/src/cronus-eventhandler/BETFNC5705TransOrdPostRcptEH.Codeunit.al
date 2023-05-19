@@ -25,14 +25,18 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnBeforeTransferOrderPostReceipt', '', false, false)]
     local procedure OnBeforeTransferOrderPostReceipt_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
     var
-        TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+        BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
     begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        BETFNTransOrdPostRcptFct.ShowNoSuppressCommitError(CommitIsSuppressed);
+
         // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten.
         InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
 
-        // [cronus-object-functions] Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
-        TransferHeaderFunctions_LC.CheckDirectTransferWithFN(TransferHeader);
+        // [cronus-object-functions] Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
+        BETFNTransOrdPostShptFct.CheckDirectTransferWithFN(TransferHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnBeforePostItemJnlLine', '', false, false)]

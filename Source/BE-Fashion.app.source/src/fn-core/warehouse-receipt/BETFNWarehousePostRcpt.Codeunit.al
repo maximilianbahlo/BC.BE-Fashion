@@ -765,6 +765,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
     local procedure PostSourceTransferDocument(var TransferPostReceipt: Codeunit "TransferOrder-Post Receipt")
     var
+        BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -772,11 +773,8 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
-        TransferPostReceipt.SetSuppressCommit(true);
-        // ... BE-Fashion
-
-        TransferPostReceipt.Run(TransHeader);
+        Clear(BETFNTransOrdPostRcptFct);
+        BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
     end;
 

@@ -55,5 +55,14 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         // [cronus-object-functions] Fill additional FN fields.
         BETFNPhysInvtOrdPostFunc.FillFNFieldsOnItemJnlPostLine(ItemJournalLine, PhysInvtOrderLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", 'OnBeforeCode', '', false, false)]
+    local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
+    var
+        PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
+    end;
 }
 

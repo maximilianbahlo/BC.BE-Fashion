@@ -719,6 +719,15 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
     end;
 
+    procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
+    var
+        NoSuppressCommitErr: Label 'The sales posting codeunit must be called with SuppressCommit set to true.';
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        if not SuppressCommit then
+            Error(NoSuppressCommitErr);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesCrMemo_FNBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header")
     begin

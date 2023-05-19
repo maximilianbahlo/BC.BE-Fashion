@@ -999,7 +999,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         TempSalesInvoiceBuffer_LTT: Record "Sales Header" temporary;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         SalesGetReturnRec_LC: Codeunit "Sales-Get Return Receipts";
         NextLineNo_L: Integer;
@@ -1046,8 +1046,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     SalesHeader_LT."Document Type"::"Return Order":
                         SalesHeader_LT.Receive := true;
                 end;
-                Clear(SalesPost_LC);
-                SalesPost_LC.Run(SalesHeader_LT);
+                Clear(BETFNSalesPostingFunctions);
+                BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
 
                 DialogMgt_LC.UpdateDialog(0);
             until TempSalesHeaderCreated_LTT.Next() = 0;
@@ -1117,9 +1117,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             until ReturnReceiptHeader_LT.Next() = 0;
                     end;
 
-                    Clear(SalesPost_LC);
                     SalesHeader_LT.Find('='); //BEDAV BL 24.01.2017
-                    SalesPost_LC.Run(SalesHeader_LT);
+                    Clear(BETFNSalesPostingFunctions);
+                    BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
 
                 until TempSalesInvoiceBuffer_LTT.Next() = 0;
                 DialogMgt_LC.CloseDialog();

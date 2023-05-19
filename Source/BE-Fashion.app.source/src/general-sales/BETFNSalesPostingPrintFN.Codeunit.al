@@ -27,7 +27,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
-        SalesPost_LC: Codeunit "Sales-Post";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
     begin
@@ -47,8 +47,8 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
                 Error(JobQueuePostingNotAllowedErr);
             SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT);
         end else begin
-            SalesPost_LC.SetSuppressCommit(true);
-            SalesPost_LC.Run(SalesHeader_PT);
+            Clear(BETFNSalesPostingFunctions);
+            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
             GetReport(SalesHeader_PT);
         end;
 

@@ -260,6 +260,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure PostMarkedDocuments_FN(var SalesHeader_PT: Record "Sales Header"; Print_P: Boolean; AskConfirm_P: Boolean)
     var
         SalesPostPrint_LC: Codeunit "Sales-Post + Print";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         PostAndPrintMarkedQst: Label 'Would you like to post and print the %1 marked %2?', Comment = '%1 %2';
         PostMarkedQst: Label 'Would you like to post the %1 marked %2?', Comment = '%1 %2';
         WrongDocumentTypeForPostingErr: Label 'No posting with document type %1', Comment = '%1';
@@ -286,8 +287,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.FindSet(true, false);
         repeat
             Clear(SalesPostPrint_LC);
-
-            Codeunit.Run(Codeunit::"Sales-Post", SalesHeader_PT);
+            Clear(BETFNSalesPostingFunctions);
+            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
             Commit();
 
             if Print_P then

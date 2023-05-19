@@ -34,7 +34,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesLine3_LT: Record "Sales Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
-        SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
+        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
         ApprovalsMgmt_LC: Codeunit "Approvals Mgmt.";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
@@ -43,6 +43,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         Window_L: Dialog;
         Selection_L: Integer;
         Print_L: Boolean;
+        Handled: Boolean;
         CreatingDocumentLbl: Label 'Creation document...';
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more than one document. Prepayment only for one document possible.';
         PrepaymentNotAllowedErr: Label 'Prepayment not allowed.';
@@ -171,8 +172,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
             SalesHeader_LT.Modify();
-            SalesPostPrepayments_LC.SetSuppressCommit(true);
-            SalesPostPrepayments_LC.Invoice(SalesHeader_LT);
+            Clear(SalesPostPrepaymentFunctions_LC);
+            SalesPostPrepaymentFunctions_LC.CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(SalesHeader_LT);
             if Print_L then
                 GetReport(SalesHeader_LT, 0);
 
@@ -187,11 +188,12 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         SalesHeader_LT: Record "Sales Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
+        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
         ApprovalsMgmt_LC: Codeunit "Approvals Mgmt.";
         Window_L: Dialog;
         Selection_L: Integer;
         Print_L: Boolean;
+        Handled: Boolean;
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more then one document. Prepayment only for one document possible.';
         CreatingDocumentTxt: Label 'Creation document...';
         PostPostAndPrintLbl: Label '&Post,Post and &Print';
@@ -236,8 +238,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
             //if ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."BET FN Prepmt For Whse Shpt" := WarehouseShipmentHeader_PT."No.";
-            SalesPostPrepayments_LC.SetSuppressCommit(true);
-            SalesPostPrepayments_LC.CreditMemo(SalesHeader_LT);
+            Clear(SalesPostPrepaymentFunctions_LC);
+            SalesPostPrepaymentFunctions_LC.CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(SalesHeader_LT);
 
             if Print_L then
                 GetReport(SalesHeader_LT, 1);

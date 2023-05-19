@@ -5,10 +5,13 @@
 codeunit 5407796 "BET FN C90PurchPostEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostPurchaseDoc', '', false, false)]
-    local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header")
+    local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean; var HideProgressWindow: Boolean; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line"; var IsHandled: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
     begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
+
         // [cronus-object-functions] Überlieferte Menge auf Einkaufsbestellung aktualisieren.
         PurchPostFunctions_LC.OvershipQtyCorrection_FN(PurchaseHeader);
 

@@ -9,6 +9,8 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
     TableNo = "Phys. Invt. Order Header";
 
     trigger OnRun()
+    var
+        BETFNPhysInvtOrdPostFunc: Codeunit "BET FN Phys Invt Ord Post Func";
     begin
         PhysInvtOrderHeader.Copy(Rec);
 
@@ -17,9 +19,8 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
 
         // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
         // BE-Fashion ...
-        Clear(PhysInvtOrderPost);
-        PhysInvtOrderPost.SetSuppressCommit(true);
-        PhysInvtOrderPost.Run(PhysInvtOrderHeader);
+        Clear(BETFNPhysInvtOrdPostFunc);
+        BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
         // ... BE-Fashion
 
         OnAfterPostPhysInvtOrder(PhysInvtOrderHeader);
