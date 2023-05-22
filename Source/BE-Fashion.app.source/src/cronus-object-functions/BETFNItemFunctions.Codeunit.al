@@ -213,8 +213,13 @@ codeunit 5079410 "BET FN Item Functions"
         ValueEntry_LT: Record "Value Entry";
         ItemJnlLine_LT: Record "Item Journal Line";
         TransferLine_LT: Record "Transfer Line";
+        IsHandled: Boolean;
         EntriesExistErr: Label 'Modify not allowed, entries exists in table %1.', Comment = '%1';
     begin
+        OnBeforeCheckValidateFDim_FN(ItemNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 26.07.2019
         // Übernommen aus TAB27
 
@@ -867,6 +872,11 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFuncOnAfterValidateItemCategoryCode_FN(var Item: Record Item; xItem: Record Item; CurrFieldNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckValidateFDim_FN(ItemNo_P: Code[20]; var IsHandled: Boolean)
     begin
     end;
 }
