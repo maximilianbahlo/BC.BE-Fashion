@@ -527,7 +527,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure GetPurchOrderQty(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         PurchLine_LT: Record "Purchase Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetPurchOrderQty(ReplenishmentHeader_PT, ItemNo_P, VariantCode_P, LocationCode_P, PurchLine_LT, IsHandled);
+        if IsHandled then
+            exit(PurchLine_LT."Outstanding Quantity");
+
         if (ReplenishmentHeader_PT."Order Time Calc. Formula" = '') then
             exit(0);
 
@@ -1342,6 +1348,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertReplenishmentLineBuffer(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var BETFNReplenishmentLineBuffer: Record "BET FN Replenishment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPurchOrderQty(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; var PurchLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }
