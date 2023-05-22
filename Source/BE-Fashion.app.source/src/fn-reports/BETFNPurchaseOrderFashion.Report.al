@@ -1341,6 +1341,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
+                            Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
