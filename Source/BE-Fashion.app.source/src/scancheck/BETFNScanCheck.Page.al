@@ -301,8 +301,8 @@ page 5407682 "BET FN Scan Check"
             action(FinishScan)
             {
                 ApplicationArea = All;
-                Caption = 'Finish Scan';
-                Tooltip = 'Finish Scan';
+                Caption = 'Finish Scan & Post Document';
+                Tooltip = 'Finish Scan & Post Document';
                 Image = ReleaseDoc;
 
                 trigger OnAction()

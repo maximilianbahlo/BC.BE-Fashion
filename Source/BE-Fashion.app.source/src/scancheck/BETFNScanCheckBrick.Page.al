@@ -574,8 +574,8 @@ page 5407685 "BET FN Scan Check Brick"
             action(FinishScan)
             {
                 ApplicationArea = All;
-                Caption = 'Finish Scan';
-                Tooltip = 'Finish Scan';
+                Caption = 'Finish Scan & Post Document';
+                Tooltip = 'Finish Scan & Post Document';
                 Image = ReleaseDoc;
                 InFooterBar = true;
 
