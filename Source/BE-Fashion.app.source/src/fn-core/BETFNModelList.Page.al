@@ -879,7 +879,7 @@ page 5138689 "BET FN Model List"
                     Caption = 'Bin Contents';
                     Tooltip = 'Bin Contents';
                     Image = BinContent;
-                    RunObject = Page "Item Bin Contents";
+                    RunObject = Page "Bin Content";
                     RunPageLink = "Item No." = FIELD("No."),
                                   "Unit of Measure Code" = FIELD("Base Unit of Measure");
                     RunPageView = SORTING("Item No.");

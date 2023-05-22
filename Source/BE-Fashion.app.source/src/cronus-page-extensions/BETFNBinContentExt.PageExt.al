@@ -29,6 +29,11 @@ pageextension 5407686 "BET FN Bin Content Ext" extends "Bin Content"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Item No. 2.';
             }
+            field("BET FN Item Description"; Rec."BET FN Item Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Item Description.';
+            }
         }
         addafter("Variant Code")
         {
