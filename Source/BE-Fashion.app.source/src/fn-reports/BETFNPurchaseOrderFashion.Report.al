@@ -1393,7 +1393,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         if Vendor_GT."BET FN Use Vendor Colours" then
                             ReportItemNo_G := Item_GT."Vendor Item No."
                         else
-                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purchase Line"."No."); //BEDAV SF 17.04.15
+                            ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
                         //... FN CLI 13.11.17
                     end;
 
