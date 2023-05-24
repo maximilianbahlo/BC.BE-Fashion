@@ -400,6 +400,11 @@ page 5407751 "BET FN EDI Partner Card"
                         ApplicationArea = All;
                         Tooltip = 'Specifies if OUT INVRPT-Documents are created for Adjustment.';
                     }
+                    field("OUT INVRPT Full Export"; Rec."OUT INVRPT Full Export")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the OUT INVRPT Full Export field.';
+                    }
                 }
                 group("Verarbeitung OUT INVRPT")
                 {
@@ -408,6 +413,13 @@ page 5407751 "BET FN EDI Partner Card"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the OUT INVRPT Export Schedule.';
+                    }
+                    field("Full Export Calc. Schedule"; Rec."Full Export Calc. Schedule")
+                    {
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Full Export Calc. Schedule field.';
+                        Editable = Rec."OUT INVRPT Full Export";
+                        Enabled = Rec."OUT INVRPT Full Export";
                     }
                     field("OUT INVRPT Tr. Document Type"; Rec."OUT INVRPT Tr. Document Type")
                     {

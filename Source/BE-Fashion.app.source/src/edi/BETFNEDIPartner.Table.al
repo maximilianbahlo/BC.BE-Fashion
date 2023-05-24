@@ -213,7 +213,13 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'OUT INVRPT Export Schedule';
-            TableRelation = "BET FN Export Schedule";
+            TableRelation = "BET FN Export Schedule".Code where("Use for INVRPT Full Export" = const(false));
+
+            trigger OnValidate()
+            begin
+                if (Rec."OUT INVRPT Export Schedule" <> '') and (Rec."Full Export Calc. Schedule" = Rec."OUT INVRPT Export Schedule") then
+                    Error(MustNotHaveTheSameValueErr, Rec.FieldCaption("Full Export Calc. Schedule"), Rec.FieldCaption("OUT INVRPT Export Schedule"));
+            end;
         }
         field(506; "Create OUT INVRPT from Transit"; Boolean)
         {
@@ -229,6 +235,32 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'INVRPT Adjustment Document Type';
+        }
+        field(509; "OUT INVRPT Full Export"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'OUT INVRPT Full Export';
+
+            trigger OnValidate()
+            begin
+                if Rec."OUT INVRPT Full Export" <> xRec."OUT INVRPT Full Export" then
+                    Clear("Full Export Calc. Schedule");
+            end;
+        }
+        field(510; "Full Export Calc. Schedule"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Full Export Calc. Schedule';
+            TableRelation = "BET FN Export Schedule".Code where("Use for INVRPT Full Export" = const(true));
+
+            trigger OnValidate()
+            begin
+                if Rec."Full Export Calc. Schedule" <> '' then
+                    Rec.TestField("OUT INVRPT Full Export");
+
+                if (Rec."Full Export Calc. Schedule" <> '') and (Rec."Full Export Calc. Schedule" = Rec."OUT INVRPT Export Schedule") then
+                    Error(MustNotHaveTheSameValueErr, Rec.FieldCaption("Full Export Calc. Schedule"), Rec.FieldCaption("OUT INVRPT Export Schedule"));
+            end;
         }
         field(600; "Create OUT SLSRPT"; Boolean)
         {
@@ -523,4 +555,7 @@ table 5407700 "BET FN EDI Partner"
     begin
         Error('Verboten.');
     end;
+
+    var
+        MustNotHaveTheSameValueErr: Label 'The field %1 and the field %2 must not have the same value.', Comment = '%1 field caption field 1, %2 field caption field 2';
 }

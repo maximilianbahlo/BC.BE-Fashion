@@ -37,6 +37,11 @@ page 5407765 "BET FN Export Schedule Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if used for OUT INVRPT.';
                 }
+                field("Use for INVRPT Full Export"; Rec."Use for INVRPT Full Export")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Use for INVRPT Full Export field.';
+                }
             }
             group(Zeitplan)
             {

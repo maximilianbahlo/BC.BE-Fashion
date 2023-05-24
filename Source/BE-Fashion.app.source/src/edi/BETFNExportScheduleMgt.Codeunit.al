@@ -18,7 +18,19 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
     procedure ProcessExportSchedule(var ExportSchedule_PT: Record "BET FN Export Schedule")
     begin
         ExportSchedule_PT.SetRange("Earliest Export Date", 0D, WorkDate());
-        if ExportSchedule_PT.FindSet(true, false) then begin
+
+        // erst mal prüfen, ob es einen INVRPT-Vollexport geben soll, diese müssen vor der eigentlichen INVRPT-Verarbeitung berechnet werden
+        ExportSchedule_PT.SetRange("Use for INVRPT Full Export", true);
+
+        if ExportSchedule_PT.FindSet(true) then
+            repeat
+                ProcessOutInvrptFullExport(ExportSchedule_PT.Code);
+                ExportSchedule_PT.CalculateNextExport(ExportSchedule_PT);
+            until ExportSchedule_PT.Next() = 0;
+
+        ExportSchedule_PT.SetRange("Use for INVRPT Full Export", false);
+
+        if ExportSchedule_PT.FindSet(true) then begin
             repeat
                 if ExportSchedule_PT."Use for OUT SLSRPT" then
                     ProcessOutSlsrpt(ExportSchedule_PT);
@@ -424,5 +436,35 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         EDIExportHeader_PT."EDI Export Entry Created" := true;
         EDIExportHeader_PT."EDI Export Handler Entry No." := EDIExportHandler_LT."Entry No.";
         EDIExportHeader_PT.Modify();
+    end;
+
+    local procedure ProcessOutInvrptFullExport(ExportScheduleCode: Code[10])
+    var
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNINVRPTFullExpVend: Query "BET FN INVRPT Full Exp. Vend.";
+        BETFNOUTINVRPTMgt: Codeunit "BET FN OUT INVRPT Mgt";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeProcessOutInvrptFullExport(ExportScheduleCode, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        Clear(BETFNINVRPTFullExpVend);
+        BETFNINVRPTFullExpVend.SetRange(CreateOUTINVRPTInventory, true);
+        BETFNINVRPTFullExpVend.SetRange(FullExportCalcSchedule, ExportScheduleCode);
+        BETFNINVRPTFullExpVend.SetRange(OUTINVRPTFullExport, true);
+        BETFNINVRPTFullExpVend.Open();
+
+        while BETFNINVRPTFullExpVend.Read() do begin
+            BETFNEDIPartner.Get(BETFNINVRPTFullExpVend.EDIPartnerCode); // must exist
+            BETFNOUTINVRPTMgt.CreateEDIExportEntriesForFullExport(BETFNEDIPartner, BETFNINVRPTFullExpVend.VendorNo);
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessOutInvrptFullExport(ExportScheduleCode: Code[10]; var IsHandled: Boolean)
+    begin
     end;
 }

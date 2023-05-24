@@ -61,7 +61,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
             TempOUTINVRPTHeaderTemp_GTT.Reset();
             TempOUTINVRPTHeaderTemp_GTT.SetCurrentKey("ID Receiver");
-            if TempOUTINVRPTHeaderTemp_GTT.FindSet(true, false) then
+            if TempOUTINVRPTHeaderTemp_GTT.FindSet(true) then
                 repeat
                     if (not TempGLN_LTT.Get(TempOUTINVRPTHeaderTemp_GTT."ID Receiver")) or
                        (not SummarizedExport_P)
@@ -259,6 +259,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         if not EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1)) then
             exit(false);
 
+        if EDIPartner_LT."OUT INVRPT Full Export" then
+            exit(false);
+
         // Prüfen, ob OUT INVRPT Umlagerung auch die Transitlagerbuchungen
         Location_LT.Get(ItemLedgerEntry_PT."Location Code");
         if Location_LT."Use As In-Transit" then begin
@@ -385,6 +388,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         if not EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1)) then
             exit(false);
 
+        if EDIPartner_LT."OUT INVRPT Full Export" then
+            exit(false);
+
         // Prüfen, ob OUT INVRPT Umlagerung auch die Transitlagerbuchungen
         Location_LT.Get(ValueEntry_PT."Location Code");
         if Location_LT."Use As In-Transit" then begin
@@ -477,6 +483,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             exit(false);
 
         if not EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1)) then
+            exit(false);
+
+        if EDIPartner_LT."OUT INVRPT Full Export" then
             exit(false);
 
         exit(EDIPartner_LT."Create OUT INVRPT Inventory");
@@ -577,6 +586,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             exit(false);
 
         if not EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1)) then
+            exit(false);
+
+        if EDIPartner_LT."OUT INVRPT Full Export" then
             exit(false);
 
         exit(EDIPartner_LT."Create OUT INVRPT Adjustment");
@@ -834,7 +846,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             EDISLSRPTExportLine_LT.SetRange(Quantity, 0);
             EDISLSRPTExportLine_LT.FilterGroup(0);
 
-            if EDISLSRPTExportLine_LT.FindSet(false, false) then
+            if EDISLSRPTExportLine_LT.FindSet(false) then
                 repeat
                     // EAN Prüfen, ob gefüllt !!
                     if EDISLSRPTExportLine_LT.EAN = '' then begin
@@ -868,8 +880,124 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         HideDialog_G := HideDialog_P;
     end;
 
+    procedure CreateEDIExportEntriesForFullExport(BETFNEDIPartner: Record "BET FN EDI Partner"; VendorNo: Code[20])
+    var
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        Location: Record Location;
+        BETFNEAN: Record "BET FN EAN";
+        ItemVariant: Record "Item Variant";
+        BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
+        EntryNo: Integer;
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCreateEDIExportEntriesForFullExportsBETFNEDIPartner(BETFNEDIPartner, VendorNo, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        BETFNEDIPartner.TestField(Code);
+
+        if VendorNo = '' then
+            exit;
+
+        if not BETFNEDIPartner."Create OUT INVRPT Inventory" or not BETFNEDIPartner."OUT INVRPT Full Export" then
+            exit;
+
+        Clear(BETFNOUTINVRPTCalcInv);
+        BETFNOUTINVRPTCalcInv.SetRange(VendorNo, VendorNo);
+        BETFNOUTINVRPTCalcInv.SetFilter(PostingDate, '..%1', WorkDate());
+        BETFNOUTINVRPTCalcInv.SetFilter(ItemLedgerEntryQuantity, '<>%1', 0);
+        BETFNOUTINVRPTCalcInv.Open();
+
+        BETFNEDIExportEntry.Reset();
+        BETFNEDIExportEntry.LockTable();
+
+        if BETFNEDIExportEntry.FindLast() then
+            EntryNo := BETFNEDIExportEntry."Entry No." + 1
+        else
+            EntryNo := 1;
+
+        while BETFNOUTINVRPTCalcInv.Read() do begin
+            Location.Get(BETFNOUTINVRPTCalcInv.LocationCode);   // must exist
+
+            if CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner, Location) then begin
+                ItemVariant.Get(BETFNOUTINVRPTCalcInv.ItemNo, BETFNOUTINVRPTCalcInv.VariantCode);   // must exist
+
+                Clear(BETFNEAN);
+                BETFNEAN.Reset();
+                BETFNEAN.SetCurrentKey("Item No.", "Variant Code");
+                BETFNEAN.SetRange("Item No.", BETFNOUTINVRPTCalcInv.ItemNo);
+                BETFNEAN.SetRange("Variant Code", BETFNOUTINVRPTCalcInv.VariantCode);
+                BETFNEAN.SetFilter(Code, '<>2*');    // keine internen EANs nutzen
+
+                if BETFNEAN.FindFirst() then;
+
+                Clear(BETFNEDIExportEntry);
+                BETFNEDIExportEntry."Entry No." := EntryNo;
+                BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
+                BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
+                BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
+                BETFNEDIExportEntry."Item Category Code" := BETFNOUTINVRPTCalcInv.ItemCategoryCode;
+                BETFNEDIExportEntry.Division := BETFNOUTINVRPTCalcInv.DivisionCode;
+                BETFNEDIExportEntry.EAN := BETFNEAN.Code;
+                BETFNEDIExportEntry."EDI Partner Code" := BETFNEDIPartner.Code;
+                BETFNEDIExportEntry."Item No." := BETFNOUTINVRPTCalcInv.ItemNo;
+                BETFNEDIExportEntry."Location Code" := BETFNOUTINVRPTCalcInv.LocationCode;
+                BETFNEDIExportEntry."Main Waregroup" := BETFNOUTINVRPTCalcInv.MainWaregroupCode;
+                BETFNEDIExportEntry."Phys. Inventory" := true;
+                BETFNEDIExportEntry."Posting Date" := WorkDate();
+                BETFNEDIExportEntry.Brand := BETFNOUTINVRPTCalcInv.BrandCode;
+                BETFNEDIExportEntry.Colour := ItemVariant."BET FN Colour";
+                BETFNEDIExportEntry.Quantity := BETFNOUTINVRPTCalcInv.ItemLedgerEntryQuantity;
+                BETFNEDIExportEntry."Retail Consigment Type" := BETFNOUTINVRPTCalcInv.RetailConsignmentType;
+                BETFNEDIExportEntry.Size := ItemVariant."BET FN Size";
+                BETFNEDIExportEntry."Size Run" := ItemVariant."BET FN Size Run";
+                BETFNEDIExportEntry."Variant Code" := BETFNOUTINVRPTCalcInv.VariantCode;
+                BETFNEDIExportEntry."Vendor Item No." := BETFNOUTINVRPTCalcInv.VendorItemNo;
+                BETFNEDIExportEntry."Vendor No." := VendorNo;
+
+                OnBeforeInsertEDIExportEntry(BETFNEDIExportEntry);
+
+                BETFNEDIExportEntry.Insert();
+
+                EntryNo := EntryNo + 1;
+            end;
+        end;
+    end;
+
+    local procedure CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner: Record "BET FN EDI Partner"; Location: Record Location): Boolean
+    var
+        Result: Boolean;
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        Result := false;
+        OnBeforeCheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner, Location, Result, IsHandled);
+
+        if not IsHandled then
+            Result := BETFNEDIPartner."Create OUT INVRPT from Transit" or (not BETFNEDIPartner."Create OUT INVRPT from Transit" and not Location."Use As In-Transit");
+
+        exit(Result);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeExportGlobalTempRecToFile(SummarizedExport: Boolean; var TempOUTINVRPTHeader: Record "BET FN OUT INVRPT Header" temporary; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateEDIExportEntriesForFullExportsBETFNEDIPartner(BETFNEDIPartner: Record "BET FN EDI Partner"; VendorNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner: Record "BET FN EDI Partner"; Location: Record Location; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEDIExportEntry(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
     begin
     end;
 }

@@ -101,6 +101,10 @@ page 5407764 "BET FN Export Schedule List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if export schedule is used for OUT INVRPT-documents.';
                 }
+                field("Use for INVRPT Full Export"; Rec."Use for INVRPT Full Export")
+                {
+                    ToolTip = 'Specifies the value of the Use for INVRPT Full Export field.';
+                }
             }
         }
     }

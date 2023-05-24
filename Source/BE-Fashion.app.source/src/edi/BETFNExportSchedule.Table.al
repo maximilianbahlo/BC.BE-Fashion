@@ -85,6 +85,11 @@ table 5407708 "BET FN Export Schedule"
             DataClassification = CustomerContent;
             Caption = 'OUT INVRPT';
         }
+        field(18; "Use for INVRPT Full Export"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Use for INVRPT Full Export';
+        }
     }
 
     keys
