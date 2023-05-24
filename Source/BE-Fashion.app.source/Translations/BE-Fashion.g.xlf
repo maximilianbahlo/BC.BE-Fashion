@@ -1719,7 +1719,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Inventory Info - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3332083163 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Inventory Info - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -8454,7 +8454,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2665314492 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -29874,7 +29874,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Ctrlg Mtx - Field Colour Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3713000362 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Ctrlg Mtx - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -30539,7 +30539,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Loc Cont Mtx - Field Colour Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 281580466 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Loc Cont Mtx - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -33284,7 +33284,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Rstkg Lns - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2782122011 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Rstkg Lns - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -36794,7 +36794,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 808192657 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -56864,7 +56864,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Logistic Cor Ln - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3142038906 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Logistic Cor Ln - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -62799,7 +62799,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Item Colour - Field Colour Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 73128260 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Item Colour - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -62994,7 +62994,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1067014259 - Field 61633210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Colour Description - Property Caption</note>
         </trans-unit>
@@ -64939,7 +64939,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Colour Picture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3370920354 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -65229,7 +65229,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line Crit - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 940284086 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Quality Check Line Crit - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -66179,7 +66179,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Regd Invt Rstkg Lns - Field Colour - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1210548806 - Field 1197236255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Regd Invt Rstkg Lns - Field Colour Text - Property Caption</note>
         </trans-unit>
@@ -67579,7 +67579,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Required Components - Field Colour Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1086321930 - Field 61633210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Colour Text</source>
+          <source>Colour Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Required Components - Field Colour Description - Property Caption</note>
         </trans-unit>
@@ -86903,6 +86903,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method CheckChangeOK_FN - NamedType AttributeChangeNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2867867781 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The physical inventory order posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Post Func - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3119559729 - NamedType 2712918880" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post and print the order?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -88248,6 +88253,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Posting Funcs - Method CheckReturnReason_FN - NamedType ItemLinesExistingWithoutReturnCodeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4153025879 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The purchase posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Posting Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 896922346" size-unit="char" translate="yes" xml:space="preserve">
           <source>Wareneingangsnr. %1 (%2):</source>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
@@ -88938,6 +88948,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Post IC Post Func - Method CreateICOutboxTransaction - NamedType NotSupportedForDirectlyPostedOrdersErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 688693092 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sales prepayment posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Post Prepmt Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2958175204 - Method 2209880285 - NamedType 1168912095" size-unit="char" translate="yes" xml:space="preserve">
           <source>Post transfer from location %1 to location %2?</source>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
@@ -88997,6 +89012,11 @@
           <source>prepayment invoice no. %1</source>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Posting Functions - Method InsertPrepaymentInfoSalesLine - NamedType PrepaymentInvoiceNoTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2095052670 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The sales posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Posting Functions - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1431685878 - NamedType 2299403" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post and email the %1?</source>
@@ -90072,6 +90092,21 @@
           <source>Sales (LCY)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Top Ten Items Chart Mgt - NamedType SalesLCYYCaptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1367566096 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The transfer order posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Rcpt Fct - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4252565810 - Method 897400598 - NamedType 1929995317" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Direct Transfer must be posted using COD "TransferOrder-Without Transfer".</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Shpt Fct - Method CheckDirectTransferWithFN - NamedType DirectTransferErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4252565810 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The transfer order posting codeunit must be called with SuppressCommit set to true.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Shpt Fct - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4000865846 - Method 1046286972 - NamedType 672820709" size-unit="char" translate="yes" xml:space="preserve">
           <source>Linetype %1 %2 %3 is not possible with transfer customers.</source>
@@ -217254,12 +217289,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Action CompleteConfirm - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4088433646 - Action 699714432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finish Scan</source>
+          <source>Finish Scan &amp; Post Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Action FinishScan - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4088433646 - Action 699714432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finish Scan</source>
+          <source>Finish Scan &amp; Post Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Action FinishScan - Property Caption</note>
         </trans-unit>
@@ -217689,12 +217724,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Action FilterVariant - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1673516877 - Action 699714432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finish Scan</source>
+          <source>Finish Scan &amp; Post Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Action FinishScan - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1673516877 - Action 699714432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Finish Scan</source>
+          <source>Finish Scan &amp; Post Document</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Action FinishScan - Property Caption</note>
         </trans-unit>
@@ -246743,6 +246778,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bin Content Ext - Control BET FN Bin Description - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1457513754 - Control 1532268844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1692605088">
+          <source>Specifies the Item Description.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Bin Content Ext - Control BET FN Item Description - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1457513754 - Control 865591607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1692605088">
           <source>Specifies the Item No. 2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -260674,7 +260714,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Head Establishment No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 2832328561 - Method 2126772001 - NamedType 237552891" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1428850034">
-          <source>Customer %1 is head establishment for %2 and must not be get a head establishment.</source>
+          <source>Customer %1 is head establishment for %2 and must not get a head establishment.</source>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Head Establishment No - Method OnValidate - NamedType CustomerMustNotBeHeadEstablishmentErr</note>
         </trans-unit>
@@ -262594,7 +262634,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Deliver With IN Transt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2402710015 - Method 2126772001 - NamedType 3561607676" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2324853329">
-          <source>Create Transit Location %1 ?</source>
+          <source>Create Transit Location %1?</source>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Deliver With IN Transt - Method OnValidate - NamedType CreateTransitLocationQst</note>
         </trans-unit>
