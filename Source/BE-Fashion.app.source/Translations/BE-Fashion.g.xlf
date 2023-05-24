@@ -14133,6 +14133,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1639733391 - NamedType 3359841431" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The field %1 and the field %2 must not have the same value.</source>
+          <note from="Developer" annotates="general" priority="2">%1 field caption field 1, %2 field caption field 2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - NamedType MustNotHaveTheSameValueErr</note>
+        </trans-unit>
         <trans-unit id="Table 1639733391 - Field 629211186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Additional Partner ID Customer</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14227,6 +14232,11 @@
           <source>Fill Del. Qty. From IN DESADV</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Fill Del. Qty. From IN DESADV - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 2847961875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full Export Calc. Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field Full Export Calc. Schedule - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 2564358943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IN DESADV Cr. Purch. Order</source>
@@ -14362,6 +14372,11 @@
           <source>OUT INVRPT Export Schedule</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field OUT INVRPT Export Schedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1639733391 - Field 954986426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT Full Export</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner - Field OUT INVRPT Full Export - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1639733391 - Field 2894638579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>INVRPT Inventory Document Type</source>
@@ -15737,6 +15752,11 @@
           <source>Day,Week,Monthly First,Year</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Export Schedule - Field Recurrence - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1839218334 - Field 167965444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use for INVRPT Full Export</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Export Schedule - Field Use for INVRPT Full Export - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1839218334 - Field 2243045691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT INVRPT</source>
@@ -115138,6 +115158,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Create OUT INVRPT Transfer - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 164279275 - Control 954986426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the OUT INVRPT Full Export field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control OUT INVRPT Full Export - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 164279275 - Control 3044345039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -115147,6 +115172,11 @@
           <source>Specifies if OUT INVRPT-Documents will be created from Transit postings.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Create OUT INVRPT from Transit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 164279275 - Control 2847961875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Full Export Calc. Schedule field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control Full Export Calc. Schedule - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 2350871345 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the OUT INVRPT Adjustment Document Type.</source>
@@ -118843,6 +118873,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Export Schedule Card - Control Description - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2925059034 - Control 167965444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Use for INVRPT Full Export field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Export Schedule Card - Control Use for INVRPT Full Export - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2925059034 - Control 2243045691 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if used for OUT INVRPT.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -118967,6 +119002,11 @@
           <source>Specifies the Recurrence.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Export Schedule List - Control Recurrence - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2004944220 - Control 167965444 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Use for INVRPT Full Export field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Export Schedule List - Control Use for INVRPT Full Export - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2004944220 - Control 2243045691 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if export schedule is used for OUT INVRPT-documents.</source>
@@ -246443,6 +246483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Inventory Per Location - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Query 94895493 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT Full Exp. Vendors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query BET FN INVRPT Full Exp. Vend. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Query 981694483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Sales in Period</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -246457,6 +246502,11 @@
           <source>Label Print Job Bin Content</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Label Prt Job Bin Ctnt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 3025120146 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT Calc. Inv.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query BET FN OUT INVRPT Calc. Inv. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3088124465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picking Proposal Order Aggr</source>
