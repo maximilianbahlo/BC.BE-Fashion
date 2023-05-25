@@ -873,7 +873,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CreatePurchHeader(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; ReplenishmentLine_PT: Record "BET FN Replenishment Line"; var PurchHeader_PT: Record "Purchase Header"; LocationIsDirectShipment_P: Boolean)
     var
         Item_LT: Record Item;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreatePurchHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
+        if IsHandled then
+            exit;
+
         Item_LT.Get(ReplenishmentLine_PT."Item No.");
         Item_LT.TestField("Vendor No.");
 
@@ -1353,6 +1359,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPurchOrderQty(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; var PurchLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePurchHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
