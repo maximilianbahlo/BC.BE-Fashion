@@ -190,108 +190,112 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         if EarliestExportDate_P <> 0D then
             CalcEDIExportEntryList_LQ.SetRange(PostingDate_Filter, 0D, EarliestExportDate_P);
 
+        // does not work this way, these 3 check marks can be set individually
+        /*        
         CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTTransfer_Filter, true);
         CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTInventory_Filte, true);
         CalcEDIExportEntryList_LQ.SetRange(CreateOUTINVRPTAdjustment_Filt, true); //beterna TSC 22.08.2017
+        */
         CalcEDIExportEntryList_LQ.SetRange(EDIExportDocumentCrea_Filter, false);
         CalcEDIExportEntryList_LQ.SetRange(OUTSLSRPTExported_Filter, false);
         CalcEDIExportEntryList_LQ.SetRange(OUTSLSRPTCreated_Filter, false);
         CalcEDIExportEntryList_LQ.SetRange(EDIExportEntryType_Filter, EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         CalcEDIExportEntryList_LQ.Open();
+
         while CalcEDIExportEntryList_LQ.Read() do begin
+            // it is sufficient to set one of the check marks, the out invrpt entries are created based on these check marks
+            if CalcEDIExportEntryList_LQ.CreateOUTINVRPTAdjustment or CalcEDIExportEntryList_LQ.CreateOUTINVRPTInventory or CalcEDIExportEntryList_LQ.CreateOUTINVRPTTransfer then begin
+                if not EDIPartner_LT.Get(CalcEDIExportEntryList_LQ.EdiPartnerCode) then
+                    Clear(EDIPartner_LT);
 
-            if not EDIPartner_LT.Get(CalcEDIExportEntryList_LQ.EdiPartnerCode) then
-                Clear(EDIPartner_LT);
+                TempEDIExportHeader_LTT.Reset();
+                TempEDIExportHeader_LTT.SetRange("EDI Partner Code", CalcEDIExportEntryList_LQ.EdiPartnerCode);
+                TempEDIExportHeader_LTT.SetRange("Vendor No.", CalcEDIExportEntryList_LQ.VendorNo);
 
-            TempEDIExportHeader_LTT.Reset();
-            TempEDIExportHeader_LTT.SetRange("EDI Partner Code", CalcEDIExportEntryList_LQ.EdiPartnerCode);
-            TempEDIExportHeader_LTT.SetRange("Vendor No.", CalcEDIExportEntryList_LQ.VendorNo);
-
-            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document Type", CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType);
-            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document No.", CalcEDIExportEntryList_LQ.DocumentNo);
-            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Type", CalcEDIExportEntryList_LQ.OUTINVRPTType);
-
-            //beterna TSC 22.08.2017...
-            case CalcEDIExportEntryList_LQ.OUTINVRPTType of
-                EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
-                    begin
-                        TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
-                    end;
-                EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
-                    begin
-                        TempEDIExportHeader_LTT.SetRange("Transfer from Location Code", CalcEDIExportEntryList_LQ.TransferfromCode);
-                        TempEDIExportHeader_LTT.SetRange("Transfer To Location Code", CalcEDIExportEntryList_LQ.TransfertoCode);
-                    end;
-                EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
-                    begin
-                        TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
-                    end;
-            end;
-
-            /*statt:
-            if CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
-              TempEDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
-            end else begin
-              TempEDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
-              TempEDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
-            end;
-            */
-            //...beterna TSC 22.08.2017
-
-            TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcEDIExportEntryList_LQ.PostingDate);
-            TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcEDIExportEntryList_LQ.PostingDate);
-            if not TempEDIExportHeader_LTT.FindFirst() then begin
-
-                EDIExportHeader_LT.Init();
-                EDIExportHeader_LT."No." := '';
-                EDIExportHeader_LT.Insert(true);
-
-                EDIExportHeader_LT."EDI Partner Code" := CalcEDIExportEntryList_LQ.EdiPartnerCode;
-                EDIExportHeader_LT."Vendor No." := CalcEDIExportEntryList_LQ.VendorNo;
-
-                EDIExportHeader_LT."Posting Date From" := CalcEDIExportEntryList_LQ.PostingDate;
-                EDIExportHeader_LT."Posting Date To" := CalcEDIExportEntryList_LQ.PostingDate;
-
-                EDIExportHeader_LT."Document Type" := EDIExportHeader_LT."Document Type"::"OUT INVRPT";
-                EDIExportHeader_LT."OUT INVRPT Document Type" := CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType;
-                EDIExportHeader_LT."OUT INVRPT Document No." := CalcEDIExportEntryList_LQ.DocumentNo;
-                EDIExportHeader_LT."OUT INVRPT Type" := CalcEDIExportEntryList_LQ.OUTINVRPTType;
+                TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document Type", CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType);
+                TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document No.", CalcEDIExportEntryList_LQ.DocumentNo);
+                TempEDIExportHeader_LTT.SetRange("OUT INVRPT Type", CalcEDIExportEntryList_LQ.OUTINVRPTType);
 
                 //beterna TSC 22.08.2017...
                 case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                     EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
                         begin
-                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
                         end;
                     EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
                         begin
-                            EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
-                            EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
+                            TempEDIExportHeader_LTT.SetRange("Transfer from Location Code", CalcEDIExportEntryList_LQ.TransferfromCode);
+                            TempEDIExportHeader_LTT.SetRange("Transfer To Location Code", CalcEDIExportEntryList_LQ.TransfertoCode);
                         end;
                     EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
                         begin
-                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
                         end;
                 end;
 
                 /*statt:
                 if CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
-                  EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                  TempEDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
                 end else begin
-                  EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
-                  EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
+                  TempEDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
+                  TempEDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
                 end;
                 */
                 //...beterna TSC 22.08.2017
 
-                EDIExportHeader_LT.Modify();
+                TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcEDIExportEntryList_LQ.PostingDate);
+                TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcEDIExportEntryList_LQ.PostingDate);
+                if not TempEDIExportHeader_LTT.FindFirst() then begin
 
-                TempEDIExportHeader_LTT.Init();
-                TempEDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
-                TempEDIExportHeader_LTT.Insert();
+                    EDIExportHeader_LT.Init();
+                    EDIExportHeader_LT."No." := '';
+                    EDIExportHeader_LT.Insert(true);
 
+                    EDIExportHeader_LT."EDI Partner Code" := CalcEDIExportEntryList_LQ.EdiPartnerCode;
+                    EDIExportHeader_LT."Vendor No." := CalcEDIExportEntryList_LQ.VendorNo;
+
+                    EDIExportHeader_LT."Posting Date From" := CalcEDIExportEntryList_LQ.PostingDate;
+                    EDIExportHeader_LT."Posting Date To" := CalcEDIExportEntryList_LQ.PostingDate;
+
+                    EDIExportHeader_LT."Document Type" := EDIExportHeader_LT."Document Type"::"OUT INVRPT";
+                    EDIExportHeader_LT."OUT INVRPT Document Type" := CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType;
+                    EDIExportHeader_LT."OUT INVRPT Document No." := CalcEDIExportEntryList_LQ.DocumentNo;
+                    EDIExportHeader_LT."OUT INVRPT Type" := CalcEDIExportEntryList_LQ.OUTINVRPTType;
+
+                    //beterna TSC 22.08.2017...
+                    case CalcEDIExportEntryList_LQ.OUTINVRPTType of
+                        EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
+                            begin
+                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            end;
+                        EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
+                            begin
+                                EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
+                                EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
+                            end;
+                        EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
+                            begin
+                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            end;
+                    end;
+
+                    /*statt:
+                    if CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
+                      EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                    end else begin
+                      EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
+                      EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
+                    end;
+                    */
+                    //...beterna TSC 22.08.2017
+
+                    EDIExportHeader_LT.Modify();
+
+                    TempEDIExportHeader_LTT.Init();
+                    TempEDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
+                    TempEDIExportHeader_LTT.Insert();
+                end;
             end;
-
         end;
 
         TempEDIExportHeader_LTT.Reset();
