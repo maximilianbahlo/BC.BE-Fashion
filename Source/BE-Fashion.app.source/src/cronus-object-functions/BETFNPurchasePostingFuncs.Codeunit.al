@@ -494,6 +494,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                         // PurchaseHeader_PT.Modify();
                         PurchaseLineFlags_LC.SetWhseAllowOvership(true);
                         // ...beterna CLI 09.08.19
+                        PurchaseLineFlags_LC.SetSupressQuantityValidationCheck(true);
                         if Abs(PurchaseLine_LT.Quantity) - Abs(QtyToCorrect_L) <= Abs(SourceQty_L) then
                             PurchaseLine_LT.Validate(Quantity, SourceQty_L)
                         else

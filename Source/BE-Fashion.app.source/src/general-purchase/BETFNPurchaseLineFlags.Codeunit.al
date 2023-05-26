@@ -47,9 +47,19 @@ codeunit 5232637 "BET FN Purchase Line Flags"
         exit(FashionWHAllowChangeQty_G);
     end;
 
+    procedure SetSupressQuantityValidationCheck(SupressQuatityValidationCheck_P: Boolean)
+    begin
+        FashionSuprQuantityValidationCheck_G := SupressQuatityValidationCheck_P;
+    end;
+
+    procedure GetSupressQuantityValidationCheck(): Boolean
+    begin
+        exit(FashionSuprQuantityValidationCheck_G)
+    end;
+
     var
         WhseAllowOvership_G: Boolean;
         FashNoPriceActualizing_G: Boolean;
         FashionWHAllowChangeQty_G: Boolean;
-
+        FashionSuprQuantityValidationCheck_G: Boolean;
 }

@@ -401,17 +401,18 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     [EventSubscriber(ObjectType::Table, database::"Purchase Line", 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
+        // [cronus-object-functions] Fill BET FN Vendor Item No.
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-
     begin
         PurchaseLineFunctions_LC.FillBETFNVendorItemNo(Rec);
     end;
-    // OnValidateLineDiscountPercentOnAfterTestStatusOpen
+    
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateLineDiscountPercentOnAfterTestStatusOpen', '', false, false)]
     local procedure OnValidateLineDisc_FN(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
+        // [cronus-object-functions] Set Is Handled On OnValidate Line Discount Percent OnAfterTestStatusOpen
         PurchaseLineFunctions_LC.SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(PurchaseLine, IsHandled);
     end;
 
@@ -423,10 +424,24 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if IsHandled then
             exit;
 
+        // [cronus-object-functions] Check Application To Item Ledger Entry
         Result := BETFNConsignmentMgt.CheckApplToItemLedgEntry(PurchaseLine);
         IsHandled := true;
     end;
 
-
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnValidateQuantityOnBeforePurchaseLineVerifyChange', '', false, false)]
+    local procedure OnValidateQuantityOnBeforePurchaseLineVerifyChange(var PurchaseLine: Record "Purchase Line"; StatusCheckSuspended: Boolean; var IsHandled: Boolean)
+    var
+        FNPurchaseLineFlags: codeunit "BET FN Purchase Line Flags";
+    begin
+        // [cronus-object-functions] Get Supress Quantity Validation Check
+        if FNPurchaseLineFlags.GetSupressQuantityValidationCheck() then begin
+            StatusCheckSuspended := true;
+            IsHandled := true;
+        end else begin
+            StatusCheckSuspended := false;
+            IsHandled := false;
+        end;
+    end;
 }
 
