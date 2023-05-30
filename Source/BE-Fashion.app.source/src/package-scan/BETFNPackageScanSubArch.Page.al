@@ -19,6 +19,13 @@ page 5232685 "BET FN Package Scan Sub Arch"
                 {
                     ToolTip = 'Specifies the Package No.';
                     ApplicationArea = All;
+                    Visible = ShowPackageInfo;
+                }
+                field("External Document No."; Rec."External Document No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the External Document No.';
+                    Visible = ShowExternalDocNo;
                 }
                 field("Shipment No."; Rec."Shipment No.")
                 {
@@ -34,11 +41,13 @@ page 5232685 "BET FN Package Scan Sub Arch"
                 {
                     ToolTip = 'Specifies the Tracking ID.';
                     ApplicationArea = All;
+                    Visible = ShowPackageInfo;
                 }
                 field(Weight; Rec.Weight)
                 {
                     ToolTip = 'Specifies the Package Weight.';
                     ApplicationArea = All;
+                    Visible = ShowPackageInfo;
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
@@ -68,4 +77,41 @@ page 5232685 "BET FN Package Scan Sub Arch"
             }
         }
     }
+
+    actions
+    {
+        area(Processing)
+        {
+            group(Line)
+            {
+                Caption = 'Line';
+                Image = Line;
+                action(NavigatePostedInvoice)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Posted Invoice';
+                    Image = RelatedInformation;
+                    ToolTip = 'Opens the card page of the posted sales invoice for the selected line.';
+                    Visible = (Rec."Document Type" = Rec."Document Type"::"In-house Collect");
+
+                    trigger OnAction()
+                    var
+                        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                    begin
+                        BETFNPackageScanMgt.NavigatePostedInvoice(Rec);
+                    end;
+                }
+            }
+        }
+    }
+
+    var
+        ShowPackageInfo: Boolean;
+        ShowExternalDocNo: Boolean;
+
+    procedure SetVisibility(HeaderDocumentType: Enum "BET FN Package Scan Type")
+    begin
+        ShowPackageInfo := HeaderDocumentType in ["BET FN Package Scan Type"::Receive, "BET FN Package Scan Type"::Claim];
+        ShowExternalDocNo := HeaderDocumentType = "BET FN Package Scan Type"::"In-house Collect";
+    end;
 }

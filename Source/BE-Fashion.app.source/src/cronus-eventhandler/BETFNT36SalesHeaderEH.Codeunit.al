@@ -316,5 +316,14 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         // [cronus-object-functions]
         BETFNSalesHeaderFunctions.OnAfterCreateDimTableIDs_FN(SalesHeader, CallingFieldNo, TableID, No);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeValidateEvent', 'Location Code', false, false)]
+    local procedure OnBeforeValidateLocationCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [multi-channel]
+        BETFNSalesHeaderFunctions.CheckLocationForSalesChannel(Rec, true);
+    end;
 }
 

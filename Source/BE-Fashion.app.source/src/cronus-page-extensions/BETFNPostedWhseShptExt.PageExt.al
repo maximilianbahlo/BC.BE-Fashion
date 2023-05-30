@@ -350,6 +350,21 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                     end;
                 }
+                action("BET FN Send in-house collection mail")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Send in-house collection mail';
+                    ToolTip = 'Send an e-mail to the customer to inform them that their order is ready to be collected.';
+                    Image = SendMail;
+                    Visible = Rec."BET FN In-house Collection";
+
+                    trigger OnAction()
+                    var
+                        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+                    begin
+                        BETFNMultiChannelMgt.SendMailInhouseCollection(Rec, true);
+                    end;
+                }
             }
         }
         addfirst(Category_Process)

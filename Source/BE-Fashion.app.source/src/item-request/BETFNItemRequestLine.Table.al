@@ -266,11 +266,25 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
+
+            trigger OnValidate()
+            var
+                BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
+            begin
+                BETFNItemReqSourceMgt.UpdateSourceForQuantityReceived(Rec);
+            end;
         }
         field(17; "Expected Receipt Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Expected Receipt Date';
+
+            trigger OnValidate()
+            var
+                BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
+            begin
+                BETFNItemReqSourceMgt.UpdateSourceForExpectedReceiptDate(Rec);
+            end;
         }
         field(18; "Quantity Shipped"; Decimal)
         {
@@ -367,7 +381,26 @@ table 5079284 "BET FN Item Request Line"
             DataClassification = CustomerContent;
             Caption = 'Target Line No.';
         }
-
+        field(65; "Source Type"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+        }
+        field(66; "Source Subtype"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Subtype';
+        }
+        field(67; "Source No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source No.';
+        }
+        field(68; "Source Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Line No.';
+        }
         field(70; "Transfer-from Code"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -391,6 +424,12 @@ table 5079284 "BET FN Item Request Line"
             DataClassification = CustomerContent;
             Caption = 'Canceled';
 
+            trigger OnValidate()
+            var
+                BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
+            begin
+                BETFNItemReqSourceMgt.UpdateSourceLineFromLineCancel(Rec);
+            end;
         }
         field(81; "Cancel Reason Code"; Code[10])
         {
@@ -411,11 +450,17 @@ table 5079284 "BET FN Item Request Line"
         key(Key1; "Document No.", "Line No.")
         {
         }
+        key(Key2; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
+        {
+        }
     }
 
     trigger OnDelete()
+    var
+        BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
     begin
         TestStatusOpen();
+        BETFNItemReqSourceMgt.UpdateSourceLineFromDelete(Rec);
     end;
 
     trigger OnInsert()

@@ -32,12 +32,12 @@ page 5232575 "BET FN Package Scan"
                     trigger OnValidate(Value: Text)
                     var
                         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
-                        PackageNo: Code[20];
+                        ScannedNo: Code[20];
                     begin
                         Rec.Modify(true);
-                        PackageNo := Value;
+                        ScannedNo := Value;
 
-                        BETFNPackageScanMgt.InsertPackageFromScanfield(PackageNo, Rec, Cancel);
+                        BETFNPackageScanMgt.CallInsertFromScanfield(ScannedNo, Rec, Cancel);
 
                         Cancel := false;
                         CurrPage.Update(false);
@@ -124,6 +124,8 @@ page 5232575 "BET FN Package Scan"
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
     begin
         Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId()));
+
+        CurrPage.Packages.Page.SetVisibility(Rec."Document Type");
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean

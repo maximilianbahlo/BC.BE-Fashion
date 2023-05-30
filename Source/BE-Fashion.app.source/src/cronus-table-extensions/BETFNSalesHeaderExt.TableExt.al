@@ -491,7 +491,12 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             TableRelation = "BET FN Sales Channel";
 
             trigger OnValidate()
+            var
+                BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
             begin
+                BETFNSalesHeaderFunctions.CheckLocationForSalesChannel(Rec, true);
+                BETFNSalesHeaderFunctions.SetSalesChannelValues(Rec);
+
                 CreateDim(
                     Database::Customer, "Bill-to Customer No.",
                     Database::"Salesperson/Purchaser", "Salesperson Code",
@@ -499,6 +504,16 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     Database::"Responsibility Center", "Responsibility Center",
                     Database::"Customer Templ.", "Bill-to Customer Templ. Code");
             end;
+        }
+        field(5079291; "BET FN Create WS on Release"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Create Warehouse Shipment on Release';
+        }
+        field(5079292; "BET FN In-house Collection"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'In-house Collection';
         }
         field(5079360; "BET FN Created From Commission"; Boolean)
         {

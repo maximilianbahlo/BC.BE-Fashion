@@ -89,9 +89,13 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     local procedure OnAfterCreatePostedShptHeader_FN(var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
     begin
         // [value-added-services]
         BETFNValueAddedServMgt_LC.VASWhseShptHeader2PostedWhseShptHeader(WarehouseShipmentHeader, PostedWhseShptHeader);
+
+        // [multi-channel]
+        BETFNMultiChannelMgt.SendMailInhouseCollection(PostedWhseShptHeader, false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", 'OnBeforeRun', '', false, false)]

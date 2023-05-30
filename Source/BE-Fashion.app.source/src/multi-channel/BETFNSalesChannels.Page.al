@@ -31,6 +31,36 @@ page 5232573 "BET FN Sales Channels"
                     ToolTip = 'Specifies whether to use the Receiving Address.';
                     ApplicationArea = All;
                 }
+                field("Create Whse. Shpmt. on Release"; Rec."Create Whse. Shpmt. on Release")
+                {
+                    ToolTip = 'Specifies that a Warehouse Shipment is created automatically on Release. Locations used in combination with this Sales Channel need to have the "Require Shipment" flag.';
+                    ApplicationArea = All;
+                }
+                field("Require Availability Check"; Rec."Require Availability Check")
+                {
+                    ToolTip = 'Specifies that order types used in combination with this Sales Channel need to have the "Check Availability" flag.';
+                    ApplicationArea = All;
+                }
+                field("In-house Collection"; Rec."In-house Collection")
+                {
+                    ToolTip = 'Specifies that the wares will be collected in-house, so they do not need to leave the store.';
+                    ApplicationArea = All;
+                }
+                field("Default Order Type"; Rec."Default Order Type")
+                {
+                    ToolTip = 'Specifies the Order Type (variable) to use when creating Sales Orders via the Sales Channel.';
+                    ApplicationArea = All;
+                }
+                field("Default Shipping Agent Code"; Rec."Default Shipping Agent Code")
+                {
+                    ToolTip = 'Specifies the Shipping Agent Code to use when creating Sales Orders via the Sales Channel.';
+                    ApplicationArea = All;
+                }
+                field("Send Mails from BC"; Rec."Send Mails from BC")
+                {
+                    ToolTip = 'Specifies whether to send mails directly from Business Central.';
+                    ApplicationArea = All;
+                }
             }
         }
     }

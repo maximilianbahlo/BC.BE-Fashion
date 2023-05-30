@@ -8,4 +8,16 @@ enumextension 5079210 "BET FN Report Sel. Usage Ext." extends "Report Selection 
     {
         Caption = 'Pack.Rec.';
     }
+    value(5079201; "BET FN Inh.Coll.")
+    {
+        Caption = 'Inh.Coll.';
+    }
+    value(5079202; "BET FN Req.Start")
+    {
+        Caption = 'Req.Start';
+    }
+    value(5079203; "BET FN Req.Fail")
+    {
+        Caption = 'Req.Fail';
+    }
 }

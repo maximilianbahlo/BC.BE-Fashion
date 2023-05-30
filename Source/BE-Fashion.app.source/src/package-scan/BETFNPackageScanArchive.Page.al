@@ -87,7 +87,7 @@ page 5232669 "BET FN Package Scan Archive"
                 Caption = 'Print Claim confirmation';
                 Image = PrintAcknowledgement;
                 ToolTip = 'Print the Claim confirmation document including the package contents to be signed by the consignee.';
-                Enabled = (Rec."Document Type" = Rec."Document Type"::Claim);
+                Visible = (Rec."Document Type" = Rec."Document Type"::Claim);
 
                 trigger OnAction()
                 var
@@ -109,4 +109,9 @@ page 5232669 "BET FN Package Scan Archive"
             }
         }
     }
+
+    trigger OnOpenPage()
+    begin
+        CurrPage.Packages.Page.SetVisibility(Rec."Document Type");
+    end;
 }

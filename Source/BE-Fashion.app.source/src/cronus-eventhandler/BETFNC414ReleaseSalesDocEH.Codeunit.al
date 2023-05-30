@@ -41,6 +41,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
     begin
         if not PreviewMode then begin
             // [commission] Provisionszeilen erstellen.
@@ -59,6 +60,10 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         // [prepayment] Create warehouse request.
         if not PreviewMode then
             BETFNPrepaymentFashionMgt.CreateWhseRequestForPendingPrepayment(SalesHeader);
+
+        // [multi-channel] Create Warehouse Shipment.
+        if not PreviewMode then
+            BETFNMultiChannelMgt.CheckCreateWhseShipmentForSalesOrder(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReopenSalesDoc', '', false, false)]
@@ -116,7 +121,6 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC.OnPerformManualReleaseOnBeforeTestSalesPrepayment(SalesHeader, PreviewMode, IsHandled);
     end;
 
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnCodeOnAfterCalcShouldSetStatusPrepayment', '', false, false)]
     local procedure OnCodeOnAfterCalcShouldSetStatusPrepayment_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
     var
@@ -124,6 +128,15 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     begin
         // Anpassungen FN Prüfungen für Prepayment.
         ReleaseSalesDocumentFcts_LC.OnCodeOnAfterCalcShouldSetStatusPrepayment(SalesHeader, PreviewMode, ShouldSetStatusPrepayment);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeModifySalesDoc', '', false, false)]
+    local procedure OnBeforeModifySalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
+    var
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+    begin
+        // [multi-channel] Check Availability / Item Request.
+        BETFNMultiChannelMgt.CheckAvailabilityWithItemRequest(SalesHeader, IsHandled);
     end;
 }
 

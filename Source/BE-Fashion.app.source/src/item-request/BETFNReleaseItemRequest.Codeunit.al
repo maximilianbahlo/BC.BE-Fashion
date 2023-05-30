@@ -10,6 +10,7 @@ codeunit 5079296 "BET FN Release Item Request"
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        TryFromLocation: Boolean;
 
     trigger OnRun()
     begin
@@ -34,10 +35,12 @@ codeunit 5079296 "BET FN Release Item Request"
         BETFNItemRequestLine.SetFilter("Transfer-from Code", '=%1', '');
         if not BETFNItemRequestLine.IsEmpty then begin
             // calculate transfer-from location
-            CheckItemRequestFields(BETFNItemRequestHeader, true);
+            if not CheckItemRequestFields(BETFNItemRequestHeader, true) then
+                exit;
         end else begin
             // use existing transfer-from location
-            CheckItemRequestFields(BETFNItemRequestHeader, false);
+            if not CheckItemRequestFields(BETFNItemRequestHeader, false) then
+                exit;
         end;
 
         BETFNItemRequestHeader.Status := BETFNItemRequestHeader.Status::Released;
@@ -62,7 +65,7 @@ codeunit 5079296 "BET FN Release Item Request"
         ResetItemRequestLines(BETFNItemRequestHeader);
     end;
 
-    local procedure CheckItemRequestFields(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; CalcFromLocation: Boolean)
+    local procedure CheckItemRequestFields(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; CalcFromLocation: Boolean): Boolean
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
@@ -111,22 +114,26 @@ codeunit 5079296 "BET FN Release Item Request"
 
         // Calculate the transfer location
         if CalcFromLocation then
-            CalcTransferFromLocations(BETFNItemRequestHeader);
+            if not CalcTransferFromLocations(BETFNItemRequestHeader, not TryFromLocation) then
+                exit(false);
 
         BETFNItemRequestHeader.Modify();
 
         BETFNDialogMgt.CloseDialog();
+
+        exit(true);
     end;
 
     /// <summary>
     /// Find a transfer-from location
     /// </summary>
     /// <param name="BETFNItemRequestHeader"></param>
-    local procedure CalcTransferFromLocations(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    local procedure CalcTransferFromLocations(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; WithError: Boolean): Boolean
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         LocationCode: Code[10];
         NoAvailabilityErr: Label 'No new transfer-from location code found for item %1 with colour %2, size run %3 and size %4. The item is not available.', Comment = '%1: item, %2: colour, %3: size run, %4: size';
+        HasError: Boolean;
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
@@ -136,12 +143,17 @@ codeunit 5079296 "BET FN Release Item Request"
                 BETFNItemRequestLine.Validate("Transfer-from Code", LocationCode);
                 BETFNItemRequestLine.Modify();
 
-                if BETFNItemRequestLine."Transfer-from Code" = '' then begin
-                    Error(NoAvailabilityErr, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size);
+                if (BETFNItemRequestLine."Transfer-from Code" = '') then begin
+                    if WithError then
+                        Error(NoAvailabilityErr, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size)
+                    else
+                        HasError := true;
                 end;
 
             until BETFNItemRequestLine.Next() = 0;
         end;
+
+        exit(not HasError);
     end;
 
     local procedure CheckLines(BETFNItemRequestHeader: Record "BET FN Item Request Header")
@@ -246,5 +258,10 @@ codeunit 5079296 "BET FN Release Item Request"
     begin
         BETFNItemRequestSetup.Get();
         BETFNItemRequestLocation := BETFNItemRequestSetup."Tranfer-from Location Calc."::Default;
+    end;
+
+    procedure SetTryFromLocation(NewTryFromLocation: Boolean)
+    begin
+        TryFromLocation := NewTryFromLocation;
     end;
 }

@@ -61,12 +61,29 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     end;
 
     /// <summary>
+    /// Calling function to add a line to or remove a line from a Package Scan Header, based on the scanned information and the document type.
+    /// </summary>
+    /// <param name="ScannedNo">The scanned number or code.</param>
+    /// <param name="BETFNPackageScanHeader">The Package Scan Header to be modified.</param>
+    /// <param name="Cancel">If true a line will be removed, if false a line will be added.</param>
+    procedure CallInsertFromScanfield(ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
+    begin
+        case BETFNPackageScanHeader."Document Type" of
+            "BET FN Package Scan Type"::Receive,
+            "BET FN Package Scan Type"::Claim:
+                InsertPackageFromScanfield(ScannedNo, BETFNPackageScanHeader, Cancel);
+            "BET FN Package Scan Type"::"In-house Collect":
+                InsertWhseShipmentFromScanfield(ScannedNo, BETFNPackageScanHeader, Cancel);
+        end;
+    end;
+
+    /// <summary>
     /// Inserts a scanned package as a new line of the Package Scan Header or removes an already scanned package.
     /// </summary>
     /// <param name="PackageNo">The scanned package no.</param>
     /// <param name="BETFNPackageScanHeader">The Package Scan Header to add the package to.</param>
     /// <param name="Cancel">If true the package will be removed, if false the package will be added.</param>
-    procedure InsertPackageFromScanfield(PackageNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
+    local procedure InsertPackageFromScanfield(ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
@@ -75,26 +92,26 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         PackageScannedErr: Label 'Package %1 was already scanned.', Comment = '%1: Package ID';
         CancellationErr: Label 'Package %1 was not scanned yet and cannot be cancelled.', Comment = '%1: Package ID';
     begin
-        if PackageNo = '' then
+        if ScannedNo = '' then
             exit;
 
-        if not BETFNPackageHeaderArchive.Get(PackageNo) then
-            Error(PackageNotFoundErr, PackageNo);
+        if not BETFNPackageHeaderArchive.Get(ScannedNo) then
+            Error(PackageNotFoundErr, ScannedNo);
 
         CheckScannedPackage(BETFNPackageHeaderArchive, BETFNPackageScanHeader, true);
 
         BETFNPackageScanLine.Reset();
         BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
         BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
-        BETFNPackageScanLine.SetRange("Package No.", PackageNo);
+        BETFNPackageScanLine.SetRange("Package No.", ScannedNo);
         if BETFNPackageScanLine.FindFirst() then begin  //Package scanned already
             if Cancel then
                 BETFNPackageScanLine.Delete()
             else
-                Error(PackageScannedErr, PackageNo);
+                Error(PackageScannedErr, ScannedNo);
         end else begin                                  //Package not scanned yet
             if Cancel then
-                Error(CancellationErr, PackageNo);
+                Error(CancellationErr, ScannedNo);
 
             BETFNPackageScanLine.SetRange("Package No.");
 
@@ -175,6 +192,114 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     end;
 
     /// <summary>
+    /// Inserts a scanned warehouse shipment as a new line of the Package Scan Header, using the External Document No. as a reference, or removes an already scanned warehouse shipment.
+    /// </summary>
+    /// <param name="ScannedNo">The scanned external document no.</param>
+    /// <param name="BETFNPackageScanHeader">The Package Scan Header to add the warehouse shipment to.</param>
+    /// <param name="Cancel">If true the warehouse shipment will be removed, if false the warehouse shipment will be added.</param>
+    local procedure InsertWhseShipmentFromScanfield(ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        BETFNPackageScanLine: Record "BET FN Package Scan Line";
+        NextLineNo: Integer;
+        OrderNotFoundErr: Label 'There is no posted warehouse shipment with no. %1.', Comment = '%1: Posted Whse. Shipment Header No.';
+        NoInhouseCollectionErr: Label 'The scanned posted warehouse shipment is not marked for in-house collection.';
+        AlreadyScannedErr: Label 'Code %1 was already scanned.', Comment = '%1: External Document No.';
+        CancellationErr: Label 'Code %1 was not scanned yet and cannot be cancelled.', Comment = '%1: External Document No.';
+    begin
+        if ScannedNo = '' then
+            exit;
+
+        if not PostedWhseShipmentHeader.Get(ScannedNo) then
+            Error(OrderNotFoundErr, ScannedNo);
+
+        if not (PostedWhseShipmentHeader."BET FN In-house Collection") then
+            Error(NoInhouseCollectionErr, ScannedNo);
+
+        CheckPostedWhseShipment(PostedWhseShipmentHeader, BETFNPackageScanHeader, true);
+
+        BETFNPackageScanLine.Reset();
+        BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
+        BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
+        BETFNPackageScanLine.SetRange("External Document No.", ScannedNo);
+        if BETFNPackageScanLine.FindFirst() then begin  //External Document No. scanned already
+            if Cancel then
+                BETFNPackageScanLine.Delete()
+            else
+                Error(AlreadyScannedErr, ScannedNo);
+        end else begin                                  //External Document No. not scanned yet
+            if Cancel then
+                Error(CancellationErr, ScannedNo);
+
+            BETFNPackageScanLine.SetRange("External Document No.");
+
+            BETFNPackageScanLine.LockTable();
+            if BETFNPackageScanLine.FindLast() then
+                NextLineNo := BETFNPackageScanLine."Line No." + 10000
+            else
+                NextLineNo := 10000;
+
+            BETFNPackageScanLine.Init();
+            BETFNPackageScanLine."Document No." := BETFNPackageScanHeader."No.";
+            BETFNPackageScanLine."Document Type" := BETFNPackageScanHeader."Document Type";
+            BETFNPackageScanLine."Line No." := NextLineNo;
+            BETFNPackageScanLine."Shipment No." := PostedWhseShipmentHeader."Whse. Shipment No.";
+            BETFNPackageScanLine."External Document No." := PostedWhseShipmentHeader."External Document No.";
+            BETFNPackageScanLine."Location Code" := BETFNPackageScanHeader."Location Code";
+            BETFNPackageScanLine."Ship-to Name" := PostedWhseShipmentHeader."BET FN Ship To Name";
+            BETFNPackageScanLine."Ship-to Name 2" := PostedWhseShipmentHeader."BET FN Ship To Name 2";
+            BETFNPackageScanLine."Ship-to Address" := PostedWhseShipmentHeader."BET FN Ship To Address";
+            BETFNPackageScanLine."Ship-to Address 2" := PostedWhseShipmentHeader."BET FN Ship To Address 2";
+            BETFNPackageScanLine."Ship-to City" := PostedWhseShipmentHeader."BET FN Ship To City";
+            BETFNPackageScanLine."Ship-to Contact" := PostedWhseShipmentHeader."BET FN Ship To Contact";
+            BETFNPackageScanLine."Ship-to Post Code" := PostedWhseShipmentHeader."BET FN Ship To Posting Code";
+            BETFNPackageScanLine."Ship-to County" := PostedWhseShipmentHeader."BET FN Ship To County";
+            BETFNPackageScanLine."Ship-to Country/Region Code" := PostedWhseShipmentHeader."BET FN Ship To Cntry Rgn Code";
+            BETFNPackageScanLine."Destination No." := PostedWhseShipmentHeader."BET FN Destination No";
+            BETFNPackageScanLine."Ship-to Code" := PostedWhseShipmentHeader."BET FN Ship To Code";
+            BETFNPackageScanLine.Insert(true);
+        end;
+
+        BETFNPackageScanHeader.Modify(false);
+    end;
+
+    /// <summary>
+    /// Checks a scanned posted warehouse shipment before inserting it into the Package Scan document. Uses either Error messages or the return parameter as a result.
+    /// </summary>
+    /// <param name="PostedWhseShipmentHeader">The scanned Posted Whse. Shipment Header record to be checked.</param>
+    /// <param name="BETFNPackageScanHeader">The Package Scan Header the posted warehouse shipment was scanned into. May be modified during the checking process.</param>
+    /// <param name="ThrowError">If true, the function will throw an Error message for a failed check. If false, the result can be deduced from the return value.</param>
+    /// <returns>Returns true if all checks were passed, returns false if at least one check failed.</returns>
+    local procedure CheckPostedWhseShipment(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean;
+    var
+        LocationMismatchErr: Label 'Location of the posted warehouse shipment (%1) does not match that of the current document (%2).', Comment = '%1: Location Code, %2: Current Location Code';
+        AlreadyCollectedErr: Label 'Posted Warehouse Shipment %1 is already marked as having been collected.', Comment = '%1: External Document No.';
+    begin
+        if BETFNPackageScanHeader."Location Code" = '' then begin
+            BETFNPackageScanHeader."Location Code" := PostedWhseShipmentHeader."Location Code";
+        end else begin
+            if PostedWhseShipmentHeader."Location Code" <> BETFNPackageScanHeader."Location Code" then begin
+                if ThrowError then
+                    Error(LocationMismatchErr, PostedWhseShipmentHeader."Location Code", BETFNPackageScanHeader."Location Code")
+                else
+                    exit(false);
+            end;
+        end;
+
+        case true of
+            (BETFNPackageScanHeader."Document Type" = BETFNPackageScanHeader."Document Type"::"In-house Collect") and PostedWhseShipmentHeader."BET FN Collected":
+                begin
+                    if ThrowError then
+                        Error(AlreadyCollectedErr, PostedWhseShipmentHeader."External Document No.")
+                    else
+                        exit(false);
+                end;
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
     /// Finish the Package Scan, process the scanned packages and archive the document.
     /// </summary>
     /// <param name="BETFNPackageScanHeader">Record "BET FN Package Scan Header".</param>
@@ -183,8 +308,9 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     var
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
         BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch";
-        ConfirmFinishQst: Label 'Do you want to finish the scan and process %1 package(s)?', Comment = '%1: Package Count';
-        NoPackagesMsg: Label 'No packages were scanned.';
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        ConfirmFinishQst: Label 'Do you want to finish the scan and process %1 line(s)?', Comment = '%1: Line Count';
+        NoPackagesMsg: Label 'There are no lines to process.';
     begin
         BETFNPackageScanLine.Reset();
         BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
@@ -194,9 +320,18 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                 if not Confirm(ConfirmFinishQst, false, BETFNPackageScanLine.Count()) then
                     exit;
 
-            repeat
-                SetFlagOnPackageArchive(BETFNPackageScanLine."Package No.", BETFNPackageScanLine."Document Type");
-            until BETFNPackageScanLine.Next() = 0;
+            case
+                BETFNPackageScanHeader."Document Type" of
+                "BET FN Package Scan Type"::Receive,
+                "BET FN Package Scan Type"::Claim:
+                    repeat
+                        SetFlagOnPackageArchive(BETFNPackageScanLine."Package No.", BETFNPackageScanLine."Document Type");
+                    until BETFNPackageScanLine.Next() = 0;
+                "BET FN Package Scan Type"::"In-house Collect":
+                    repeat
+                        SetFlagOnPostedWhseShipment(BETFNPackageScanLine."Shipment No.");
+                    until BETFNPackageScanLine.Next() = 0;
+            end;
 
             BETFNPackageScanHdrArch.ArchivePackageScan(BETFNPackageScanHeader, BETFNPackageScanHdrArch);
             Commit();
@@ -206,6 +341,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                     BatchSendMailsReceiveForPackageScanArchive(BETFNPackageScanHdrArch);
                 "BET FN Package Scan Type"::Claim:
                     PrintClaimDocumentForPackageScanArchive(BETFNPackageScanHdrArch, false);
+                "BET FN Package Scan Type"::"In-house Collect":
+                    BETFNMultiChannelMgt.PostProcessInHouseCollection(BETFNPackageScanHdrArch);
             end;
         end else begin
             if WithConfirm then
@@ -240,6 +377,25 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         end;
 
         BETFNPackageHeaderArchive.Modify();
+    end;
+
+    /// <summary>
+    /// Marks a Posted Whse. Shipment Header as being collected.
+    /// </summary>
+    /// <param name="ShipmentNo">Warehouse Shipment number of the Posted Warehouse Shipment to be modified.</param>
+    procedure SetFlagOnPostedWhseShipment(ShipmentNo: Code[20])
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+    begin
+        PostedWhseShipmentHeader.Reset();
+        PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", ShipmentNo);
+        PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);
+        PostedWhseShipmentHeader.FindFirst();
+
+        PostedWhseShipmentHeader."BET FN Collected" := true;
+        PostedWhseShipmentHeader."BET FN Collection Date" := WorkDate();
+
+        PostedWhseShipmentHeader.Modify();
     end;
 
     /// <summary>
@@ -371,5 +527,27 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         end;
 
         exit(true);
+    end;
+
+    /// <summary>
+    /// Navigate to the Posted Sales Invoice from a Package Scan Archive (line).
+    /// </summary>
+    /// <param name="BETFNPackageScanLineArch">Record "BET FN Package Scan Line Arch".</param>
+    procedure NavigatePostedInvoice(BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch")
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", BETFNPackageScanLineArch."Shipment No.");
+        PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);
+        PostedWhseShipmentHeader.FindFirst();
+
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
+        if SalesInvoiceLine.FindFirst() then begin
+            SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
+            Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader);
+        end;
     end;
 }

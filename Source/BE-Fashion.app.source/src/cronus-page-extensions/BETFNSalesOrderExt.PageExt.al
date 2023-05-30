@@ -582,6 +582,17 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, false);
                 end;
             }
+            action("BET FN Item Request")
+            {
+                ApplicationArea = All;
+                Caption = 'Item Requests';
+                ToolTip = 'Item Requests';
+                Image = CheckList;
+                RunObject = Page "BET FN Item Requests";
+                RunPageLink = "Source Type" = const(37),
+                              "Source Subtype" = const(1),
+                              "Source No." = field("No.");
+            }
         }
 
         modify(Invoices)
@@ -993,7 +1004,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             group("BET FN Print")
             {
-                Caption = 'Print';
+                Caption = 'Print/Send';
                 action("BET FN Create Shipping Label")
                 {
                     ApplicationArea = All;
@@ -1012,6 +1023,21 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         CheckLicence();
 
                         SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
+                    end;
+                }
+                action("BET FN Send item request mail")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Send item request info mail';
+                    ToolTip = 'Send an e-mail to the customer to inform them about existing item requests.';
+                    Image = SendMail;
+                    Visible = Rec."BET FN In-house Collection";
+
+                    trigger OnAction()
+                    var
+                        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+                    begin
+                        BETFNMultiChannelMgt.SendMailItemRequest(Rec, false, true);
                     end;
                 }
             }

@@ -184,6 +184,33 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(65; "Sales Orders for Collect"; Integer)
+        {
+            CalcFormula = Count("Sales Header" where("Document Type" = const(Order),
+                                                     Status = const(Open),
+                                                     "BET FN In-house Collection" = const(true),
+                                                     "Location Code" = field("Location Filter")));
+            Caption = 'Sales Orders for In-house Collection';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(66; "Warehouse Shipments to pick"; Integer)
+        {
+            CalcFormula = Count("Warehouse Shipment Header" where("BET FN In-house Collection" = const(true),
+                                                                  "Location Code" = field("Location Filter")));
+            Caption = 'Warehouse Shipments to pick';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(67; "Posted WS to collect"; Integer)
+        {
+            CalcFormula = Count("Posted Whse. Shipment Header" where("BET FN In-house Collection" = const(true),
+                                                                     "BET FN Collected" = const(false),
+                                                                     "Location Code" = field("Location Filter")));
+            Caption = 'Posted Warehouse Shipments to collect';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(70; "Item Request To Ship"; Integer)
         {
             CalcFormula = Count("Transfer Header" where("BET FN Source Type2" = const("Item Request"),

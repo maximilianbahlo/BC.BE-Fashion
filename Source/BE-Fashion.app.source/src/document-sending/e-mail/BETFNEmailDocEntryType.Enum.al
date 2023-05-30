@@ -38,4 +38,28 @@ enum 5079235 "BET FN Email Doc. Entry Type"
     {
         Caption = 'Received Package';
     }
+
+    /// <summary>
+    /// The document entry type to define email document entries for in-house collections.
+    /// </summary>
+    value(4; "Inh.Coll.")
+    {
+        Caption = 'In-house Collection';
+    }
+
+    /// <summary>
+    /// The document entry type to define email document entries for started item requests.
+    /// </summary>
+    value(5; "Req.Start")
+    {
+        Caption = 'Item Request Start';
+    }
+
+    /// <summary>
+    /// The document entry type to define email document entries for failed item requests.
+    /// </summary>
+    value(6; "Req.Fail")
+    {
+        Caption = 'Item Request Fail';
+    }
 }

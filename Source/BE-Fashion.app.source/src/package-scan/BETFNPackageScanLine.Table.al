@@ -131,6 +131,11 @@ table 5079299 "BET FN Package Scan Line"
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
         }
+        field(26; "External Document No."; Code[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'External Document No.';
+        }
     }
     keys
     {

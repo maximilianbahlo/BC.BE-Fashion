@@ -836,6 +836,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Whse.Ship.FreigtCost Line No.';
         }
+        field(5079420; "BET FN Quantity in Request"; Decimal)
+        {
+            Caption = 'Quantity in Item Request';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+        }
         #region [intercompany]
         field(5232600; "BET FN Intercompany Source Co"; Text[30])
         {

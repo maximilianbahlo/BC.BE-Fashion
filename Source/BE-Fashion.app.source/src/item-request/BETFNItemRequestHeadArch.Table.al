@@ -168,6 +168,16 @@ table 5079289 "BET FN Item Request Head Arch"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(70; "Source Type"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+        }
+        field(71; "Source Subtype"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Subtype';
+        }
         field(200; "Time Archived"; Time)
         {
             Caption = 'Time Archived';

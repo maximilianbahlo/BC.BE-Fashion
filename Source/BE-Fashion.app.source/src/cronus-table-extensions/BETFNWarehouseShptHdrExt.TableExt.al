@@ -285,6 +285,11 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             TableRelation = "Country/Region";
         }
         #endregion [receiving-address]
+        field(5079290; "BET FN In-house Collection"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'In-house Collection';
+        }
         field(5079300; "BET FN Prepayment Necessary"; Boolean)
         {
             DataClassification = CustomerContent;

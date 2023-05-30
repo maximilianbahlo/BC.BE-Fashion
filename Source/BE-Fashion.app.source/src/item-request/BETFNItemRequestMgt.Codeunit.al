@@ -449,4 +449,80 @@ codeunit 5079295 "BET FN Item Request Mgt"
         ItemRequestHeader.Insert(true);
     end;
 
+    /// <summary>
+    /// Checks if an Item Request Line exists, based on a source type, subtype, no. and line no.
+    /// </summary>
+    /// <param name="SourceType">The Source Type of the Item Request Line.</param>
+    /// <param name="SourceSubtype">The Source Subtype of the Item Request Line.</param>
+    /// <param name="SourceNo">The Source No. of the Item Request Line.</param>
+    /// <param name="SourceLineNo">The Source Line No. of the Item Request Line.</param>
+    /// <returns>Returns true if an Item Request Line was found, otherwise returns false.</returns>
+    procedure ItemRequestLineExists(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; SourceLineNo: Integer): Boolean
+    var
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+    begin
+        BETFNItemRequestLine.Reset();
+        BETFNItemRequestLine.SetRange("Source Type", SourceType);
+        BETFNItemRequestLine.SetRange("Source Subtype", SourceSubtype);
+        BETFNItemRequestLine.SetRange("Source No.", SourceNo);
+        BETFNItemRequestLine.SetRange("Source Line No.", SourceLineNo);
+        exit(not BETFNItemRequestLine.IsEmpty());
+    end;
+
+    /// <summary>
+    /// Creates an Item Request Line for a Sales Line and a requested quantity. Creates a new Item Request Header if necessary.
+    /// </summary>
+    /// <param name="SalesLine">The Sales Header of the Sales Line.</param>/// 
+    /// <param name="SalesLine">The Sales Line for which to create the Item Request Line.</param>
+    /// <param name="Quantity">The requested quantity.</param>
+    /// <param name="BETFNItemRequestLine">The created Item Request Line.</param>
+    procedure CreateItemRequestLineFromSalesLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; Quantity: Decimal; var BETFNItemRequestLine: Record "BET FN Item Request Line")
+    var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        NextLineNo: Integer;
+    begin
+        BETFNItemRequestHeader.Reset();
+        BETFNItemRequestHeader.SetRange("Source Type", Database::"Sales Line");
+        BETFNItemRequestHeader.SetRange("Source Subtype", SalesLine."Document Type");
+        BETFNItemRequestHeader.SetRange("Source No.", SalesLine."Document No.");
+        BETFNItemRequestHeader.SetRange(Status, "BET FN Item Request Status"::Open);
+        if not BETFNItemRequestHeader.FindFirst() then begin
+            SalesHeader.TestField("Sell-to Contact No.");
+
+            BETFNItemRequestHeader.Init();
+            BETFNItemRequestHeader.Insert(true);
+
+            BETFNItemRequestHeader."Order Date" := WorkDate();
+            BETFNItemRequestHeader."Location Code" := SalesLine."Location Code";
+            BETFNItemRequestHeader.Validate("Contact No.", SalesHeader."Sell-to Contact No.");
+            BETFNItemRequestHeader."Source Type" := Database::"Sales Line";
+            BETFNItemRequestHeader."Source Subtype" := SalesLine."Document Type";
+            BETFNItemRequestHeader."Source No." := SalesLine."Document No.";
+            BETFNItemRequestHeader.Modify(false);
+        end;
+
+        BETFNItemRequestLine.Reset();
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+        BETFNItemRequestLine.LockTable();
+        if BETFNItemRequestLine.FindLast() then
+            NextLineNo := BETFNItemRequestLine."Line No." + 10000
+        else
+            NextLineNo := 10000;
+
+        BETFNItemRequestLine.Init();
+        BETFNItemRequestLine."Document No." := BETFNItemRequestHeader."No.";
+        BETFNItemRequestLine."Line No." := NextLineNo;
+
+        BETFNItemRequestLine.Validate(Type, BETFNItemRequestLine.Type::Item);
+        BETFNItemRequestLine.Validate("Item No.", SalesLine."No.");
+        BETFNItemRequestLine.Validate("Variant Code", SalesLine."Variant Code");
+        BETFNItemRequestLine.Validate(Quantity, 1);
+
+        BETFNItemRequestLine."Source Type" := Database::"Sales Line";
+        BETFNItemRequestLine."Source Subtype" := SalesLine."Document Type";
+        BETFNItemRequestLine."Source No." := SalesLine."Document No.";
+        BETFNItemRequestLine."Source Line No." := SalesLine."Line No.";
+
+        BETFNItemRequestLine.Insert(true);
+    end;
 }

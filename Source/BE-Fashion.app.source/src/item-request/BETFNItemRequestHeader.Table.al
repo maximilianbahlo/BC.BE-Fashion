@@ -367,6 +367,21 @@ table 5079283 "BET FN Item Request Header"
                 TestStatusOpen();
             end;
         }
+        field(70; "Source Type"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+        }
+        field(71; "Source Subtype"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Subtype';
+        }
+        field(72; "Source No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source No.';
+        }
         field(204; "Doc. No. Occurrence"; Integer)
         {
             Caption = 'Doc. No. Occurrence';
@@ -386,6 +401,9 @@ table 5079283 "BET FN Item Request Header"
         key(Key1; "No.")
         {
             Clustered = true;
+        }
+        key(Key2; "Source Type", "Source Subtype", "Source No.")
+        {
         }
     }
 
@@ -410,9 +428,10 @@ table 5079283 "BET FN Item Request Header"
         // Delete Lines
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", "No.");
-        BETFNItemRequestLine.LockTable();
-        if not BETFNItemRequestLine.IsEmpty() then
-            BETFNItemRequestLine.DeleteAll();
+        if BETFNItemRequestLine.FindSet(true, false) then
+            repeat
+                BETFNItemRequestLine.Delete(true);
+            until BETFNItemRequestLine.Next() = 0;
 
         // Delete Transfer Order Rejections
         BETFNTransferOrderRejections.Reset();

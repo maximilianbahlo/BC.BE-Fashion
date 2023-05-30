@@ -131,6 +131,11 @@ table 5079300 "BET FN Package Scan Line Arch"
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
         }
+        field(26; "External Document No."; Code[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'External Document No.';
+        }
         field(100; "Archived at Date"; Date)
         {
             DataClassification = CustomerContent;

@@ -366,11 +366,11 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine.LockTable();
         if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then
             if BETFNItemRequestLine."Outstanding Quantity" > 0 then begin
-                BETFNItemRequestLine.Canceled := true;
                 BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine."Canceled Quantity" + TransferLine."Outstanding Quantity";
                 BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine."Outstanding Quantity" - BETFNItemRequestLine."Canceled Quantity";
                 BETFNItemRequestLine."Cancel Reason Code" := TransferLine."BET FN Cancel Reason Code";
                 BETFNItemRequestLine."Transfer-from Code" := '';
+                BETFNItemRequestLine.Validate(Canceled, true);
                 BETFNItemRequestLine.Modify();
 
                 SetCanceledOnItemRequestHeader(BETFNItemRequestLine."Document No.");

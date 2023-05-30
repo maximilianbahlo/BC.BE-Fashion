@@ -383,14 +383,17 @@ codeunit 5079207 "BET FN Email Document Mgt"
         TempEmailItem: Record "Email Item" temporary;
         ReportSelections: Record "Report Selections";
         TempReportSelections: Record "Report Selections" temporary;
+        SalesHeader: Record "Sales Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         DocumentMailing: Codeunit "Document-Mailing";
         FileManagement: Codeunit "File Management";
         MailManagement: Codeunit "Mail Management";
         ReportDistributionMgt: Codeunit "Report Distribution Management";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         AttachmentBlob: Codeunit "Temp Blob";
         BodyBlob: Codeunit "Temp Blob";
         SourceRecord: RecordRef;
@@ -412,6 +415,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailSubject: Text[250];
         FileName: Text[250];
         RecPackageDocNameLbl: Label 'Received Package';
+        InhouseCollectionDocNameLbl: Label 'Order';
+        ItemReqDocNameLbl: Label 'Order';
     begin
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
@@ -426,6 +431,41 @@ codeunit 5079207 "BET FN Email Document Mgt"
         TempEmailItem.Init();
 
         case BETFNEmailDocumentEntry."Source Type" of
+            Database::"Sales Header":
+                begin
+                    case BETFNEmailDocumentEntry."Entry Type" of
+                        BETFNEmailDocumentEntry."Entry Type"::"Req.Start":
+                            begin
+                                ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Req.Start";
+
+                                DocumentName := ItemReqDocNameLbl;
+                                DocumentNo := SalesHeader."External Document No.";
+                            end;
+                        BETFNEmailDocumentEntry."Entry Type"::"Req.Fail":
+                            begin
+                                ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Req.Fail";
+
+                                DocumentName := ItemReqDocNameLbl;
+                                DocumentNo := SalesHeader."External Document No.";
+                            end;
+                        else begin
+                            DocumentName := SalesHeader.TableCaption();
+                            DocumentNo := SalesHeader."No.";
+                        end;
+                    end;
+
+                    SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    SourceRecord.GetTable(SalesHeader);
+
+                    BETFNMultiChannelMgt.GetSendToAddressForSalesOrder(SalesHeader, CustomerNo, SendToAddress);
+
+                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailScenario := EmailScenario::Default;
+                    EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
+                    SendToName := SalesHeader."Ship-to Name";
+
+                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                end;
             Database::"Sales Invoice Header":
                 begin
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"S.Invoice";
@@ -482,6 +522,33 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     DocumentMailing.GetAttachmentFileName(FileName, BETFNPackageHeaderArchive."No.", DocumentName, ReportSelectionUsage.AsInteger());
                 end;
+            Database::"Posted Whse. Shipment Header":
+                begin
+                    ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Inh.Coll.";
+                    PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    SourceRecord.GetTable(PostedWhseShipmentHeader);
+
+                    case BETFNEmailDocumentEntry."Entry Type" of
+                        BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
+                            begin
+                                DocumentName := InhouseCollectionDocNameLbl;
+                                DocumentNo := PostedWhseShipmentHeader."External Document No.";
+                            end;
+                        else begin
+                            DocumentName := PostedWhseShipmentHeader.TableCaption();
+                            DocumentNo := PostedWhseShipmentHeader."No.";
+                        end;
+                    end;
+
+                    BETFNMultiChannelMgt.GetCustomerAndSendToAddress(PostedWhseShipmentHeader, CustomerNo, SendToAddress);
+
+                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailScenario := EmailScenario::Default;
+                    EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
+                    SendToName := PostedWhseShipmentHeader."BET FN Ship To Name";
+
+                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                end;
             else
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
         end;
@@ -509,7 +576,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
                         HasAttachment := true;
                     end;
                 end;
-            SourceRecord.Number = Database::"BET FN Package Header Archive":
+            SourceRecord.Number = Database::"BET FN Package Header Archive",
+            SourceRecord.Number = Database::"Posted Whse. Shipment Header":
                 begin
                     // Save body report as html in blob
                     TempEmailItem.Body.CreateOutStream(OStream);

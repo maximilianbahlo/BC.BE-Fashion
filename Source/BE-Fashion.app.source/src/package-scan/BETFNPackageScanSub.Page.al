@@ -19,6 +19,13 @@ page 5232683 "BET FN Package Scan Sub"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Package No.';
+                    Visible = ShowPackageInfo;
+                }
+                field("External Document No."; Rec."External Document No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the External Document No.';
+                    Visible = ShowExternalDocNo;
                 }
                 field("Shipment No."; Rec."Shipment No.")
                 {
@@ -29,11 +36,13 @@ page 5232683 "BET FN Package Scan Sub"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Tracking ID.';
+                    Visible = ShowPackageInfo;
                 }
                 field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Package weight.';
+                    Visible = ShowPackageInfo;
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
@@ -63,4 +72,14 @@ page 5232683 "BET FN Package Scan Sub"
             }
         }
     }
+
+    var
+        ShowPackageInfo: Boolean;
+        ShowExternalDocNo: Boolean;
+
+    procedure SetVisibility(HeaderDocumentType: Enum "BET FN Package Scan Type")
+    begin
+        ShowPackageInfo := HeaderDocumentType in ["BET FN Package Scan Type"::Receive, "BET FN Package Scan Type"::Claim];
+        ShowExternalDocNo := HeaderDocumentType = "BET FN Package Scan Type"::"In-house Collect";
+    end;
 }

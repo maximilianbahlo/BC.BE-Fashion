@@ -78,6 +78,9 @@ report 5079409 "BET FN Picking Document FN"
                 column(DocNoBarcodeNew; DocNoBarcodeBase64)
                 {
                 }
+                column(ExternalDocNo; "Warehouse Shipment Header"."External Document No.")
+                {
+                }
             }
             dataitem(WarehouseCommentLine; "Integer")
             {
@@ -747,6 +750,7 @@ report 5079409 "BET FN Picking Document FN"
         Total_Caption_lbl = 'Total';
         Bin_Caption_lbl = 'Bin';
         Colour_Caption_lbl = 'Colour';
+        ExternalDocNo_Caption_Lbl = 'External Document No.';
     }
 
     trigger OnPreReport()

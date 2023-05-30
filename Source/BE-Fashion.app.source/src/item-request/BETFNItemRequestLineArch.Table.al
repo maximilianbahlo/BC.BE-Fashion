@@ -167,7 +167,26 @@ table 5079290 "BET FN Item Request Line Arch"
             DataClassification = CustomerContent;
             Caption = 'Target Line No.';
         }
-
+        field(65; "Source Type"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Type';
+        }
+        field(66; "Source Subtype"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Subtype';
+        }
+        field(67; "Source No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source No.';
+        }
+        field(68; "Source Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Line No.';
+        }
         field(70; "Transfer-from Code"; Code[10])
         {
             DataClassification = CustomerContent;

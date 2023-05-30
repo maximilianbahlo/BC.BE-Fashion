@@ -96,6 +96,9 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 WhseShpmtHeader_PT."BET FN Receiving County" := SalesHeader_LT."BET FN Receiving County";
                 WhseShpmtHeader_PT."BET FN Rec. Country/Region" := SalesHeader_LT."BET FN Rec. Country/Region";
             end;
+
+            if BETFNSalesChannel."In-house Collection" then
+                WhseShpmtHeader_PT."BET FN In-house Collection" := true;
         end;
 
         OnAfterFillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);

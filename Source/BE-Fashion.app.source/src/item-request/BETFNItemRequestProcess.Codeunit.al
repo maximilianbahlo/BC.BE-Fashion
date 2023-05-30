@@ -41,15 +41,15 @@ codeunit 5079298 "BET FN Item Request Process"
                 Error(QutstQtyCantCanceledErr, TransferLine."Document No.", TransferLine."Line No.");
             end;
 
-            BETFNItemRequestLine.Canceled := true;
             BETFNItemRequestLine."Canceled Quantity" += BETFNItemRequestLine."Outstanding Quantity";
             BETFNItemRequestLine."Outstanding Quantity" := 0;
+            BETFNItemRequestLine.Validate(Canceled, true);
             BETFNItemRequestLine.Modify();
         end else begin
             // Disable Cancellation
-            BETFNItemRequestLine.Canceled := false;
             BETFNItemRequestLine."Outstanding Quantity" += BETFNItemRequestLine."Canceled Quantity";
             BETFNItemRequestLine."Canceled Quantity" := 0;
+            BETFNItemRequestLine.Validate(Canceled, false);
             BETFNItemRequestLine.Modify();
         end;
     end;
@@ -91,7 +91,7 @@ codeunit 5079298 "BET FN Item Request Process"
 
         BETFNItemRequestLine.LockTable();
         if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then begin
-            BETFNItemRequestLine."Quantity Received" := BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received";
+            BETFNItemRequestLine.Validate("Quantity Received", BETFNItemRequestLine."Quantity Received" + TransferLine."Quantity Received");
             BETFNItemRequestLine.Modify();
 
             TransferHeader.Get(TransferLine."Document No.");
@@ -248,7 +248,7 @@ codeunit 5079298 "BET FN Item Request Process"
         BETFNItemRequestLine."Target Type" := Database::"Transfer Header";
         BETFNItemRequestLine."Target No." := TransferLine."Document No.";
         BETFNItemRequestLine."Target Line No." := TransferLine."Line No.";
-        BETFNItemRequestLine."Expected Receipt Date" := TransferLine."Receipt Date";
+        BETFNItemRequestLine.Validate("Expected Receipt Date", TransferLine."Receipt Date");
 
         BETFNItemRequestLine.Modify();
     end;

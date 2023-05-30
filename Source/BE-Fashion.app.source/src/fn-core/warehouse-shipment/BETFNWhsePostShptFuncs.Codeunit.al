@@ -188,6 +188,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Receiving Post Code" := WhseShptHeader_PT."BET FN Receiving Post Code";
         PostedWhseShipmentHeader_PT."BET FN Receiving County" := WhseShptHeader_PT."BET FN Receiving County";
         PostedWhseShipmentHeader_PT."BET FN Rec. Country/Region" := WhseShptHeader_PT."BET FN Rec. Country/Region";
+
+        // [multi-channel]
+        PostedWhseShipmentHeader_PT."BET FN In-house Collection" := WhseShptHeader_PT."BET FN In-house Collection";
     end;
 
     procedure AfterPostWhseShipment_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")

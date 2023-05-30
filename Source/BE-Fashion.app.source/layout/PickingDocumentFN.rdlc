@@ -7,7 +7,6 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
-      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>13154ce0-016a-4f52-a284-e8af23f86e31</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -65,6 +64,9 @@
         </Field>
         <Field Name="DocNoBarcodeNew">
           <DataField>DocNoBarcodeNew</DataField>
+        </Field>
+        <Field Name="ExternalDocNo">
+          <DataField>ExternalDocNo</DataField>
         </Field>
         <Field Name="LineNo_WarehouseCommentLine">
           <DataField>LineNo_WarehouseCommentLine</DataField>
@@ -2038,7 +2040,8 @@ Fields!Today.Value &amp; Chr(177) &amp;
 Fields!UserID.Value &amp; Chr(177) &amp;
 Fields!Description_ShipmentMethod.Value &amp; Chr(177) &amp;
 Fields!LocationCode_WarehouseShipmentHeader.Value &amp; Chr(177) &amp;
-Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
+Fields!Name_ShippingAgent.Value &amp; Chr(177) &amp;
+Fields!ExternalDocNo.Value,2)</Hidden>
                                             </Visibility>
                                             <Style>
                                               <Border>
@@ -3080,7 +3083,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -4075,7 +4077,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -4495,7 +4496,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -4915,7 +4915,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -5335,7 +5334,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -5755,7 +5753,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -6175,7 +6172,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -6595,7 +6591,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -7015,7 +7010,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -8147,7 +8141,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -8875,7 +8868,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                                               <Border>
                                                 <Style>None</Style>
                                               </Border>
-                                              <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                             </Style>
                                           </Textbox>
@@ -8970,7 +8962,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
       <Width>17.99001cm</Width>
       <Page>
         <PageHeader>
-          <Height>3.77472cm</Height>
+          <Height>4.05695cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -8999,8 +8991,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox53">
@@ -9030,8 +9020,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox54">
@@ -9061,8 +9049,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox55">
@@ -9092,8 +9078,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox56">
@@ -9123,8 +9107,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox57">
@@ -9154,8 +9136,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox58">
@@ -9185,8 +9165,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox59">
@@ -9216,8 +9194,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox60">
@@ -9247,8 +9223,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox61">
@@ -9279,8 +9253,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox62">
@@ -9311,8 +9283,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox63">
@@ -9343,8 +9314,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox64">
@@ -9375,8 +9345,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox65">
@@ -9407,8 +9375,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox66">
@@ -9430,7 +9397,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>2.46944cm</Top>
+              <Top>2.99861cm</Top>
               <Left>12cm</Left>
               <Height>10pt</Height>
               <Width>3cm</Width>
@@ -9439,8 +9406,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox67">
@@ -9462,7 +9427,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>2.46944cm</Top>
+              <Top>2.99861cm</Top>
               <Left>15cm</Left>
               <Height>10pt</Height>
               <Width>2.99cm</Width>
@@ -9471,8 +9436,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox68">
@@ -9494,7 +9458,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>2.82222cm</Top>
+              <Top>3.35139cm</Top>
               <Left>12cm</Left>
               <Height>10pt</Height>
               <Width>3cm</Width>
@@ -9503,8 +9467,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox69">
@@ -9526,7 +9488,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>2.82222cm</Top>
+              <Top>3.35139cm</Top>
               <Left>15cm</Left>
               <Height>10pt</Height>
               <Width>2.99cm</Width>
@@ -9535,8 +9497,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox70">
@@ -9558,7 +9519,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>3.175cm</Top>
+              <Top>3.70417cm</Top>
               <Left>12cm</Left>
               <Height>10pt</Height>
               <Width>3cm</Width>
@@ -9567,8 +9528,6 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Textbox Name="Textbox71">
@@ -9590,7 +9549,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
-              <Top>3.175cm</Top>
+              <Top>3.70417cm</Top>
               <Left>15cm</Left>
               <Height>10pt</Height>
               <Width>2.99cm</Width>
@@ -9599,8 +9558,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
+                <PaddingLeft>2pt</PaddingLeft>
               </Style>
             </Textbox>
             <Textbox Name="Textbox72">
@@ -9623,15 +9581,13 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
               </Paragraphs>
               <rd:DefaultName>Textbox52</rd:DefaultName>
               <Top>3.175cm</Top>
-              <Height>17pt</Height>
+              <Height>15pt</Height>
               <Width>6cm</Width>
               <ZIndex>20</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
-                <PaddingLeft>5pt</PaddingLeft>
-                <PaddingRight>5pt</PaddingRight>
               </Style>
             </Textbox>
             <Image Name="DocumentBarcode">
@@ -9650,6 +9606,35 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
                 </Border>
               </Style>
             </Image>
+            <Textbox Name="Textbox165">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=iif(Code.GetData(7,2) = String.Empty,"",Parameters!ExternalDocNo_Caption_Lbl.Value &amp; " " &amp; Code.GetData(7,2))</Value>
+                      <Style>
+                        <FontFamily>Segoe UI</FontFamily>
+                        <FontSize>8pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox52</rd:DefaultName>
+              <Top>3.70417cm</Top>
+              <Height>10pt</Height>
+              <Width>6cm</Width>
+              <ZIndex>22</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Textbox>
           </ReportItems>
           <Style>
             <Border>
@@ -9840,6 +9825,15 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
       </DefaultValue>
       <Prompt>Colour_Caption_lbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="ExternalDocNo_Caption_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ExternalDocNo_Caption_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ExternalDocNo_Caption_Lbl</Prompt>
+    </ReportParameter>
     <ReportParameter Name="Description_WarehouseShipmentLineCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -9871,7 +9865,7 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
   <ReportParametersLayout>
     <GridLayoutDefinition>
       <NumberOfColumns>1</NumberOfColumns>
-      <NumberOfRows>22</NumberOfRows>
+      <NumberOfRows>23</NumberOfRows>
       <CellDefinitions>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
@@ -9971,16 +9965,21 @@ Fields!Name_ShippingAgent.Value &amp; Chr(177), 2)</Hidden>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>19</RowIndex>
-          <ParameterName>Description_WarehouseShipmentLineCaption</ParameterName>
+          <ParameterName>ExternalDocNo_Caption_Lbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>20</RowIndex>
-          <ParameterName>Size_WarehouseShipmentLineCaption</ParameterName>
+          <ParameterName>Description_WarehouseShipmentLineCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>21</RowIndex>
+          <ParameterName>Size_WarehouseShipmentLineCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>22</RowIndex>
           <ParameterName>ItemNo_WarehouseShipmentLineCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>

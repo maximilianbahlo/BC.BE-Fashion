@@ -179,6 +179,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     column(PricesInclVATYesNo; Format("Sales Invoice Header"."Prices Including VAT"))
                     {
                     }
+                    column(RemainingAmountText; RemainingAmountTxt)
+                    {
+                    }
                     column(PageCaption; PageCaptionCapLbl)
                     {
                     }
@@ -2305,6 +2308,16 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 end;
                 //...beterna LS 25.06.2018
 
+                CalcFields("Amount Including VAT");
+                RemainingAmount := GetRemainingAmount();
+                if RemainingAmount = 0 then
+                    RemainingAmountTxt := AlreadyPaidLbl
+                else
+                    if RemainingAmount <> "Amount Including VAT" then
+                        RemainingAmountTxt := StrSubstNo(PartiallyPaidLbl, Format(RemainingAmount, 0, '<Precision,2><Standard Format,0>'))
+                    else
+                        RemainingAmountTxt := '';
+
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
@@ -2627,12 +2640,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
         VALVATAmountLCY: Decimal;
         VALSpecLCYHeader: Text[80];
         VALExchRate: Text[50];
+        RemainingAmountTxt: Text;
         CalculatedExchRate: Decimal;
         TotalSubTotal: Decimal;
         TotalAmount: Decimal;
         TotalAmountInclVAT: Decimal;
         TotalAmountVAT: Decimal;
         TotalInvoiceDiscountAmt: Decimal;
+        RemainingAmount: Decimal;
         TotalPaymentDiscountOnVAT: Decimal;
         [InDataSet]
         LogInteractionEnable: Boolean;
@@ -2714,6 +2729,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
         PriceLbl: Label 'Price';
         ItemRefNoLbl: Label 'Item Reference No.';
         SellToCustNoLbl: Label 'Sell-to Customer No.';
+        AlreadyPaidLbl: Label 'The invoice has been paid.';
+        PartiallyPaidLbl: Label 'The invoice has been partially paid. The remaining amount is %1', Comment = '%1=an amount';
         PayDate1_G: Date;
         PayDate2_G: Date;
         PayDate3_G: Date;

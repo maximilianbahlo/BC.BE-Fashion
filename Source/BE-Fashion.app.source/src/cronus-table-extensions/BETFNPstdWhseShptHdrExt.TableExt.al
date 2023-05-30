@@ -200,7 +200,30 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
             Caption = 'Receiving Country/Region Code';
             TableRelation = "Country/Region";
         }
-        #endregion [receiving-address]        
+        #endregion [receiving-address]    
+        field(5079290; "BET FN In-house Collection"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'In-house Collection';
+        }
+        field(5079291; "BET FN Collected"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Collected';
+
+            trigger OnValidate()
+            begin
+                if "BET FN Collected" then
+                    "BET FN Collection Date" := Today()
+                else
+                    "BET FN Collection Date" := 0D;
+            end;
+        }
+        field(5079292; "BET FN Collection Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Collection Date';
+        }
         #region [prepayment]
         field(5079300; "BET FN Prepayment Necessary"; Boolean)
         {

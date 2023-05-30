@@ -784,6 +784,70 @@ codeunit 5079400 "BET FN Sales Header Functions"
         until (i > ArrayLen(TableID)) or StopLoop;
     end;
 
+    /// <summary>
+    /// Checks the location of a Sales Header based on the setup of the specified Sales Channel.
+    /// </summary>
+    /// <param name="SalesHeader">The Sales Header to be checked.</param>
+    /// <param name="WithError">If set to true, invalid checks will throw an error. If set to false, invalid checks will set the return parameter to false.</param>
+    /// <returns>Returns false if any checks fail.</returns>
+    procedure CheckLocationForSalesChannel(SalesHeader: Record "Sales Header"; WithError: Boolean): Boolean
+    var
+        Location: Record Location;
+        BETFNSalesChannel: Record "BET FN Sales Channel";
+        LocationInvalidErr: Label 'Location %1 cannot be used for Sales Channel %2 (check failed: "%3").', Comment = '%1: Location Code, %2: Sales Channel Code, %3: Location field caption';
+    begin
+        //Nothing to check
+        if (SalesHeader."Location Code" = '') or (SalesHeader."BET FN Sales Channel Code" = '') then
+            exit(true);
+
+        //Sales Channel does not require any checks
+        BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
+        if not BETFNSalesChannel."Create Whse. Shpmt. on Release" then
+            exit(true);
+
+        //Execute checks
+        Location.Get(SalesHeader."Location Code");
+        if not Location."Require Shipment" then begin
+            if WithError then
+                Error(LocationInvalidErr, Location.Code, BETFNSalesChannel.Code, Location.FieldCaption("Require Shipment"))
+            else
+                exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Set default fields and flags in the Sales Header as defined in the Sales Channel. The Sales Channel Code is taken from the Sales Header itself.
+    /// </summary>
+    /// <param name="SalesHeader">The Sales Header to modify.</param>
+    procedure SetSalesChannelValues(var SalesHeader: Record "Sales Header")
+    var
+        BETFNSalesChannel: Record "BET FN Sales Channel";
+    begin
+        if (SalesHeader."BET FN Sales Channel Code" <> '') then begin
+            BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
+
+            if SalesHeader."BET FN Create WS on Release" <> BETFNSalesChannel."Create Whse. Shpmt. on Release" then
+                SalesHeader."BET FN Create WS on Release" := BETFNSalesChannel."Create Whse. Shpmt. on Release";
+
+            if SalesHeader."BET FN In-house Collection" <> BETFNSalesChannel."In-house Collection" then
+                SalesHeader."BET FN In-house Collection" := BETFNSalesChannel."In-house Collection";
+
+            if (BETFNSalesChannel."Default Order Type" <> '') then
+                SalesHeader."BET FN Order Type Variable" := BETFNSalesChannel."Default Order Type";
+
+            if (BETFNSalesChannel."Default Shipping Agent Code" <> '') and (BETFNSalesChannel."Default Shipping Agent Code" <> SalesHeader."Shipping Agent Code") then
+                SalesHeader.Validate("Shipping Agent Code", BETFNSalesChannel."Default Shipping Agent Code");
+        end else begin
+            if SalesHeader."BET FN Create WS on Release" then
+                SalesHeader."BET FN Create WS on Release" := false;
+
+            if SalesHeader."BET FN In-house Collection" then
+                SalesHeader."BET FN In-house Collection" := false;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
