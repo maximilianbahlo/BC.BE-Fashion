@@ -505,6 +505,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                         PurchaseLine_LT.Modify();
 
                         PurchaseLineFlags_LC.SetWhseAllowOvership(false);
+                        PurchaseLineFlags_LC.SetSupressQuantityValidationCheck(false);
 
                         AtLeastOneLineCorrected_L := true;
                     end;
