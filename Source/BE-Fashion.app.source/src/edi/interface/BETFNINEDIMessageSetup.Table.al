@@ -54,5 +54,12 @@ table 5079343 "BET FN IN EDI Message Setup"
             BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDRSP";
             if BETFNINEDIMessageSetup.Insert() then;
         end;
+
+        if BETFNEDISetup."DESADV Message name" <> '' then begin
+            Clear(BETFNINEDIMessageSetup);
+            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."DESADV Message name";
+            BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN DESADV";
+            if BETFNINEDIMessageSetup.Insert() then;
+        end;
     end;
 }

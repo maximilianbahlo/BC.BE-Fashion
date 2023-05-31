@@ -14,8 +14,15 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     trigger OnRun()
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        RecordVariant: Variant;
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
-        BatchProcessInDESADV(INDESADVHeader_LT, true);
+        //BatchProcessInDESADV(INDESADVHeader_LT, true);
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("DESADV Message name");
+        RecordVariant := INDESADVHeader_LT;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, true, HideDialog_G);
     end;
 
     var
@@ -249,7 +256,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         HideDialog_L: Boolean;
         CheckDocumentsLbl: Label 'Check Documents: ';
     begin
-        if INDESADVHeader_PT.FindSet(true, false) then begin
+        if INDESADVHeader_PT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INDESADVHeader_PT.Count(), CheckDocumentsLbl);
@@ -299,7 +306,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_LT.Reset();
         INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if INDESADVLine_LT.FindSet(true, false) then begin
+        if INDESADVLine_LT.FindSet(true) then begin
 
             //Prüfen, ob DESADV im akt. Mandant verarbeitet werden darf
             if not EDIMgt_LC.CheckProcess(ErrorText_L, Database::"BET FN IN DESADV Header") then begin
@@ -563,7 +570,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         ProcessINDESADVTxt: Label 'Process IN DESADV Documents: ';
     begin
         //Neue Funktion zur Stapelverarbeitung IN ORDRSP
-        if INDESADVHeader_PT.FindSet(true, false) then begin
+        if INDESADVHeader_PT.FindSet(true) then begin
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(INDESADVHeader_PT.Count(), ProcessINDESADVTxt);
@@ -639,7 +646,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         if INDESADVHeader_PT."Document created" then
             Error(WHSReceiptDocumentHasBeenCreatedErr, INDESADVHeader_PT."No.");
 
-        //Kompremieren der IN DESADV Zeilen
+        //Komprimieren der IN DESADV Zeilen
         CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
 
         //Verarbeite für EK-Bestellung
@@ -704,21 +711,59 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure StartManualProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
+        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
+        Result: Boolean;
+        IsHandled: Boolean;
     begin
         //Manuelle Verarbeitung einer IN DESADV zum finden der EK-Bestellzeilen
-        if not CheckINDESADV(INDESADVHeader_PT) then
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("DESADV Message name");
+
+        BETFNINDESADVHeader := INDESADVHeader_PT;
+        BETFNINDESADVHeader.SetRecFilter();
+
+        RecordVariant := BETFNINDESADVHeader;
+
+        //if not CheckINDESADV(INDESADVHeader_PT) then
+        BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, HideDialog_G);
+
+        INDESADVHeader_PT.Find('=');
+
+        if INDESADVHeader_PT."Has Error" then
             exit(false);
 
         INDESADVHeader_PT.TestField("Document created", false);
 
-        //Kompremieren der IN DESADV Zeilen
-        CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
+        Result := false;
+        IsHandled := false;
 
-        if ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, TempINDESADVLine_LTT, false) then
-            exit(CheckINDESADV(INDESADVHeader_PT));
+        // subscribe to this event to replace the calls to CompressInDESADVLine and ProcessInDESADVforPurchaseOrder with your own code
+        // the function StartManualProcessInDESADVforPurchaseOrder is not part of the interface "BET FN IN EDI Message" since it is DESADV specific
+        OnStartManualProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, Result, IsHandled);
 
-        exit(false);
+        if not IsHandled then begin
+            //Komprimieren der IN DESADV Zeilen
+            CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
+
+            if ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, TempINDESADVLine_LTT, false) then begin
+                BETFNINDESADVHeader := INDESADVHeader_PT;
+                BETFNINDESADVHeader.SetRecFilter();
+                RecordVariant := BETFNINDESADVHeader;
+
+                //exit(CheckINDESADV(INDESADVHeader_PT));
+                BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, HideDialog_G);
+                INDESADVHeader_PT.Find('=');
+
+                exit(not INDESADVHeader_PT."Has Error");
+            end;
+
+            exit(false);
+        end else
+            exit(Result);
     end;
 
     procedure ProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; FromProcessInDESADV_P: Boolean): Boolean
@@ -1244,7 +1289,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
         //beterna BL 10.05.2017
-        if INDESADVLine_PT.FindSet(true, false) then begin
+        if INDESADVLine_PT.FindSet(true) then begin
             if INDESADVHeader_LT."No." <> INDESADVLine_PT."Document No." then begin
                 INDESADVHeader_LT.Get(INDESADVLine_PT."Document No.");
                 INDESADVHeader_LT.TestField("Document created", false);
@@ -1263,7 +1308,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
     begin
         //beterna BL 10.05.2017
-
         INDESADVHeader_LT.Get(INDESADVLine_PT."Document No.");
         INDESADVHeader_LT.TestField("Document created", false);
         INDESADVLine_PT.TestField("Ignore Line", false);
@@ -1324,8 +1368,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterImportINDESADVWithoutWhseRecPosting(var INDESADVHeader_PT: Record "BET FN IN DESADV Header");
+    local procedure OnAfterImportINDESADVWithoutWhseRecPosting(var INDESADVHeader_PT: Record "BET FN IN DESADV Header")
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnStartManualProcessInDESADVforPurchaseOrder(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
 }

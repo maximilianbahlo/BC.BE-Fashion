@@ -45,8 +45,12 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                 end;
             EDISetup_LT."DESADV Message name":
                 begin
+                    /*
                     INDESADVMgt_LC.SetHideDialog(HideDialog_G);
                     INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, FromImport_G);
+                    */
+                    RecordVariant := INDESADVHeader_LT;
+                    BETFNINEDIMessageMgt.Process(EDISetup_LT."DESADV Message name", RecordVariant, true, FromImport_G, HideDialog_G);
                 end;
             EDISetup_LT."INVOIC Message name":
                 begin

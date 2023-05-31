@@ -433,8 +433,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure GetInsertEDIINInterfaceImplematationsTag(): Text
     begin
         // #25438
+        // #25601
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('Be-Fashion-25438-InsertEDIINInterfaceImplementations-20230517');
+        //exit('Be-Fashion-25438-InsertEDIINInterfaceImplementations-20230517');
+        exit('Be-Fashion-25601-InsertEDIINInterfaceImplementations-20230531');
     end;
     #endregion edi interface
 

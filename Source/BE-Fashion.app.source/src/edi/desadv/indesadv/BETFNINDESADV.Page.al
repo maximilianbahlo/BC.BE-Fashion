@@ -259,11 +259,26 @@ page 5079493 "BET FN IN DESADV"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        RecordVariant: Variant;
                         CreateConversionQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionQst, false, Rec.TableCaption(), Rec."No.") then
-                            INDESADVMgt_LC.CheckINDESADV(Rec);
+                        if Confirm(CreateConversionQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //INDESADVMgt_LC.CheckINDESADV(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("DESADV Message name");
+
+                            BETFNINDESADVHeader := Rec;
+                            BETFNINDESADVHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINDESADVHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Verarbeite IN DESADV")
@@ -281,11 +296,26 @@ page 5079493 "BET FN IN DESADV"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        RecordVariant: Variant;
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                     begin
-                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then
-                            INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            // INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("DESADV Message name");
+
+                            BETFNINDESADVHeader := Rec;
+                            BETFNINDESADVHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINDESADVHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("Process IN DESADV")
@@ -298,11 +328,26 @@ page 5079493 "BET FN IN DESADV"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        RecordVariant: Variant;
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                     begin
-                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then
-                            INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("DESADV Message name");
+
+                            BETFNINDESADVHeader := Rec;
+                            BETFNINDESADVHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINDESADVHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("Create manual Purchase Orders")

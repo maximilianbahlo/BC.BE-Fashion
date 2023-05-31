@@ -39,7 +39,7 @@ codeunit 5079341 "BET FN IN ORDRSP EDI Msg. Mgt." implements "BET FN IN EDI Mess
         RecordRef: RecordRef;
         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
         WasArchived: Boolean;
-        RecordVariantIsNotINORDRSPHeaderErr: Label 'The given RecordVariant is not a valid IN ORDRSP Header or IN ORDRSP Line record.';
+        RecordVariantIsNotINORDRSPHeaderErr: Label 'The given RecordVariant is not a valid IN ORDRSP Header record.';
     begin
         if not RecordVariant.IsRecord() then
             Error(RecordVariantIsNotINORDRSPHeaderErr);
@@ -47,7 +47,7 @@ codeunit 5079341 "BET FN IN ORDRSP EDI Msg. Mgt." implements "BET FN IN EDI Mess
         RecordRef.GetTable(RecordVariant);
 
         case RecordRef.Number() of
-            Database::"BET FN IN ORDRSP Header", Database::"BET FN IN ORDRSP Line":
+            Database::"BET FN IN ORDRSP Header":
                 RecordRef.DeleteAll(true);
 
             else

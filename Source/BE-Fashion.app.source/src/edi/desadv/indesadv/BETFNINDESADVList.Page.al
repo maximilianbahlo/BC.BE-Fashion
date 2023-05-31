@@ -175,13 +175,24 @@ page 5079495 "BET FN IN DESADV List"
                 trigger OnAction()
                 var
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                    RecordVariant: Variant;
                     CheckInDesadvDocQst: Label 'Check %1 IN DESADV Documents?', Comment = '%1';
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
-                    if Confirm(StrSubstNo(CheckInDesadvDocQst, INDESADVHeader_LT.Count()), false) then
-                        INDESADVMgt_LC.BatchCheckINDESADV(INDESADVHeader_LT);
+                    if Confirm(StrSubstNo(CheckInDesadvDocQst, INDESADVHeader_LT.Count()), false) then begin
+                        //INDESADVMgt_LC.BatchCheckINDESADV(INDESADVHeader_LT);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("DESADV Message name");
+
+                        RecordVariant := INDESADVHeader_LT;
+                        BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("2 - &Verarbeite IN DESADV (Selection)")
@@ -200,13 +211,24 @@ page 5079495 "BET FN IN DESADV List"
                 trigger OnAction()
                 var
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                    RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
-                    if Confirm(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then
-                        INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
+
+                    if Confirm(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then begin
+                        //INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("DESADV Message name");
+                        RecordVariant := INDESADVHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("2 - Process IN DESADV (Selection)")
@@ -220,13 +242,24 @@ page 5079495 "BET FN IN DESADV List"
                 trigger OnAction()
                 var
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                    RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
-                    if Confirm(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then
-                        INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
+
+                    if Confirm(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then begin
+                        //INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("DESADV Message name");
+                        RecordVariant := INDESADVHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("Archive Documents manually")
