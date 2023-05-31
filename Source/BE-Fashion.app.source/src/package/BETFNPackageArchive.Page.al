@@ -424,9 +424,15 @@ page 5232567 "BET FN Package Archive"
                     var
                         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
                         BETFNPackageArchiveList: Report "BET FN Package Archive List";
+                        IsHandled: Boolean;
                     begin
                         BETFNPackageHeaderArchive.Reset();
                         BETFNPackageHeaderArchive.SetRange("No.", Rec."No.");
+
+                        IsHandled := false;
+                        OnBeforePrintArchivePkgCntList(BETFNPackageHeaderArchive, IsHandled);
+                        if IsHandled then
+                            exit;
 
                         Clear(BETFNPackageArchiveList);
                         BETFNPackageArchiveList.SetTableView(BETFNPackageHeaderArchive);
@@ -456,5 +462,9 @@ page 5232567 "BET FN Package Archive"
             }
         }
     }
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintArchivePkgCntList(var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
