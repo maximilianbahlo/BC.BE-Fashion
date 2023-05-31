@@ -1340,6 +1340,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             FillAssocTables(INPRICATLine_PT, Item_LT);
             INPRICATLine_PT.Modify();
 
+            Item_LT.get(Item_LT."No.");
             Item_LT.Validate("BET FN Model Status", Item_LT."BET FN Model Status"::Preparation);
             Item_LT.Modify();
             OnAfterProcessINPricatLineForItem(INPRICATLine_PT, Item_LT);
