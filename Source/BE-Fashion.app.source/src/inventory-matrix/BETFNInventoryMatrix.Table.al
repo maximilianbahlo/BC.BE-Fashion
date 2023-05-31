@@ -89,7 +89,7 @@ table 5079315 "BET FN Inventory Matrix"
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
-        field(16; "Item Description"; Text[50])
+        field(16; "Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';

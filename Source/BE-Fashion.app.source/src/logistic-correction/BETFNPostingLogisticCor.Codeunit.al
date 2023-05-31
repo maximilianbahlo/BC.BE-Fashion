@@ -20,7 +20,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostBatch: Codeunit "Item Jnl.-Post Batch";
         PostingNo_L: Code[20];
-        PostingNoSeries_L: Code[10];
+        PostingNoSeries_L: Code[20];
         PostLbl: Label 'Post:';
         NothingToPostErr: Label 'There is nothing to post.';
         CancelledByUserErr: Label 'Cancelled by user.';
@@ -100,7 +100,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         end;
     end;
 
-    local procedure GetPostingNo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostingNo_P: Code[20]; var PostingNoSeries_P: Code[10])
+    local procedure GetPostingNo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostingNo_P: Code[20]; var PostingNoSeries_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
@@ -120,7 +120,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         end;
     end;
 
-    local procedure CreateItemJnlLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var ItemJnlIne_PT: Record "Item Journal Line"; Description_P: Text[50]; PostingNo_P: Code[20]; PostingNoSeries_P: Code[10])
+    local procedure CreateItemJnlLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var ItemJnlIne_PT: Record "Item Journal Line"; Description_P: Text[50]; PostingNo_P: Code[20]; PostingNoSeries_P: Code[20])
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
@@ -198,7 +198,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     end;
 
-    local procedure CreatePostedDocument(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostedLogCorrectionHeader_PT: Record "BET FN Posted Logistic Cor Hdr"; PostingNo_P: Code[20]; PostingNoSeries_P: Code[10])
+    local procedure CreatePostedDocument(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostedLogCorrectionHeader_PT: Record "BET FN Posted Logistic Cor Hdr"; PostingNo_P: Code[20]; PostingNoSeries_P: Code[20])
     begin
         PostedLogCorrectionHeader_PT.LockTable();
 
