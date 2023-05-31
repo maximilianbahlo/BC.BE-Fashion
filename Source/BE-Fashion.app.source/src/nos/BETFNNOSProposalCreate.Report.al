@@ -60,12 +60,12 @@ report 5079387 "BET FN NOS Proposal Create"
                                     end;
                                 end;
                                 Item_LT.Get(NOSPropLin_GT."Item No.");
-                                if (not Item_LT."BET FN NOS") or (Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep on Stock Quantities") then begin
+                                if (not Item_LT."BET FN NOS") or (Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep in Stock Quantities") then begin
                                     case true of
                                         (not Item_LT."BET FN NOS"):
                                             Item_LT.Validate("BET FN NOS", true);
-                                        (Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep on Stock Quantities"):
-                                            Item_LT.Validate("BET FN Replenishment By", Item_LT."BET FN Replenishment By"::"Keep on Stock Quantities");
+                                        (Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep in Stock Quantities"):
+                                            Item_LT.Validate("BET FN Replenishment By", Item_LT."BET FN Replenishment By"::"Keep in Stock Quantities");
                                     end;
                                     Item_LT.Modify(true);
                                 end;

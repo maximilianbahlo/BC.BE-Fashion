@@ -228,7 +228,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             Item."BET FN NOS Ending Date" := NOSEndingDate;
             Item.Validate("BET FN NOS Order Limit Qty", NOSOrderLimitQty);
             Item.Validate("BET FN NOS Pick Quantity", NOSPickQty);
-            Item."BET FN Replenishment By" := Item."BET FN Replenishment By"::"Keep on Stock Quantities";
+            Item."BET FN Replenishment By" := Item."BET FN Replenishment By"::"Keep in Stock Quantities";
             Item.Modify();
         end;
     end;
