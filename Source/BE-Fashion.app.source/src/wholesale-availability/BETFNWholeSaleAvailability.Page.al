@@ -1429,7 +1429,7 @@ page 5079307 "BET FN Whole Sale Availability"
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
             WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Item No.", Rec."Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
             WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
@@ -1443,7 +1443,7 @@ page 5079307 "BET FN Whole Sale Availability"
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
             WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Item No.", Rec."Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
             WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
@@ -1457,7 +1457,7 @@ page 5079307 "BET FN Whole Sale Availability"
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
             WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Item No.", Rec."Item No.");
             WarehouseShipmentLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
             WarehouseShipmentLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
             WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
