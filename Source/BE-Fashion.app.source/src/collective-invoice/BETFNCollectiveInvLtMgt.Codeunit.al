@@ -77,7 +77,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         CustLedgerEntry_LT.SetRange("Customer No.", InvoiceListHeader_PT."Bill-to Customer No.");
         // ...beterna CLI 02.10.19
 
-        if CustLedgerEntry_LT.FindSet(true, false) then begin
+        if CustLedgerEntry_LT.FindSet(true) then begin
             repeat
                 DocExists_L := false;
                 DocType_L := 0;
@@ -213,7 +213,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetFilter("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.SetRange("Source Document Type", InvoiceListLine_LT."Source Document Type"::Invoice);
-        if InvoiceListLine_LT.FindSet(false, false) then begin
+        if InvoiceListLine_LT.FindSet(false) then begin
             SalesInvoiceHeader2_LT.Reset();
             SalesInvoiceHeader2_LT.ClearMarks();
             repeat
@@ -236,7 +236,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetFilter("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.SetRange("Source Document Type", InvoiceListLine_LT."Source Document Type"::"Credit Memo");
-        if InvoiceListLine_LT.FindSet(false, false) then begin
+        if InvoiceListLine_LT.FindSet(false) then begin
             SalesCrMemoHeader_LT.Reset();
             SalesCrMemoHeader_LT.ClearMarks();
             repeat
@@ -294,7 +294,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     InvoiceListLine_LT.Reset();
                     InvoiceListLine_LT.SetFilter("Document No.", InvoiceListHeader_PT."No.");
                     InvoiceListLine_LT.SetRange("Source Document Type", InvoiceListLine_LT."Source Document Type"::Invoice);
-                    if InvoiceListLine_LT.FindSet(false, false) then begin
+                    if InvoiceListLine_LT.FindSet(false) then begin
                         DialogMgt_LC.OpenDialog(InvoiceListLine_LT.Count(), StrSubstNo(CreatingPDFDocumentsTxt, InvoiceListLine_LT."Source Document Type"::Invoice));
                         repeat
                             DialogMgt_LC.UpdateDialog(0);
@@ -326,7 +326,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     InvoiceListLine_LT.Reset();
                     InvoiceListLine_LT.SetFilter("Document No.", InvoiceListHeader_PT."No.");
                     InvoiceListLine_LT.SetRange("Source Document Type", InvoiceListLine_LT."Source Document Type"::"Credit Memo");
-                    if InvoiceListLine_LT.FindSet(false, false) then begin
+                    if InvoiceListLine_LT.FindSet(false) then begin
                         DialogMgt_LC.OpenDialog(InvoiceListLine_LT.Count(), StrSubstNo(CreatingPDFDocumentsTxt, InvoiceListLine_LT."Source Document Type"::"Credit Memo"));
                         repeat
                             DialogMgt_LC.UpdateDialog(0);
@@ -383,7 +383,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.SetRange("OUT INVOIC Created", false);
-        if InvoiceListLine_LT.FindSet(true, false) then begin
+        if InvoiceListLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(InvoiceListLine_LT.Count(), CreateOUTINVOICTxt);
             repeat
                 Clear(EDIExportHandler_LT);
@@ -438,7 +438,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.SetRange("OUT INVOIC Created", false);
-        if InvoiceListLine_LT.FindSet(true, false) then begin
+        if InvoiceListLine_LT.FindSet(true) then begin
             repeat
                 case InvoiceListLine_LT."Source Document Type" of
                     InvoiceListLine_LT."Source Document Type"::Invoice:
@@ -478,7 +478,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
             InvoiceListLine_LT.Reset();
             InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-            if InvoiceListLine_LT.FindSet(true, false) then begin
+            if InvoiceListLine_LT.FindSet(true) then begin
                 repeat
                     if InvoiceListLine_LT."OUT INVOIC Created" then begin
                         EDIExportHandler_LT.Get(InvoiceListLine_LT."EDI Export Entry No.");

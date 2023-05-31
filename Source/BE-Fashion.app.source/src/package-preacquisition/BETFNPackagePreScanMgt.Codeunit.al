@@ -226,7 +226,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         BETFNPackagePreSetup.TestField("Whse. Receipt Package Nos.");
         Clear(NextLineNo);
         BETFNPackagePreSBLine.Reset();
-        if BETFNPackagePreSBLine.FindSet(false, false) then begin
+        if BETFNPackagePreSBLine.FindSet(false) then begin
             BETFNPackagePreMgt.CreateWhseReceiptPackageHeader(BETFNWhseReceiptPHeader, BETFNPackagePreScanBuf."Vendor No.", BETFNPackagePreacquHeader."No.", BETFNPackagePreScanBuf."Allow Overship",
                                                               BETFNPackagePreScanBuf.Lenght, BETFNPackagePreScanBuf.Width, BETFNPackagePreScanBuf.Height, BETFNPackagePreScanBuf."Net Weight",
                                                               BETFNPackagePreScanBuf."Gross Weight", BETFNPackagePreSetup);

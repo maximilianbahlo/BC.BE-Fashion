@@ -1186,7 +1186,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);   //beterna SM MTH 17.01.18
-        if PurchaseLine_LT.FindSet(false, false) then
+        if PurchaseLine_LT.FindSet(false) then
             repeat
                 Item_LT.Get(PurchaseLine_LT."No.");
                 if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin

@@ -88,7 +88,7 @@ table 5407598 "BET FN Quality Check Cmt Ln"
         TempCommentLine_LTT.Reset();
         TempCommentLine_LTT.DeleteAll();
 
-        if QualityCheckCommentLine_PT.FindSet(false, false) then
+        if QualityCheckCommentLine_PT.FindSet(false) then
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := QualityCheckCommentLine_PT.Comment;

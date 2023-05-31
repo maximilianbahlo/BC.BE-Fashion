@@ -65,7 +65,7 @@ codeunit 5079298 "BET FN Item Request Process"
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
     begin
-        if BETFNItemRequestLine.FindSet(true, false) then begin
+        if BETFNItemRequestLine.FindSet(true) then begin
             CreateTransferHeader(TransferHeader, BETFNItemRequestHeader."Location Code", BETFNItemRequestLine."Transfer-from Code", BETFNItemRequestHeader."No.");
             repeat
                 CreateTransferLine(TransferHeader, TransferLine, BETFNItemRequestLine, IsForwarding);
@@ -262,7 +262,7 @@ codeunit 5079298 "BET FN Item Request Process"
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet(true, false) then begin
+        if BETFNItemRequestLine.FindSet(true) then begin
             repeat
                 if not TempLocationBuffer.Get(BETFNItemRequestLine."Transfer-from Code") then begin
                     TempLocationBuffer.Init();

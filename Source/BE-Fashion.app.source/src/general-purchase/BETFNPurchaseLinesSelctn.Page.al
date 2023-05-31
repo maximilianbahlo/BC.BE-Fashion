@@ -824,7 +824,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
         i := 0;
         j := 0;
-        if PuchLines2_PT.FindSet(true, false) then begin
+        if PuchLines2_PT.FindSet(true) then begin
             repeat
                 PuchLines2_PT.TestField(PuchLines2_PT."Buy-from Vendor No.", ReceiptHd_GT."BET FN Vendor No");
                 i := i + 1;
@@ -992,7 +992,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
         i_L := 0;
         j_L := 0;
-        if PurchaseLine_PT.FindSet(true, false) then begin
+        if PurchaseLine_PT.FindSet(true) then begin
             repeat
                 i_L := i_L + 1;
                 PurchaseLine_PT.TestField("Buy-from Vendor No.", PurchaseHeader_GT."Buy-from Vendor No.");
@@ -1004,7 +1004,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 PurchaseLine_LT.SetRange("BET FN Size", '');
                 PurchaseLine_LT.SetRange("BET FN Source Type", Database::"Purchase Line");
                 PurchaseLine_LT.SetRange("BET FN Source No", PurchaseLine_PT."BET FN Source No");
-                if not PurchaseLine_LT.FindSet(true, false) then begin
+                if not PurchaseLine_LT.FindSet(true) then begin
                     j_L := j_L + 1;
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);

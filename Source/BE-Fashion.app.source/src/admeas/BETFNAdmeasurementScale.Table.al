@@ -292,7 +292,7 @@ table 5138689 "BET FN Admeasurement Scale"
                 AdmeasurementHeader_LT.SetCurrentKey("Item No.", "Size Run");
                 AdmeasurementHeader_LT.SetRange("Item No.", SizeRunsAss_LT."Item No.");
                 AdmeasurementHeader_LT.SetRange("Size Run", SizeRunsAss_LT."Size Run");
-                if not AdmeasurementHeader_LT.FindSet(true, false) then begin
+                if not AdmeasurementHeader_LT.FindSet(true) then begin
                     AdmeasurementHeader_LT.Reset();
                     AdmeasurementHeader_LT.Init();
                     AdmeasurementHeader_LT."No." := '';

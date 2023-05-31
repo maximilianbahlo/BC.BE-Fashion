@@ -423,7 +423,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 Item_LT.SetFilter("No. 2", OrderProposalHeader_PT."Item No. 2 Filter");
             if OrderProposalHeader_PT."Vendor Filter" <> '' then
                 Item_LT.SetFilter("Vendor No.", OrderProposalHeader_PT."Vendor Filter");
-            if Item_LT.FindSet(false, false) then
+            if Item_LT.FindSet(false) then
                 repeat
                     Item_LT.TestField("Purch. Unit of Measure");    // beterna MTH 10.09.18
 

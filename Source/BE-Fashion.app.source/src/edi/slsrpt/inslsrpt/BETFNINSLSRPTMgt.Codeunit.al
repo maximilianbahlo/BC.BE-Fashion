@@ -202,7 +202,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         HideDialog_L: Boolean;
         CheckTxt: Label 'Check: ';
     begin
-        if INSLSPRTHeader_PT.FindSet(true, false) then begin
+        if INSLSPRTHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INSLSPRTHeader_PT.Count(), CheckTxt);
 
@@ -263,7 +263,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSPRTHeader_PT."No.");
         INSLSRPTLine_LT.SetRange("Ignore Line", false);
-        if INSLSRPTLine_LT.FindSet(true, false) then begin
+        if INSLSRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CheckLinesTxt);
@@ -1014,7 +1014,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
-        if INSLSRPTLine_LT.FindSet(true, false) then begin
+        if INSLSRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentTxt);
 
@@ -1358,7 +1358,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     begin
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
-        if INSLSRPTLine_LT.FindSet(true, false) then begin
+        if INSLSRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentLbl);
             repeat
@@ -1570,7 +1570,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
-        if INSLSRPTLine_LT.FindSet(false, false) then begin
+        if INSLSRPTLine_LT.FindSet(false) then begin
             INSLSRPTStatisticEntry_LT.LockTable();
             INSLSRPTStatisticEntry_LT.Reset();
             if INSLSRPTStatisticEntry_LT.FindLast() then
@@ -1602,7 +1602,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
     begin
-        if INSLSRPTLine_PT.FindSet(true, false) then
+        if INSLSRPTLine_PT.FindSet(true) then
             repeat
                 if INSLSRPTHeader_LT."No." <> INSLSRPTLine_PT."Document No." then begin
                     INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
@@ -1634,7 +1634,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
     begin
-        if INSLSRPTLine_PT.FindSet(true, false) then
+        if INSLSRPTLine_PT.FindSet(true) then
             repeat
                 if INSLSRPTHeader_LT."No." <> INSLSRPTLine_PT."Document No." then begin
                     INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");

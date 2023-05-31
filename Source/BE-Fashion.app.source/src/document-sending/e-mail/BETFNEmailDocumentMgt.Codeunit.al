@@ -165,7 +165,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
             if not Confirm(ResetSTatusQst, true, BETFNEmailDocumentEntry.Count()) then
                 Error(CancelledByUserErr);
 
-        BETFNEmailDocumentEntry.FindSet(true, false);
+        BETFNEmailDocumentEntry.FindSet(true);
         repeat
             BETFNEmailDocumentEntry.TestField("Email Sent", false);
             ResetEmailDocumentEntry(BETFNEmailDocumentEntry);
@@ -190,7 +190,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
             if not Confirm(SendMailsQst, true, BETFNEmailDocumentEntry.Count()) then
                 Error(CancelledByUserErr);
 
-        BETFNEmailDocumentEntry.FindSet(true, true);
+        BETFNEmailDocumentEntry.FindSet(true);
         repeat
             SendEmailDocumentEntry(BETFNEmailDocumentEntry, true);
         until BETFNEmailDocumentEntry.Next() = 0;
@@ -509,7 +509,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                             end;
                         else begin
                             DocumentName := BETFNPackageHeaderArchive.TableCaption();
-                            end;
+                        end;
                     end;
 
                     DocumentNo := BETFNPackageHeaderArchive."No.";
@@ -642,7 +642,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if BETFNEmailDocumentEntry.IsEmpty() then
             exit;
 
-        BETFNEmailDocumentEntry.FindSet(true, true);
+        BETFNEmailDocumentEntry.FindSet(true);
         repeat
             BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");// Fashion beterna SFI 06.07.18 EmailDocumentEntryMOD_LT statt EmailDocumentEntry_LT darauffolgend
             SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD, true);

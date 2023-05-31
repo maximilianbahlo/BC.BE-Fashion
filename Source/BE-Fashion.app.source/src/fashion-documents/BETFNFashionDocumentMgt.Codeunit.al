@@ -103,7 +103,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
         BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
         BETFNFashionDocument.SetRange("Source SystemId", SourceSystemId);
-        if BETFNFashionDocument.FindSet(true, false) then
+        if BETFNFashionDocument.FindSet(true) then
             repeat
                 // Check if destination record already exists
                 BETFNFashionDocumentInsert.Reset();
@@ -134,7 +134,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
         BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
         BETFNFashionDocument.SetRange("Source SystemId", SourceSystemId);
-        if BETFNFashionDocument.FindSet(true, false) then
+        if BETFNFashionDocument.FindSet(true) then
             repeat
                 // Check if destination record already exists
                 BETFNFashionDocumentInsert.Reset();
@@ -276,7 +276,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 if not Confirm(DeleteRecordAndAttachmentsQst, false) then
                     Error(ExistingDocumentsErr);
 
-            BETFNFashionDocument.FindSet(true, false);
+            BETFNFashionDocument.FindSet(true);
             repeat
                 if not RemoveDocument(BETFNFashionDocument, false) then
                     Error(DocumentDeletionErr);
@@ -304,7 +304,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                 if not Confirm(DeleteRecordAndAttachmentsQst, false) then
                     Error(ExistingDocumentsErr);
 
-            BETFNFashionDocument.FindSet(true, false);
+            BETFNFashionDocument.FindSet(true);
             repeat
                 if not RemoveDocumentEx(BETFNFashionDocument, false) then
                     Error(DocumentDeletionErr);
@@ -802,7 +802,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
         BETFNFashionDocument.Setrange("Default Picture", true);
-        if BETFNFashionDocument.FindSet(true, false) then begin
+        if BETFNFashionDocument.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), BETFNFashionDocument.TableCaption);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
@@ -821,7 +821,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
         BETFNFashionDocument.Setrange("Default Picture", true);
-        if BETFNFashionDocument.FindSet(true, false) then begin
+        if BETFNFashionDocument.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), BETFNFashionDocument.TableCaption);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);

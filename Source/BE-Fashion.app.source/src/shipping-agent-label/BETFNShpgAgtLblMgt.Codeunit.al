@@ -222,7 +222,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
         if PackageNoFilter_P <> '' then
             PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
-        if PackageHeader_LT.FindSet(false, false) then
+        if PackageHeader_LT.FindSet(false) then
             repeat
                 SetBufferLineFields(TempSalBufferLine_LTT,
                                     TempSalBufferHeader_LTT,
@@ -391,7 +391,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
         if PackageNoFilter_P <> '' then
             PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
-        if PackageHeaderArchive_LT.FindSet(false, false) then
+        if PackageHeaderArchive_LT.FindSet(false) then
             repeat
                 SetBufferLineFields(TempSalBufferLine_LTT,
                                     TempSalBufferHeader_LTT,
@@ -733,15 +733,15 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             InterfaceType_L = InterfaceType_L::Default:
                 PackageHeader_PT.PrintDefaultLabel(PackageHeader_PT, true);
             else begin
-                    PackageHeader_PT.TestField("Shipment No.");
-                    PackageHeader_PT.TestField("Tracking ID");
+                PackageHeader_PT.TestField("Shipment No.");
+                PackageHeader_PT.TestField("Tracking ID");
 
-                    WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
-                    WarehouseShipmentHeader_LT.TestField("BET FN Destination Type", WarehouseShipmentHeader_LT."BET FN Destination Type"::Customer);
-                    WarehouseShipmentHeader_LT.TestField("BET FN Destination No");
+                WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+                WarehouseShipmentHeader_LT.TestField("BET FN Destination Type", WarehouseShipmentHeader_LT."BET FN Destination Type"::Customer);
+                WarehouseShipmentHeader_LT.TestField("BET FN Destination No");
 
-                    GetLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", PrintLabel_P);
-                end;
+                GetLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", PrintLabel_P);
+            end;
         end;
     end;
 
@@ -756,17 +756,17 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             InterfaceType_L = InterfaceType_L::Default:
                 PackageHeaderArchivePrintDefaultLabel(PackageHeaderArchive_PT, true);
             else begin
-                    PackageHeaderArchive_PT.TestField("Shipment No.");
-                    PackageHeaderArchive_PT.TestField("Tracking ID");
+                PackageHeaderArchive_PT.TestField("Shipment No.");
+                PackageHeaderArchive_PT.TestField("Tracking ID");
 
-                    PostedWhseShipmentHeader_LT.Reset();
-                    PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
-                    PostedWhseShipmentHeader_LT.FindFirst();
-                    PostedWhseShipmentHeader_LT.TestField("BET FN Destination Type", PostedWhseShipmentHeader_LT."BET FN Destination Type"::Customer);
-                    PostedWhseShipmentHeader_LT.TestField("BET FN Destination No");
+                PostedWhseShipmentHeader_LT.Reset();
+                PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
+                PostedWhseShipmentHeader_LT.FindFirst();
+                PostedWhseShipmentHeader_LT.TestField("BET FN Destination Type", PostedWhseShipmentHeader_LT."BET FN Destination Type"::Customer);
+                PostedWhseShipmentHeader_LT.TestField("BET FN Destination No");
 
-                    GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", PrintLabel_P);
-                end;
+                GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", PrintLabel_P);
+            end;
         end;
     end;
 
@@ -797,7 +797,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
         PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
-        if PackageHeader_LT.FindSet(false, false) then
+        if PackageHeader_LT.FindSet(false) then
             repeat
                 SetBufferLineFields(TempSalBufferLine_LTT,
                                     TempSalBufferHeader_LTT,
@@ -871,7 +871,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
         PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
         PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
-        if PackageHeaderArchive_LT.FindSet(false, false) then
+        if PackageHeaderArchive_LT.FindSet(false) then
             repeat
                 SetBufferLineFields(TempSalBufferLine_LTT,
                                     TempSalBufferHeader_LTT,
@@ -1022,7 +1022,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
         PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
-        if PackageHeader_LT.FindSet(false, false) then
+        if PackageHeader_LT.FindSet(false) then
             repeat
                 SetBufferLineFields(TempSalBufferLine_LTT,
                                     TempSalBufferHeader_LTT,
@@ -1078,15 +1078,15 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             InterfaceType_L = InterfaceType_L::Default:
                 exit;
             else begin
-                    PackageHeader_PT.TestField("Shipment No.");
-                    PackageHeader_PT.TestField("Tracking ID");
+                PackageHeader_PT.TestField("Shipment No.");
+                PackageHeader_PT.TestField("Tracking ID");
 
-                    WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
-                    WarehouseShipmentHeader_LT.TestField("BET FN Destination Type", WarehouseShipmentHeader_LT."BET FN Destination Type"::Customer);
-                    WarehouseShipmentHeader_LT.TestField("BET FN Destination No");
+                WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+                WarehouseShipmentHeader_LT.TestField("BET FN Destination Type", WarehouseShipmentHeader_LT."BET FN Destination Type"::Customer);
+                WarehouseShipmentHeader_LT.TestField("BET FN Destination No");
 
-                    DeleteShipment_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.");
-                end;
+                DeleteShipment_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.");
+            end;
         end;
     end;
 
@@ -1408,7 +1408,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
         PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
-        if PackageHeader_LT.FindSet(false, false) then
+        if PackageHeader_LT.FindSet(false) then
             repeat
                 FashionDocument_LT.Reset();
                 FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
@@ -3689,7 +3689,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
         PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
-        if PackageHeader_LT.FindSet(false, false) then
+        if PackageHeader_LT.FindSet(false) then
             repeat
                 FashionDocument_LT.Reset();
                 FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");
@@ -3746,7 +3746,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
             PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
             PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
-            if PackageHeader_LT.FindSet(false, false) then
+            if PackageHeader_LT.FindSet(false) then
                 repeat
                     Clear(RecordRef_L);
                     RecordRef_L.GetTable(PackageHeader_LT);
@@ -3864,7 +3864,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         //PackageHeaderArchive_LT.SetRange("Shipment No.",PostedWhseShipmentHeader_PT."No.");
         PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
         PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
-        if PackageHeaderArchive_LT.FindSet(false, false) then
+        if PackageHeaderArchive_LT.FindSet(false) then
             repeat
                 FashionDocument_LT.Reset();
                 FashionDocument_LT.SetCurrentKey("Source Table", "Source SystemId");

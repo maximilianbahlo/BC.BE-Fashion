@@ -41,7 +41,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetCurrentKey("Planning Document No.", "Planning Document Level Index");
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
-        if PlanDocLevel_LT.FindSet(true, false) then
+        if PlanDocLevel_LT.FindSet(true) then
             repeat
                 LevelBuffer_LT.Reset();
                 LevelBuffer_LT.SetRange("Planning Document No.", DocNo_P);
@@ -70,14 +70,14 @@ codeunit 5138647 "BET FN Planning Functions"
 
                     else      // es können mehrere Vorgängerebenen vorhanden sein (mehrere parallele Zweige!)
                       begin
-                            PrevLevel_LT.Reset();
-                            PrevLevel_LT.SetRange("Planning Document No.", DocNo_P);
-                            PrevLevel_LT.SetRange("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
-                            PrevLevel_LT.FindFirst();
+                        PrevLevel_LT.Reset();
+                        PrevLevel_LT.SetRange("Planning Document No.", DocNo_P);
+                        PrevLevel_LT.SetRange("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
+                        PrevLevel_LT.FindFirst();
 
-                            PlanDocLevel_LT."No. of Records" := PrevLevel_LT."No. of Records" * LevelBuffer_LT.Count();
-                            PlanDocLevel_LT."No. of Records on Date Level" := PrevLevel_LT."No. of Records on Date Level" * LevelBuffer_LT.Count();
-                        end;
+                        PlanDocLevel_LT."No. of Records" := PrevLevel_LT."No. of Records" * LevelBuffer_LT.Count();
+                        PlanDocLevel_LT."No. of Records on Date Level" := PrevLevel_LT."No. of Records on Date Level" * LevelBuffer_LT.Count();
+                    end;
                 end;
                 PlanDocLevel_LT.Modify();
             until PlanDocLevel_LT.Next() = 0;
@@ -134,7 +134,7 @@ codeunit 5138647 "BET FN Planning Functions"
                         LevelBuffer_LT.Reset();
                         LevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
                         LevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                        if LevelBuffer_LT.FindSet(true, false) then
+                        if LevelBuffer_LT.FindSet(true) then
                             repeat     //### alle Elemente der gefundenen Ebene prüfen  (Bsp.: welche WG gehören zur geänderten Abt. ?)
                                 ChangeBufferElement_L := false;
                                 RelatedCode_L := LevelBuffer_LT."Index Code";
@@ -1231,36 +1231,36 @@ codeunit 5138647 "BET FN Planning Functions"
                     PlanView_RT.SetRange(Date, 0D)
             else begin   //### drunterliegende Ebene
 
-                    //### autom. Filterung
-                    if PlanDoc_PT."Auto Filter On Level Changing" then begin
-                        PlanView_RT.SetFilter("Index 1", CurrentView_PT."Index 1");
-                        PlanView_RT.SetFilter("Index 2", CurrentView_PT."Index 2");
-                        PlanView_RT.SetFilter("Index 3", CurrentView_PT."Index 3");
-                        PlanView_RT.SetFilter("Index 4", CurrentView_PT."Index 4");
-                        PlanView_RT.SetFilter("Index 5", CurrentView_PT."Index 5");
-                        PlanView_RT.SetFilter("Index 6", CurrentView_PT."Index 6");
-                        IndexFilter1_R := CurrentView_PT."Index 1";
-                        IndexFilter2_R := CurrentView_PT."Index 2";
-                        IndexFilter3_R := CurrentView_PT."Index 3";
-                        IndexFilter4_R := CurrentView_PT."Index 4";
-                        IndexFilter5_R := CurrentView_PT."Index 5";
-                        IndexFilter6_R := CurrentView_PT."Index 6";
-                    end;
-
-                    PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
-
-                    //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
-                    //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
-                    if DateFilterActivated_R then
-                        if PlanDocLevel_LT."Activate Date Level" then
-                            PlanView_RT.SetFilter(Date, '<>%1', 0D)
-                        else begin
-                            DateFilterActivated_R := false;
-                            PlanView_RT.SetRange(Date, 0D);
-                        end
-                    else
-                        PlanView_RT.SetRange(Date, 0D);
+                //### autom. Filterung
+                if PlanDoc_PT."Auto Filter On Level Changing" then begin
+                    PlanView_RT.SetFilter("Index 1", CurrentView_PT."Index 1");
+                    PlanView_RT.SetFilter("Index 2", CurrentView_PT."Index 2");
+                    PlanView_RT.SetFilter("Index 3", CurrentView_PT."Index 3");
+                    PlanView_RT.SetFilter("Index 4", CurrentView_PT."Index 4");
+                    PlanView_RT.SetFilter("Index 5", CurrentView_PT."Index 5");
+                    PlanView_RT.SetFilter("Index 6", CurrentView_PT."Index 6");
+                    IndexFilter1_R := CurrentView_PT."Index 1";
+                    IndexFilter2_R := CurrentView_PT."Index 2";
+                    IndexFilter3_R := CurrentView_PT."Index 3";
+                    IndexFilter4_R := CurrentView_PT."Index 4";
+                    IndexFilter5_R := CurrentView_PT."Index 5";
+                    IndexFilter6_R := CurrentView_PT."Index 6";
                 end;
+
+                PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
+
+                //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
+                //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
+                if DateFilterActivated_R then
+                    if PlanDocLevel_LT."Activate Date Level" then
+                        PlanView_RT.SetFilter(Date, '<>%1', 0D)
+                    else begin
+                        DateFilterActivated_R := false;
+                        PlanView_RT.SetRange(Date, 0D);
+                    end
+                else
+                    PlanView_RT.SetRange(Date, 0D);
+            end;
         end;
         // ### nur, wenn es auch wirklich diese Ebene gibt, werden die Filter auch gesetzt, damit
         // ### sparen wir uns das Zurücksetzen im Fehlerfall

@@ -58,7 +58,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
             TempOUTORDERSHeaderTemp_GTT.Reset();
             TempOUTORDERSHeaderTemp_GTT.SetCurrentKey("ID Receiver");
-            if TempOUTORDERSHeaderTemp_GTT.FindSet(true, false) then
+            if TempOUTORDERSHeaderTemp_GTT.FindSet(true) then
                 repeat
                     if (not TempGLN_LTT.Get(TempOUTORDERSHeaderTemp_GTT."ID Receiver")) or
                        (not SummarizedExport_P)
@@ -173,7 +173,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT.SetRange("Quantity Received", 0);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        if PurchaseLine_LT.FindSet(true, false) then
+        if PurchaseLine_LT.FindSet(true) then
             repeat
                 //Erstellung eines OUT ORDERS Kopfes....
                 if (xLocationCode_L = '') or
@@ -362,7 +362,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT.SetRange("Quantity Received", 0);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        if PurchaseLine_LT.FindSet(true, false) then begin
+        if PurchaseLine_LT.FindSet(true) then begin
 
             // Prüfen, ob es für ID Receiver und GLN Vendor eine GLN gibt, sonst Fehler
             //ID des Lieferanten....

@@ -1019,7 +1019,7 @@ page 5079311 "BET FN Item Distribution Lines"
     begin
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", Rec."Item No.");
-        if SizeRunsAssigned_LT.FindSet(false, false) then
+        if SizeRunsAssigned_LT.FindSet(false) then
             repeat
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");

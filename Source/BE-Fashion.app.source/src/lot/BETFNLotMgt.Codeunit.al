@@ -212,7 +212,7 @@ codeunit 5079210 "BET FN Lot Mgt"
         LotLine_PT.SetRange("Line Type", LotLine_PT."Line Type"::Colour);
         LotLine_PT.SetRange(Colour, Colour_P);
         LotLine_PT.SetRange("Size Run", SizeRun_P);
-        if not LotLine_PT.FindSet(true, false) then begin
+        if not LotLine_PT.FindSet(true) then begin
             LotLine_PT.Reset();
             LotLine_PT.Init();
             LotLine_PT."Item No." := ItemNo_P;
@@ -355,7 +355,7 @@ codeunit 5079210 "BET FN Lot Mgt"
         SalesLine_LT.SetRange("No.", SalesLine_PT."No.");
         SalesLine_LT.SetRange("Location Code", SalesLine_PT."Location Code");
         SalesLine_LT.SetRange("BET FN Lot Code", LotCodeToDelete_L);
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
                 SalesLine2_LT."BET FN Lot Code" := '';
@@ -389,7 +389,7 @@ codeunit 5079210 "BET FN Lot Mgt"
         PurchaseLine_LT.SetRange("No.", PurchaseLine_PT."No.");
         PurchaseLine_LT.SetRange("Location Code", PurchaseLine_PT."Location Code");
         PurchaseLine_LT.SetRange("BET FN Lot Code", LotCodeToDelete_L);
-        if PurchaseLine_LT.FindSet(true, false) then
+        if PurchaseLine_LT.FindSet(true) then
             repeat
                 PurchaseLine2_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.");
                 PurchaseLine2_LT."BET FN Lot Code" := '';

@@ -570,7 +570,7 @@ page 5138680 "BET FN Colour Position Matrix"
 
         BETFNColourPosition.Reset();
         BETFNColourPosition.SetRange("Item No.", Rec."Item No.");
-        if BETFNColourPosition.FindSet(false, false) then
+        if BETFNColourPosition.FindSet(false) then
             repeat
                 I += 1;
                 ColourPosDescArray[I] := BETFNColourPosition.Description;

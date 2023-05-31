@@ -62,7 +62,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         TempOUTINVOICHeader_GTT.Reset();
         TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
-        if TempOUTINVOICHeader_GTT.FindSet(true, false) then
+        if TempOUTINVOICHeader_GTT.FindSet(true) then
             repeat
                 if (not TempGLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
@@ -847,7 +847,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesInvoiceLine_LT.SetFilter(Quantity, '<>%1', 0);
         SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
 
-        if SalesInvoiceLine_LT.FindSet(true, false) then begin
+        if SalesInvoiceLine_LT.FindSet(true) then begin
             CreateOUTINVOICHeaderFromSlsInvoiceHeader(OUTINVOICHeader_LT, SalesInvoiceHeader_PT, EDIExportHandler_PT);
             CreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader_LT, SalesInvoiceHeader_PT);
             repeat
@@ -1282,9 +1282,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Amount 3 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
                     else begin
-                            ErrorText_P := NotMoreThanThreeChargeTypesAllowedErr;
-                            exit;
-                        end;
+                        ErrorText_P := NotMoreThanThreeChargeTypesAllowedErr;
+                        exit;
+                    end;
                 end;
             until TempEDIChargeSign_LTT.Next() = 0;
         end;
@@ -1302,7 +1302,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesCrMemoLine_LT.SetFilter(Quantity, '<>%1', 0);
         SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::Item);
 
-        if SalesCrMemoLine_LT.FindSet(true, false) then begin
+        if SalesCrMemoLine_LT.FindSet(true) then begin
             CreateOUTINVOICHeaderFromSlsCrMemoHeader(OUTINVOICHeader_LT, SalesCrMemoHeader_PT, EDIExportHandler_PT);
             CreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader_LT, SalesCrMemoHeader_PT);
             repeat

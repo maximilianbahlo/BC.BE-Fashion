@@ -183,7 +183,7 @@ table 5079208 "BET FN Sizes Assigned"
         SizesAssigned_LT.SetRange("Size Run Group", SizesAssigned_PT."Size Run Group");
         SizesAssigned_LT.SetRange(Size, SizesAssigned_PT.Size);
         SizesAssigned_LT.SetFilter("Size Run", '<>%1', SizesAssigned_PT."Size Run");
-        if SizesAssigned_LT.FindSet(true, false) then
+        if SizesAssigned_LT.FindSet(true) then
             case FieldNo_P of
                 FieldNo("Capture Disabled"):
                     SizesAssigned_LT.ModifyAll("Capture Disabled", SizesAssigned_PT."Capture Disabled");

@@ -34,7 +34,7 @@ codeunit 92023 "BET FN Label Print Job"
 
         BETFNLabelPrintJobLine.Reset();
         BETFNLabelPrintJobLine.SetRange("Document No.", BETFNLabelPrintJobHeader."No.");
-        BETFNLabelPrintJobLine.FindSet(true, false);
+        BETFNLabelPrintJobLine.FindSet(true);
         repeat
             BETFNLabelPrintJobLine.TestField("Item No.");
             BETFNLabelPrintJobLine.TestField("Variant Code");

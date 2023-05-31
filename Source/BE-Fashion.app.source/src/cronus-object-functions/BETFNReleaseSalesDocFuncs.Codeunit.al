@@ -106,7 +106,7 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
         WhseShpmtLine_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
         WhseShpmtLine_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        if WhseShpmtLine_LT.FindSet(true, false) then
+        if WhseShpmtLine_LT.FindSet(true) then
             repeat
                 SalesLine_LT.Get(WhseShpmtLine_LT."Source Subtype", WhseShpmtLine_LT."Source No.", WhseShpmtLine_LT."Source Line No.");
                 // beterna CLI 30.07.19...

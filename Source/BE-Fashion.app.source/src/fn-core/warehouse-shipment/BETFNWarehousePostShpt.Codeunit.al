@@ -129,7 +129,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         WhseShptLine.SetCurrentKey(WhseShptLine."No.", WhseShptLine."Source Type", WhseShptLine."Source Subtype", WhseShptLine."Source No.", WhseShptLine."Source Line No.");
         OnAfterSetCurrentKeyForWhseShptLine(WhseShptLine);
-        WhseShptLine.FindSet(true, true);
+        WhseShptLine.FindSet(true);
 
         // BE-Fashion ... 
         // Nachgelagerte Lagerplatzpostenbuchung

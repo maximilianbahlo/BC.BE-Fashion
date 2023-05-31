@@ -198,7 +198,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", DistributionHeader_PT."Item No.");
         SizeRunsAssigned_LT.SetRange("Size Run", DistributionHeader_PT."Size Run");
-        SizeRunsAssigned_LT.FindSet(false, false);   // Größengangschleife - falls Anpassung ein Verteiler für alle GG des Artikels
+        SizeRunsAssigned_LT.FindSet(false);   // Größengangschleife - falls Anpassung ein Verteiler für alle GG des Artikels
         repeat
             DistributionHeader_PT."Size Run" := SizeRunsAssigned_LT."Size Run";   // falls GG-Schleife
 
@@ -219,7 +219,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         PurchaseLine_LT.SetRange("BET FN Colour", DistributionHeader_PT.Colour);
                         PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssigned_LT."Size Run");
                         PurchaseLine_LT.SetFilter("BET FN Size", '<>%1', '');
-                        if PurchaseLine_LT.FindSet(true, false) then begin
+                        if PurchaseLine_LT.FindSet(true) then begin
                             repeat
                                 if not TEMPSizesAssigned_LTT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size") then begin
                                     SizesAssigned_LT.Get(PurchaseLine_LT."BET FN Size Run", PurchaseLine_LT."BET FN Size");
@@ -236,7 +236,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         SizesAssigned_LT.Reset();
                         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence);
                         SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
-                        SizesAssigned_LT.FindSet(false, false);
+                        SizesAssigned_LT.FindSet(false);
                         repeat
                             TEMPSizesAssigned_LTT.Init();
                             TEMPSizesAssigned_LTT := SizesAssigned_LT;
@@ -252,7 +252,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         PstdWhseRcptLine_LT.SetRange("BET FN Colour", DistributionHeader_PT.Colour);
                         PstdWhseRcptLine_LT.SetRange("BET FN Size Run", SizeRunsAssigned_LT."Size Run");
                         PstdWhseRcptLine_LT.SetFilter("BET FN Size", '<>%1', '');
-                        if PstdWhseRcptLine_LT.FindSet(true, false) then begin
+                        if PstdWhseRcptLine_LT.FindSet(true) then begin
                             repeat
                                 if not TEMPSizesAssigned_LTT.Get(PstdWhseRcptLine_LT."BET FN Size Run", PstdWhseRcptLine_LT."BET FN Size") then begin
                                     SizesAssigned_LT.Get(PstdWhseRcptLine_LT."BET FN Size Run", PstdWhseRcptLine_LT."BET FN Size");
@@ -986,7 +986,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLinePurchase_LT.SetRange("Line Type", DistributionLinePurchase_LT."Line Type"::Branch);
         DistributionLinePurchase_LT.SetRange("Attached to", ShopClassPropLine_PT."Attached to");
         DistributionLinePurchase_LT.SetRange("Shop Class Code", ShopClassPropLine_PT."Shop Class Code");
-        DistributionLinePurchase_LT.FindSet(true, false);
+        DistributionLinePurchase_LT.FindSet(true);
 
         RecordRef_LRR.GetTable(ShopClassPropLine_PT);
         FieldRef_LFR := RecordRef_LRR.Field(FieldNo_P);
@@ -1268,7 +1268,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                     ShopClassesAssigned_LT.Reset();
                     ShopClassesAssigned_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
-                    if ShopClassesAssigned_LT.FindSet(false, false) then
+                    if ShopClassesAssigned_LT.FindSet(false) then
                         repeat
                             Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                             if Location_LT."BET FN Active" then begin
@@ -1286,7 +1286,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
                     TEMPShopClass_LTT.Reset();
                     TEMPShopClass_LTT.SetCurrentKey(Sequence);
-                    TEMPShopClass_LTT.FindSet(false, false);
+                    TEMPShopClass_LTT.FindSet(false);
                     repeat
                         // Filialklasse Vorschlag
                         CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::"Shop Class Proposal", LineNo_P, BelongsTo_P);
@@ -1299,12 +1299,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     // Blank Line
                     CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Blank, LineNo_P, BelongsTo_P);
 
-                    TEMPShopClass_LTT.FindSet(false, false);
+                    TEMPShopClass_LTT.FindSet(false);
                     repeat
                         ShopClassesAssigned_LT.Reset();
                         ShopClassesAssigned_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
                         ShopClassesAssigned_LT.SetRange("Shop Class Code", TEMPShopClass_LTT.Code);
-                        if ShopClassesAssigned_LT.FindSet(false, false) then begin
+                        if ShopClassesAssigned_LT.FindSet(false) then begin
                             repeat
                                 Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                                 if not Location_LT."BET FN Active" then begin
@@ -1977,7 +1977,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         SourceOrderLine_LT.SetRange("Document Type", SourcePurchHead_LT."Document Type");
         SourceOrderLine_LT.SetRange("Document No.", SourcePurchHead_LT."No.");
         if not SourceOrderLine_LT.IsEmpty() then begin
-            SourceOrderLine_LT.FindSet(true, false);
+            SourceOrderLine_LT.FindSet(true);
             SourceOrderLine_LT.ModifyAll("BET FN Attached To Order No", SourcePurchHead_LT."No.");
         end;
 
@@ -2263,7 +2263,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionLinePurchaseSize_LT.SetRange("Allocation Type", DistributionHeaderPurchase_PT."Allocation Type");
         DistributionLinePurchaseSize_LT.SetRange("Distribution No.", DistributionHeaderPurchase_PT."No.");
         DistributionLinePurchaseSize_LT.SetRange("Line Type", DistributionLinePurchase_LT."Line Type"::Size);
-        if DistributionLinePurchaseSize_LT.FindSet(false, false) then
+        if DistributionLinePurchaseSize_LT.FindSet(false) then
             repeat
                 DistributionLinePurchaseSize_LRR.GetTable(DistributionLinePurchaseSize_LT);
 
@@ -2274,7 +2274,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                                                             DistributionLinePurchase_LT."Line Type"::Hold,
                                                                             DistributionLinePurchase_LT."Line Type"::Rest);
                 DistributionLinePurchase_LT.SetRange("Attached to", DistributionLinePurchaseSize_LT."Attached to");
-                if DistributionLinePurchase_LT.FindSet(false, false) then
+                if DistributionLinePurchase_LT.FindSet(false) then
                     repeat
                         DistributionLinePurchase_LRR.GetTable(DistributionLinePurchase_LT);
                         for i_L := DistributionLinePurchaseSize_LT.FieldNo("Field 1") to DistributionLinePurchaseSize_LT.FieldNo("Field 30") do begin
@@ -2451,7 +2451,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         BranchDistributionLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         BranchDistributionLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
         BranchDistributionLine_LT.SetRange("Line Type", BranchDistributionLine_LT."Line Type"::Branch);
-        BranchDistributionLine_LT.FindSet(true, false);
+        BranchDistributionLine_LT.FindSet(true);
         repeat
             BranchRecordRef_LRR.GetTable(BranchDistributionLine_LT);
 

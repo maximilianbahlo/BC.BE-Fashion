@@ -399,7 +399,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         if not Confirm(AssignWhseEmployee_Qst, false, TotalSelected_L) then
             exit;
 
-        if not WarehouseShipmentHeader_RPT.FindSet(true, false) then
+        if not WarehouseShipmentHeader_RPT.FindSet(true) then
             exit;
 
         Commit();
@@ -442,7 +442,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         if not Confirm(ReleaseWhseShipments_Qst, false, WhseShipmentHeader_LT.Count) then
             exit;
 
-        if WhseShipmentHeader_LT.FindSet(true, false) then
+        if WhseShipmentHeader_LT.FindSet(true) then
             repeat
                 if WhseShipmentHeader_LT.Status = WhseShipmentHeader_LT.Status::Open then
                     ReleaseWhseShptDoc_GC.Release(WhseShipmentHeader_LT);
@@ -458,7 +458,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     begin
         WhseShipmentHeader_LT.Reset();
         CurrPage.SetSelectionFilter(WhseShipmentHeader_LT);
-        if WhseShipmentHeader_LT.FindSet(true, false) then
+        if WhseShipmentHeader_LT.FindSet(true) then
             repeat
                 ReleaseWhseShptDoc_GC.Reopen(WhseShipmentHeader_LT);
                 Commit();
@@ -499,7 +499,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         if not Confirm(AssignShipmentsToPickOrder_Qst, false, TotalSelected_L) then
             exit;
 
-        if not WarehouseShipmentHeader_LT.FindSet(true, false) then
+        if not WarehouseShipmentHeader_LT.FindSet(true) then
             exit;
 
         repeat

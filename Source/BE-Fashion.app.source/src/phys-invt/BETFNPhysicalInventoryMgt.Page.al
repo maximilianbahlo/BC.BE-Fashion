@@ -213,7 +213,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                         Clear(PhysInventoryMgt_GC);
                         PhysInvMgt_LT.Reset();
                         PhysInvMgt_LT.CopyFilters(Rec);
-                        if PhysInvMgt_LT.FindSet(true, false) then
+                        if PhysInvMgt_LT.FindSet(true) then
                             repeat
                                 PhysInventoryMgt_GC.CalcPhysInventoryRate(Rec);
                             until PhysInvMgt_LT.Next() = 0;

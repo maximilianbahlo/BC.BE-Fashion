@@ -70,7 +70,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
         DialogMgt_LC.OpenDialog(LogisticCorrectionLine_LT.Count(), PostLbl);
 
-        if LogisticCorrectionLine_LT.FindSet(true, false) then begin
+        if LogisticCorrectionLine_LT.FindSet(true) then begin
             GetPostingNo(LogisticCorrectionHeader_PT, PostingNo_L, PostingNoSeries_L);
             CreatePostedDocument(LogisticCorrectionHeader_PT, PostedLogCorrectionHeader_LT, PostingNo_L, PostingNoSeries_L); //Geb. Beleg
             repeat

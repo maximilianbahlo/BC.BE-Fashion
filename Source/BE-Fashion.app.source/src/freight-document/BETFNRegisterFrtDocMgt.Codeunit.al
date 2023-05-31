@@ -72,7 +72,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
         FreightDocumentLine_LT.Reset();
         FreightDocumentLine_LT.SetRange("Document No.", FreightDocumentHeader_PT."No.");
-        FreightDocumentLine_LT.FindSet(true, true);
+        FreightDocumentLine_LT.FindSet(true);
         repeat
             ArchiveFreightDocumentLine(FreightDocumentHeaderArchive_LT, FreightDocumentLine_LT);
         until FreightDocumentLine_LT.Next() = 0;
@@ -184,7 +184,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
             Error('Programmierfehler');
 
-        if FreightDocumentLineArchive_LT.FindSet(false, false) then
+        if FreightDocumentLineArchive_LT.FindSet(false) then
             repeat
                 //Auf Vollständigkeit wurde bereits bei Freigabe geprüft
                 case FreightDocumentLineArchive_LT.Type of
@@ -201,7 +201,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
                             repeat
                                 WarehouseShipmentLine_LT.Reset();
                                 WarehouseShipmentLine_LT.SetRange("No.", TempWarehouseShipmentHeader_LTT."No.");
-                                if WarehouseShipmentLine_LT.FindSet(true, false) then begin  // possibly already posted if several packages
+                                if WarehouseShipmentLine_LT.FindSet(true) then begin  // possibly already posted if several packages
 
                                     //Alle Paketzeilen zu einem WA
                                     ModFreightDocumentLineArchive_LT.Reset();
@@ -218,7 +218,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
                         begin
                             WarehouseShipmentLine_LT.Reset();
                             WarehouseShipmentLine_LT.SetRange("No.", FreightDocumentLineArchive_LT."Source No.");
-                            if WarehouseShipmentLine_LT.FindSet(true, false) then begin
+                            if WarehouseShipmentLine_LT.FindSet(true) then begin
 
                                 ModFreightDocumentLineArchive_LT.Get(FreightDocumentLineArchive_LT."Document No.", FreightDocumentLineArchive_LT."Line No.");
                                 ModFreightDocumentLineArchive_LT.SetRecFilter();

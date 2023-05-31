@@ -21,7 +21,7 @@ codeunit 5138725 "BET FN Whse Activ Hdr Func"
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
-        if WarehouseActivityLine_LT.FindSet(true, false) then
+        if WarehouseActivityLine_LT.FindSet(true) then
             repeat
                 case FieldNo_P of
                     WarehouseActivityHeader_PT.FieldNo("BET FN Process Type"):

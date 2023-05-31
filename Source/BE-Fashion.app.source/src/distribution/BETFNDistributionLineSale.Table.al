@@ -3743,7 +3743,7 @@ table 5079292 "BET FN Distribution Line Sale"
             end;
 
             // alle Filialmengen
-            if Recref_LTR.FindSet(false, false) then    // BEDAV DAN #790 Findset erst hier
+            if Recref_LTR.FindSet(false) then    // BEDAV DAN #790 Findset erst hier
                 repeat
                     Fieldref_L := Recref_LTR.Field(ChangedFieldNo_P);
                     tmp_L := FieldRef_L.Value();

@@ -981,7 +981,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BinContent.SetRange("Variant Code", VariantCode);
         BinContent.SetFilter("Block Movement", '<>%1&<>%2', BinContent."Block Movement"::All, BinContent."Block Movement"::Outbound);
         BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");//Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
-        if BinContent.FindSet(false, false) then begin
+        if BinContent.FindSet(false) then begin
             repeat
                 TempBinContent.Init();
                 TempBinContent.TransferFields(BinContent);

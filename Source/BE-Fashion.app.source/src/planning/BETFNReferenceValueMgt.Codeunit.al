@@ -61,7 +61,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_LT.Reset();
         RefCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         RefCube_LT.SetRange("Planning Document No.", PlanDoc_RT."No.");
-        if RefCube_LT.FindSet(true, false) then begin
+        if RefCube_LT.FindSet(true) then begin
             RecRef_L.Open(Database::"BET FN Planning Statistic");
             Window_L.Open(CalculateReferenceValuesLbl);
 
@@ -848,7 +848,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         Window_L.Open(CalculateInitialInventoryLbl);
 
         PlanStat_LT.Reset();
-        if PlanCube_LT.FindSet(true, false) then begin
+        if PlanCube_LT.FindSet(true) then begin
             RecRef_L.Open(Database::"BET FN Planning Statistic");
             i_L := 1;
             total_L := PlanCube_LT.Count();

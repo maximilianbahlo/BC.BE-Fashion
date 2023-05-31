@@ -326,7 +326,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
         BITestToolResults.Reset();
         BITestToolResults.SetRange("Request ID", BETFNBITestToolParameter."Request ID");
         BITestToolResults.SetFilter("Item No.", '<>%1', '');
-        if BITestToolResults.FindSet(true, false) then begin
+        if BITestToolResults.FindSet(true) then begin
             //Opening dialogue
             Clear(DialogMgt);
             DialogMgt.OpenDialog(BITestToolResults.Count(), CompareDataLbl);

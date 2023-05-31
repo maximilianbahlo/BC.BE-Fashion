@@ -237,7 +237,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         HideDialog_L: Boolean;
         CheckDocumentsTxt: Label 'Check Documents: ';
     begin
-        if INORDERSHeader_PT.FindSet(true, false) then begin
+        if INORDERSHeader_PT.FindSet(true) then begin
 
             Clear(DialogMgt_LC);
             if not HideDialog_G then
@@ -293,7 +293,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         INORDERSLine_LT.SetRange("Document No.", INORDERSHeader_PT."No.");
         INORDERSLine_LT.SetRange("Ignore Line", false);
 
-        if INORDERSLine_LT.FindSet(true, false) then begin
+        if INORDERSLine_LT.FindSet(true) then begin
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INORDERSLine_LT.Count(), CheckLinesTxt);
 
@@ -536,7 +536,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         INORDERSLine_LT.SetRange("Document No.", INORDERSHeader_PT."No.");
         INORDERSLine_LT.ModifyAll("Available Quantity", 0);
         INORDERSLine_LT.ModifyAll("Not Available Quantity", 0);
-        if INORDERSLine_LT.FindSet(true, false) then begin
+        if INORDERSLine_LT.FindSet(true) then begin
 
             DialogMgt_LT.OpenDialog(INORDERSLine_LT.Count(), CheckingAvailabilityTxt);
 
@@ -633,7 +633,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     begin
         //Stapelverarbeitung IN ORDERS
 
-        if INORDERSHeader_PT.FindSet(true, false) then begin
+        if INORDERSHeader_PT.FindSet(true) then begin
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(INORDERSHeader_PT.Count(), ProcessINORDERSTxt);
@@ -727,7 +727,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         INORDERSLine_LT.Reset();
         INORDERSLine_LT.SetRange("Document No.", INORDERSHeader_PT."No.");
-        if INORDERSLine_LT.FindSet(true, false) then begin
+        if INORDERSLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(INORDERSLine_LT.Count(), CreatingDocumentTxt);
             repeat
                 CreateSalesLineFromINORDERS(SalesHeader_LT, INORDERSLine_LT, INORDERSHeader_PT);
@@ -973,7 +973,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     procedure SetIgnoreLine(var InOrdersLine_PT: Record "BET FN IN Orders Line"; SetIgnore_P: Boolean)
     begin
         //BEDAV BL 06.05.2016 (HB AxS 01.04.14)
-        if InOrdersLine_PT.FindSet(true, false) then
+        if InOrdersLine_PT.FindSet(true) then
             repeat
                 InOrdersLine_PT.TestField("Document created", false);
                 InOrdersLine_PT."Ignore Line" := SetIgnore_P;

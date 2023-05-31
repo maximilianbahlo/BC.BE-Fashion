@@ -1129,7 +1129,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //  WarehouseActivityLine.SetRange("Line No.",BETFNMDEProcess."Next Source Document Line No.");
         // end;
 
-        WarehouseActivityLine.FindSet(true, false);
+        WarehouseActivityLine.FindSet(true);
         WarehouseActivityLine.FilterGroup(3);
         WarehouseActivityLine.SetRange(Breakbulk);
         WarehouseActivityLine.FilterGroup(0);
@@ -1583,10 +1583,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     end;
                 end;
             else begin
-                    LastText := LastTextLbl;
-                    LastText2 := LastText2Lbl;
-                    LastText3 := LastText3Lbl;
-                end;
+                LastText := LastTextLbl;
+                LastText2 := LastText2Lbl;
+                LastText3 := LastText3Lbl;
+            end;
         end;
 
         //Last Scan Text 1

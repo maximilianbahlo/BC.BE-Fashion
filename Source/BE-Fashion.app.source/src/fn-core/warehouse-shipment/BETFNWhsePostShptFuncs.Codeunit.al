@@ -94,7 +94,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             // "Zu liefern" auf 0 setzen
             WarehouseShipmentLine.Reset();
             WarehouseShipmentLine.SetRange("No.", WhseShpmtLine_PT."No.");
-            WarehouseShipmentLine.FindSet(true, false);
+            WarehouseShipmentLine.FindSet(true);
             repeat
                 CheckPackageQuantityIsQtyPicked(WarehouseShipmentLine, Location, ValidateQtyToShip);
                 if ValidateQtyToShip then begin
@@ -107,7 +107,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             // wenn im Projekt die Anforderung besteht, gewisse Pakete nicht in die zu liefern Mengen zu übernehmen, dann ist die Schleife anzupassen, so dass über die Paketköpfe gelaufen wird
             WarehouseShipmentLine.Reset();
             WarehouseShipmentLine.SetRange("No.", WhseShpmtLine_PT."No.");
-            WarehouseShipmentLine.FindSet(true, false);
+            WarehouseShipmentLine.FindSet(true);
             repeat
 
                 if ValidateQtyToShip then begin

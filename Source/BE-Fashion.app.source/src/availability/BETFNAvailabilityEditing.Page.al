@@ -1466,7 +1466,7 @@ page 5079457 "BET FN Availability Editing"
         AvailabilityMatrixLine_PT.SetRange(Colour, SalesLine_PT."BET FN Colour");
         AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::"To ship");
         AvailabilityMatrixLine_PT.SetRange("Line Modified", true);
-        if AvailabilityMatrixLine_PT.FindSet(true, false) then begin
+        if AvailabilityMatrixLine_PT.FindSet(true) then begin
             repeat
                 MatrixBuffer_PT.Reset();
                 MatrixBuffer_PT.SetRange("Item No.", SalesLine_PT."No.");

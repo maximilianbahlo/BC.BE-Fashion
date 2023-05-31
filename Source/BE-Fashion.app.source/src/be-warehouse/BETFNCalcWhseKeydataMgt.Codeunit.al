@@ -262,7 +262,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         BinContent_LT.SetRange("Zone Code", ZoneCode_P);
         BinContent_LT.SetRange("Item No.", ItemNo_P);
         BinContent_LT.SetRange("Variant Code", ItemVariant_P);
-        if BinContent_LT.FindSet(false, false) then
+        if BinContent_LT.FindSet(false) then
             repeat
                 PhysicalInventory_L += CalcPhysicalInventory(BinContent_LT."Item No.",
                                                              BinContent_LT."Variant Code",
@@ -279,7 +279,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         WarehouseShipmentLine_LT.SetRange("Item No.", ItemNo_P);
         WarehouseShipmentLine_LT.SetRange("Variant Code", ItemVariant_P);
         WarehouseShipmentLine_LT.SetFilter("BET FN Assigned User ID", '<>%1', '');   //alle WA's die bereits gestartet sind
-        if WarehouseShipmentLine_LT.FindSet(false, false) then
+        if WarehouseShipmentLine_LT.FindSet(false) then
             repeat
                 WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
 
@@ -372,7 +372,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         WarehouseShipmentHeader_PT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), '');
-        if WarehouseShipmentHeader_LT.FindSet(false, false) then
+        if WarehouseShipmentHeader_LT.FindSet(false) then
             repeat
                 DialogMgt_LC.UpdateDialog(1);
                 PackageHeader_LT.Reset();
@@ -397,7 +397,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         WarehouseShipmentHeader_PT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), '');
-        if WarehouseShipmentHeader_LT.FindSet(false, false) then
+        if WarehouseShipmentHeader_LT.FindSet(false) then
             repeat
                 DialogMgt_LC.UpdateDialog(1);
                 PackageHeader_LT.Reset();
@@ -423,7 +423,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         WarehouseShipmentHeader_PT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
         //!!WarehouseShipmentHeader_PT.SetRange("Scan Complete",true);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), '');
-        if WarehouseShipmentHeader_LT.FindSet(false, false) then
+        if WarehouseShipmentHeader_LT.FindSet(false) then
             repeat
                 DialogMgt_LC.UpdateDialog(1);
                 PackageLine_LT.Reset();
@@ -450,7 +450,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
         //!!PackageHeader_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GetFilter("Location Filter"));
-        if PackageHeader_LT.FindSet(false, false) then begin
+        if PackageHeader_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(PackageHeader_LT.Count(), '');
             repeat
                 DialogMgt_LC.UpdateDialog(1);
@@ -467,7 +467,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PackageHeaderArchive_LT.Reset();
         PackageHeaderArchive_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
         //!!PackageHeaderArchive_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GetFilter("Location Filter"));
-        if PackageHeaderArchive_LT.FindSet(false, false) then begin
+        if PackageHeaderArchive_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(PackageHeaderArchive_LT.Count(), '');
             repeat
                 DialogMgt_LC.UpdateDialog(1);
@@ -484,7 +484,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PostedWhseShipmentHeader_LT.Reset();
         PostedWhseShipmentHeader_LT.SetFilter("Posting Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
         PostedWhseShipmentHeader_LT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
-        if PostedWhseShipmentHeader_LT.FindSet(false, false) then begin
+        if PostedWhseShipmentHeader_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(PostedWhseShipmentHeader_LT.Count(), '');
             repeat
                 DialogMgt_LC.UpdateDialog(1);

@@ -50,7 +50,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         TEMPPurchaseComponentLine_LTT.Reset();
         TEMPPurchaseComponentLine_LTT.SetCurrentKey("Item No.", "Variant Code");
-        if TEMPPurchaseComponentLine_LTT.FindSet(true, false) then begin
+        if TEMPPurchaseComponentLine_LTT.FindSet(true) then begin
 
             DialogMgt_LC.OpenDialog(TEMPPurchaseComponentLine_LTT.Count(), CreateMaterialResourcingTxt);
 
@@ -148,7 +148,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         ComponentProvidingLine_LT.Reset();
         ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
-        if ComponentProvidingLine_LT.FindSet(true, false) then begin
+        if ComponentProvidingLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ComponentProvidingLine_LT.Count(), UpdateInventoryTxt);
 
@@ -349,7 +349,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         CompProvidingDetailLine_LT.SetCurrentKey("Purch. Comp. Document No.");
         CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
         CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document Type", CompProvidingDetailLine_LT."Purch. Comp. Document Type"::Order);
-        CompProvidingDetailLine_LT.FindSet(false, false);
+        CompProvidingDetailLine_LT.FindSet(false);
         repeat
             CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document No.", CompProvidingDetailLine_LT."Purch. Comp. Document No.");
 

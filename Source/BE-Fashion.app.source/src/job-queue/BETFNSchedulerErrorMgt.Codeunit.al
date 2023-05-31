@@ -18,7 +18,7 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
         JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Error);
         JobQueueLogEntry_LT.SetFilter("BET FN Error Notification", '<>%1', '');
         JobQueueLogEntry_LT.SetRange("BET FN Error Notification sent", false);
-        if JobQueueLogEntry_LT.FindSet(true, true) then
+        if JobQueueLogEntry_LT.FindSet(true) then
             repeat
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);
@@ -33,7 +33,7 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
         JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Success);
         JobQueueLogEntry_LT.SetFilter("BET FN Success Notification", '<>%1', '');
         JobQueueLogEntry_LT.SetRange("BET FN Succ Notification sent", false);
-        if JobQueueLogEntry_LT.FindSet(true, true) then
+        if JobQueueLogEntry_LT.FindSet(true) then
             repeat
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);

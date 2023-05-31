@@ -27,7 +27,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         if PostedWhseReceiptLine_LT.IsEmpty() then
             exit;
 
-        PostedWhseReceiptLine_LT.FindSet(true, false);
+        PostedWhseReceiptLine_LT.FindSet(true);
         repeat
             CreateQualityCheckDocumentFromPostedWhseReceiptLine(PostedWhseReceiptLine_LT);
         until PostedWhseReceiptLine_LT.Next() = 0;
@@ -57,7 +57,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckHeader_LT.SetRange("Posted Whse. Receipt No.", PostedWhseReceiptLine_PT."No.");
         QualityCheckHeader_LT.SetRange("QM Released (Yes/No)", false);
         QualityCheckHeader_LT.SetRange(Finished, false);
-        if not QualityCheckHeader_LT.FindSet(true, false) then begin
+        if not QualityCheckHeader_LT.FindSet(true) then begin
             QualityCheckHeader_LT.Init();
             QualityCheckHeader_LT."No." := '';
             QualityCheckHeader_LT.Validate("Item No.", PostedWhseReceiptLine_PT."Item No.");
@@ -90,7 +90,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             QualityCheckLine_LT.SetRange("Item No.", PostedWhseReceiptLine_PT."Item No.");
             QualityCheckLine_LT.SetRange("Variant Code", PostedWhseReceiptLine_PT."Variant Code");
             QualityCheckLine_LT.SetRange(Released, false);
-            if QualityCheckLine_LT.FindSet(true, false) then begin
+            if QualityCheckLine_LT.FindSet(true) then begin
                 QualityCheckLine_LT.Quantity := QualityCheckLine_LT.Quantity + PostedWhseReceiptLine_PT."BET FN Quantity To Rc Part QM";
                 QualityCheckLine_LT.Validate("Qty. Received", QualityCheckLine_LT."Qty. Received" + PostedWhseReceiptLine_PT.Quantity);
                 QualityCheckLine_LT.Modify();
@@ -361,7 +361,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             TransferHeader_PT.SetRange("Transfer-from Code", QualityCheckLine_LT."QM Location Code");
             TransferHeader_PT.SetRange("Transfer-to Code", ToLocation_P);
             TransferHeader_PT.SetRange(Status, TransferHeader_PT.Status::Open);
-            if not TransferHeader_PT.FindSet(true, false) then begin
+            if not TransferHeader_PT.FindSet(true) then begin
                 TransferHeader_PT.Init();
                 TransferHeader_PT."No." := '';
                 TransferHeader_PT."BET FN Source Type" := Database::"BET FN Quality Check Line";

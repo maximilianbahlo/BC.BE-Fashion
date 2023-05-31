@@ -41,7 +41,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 if PurchaseComponentLine_LT.IsEmpty() then
                     exit;
 
-                PurchaseComponentLine_LT.FindSet(true, false);
+                PurchaseComponentLine_LT.FindSet(true);
                 repeat
                     PurchaseComponentLine_LT.TestField("Qty. per Unit of Measure");
                     ConsQty_L := PurchRcptLine_LT."Quantity (Base)" * PurchaseComponentLine_LT."Component Quantity";

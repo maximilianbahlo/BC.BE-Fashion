@@ -32,7 +32,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         PurchaseLine.SetRange("Document Type", Rec."Document Type");
         PurchaseLine.SetRange("Document No.", Rec."No.");
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
-        if PurchaseLine.FindSet(true, false) then
+        if PurchaseLine.FindSet(true) then
             repeat
                 CreateItemFromOrderLine(PurchaseLine);
             until PurchaseLine.Next() = 0;

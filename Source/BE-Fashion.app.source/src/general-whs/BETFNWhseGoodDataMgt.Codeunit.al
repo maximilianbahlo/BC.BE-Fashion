@@ -284,7 +284,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         BinContent_LT.SetRange("Bin Code", BinCode_P);
         BinContent_LT.SetRange("Item No.", ItemNo_P);
         BinContent_LT.SetRange("Variant Code", VariantCode_P);
-        if BinContent_LT.FindSet(true, false) then
+        if BinContent_LT.FindSet(true) then
             repeat
                 BinContent_LT.Validate("BET FN Last Physical Invt Date", InventoryDate_P);
                 BinContent_LT.Validate("BET FN Last Physical Invt Time", InventoryTime_P);

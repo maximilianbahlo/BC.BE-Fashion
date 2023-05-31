@@ -504,7 +504,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 if not Confirm(DeactivatingCancelQst, false, SalesLine_LT.Count()) then
                     exit;
 
-            SalesLine_LT.FindSet(true, false);
+            SalesLine_LT.FindSet(true);
             //BEDAV LT 20.04.15...
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), CancelledTxt);

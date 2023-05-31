@@ -93,7 +93,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
             NextLineNo_L := SalesLine_LT."Line No.";
 
         Clear(EmptyUnitPriceOrQty_L);
-        PostedWhseAdditionalCosts_LT.FindSet(true, false);
+        PostedWhseAdditionalCosts_LT.FindSet(true);
         repeat
             //Prüfung das Menge noch offen ist.
             QtyOpenToInvoice_L := PostedWhseAdditionalCosts_LT.Quantity - PostedWhseAdditionalCosts_LT."Quantity in Invoice";
@@ -763,7 +763,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetFilter("BET FN Posted Whse Shpt No2", '<>%1', '');
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 if not PostWhsShipHeader_PTT.Get(SalesLine_LT."BET FN Posted Whse Shpt No2") then begin
                     PostWhsShipHeader_PTT.Init();

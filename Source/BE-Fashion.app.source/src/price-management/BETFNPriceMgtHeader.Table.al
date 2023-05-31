@@ -165,7 +165,7 @@ table 5079251 "BET FN Price Mgt Header"
                 PriceManagementLine_LT.Reset();
                 PriceManagementLine_LT.SetRange("Document No.", "No.");
                 PriceManagementLine_LT.SetRange("Perform Reduction", true);
-                if PriceManagementLine_LT.FindSet(true, false) then
+                if PriceManagementLine_LT.FindSet(true) then
                     repeat
                         PriceManagementLine_LT."Rounded Price Code" := "Rounded Price Code";
                         PriceManagementLine_LT.Validate("Use Rounded Prices Table", "Use Rounded Prices");
@@ -191,7 +191,7 @@ table 5079251 "BET FN Price Mgt Header"
                     TestModStatus();
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", "No.");
-                    if PriceManagementLine_LT.FindSet(true, false) then
+                    if PriceManagementLine_LT.FindSet(true) then
                         repeat
                             PriceManagementLine_LT.Validate("Customer Price Group", Rec."Customer Price Group");
                             if PriceManagementLine_LT."Perform Reduction" then begin
@@ -369,7 +369,7 @@ table 5079251 "BET FN Price Mgt Header"
             PriceManagement_P.TestModStatus();
             PriceManagementLine_LT.Reset();
             PriceManagementLine_LT.SetRange("Document No.", PriceManagement_P."No.");
-            if PriceManagementLine_LT.FindSet(true, false) then
+            if PriceManagementLine_LT.FindSet(true) then
                 repeat
                     if PriceManagementLine_LT."Perform Reduction" then begin
                         Item_LT.Get(PriceManagementLine_LT."Item No.");

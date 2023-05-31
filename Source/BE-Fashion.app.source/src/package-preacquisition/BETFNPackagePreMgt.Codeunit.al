@@ -43,7 +43,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                 PurchaseLine.SetFilter("BET FN Lot Code", '<>%1', '');
         end;
         OnAssignPurchaseOrdersFilterPurchaseLine(PurchaseLine, BETFNPackagePreacquHeader);
-        if PurchaseLine.FindSet(false, false) then
+        if PurchaseLine.FindSet(false) then
             repeat
                 if PurchaseLine."Outstanding Quantity" > 0 then begin
                     if not TempBETFNPackagePrePurchO.Get(BETFNPackagePreacquHeader."No.", PurchaseLine."Document No.") then begin
@@ -65,11 +65,11 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNPackagePreacquHeader2.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
         BETFNPackagePreacquHeader2.SetFilter(Status, '<>%1', BETFNPackagePreacquHeader2.Status::Finished);
         OnAssignPurchaseOrdersFilterPackagePreHeader(BETFNPackagePreacquHeader2, BETFNPackagePreacquHeader);
-        if BETFNPackagePreacquHeader2.FindSet(false, false) then
+        if BETFNPackagePreacquHeader2.FindSet(false) then
             repeat
                 BETFNPackagePrePurchO.Reset();
                 BETFNPackagePrePurchO.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                if BETFNPackagePrePurchO.FindSet(false, false) then
+                if BETFNPackagePrePurchO.FindSet(false) then
                     repeat
                         if TempBETFNPackagePrePurchO.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePrePurchO."Purchase Order No.") then begin
                             TempBETFNPackagePrePurchO."Purchase Order Quantity" -= BETFNPackagePrePurchO."Purchase Order Quantity";
@@ -91,7 +91,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
         // Auswahl in Tabellen schreiben
         TempBETFNPackagePrePurchO2.Reset();
-        if TempBETFNPackagePrePurchO2.FindSet(false, false) then begin
+        if TempBETFNPackagePrePurchO2.FindSet(false) then begin
             repeat
                 Clear(BETFNPackagePrePurchO);
                 BETFNPackagePrePurchO.Init();
@@ -114,7 +114,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                         PurchaseLine.SetFilter("BET FN Lot Code", '<>%1', '');
                 end;
                 OnAssignPurchaseOrdersFilterPackagePurchaseLine(PurchaseLine, TempBETFNPackagePrePurchO2, BETFNPackagePreacquHeader);
-                if PurchaseLine.FindSet(false, false) then
+                if PurchaseLine.FindSet(false) then
                     repeat
                         if PurchaseLine."Outstanding Quantity" > 0 then
                             CreatePackagePreUnitPerSizeAndLot(BETFNPackagePreacquHeader, PurchaseLine);
@@ -174,7 +174,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
             end;
             OnValidatePurchaseOrderNoFilterPurchaseLine(PurchaseLine, BETFNPackagePreacquHeader, TempBETFNPackagePreacquLine, IsHandled);
             if not IsHandled then
-                if PurchaseLine.FindSet(false, false) then
+                if PurchaseLine.FindSet(false) then
                     repeat
                         if PurchaseLine."Outstanding Quantity" > 0 then begin
                             TempBETFNPackagePreacquLine.Reset();
@@ -221,7 +221,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                     PurchaseLine.SetFilter("BET FN Lot Code", '<>%1', '');
             end;
             OnValidatePurchaseOrderNoFilterPurchaseLineOutstQty(PurchaseLine, BETFNPackagePreacquHeader);
-            if PurchaseLine.FindSet(false, false) then
+            if PurchaseLine.FindSet(false) then
                 repeat
                     if PurchaseLine."Outstanding Quantity" > 0 then begin
                         Clear(BETFNPackagePrePurchO);
@@ -368,7 +368,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         if (BETFNPackagePreacquHeader."Allow Overship" <> xBETFNPackagePreacquHeader."Allow Overship") and (NOT BETFNPackagePreacquHeader."Allow Overship") then begin
             BETFNPackagePreacquUnit.Reset();
             BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-            if BETFNPackagePreacquUnit.FindSet(false, false) then
+            if BETFNPackagePreacquUnit.FindSet(false) then
                 repeat
                     if BETFNPackagePreacquUnit."Quantity to Pack" > BETFNPackagePreacquUnit."Purchase Order Quantity" then
                         Error(AlreadyOvershipErr, BETFNPackagePreacquUnit."Size Run", BETFNPackagePreacquUnit.Size);
@@ -495,7 +495,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         Clear(PurchaseOrderFilter);
         BETFNPackagePrePurchO.Reset();
         BETFNPackagePrePurchO.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePrePurchO.FindSet(false, false) then
+        if BETFNPackagePrePurchO.FindSet(false) then
             repeat
                 if PurchaseOrderFilter = '' then
                     PurchaseOrderFilter := BETFNPackagePrePurchO."Purchase Order No."
@@ -511,7 +511,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         PurchaseLine.SetRange("No.", BETFNPackagePreacquHeader."Item No.");
         PurchaseLine.SetRange("Buy-from Vendor No.", BETFNPackagePreacquHeader."Vendor No.");
         OnCreateWhseReceiptPackagesFilterPurchaseLine(PurchaseLine, BETFNPackagePreacquHeader);
-        if PurchaseLine.FindSet(false, false) then
+        if PurchaseLine.FindSet(false) then
             repeat
                 if PurchaseLine."Outstanding Quantity" > 0 then begin
                     TempPurchaseLine.Init();
@@ -522,7 +522,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreIntP.FindSet(false, false) then begin
+        if BETFNPackagePreIntP.FindSet(false) then begin
             if not HideDialog then begin
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(BETFNPackagePreIntP.Count, CreateUpdateLbl);
@@ -539,7 +539,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                         BETFNPackagePreacquLine.Reset();
                         BETFNPackagePreacquLine.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
                         BETFNPackagePreacquLine.SetRange("Internal Package No.", BETFNPackagePreIntP."Internal Package No.");
-                        if BETFNPackagePreacquLine.FindSet(false, false) then
+                        if BETFNPackagePreacquLine.FindSet(false) then
                             repeat
                                 OutstQty := BETFNPackagePreacquLine.Quantity;
                                 while OutstQty > 0 do begin

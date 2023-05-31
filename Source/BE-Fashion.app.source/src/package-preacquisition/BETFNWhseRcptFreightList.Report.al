@@ -327,7 +327,7 @@ report 5581062 "BET FN Whse Rcpt Freight List"
         Clear(TotalQty);
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", BETFNWhseRcptFreightH."No.");
-        if BETFNWhseRcptFreightL.FindSet(false, false) then
+        if BETFNWhseRcptFreightL.FindSet(false) then
             repeat
                 BETFNWhseReceiptPHeader.Get(BETFNWhseRcptFreightL."Whse. Rcpt. Package No.");
                 BETFNWhseReceiptPHeader.CalcFields("Total Quantity");

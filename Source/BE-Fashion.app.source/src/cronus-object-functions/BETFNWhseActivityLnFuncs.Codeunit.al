@@ -277,7 +277,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityHeader_LT.Reset();
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
         WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
-        if not WarehouseActivityHeader_LT.FindSet(true, false) then
+        if not WarehouseActivityHeader_LT.FindSet(true) then
             Error(NoPickingDocumentErr);
 
         SetValuesFromLineOnHeaders(WarehouseActivityHeader_LT);
@@ -308,7 +308,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
         WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
-        WarehouseActivityLine_LT.FindSet(false, false);
+        WarehouseActivityLine_LT.FindSet(false);
         repeat
             SetShipmentDateOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, HeaderIsChanged_L);
             SetWhsDocumentOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, FirstLine_P, HeaderIsChanged_L);

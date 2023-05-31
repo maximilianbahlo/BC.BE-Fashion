@@ -13,13 +13,13 @@ codeunit 5079303 "BET FN Del Rec Item Requests"
     begin
         BETFNItemRequestHeader.Reset();
         BETFNItemRequestHeader.SetRange("Contact informed", true);
-        if BETFNItemRequestHeader.FindSet(true, false) then
+        if BETFNItemRequestHeader.FindSet(true) then
             repeat
                 BETFNItemRequestLine.Reset();
                 BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
                 deleteDocument := true;
 
-                if BETFNItemRequestLine.FindSet(true, false) then
+                if BETFNItemRequestLine.FindSet(true) then
                     repeat
                         if not (BETFNItemRequestLine."Outstanding Quantity" = 0) and not
                             (BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Quantity Received" + BETFNItemRequestLine."Canceled Quantity") then begin

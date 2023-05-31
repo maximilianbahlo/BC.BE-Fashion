@@ -315,7 +315,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageScanLine.Reset();
         BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
         BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
-        if BETFNPackageScanLine.FindSet(false, false) then begin
+        if BETFNPackageScanLine.FindSet(false) then begin
             if WithConfirm then
                 if not Confirm(ConfirmFinishQst, false, BETFNPackageScanLine.Count()) then
                     exit;

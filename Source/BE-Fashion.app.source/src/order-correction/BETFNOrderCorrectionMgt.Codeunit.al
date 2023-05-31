@@ -136,7 +136,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Count2_L := 1;
         a_L := 0;
 
-        if OrderCorrectionLine_LT.FindSet(true, false) then
+        if OrderCorrectionLine_LT.FindSet(true) then
             repeat
                 a_L += 1;
                 if a_L mod Count2_L = 0 then begin
@@ -458,7 +458,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Count2 := 1;
         a := 0;
         Window_L.Update(3, OrderCorrectionHeader_PT."No.");
-        if OrderCorrectionLine_LT.FindSet(true, false) then
+        if OrderCorrectionLine_LT.FindSet(true) then
             repeat
                 a += 1;
                 if a mod Count2 = 0 then begin
@@ -529,7 +529,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             a := 0;
         end;
 
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 if ShowWindow_P then begin
                     a += 1;
@@ -706,7 +706,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         WarehouseShipmentLine_LT.SetRange("Source Subtype", DocumentType_P);
         WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
         WarehouseShipmentLine_LT.SetRange("Source Line No.", DocumentLineNo_P);
-        if WarehouseShipmentLine_LT.FindSet(true, false) then
+        if WarehouseShipmentLine_LT.FindSet(true) then
             repeat
                 UpdateLine_L := WarehouseShipmentLine_LT."Shipment Date" <> OrderCorrectionLine_PT."New Shipment Date";
                 if UpdateLine_L then begin

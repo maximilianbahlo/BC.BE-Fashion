@@ -192,7 +192,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT.SetRange(Size, EAN_LT.Size);
         PackageLine_LT.SetRange(Colour, EAN_LT."Colour Code");  // BEDAV USC 04.11.15
         PackageLine_LT.LockTable();
-        if PackageLine_LT.FindSet(true, false) then begin
+        if PackageLine_LT.FindSet(true) then begin
             repeat
                 MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
 
@@ -343,7 +343,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         end;
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
-        if WarehouseShipmentLine_LT.FindSet(true, false) then begin
+        if WarehouseShipmentLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count(), ProposalManualPackageTxt);
             repeat
                 DialogMgt_LC.UpdateDialog(1);
@@ -382,7 +382,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         WarehouseShipmentLine_LT.SetFilter("BET FN Quantity For Manual Pkg", '>%1', 0);
-        if WarehouseShipmentLine_LT.FindSet(true, false) then begin
+        if WarehouseShipmentLine_LT.FindSet(true) then begin
 
             IsManualPackage_G := true;
             PackageNo_L := CreatePackageHeader(WarehouseShipmentHeader_PT, '');

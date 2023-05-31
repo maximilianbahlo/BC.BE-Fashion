@@ -1780,7 +1780,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         LastShipmentDate_L := SalesLine_LT."Shipment Date";
 
         SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
-        SalesLine_LT.FindSet(true, false);
+        SalesLine_LT.FindSet(true);
         repeat
             SalesLineDel_LT.Reset();
             SalesLineDel_LT.SetRange("Document Type", SalesLine_LT."Document Type");
@@ -1792,7 +1792,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             SalesLineDel_LT.SetRange("BET FN Size", SalesLine_LT."BET FN Size");
             SalesLineDel_LT.SetRange("Location Code", SalesLine_LT."Location Code");
             SalesLineDel_LT.SetFilter("Line No.", '<>%1', SalesLine_LT."Line No.");
-            if SalesLineDel_LT.FindSet(true, false) then begin
+            if SalesLineDel_LT.FindSet(true) then begin
                 repeat
                     SalesLineDel_LT.TestField("Quantity Shipped", 0);
 

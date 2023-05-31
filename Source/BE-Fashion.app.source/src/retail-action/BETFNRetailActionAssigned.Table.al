@@ -302,7 +302,7 @@ table 5079257 "BET FN Retail Action Assigned"
     begin
         BETFNRetailActionAssigned.Reset();
         BETFNRetailActionAssigned.SetRange(BETFNRetailActionAssigned.Action, Campaign."No.");
-        if BETFNRetailActionAssigned.FindSet(true, false) then
+        if BETFNRetailActionAssigned.FindSet(true) then
             BETFNHelpersPriceCalc.CreateOrUseDefaultPriceListHeader(PriceListHeader,
                                                             '', // Description
                                                             PriceListHeader."Source Group"::Customer, // SourceGroup

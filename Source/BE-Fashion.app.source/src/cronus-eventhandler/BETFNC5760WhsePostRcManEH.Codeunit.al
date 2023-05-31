@@ -163,7 +163,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseRcptHeader."No.");
         PostedWhseReceiptLine.SetRange("Posted Source Document", PostedWhseReceiptLine."Posted Source Document"::"Posted Receipt");
 
-        if not PostedWhseReceiptLine.FindSet(false, false) then
+        if not PostedWhseReceiptLine.FindSet(false) then
             exit;
 
         repeat

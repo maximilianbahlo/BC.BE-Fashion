@@ -268,7 +268,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // beterna KWE 26.07.2019
         // Übernommen aus TAB36
         // BEDAV SF 17.04.15
-        SalesHeader_PT.FindSet(true, false);
+        SalesHeader_PT.FindSet(true);
         if SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Quote,
                                               SalesHeader_PT."Document Type"::"Blanket Order",
                                               SalesHeader_PT."Document Type"::Order,
@@ -284,7 +284,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
                     if not Confirm(StrSubstNo(PostMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
                         exit;
 
-        SalesHeader_PT.FindSet(true, false);
+        SalesHeader_PT.FindSet(true);
         repeat
             Clear(SalesPostPrint_LC);
             Clear(BETFNSalesPostingFunctions);
@@ -715,7 +715,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet(true, false) then
+        if SalesLine.FindSet(true) then
             repeat
                 SalesLine."BET FN Registered Quantity" := SalesLine.Quantity;
                 SalesLine.Validate(Quantity, 0);

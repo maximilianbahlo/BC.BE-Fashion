@@ -187,7 +187,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         SumCommLine_LT.Reset();
         SumCommLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         SumCommLine_LT.SetRange(Indentation, 0);
-        if SumCommLine_LT.FindSet(true, false) then begin
+        if SumCommLine_LT.FindSet(true) then begin
 
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(SumCommLine_LT.Count(), RefreshCommissionLbl);
@@ -398,7 +398,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         if (ReplenishmentLocations_LT.GetFilter("Starting Date") = '') and (ReplenishmentLocations_LT.GetFilter("Ending Date") = '') then
             Error(SelectPeriodErr);
 
-        Agent_PT.FindSet(true, false);
+        Agent_PT.FindSet(true);
         repeat
             Agent_PT.TestField("Accounting Type");
 
@@ -482,7 +482,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_LT."No.");
-        if CommissionLine_LT.FindSet(true, false) then begin
+        if CommissionLine_LT.FindSet(true) then begin
             repeat
                 if CommissionLine_LT.Indentation = 0 then begin
                     CommissionLine_LT."Applies to Document No." := SalesCrMemoHeader_PT."No.";
@@ -516,7 +516,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_LT."No.");
-        if CommissionLine_LT.FindSet(true, false) then begin
+        if CommissionLine_LT.FindSet(true) then begin
             repeat
                 if CommissionLine_LT.Indentation = 0 then begin
                     CommissionLine_LT."Applies to Document No." := PurchInvHeader_PT."No.";
@@ -620,10 +620,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocAmtinclVAT_L := SalesLine_LT."Amount Including VAT";
         end;
 
-        SalesLine_LT.FindSet(true, false);
+        SalesLine_LT.FindSet(true);
         repeat
             DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-            if DocCommissionLine_LT.FindSet(true, false) then begin
+            if DocCommissionLine_LT.FindSet(true) then begin
                 repeat
                     if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo" then begin
                         DocCommissionLine_LT.Amount := -SalesLine_LT.Amount;
@@ -671,7 +671,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
                     DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
                     DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
-                    if DocumentCommissionLine_LT.FindSet(true, false) then begin
+                    if DocumentCommissionLine_LT.FindSet(true) then begin
                         repeat
                             DocumentCommissionLine_LT.Validate("Commission Code", SalesLine_PT."BET FN Commission Code");
                             DocumentCommissionLine_LT.Modify();
@@ -764,10 +764,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-            SalesLine_LT.FindSet(false, false);
+            SalesLine_LT.FindSet(false);
             repeat
                 DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-                if DocCommissionLine_LT.FindSet(true, false) then
+                if DocCommissionLine_LT.FindSet(true) then
                     repeat
                         DocCommissionLine_LT.Amount := 0;
                         DocCommissionLine_LT."Amount Including VAT" := 0;
@@ -938,10 +938,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocAmtinclVAT_L := PurchaseLine_LT."Amount Including VAT";
         end;
 
-        PurchaseLine_LT.FindSet(true, false);
+        PurchaseLine_LT.FindSet(true);
         repeat
             DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-            if DocCommissionLine_LT.FindSet(true, false) then begin
+            if DocCommissionLine_LT.FindSet(true) then begin
                 repeat
                     if PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Credit Memo" then begin
                         DocCommissionLine_LT.Amount := -PurchaseLine_LT.Amount;
@@ -1048,10 +1048,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             PurchaseLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
             PurchaseLine_LT.SetRange("Document Type", PurchaseHeader."Document Type");
             PurchaseLine_LT.SetRange("Document No.", PurchaseHeader."No.");
-            PurchaseLine_LT.FindSet(false, false);
+            PurchaseLine_LT.FindSet(false);
             repeat
                 DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-                if DocCommissionLine_LT.FindSet(true, false) then begin
+                if DocCommissionLine_LT.FindSet(true) then begin
                     repeat
                         DocCommissionLine_LT.Amount := 0;
                         DocCommissionLine_LT."Amount Including VAT" := 0;
@@ -1460,7 +1460,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
-        CommissionLine_LT.FindSet(true, false);
+        CommissionLine_LT.FindSet(true);
 
         Clear(DialogManagement_LC);
         DialogManagement_LC.OpenDialog(CommissionLine_LT.Count(), CreatePurchaseLinesTxt);
@@ -1550,7 +1550,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
-        CommissionLine_LT.FindSet(true, false);
+        CommissionLine_LT.FindSet(true);
 
         Clear(DialogManagement_LC);
         DialogManagement_LC.OpenDialog(CommissionLine_LT.Count(), CreatePurchaseLinesTxt);
@@ -1684,7 +1684,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
         CommissionLine_LT.SetRange(Paid, false);
-        if not CommissionLine_LT.FindSet(true, false) then
+        if not CommissionLine_LT.FindSet(true) then
             exit;
 
         repeat

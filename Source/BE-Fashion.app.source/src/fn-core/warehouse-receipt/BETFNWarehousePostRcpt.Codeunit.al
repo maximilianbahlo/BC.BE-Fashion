@@ -111,7 +111,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
         OnCodeOnAfterWhseRcptHeaderModify(WhseRcptHeader);
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.", WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", WhseRcptLine."Source Line No.");
-        WhseRcptLine.FindSet(true, true);
+        WhseRcptLine.FindSet(true);
         repeat
             WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine, WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", -1, false);
             GetSourceDocument();

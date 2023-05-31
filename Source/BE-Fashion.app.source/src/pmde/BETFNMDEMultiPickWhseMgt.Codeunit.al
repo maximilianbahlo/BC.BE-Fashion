@@ -312,7 +312,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             WarehouseActivityHeader_PT.TestField("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
         end;
 
-        WarehouseActivityLine_LT.FindSet(true, false);
+        WarehouseActivityLine_LT.FindSet(true);
         repeat
             //je WA einen Container zuweisen!
             //diesen COntainer dann auf die Whs. Act. Line zuordnen, damit dem Kommissionier der Container + Farbe angezeigt werden kann!
@@ -820,9 +820,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     exit(true);
                 end;
             else begin
-                    ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
-                    exit(false);
-                end;
+                ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                exit(false);
+            end;
         end
 
     end;

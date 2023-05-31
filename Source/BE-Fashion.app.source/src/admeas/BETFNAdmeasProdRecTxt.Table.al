@@ -63,7 +63,7 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
             exit;
 
         AdmeasurementScaleText_LT.SetRange("Recording No.", IntBuffer_L);
-        if AdmeasurementScaleText_LT.FindSet(false, false) then begin
+        if AdmeasurementScaleText_LT.FindSet(false) then begin
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := AdmeasurementScaleText_LT.Description;

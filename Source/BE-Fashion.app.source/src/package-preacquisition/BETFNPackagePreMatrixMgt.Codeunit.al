@@ -53,7 +53,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreVariant2.SetCurrentKey("Document No.", Colour, "Size Run Sequence", "Size Run", "Size Sequence", Size);
         BETFNPackagePreVariant2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
         BETFNPackagePreVariant2.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
-        if BETFNPackagePreVariant2.FindSet(false, false) then
+        if BETFNPackagePreVariant2.FindSet(false) then
             repeat
                 if (BETFNPackagePreVariant2.Colour <> xColour) or (BETFNPackagePreVariant2."Size Run" <> xSizeRun) then begin
                     // Gesamtmengen berechnen
@@ -72,7 +72,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                     BETFNPackagePreacquLine2.SetRange("Item No.", BETFNPackagePreVariant2."Item No.");
                     BETFNPackagePreacquLine2.SetRange(Colour, BETFNPackagePreVariant2.Colour);
                     BETFNPackagePreacquLine2.SetRange("Size Run", BETFNPackagePreVariant2."Size Run");
-                    if BETFNPackagePreacquLine2.FindSet(false, false) then
+                    if BETFNPackagePreacquLine2.FindSet(false) then
                         repeat
                             BETFNPackagePreIntP2.Get(BETFNPackagePreacquLine2."Document No.", BETFNPackagePreacquLine2."Internal Package No.");
                             if not TempBETFNPackagePreIntP.Get(BETFNPackagePreIntP2."Document No.", BETFNPackagePreIntP2."Internal Package No.") then begin
@@ -117,7 +117,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                     // Paketzeilen
                     BETFNPackagePreIntP2.Reset();
                     BETFNPackagePreIntP2.SetRange("Document No.", BETFNPackagePreVariant2."Document No.");
-                    if BETFNPackagePreIntP2.FindSet(false, false) then
+                    if BETFNPackagePreIntP2.FindSet(false) then
                         repeat
                             BETFNPackagePreacquLine2.Reset();
                             BETFNPackagePreacquLine2.SetRange("Document No.", BETFNPackagePreVariant2."Document No.");
@@ -235,7 +235,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreVariant.SetCurrentKey("Item No.", "Size Run Sequence", "Size Run", "Size Sequence", Size);
         BETFNPackagePreVariant.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
         BETFNPackagePreVariant.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
-        if BETFNPackagePreVariant.FindSet(false, false) then
+        if BETFNPackagePreVariant.FindSet(false) then
             repeat
                 if not BETFNSizeRunsTotal.Get(BETFNPackagePreVariant."Size Run") then begin
                     BETFNSizeRunsTotal.Init();
@@ -301,7 +301,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreacquUnit2.Reset();
         BETFNPackagePreacquUnit2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquUnit2.FindSet(false, false) then
+        if BETFNPackagePreacquUnit2.FindSet(false) then
             repeat
                 BETFNPackagePreacquUnit.Init();
                 BETFNPackagePreacquUnit := BETFNPackagePreacquUnit2;
@@ -310,7 +310,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreacquLot2.Reset();
         BETFNPackagePreacquLot2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquLot2.FindSet(false, false) then
+        if BETFNPackagePreacquLot2.FindSet(false) then
             repeat
                 BETFNPackagePreacquLot.Init();
                 BETFNPackagePreacquLot := BETFNPackagePreacquLot2;
@@ -319,7 +319,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreVariant2.Reset();
         BETFNPackagePreVariant2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreVariant2.FindSet(false, false) then
+        if BETFNPackagePreVariant2.FindSet(false) then
             repeat
                 BETFNPackagePreVariant.Init();
                 BETFNPackagePreVariant := BETFNPackagePreVariant2;
@@ -328,7 +328,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreIntP2.Reset();
         BETFNPackagePreIntP2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreIntP2.FindSet(false, false) then
+        if BETFNPackagePreIntP2.FindSet(false) then
             repeat
                 BETFNPackagePreIntP.Init();
                 BETFNPackagePreIntP := BETFNPackagePreIntP2;
@@ -337,7 +337,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreacquLine2.Reset();
         BETFNPackagePreacquLine2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquLine2.FindSet(false, false) then
+        if BETFNPackagePreacquLine2.FindSet(false) then
             repeat
                 BETFNPackagePreacquLine.Init();
                 BETFNPackagePreacquLine := BETFNPackagePreacquLine2;
@@ -359,7 +359,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         FieldIndex: Integer;
     begin
         BETFNPackagePreacquMatrix.Reset();
-        if BETFNPackagePreacquMatrix.FindSet(true, false) then
+        if BETFNPackagePreacquMatrix.FindSet(true) then
             repeat
                 Clear(Index);
                 RecRef.GetTable(BETFNPackagePreacquMatrix);
@@ -641,7 +641,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
             BETFNPackagePreacquMatrix.Modify();
             BETFNPackagePreacquMatrix.Reset();
             BETFNPackagePreacquMatrix.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
-            if BETFNPackagePreacquMatrix.FindSet(true, false) then
+            if BETFNPackagePreacquMatrix.FindSet(true) then
                 repeat
                     TempBETFNPackagePreacquMatrix3.Init();
                     TempBETFNPackagePreacquMatrix3 := BETFNPackagePreacquMatrix;
@@ -649,7 +649,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                 until BETFNPackagePreacquMatrix.Next() = 0;
 
             TempBETFNPackagePreacquMatrix3.Reset();
-            if TempBETFNPackagePreacquMatrix3.FindSet(false, false) then
+            if TempBETFNPackagePreacquMatrix3.FindSet(false) then
                 repeat
                     BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix3."Line No.");
                     BETFNPackagePreacquMatrix."No. of Packages" := BETFNPackagePreacquMatrix2."No. of Packages";
@@ -708,7 +708,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                     BETFNPackagePreacquLine.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
                     BETFNPackagePreacquLine.SetRange(Colour, BETFNPackagePreacquMatrix.Colour);
                     BETFNPackagePreacquLine.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
-                    if BETFNPackagePreacquLine.FindSet(false, false) then
+                    if BETFNPackagePreacquLine.FindSet(false) then
                         repeat
                             BETFNPackagePreacquUnit.Reset();
                             BETFNPackagePreacquUnit.Get(BETFNPackagePreacquLine."Document No.", BETFNPackagePreacquLine."Item No.", BETFNPackagePreacquLine."Size Run",
@@ -773,7 +773,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreacquLine.SetRange("Internal Package No.", BETFNPackagePreacquMatrix."Internal Package No.");
         BETFNPackagePreacquLine.SetRange(Colour, BETFNPackagePreacquMatrix.Colour);
         BETFNPackagePreacquLine.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
-        if BETFNPackagePreacquLine.FindSet(false, false) then
+        if BETFNPackagePreacquLine.FindSet(false) then
             repeat
                 BETFNPackagePreVariant.Reset();
                 BETFNPackagePreVariant.Get(BETFNPackagePreacquLine."Document No.", BETFNPackagePreacquLine."Item No.", BETFNPackagePreacquLine."Variant Code");
@@ -796,7 +796,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Varianten
         BETFNPackagePreVariant.Reset();
         BETFNPackagePreVariant.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreVariant.FindSet(false, false) then
+        if BETFNPackagePreVariant.FindSet(false) then
             repeat
                 BETFNPackagePreVariant2.Get(BETFNPackagePreVariant."Document No.", BETFNPackagePreVariant."Item No.", BETFNPackagePreVariant."Variant Code");
                 BETFNPackagePreVariant2."Quantity to Pack" := BETFNPackagePreVariant."Quantity to Pack";
@@ -807,7 +807,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Verpackungseinheiten
         BETFNPackagePreacquUnit.Reset();
         BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquUnit.FindSet(false, false) then
+        if BETFNPackagePreacquUnit.FindSet(false) then
             repeat
                 BETFNPackagePreacquUnit2.Get(BETFNPackagePreacquUnit."Document No.", BETFNPackagePreacquUnit."Item No.", BETFNPackagePreacquUnit."Size Run",
                                              BETFNPackagePreacquUnit.Size);
@@ -819,7 +819,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Lots
         BETFNPackagePreacquLot.Reset();
         BETFNPackagePreacquLot.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquLot.FindSet(false, false) then
+        if BETFNPackagePreacquLot.FindSet(false) then
             repeat
                 BETFNPackagePreacquLot2.Get(BETFNPackagePreacquLot."Document No.", BETFNPackagePreacquLot."Item No.", BETFNPackagePreacquLot."Lot Code");
                 BETFNPackagePreacquLot2."No. of Lots" := BETFNPackagePreacquLot."No. of Lots";
@@ -831,7 +831,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Interne Pakete
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreIntP.FindSet(false, false) then
+        if BETFNPackagePreIntP.FindSet(false) then
             repeat
                 Clear(BETFNPackagePreIntP2);
                 BETFNPackagePreIntP2.LockTable();
@@ -854,7 +854,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreIntP2.Reset();
         BETFNPackagePreIntP2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreIntP2.FindSet(false, false) then
+        if BETFNPackagePreIntP2.FindSet(false) then
             repeat
                 if not BETFNPackagePreIntP.Get(BETFNPackagePreIntP2."Document No.", BETFNPackagePreIntP2."Internal Package No.") then
                     BETFNPackagePreIntP2.Delete();
@@ -863,7 +863,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Zeilen
         BETFNPackagePreacquLine.Reset();
         BETFNPackagePreacquLine.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquLine.FindSet(false, false) then
+        if BETFNPackagePreacquLine.FindSet(false) then
             repeat
                 Clear(BETFNPackagePreacquLine2);
                 BETFNPackagePreacquLine2.LockTable();
@@ -885,7 +885,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreacquLine2.Reset();
         BETFNPackagePreacquLine2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if BETFNPackagePreacquLine2.FindSet(false, false) then
+        if BETFNPackagePreacquLine2.FindSet(false) then
             repeat
                 if not BETFNPackagePreacquLine.Get(BETFNPackagePreacquLine2."Document No.", BETFNPackagePreacquLine2."Internal Package No.", BETFNPackagePreacquLine2."Item No.",
                                                    BETFNPackagePreacquLine2."Variant Code")
@@ -916,7 +916,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
         BETFNPackagePreacquMatrix.Reset();
         BETFNPackagePreacquMatrix.SetRange("Line Type", BETFNPackagePreacquMatrix."Line Type"::"Order Quantity");
-        if BETFNPackagePreacquMatrix.FindSet(false, false) then
+        if BETFNPackagePreacquMatrix.FindSet(false) then
             repeat
                 TempBETFNPackagePreacquMatrix2.Init();
                 TempBETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
@@ -929,7 +929,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         NextIntPackageNo := BETFNPackagePreacquMatrix."Internal Package No." + 1;
 
         TempBETFNPackagePreacquMatrix2.Reset();
-        if TempBETFNPackagePreacquMatrix2.FindSet(false, false) then
+        if TempBETFNPackagePreacquMatrix2.FindSet(false) then
             repeat
                 CreateMatrixLine(BETFNPackagePreacquMatrix, BETFNPackagePreacquHeader, NextLineNo, TempBETFNPackagePreacquMatrix2.Colour, TempBETFNPackagePreacquMatrix2."Size Run",
                                  TempBETFNPackagePreacquMatrix2."Size Run Sequence", TempBETFNPackagePreacquMatrix2."Size Run Group", BETFNPackagePMLineType::Package,
@@ -995,7 +995,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
             BETFNPackagePreacquUnit2.Reset();
             BETFNPackagePreacquUnit2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
             BETFNPackagePreacquUnit2.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
-            if BETFNPackagePreacquUnit2.FindSet(false, false) then
+            if BETFNPackagePreacquUnit2.FindSet(false) then
                 repeat
                     if BETFNPackagePreacquUnit2."Size Run" <> xSizeRunCode then
                         Clear(NoOfSize);
@@ -1054,7 +1054,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreacquUnit2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
         BETFNPackagePreacquUnit2.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
         BETFNPackagePreacquUnit2.SetFilter("Qty. per Package Unit", '>%1', 0);
-        if BETFNPackagePreacquUnit2.FindSet(false, false) then
+        if BETFNPackagePreacquUnit2.FindSet(false) then
             repeat
                 BETFNPackagePreacquUnit.Get(BETFNPackagePreacquUnit2."Document No.", BETFNPackagePreacquUnit2."Item No.", BETFNPackagePreacquUnit2."Size Run", BETFNPackagePreacquUnit2.Size);
                 if InitQtyToPack then
@@ -1064,7 +1064,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                 BETFNPackagePreVariant.SetRange("Item No.", BETFNPackagePreacquUnit."Item No.");
                 BETFNPackagePreVariant.SetRange("Size Run", BETFNPackagePreacquUnit."Size Run");
                 BETFNPackagePreVariant.SetRange(Size, BETFNPackagePreacquUnit.Size);
-                if BETFNPackagePreVariant.FindSet(true, false) then
+                if BETFNPackagePreVariant.FindSet(true) then
                     repeat
                         if InitQtyToPack then begin
                             BETFNPackagePreVariant."Quantity to Pack" := BETFNPackagePreVariant."Purchase Order Quantity";
@@ -1099,7 +1099,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                             BETFNPackagePreacquMatrix.Reset();
                             BETFNPackagePreacquMatrix.SetFilter("Line Type", '%1|%2', BETFNPackagePreacquMatrix."Line Type"::Package, BETFNPackagePreacquMatrix."Line Type"::"Quantity Packed");
                             BETFNPackagePreacquMatrix.SetFilter("Internal Package No.", '%1|%2', BETFNPackagePreIntP."Internal Package No.", 0);
-                            if BETFNPackagePreacquMatrix.FindSet(true, false) then
+                            if BETFNPackagePreacquMatrix.FindSet(true) then
                                 repeat
                                     case BETFNPackagePreacquMatrix."Line Type" of
                                         BETFNPackagePreacquMatrix."Line Type"::Package:
@@ -1128,7 +1128,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         // Gesamtmengen aktualisieren
         BETFNPackagePreacquMatrix.Reset();
         BETFNPackagePreacquMatrix.SetFilter("Line Type", '%1|%2', BETFNPackagePreacquMatrix."Line Type"::"Quantity to Pack", BETFNPackagePreacquMatrix."Line Type"::"Outstanding Qty. to Pack");
-        if BETFNPackagePreacquMatrix.FindSet(true, false) then
+        if BETFNPackagePreacquMatrix.FindSet(true) then
             repeat
                 BETFNPackagePreacquUnit.Reset();
                 BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquMatrix."Package Preacquisition No.");

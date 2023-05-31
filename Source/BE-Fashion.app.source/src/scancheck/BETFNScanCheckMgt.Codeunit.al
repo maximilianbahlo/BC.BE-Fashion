@@ -662,7 +662,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                     BETFNWhseReceiptPLine.Reset();
                     BETFNWhseReceiptPLine.SetRange("Document No.", Barcode_P);
-                    if BETFNWhseReceiptPLine.FindSet(false, false) then
+                    if BETFNWhseReceiptPLine.FindSet(false) then
                         repeat
                             BETFNWhseReceiptPHeader.Get(BETFNWhseReceiptPLine."Document No.");
                             ScanCheckLine_LT.SetRange("Item No.", BETFNWhseReceiptPLine."Item No.");
@@ -807,7 +807,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.Reset();
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
-        if ScanCheckLine_LT.FindSet(true, false) then begin
+        if ScanCheckLine_LT.FindSet(true) then begin
             repeat
                 ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Expected");
                 ScanCheckLine_LT.Modify();
@@ -1037,7 +1037,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetRange("Has Difference", true);
         ScanCheckLine_LT.SetRange("Line processed", false);
-        if ScanCheckLine_LT.FindSet(true, false) then begin
+        if ScanCheckLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
             repeat
@@ -1111,7 +1111,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetFilter("Qty. Recorded", '<>%1', 0);
         ScanCheckLine_LT.SetRange("Line processed", false);
-        if ScanCheckLine_LT.FindSet(true, false) then begin
+        if ScanCheckLine_LT.FindSet(true) then begin
 
             if (ScanCheckHeader_PT."Vendor Shipment No." <> '') AND WarehouseReceiptHeader_LT.get(ScanCheckHeader_PT."Source No.") AND
                (ScanCheckHeader_PT."Vendor Shipment No." <> WarehouseReceiptHeader_LT."Vendor Shipment No.") and
@@ -1134,7 +1134,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 WarehouseReceiptLine_LT.SetRange("No.", ScanCheckLine_LT."Source ID");
                 WarehouseReceiptLine_LT.SetRange("Item No.", ScanCheckLine_LT."Item No.");
                 WarehouseReceiptLine_LT.SetRange("Variant Code", ScanCheckLine_LT."Variant Code");
-                if WarehouseReceiptLine_LT.FindSet(true, false) then begin
+                if WarehouseReceiptLine_LT.FindSet(true) then begin
                     repeat
                         //Prüfen, ob ggf. bereits zugewiesene Mengen
                         Assignable_L := WarehouseReceiptLine_LT.Quantity - WarehouseReceiptLine_LT."Qty. to Receive";
@@ -1231,7 +1231,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
         ScanCheckLine_LT.SetFilter("Qty. Recorded", '<>%1', 0);
         ScanCheckLine_LT.SetRange("Line processed", false);
-        if ScanCheckLine_LT.FindSet(true, false) then begin
+        if ScanCheckLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(), ProcessLineTxt);
 

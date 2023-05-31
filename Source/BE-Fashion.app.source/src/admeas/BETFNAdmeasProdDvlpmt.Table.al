@@ -310,7 +310,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 AdmeasProdDev_LT.SetCurrentKey("Item No.", "Size Run");
                 AdmeasProdDev_LT.SetRange("Item No.", SizeRunsAssi_LT."Item No.");
                 AdmeasProdDev_LT.SetRange("Size Run", SizeRunsAssi_LT."Size Run");
-                if not AdmeasProdDev_LT.FindSet(true, false) then begin  // beterna FD 21.06.17
+                if not AdmeasProdDev_LT.FindSet(true) then begin  // beterna FD 21.06.17
                     AdmeasProdDev_LT.Reset();
                     AdmeasProdDev_LT.Init();  // beterna FD 21.08.17
                     AdmeasProdDev_LT."No." := '';  // beterna FD 21.06.17
@@ -619,7 +619,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         MeasureLine_LT.Reset();
         MeasureLine_LT.SetRange("Document No.", AdmeasProdDevelopment_PT."No.");
         MeasureLine_LT.SetRange("Line Type", MeasureLine_LT."Line Type"::Admeasurement);
-        if MeasureLine_LT.FindSet(true, false) then begin
+        if MeasureLine_LT.FindSet(true) then begin
             repeat
                 RecRefMeasure_LRR.GetTable(MeasureLine_LT);
                 Clear(FieldNo_L);

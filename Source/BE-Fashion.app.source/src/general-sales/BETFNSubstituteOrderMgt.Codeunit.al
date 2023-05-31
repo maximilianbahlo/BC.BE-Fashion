@@ -26,7 +26,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     begin
         SalesLine_PT.SetFilter("BET FN Substitute Order No", '=%1', '');
         SalesLine_PT.SetFilter("BET FN Substitute Order Ln No", '=%1', 0);
-        if SalesLine_PT.FindSet(true, false) then begin
+        if SalesLine_PT.FindSet(true) then begin
             Count_L := SalesLine_PT.Count();
 
             if not HideDialog_P then

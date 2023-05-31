@@ -98,7 +98,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
         BETFNPackageScanLine.Reset();
         BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
         BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
-        if BETFNPackageScanLine.FindSet(true, false) then
+        if BETFNPackageScanLine.FindSet(true) then
             repeat
                 BETFNPackageScanLineArch.Init();
                 BETFNPackageScanLineArch.TransferFields(BETFNPackageScanLine);

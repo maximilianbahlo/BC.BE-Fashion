@@ -436,7 +436,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
 
         AdvancedTextMgtLine_LT.Reset();
         AdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", "Entry No.");
-        if AdvancedTextMgtLine_LT.FindSet(false, false) then begin
+        if AdvancedTextMgtLine_LT.FindSet(false) then begin
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := AdvancedTextMgtLine_LT.Text;

@@ -356,7 +356,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
             BETFNPriceNotifEntry.SetRange(Status, StatusFilter);
         OnAfterSetFilterOnBETFNPriceNotifEntry(BETFNPriceNotifEntry);
 
-        if BETFNPriceNotifEntry.FindSet(true, false) then begin
+        if BETFNPriceNotifEntry.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
             xDocumentNo := '';
             xLocationCode := '';

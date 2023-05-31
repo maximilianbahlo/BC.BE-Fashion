@@ -137,7 +137,7 @@ codeunit 5079246 "BET FN Gratification Mgt"
 
     procedure WriteGratificationInDetailLines(var GratificationDetailLines_PT: Record "BET FN Gratification Dtl Lns"; Gratification_P: Decimal)
     begin
-        if GratificationDetailLines_PT.FindSet(true, false) then begin
+        if GratificationDetailLines_PT.FindSet(true) then begin
             repeat
                 GratificationDetailLines_PT."Gratification %" := Gratification_P;
                 GratificationDetailLines_PT."Gratification Amount (LCY)" := Round(GratificationDetailLines_PT."Sales (LCY)" * Gratification_P / 100);

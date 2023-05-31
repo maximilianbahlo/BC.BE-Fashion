@@ -55,7 +55,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             PurchaseOrderSplitEntry_LT.Reset();
             PurchaseOrderSplitEntry_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code");
             PurchaseOrderSplitEntry_LT.SetRange("Document No.", PurchaseOrderSplitHeader_LT."No.");
-            if PurchaseOrderSplitEntry_LT.FindSet(true, false) then
+            if PurchaseOrderSplitEntry_LT.FindSet(true) then
                 repeat
                     TempPurchaseOrderSplitEntry_LTT.Init();
                     TempPurchaseOrderSplitEntry_LTT := PurchaseOrderSplitEntry_LT;
@@ -99,7 +99,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
         PurchaseOrderSplitLine_LT.SetRange("Line Type", PurchaseOrderSplitLine_LT."Line Type"::"Quantity for Split Order");
         PurchaseOrderSplitLine_LT.SetRange(Finished, false);
-        if PurchaseOrderSplitLine_LT.FindSet(true, false) then
+        if PurchaseOrderSplitLine_LT.FindSet(true) then
             repeat
                 FillVariantArray(PurchaseOrderSplitLine_LT, VariantArray_L);
 
@@ -152,7 +152,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
         PurchaseOrderSplitLine_LT.SetRange("Line Type", PurchaseOrderSplitLine_LT."Line Type"::"Quantity for Split Order");
         PurchaseOrderSplitLine_LT.SetRange(Finished, false);
-        if PurchaseOrderSplitLine_LT.FindSet(true, false) then begin
+        if PurchaseOrderSplitLine_LT.FindSet(true) then begin
             DialogMgt_GC.OpenDialog(PurchaseOrderSplitLine_LT.Count(), CreateSplitOrderLbl);
             repeat
                 DialogMgt_GC.UpdateDialog(0);
@@ -228,7 +228,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                         SrcPurchaseLine_LT.SetFilter(Quantity, '>%1', 0);
                         SrcPurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
                         SrcPurchaseLine_LT.SetRange("BET FN Lot Code", '');
-                        if SrcPurchaseLine_LT.FindSet(true, false) then
+                        if SrcPurchaseLine_LT.FindSet(true) then
                             repeat
                                 DstPurchaseLine_LT.Init();
                                 DstPurchaseLine_LT := SrcPurchaseLine_LT;
@@ -401,7 +401,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
         PurchaseOrderSplitLine_LT.SetRange("Line Type", PurchaseOrderSplitLine_LT."Line Type"::"Quantity for Split Order");
         PurchaseOrderSplitLine_LT.SetRange(Finished, false);
-        if PurchaseOrderSplitLine_LT.FindSet(true, false) then
+        if PurchaseOrderSplitLine_LT.FindSet(true) then
             repeat
                 FillVariantArray(PurchaseOrderSplitLine_LT, VariantArray_L);
 
@@ -473,7 +473,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             NextEntryNo_L := 1;
 
         PurchaseOrderSplitEntry_PTT.Reset();
-        if PurchaseOrderSplitEntry_PTT.FindSet(false, false) then
+        if PurchaseOrderSplitEntry_PTT.FindSet(false) then
             repeat
                 PurchaseOrderSplitEntry_LT.Init();
                 PurchaseOrderSplitEntry_LT := PurchaseOrderSplitEntry_PTT;
@@ -509,7 +509,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
         //PurchaseLine_LT.SetRange("Quantity Received",0);
         PurchaseLine_LT.SetRange("BET FN Lot Code", '');
-        if PurchaseLine_LT.FindSet(true, false) then
+        if PurchaseLine_LT.FindSet(true) then
             repeat
                 TempPurchaseLine_LTT.Reset();
                 TempPurchaseLine_LTT.SetRange("No.", PurchaseLine_LT."No.");
@@ -523,7 +523,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             until PurchaseLine_LT.Next() = 0;
 
         TempPurchaseLine_LTT.Reset();
-        if TempPurchaseLine_LTT.FindSet(false, false) then begin
+        if TempPurchaseLine_LTT.FindSet(false) then begin
             NextLineNo_L := 10000;
             repeat
                 InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, TempPurchaseLine_LTT, 2, NextLineNo_L); //Split-Menge
@@ -651,7 +651,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             ItemVariant_LT.SetRange("Item No.", PurchaseLine_LTT."No.");
             ItemVariant_LT.SetRange("BET FN Colour", PurchaseLine_LTT."BET FN Colour");
             ItemVariant_LT.SetRange("BET FN Size Run", PurchaseLine_LTT."BET FN Size Run");
-            if ItemVariant_LT.FindSet(true, false) then begin
+            if ItemVariant_LT.FindSet(true) then begin
                 RecordRef_LRR.GetTable(PurchaseOrderSplitLine_LT);
                 FieldCounter_L := 1;
                 repeat
@@ -735,7 +735,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             exit;
 
         PurchaseLine_LT.SetRange(Quantity);
-        if PurchaseLine_LT.FindSet(true, false) then
+        if PurchaseLine_LT.FindSet(true) then
             if PurchaseHeader2_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."BET FN Attached To Order") then begin
                 if PurchaseHeader2_LT.Status <> PurchaseHeader2_LT.Status::Open then begin
                     ReleasePurchaseDocument_LC.Reopen(PurchaseHeader2_LT);

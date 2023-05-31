@@ -83,7 +83,7 @@ report 5079340 "BET FN Item Label"
                     LabelPrintJobTrackingLine_GT.SetCurrentKey("Document No.", "Serial No.", "Lot No.");  // Sortierung
                     LabelPrintJobTrackingLine_GT.SetRange("Document No.", "Label Print Job Line"."Document No.");
                     LabelPrintJobTrackingLine_GT.SetRange("Document Line No.", "Label Print Job Line"."Line No.");
-                    TrackingExists_G := LabelPrintJobTrackingLine_GT.FindSet(true, false);
+                    TrackingExists_G := LabelPrintJobTrackingLine_GT.FindSet(true);
                 end;
             }
 

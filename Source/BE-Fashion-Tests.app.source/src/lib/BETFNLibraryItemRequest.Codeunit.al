@@ -474,7 +474,7 @@ codeunit 92033 "BET FN Library - Item Request"
         TransferHeader.Reset();
         TransferHeader.SetRange("BET FN Source Type2", TransferHeader."BET FN Source Type2"::"Item Request");
         TransferHeader.SetRange("BET FN Source No", BETFNItemRequestHeader."No.");
-        TransferHeader.FindSet(true, false);
+        TransferHeader.FindSet(true);
         repeat
             Clear(TransferOrderPage);
             TransferOrderPage.OpenEdit();
@@ -510,7 +510,7 @@ codeunit 92033 "BET FN Library - Item Request"
         TransferHeader.Reset();
         TransferHeader.SetRange("BET FN Source Type2", TransferHeader."BET FN Source Type2"::"Item Request");
         TransferHeader.SetRange("BET FN Source No", BETFNItemRequestHeader."No.");
-        TransferHeader.FindSet(true, false);
+        TransferHeader.FindSet(true);
         repeat
             Clear(TransferOrderPage);
             TransferOrderPage.OpenEdit();
@@ -541,7 +541,7 @@ codeunit 92033 "BET FN Library - Item Request"
                     TransferLine.Reset();
                     TransferLine.SetRange("BET FN Source No", BETFNItemRequestLine."Document No.");
                     TransferLine.SetRange("BET FN Source Line No", BETFNItemRequestLine."Line No.");
-                    TransferLine.FindSet(true, false);
+                    TransferLine.FindSet(true);
                     repeat
                         TransferLine.Validate("BET FN Cancel Reason Code", BETFNCancelReason.Code);
                         TransferLine.Modify();
@@ -553,7 +553,7 @@ codeunit 92033 "BET FN Library - Item Request"
         TransferHeader.SetRange("BET FN Source Type2", TransferHeader."BET FN Source Type2"::"Item Request");
         TransferHeader.SetRange("BET FN Source No", BETFNItemRequestHeader."No.");
         Count := TransferHeader.Count();
-        TransferHeader.FindSet(true, false);
+        TransferHeader.FindSet(true);
         repeat
             Clear(TransferOrderPage);
             TransferOrderPage.OpenEdit();

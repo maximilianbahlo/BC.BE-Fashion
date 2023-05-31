@@ -88,7 +88,7 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
             DateTimeField := CreateDateTime(CalcDate(FormulaRejectedByShop, WorkDate()), 0T);
             BETFNTransOrderRejection.SetFilter(BETFNTransOrderRejection.SystemCreatedAt, '>%1', DateTimeField);
         end;
-        if BETFNTransOrderRejection.FindSet(true, false) then begin
+        if BETFNTransOrderRejection.FindSet(true) then begin
             repeat
                 if BETFNTransOrderRejection.Quantity > BETFNItemRequestLine."Outstanding Quantity" then
                     QtyHasBeenRejectedByLocation := true

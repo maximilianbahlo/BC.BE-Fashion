@@ -58,7 +58,7 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
     procedure SetPurchaseOrder(var BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.")
     begin
         BETFNPackagePrePurchO.Reset();
-        if BETFNPackagePrePurchO.FindSet(false, false) then
+        if BETFNPackagePrePurchO.FindSet(false) then
             repeat
                 Rec.Init();
                 Rec := BETFNPackagePrePurchO;
@@ -70,7 +70,7 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
     begin
         Rec.Reset();
         Rec.SetRange(Transfer, true);
-        if Rec.FindSet(false, false) then
+        if Rec.FindSet(false) then
             repeat
                 BETFNPackagePrePurchO.Init();
                 BETFNPackagePrePurchO := Rec;

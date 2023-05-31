@@ -20,7 +20,7 @@ codeunit 5079292 "BET FN Loc Category Mgt"
         if LocationCategory.Get('') then
             LocationCategory.Delete();
 
-        if LocationCategory.FindSet(false, false) then
+        if LocationCategory.FindSet(false) then
             repeat
                 TempLocationCategory.TransferFields(LocationCategory);
                 TempLocationCategory.Insert();
@@ -45,7 +45,7 @@ codeunit 5079292 "BET FN Loc Category Mgt"
         TempLocationCategory.SetCurrentKey("Parent Category");
         TempLocationCategory.Ascending(false);
         TempLocationCategory.SetRange("Parent Category", '');
-        if TempLocationCategory.FindSet(false, false) then
+        if TempLocationCategory.FindSet(false) then
             repeat
                 TempStack.Push(TempLocationCategory.RecordId());
             until TempLocationCategory.Next() = 0;
@@ -55,7 +55,7 @@ codeunit 5079292 "BET FN Loc Category Mgt"
             HasChildren := false;
 
             TempLocationCategory.SetRange("Parent Category", TempCurLocationCategory.Code);
-            if TempLocationCategory.FindSet(false, false) then
+            if TempLocationCategory.FindSet(false) then
                 repeat
                     TempStack.Push(TempLocationCategory.RecordId());
                     HasChildren := true;

@@ -72,7 +72,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
         ItemLedgerEntry_LT.SetRange(Open, true);
 
-        if PriceMgtDetailLine_LT.FindSet(true, false) then begin
+        if PriceMgtDetailLine_LT.FindSet(true) then begin
 
             CreatePostedDocument(PriceManagement_PT, PstdPriceManagement_LT);
 

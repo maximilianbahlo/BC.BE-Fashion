@@ -400,7 +400,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         AdviceLine_LT.SetRange("Document No.", AdviceHeader_LT."No.");
         AdviceLine_LT.SetFilter("Qty. to Receive Total", '<>%1', 0);
         AdviceLine_LT.LockTable();
-        if AdviceLine_LT.FindSet(true, false) then begin
+        if AdviceLine_LT.FindSet(true) then begin
             Window_L.Open(PostToTargetLocationTxt);
             Count_L := AdviceLine_LT.Count();
             repeat
@@ -819,7 +819,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         PostedWhseReceiptHeader_LT.Reset();
         PostedWhseReceiptHeader_LT.SetRange("BET FN Advice Created", true);
         PostedWhseReceiptHeader_LT.SetRange("BET FN Advice No", AdviceHeader_PT."No.");
-        PostedWhseReceiptHeader_LT.FindSet(true, false);
+        PostedWhseReceiptHeader_LT.FindSet(true);
         repeat
             PostedWhseReceiptLine_LT.Reset();
             PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_LT."No.");
@@ -886,7 +886,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
                 AdviceLine_LT.Reset();
                 AdviceLine_LT.SetRange("Document No.", AdviceHeader_LT."No.");
-                if AdviceLine_LT.FindSet(true, false) then begin
+                if AdviceLine_LT.FindSet(true) then begin
                     repeat
                         AdviceLine_LT.Canceled := true;
                         AdviceLine_LT."Canceled Qty." := AdviceLine_LT.Quantity;

@@ -34,7 +34,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InvValuationLine_LT.Reset();
         InvValuationLine_LT.SetCurrentKey("Item No.", Colour, "Sequence Size");
         InvValuationLine_LT.SetRange("Document No.", InvValuation_PT."No.");
-        if InvValuationLine_LT.FindSet(true, false) then begin
+        if InvValuationLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(InvValuationLine_LT.Count, CalculateDepreciation_Lbl);
 
@@ -274,7 +274,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                         end;
                 end;
 
-                if not InvValLine_LT.FindSet(true, false) then begin
+                if not InvValLine_LT.FindSet(true) then begin
                     InvValLine_LT.Init();
                     InvValLine_LT."Document No." := InvValuation_PT."No.";
                     InvValLine_LT."Line No." := NextLineNo_L;
@@ -678,7 +678,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
     begin
         InventoryValuationLine_LT.Reset();
         InventoryValuationLine_LT.SetRange("Document No.", InventoryValuation_PT."No.");
-        if InventoryValuationLine_LT.FindSet(true, false) then begin
+        if InventoryValuationLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(InventoryValuationLine_LT.Count, UpdateDocumentLines_Lbl);
 
             ValueEntry_LT.Reset();

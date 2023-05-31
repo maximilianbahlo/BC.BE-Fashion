@@ -61,7 +61,7 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WhseEntry1_LT.SetRange("Item No.", WhseEntry_PT."Item No.");
         WhseEntry1_LT.SetRange("Variant Code", WhseEntry_PT."Variant Code");
         WhseEntry1_LT.SetRange("Unit of Measure Code", WhseEntry_PT."Unit of Measure Code");
-        if WhseEntry1_LT.FindSet(true, false) then
+        if WhseEntry1_LT.FindSet(true) then
             repeat
                 WhseEntry2_LT.Get(WhseEntry1_LT."Entry No.");
                 if (Abs(WhseEntry2_LT."BET FN Remaining Quantity") > Abs(-WhseEntry_PT."BET FN Remaining Quantity")) then begin

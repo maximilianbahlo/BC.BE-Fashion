@@ -131,7 +131,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### BEDAV ASH 160108... Umsatzanteile aller Viewzeilen  neu berechnen
         PlanView_RT.SetRange(Changed);
-        if PlanView_RT.FindSet(true, false) then begin
+        if PlanView_RT.FindSet(true) then begin
             repeat
                 CalcPlanValues_LC.CalcTotalPlanSalesAmount(PlanView_RT, true);
                 PlanView_RT.Modify();
@@ -263,7 +263,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         RefCube_LT.SetCurrentKey("Planning Document No.", Date, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5");
         RefCube_LT.SetRange("Planning Document No.", PlanCube_LT."Planning Document No.");
 
-        if PlanCube_LT.FindSet(true, false) then begin
+        if PlanCube_LT.FindSet(true) then begin
             lines_L := PlanCube_LT.Count();
             repeat
                 Evaluate(count_L, Format(Round(i_L / lines_L * 100, 1)));

@@ -776,7 +776,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     exit;
             end;
 
-            PurchLine_LT.FindSet(true, false);
+            PurchLine_LT.FindSet(true);
             //BEDAV LT 20.04.15...
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(PurchLine_LT.Count(), CancelledTxt);

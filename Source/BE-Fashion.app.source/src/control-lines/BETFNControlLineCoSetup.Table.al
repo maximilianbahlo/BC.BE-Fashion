@@ -82,7 +82,7 @@ table 5232608 "BET FN Control Line Co Setup"
         Company_LT: Record Company;
     begin
         Company_LT.Reset();
-        if Company_LT.FindSet(false, false) then
+        if Company_LT.FindSet(false) then
             repeat
                 if not ControlLineCompanySetup_LT.Get(Company_LT.Name) then begin
                     ControlLineCompanySetup_LT.Reset();

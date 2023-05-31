@@ -64,7 +64,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
         TempOUTDESADVHeader_GTT.Reset();
         TempOUTDESADVHeader_GTT.SetCurrentKey("ID Receiver");
-        if TempOUTDESADVHeader_GTT.FindSet(true, false) then
+        if TempOUTDESADVHeader_GTT.FindSet(true) then
             repeat
                 if (not TempGLN_LTT.Get(TempOUTDESADVHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)

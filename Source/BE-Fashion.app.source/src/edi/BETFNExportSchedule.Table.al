@@ -128,7 +128,7 @@ table 5407708 "BET FN Export Schedule"
     begin
         EDIExportSchedule_LT.Reset();
         EDIExportSchedule_LT.SetRange(Code, EDIExportSchedule_PT.Code);
-        EDIExportSchedule_LT.FindSet(true, false);
+        EDIExportSchedule_LT.FindSet(true);
         case EDIExportSchedule_LT.Recurrence of
             EDIExportSchedule_LT.Recurrence::Day:
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1D>', WorkDate());

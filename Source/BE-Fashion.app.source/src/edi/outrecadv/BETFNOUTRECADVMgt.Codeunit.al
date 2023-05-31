@@ -47,7 +47,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
 
         PostedWhseReceiptLine_LT.Reset();
         PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_PT."No.");
-        if PostedWhseReceiptLine_LT.FindSet(false, false) then begin
+        if PostedWhseReceiptLine_LT.FindSet(false) then begin
             CreateRECADVHeader(OUTRECADVHeader_PT, '', EDIParticipant_LT.ID, '', 1, PostedWhseReceiptHeader_PT."No.");
             Count_L := PostedWhseReceiptLine_LT.Count();
             repeat

@@ -18,7 +18,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description", false);
-            if ItemVariant.FindSet(true, false) then begin
+            if ItemVariant.FindSet(true) then begin
                 repeat
                     ItemVariant.Validate(Description, Item.Description);
                     ItemVariant.Modify();
@@ -35,7 +35,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description 2", false);
-            if ItemVariant.FindSet(true, false) then begin
+            if ItemVariant.FindSet(true) then begin
                 repeat
                     ItemVariant.Validate("Description 2", Item."Description 2");
                     ItemVariant.Modify();
@@ -97,7 +97,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             exit;
 
         ItemVariant.SetCurrentKey("Item No.", "Code");
-        if ItemVariant.FindSet(true, false) then begin
+        if ItemVariant.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(ItemVariant.Count(), '');
             repeat
                 if Item."No." <> ItemVariant."Item No." then

@@ -84,7 +84,7 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
 
         AdmeasurementScaleText_LT.Reset();
         AdmeasurementScaleText_LT.SetRange("Document No.", GetFilter("Document No."));
-        if AdmeasurementScaleText_LT.FindSet(false, false) then begin
+        if AdmeasurementScaleText_LT.FindSet(false) then begin
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);

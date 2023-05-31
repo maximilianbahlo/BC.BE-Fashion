@@ -417,7 +417,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     begin
         //Lagerbuchungsgruppen füllen ---------------------------------------------
         InventoryPostingGroup_LT.Reset();
-        if InventoryPostingGroup_LT.FindSet(false, false) then
+        if InventoryPostingGroup_LT.FindSet(false) then
             repeat
                 Clear(InventoryPostingSetup_LT);
                 InventoryPostingSetup_LT.Init();

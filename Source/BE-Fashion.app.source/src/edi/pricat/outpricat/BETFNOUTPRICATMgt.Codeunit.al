@@ -61,7 +61,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         TempOUTPRICATHeaderTemp_GTT.Reset();
         TempOUTPRICATHeaderTemp_GTT.SetCurrentKey("ID Receiver");
-        if TempOUTPRICATHeaderTemp_GTT.FindSet(true, false) then
+        if TempOUTPRICATHeaderTemp_GTT.FindSet(true) then
             repeat
                 if (not TempGLN_LTT.Get(TempOUTPRICATHeaderTemp_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
@@ -533,7 +533,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
 
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, SalesLine_LT);
                 LineNo_L += 1;
@@ -914,7 +914,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesHeaderTemp_PTT.Insert();
 
         PostedWhseShipmentLine_LT.SetRange("No.", PostedWhseShipmentHeader_PT."No.");
-        if PostedWhseShipmentLine_LT.FindSet(true, false) then
+        if PostedWhseShipmentLine_LT.FindSet(true) then
             repeat
                 //Sammeln aller Zeilen für die OUT PRICAT
                 if PostedWhseShipmentLine_LT."Source Type" = Database::"Sales Line" then begin
@@ -949,7 +949,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesLineArchive_LT.SetRange("Doc. No. Occurrence", SalesHeaderArchive_PT."Doc. No. Occurrence");
         SalesLineArchive_LT.SetRange("Version No.", SalesHeaderArchive_PT."Version No.");
         SalesLineArchive_LT.SetRange(Type, SalesLineArchive_LT.Type::Item);
-        if SalesLineArchive_LT.FindSet(true, false) then
+        if SalesLineArchive_LT.FindSet(true) then
             repeat
                 SalesLineTemp_PTT.TransferFields(SalesLineArchive_LT);
                 SalesLineTemp_PTT.Insert();
@@ -983,7 +983,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_PT."No.");
         SalesShipmentLine_LT.SetRange(Type, SalesShipmentLine_LT.Type::Item);
-        if SalesShipmentLine_LT.FindSet(true, false) then
+        if SalesShipmentLine_LT.FindSet(true) then
             repeat
                 //Sammeln aller Zeilen für die OUT PRICAT
                 if SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, SalesShipmentLine_LT."Order No.", SalesShipmentLine_LT."Order Line No.") then

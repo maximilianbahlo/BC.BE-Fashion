@@ -310,7 +310,7 @@ table 5079261 "BET FN Order Correction Header"
     begin
         OrderCorrectionLine_LT.Reset();
         OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
-        if OrderCorrectionLine_LT.FindSet(true, false) then
+        if OrderCorrectionLine_LT.FindSet(true) then
             repeat
                 case FieldNo_P of
                     OrderCorrectionHeader_PT.FieldNo("New Shipment Date"):

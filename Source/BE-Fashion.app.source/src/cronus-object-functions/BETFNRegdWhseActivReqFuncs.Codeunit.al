@@ -22,7 +22,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         WarehouseActivityRequest_LT.Reset();
         WarehouseActivityRequest_LT.SetRange("Activity Type", WhseActivityHeader_PT.Type);
         WarehouseActivityRequest_LT.SetRange("No.", WhseActivityHeader_PT."No.");
-        if WarehouseActivityRequest_LT.FindSet(false, false) then
+        if WarehouseActivityRequest_LT.FindSet(false) then
             repeat
                 RegistWhseActivityRequest_LT.Init();
                 RegistWhseActivityRequest_LT.TransferFields(WarehouseActivityRequest_LT);

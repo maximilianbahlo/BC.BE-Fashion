@@ -320,7 +320,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
     begin
         PurchaseOrderSplitLine_LT.Reset();
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
-        if PurchaseOrderSplitLine_LT.FindSet(true, false) then
+        if PurchaseOrderSplitLine_LT.FindSet(true) then
             repeat
                 case FieldNo_P of
                     PurchaseOrderSplitHeader_PT.FieldNo("Expected Receipt Date"):

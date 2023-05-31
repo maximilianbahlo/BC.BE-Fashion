@@ -1027,7 +1027,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         //Exportiert alle Out DESADV die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT DESADV");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutDesadvLbl);
             repeat
@@ -1060,7 +1060,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         //Exportiert alle Out Invoic die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutInvoicLbl);
             repeat
@@ -1093,7 +1093,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         // Exportiert alle Out Invrpts, die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutInvrptLbl);
             repeat
@@ -1125,7 +1125,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         //Exportiert alle Out Orders die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdersLbl);
             repeat
@@ -1158,7 +1158,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         //Exportiert alle Out ORDRSP die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdrspLbl);
             repeat
@@ -1191,7 +1191,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         //Exportiert alle Out Pricat die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutPricatLbl);
             repeat
@@ -1225,7 +1225,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         // Exportiert alle Out Slsrpts, die zum Export Posten gehören...
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutSlsrptLbl);
             repeat
@@ -1531,7 +1531,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
         //Erstellt für alle Datensätze, die Status = Status::Create haben, die Export-Container....
 
-        if EDIExportHandler_PT.FindSet(true, false) then begin
+        if EDIExportHandler_PT.FindSet(true) then begin
             repeat
                 // Verarbeitung enthält ein Commit!
                 Clear(EDIMgt_LC);

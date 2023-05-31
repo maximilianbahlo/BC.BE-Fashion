@@ -1408,7 +1408,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         if not Confirm(DoYouWantToArchiveQst, false) then
             exit;
 
-        if RecRefToMove_PTR.FindSet(true, false) then begin
+        if RecRefToMove_PTR.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RecRefToMove_PTR.Count(), MoveToArchiveTxt);
             repeat

@@ -485,7 +485,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickingProposalLine_LT.SetRange("To Process", true);
         PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
-        if PickingProposalLine_LT.FindSet(true, false) then begin
+        if PickingProposalLine_LT.FindSet(true) then begin
             Window_L.Open(CreatingWhseShipmentsLbl + ' ' + WindowText_L + '\@1@@@@@@@@@@@@@@@@@@@@');
             Count_L := PickingProposalLine_LT.Count();
             repeat
@@ -549,7 +549,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         // WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
                         // WhseCreateSourceDoc_LC.GetWhseShpmtLine_FN(WhseShpmtLine_LT);
                         // WhseShpmtLine_LT.SetRecFilter();
-                        // WhseShpmtLine_LT.FindSet(true, false);
+                        // WhseShpmtLine_LT.FindSet(true);
                         // create shipment line
                         WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
                         // find created shipment line
@@ -904,7 +904,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickProposalItemPreselect_LT.Reset();
         PickProposalItemPreselect_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
-        if not PickProposalItemPreselect_LT.FindSet(false, false) then begin
+        if not PickProposalItemPreselect_LT.FindSet(false) then begin
             //ohne Artikelmengenvorauswahl
             Clear(PickingProposal_LQ);
             PickingProposal_LQ.SetFilter(Filter_ItemNo, PickingProposalPresFilter_PT.GetFilter("Item No."));
@@ -1215,7 +1215,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
         PickingProposalPreselection_LT.SetRange("Max. Shipment Quantity", 0);
-        if PickingProposalPreselection_LT.FindSet(true, false) then
+        if PickingProposalPreselection_LT.FindSet(true) then
             repeat
                 PickingProposalPreselection_LT.Delete(true);
             until PickingProposalPreselection_LT.Next() = 0;
@@ -1579,7 +1579,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
-            if PickingProposalPreselection_LT.FindSet(true, false) then
+            if PickingProposalPreselection_LT.FindSet(true) then
                 repeat
 
                     PickingProposalLine_LT.Reset();
@@ -1611,7 +1611,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPresCust_LT.Reset();
         PickingProposalPresCust_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPresCust_LT.SetRange("Line Type", PickingProposalPresCust_LT."Line Type"::Customer);
-        if PickingProposalPresCust_LT.FindSet(true, false) then
+        if PickingProposalPresCust_LT.FindSet(true) then
             repeat
                 PickingProposalPresOrder_LT.Reset();
                 PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
@@ -1729,7 +1729,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPresCust_LT.Reset();
         PickingProposalPresCust_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPresCust_LT.SetRange("Line Type", PickingProposalPresCust_LT."Line Type"::Customer);
-        if PickingProposalPresCust_LT.FindSet(true, false) then
+        if PickingProposalPresCust_LT.FindSet(true) then
             repeat
                 PickingProposalPresOrder_LT.Reset();
                 PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
@@ -2085,7 +2085,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                 PostedWhseReceiptLine_LT.Reset();
                 PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_LT."No.");
-                PostedWhseReceiptLine_LT.FindSet(false, false);
+                PostedWhseReceiptLine_LT.FindSet(false);
                 DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count(), TransferPostedWhseReceiptLbl);
                 repeat
                     DialogMgt_LC.UpdateDialog(10);

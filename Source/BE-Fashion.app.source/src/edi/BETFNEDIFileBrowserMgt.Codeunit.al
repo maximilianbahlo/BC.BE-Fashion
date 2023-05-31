@@ -54,7 +54,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDISetup.Get();
 
         BETFNEDIFileBrowser.SetCurrentKey(Priority);        // BEDAV CZ 15.03.16
-        if BETFNEDIFileBrowser.FindSet(true, false) then begin
+        if BETFNEDIFileBrowser.FindSet(true) then begin
             Clear(BETFNDialogMgt);
             BETFNDialogMgt.OpenDialog(BETFNEDIFileBrowser.Count(), ImportFilesTxt);
             repeat
@@ -81,9 +81,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                         BETFNEDISetup."REMADV Message Name":
                             ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."Full File Name");
                         else begin
-                                BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
-                            end;
+                            BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                            BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
+                        end;
                     end;
                 end else begin
 

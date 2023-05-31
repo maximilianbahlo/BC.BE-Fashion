@@ -255,21 +255,21 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                     TempPhysInventoryDeviances_PTT.SetRange("Colour Filter", PhysInventoryOrderLine_PT."BET FN Colour");
                 end;
             else begin
-                    TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
-                    Item_LT.Get(PhysInventoryOrderLine_PT."Item No.");
-                    ColoursAssigned_LT.Get(PhysInventoryOrderLine_PT."Item No.", PhysInventoryOrderLine_PT."BET FN Colour");
-                    TempPhysInventoryDeviances_PTT.Description := PhysInventoryOrderLine_PT."Item No." +
-                                                                  ' ' +
-                                                                  PhysInventoryOrderLine_PT.Description +
-                                                                  ' ' +
-                                                                  ColoursAssigned_LT."Colour Description" +
-                                                                  ' ' +
-                                                                  PhysInventoryOrderLine_PT."BET FN Size Run" +
-                                                                  ' ' +
-                                                                  PhysInventoryOrderLine_PT."BET FN Size";
-                    CalcDeviance(TempPhysInventoryDeviances_PTT);
-                    CalcDevianceAmounts(TempPhysInventoryDeviances_PTT);
-                end
+                TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
+                Item_LT.Get(PhysInventoryOrderLine_PT."Item No.");
+                ColoursAssigned_LT.Get(PhysInventoryOrderLine_PT."Item No.", PhysInventoryOrderLine_PT."BET FN Colour");
+                TempPhysInventoryDeviances_PTT.Description := PhysInventoryOrderLine_PT."Item No." +
+                                                              ' ' +
+                                                              PhysInventoryOrderLine_PT.Description +
+                                                              ' ' +
+                                                              ColoursAssigned_LT."Colour Description" +
+                                                              ' ' +
+                                                              PhysInventoryOrderLine_PT."BET FN Size Run" +
+                                                              ' ' +
+                                                              PhysInventoryOrderLine_PT."BET FN Size";
+                CalcDeviance(TempPhysInventoryDeviances_PTT);
+                CalcDevianceAmounts(TempPhysInventoryDeviances_PTT);
+            end
         end;
 
         TempPhysInventoryDeviances_PTT.Modify();
@@ -472,21 +472,21 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                     TempPhysInventoryDeviances_PTT.SetRange("Colour Filter", PhysInventoryLedgerEntry_PT."BET FN Colour");
                 end;
             else begin
-                    TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
-                    Item_LT.Get(PhysInventoryLedgerEntry_PT."Item No.");
-                    ColoursAssigned_LT.Get(PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."BET FN Colour");
-                    TempPhysInventoryDeviances_PTT.Description := PhysInventoryLedgerEntry_PT."Item No." +
-                                                                  ' ' +
-                                                                  PhysInventoryLedgerEntry_PT.Description +
-                                                                  ' ' +
-                                                                  ColoursAssigned_LT."Colour Description" +
-                                                                  ' ' +
-                                                                  PhysInventoryLedgerEntry_PT."BET FN Size Run" +
-                                                                  ' ' +
-                                                                  PhysInventoryLedgerEntry_PT."BET FN Size";
-                    CalcDeviance(TempPhysInventoryDeviances_PTT);
-                    CalcDevianceAmounts(TempPhysInventoryDeviances_PTT);
-                end
+                TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
+                Item_LT.Get(PhysInventoryLedgerEntry_PT."Item No.");
+                ColoursAssigned_LT.Get(PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."BET FN Colour");
+                TempPhysInventoryDeviances_PTT.Description := PhysInventoryLedgerEntry_PT."Item No." +
+                                                              ' ' +
+                                                              PhysInventoryLedgerEntry_PT.Description +
+                                                              ' ' +
+                                                              ColoursAssigned_LT."Colour Description" +
+                                                              ' ' +
+                                                              PhysInventoryLedgerEntry_PT."BET FN Size Run" +
+                                                              ' ' +
+                                                              PhysInventoryLedgerEntry_PT."BET FN Size";
+                CalcDeviance(TempPhysInventoryDeviances_PTT);
+                CalcDevianceAmounts(TempPhysInventoryDeviances_PTT);
+            end
         end;
 
         TempPhysInventoryDeviances_PTT.Modify();
@@ -597,7 +597,7 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                     PhysInventoryOrderLine_LT.SetRange("Document No.", TempPhysInventoryDeviances_PTT."Source Doc. No");
                     PhysInventoryOrderLine_LT.SetFilter("Item No.", TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter"));
                     PhysInventoryOrderLine_LT.SetRange("Variant Code", TempPhysInventoryDeviances_PTT."Variant Code");
-                    if PhysInventoryOrderLine_LT.FindSet(false, false) then begin
+                    if PhysInventoryOrderLine_LT.FindSet(false) then begin
                         ItemVariant_LT.Get(PhysInventoryOrderLine_LT."Item No.", PhysInventoryOrderLine_LT."Variant Code");
                         Location_LT.Get(PhysInventoryOrderLine_LT."Location Code");
                         Quantity_L := PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)";
@@ -1133,16 +1133,16 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                     TempPhysInventoryDeviances_PTT.SetRange("Colour Filter", PhysInvDevianceLoop_PQ.Colour);
                 end;
             else begin
-                    TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
-                    TempPhysInventoryDeviances_PTT.Description :=
-                      PhysInvDevianceLoop_PQ.ItemNo + ' ' +
-                      PhysInvDevianceLoop_PQ.Colour + ' - ' +
-                      PhysInvDevianceLoop_PQ.SizeRun + ' ' +
-                      PhysInvDevianceLoop_PQ.Size;
+                TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
+                TempPhysInventoryDeviances_PTT.Description :=
+                  PhysInvDevianceLoop_PQ.ItemNo + ' ' +
+                  PhysInvDevianceLoop_PQ.Colour + ' - ' +
+                  PhysInvDevianceLoop_PQ.SizeRun + ' ' +
+                  PhysInvDevianceLoop_PQ.Size;
 
-                    CalcDevianceFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
-                    CalcDevianceAmountsFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
-                end
+                CalcDevianceFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
+                CalcDevianceAmountsFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
+            end
         end;
 
         TempPhysInventoryDeviances_PTT.Modify();
@@ -1213,16 +1213,16 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
                     TempPhysInventoryDeviances_PTT.SetRange("Colour Filter", PhysInvDevianceLoop_PQ.Colour);
                 end;
             else begin
-                    TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
-                    TempPhysInventoryDeviances_PTT.Description :=
-                      PhysInvDevianceLoop_PQ.ItemNo + ' ' +
-                      PhysInvDevianceLoop_PQ.Description + ' ' +
-                      PhysInvDevianceLoop_PQ.ColourDescription + ' ' +
-                      PhysInvDevianceLoop_PQ.SizeRun + ' ' +
-                      PhysInvDevianceLoop_PQ.Size;
-                    CalcDeviancePostFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
-                    CalcDevianceAmountsPostFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
-                end
+                TempPhysInventoryDeviances_PTT.Level := TempPhysInventoryDeviances_PTT.Level::"Item Variant";
+                TempPhysInventoryDeviances_PTT.Description :=
+                  PhysInvDevianceLoop_PQ.ItemNo + ' ' +
+                  PhysInvDevianceLoop_PQ.Description + ' ' +
+                  PhysInvDevianceLoop_PQ.ColourDescription + ' ' +
+                  PhysInvDevianceLoop_PQ.SizeRun + ' ' +
+                  PhysInvDevianceLoop_PQ.Size;
+                CalcDeviancePostFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
+                CalcDevianceAmountsPostFast(PhysInvDevianceLoop_PQ, TempPhysInventoryDeviances_PTT);
+            end
         end;
 
         TempPhysInventoryDeviances_PTT.Modify();

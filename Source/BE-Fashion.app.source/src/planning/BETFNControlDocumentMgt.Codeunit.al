@@ -319,7 +319,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         //### nur die Monate aktualisieren, welche noch nicht um sind:
         //PlanCube_LT.SetFilter(Date, '>%1', );
 
-        if PlanCube_LT.FindSet(true, false) then begin
+        if PlanCube_LT.FindSet(true) then begin
             i_L := 0;
             total_L := PlanCube_LT.Count();
             Window_L.Open(ImportingPlanningDataLbl);
@@ -879,7 +879,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         total_L := RefCube_LT.Count();
         i_L := 0;
 
-        if RefCube_LT.FindSet(true, false) then begin
+        if RefCube_LT.FindSet(true) then begin
             Filtertext_L := '';
 
             Window_L.Open(CalculateActualValuesTxt);
@@ -1209,7 +1209,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanCube_LT.Reset();
         PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanCube_LT.FindSet(true, false) then begin
+        if PlanCube_LT.FindSet(true) then begin
             repeat
                 //#######################################################################################
                 //### Vergangene Monate: Hochrechnungsfelder mit Ist-Werten füllen + Zeilen fixieren
@@ -1346,7 +1346,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanView_LT.Reset();
         PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanView_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanView_LT.FindSet(true, false) then begin
+        if PlanView_LT.FindSet(true) then begin
             PlanStat_LT.Reset();
             PlanStat_LT.SetRange("Planning Document No.", PlanView_LT."Planning Document No.");
 

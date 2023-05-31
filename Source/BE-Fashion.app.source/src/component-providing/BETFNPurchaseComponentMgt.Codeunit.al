@@ -64,7 +64,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         ProductionBOMLine_LT.SetRange("BET FN Model Variant", PurchaseLine_PT."Variant Code");
         ProductionBOMLine_LT.SetRange("BET FN Will Be Provided", true);
         ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
-        if not ProductionBOMLine_LT.FindSet(true, false) then
+        if not ProductionBOMLine_LT.FindSet(true) then
             exit;
 
         Clear(LineNo_L);
@@ -173,7 +173,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchaseLine_LT.SetRange("Document Type", PurchaseComponentLine_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseComponentLine_PT."Document No.");
         PurchaseLine_LT.SetFilter("Line No.", '<>%1', PurchaseComponentLine_PT."Document Line No.");
-        PurchaseLine_LT.FindSet(true, false);
+        PurchaseLine_LT.FindSet(true);
         repeat
             Clear(LineNo_L);
             NEWPurchaseComponentLine_LT.Reset();
@@ -217,7 +217,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         CompProvidingDetailLine_LT.SetCurrentKey("Document No.");
         CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document Type", PurchaseHeader_PT."Document Type");
         CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document No.", PurchaseHeader_PT."No.");
-        CompProvidingDetailLine_LT.FindSet(false, false);
+        CompProvidingDetailLine_LT.FindSet(false);
         repeat
             CompProvidingDetailLine_LT.SetRange("Document No.", CompProvidingDetailLine_LT."Document No.");
 
@@ -425,7 +425,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        if PurchaseLine_LT.FindSet(true, false) then
+        if PurchaseLine_LT.FindSet(true) then
             repeat
                 UpdatePurchLineComponentCost(PurchaseLine_LT);
             until PurchaseLine_LT.Next() = 0;

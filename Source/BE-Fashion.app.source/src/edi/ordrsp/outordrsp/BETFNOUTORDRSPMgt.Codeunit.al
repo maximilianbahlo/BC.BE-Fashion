@@ -60,7 +60,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
         TempOUTORDRSPHeader_GTT.Reset();
         TempOUTORDRSPHeader_GTT.SetCurrentKey("ID Receiver");
-        if TempOUTORDRSPHeader_GTT.FindSet(true, false) then
+        if TempOUTORDRSPHeader_GTT.FindSet(true) then
             repeat
                 if (not TempGLN_LTT.Get(TempOUTORDRSPHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)

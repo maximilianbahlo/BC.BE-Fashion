@@ -90,7 +90,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 if SalesLine_LT."Prepayment %" <> 0 then
                     if SalesLine_LT."Prepmt. Amt. Inv." = 0 then begin

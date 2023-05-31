@@ -205,7 +205,7 @@ table 5138688 "BET FN Process Chain Header"
                 ProcLine_LT.Reset();
                 ProcLine_LT.SetRange(ProcLine_LT."Item No.", "Item No.");
                 ProcLine_LT.SetRange(ProcLine_LT."Process Chain No.", "No.");
-                if ProcLine_LT.FindSet(true, false) then begin
+                if ProcLine_LT.FindSet(true) then begin
                     ProcLine_LT.ModifyAll("Document Type", ProcLine_LT."Document Type"::Order);
                     ProcLine_LT.ModifyAll("Document No.", "Assigned Order No.");
                 end;
@@ -335,7 +335,7 @@ table 5138688 "BET FN Process Chain Header"
             if ProcessChain_LT.IsEmpty() then
                 if ItemNo_L <> '' then begin
                     ProcessChain_LT.SetRange("Assigned Order No.", '');
-                    if ProcessChain_LT.FindSet(true, false) then begin
+                    if ProcessChain_LT.FindSet(true) then begin
                         if (ProcessChain_LT.Next() <> 0) then begin
                             Commit();
                             if Page.RunModal(0, ProcessChain_LT) = Action::LookupOK then begin

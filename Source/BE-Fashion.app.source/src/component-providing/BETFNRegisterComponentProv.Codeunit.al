@@ -212,7 +212,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_LT.Reset();
         TransferHeader_LT.SetRange("BET FN Source Type", Database::"BET FN Component Providing Hdr");
         TransferHeader_LT.SetRange("BET FN Source No", ComponentProvidingHeader_PT."No.");
-        if TransferHeader_LT.FindSet(true, false) then
+        if TransferHeader_LT.FindSet(true) then
             repeat // beterna CLI 21.02.19
                 if TransferHeader_LT.Status <> TransferHeader_LT.Status::Open then begin
                     Clear(ReleaseTransferDocument_LC);
@@ -226,7 +226,7 @@ codeunit 5407732 "BET FN Register Component Prov"
                 WarehouseShipmentHeader_LT.SetRange("BET FN Source Subtype", 0);
                 WarehouseShipmentHeader_LT.SetRange("BET FN Source Document", WarehouseShipmentHeader_LT."BET FN Source Document"::"Outbound Transfer");
                 WarehouseShipmentHeader_LT.SetRange("BET FN Source No", TransferHeader_LT."No.");
-                if WarehouseShipmentHeader_LT.FindSet(true, false) then
+                if WarehouseShipmentHeader_LT.FindSet(true) then
                     repeat
                         //### Status des WA zurücksetzen:
                         if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Open then begin
@@ -242,7 +242,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         //### bereitgestellte Menge löschen:
         CompProvidingDetailLine_LT.Reset();
         CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
-        if CompProvidingDetailLine_LT.FindSet(true, false) then
+        if CompProvidingDetailLine_LT.FindSet(true) then
             repeat
                 ComponentProvidingLine_LT.Get(CompProvidingDetailLine_LT."Document No.", CompProvidingDetailLine_LT."Document Line No.");
                 PurchaseComponentLine_LT.Get(CompProvidingDetailLine_LT."Purch. Comp. Document Type",

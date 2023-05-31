@@ -130,9 +130,9 @@ page 5079320 "BET FN Label Print Jobs"
         CreatePrintJobsQst: Label 'Do you want to release and print %1 label print jobs?', Comment = '%1 = No. of label print jobs';
     begin
         BETFNLabelPrintJobHeader.CopyFilters(Rec);
-        BETFNLabelPrintJobHeader.SetFilter(Status, '%1|%2' , BETFNLabelPrintJobHeader.Status::Open, BETFNLabelPrintJobHeader.Status::Released);
+        BETFNLabelPrintJobHeader.SetFilter(Status, '%1|%2', BETFNLabelPrintJobHeader.Status::Open, BETFNLabelPrintJobHeader.Status::Released);
         if Confirm(CreatePrintJobsQst, false, BETFNLabelPrintJobHeader.Count) then
-            if BETFNLabelPrintJobHeader.FindSet(true, false) then
+            if BETFNLabelPrintJobHeader.FindSet(true) then
                 repeat
                     if BETFNLabelPrintJobHeader.Status = BETFNLabelPrintJobHeader.Status::Open then
                         BETFNLabelPrintJobMgt.Release(BETFNLabelPrintJobHeader, true);

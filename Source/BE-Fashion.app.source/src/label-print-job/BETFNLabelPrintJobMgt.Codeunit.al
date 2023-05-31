@@ -54,7 +54,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         PurchaseLine_LT.SetFilter("No.", '<>%1', '');
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
         PurchaseLine_LT.SetFilter(Quantity, '>0');
-        if PurchaseLine_LT.FindSet(true, false) then begin
+        if PurchaseLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count, CreatePrintJobLbl);
@@ -144,7 +144,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         WarehouseReceiptLine_LT.Reset();
         WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_PT."No.");
-        if WarehouseReceiptLine_LT.FindSet(true, false) then begin
+        if WarehouseReceiptLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count, CreatePrintjobLbl);
@@ -243,7 +243,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         PostedWhseReceiptLine_LT.Reset();
         PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_PT."No.");
-        if PostedWhseReceiptLine_LT.FindSet(true, false) then begin
+        if PostedWhseReceiptLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count, CreatePrintjobLbl);
@@ -356,7 +356,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetFilter("No.", '<>%1', '');
         SalesLine_LT.SetFilter("Variant Code", '<>%1', '');
-        if SalesLine_LT.FindSet(true, false) then begin
+        if SalesLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(SalesLine_LT.Count, CreatePrintjobLbl);
@@ -448,7 +448,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
-        if WarehouseShipmentLine_LT.FindSet(true, false) then begin
+        if WarehouseShipmentLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count, CreatePrintjobLbl);
@@ -547,7 +547,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         PriceManagementDetailLine_LT.Reset();
         PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
-        if PriceManagementDetailLine_LT.FindSet(true, false) then begin
+        if PriceManagementDetailLine_LT.FindSet(true) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(PriceManagementDetailLine_LT.Count(), CreatePrintjobLbl);
@@ -689,7 +689,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         LabelPrintJobLine_LT.Reset();
         LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-        if LabelPrintJobLine_LT.FindSet(true, false) then
+        if LabelPrintJobLine_LT.FindSet(true) then
             repeat
                 IsHandled_L := false;
                 OnCheckLabelPrintjobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, IsHandled_L, HideDialog_P);
@@ -702,7 +702,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     LabelPrintJobTrackingLine_LT.Reset();
                     LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_LT."Document No.");
                     LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_LT."Line No.");
-                    if LabelPrintJobTrackingLine_LT.FindSet(true, false) then begin  // Auch wenn der Artikel für Verfolgung eingerichtet ist, muss Tracking hierbei keine Pflicht sein
+                    if LabelPrintJobTrackingLine_LT.FindSet(true) then begin  // Auch wenn der Artikel für Verfolgung eingerichtet ist, muss Tracking hierbei keine Pflicht sein
                         repeat
                             LabelPrintJobTrackingLine_LT.TestField("Item No.");
                             LabelPrintJobTrackingLine_LT.TestField("Variant Code");
@@ -761,7 +761,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         LabelPrintJobLine_LT.Reset();
         LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-        if LabelPrintJobLine_LT.FindSet(true, false) then
+        if LabelPrintJobLine_LT.FindSet(true) then
             repeat
                 LabelPrintJobLine_LT.Status := LabelPrintJobLine_LT.Status::Open;
                 OnReOpenLabelPrintjobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, HideDialog_P);
@@ -1374,7 +1374,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         else
             ReservationEntry_LT.SetFilter(Quantity, '<%1', 0);
         OnBeforeFindReservationEntry(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ReservationEntry_LT);
-        if ReservationEntry_LT.FindSet(true, false) then
+        if ReservationEntry_LT.FindSet(true) then
             repeat
                 IsHandled_L := false;
                 OnBeforeCreateTrackingFromReservationEntry(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ReservationEntry_LT, IsHandled_L);
@@ -1398,7 +1398,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         ItemEntryRelation_LT.SetRange("Source ID", SourceNo_P);
         ItemEntryRelation_LT.SetRange("Source Ref. No.", SourceLineNo_P);
         OnBeforeFindItemEntryRelation(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ItemEntryRelation_LT);
-        if ItemEntryRelation_LT.FindSet(true, false) then
+        if ItemEntryRelation_LT.FindSet(true) then
             repeat
                 IsHandled_L := false;
                 OnBeforeCreateTrackingFromItemEntryRelation(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ItemEntryRelation_LT, IsHandled_L);
@@ -1452,7 +1452,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             ItemVariant.Reset();
             ItemVariant.SetRange("Item No.", BETFNPriceNotifBuffer."Item No.");
             ItemVariant.SetRange("BET FN Colour", BETFNPriceNotifBuffer."Colour Code");
-            if ItemVariant.FindSet(true, false) then
+            if ItemVariant.FindSet(true) then
                 repeat
                     BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
                      BETFNPriceNotifBuffer.Inventory, BETFNPriceNotifBuffer."Location Code", '', '', BETFNPriceNotifBuffer."New Gross Sales Price", BETFNPriceNotifBuffer."New Gross Sales Price", '');
@@ -1512,7 +1512,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", BETFNPriceNotifBuffer."Item No.");
                     ItemVariant.SetRange("BET FN Colour", BETFNPriceNotifBuffer."Colour Code");
-                    if ItemVariant.FindSet(true, false) then
+                    if ItemVariant.FindSet(true) then
                         repeat
                             CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
                             BETFNPriceNotifBuffer.Inventory, BETFNPriceNotifBuffer."Location Code", '', '', BETFNPriceNotifBuffer."New Gross Sales Price", BETFNPriceNotifBuffer."New Gross Sales Price", '');

@@ -137,7 +137,7 @@ codeunit 5079296 "BET FN Release Item Request"
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet(true, false) then begin
+        if BETFNItemRequestLine.FindSet(true) then begin
             repeat
                 LocationCode := CalcTransferFromLocation(BETFNItemRequestLine);
                 BETFNItemRequestLine.Validate("Transfer-from Code", LocationCode);
@@ -163,7 +163,7 @@ codeunit 5079296 "BET FN Release Item Request"
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet(true, false) then begin
+        if BETFNItemRequestLine.FindSet(true) then begin
             BETFNDialogMgt.UpdateCountArray(2, BETFNItemRequestLine.Count(), true);
             repeat
                 BETFNDialogMgt.UpdateDialogMultiLine(2, 0);

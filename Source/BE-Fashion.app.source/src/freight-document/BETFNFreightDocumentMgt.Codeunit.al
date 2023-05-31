@@ -73,7 +73,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PackageHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
         OnGetPackageDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PackageHeader_LT);
         NextLineNo_L := 10000;
-        if PackageHeader_LT.FindSet(true, false) then begin
+        if PackageHeader_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(PackageHeader_LT.Count(), PackagesAddedTxt);
             repeat
@@ -145,7 +145,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PackageHeaderArchive_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
         OnGetPostedPackageDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PackageHeaderArchive_LT);
         NextLineNo_L := 10000;
-        if PackageHeaderArchive_LT.FindSet(true, false) then begin
+        if PackageHeaderArchive_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(PackageHeaderArchive_LT.Count(), PostedPackagesAddedTxt);
             repeat
@@ -216,7 +216,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         WarehouseShipmentHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
         OnGetWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, WarehouseShipmentHeader_LT);
         NextLineNo_L := 10000;
-        if WarehouseShipmentHeader_LT.FindSet(true, false) then begin
+        if WarehouseShipmentHeader_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), WHSShipmentsAddedTxt);
             repeat
@@ -288,7 +288,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         PostedWhseShipmentHeader_LT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
         OnGetPostedWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(FreightDocumentHeader_PT, PostedWhseShipmentHeader_LT);
         NextLineNo_L := 10000;
-        if PostedWhseShipmentHeader_LT.FindSet(true, false) then begin
+        if PostedWhseShipmentHeader_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(PostedWhseShipmentHeader_LT.Count(), PostedWHSShipmentsAddedTxt);
             repeat
@@ -700,7 +700,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
             Error('Programming Error');
 
-        FreightDocumentLine_LT.FindSet(false, false);
+        FreightDocumentLine_LT.FindSet(false);
         repeat
             if not TempWarehouseShipmentHeader_LTT.Get(FreightDocumentLine_LT."Logistic Document") then begin
                 TempWarehouseShipmentHeader_LTT.Init();

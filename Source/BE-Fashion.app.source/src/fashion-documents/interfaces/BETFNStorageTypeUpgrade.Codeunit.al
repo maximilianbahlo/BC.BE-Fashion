@@ -21,7 +21,7 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
     begin
         BETFNFashionDocument.Reset();
 
-        if BETFNFashionDocument.FindSet(true, false) then begin
+        if BETFNFashionDocument.FindSet(true) then begin
             repeat
                 BETFNFashionDocument."Storage Type Ex" := "BET FN FN Doc Stg Provider Ex".FromInteger(BETFNFashionDocument."Storage Type".AsInteger());
                 BETFNFashionDocument.Modify();
@@ -30,7 +30,7 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
 
         BETFNFashionDocTypAssgd.Reset();
 
-        if BETFNFashionDocTypAssgd.FindSet(true, false) then begin
+        if BETFNFashionDocTypAssgd.FindSet(true) then begin
             repeat
                 BETFNFashionDocTypAssgd."Storage Type Ex" := "BET FN FN Doc Stg Provider Ex".FromInteger(BETFNFashionDocTypAssgd."Storage Type".AsInteger());
                 BETFNFashionDocTypAssgd.Modify();

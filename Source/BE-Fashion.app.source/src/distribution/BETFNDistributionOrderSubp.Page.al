@@ -760,7 +760,7 @@ page 5079294 "BET FN Distribution Order Subp"
     begin
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", Rec."Item No.");
-        if SizeRunsAssigned_LT.FindSet(false, false) then begin
+        if SizeRunsAssigned_LT.FindSet(false) then begin
             repeat
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");

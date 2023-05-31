@@ -60,7 +60,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
             TempOUTSLSRPTHeader_GTT.Reset();
             TempOUTSLSRPTHeader_GTT.SetCurrentKey("ID Receiver");
-            if TempOUTSLSRPTHeader_GTT.FindSet(true, false) then
+            if TempOUTSLSRPTHeader_GTT.FindSet(true) then
                 repeat
                     if (not TempGLN_LTT.Get(TempOUTSLSRPTHeader_GTT."ID Receiver")) or
                     (not SummarizedExport_P)
@@ -618,7 +618,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             EDIExportLine_LT.SetRange(Quantity, 0);
             EDIExportLine_LT.FilterGroup(0);
 
-            if EDIExportLine_LT.FindSet(false, false) then
+            if EDIExportLine_LT.FindSet(false) then
                 repeat
                     // EAN Prüfen, ob gefüllt !!
                     if EDIExportLine_LT.EAN = '' then begin

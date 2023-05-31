@@ -270,7 +270,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                 exit(false);
         end;
 
-        exit(ValueAddedServicesAssigned_PT.FindSet(false, false));
+        exit(ValueAddedServicesAssigned_PT.FindSet(false));
     end;
 
     procedure DeleteValueAddedService(RecRef_PRR: RecordRef; OriginallyTableNo_P: Integer)

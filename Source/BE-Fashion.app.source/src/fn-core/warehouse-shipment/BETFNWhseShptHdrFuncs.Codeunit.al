@@ -209,7 +209,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // Fashion WHS...
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
-        if WarehouseShipmentLine_LT.FindSet(true, false) then
+        if WarehouseShipmentLine_LT.FindSet(true) then
             repeat
                 case FieldNo_P of
                     WarehouseShipmentHeader_PT.FieldNo("BET FN Zone For Picking"):
@@ -296,7 +296,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseShipmentHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
-        if WarehouseActivityLine_LT.FindSet(true, true) then begin
+        if WarehouseActivityLine_LT.FindSet(true) then begin
             TempWarehouseActivityHeader_LTT.Reset();
             TempWarehouseActivityHeader_LTT.DeleteAll();
             repeat
@@ -311,7 +311,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             until WarehouseActivityLine_LT.Next() = 0;
             //Kopf prüfen ob leer, dann auch löschen
             TempWarehouseActivityHeader_LTT.Reset();
-            TempWarehouseActivityHeader_LTT.FindSet(false, false);
+            TempWarehouseActivityHeader_LTT.FindSet(false);
             repeat
                 WarehouseActivityLine_LT.Reset();
                 WarehouseActivityLine_LT.SetRange("Activity Type", TempWarehouseActivityHeader_LTT.Type);

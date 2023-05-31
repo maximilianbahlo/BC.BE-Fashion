@@ -272,7 +272,7 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 
                         PlanEntryInfoTemp_RTT.Insert();
                     end else
-                        PlanEntryInfoTemp_RTT.FindSet(true, false);
+                        PlanEntryInfoTemp_RTT.FindSet(true);
 
                     //### Werte addieren:
                     PlanEntryInfoTemp_RTT."Purchase Quantity" += PlanEntry_LT."Plan Qty. Purchase";
@@ -377,7 +377,7 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         PlanEntryInfoTemp_RTT.Reset();
         PlanEntryInfoTemp_RTT.SetCurrentKey(Level1, Level2, Level3, Level4);
         //PlanEntryInfoTemp_RTT.ASCENDING(false);
-        if PlanEntryInfoTemp_RTT.FindSet(true, false) then begin
+        if PlanEntryInfoTemp_RTT.FindSet(true) then begin
             i_L := 0;
             repeat
                 TempLine_LTT.Init();

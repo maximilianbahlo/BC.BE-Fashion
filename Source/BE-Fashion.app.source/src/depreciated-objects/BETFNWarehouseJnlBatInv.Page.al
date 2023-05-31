@@ -132,7 +132,7 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
         // Fashion WHS...
         WarehouseJournalTemplate_LT.Reset();
         WarehouseJournalTemplate_LT.SetRange(Type, WarehouseJournalTemplate_LT.Type::"Physical Inventory");
-        if WarehouseJournalTemplate_LT.FindSet(false, false) then
+        if WarehouseJournalTemplate_LT.FindSet(false) then
             repeat
                 TemplateFilter_L := TemplateFilter_L + WarehouseJournalTemplate_LT.Name + '|';
 

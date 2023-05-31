@@ -432,7 +432,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange("Line Modified", true);
-        if MatrixBuffer_PT.FindSet(true, false) then begin
+        if MatrixBuffer_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(MatrixBuffer_PT.Count(), DisbandMatrixLbl);
             repeat
@@ -1064,7 +1064,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
             DialogMgt_GC.CloseDialog();
 
-            MatrixBuffer_PT.FindSet(true, false);
+            MatrixBuffer_PT.FindSet(true);
             repeat
                 PurchaseLine_LT.Reset();
                 PurchaseLine_LT.SetRange("Document Type", MatrixBuffer_PT."Source Subtype");
@@ -1074,7 +1074,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PurchaseLine_LT.SetRange("BET FN Size Run", MatrixBuffer_PT."Size Run");
                 PurchaseLine_LT.SetRange("BET FN Colour", MatrixBuffer_PT.Colour);
                 PurchaseLine_LT.SetRange("BET FN Lot Code", MatrixBuffer_PT."Lot Code");
-                if PurchaseLine_LT.FindSet(true, true) then
+                if PurchaseLine_LT.FindSet(true) then
                     repeat
                         TempMatrixBuffer_LTT.Reset();
                         TempMatrixBuffer_LTT.SetRange("Item No.", PurchaseLine_LT."No.");
@@ -1136,7 +1136,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         else
             if not PurchaseLine_LT.IsEmpty() then begin
                 PurchaseLine_LT.SetFilter("Quantity Received", '<>%1', 0);
-                if PurchaseLine_LT.FindSet(true, false) then begin
+                if PurchaseLine_LT.FindSet(true) then begin
                     repeat
                         ModifyLine_L := false;
 
@@ -2293,7 +2293,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange("Line Modified", true);
-        if MatrixBuffer_PT.FindSet(true, false) then begin
+        if MatrixBuffer_PT.FindSet(true) then begin
             Clear(DialogMgt_GC);
             DialogMgt_GC.OpenDialog(MatrixBuffer_PT.Count(), DisbandMatrixLbl);
             repeat
@@ -2320,7 +2320,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             until MatrixBuffer_PT.Next() = 0;
             DialogMgt_GC.CloseDialog();
 
-            MatrixBuffer_PT.FindSet(true, false);
+            MatrixBuffer_PT.FindSet(true);
             repeat
                 SalesLine_LT.Reset();
                 SalesLine_LT.SetRange("Document Type", MatrixBuffer_PT."Source Subtype");
@@ -2330,7 +2330,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 SalesLine_LT.SetRange("BET FN Size Run", MatrixBuffer_PT."Size Run");
                 SalesLine_LT.SetRange("BET FN Colour", MatrixBuffer_PT.Colour);
                 SalesLine_LT.SetRange("Location Code", MatrixBuffer_PT."Location Code");  // BEDAV USC 17.07.14
-                if SalesLine_LT.FindSet(true, true) then
+                if SalesLine_LT.FindSet(true) then
                     repeat
                         TempMatrixBuffer_LTT.Reset();
                         TempMatrixBuffer_LTT.SetRange("Item No.", SalesLine_LT."No.");
@@ -2402,7 +2402,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         else
             if not SalesLine_LT.IsEmpty() then begin
                 SalesLine_LT.SetFilter("Quantity Shipped", '<>%1', 0);
-                if SalesLine_LT.FindSet(true, false) then begin
+                if SalesLine_LT.FindSet(true) then begin
                     repeat
                         ModifyLine_L := false;
 
@@ -2643,7 +2643,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange("Delivery Date", ShipmentDate_P);
         MatrixBuffer_PT.SetRange("Delivery Date 2", LatestShipmentDate_P);
-        if MatrixBuffer_PT.FindSet(true, false) then
+        if MatrixBuffer_PT.FindSet(true) then
             repeat
                 if not Integer_PT.Get(MatrixBuffer_PT."Entry No. Size") then begin
                     Integer_PT.Init();
@@ -2753,7 +2753,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
         MatrixBuffer_PT.SetRange(Colour, Colour_P);
         MatrixBuffer_PT.SetRange("Size Run", SizeRun_P);
-        if MatrixBuffer_PT.FindSet(true, false) then
+        if MatrixBuffer_PT.FindSet(true) then
             repeat
                 RecRef_LTR.GetTable(MatrixBuffer_PT);
                 //FN ROP 12.06.18...
@@ -3341,7 +3341,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 if not Confirm(DeleteAllQst, true, CountrySizeTranslation_LT.TableCaption(), CountryRegion_PT.TableCaption(), CountryRegion_PT.Code) then
                     exit;
 
-                CountrySizeTranslation_LT.FindSet(true, false);
+                CountrySizeTranslation_LT.FindSet(true);
                 repeat
                     CountrySizeTranslation_LT.Delete();
                 until CountrySizeTranslation_LT.Next() = 0;
@@ -3360,7 +3360,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CountryRegion_LT.SetRange("BET FN Reference Size", true);
 
         if not CountryRegion_LT.IsEmpty() then begin
-            CountryRegion_LT.FindSet(false, false);
+            CountryRegion_LT.FindSet(false);
             Index_L := 0;
             repeat
                 Index_L += 1;
@@ -3780,7 +3780,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
                 PurchLine_LT.SetRange("No.", ColourEntryBuffer_PT."Item No.");
                 PurchLine_LT.SetRange("BET FN Colour", ColourEntryBuffer_PT."Colour Code");
-                if not PurchLine_LT.FindSet(true, false) then begin
+                if not PurchLine_LT.FindSet(true) then begin
                     if ColourEntryBuffer_PT."Block Quantity" > 0 then begin
                         PurchLine_LT.Init();
                         PurchLine_LT."Document Type" := PurchLine_PT."Document Type";
@@ -3798,7 +3798,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     end;
                 end else begin
                     PurchLine_LT.SetRange("BET FN Size", '');
-                    if PurchLine_LT.FindSet(true, false) then
+                    if PurchLine_LT.FindSet(true) then
                         if ColourEntryBuffer_PT."Block Quantity" > 0 then
                             Found_L := true
                         else
@@ -4534,7 +4534,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         // beterna DAN 05.09.17..
                         if MultiDate_L then begin
                             TempDateBuffer_LTT.Reset();
-                            TempDateBuffer_LTT.FindSet(false, false);
+                            TempDateBuffer_LTT.FindSet(false);
                             repeat
                                 // Mengenzeile
                                 MatrixBuffer_PT.Reset();
@@ -5271,7 +5271,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLine_LT.SetRange(Type, PurchaseLine_PT.Type);
         PurchaseLine_LT.SetRange("No.", PurchaseLine_PT."No.");
         PurchaseLine_LT.SetFilter("Expected Receipt Date", '<>%1', 0D);
-        if PurchaseLine_LT.FindSet(false, false) then
+        if PurchaseLine_LT.FindSet(false) then
             repeat
                 if not DateBuffer_PTT.Get(DateBuffer_PTT."Period Type"::Date, PurchaseLine_LT."Expected Receipt Date") then begin
                     DateBuffer_PTT.Init();

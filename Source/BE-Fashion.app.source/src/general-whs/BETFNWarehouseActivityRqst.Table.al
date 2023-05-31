@@ -705,7 +705,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         WarehouseActivityRequest_LT.Reset();
         WarehouseActivityRequest_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityRequest_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
-        if WarehouseActivityRequest_LT.FindSet(true, false) then
+        if WarehouseActivityRequest_LT.FindSet(true) then
             repeat
                 ModiyLine_L := false;
 
@@ -741,7 +741,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         WarehouseActivityRequest_LT.SetFilter("Variant Code", ItemVariant_P);
         WarehouseActivityRequest_LT.SetFilter("Whse. Replenishment from Zone", FromZone_P);
         WarehouseActivityRequest_LT.SetFilter("Bin Code", ToBin_P);
-        if WarehouseActivityRequest_LT.FindSet(true, false) then
+        if WarehouseActivityRequest_LT.FindSet(true) then
             repeat
                 CancelQty_L := WarehouseActivityRequest_LT."Qty. Outstanding";
                 WarehouseActivityRequest_LT."Qty. Outstanding" := 0;

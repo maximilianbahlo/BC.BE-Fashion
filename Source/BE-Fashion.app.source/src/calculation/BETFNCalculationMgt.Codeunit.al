@@ -709,7 +709,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         //Calculation 1
         if CalculationHeader_PT."Create Sales Price Calc 1" then begin
             CalculationLine_LT.SetFilter("Calculation 1", '>%1', 0);
-            if CalculationLine_LT.FindSet(false, false) then begin
+            if CalculationLine_LT.FindSet(false) then begin
                 repeat
                     CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
@@ -733,7 +733,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         //Calculation 2
         if CalculationHeader_PT."Create Sales Price Calc 2" then begin
             CalculationLine_LT.SetFilter("Calculation 2", '>%1', 0);
-            if CalculationLine_LT.FindSet(false, false) then begin
+            if CalculationLine_LT.FindSet(false) then begin
                 repeat
                     CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
@@ -757,7 +757,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         //Calculation 3
         if CalculationHeader_PT."Create Sales Price Calc 3" then begin
             CalculationLine_LT.SetFilter("Calculation 3", '>%1', 0);
-            if CalculationLine_LT.FindSet(false, false) then begin
+            if CalculationLine_LT.FindSet(false) then begin
                 repeat
                     CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
@@ -781,7 +781,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         //Calculation 4
         if CalculationHeader_PT."Create Sales Price Calc 4" then begin
             CalculationLine_LT.SetFilter("Calculation 4", '>%1', 0);
-            if CalculationLine_LT.FindSet(false, false) then begin
+            if CalculationLine_LT.FindSet(false) then begin
                 repeat
                     CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
                     InsertSalesPrice(CalculationHeader_PT."Item No.",
@@ -805,7 +805,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         //Calculation 5
         if CalculationHeader_PT."Create Sales Price Calc 5" then begin
             CalculationLine_LT.SetFilter("Calculation 5", '>%1', 0);
-            if CalculationLine_LT.FindSet(false, false) then begin
+            if CalculationLine_LT.FindSet(false) then begin
                 repeat
                     CustomerPriceGroup_LT.Get(CalculationLine_LT."Sales Code");
                     InsertSalesPrice(CalculationHeader_PT."Item No.",

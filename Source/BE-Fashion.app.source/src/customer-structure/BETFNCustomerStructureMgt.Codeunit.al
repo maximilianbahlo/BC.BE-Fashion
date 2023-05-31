@@ -444,7 +444,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         ShipToAddress_LT.Reset();
         ShipToAddress_LT.SetRange("Customer No.", SourceCustomer_PT."No.");
         ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-        if ShipToAddress_LT.FindSet(true, false) then begin
+        if ShipToAddress_LT.FindSet(true) then begin
             repeat
                 ShipToAddress2_LT.Init();
                 ShipToAddress2_LT := ShipToAddress_LT;
@@ -490,7 +490,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         //Nicht mehr aktuelle Lieferadressen löschen
         ShipToAddress_LT.Reset();
         ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
-        if ShipToAddress_LT.FindSet(true, false) then begin
+        if ShipToAddress_LT.FindSet(true) then begin
             repeat
                 if (ShipToAddress_LT."BET FN Src Shp To Addr Cust No" <> '') and
                    (ShipToAddress_LT."BET FN Source Ship To Code" <> '') and
@@ -567,7 +567,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         ShipToAddressUpdate_LT.SetCurrentKey("BET FN Src Shp To Addr Cust No", "BET FN Source Ship To Code");
         ShipToAddressUpdate_LT.SetRange("BET FN Src Shp To Addr Cust No", ShipToAddress_PT."Customer No.");
         ShipToAddressUpdate_LT.SetRange("BET FN Source Ship To Code", ShipToAddress_PT.Code);
-        if ShipToAddressUpdate_LT.FindSet(true, false) then begin
+        if ShipToAddressUpdate_LT.FindSet(true) then begin
             repeat
                 UpdateDCAdressData(ShipToAddress_PT, ShipToAddressUpdate_LT);
             until ShipToAddressUpdate_LT.Next() = 0;

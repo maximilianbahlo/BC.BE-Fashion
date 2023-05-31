@@ -241,7 +241,7 @@ codeunit 5079252 "BET FN Price Mgt"
             case FieldNo_P of
                 PriceManagementLine_PT.FieldNo(Value),
                 PriceManagementLine_PT.FieldNo("Use Rounded Prices Table"):
-                    if PriceMgtDetailLine_LT.FindSet(true, false) then
+                    if PriceMgtDetailLine_LT.FindSet(true) then
                         repeat
                             case FieldNo_P of
                                 PriceManagementLine_PT.FieldNo(Value):
@@ -461,7 +461,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     PriceManagementLine_LT.SetRange("Perform Reduction", true);
-                    if PriceManagementLine_LT.FindSet(true, false) then
+                    if PriceManagementLine_LT.FindSet(true) then
                         repeat
                             if CheckVariantsIncluded(PriceManagementLine_LT) then begin
                                 PriceManagementLine_LT."All Variants Included" := true;
@@ -1004,7 +1004,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceListLine.SetFilter("Variant Code", '%1|%2', '', BETFNPriceMgtDetailLine."Variant Code");
         PriceListLine.SetFilter("Starting Date", '<%1', BETFNPriceMgtDetailLine."Reduction Date");
         PriceListLine.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNPriceMgtDetailLine."Reduction Date");
-        if PriceListLine.FindSet(true, false) then begin
+        if PriceListLine.FindSet(true) then begin
             if not TempPriceListHeader.IsTemporary then
                 Error(RecordNoTemporaryErr, 'TempPriceListHeader', TempPriceListHeader.TableCaption);
 
@@ -1218,7 +1218,7 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixBuffer_PTT.SetRange(Colour, PriceMgtDetailLine_PT."Colour Code");
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Source Subtype", 2);
-        if not MatrixBuffer_PTT.FindSet(true, false) then begin
+        if not MatrixBuffer_PTT.FindSet(true) then begin
             ColoursAssigned_LT.Get(PriceMgtDetailLine_PT."Item No.", PriceMgtDetailLine_PT."Colour Code");
             MatrixBuffer_PTT.Init();
             EntryNo_P := EntryNo_P + 1;
@@ -1248,7 +1248,7 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
         MatrixBuffer_PTT.SetRange("Source Subtype", 0);
-        if MatrixBuffer_PTT.FindSet(true, false) then begin
+        if MatrixBuffer_PTT.FindSet(true) then begin
             SetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT);
             MatrixBuffer_PTT.Modify();
         end else begin
@@ -1283,7 +1283,7 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
         MatrixBuffer_PTT.SetRange("Source Subtype", 1);
-        if MatrixBuffer_PTT.FindSet(true, false) then begin
+        if MatrixBuffer_PTT.FindSet(true) then begin
             SetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT);
             MatrixBuffer_PTT.Modify();
         end else begin
@@ -1318,7 +1318,7 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
         MatrixBuffer_PTT.SetRange("Source Subtype", 3);
-        if not MatrixBuffer_PTT.FindSet(true, false) then begin
+        if not MatrixBuffer_PTT.FindSet(true) then begin
             ColoursAssigned_LT.Get(PriceMgtDetailLine_PT."Item No.", PriceMgtDetailLine_PT."Colour Code");
             MatrixBuffer_PTT.Init();
             EntryNo_P := EntryNo_P + 1;
@@ -1794,7 +1794,7 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
         BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
-        if BETFNPriceNotifBuffer.FindSet(true, false) then
+        if BETFNPriceNotifBuffer.FindSet(true) then
             repeat
                 BETFNPriceNotifEntry.LockTable();
                 BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.");
@@ -1856,7 +1856,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
         EntryNo := 1;
         BETFNPriceMgtLocation.Reset();
-        if BETFNPriceMgtLocation.FindSet(true, false) then
+        if BETFNPriceMgtLocation.FindSet(true) then
             repeat
                 BETFNPriceNotifEntry.Init();
                 BETFNPriceNotifEntry."Entry No." := EntryNo;

@@ -519,7 +519,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Sequence");
         ItemVariant.SetRange("Item No.", BETFNItemSearch."Item No.");
-        if ItemVariant.FindSet(true, false) then begin
+        if ItemVariant.FindSet(true) then begin
             repeat
                 BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, NextLineNo, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", 0, 0,
                                         BETFNItemSearch."Item No.", ItemVariant.Code, '', 1, LocationCode, '', '', 0, 0,
@@ -542,7 +542,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         BETFNFashionSetup.TestField("Central Warehouse Retail");
-        if BETFNItemSearch.FindSet(true, false) then begin
+        if BETFNItemSearch.FindSet(true) then begin
             NextLineNo := 10000;
             CreateTransferHeader(TransferHeader, TransferFromLocationCode, BETFNFashionSetup."Central Warehouse Retail");
             repeat

@@ -129,7 +129,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         NOTTempReceipassigned_LT.Reset();
         NOTTempReceipassigned_LT.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
         NOTTempReceipassigned_LT.SetFilter("User ID", '<>%1', '');
-        if NOTTempReceipassigned_LT.FindSet(false, false) then
+        if NOTTempReceipassigned_LT.FindSet(false) then
             repeat
                 UserSetup_LT.Get(NOTTempReceipassigned_LT."User ID");
 
@@ -150,7 +150,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                 //CommentLine_LT.SetRange("Language Code",UserSetup_LT."Language Code");
                 //if CommentLine_LT.IsEmpty() then
                 //  CommentLine_LT.SetRange("Language Code");
-                if CommentLine_LT.FindSet(false, false) then
+                if CommentLine_LT.FindSet(false) then
                     repeat
                         if StrLen(NotificationText_L) + StrLen(CommentLine_LT.Comment) <= MaxStrLen(NotificationText_L) then
                             NotificationText_L := NotificationText_L + CommentLine_LT.Comment
@@ -232,7 +232,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         NOTTempReceipassigned_LT.Reset();
         NOTTempReceipassigned_LT.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
         NOTTempReceipassigned_LT.SetFilter("User ID", '<>%1', '');
-        if NOTTempReceipassigned_LT.FindSet(false, false) then
+        if NOTTempReceipassigned_LT.FindSet(false) then
             repeat
                 UserSetup_LT.Get(NOTTempReceipassigned_LT."User ID");
                 if UserSetup_LT."E-Mail" <> '' then
@@ -241,7 +241,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                         CommentLine_LT.Reset();
                         // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
                         CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
-                        if CommentLine_LT.FindSet(false, false) then
+                        if CommentLine_LT.FindSet(false) then
                             repeat
                                 EmailBody := EmailBody + CommentLine_LT.Comment;
                             until CommentLine_LT.Next() = 0;

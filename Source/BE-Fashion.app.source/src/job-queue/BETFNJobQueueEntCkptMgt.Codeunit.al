@@ -29,7 +29,7 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         //     repeat
         //         CreateLine(JobQueueEntryCockpit_PT, JobQueueEntry_LT, '', 0);
         //         Company_LT.Reset();
-        //         if Company_LT.FindSet(true, false) then begin
+        //         if Company_LT.FindSet(true) then begin
         //             repeat
         //                 if CheckIfRelationExist(Database::"Job Queue Entry", Company_LT.Name) or
         //                    (Company_LT.Name = MasterDataMgt_LC.GetMasterDataCompany)
@@ -37,7 +37,7 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         //                     JobQueueEntryForChangeCompany_LT.Reset();
         //                     JobQueueEntryForChangeCompany_LT.ChangeCompany(Company_LT.Name);
         //                     JobQueueEntryForChangeCompany_LT.SetRange(ID, JobQueueEntry_LT.ID);
-        //                     if JobQueueEntryForChangeCompany_LT.FindSet(true, false) then
+        //                     if JobQueueEntryForChangeCompany_LT.FindSet(true) then
         //                         CreateLine(JobQueueEntryCockpit_PT, JobQueueEntryForChangeCompany_LT, Company_LT.Name, 1);
         //                 end;
         //             until Company_LT.Next() = 0;

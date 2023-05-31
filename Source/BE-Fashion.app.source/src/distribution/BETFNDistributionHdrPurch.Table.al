@@ -146,7 +146,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
                     DistributionLine_LT.SetRange("Distribution No.", "No.");
                     DistributionLine_LT.SetRange("Transfer Order Created", true);
                     if not DistributionLine_LT.IsEmpty() then begin
-                        DistributionLine_LT.FindSet(true, false);
+                        DistributionLine_LT.FindSet(true);
                         repeat
                             if TransferHeader_LT.Get(DistributionLine_LT."Document No.") then
                                 TransferHeader_LT.Delete(true);

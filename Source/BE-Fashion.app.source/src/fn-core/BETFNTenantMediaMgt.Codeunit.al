@@ -34,7 +34,7 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
     begin
         TenantMediaSet.Reset();
         TenantMediaSet.SetRange(ID, MediaSetId);
-        if TenantMediaSet.FindSet(true, false) then
+        if TenantMediaSet.FindSet(true) then
             repeat
                 DeleteTenantMedia(TenantMediaSet."Media ID".MediaId());
                 TenantMediaSet.Delete();
@@ -87,7 +87,7 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
 
         TenantMediaSet.Reset();
         TenantMediaSet.SetRange(ID, MediaSetId);
-        if TenantMediaSet.FindSet(true, false) then
+        if TenantMediaSet.FindSet(true) then
             repeat
                 TenantMedia.Get(TenantMediaSet."Media ID".MediaId());
                 MimeType := TenantMedia."Mime Type";

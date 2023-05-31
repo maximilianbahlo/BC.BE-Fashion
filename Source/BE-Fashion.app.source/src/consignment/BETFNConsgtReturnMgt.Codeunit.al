@@ -44,7 +44,7 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
             exit;
 
         UnbindSubscription(BETFNC22ItemJnlPostLineManEH);
-        if TempItemLedgerEntry.FindSet(true, false) then
+        if TempItemLedgerEntry.FindSet(true) then
             repeat
                 BETFNEDIExportEntry.Reset();
                 BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");

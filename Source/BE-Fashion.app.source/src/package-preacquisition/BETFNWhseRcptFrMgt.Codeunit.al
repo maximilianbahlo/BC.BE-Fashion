@@ -29,7 +29,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         if Selected then begin
             NextLineNo := GetLastLineNo(BETFNWhseRcptFreightH);
             BETFNWhseReceiptPHeader2.SetAutoCalcFields("Total Quantity");
-            BETFNWhseReceiptPHeader2.FindSet(false, false);
+            BETFNWhseReceiptPHeader2.FindSet(false);
             repeat
                 CreateWhseRcptFreightLine(BETFNWhseRcptFreightH, BETFNWhseReceiptPHeader2, BETFNWhseRcptFreightL, NextLineNo);
                 OnSelectWhseRcptPackagesAfterCreateFreightLine(BETFNWhseRcptFreightL, BETFNWhseReceiptPHeader, BETFNWhseRcptFreightH);
@@ -192,7 +192,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
     begin
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", BETFNWhseRcptFreightH."No.");
-        if BETFNWhseRcptFreightL.FindSet(true, false) then
+        if BETFNWhseRcptFreightL.FindSet(true) then
             repeat
                 BETFNWhseRcptFreightL.Status := BETFNWhseReceiptPStatus;
                 BETFNWhseRcptFreightL.Modify();
@@ -266,12 +266,12 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         // Group Purchase Lines with needed quantity
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", BETFNWhseRcptFreightH."No.");
-        if BETFNWhseRcptFreightL.FindSet(true, false) then
+        if BETFNWhseRcptFreightL.FindSet(true) then
             repeat
                 BETFNWhseReceiptPHeader.Get(BETFNWhseRcptFreightL."Whse. Rcpt. Package No.");
                 BETFNWhseReceiptPLine.Reset();
                 BETFNWhseReceiptPLine.SetRange("Document No.", BETFNWhseReceiptPHeader."No.");
-                if BETFNWhseReceiptPLine.FindSet(true, false) then
+                if BETFNWhseReceiptPLine.FindSet(true) then
                     repeat
                         WhseRcptPackageQty := BETFNWhseReceiptPLine.Quantity;
 
@@ -282,7 +282,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                         PurchaseLine.SetRange("No.", BETFNWhseReceiptPLine."Item No.");
                         PurchaseLine.SetRange("Variant Code", BETFNWhseReceiptPLine."Variant Code");
                         OnCreateWhseReceiptFilterPurchaseLine(PurchaseLine, BETFNWhseRcptFreightL, BETFNWhseReceiptPLine);
-                        if PurchaseLine.FindSet(false, false) then
+                        if PurchaseLine.FindSet(false) then
                             repeat
                                 if PurchaseLine."Outstanding Quantity" <> 0 then begin
                                     if not TempPurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.") then begin
@@ -348,7 +348,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
         // Create Whse. Request if the purchase order is completely shipped (in case of overshipping)
         TempPurchaseHeader.Reset();
-        if TempPurchaseHeader.FindSet(false, false) then
+        if TempPurchaseHeader.FindSet(false) then
             repeat
                 PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");
                 Clear(WhsePurchRelease);
@@ -357,7 +357,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
         // Create Whse. Receipts
         TempPurchaseLine2.Reset();
-        if TempPurchaseLine2.FindSet(false, false) then begin
+        if TempPurchaseLine2.FindSet(false) then begin
             if not HideDialog then begin
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(TempPurchaseLine2.Count, CreateWhseReceiptsMsg);
@@ -470,7 +470,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
     procedure UpdateScanLinesFromWhseRcptPackage(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; var BETFNScanCheckLine2: Record "BET FN Scan Check Line")
     begin
         BETFNScanCheckLine2.Reset();
-        if BETFNScanCheckLine2.FindSet(false, false) then
+        if BETFNScanCheckLine2.FindSet(false) then
             repeat
                 if BETFNScanCheckLine.Get(BETFNScanCheckLine2."Document No.", BETFNScanCheckLine2."Line No.") then begin
                     BETFNScanCheckLine := BETFNScanCheckLine2;

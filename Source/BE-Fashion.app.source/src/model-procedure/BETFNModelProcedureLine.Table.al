@@ -711,7 +711,7 @@ table 5138678 "BET FN Model Procedure Line"
             i := 0;
             ModelProcLine_LT.SetRange(Dependency, '');
             ModelProcLine_LT.SetFilter(ModelProcLine_LT."Start Date", '<>%1', 0D);
-            if ModelProcLine_LT.FindSet(true, false) then
+            if ModelProcLine_LT.FindSet(true) then
                 repeat
                     ModelProcLine_LT."Due Date" :=
                     CalcDate(Format(ModelProcLine_LT.Duration), ModelProcLine_LT."Start Date");
@@ -734,7 +734,7 @@ table 5138678 "BET FN Model Procedure Line"
                         ModelProcLine2_LT.SetRange("Process Chain No.", ModelProcLine_PT."Process Chain No."); //ML FD 20.04.12
                         ModelProcLine2_LT.SetRange("Item No.", ModelProcLine_PT."Item No.");
                         ModelProcLine2_LT.SetRange(Dependency, ModelProcLine_LT."Task Code");
-                        if ModelProcLine2_LT.FindSet(true, false) then
+                        if ModelProcLine2_LT.FindSet(true) then
                             repeat
                                 if ModelProcLine2_LT."Start Date" = 0D then begin
                                     ModelProcLine2_LT."Start Date" := ModelProcLine_LT."Due Date";
@@ -1135,7 +1135,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
         ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
         ModProcLine_LT.SetRange(Dependency, ModProcLine_PT."Task Code");
-        if ModProcLine_LT.FindSet(true, false) then
+        if ModProcLine_LT.FindSet(true) then
             repeat
                 if ModProcLine_LT."Confirmed Date" = 0D then begin
                     TempTx_L := Format(ModProcLine_LT.Duration);
@@ -1189,7 +1189,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
         ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
         ModProcLine_LT.SetRange("Task Code", ModProcLine_PT.Dependency);
-        if ModProcLine_LT.FindSet(true, false) then
+        if ModProcLine_LT.FindSet(true) then
             repeat
                 if ModProcLine_PT."Start Date" <> 0D then
                     ModProcLine_LT.Validate("Start Date", CalcDate(ModProcLine_PT.Duration, ModProcLine_PT."Start Date"))
@@ -1215,7 +1215,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
         ModProcLine_LT.SetFilter("Line No.", '>=%1', CalledByLineNo_G);
         ModProcLine_LT.SetRange(Dependency, ModProcLine_PT."Task Code");
-        if ModProcLine_LT.FindSet(true, false) then
+        if ModProcLine_LT.FindSet(true) then
             repeat
                 TempTx_L := Format(ModProcLine_LT.Duration);
                 if CopyStr(TempTx_L, 1, 1) = '-' then
@@ -1285,7 +1285,7 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
         ModProcLine_LT.SetRange("Process Chain No.", ModProcLine_PT."Process Chain No.");
         ModProcLine_LT.SetRange("Task Code", ModProcLine_PT.Dependency);
-        if ModProcLine_LT.FindSet(true, false) then
+        if ModProcLine_LT.FindSet(true) then
             repeat
                 if ModProcLine_PT."Due Date" <> 0D then
                     ModProcLine_LT.Validate("Due Date", CalcDate(ModProcLine_PT.Duration, ModProcLine_PT."Due Date"))
@@ -1671,7 +1671,7 @@ table 5138678 "BET FN Model Procedure Line"
             if CalledByRelease_G then
                 ProcLine_LT.SetCalledByRelease();
 
-            if ProcLine_LT.FindSet(true, false) then begin
+            if ProcLine_LT.FindSet(true) then begin
                 ProcLine_LT.Validate("Confirmed Date", Date_P);
                 if (TableNo_P = Database::"Purchase Header") and
                    (FieldNo_P = PurchHeader_LT.FieldNo("BET FN Shipping Date ETD"))

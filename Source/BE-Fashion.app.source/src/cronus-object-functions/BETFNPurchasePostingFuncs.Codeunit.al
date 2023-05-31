@@ -477,7 +477,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             PurchaseLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
             PurchaseLine_LT.SetFilter("BET FN Quantity To Overship", '<>%1', 0);
             PurchaseLine_LT.SetFilter("Qty. to Receive", '<>%1', 0);
-            if PurchaseLine_LT.FindSet(true, false) then begin
+            if PurchaseLine_LT.FindSet(true) then begin
                 repeat
                     Clear(ReleasePurchaseDocument_LC);
                     QtyToCorrect_L := PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."Qty. to Receive";

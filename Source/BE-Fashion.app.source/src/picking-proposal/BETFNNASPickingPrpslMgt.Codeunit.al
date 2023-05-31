@@ -40,7 +40,7 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
         PickPropHeader_LT.Reset();
         PickPropHeader_LT.SetRange("Pick. Prop. Template Code", SetupCode_PT);
         PickPropHeader_LT.SetFilter(PickPropHeader_LT.Status, '<>%1', PickPropHeader_LT.Status::Finished);
-        if PickPropHeader_LT.FindSet(true, false) then
+        if PickPropHeader_LT.FindSet(true) then
             repeat
                 Clear(PickingProposalMgt_LC);
                 PickPropHeader2_LT.Get(PickPropHeader_LT."No.");

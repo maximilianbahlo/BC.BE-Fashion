@@ -44,7 +44,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -81,7 +81,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -118,7 +118,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -156,7 +156,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -194,7 +194,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -232,7 +232,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -270,7 +270,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -308,7 +308,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 
@@ -347,7 +347,7 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
         if not Record2Delete_LT.IsEmpty() then begin
             i := 1;
             DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
-            Record2Delete_LT.FindSet(true, false);
+            Record2Delete_LT.FindSet(true);
             repeat
                 DialogMgt_LC.UpdateDialog(100);
 

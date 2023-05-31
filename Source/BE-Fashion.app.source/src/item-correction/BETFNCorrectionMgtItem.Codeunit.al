@@ -67,7 +67,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 CorrectionEntryItem_LT.SetCurrentKey("Item No.", "Correction Done");
                 CorrectionEntryItem_LT.SetRange("Item No.", ItemCorrection_LQ.ItemNo);
                 CorrectionEntryItem_LT.SetRange("Correction Done", false);
-                if CorrectionEntryItem_LT.FindSet(true, false) then begin
+                if CorrectionEntryItem_LT.FindSet(true) then begin
                     repeat
                         CorrectionEntryItem2_LT.Get(CorrectionEntryItem_LT."Entry No.");
                         if StartCorrection(CorrectionEntryItem2_LT) then begin
@@ -1004,7 +1004,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // DefaultDimension_LT.Reset();
         // DefaultDimension_LT.SetRange("Table ID", Database::Item);
         // DefaultDimension_LT.SetRange("No.", Item_PT."No.");
-        // if DefaultDimension_LT.FindSet(true, false) then begin
+        // if DefaultDimension_LT.FindSet(true) then begin
         //     repeat
         //         case DefaultDimension_LT."Dimension Code" of
         //             FashionSetup_LT.FDim1:

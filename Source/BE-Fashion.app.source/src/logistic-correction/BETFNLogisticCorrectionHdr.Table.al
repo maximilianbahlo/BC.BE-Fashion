@@ -360,7 +360,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", "No.");
-        if LogisticCorrectionLine_LT.FindSet(true, false) then
+        if LogisticCorrectionLine_LT.FindSet(true) then
             repeat
                 NewDimSetID_L := DimMgt_LC.GetDeltaDimSetID(LogisticCorrectionLine_LT."Dimension Set ID", NewParentDimSetID_P, OldParentDimSetID_P);
                 if LogisticCorrectionLine_LT."Dimension Set ID" <> NewDimSetID_L then begin

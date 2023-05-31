@@ -139,7 +139,7 @@ codeunit 5407665 "BET FN Sanction Mgt"
         SanctionHeader_LT.Reset();
         SanctionHeader_LT.SetRange("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
         SanctionHeader_LT.SetRange("Order No.", PurchHeader_LT."No.");
-        if not SanctionHeader_LT.FindSet(true, false) then begin
+        if not SanctionHeader_LT.FindSet(true) then begin
             Vendor_LT.Get(PurchHeader_LT."Buy-from Vendor No.");
             if not SanctTemplHeader_LT.Get(Vendor_LT."BET FN Sanction Template No") then begin
                 SanctTemplHeader_LT.Reset();

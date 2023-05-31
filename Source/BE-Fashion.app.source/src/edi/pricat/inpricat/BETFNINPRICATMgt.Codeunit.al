@@ -265,7 +265,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         //Stapelverarbeitung für mehrere PRICAT-Köpfe
 
-        if INPRICATHeader_PT.FindSet(true, false) then begin
+        if INPRICATHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INPRICATHeader_PT.Count(), CheckTxt);
 
@@ -306,7 +306,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_LT.Reset();
         INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_PT."No.");
         INPRICATLine_LT.SetRange("No Process", false);
-        if INPRICATLine_LT.FindSet(true, false) then begin
+        if INPRICATLine_LT.FindSet(true) then begin
 
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
@@ -1122,7 +1122,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         //Stapelverarbeitung für mehrere PRICAT-Köpfe
 
-        if INPRICATHeader_PT.FindSet(true, false) then begin
+        if INPRICATHeader_PT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(INPRICATHeader_PT.Count(), ProcessInPricatDocumentsLbl);
 
@@ -1168,7 +1168,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_PT."No.");
         INPRICATLine_LT.SetRange("Has Error", false);
         INPRICATLine_LT.SetRange("No Process", false);
-        if INPRICATLine_LT.FindSet(true, false) then begin
+        if INPRICATLine_LT.FindSet(true) then begin
 
             //Prüfen, ob bei File-Import Pricat automatisch verarbeitet werden darf
             if FileImport_P and
@@ -1923,7 +1923,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //Funktion zum archivieren eines IN PRICAT Belegs...
         INPRICATHeader_LT.Reset();
         INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
-        if INPRICATHeader_LT.FindSet(true, false) then begin
+        if INPRICATHeader_LT.FindSet(true) then begin
             if GuiAllowed() then begin
                 if Confirm(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
                     //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
@@ -1933,7 +1933,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
 
                         //2. Archivieren des kompletten Beleges...
-                        INPRICATHeader_LT.FindSet(true, false);
+                        INPRICATHeader_LT.FindSet(true);
 
                 end;
             end;
@@ -1949,7 +1949,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     procedure SetIgnoreLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; SetIgnore_P: Boolean)
     begin
         //beterna BL 10.05.2017
-        if INPRICATLine_PT.FindSet(true, false) then
+        if INPRICATLine_PT.FindSet(true) then
             repeat
                 INPRICATLine_PT.TestField("EAN created", false);
                 INPRICATLine_PT."No Process" := SetIgnore_P;

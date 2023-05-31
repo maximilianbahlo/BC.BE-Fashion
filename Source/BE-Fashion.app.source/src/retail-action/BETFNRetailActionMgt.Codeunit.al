@@ -310,7 +310,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             RetailActionAssigned_LT.SetFilter("Colour Code", '%1|%2', Colour_P, '');
         RetailActionAssigned_LT.SetFilter("Campaign Ending Date", '>=%1', Date_P);
         RetailActionAssigned_LT.SetRange(Canceled, false);
-        if RetailActionAssigned_LT.FindSet(false, false) then begin
+        if RetailActionAssigned_LT.FindSet(false) then begin
             repeat
                 if not TempCampaign_LTT.Get(RetailActionAssigned_LT.Action) and Campaign_LT.Get(RetailActionAssigned_LT.Action) then begin
                     TempCampaign_LTT.Init();
@@ -324,7 +324,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
             until RetailActionAssigned_LT.Next() = 0;
 
             TempCampaign_LTT.Reset();
-            if TempCampaign_LTT.FindSet(false, false) then
+            if TempCampaign_LTT.FindSet(false) then
                 repeat
                     if CampaignText_P = '' then
                         CampaignText_P := TempCampaign_LTT.Description
@@ -348,7 +348,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
         RetailActionAssigned_LT.Reset();
         RetailActionAssigned_LT.SetRange(Action, Campaign_PT."No.");
-        if RetailActionAssigned_LT.FindSet(true, false) then
+        if RetailActionAssigned_LT.FindSet(true) then
             repeat
                 case FieldCaption_P of
                     Campaign_PT.FieldCaption(Campaign_PT."BET FN Action Reduction Pctg"):
@@ -390,7 +390,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
         CampaignLocationSchedule_LT.Reset();
         CampaignLocationSchedule_LT.SetRange("Campaign No.", Campaign_PT."No.");
-        if CampaignLocationSchedule_LT.FindSet(true, false) then
+        if CampaignLocationSchedule_LT.FindSet(true) then
             repeat
                 case FieldCaption_P of
                     Campaign_PT.FieldCaption(Campaign_PT."Starting Date"):

@@ -168,7 +168,7 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
             TransferLine_LT.Reset();
             TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
             TransferLine_LT.SetFilter(TransferLine_LT."Qty. to Ship", '>%1', 0);
-            if TransferLine_LT.FindSet(true, true) then begin
+            if TransferLine_LT.FindSet(true) then begin
                 //Verkaufskopf Rechnung/Gutschrift
                 PostAsInvoiceSalesHeader_LT.Init();
 

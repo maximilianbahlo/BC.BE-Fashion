@@ -69,7 +69,7 @@ codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Mess
     var
         BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
     begin
-        if not BETFNINPRICATHeader.FindSet(true, false) then
+        if not BETFNINPRICATHeader.FindSet(true) then
             exit(true); // no problem if there are no records at all to archive
 
         repeat

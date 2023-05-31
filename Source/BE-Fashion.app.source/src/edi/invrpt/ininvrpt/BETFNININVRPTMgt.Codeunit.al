@@ -204,7 +204,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         HideDialog_L: Boolean;
         CheckTxt: Label 'Check: ';
     begin
-        if ININVRPTHeader_PT.FindSet(true, false) then begin
+        if ININVRPTHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(ININVRPTHeader_PT.Count(), CheckTxt);
 
@@ -256,7 +256,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), CheckLinesTxt);
@@ -893,7 +893,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessTransferTxt);
             repeat
@@ -1021,7 +1021,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessTransferTxt);
             repeat
@@ -1141,7 +1141,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessInventoryWithdrawTxt);
             repeat
@@ -1352,7 +1352,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessInventoryCorrectionTxt);
             repeat
@@ -1463,7 +1463,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessReturnToVendorTxt);
             repeat
@@ -1526,7 +1526,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         ININVRPTLine_LT.Reset();
         ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_PT."No.");
-        if ININVRPTLine_LT.FindSet(true, false) then begin
+        if ININVRPTLine_LT.FindSet(true) then begin
             if ShowDialog_P then
                 DialogMgt_LC.OpenDialog(ININVRPTLine_LT.Count(), ProcessPhysicalInventoryLbl);
             repeat
@@ -1698,7 +1698,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
     begin
-        if ININVRPTLine_PT.FindSet(true, false) then begin
+        if ININVRPTLine_PT.FindSet(true) then begin
             repeat
                 if ININVRPTHeader_LT."No." <> ININVRPTLine_PT."Document No." then begin
                     ININVRPTHeader_LT.Get(ININVRPTLine_PT."Document No.");

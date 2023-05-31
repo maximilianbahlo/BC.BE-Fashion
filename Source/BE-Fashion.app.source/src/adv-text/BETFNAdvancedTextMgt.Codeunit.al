@@ -164,7 +164,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
             SrcAdvancedTextMgtLine_LT.Reset();
             SrcAdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", SrcAdvancedTextMgtHeader_LT."Entry No.");
-            if SrcAdvancedTextMgtLine_LT.FindSet(false, false) then begin
+            if SrcAdvancedTextMgtLine_LT.FindSet(false) then begin
                 repeat
                     DstAdvancedTextMgtLine_LT.Init();
                     DstAdvancedTextMgtLine_LT.TransferFields(SrcAdvancedTextMgtLine_LT);
@@ -293,17 +293,17 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         AdvancedTextMgtHeader_PT.SetFilter("Ending Date", '%1..|%2', Date_P, 0D);
         if LanguageCode_P = '' then begin
             AdvancedTextMgtHeader_PT.SetRange("Language Code", '');
-            exit(AdvancedTextMgtHeader_PT.FindSet(false, false));
+            exit(AdvancedTextMgtHeader_PT.FindSet(false));
         end else begin
             AdvancedTextMgtHeader_PT.SetRange("Language Code", LanguageCode_P);
             if AdvancedTextMgtHeader_PT.IsEmpty() then begin
                 AdvancedTextMgtHeader_PT.SetRange("All Language Codes", true);
                 AdvancedTextMgtHeader_PT.SetRange("Language Code", '');
-                exit(AdvancedTextMgtHeader_PT.FindSet(false, false));
+                exit(AdvancedTextMgtHeader_PT.FindSet(false));
             end;
         end;
 
-        exit(AdvancedTextMgtHeader_PT.FindSet(false, false));
+        exit(AdvancedTextMgtHeader_PT.FindSet(false));
         //...Quelltexte abfiltern
     end;
 
@@ -498,7 +498,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         end;
 
         if (FromFieldNo_L <> 0) and (ToFieldNo_L <> 0) then begin
-            AdvTextMgtTableCatAss_LT.FindSet(false, false);
+            AdvTextMgtTableCatAss_LT.FindSet(false);
             repeat
                 Clear(RecRef_LRR);
                 RecRef_LRR.GetTable(AdvTextMgtTableCatAss_LT);

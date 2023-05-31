@@ -314,7 +314,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             PhysInventoryMgt_LT.SetRange("Phys. Inventory Checked", true);
         end;
 
-        if PhysInventoryMgt_LT.FindSet(true, false) then
+        if PhysInventoryMgt_LT.FindSet(true) then
             repeat
                 Location_LT.Reset();
                 Location_LT.Get(PhysInventoryMgt_PT."Location Code");
@@ -372,7 +372,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetRange("Journal Template Name", PhysInventoryMgt_PT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name", PhysInventoryMgt_PT."Journal Batch Name");
-        if ItemJnlLine_LT.FindSet(true, false) then
+        if ItemJnlLine_LT.FindSet(true) then
             ItemJnlLine_LT.ModifyAll("Document No.", NextDocNo_L);
 
         PhysInventoryMgt_PT."Document No." := NextDocNo_L;
@@ -462,7 +462,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ItemJnlLine_LT.SetRange("Journal Template Name", PhysInventoryMgt_PT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name", PhysInventoryMgt_PT."Journal Batch Name");
         ItemJnlLine_LT.SetRange("Location Code", PhysInventoryMgt_PT."Location Code");
-        if ItemJnlLine_LT.FindSet(true, false) then
+        if ItemJnlLine_LT.FindSet(true) then
             repeat
                 if ItemJnlLine_LT."Qty. (Calculated)" > 0 then
                     ItemJnlLine_LT.Validate("Qty. (Phys. Inventory)", ItemJnlLine_LT."Qty. (Calculated)")
@@ -694,7 +694,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryManagement_LT.SetRange("Phys. Inventory Date Confirmed", true);
         PhysInventoryManagement_LT.SetFilter("Location Code", '<>%1', '');
         PhysInventoryManagement_LT.SetRange("Phys. Inventory Date", 0D, WorkDate() - 1);
-        if PhysInventoryManagement_LT.FindSet(true, false) then begin
+        if PhysInventoryManagement_LT.FindSet(true) then begin
             HideDialog_G := true;
             if GuiAllowed() then
                 Window_LD.Open(CreateOrderForLbl +
@@ -835,7 +835,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryManagement_LT.Reset();
         PhysInventoryManagement_LT.SetRange("Document No.", PhysInventoryOrderHeader_PT."No.");
 
-        if PhysInventoryManagement_LT.FindSet(true, false) then begin
+        if PhysInventoryManagement_LT.FindSet(true) then begin
             PhysInventoryManagement_LT.TestField("Phys. Inventory Posted", false);
             if ItemJournalBatch_LT.Get(PhysInventoryManagement_LT."Journal Template Name", PhysInventoryManagement_LT."Journal Batch Name") then
                 ItemJournalBatch_LT.Delete(true);
@@ -1125,7 +1125,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");
         PhysInvtRecordingLine_LT.SetFilter("BET FN Import Type", '%1|%2', PhysInvtRecordingLine_LT."BET FN Import Type"::"Import File",
                                                                  PhysInvtRecordingLine_LT."BET FN Import Type"::INVRPT);
-        if PhysInvtRecordingLine_LT.FindSet(true, false) then begin
+        if PhysInvtRecordingLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(PhysInvtRecordingLine_LT.Count(), CheckDocumentLbl);

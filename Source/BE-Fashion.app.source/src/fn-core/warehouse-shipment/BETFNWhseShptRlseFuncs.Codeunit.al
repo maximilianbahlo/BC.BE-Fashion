@@ -130,7 +130,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     begin
         // beterna SKe 11.07.2019
         // FN Felder bei Release füllen
-        WarehouseShipmentLine_PT.FindSet(true, false);
+        WarehouseShipmentLine_PT.FindSet(true);
         repeat
             FashionSetup_LT.Get();
             if FashionSetup_LT."Init. Whse. Qty. to Ship" then
@@ -149,7 +149,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         WarehouseShipmentLine_LT.SetFilter(Quantity, '<>0');
-        WarehouseShipmentLine_LT.FindSet(true, false);
+        WarehouseShipmentLine_LT.FindSet(true);
         repeat
             WarehouseShipmentLine_LT.Validate("Qty. to Ship", 0);
             WarehouseShipmentLine_LT."BET FN Header Status" := WarehouseShipmentHeader_PT.Status;
@@ -187,7 +187,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             if not Confirm(StrSubstNo(ReleaseWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count())) then
                 exit;
 
-        WarehouseShipmentHeader_PT.FindSet(true, false);
+        WarehouseShipmentHeader_PT.FindSet(true);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_PT.Count(), ReleaseWhseShipmentLbl);
         repeat
             DialogMgt_LC.UpdateDialog(1);
@@ -212,7 +212,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             if not Confirm(StrSubstNo(ReopenWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count())) then
                 exit;
 
-        WarehouseShipmentHeader_PT.FindSet(true, false);
+        WarehouseShipmentHeader_PT.FindSet(true);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_PT.Count(), ReopenWhseShipmentLbl);
         repeat
             DialogMgt_LC.UpdateDialog(1);

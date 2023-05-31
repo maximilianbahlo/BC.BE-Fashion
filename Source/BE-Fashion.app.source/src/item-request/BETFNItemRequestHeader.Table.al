@@ -505,7 +505,7 @@ table 5079283 "BET FN Item Request Header"
         BETFNItemRequestLine.Reset();
 
         BETFNItemRequestLine.SetRange("Document No.", "No.");
-        if BETFNItemRequestLine.FindSet(true, false) then begin
+        if BETFNItemRequestLine.FindSet(true) then begin
             repeat
 
                 case ChangedFieldName of

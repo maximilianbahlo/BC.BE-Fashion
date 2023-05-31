@@ -19,11 +19,11 @@ codeunit 5079283 "BET FN Combine Documents Mgt."
     begin
         Customer.Reset();
         Customer.SetRange("Combine Shipments", true);
-        if Customer.FindSet(false, false) then
+        if Customer.FindSet(false) then
             repeat
                 BETFNCombineDocumentsPlan.Reset();
                 BETFNCombineDocumentsPlan.SetRange("Customer No.", Customer."No.");
-                if BETFNCombineDocumentsPlan.FindSet(true, false) then
+                if BETFNCombineDocumentsPlan.FindSet(true) then
                     repeat
                         if (BETFNCombineDocumentsPlan."Next Execution Date" <> 0D) and (BETFNCombineDocumentsPlan."Next Execution Date" <= WorkDate()) then
                             CombineDocumentsForSinglePlan(BETFNCombineDocumentsPlan);

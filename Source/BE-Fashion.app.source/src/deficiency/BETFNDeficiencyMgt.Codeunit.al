@@ -136,7 +136,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
         BETFNDeficiencyHeader.Reset();
         BETFNDeficiencyHeader.SetRange("Vendor No.", PurchaseHeader."Buy-from Vendor No.");
         BETFNDeficiencyHeader.SetRange("Order No.", PurchaseHeader."No.");
-        if not BETFNDeficiencyHeader.FindSet(true, false) then begin
+        if not BETFNDeficiencyHeader.FindSet(true) then begin
             Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
             if not BETFNDeficiencyTmpltHeader.Get(Vendor."BET FN Deficiency Tmplt No") then begin
                 BETFNDeficiencyTmpltHeader.Reset();

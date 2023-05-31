@@ -109,12 +109,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                 end;
 
             else begin
-                    //solange WhatIsScanned nicht über reguläre Ausdrück funktioniert, "kann alles andere nur ein Paket sein"
-                    if not ScanPackage(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText) then
-                        exit(false);
-                    // ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
-                    // exit(false);
-                end;
+                //solange WhatIsScanned nicht über reguläre Ausdrück funktioniert, "kann alles andere nur ein Paket sein"
+                if not ScanPackage(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText) then
+                    exit(false);
+                // ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                // exit(false);
+            end;
         end;
         OnAfterHandleScanFieldValidatePickWhseActivity(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText);
         exit(true);
@@ -687,7 +687,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         //komplett vorm buchen auf 0 setzen
         //WarehouseActivityLine_LT.SetRange("Item No.",MDEProcess_PTT."Item No.");
         //WarehouseActivityLine_LT.SetRange("Variant Code",MDEProcess_PTT."Variant Code");
-        if WarehouseActivityLine.FindSet(true, false) then
+        if WarehouseActivityLine.FindSet(true) then
             repeat
                 if WarehouseActivityLine."Qty. to Handle" <> 0 then begin
                     WarehouseActivityLine.Validate("Qty. to Handle", 0);
@@ -773,7 +773,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
         WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
 
-        WarehouseActivityLine.FindSet(true, false); // !!muss
+        WarehouseActivityLine.FindSet(true); // !!muss
         repeat
             if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
                 WarehouseActivityLine.Validate("Qty. to Handle", OpenQtyToHandle);

@@ -59,7 +59,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrixFilter.SetRange("Assigned Order Line No.", BETFNPurchaseLineMatrix."Assigned Order Line No.");
         BETFNPurchaseLineMatrixFilter.SetRange("Line Type", BETFNPurchaseLineMatrixFilter."Line Type"::"Qty.");
         BETFNPurchaseLineMatrixFilter.SetFilter(BETFNPurchaseLineMatrixFilter."Entry No.", '<>%1', BETFNPurchaseLineMatrix."Entry No.");
-        if BETFNPurchaseLineMatrixFilter.FindSet(true, false) then begin
+        if BETFNPurchaseLineMatrixFilter.FindSet(true) then begin
             repeat
                 BETFNPurchaseLineMatrixFilter."Lot Quantity" := BETFNPurchaseLineMatrix."Lot Quantity";
                 BETFNPurchaseLineMatrixFilter.Modify();

@@ -121,12 +121,12 @@ table 5079314 "BET FN Shop Class Assgd"
             if LocFilter_P <> '' then
                 Location_LT.SetFilter(Code, LocFilter_P);
             Location_LT.SetRange("BET FN Shop", true);
-            Location_LT.FindSet(true, false);
+            Location_LT.FindSet(true);
             repeat
                 ItemCategory_LT.Reset();
                 if CatFilter_P <> '' then
                     ItemCategory_LT.SetFilter(Code, CatFilter_P);
-                ItemCategory_LT.FindSet(true, false);
+                ItemCategory_LT.FindSet(true);
                 repeat
                     ShopClassesAssigned_LT.Init();
                     ShopClassesAssigned_LT.Validate("Location Code", Location_LT.Code);
@@ -152,7 +152,7 @@ table 5079314 "BET FN Shop Class Assgd"
             ShopClassesAssigned_LT.SetFilter("Location Code", LocFilter_P);
         if CatFilter_P <> '' then
             ShopClassesAssigned_LT.SetFilter("Item Category Code", CatFilter_P);
-        ShopClassesAssigned_LT.FindSet(true, false);
+        ShopClassesAssigned_LT.FindSet(true);
 
         Clear(DialogMgt_LC);
         DialogMgt_LC.OpenDialog(ShopClassesAssigned_LT.Count(), CalculateLinesTxt);
@@ -211,7 +211,7 @@ table 5079314 "BET FN Shop Class Assgd"
             ItemCategory_LT.Reset();
             if CatFilter_P <> '' then
                 ItemCategory_LT.SetFilter(Code, CatFilter_P);
-            ItemCategory_LT.FindSet(true, false);
+            ItemCategory_LT.FindSet(true);
             repeat
 
                 CreateClassification(ItemCategory_LT.Code);

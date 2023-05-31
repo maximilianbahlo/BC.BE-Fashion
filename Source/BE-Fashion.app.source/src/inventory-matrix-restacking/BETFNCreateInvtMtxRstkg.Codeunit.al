@@ -59,13 +59,13 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         //Hole Daten und sortiere nach Anforderung
         ColoursAssigned_LT.SetFilter("Item No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
         ColoursAssigned_LT.SetFilter("Colour Code", InventoryMatrixFilter_PT.GetFilter("Colour Filter"));
-        if ColoursAssigned_LT.FindSet(false, false) then begin
+        if ColoursAssigned_LT.FindSet(false) then begin
             repeat
                 InventoryMatrixFilter_PT."Item No." := ColoursAssigned_LT."Item No.";
                 InventoryMatrixFilter_PT.Colour := ColoursAssigned_LT."Colour Code";
                 SizeRunsAssigned_LT.SetFilter("Item No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
                 SizeRunsAssigned_LT.SetFilter("Size Run", InventoryMatrixFilter_PT.GetFilter("Size Run Filter"));
-                if SizeRunsAssigned_LT.FindSet(false, false) then begin
+                if SizeRunsAssigned_LT.FindSet(false) then begin
                     repeat
                         InventoryMatrixFilter_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                         InventoryMatrixFilter_PT."Location Code" := '';
@@ -84,7 +84,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                         Location_LT.SetRange("BET FN Main Warehouse", true);
                         Location_LT.SetRange("Use As In-Transit", false);
                         Location_LT.SetRange("BET FN Advice Location", false);
-                        if Location_LT.FindSet(false, false) then begin
+                        if Location_LT.FindSet(false) then begin
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
                                 CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
@@ -98,7 +98,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                         Location_LT.SetRange("BET FN Active", true);
                         Location_LT.SetRange("BET FN Shop", true);
                         Location_LT.SetRange("Use As In-Transit", false);
-                        if Location_LT.FindSet(false, false) then begin
+                        if Location_LT.FindSet(false) then begin
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
                                 CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
@@ -112,7 +112,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         end;
 
         //Hole Max. Anzahl Größen
-        if SizeRunsAssigned_LT.FindSet(false, false) then begin
+        if SizeRunsAssigned_LT.FindSet(false) then begin
             repeat
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");

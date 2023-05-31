@@ -160,7 +160,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("Sell-to Customer No.");
         SalesHeader_LT.SetRange("Sell-to Customer No.", Customer_PT."No.");
-        if SalesHeader_LT.FindSet(true, false) then begin
+        if SalesHeader_LT.FindSet(true) then begin
             repeat
                 if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
                     TempSalesHeaderToModify_LTT.Init();
@@ -174,7 +174,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("Bill-to Customer No.");
         SalesHeader_LT.SetRange("Bill-to Customer No.", Customer_PT."No.");
-        if SalesHeader_LT.FindSet(true, false) then begin
+        if SalesHeader_LT.FindSet(true) then begin
             repeat
                 if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
                     TempSalesHeaderToModify_LTT.Init();

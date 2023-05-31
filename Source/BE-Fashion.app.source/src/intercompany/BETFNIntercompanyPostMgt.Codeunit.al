@@ -196,7 +196,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        if SalesLine_LT.FindSet(true, false) then begin
+        if SalesLine_LT.FindSet(true) then begin
             repeat
                 SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
                 if not SourcePurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesLine_LT."BET FN Intercompany Src Subt"), SalesLine_LT."BET FN Intercompany Source No", SalesLine_LT."BET FN Intercompany Src Ln No") then begin
@@ -211,7 +211,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SourcePurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SourcePurchLine_LT.SetRange("Document Type", SourcePurchHeader_LT."Document Type");
         SourcePurchLine_LT.SetRange("Document No.", SourcePurchHeader_LT."No.");
-        if SourcePurchLine_LT.FindSet(true, false) then begin
+        if SourcePurchLine_LT.FindSet(true) then begin
             repeat
                 if SourcePurchLine_LT."BET FN Intercompany Dest Co" <> '' then begin
                     SalesLine_LT.Get(SourcePurchLine_LT."BET FN Intercompany Dest Subt", SourcePurchLine_LT."BET FN Intercompany Dest No", SourcePurchLine_LT."BET FN Intercompany Dest Ln No");
@@ -665,7 +665,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WhseRcptLine_LT.SetRange("Source Subtype", PurchaseLine_LT."Document Type");
         WhseRcptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
         WhseRcptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-        WhseRcptLine_LT.FindSet(true, false);
+        WhseRcptLine_LT.FindSet(true);
 
         // beterna CLI 09.08.19...
         // WhseRcptLine_LT.AllowingOverShip_FN(true);
@@ -2016,7 +2016,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        if PurchLine_LT.FindSet(true, false) then begin
+        if PurchLine_LT.FindSet(true) then begin
             repeat
                 DestSalesLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
                 if not DestSalesLine_LT.Get(PurchLine_LT."BET FN Intercompany Dest Subt", PurchLine_LT."BET FN Intercompany Dest No", PurchLine_LT."BET FN Intercompany Dest Ln No") then begin
@@ -2031,7 +2031,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         DestSalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         DestSalesLine_LT.SetRange("Document Type", DestSalesHeader_LT."Document Type");
         DestSalesLine_LT.SetRange("Document No.", DestSalesHeader_LT."No.");
-        if DestSalesLine_LT.FindSet(true, false) then begin
+        if DestSalesLine_LT.FindSet(true) then begin
             repeat
                 if DestSalesLine_LT."BET FN Intercompany Source Co" <> '' then begin
                     PurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesLine_LT."BET FN Intercompany Src Subt"), DestSalesLine_LT."BET FN Intercompany Source No",
@@ -2253,7 +2253,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        if PurchLine_LT.FindSet(true, false) then begin
+        if PurchLine_LT.FindSet(true) then begin
             repeat
                 PurchLineCheckChange(PurchLine_LT, 0);
 
@@ -2443,7 +2443,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICInboxItemChargeAs_LT.SetRange(Type, ICInboxItemChargeAs_LT.Type::Purchase);
         ICInboxItemChargeAs_LT.SetRange(Handled, false);
         ICInboxItemChargeAs_LT.SetRange("Document Line No.", PurchaseLine_PT."BET FN Posted Sales Doc Ln No");
-        if ICInboxItemChargeAs_LT.FindSet(true, false) then begin
+        if ICInboxItemChargeAs_LT.FindSet(true) then begin
             repeat
                 ICInboxItemChargeAs2_LT.Get(ICInboxItemChargeAs_LT.Type, ICInboxItemChargeAs_LT."Document Type", ICInboxItemChargeAs_LT."Document No.", ICInboxItemChargeAs_LT."Document Line No.", ICInboxItemChargeAs_LT."Line No.");
                 ItemChargeAssignmentPurch_LT.Reset();
@@ -2554,7 +2554,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. Type", AppliesToDocType_P);
         ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. No.", AppliesToDocNo_P);
         ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. Line No.", AppliesToDocLineNo_P);
-        if ItemChargeAssignmentPurch_LT.FindSet(true, false) then begin
+        if ItemChargeAssignmentPurch_LT.FindSet(true) then begin
             ItemChargeAssignmentPurch_LT.Validate("Qty. to Assign", QtyToAssign_P);
             ItemChargeAssignmentPurch_LT.Modify();
         end;

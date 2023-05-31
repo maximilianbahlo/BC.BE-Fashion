@@ -318,7 +318,7 @@ table 5594080 "BET FN Inventory Val. Header"
     begin
         InventoryValLine_LT.Reset();
         InventoryValLine_LT.SetRange("Document No.", "No.");
-        if InventoryValLine_LT.FindSet(true, false) then
+        if InventoryValLine_LT.FindSet(true) then
             repeat
                 case CalledByFieldName_P of
                     FieldName("Reference Season"):

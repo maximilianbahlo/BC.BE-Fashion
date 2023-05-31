@@ -499,7 +499,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     begin
         // BEDAV OL CZ 14.01.15
         HideDialog_L := HideDialog_G;
-        if ININVOICHeader_PT.FindSet(true, false) then begin
+        if ININVOICHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(ININVOICHeader_PT.Count(), CheckLbl);
 
@@ -820,7 +820,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_LT.Reset();
         ININVOICLine_LT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if ININVOICLine_LT.FindSet(true, false) then begin
+        if ININVOICLine_LT.FindSet(true) then begin
             repeat
                 if not CheckININVOICLine(ININVOICHeader_PT, ININVOICLine_LT) and not HasAtLeastOneError_L then begin
                     ININVOICHeader_PT."Has Error" := true;
@@ -1301,7 +1301,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ProcessInDesadvDocumentsLbl: Label 'Process IN DESADV Documents: ';
     begin
         //Neue Funktion zur Stapelverarbeitung IN INVOIC
-        if ININVOICHeader_PT.FindSet(true, false) then begin
+        if ININVOICHeader_PT.FindSet(true) then begin
             if not HideDialog_G then begin
                 Clear(DialogMgt_LC);
                 DialogMgt_LC.OpenDialog(ININVOICHeader_PT.Count(), ProcessInDesadvDocumentsLbl);
@@ -1614,7 +1614,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                 PurchaseLine_LT.SetRange("Variant Code", ININVOICLine_PT."Variant Code (internal)");
                                 PurchaseLine_LT.SetRange("Receipt No.", ININVOICLine_PT."Purch. Rcpt. No. (int.)");
                                 PurchaseLine_LT.SetRange("Receipt Line No.", ININVOICLine_PT."Purch. Rcpt. Line No. (int.)");
-                                if PurchaseLine_LT.FindSet(true, false) then begin
+                                if PurchaseLine_LT.FindSet(true) then begin
                                     PurchaseLine_LT."BET FN IN INVOICE Quantity" := ININVOICLine_PT."Invoiced Quantity (internal)";
                                     PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
                                     PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
@@ -1726,7 +1726,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                 PurchaseLine_LT.SetRange("Variant Code", ININVOICLine_PT."Variant Code (internal)");
                                 PurchaseLine_LT.SetRange("Receipt No.", ININVOICLine_PT."Purch. Rcpt. No. (int.)");
                                 PurchaseLine_LT.SetRange("Receipt Line No.", ININVOICLine_PT."Purch. Rcpt. Line No. (int.)");
-                                if PurchaseLine_LT.FindSet(true, false) then begin
+                                if PurchaseLine_LT.FindSet(true) then begin
                                     PurchaseLine_LT."BET FN IN INVOICE Quantity" := ININVOICLine_PT."Invoiced Quantity (internal)";
                                     PurchaseLine_LT."BET FN IN INVOICE Dir Ut Cst" := ININVOICLine_PT."Net Price (internal)";
                                     PurchaseLine_LT."BET FN IN INVOIC Line DiscPctg" := ININVOICLine_PT."Sum Line Discount %";
@@ -2073,7 +2073,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
     begin
         //beterna BL 10.05.2017
-        if ININVOICLine_PT.FindSet(true, false) then begin
+        if ININVOICLine_PT.FindSet(true) then begin
             if ININVOICHeader_LT."No." <> ININVOICLine_PT."Document No." then begin
                 ININVOICHeader_LT.Get(ININVOICLine_PT."Document No.");
                 ININVOICHeader_LT.TestField("Document created", false);

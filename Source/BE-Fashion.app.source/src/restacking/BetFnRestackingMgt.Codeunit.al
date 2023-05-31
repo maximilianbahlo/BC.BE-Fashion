@@ -335,7 +335,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             ItemVariant.SetRange("Item No.", OutboundQuantity_LT."Item No.");
             ItemVariant.SetRange("BET FN Colour", OutboundQuantity_LT.Colour);
 
-            if ItemVariant.FindSet(false, false) then begin
+            if ItemVariant.FindSet(false) then begin
                 VariantsFound_L := true;
 
                 repeat
@@ -397,7 +397,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 BETFNRestackingOutbound2.SetRange("From-Location Code", OutboundQuantity_LT."From-Location Code");
                 BETFNRestackingOutbound2.SetFilter("Variant Code", '<>%1', '');
 
-                if BETFNRestackingOutbound2.FindSet(true, false) then
+                if BETFNRestackingOutbound2.FindSet(true) then
                     repeat
                         DistrQty_L := GetOutboundQty(FromLocation_LT, BETFNRestackingOutbound2);
                         BETFNRestackingOutbound2.Validate("Qty. to distribute", DistrQty_L);
@@ -1128,7 +1128,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ItemVariant_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
         ItemVariant_LT.SetRange("BET FN Colour", ColourToLocation_LT.Colour);
 
-        if not ItemVariant_LT.FindSet(false, false) then
+        if not ItemVariant_LT.FindSet(false) then
             exit;
 
         repeat
@@ -1158,7 +1158,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             ColourToLocation_LT.SetRange(ColourToLocation_LT."Item No.", RestItemColour_PT."Item No.");
                             ColourToLocation_LT.SetRange(ColourToLocation_LT.Colour, RestItemColour_PT.Colour);
 
-                            if ColourToLocation_LT.FindSet(true, false) then
+                            if ColourToLocation_LT.FindSet(true) then
                                 repeat
                                     ColourToLocation2_LT := ColourToLocation_LT;
                                     ColourToLocation2_LT.Delete(true);
@@ -1187,7 +1187,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT."Item No.", RestItemColour_PT."Item No.");
                                     ColourToLocation_LT.SetRange(ColourToLocation_LT.Colour, RestItemColour_PT.Colour);
 
-                                    if ColourToLocation_LT.FindSet(true, false) then
+                                    if ColourToLocation_LT.FindSet(true) then
                                         repeat
                                             ColourToLocation2_LT := ColourToLocation_LT;
                                             ColourToLocation2_LT.Delete(true);
@@ -1324,7 +1324,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             BETFNRestackingOutbound.SetRange("From-Location Code", OutboundQuantity_LT."From-Location Code");
                             BETFNRestackingOutbound.SetFilter("Variant Code", '<>%1', '');
 
-                            BETFNRestackingOutbound.FindSet(false, false);   // must exist
+                            BETFNRestackingOutbound.FindSet(false);   // must exist
 
                             repeat
                                 LineNo_L += 10000;
@@ -1525,7 +1525,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         BETFNRestackingItemColour.Reset();
         BETFNRestackingItemColour.SetRange("Document No.", RestFromLoc_PT."Document No.");
-        BETFNRestackingItemColour.FindSet(false, false);
+        BETFNRestackingItemColour.FindSet(false);
         // Abverkaufszahlen
         repeat
             Return += GetInventoryQty(RestFromLoc_PT."Attached to Company",                  // CompanyName_P
@@ -1630,7 +1630,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
         RestackingInboundQuantity_LT.SetRange("Variant Code", '');  // only colour lines here
 
-        if RestackingInboundQuantity_LT.FindSet(true, false) then begin
+        if RestackingInboundQuantity_LT.FindSet(true) then begin
             RestackingInboundQuantity2_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
 
             if RestackingInboundQuantity2_LT.FindLast() then
@@ -1665,7 +1665,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     BETFNRestackingInbound.SetRange("To-Location Code", RestackingInboundQuantity_LT."To-Location Code");
                     BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
 
-                    BETFNRestackingInbound.FindSet(true, false); // must exist
+                    BETFNRestackingInbound.FindSet(true); // must exist
 
                     repeat
                         if (BETFNRestackingInbound."To Ignore" = false) and (BETFNRestackingInbound.Quantity > 1) then begin
@@ -1739,7 +1739,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     BETFNRestackingInbound.SetRange("To-Location Code", RestackingInboundQuantity_LT."To-Location Code");
                     BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
 
-                    BETFNRestackingInbound.FindSet(true, false); // must exist
+                    BETFNRestackingInbound.FindSet(true); // must exist
 
                     repeat
                         if BETFNRestackingInbound."To Ignore" = false then begin
@@ -2261,7 +2261,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
         BETFNRestackingInbound.SetRange("To Ignore", false);
         BETFNRestackingInbound.SetFilter(Quantity, '<>%1', 0);
-        BETFNRestackingInbound.FindSet(false, false);    // must exist
+        BETFNRestackingInbound.FindSet(false);    // must exist
 
         LineNo := 10000;
 
@@ -2335,7 +2335,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetRange("Derived From Line No.", 0);
 
-        if not TransferLine.FindSet(true, false) then
+        if not TransferLine.FindSet(true) then
             exit;
 
         repeat

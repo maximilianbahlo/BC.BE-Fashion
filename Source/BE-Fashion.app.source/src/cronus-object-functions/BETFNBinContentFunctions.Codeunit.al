@@ -33,7 +33,7 @@ codeunit 5138717 "BET FN Bin Content Functions"
         Zone_LT.Reset();
         Zone_LT.SetRange("Location Code", LocationCode);
         Zone_LT.SetRange("BET FN Picking Zone", true);
-        if Zone_LT.FindSet(false, false) then
+        if Zone_LT.FindSet(false) then
             repeat
                 ZoneFilter_L := ZoneFilter_L + Zone_LT.Code + '|'
 
@@ -65,7 +65,7 @@ codeunit 5138717 "BET FN Bin Content Functions"
         BinContent_LT.SetRange("Bin Code", BinCode_P);
         BinContent_LT.SetRange("Item No.", ItemNo_P);
         BinContent_LT.SetRange("Variant Code", VariantCode_P);
-        if BinContent_LT.FindSet(true, false) then
+        if BinContent_LT.FindSet(true) then
             repeat
                 BinContent_LT.Validate("BET FN Last Physical Invt Date", InventoryDate_P);
                 BinContent_LT.Validate("BET FN Last Physical Invt Time", InventoryTime_P);

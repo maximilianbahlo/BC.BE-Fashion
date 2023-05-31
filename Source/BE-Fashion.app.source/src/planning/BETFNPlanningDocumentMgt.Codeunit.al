@@ -62,7 +62,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### Gleichverteilung der Prozente:
         PlanDocDateRef_LT.Reset();
         PlanDocDateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanDocDateRef_LT.FindSet(true, false) then begin
+        if PlanDocDateRef_LT.FindSet(true) then begin
             Counter_L := PlanDocDateRef_LT.Count();
             repeat
                 PlanDocDateRef_LT.Percentage := 100 / Counter_L;
@@ -96,7 +96,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevelBuffer_LT.Reset();
         PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanningDocumentNo_P);
 
-        if PlanDocLevel_LT.FindSet(true, false) then
+        if PlanDocLevel_LT.FindSet(true) then
             repeat
                 PlanLevel_LT.Get(PlanDocLevel_LT."Index Code");
 
@@ -888,7 +888,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     begin
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanDocLevel_LT.FindSet(true, false) then
+        if PlanDocLevel_LT.FindSet(true) then
             repeat
                 PlanView_LT.Reset();
                 PlanView_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
@@ -917,7 +917,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### 080820 : Anzahl der aktiven Elemente pro Ebene ermitteln
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
-        if PlanDocLevel_LT.FindSet(true, false) then
+        if PlanDocLevel_LT.FindSet(true) then
             repeat
                 LevelBuffer_LT.Reset();
                 LevelBuffer_LT.SetRange("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
@@ -1813,7 +1813,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 LevelBuffer_LT.Reset();
                 LevelBuffer_LT.SetRange("Planning Document No.", DocNo_P);
                 LevelBuffer_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-                if LevelBuffer_LT.FindSet(true, false) then begin
+                if LevelBuffer_LT.FindSet(true) then begin
                     RecRef_L.Open(PlanLevel_LT."Index Table No.");
                     repeat
                         Window_L.Update(1, Round(i_L / total_L * 9999, 1));
@@ -1969,7 +1969,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
             PlanDocLevel_LT.SetFilter("Planning Document Level Index", '>%1', 0);
-            if PlanDocLevel_LT.FindSet(true, false) then
+            if PlanDocLevel_LT.FindSet(true) then
                 repeat
                     PlanDocLevel_LT.Delete(true);
                     //### und bisherige Einträge in der Puffertabelle deaktivieren:
@@ -1996,7 +1996,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanDocLevel2_LT.Reset();
                     PlanDocLevel2_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
                     PlanDocLevel2_LT.SetRange("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
-                    if PlanDocLevel2_LT.FindSet(true, false) then begin
+                    if PlanDocLevel2_LT.FindSet(true) then begin
                         PlanDocLevel2_LT.CheckPathEnd(PlanDocLevel2_LT);
                         PlanDocLevel2_LT.Modify();
                     end;
@@ -2017,7 +2017,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     PlanDocLevelBufferNew_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
                                     PlanDocLevelBufferNew_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
                                     PlanDocLevelBufferNew_LT.SetRange("Index Code", PlanDocLevelBufferNew_LT."Index Code");
-                                    if PlanDocLevelBufferNew_LT.FindSet(true, false) then begin
+                                    if PlanDocLevelBufferNew_LT.FindSet(true) then begin
                                         PlanDocLevelBufferNew_LT.Active := true;
                                         PlanDocLevelBufferNew_LT.Modify();
                                     end;
@@ -2027,7 +2027,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-            if PlanDocLevel_LT.FindSet(true, false) then
+            if PlanDocLevel_LT.FindSet(true) then
                 repeat
                     PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
                 until PlanDocLevel_LT.Next() = 0;

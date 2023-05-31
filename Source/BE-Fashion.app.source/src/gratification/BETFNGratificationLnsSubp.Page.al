@@ -129,7 +129,7 @@ page 5079248 "BET FN Gratification Lns Subp"
 
                     GratificationLine_LT.Reset();
                     CurrPage.SetSelectionFilter(GratificationLine_LT);
-                    if GratificationLine_LT.FindSet(true, false) then begin
+                    if GratificationLine_LT.FindSet(true) then begin
                         repeat
                             RecalcGratification(GratificationLine_LT);
                         until GratificationLine_LT.Next() = 0;

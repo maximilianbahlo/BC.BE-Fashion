@@ -51,7 +51,7 @@ codeunit 5407683 "BET FN Test Functions"
         BinContent_LT.SetFilter("Zone Code", ZoneFilter_P);
         BinContent_LT.SetFilter("Item No.", ItemNoFilter_P);
         DialogMgt_LC.OpenDialog(BinContent_LT.Count(), '');
-        if BinContent_LT.FindSet(true, false) then
+        if BinContent_LT.FindSet(true) then
             repeat
                 DialogMgt_LC.UpdateDialog(10);
 
@@ -175,7 +175,7 @@ codeunit 5407683 "BET FN Test Functions"
             CountItem_L := Item_PT.Count();
         end;
 
-        if Item_PT.FindSet(false, false) then
+        if Item_PT.FindSet(false) then
             repeat
                 if ShowDialog_P then
                     DialogMgt_LC.UpdateDialog(Round(CountItem_L / 100, 1));
@@ -183,7 +183,7 @@ codeunit 5407683 "BET FN Test Functions"
                     a := 0;
                     ItemVariant_LT.Reset();
                     ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
-                    if ItemVariant_LT.FindSet(false, false) then
+                    if ItemVariant_LT.FindSet(false) then
                         repeat
                             a += 1;
 

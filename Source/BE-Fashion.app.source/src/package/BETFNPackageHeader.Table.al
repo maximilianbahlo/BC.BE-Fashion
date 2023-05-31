@@ -615,7 +615,7 @@ table 5079415 "BET FN Package Header"
                 // Page.RunModal(Page::Page5407719, PackageHeader_PT);
                 Error(CheckMDEModuleErr);
             else
-                if PackageHeader_PT.FindSet(true, false) then
+                if PackageHeader_PT.FindSet(true) then
                     repeat
                         case FieldNo_P of
                             PackageHeader_PT.FieldNo(PackageHeader_PT."Package was weighted"):
@@ -754,7 +754,7 @@ table 5079415 "BET FN Package Header"
 
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        if PackageLine_LT.FindSet(false, false) then
+        if PackageLine_LT.FindSet(false) then
             repeat
                 if Item_LT."No." <> PackageLine_LT."Item No." then
                     Item_LT.Get(PackageLine_LT."Item No.");
@@ -789,7 +789,7 @@ table 5079415 "BET FN Package Header"
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
-        if PackageHeader_LT.FindSet(true, false) then
+        if PackageHeader_LT.FindSet(true) then
             repeat
                 case FieldNo_P of
                     WarehouseShipmentHeader_PT.FieldNo("Shipping Agent Code"):

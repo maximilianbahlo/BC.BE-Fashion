@@ -67,7 +67,7 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxItemChargeAs_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         ICOutboxItemChargeAs_LT.Reset();
         ICOutboxItemChargeAs_LT.SetRange("IC Transaction No.", ICOutboxTransaction_PT."Transaction No.");
-        if ICOutboxItemChargeAs_LT.FindSet(true, false) then begin
+        if ICOutboxItemChargeAs_LT.FindSet(true) then begin
             repeat
                 ICInboxItemChargeAs_LT.Init();
                 ICInboxItemChargeAs_LT.TransferFields(ICOutboxItemChargeAs_LT);

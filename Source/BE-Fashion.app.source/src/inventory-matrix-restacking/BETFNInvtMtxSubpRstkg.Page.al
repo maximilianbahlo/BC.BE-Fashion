@@ -2246,7 +2246,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                         ItemLedgerEntry_LT.SetRange(Positive, true);
                         ItemLedgerEntry_LT.SetRange("Location Code", InvRestackingLines_LT."From Location");
                         ItemLedgerEntry_LT.SetFilter("Remaining Quantity", '>0');
-                        if ItemLedgerEntry_LT.FindSet(false, false) then
+                        if ItemLedgerEntry_LT.FindSet(false) then
                             repeat
                                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::"Single Ident" then
                                     IdentNo_L := ItemLedgerEntry_LT."Serial No."
@@ -2270,7 +2270,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                         //Verarbeite alle Zeilen zu Lagerort Artikelvariante
                         TempInvRestackingLines_LTT.Reset();
-                        TempInvRestackingLines_LTT.FindSet(true, false);
+                        TempInvRestackingLines_LTT.FindSet(true);
                         repeat
                             InvRestackingLines2_LT.Reset();
                             InvRestackingLines2_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
@@ -2278,7 +2278,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                             InvRestackingLines2_LT.SetRange("Variant Code", InvRestackingLines_LT."Variant Code");
                             InvRestackingLines2_LT.SetRange("From Location", InvRestackingLines_LT."From Location");
                             InvRestackingLines2_LT.SetRange("Ident No.", '');
-                            if InvRestackingLines2_LT.FindSet(true, false) then
+                            if InvRestackingLines2_LT.FindSet(true) then
                                 repeat
                                     QtyToShip_L := InvRestackingLines2_LT.Quantity;
                                     if TempInvRestackingLines_LTT.Quantity >= QtyToShip_L then begin

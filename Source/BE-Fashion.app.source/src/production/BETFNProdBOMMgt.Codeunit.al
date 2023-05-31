@@ -1008,7 +1008,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ProductionBOMLine_LT.SetRange("Production BOM No.", ProductionHeader_PT."No.");
                 ProductionBOMLine_LT.SetRange(Type, ProductionBOMLine_LT.Type::Item);
                 ProductionBOMLine_LT.SetRange("BET FN Base BOM", true);
-                if ProductionBOMLine_LT.FindSet(true, false) then
+                if ProductionBOMLine_LT.FindSet(true) then
                     repeat
                         ColoursAssigned_LT.Reset();
                         ColoursAssigned_LT.SetRange("Item No.", ProductionBOMLine_LT."No.");

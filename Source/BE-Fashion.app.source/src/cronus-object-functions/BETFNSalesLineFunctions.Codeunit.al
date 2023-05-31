@@ -136,7 +136,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
         SalesLine_LT.SetRange("No.", SalesLine_PT."No.");
         SalesLine_LT.SetRange("BET FN Lot Code", SalesLine_PT."BET FN Lot Code");
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 SalesLine_LT."BET FN Lot Code" := '';
                 SalesLine_LT."BET FN Lot Quantity" := 0;
@@ -158,7 +158,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_LT.SetRange("No.", SalesLine_PT."No.");
         SalesLine_LT.SetRange("BET FN Lot Code", SalesLine_PT."BET FN Lot Code");
         SalesLine_LT.SetFilter("Line No.", '<>%1', SalesLine_PT."Line No.");
-        if SalesLine_LT.FindSet(true, false) then
+        if SalesLine_LT.FindSet(true) then
             repeat
                 SalesLine_LT.Validate("BET FN Lot Quantity", SalesLine_PT."BET FN Lot Quantity");
                 SalesLine_LT.Modify();
@@ -240,7 +240,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         // DiffQty_L := WhseShpmtLine_LT."Qty. Outstanding" - SalesLine_PT."Outstanding Quantity";
 
-        // if WhseShpmtLine_LT.FindSet(true, false) then
+        // if WhseShpmtLine_LT.FindSet(true) then
         //     repeat
         //         WhseShpmtLine_LT.CalcFields("Pick Qty.");
         //         DecimalBuffer_L := WhseShpmtLine_LT."Qty. Outstanding" - WhseShpmtLine_LT."Pick Qty.";
