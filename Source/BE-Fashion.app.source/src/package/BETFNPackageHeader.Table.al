@@ -637,6 +637,7 @@ table 5079415 "BET FN Package Header"
         PackageHeader_LT: Record "BET FN Package Header";
         Customer_LT: Record Customer;
         PrintPackageList_L: Boolean;
+        IsHandled: boolean;
     begin
         // Fashion FL 29.03.16...
         if PackageHeader_PT."No." = '' then
@@ -653,7 +654,11 @@ table 5079415 "BET FN Package Header"
         if PrintPackageList_L then begin
             PackageHeader_LT.Reset();
             PackageHeader_LT.SetRange("No.", PackageHeader_PT."No.");
-            Report.Run(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+
+            IsHandled := false;
+            OnBeforePrintPackageContentList(PackageHeader_LT, IsHandled);
+            if not IsHandled then
+                Report.Run(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
         end;
         // ...Fashion FL 29.03.16
     end;
@@ -816,6 +821,12 @@ table 5079415 "BET FN Package Header"
             Clear(ShippingAgentServices_LT);
 
         InterfaceType_P := ShippingAgent_LT."BET FN Interface Type";
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintPackageContentList(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

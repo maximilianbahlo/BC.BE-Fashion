@@ -37,6 +37,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                             CustomerNo_L: Code[20];
                             CompanyName_L: Text[30];
                             DecimalBuffer_L: Decimal;
+                            IsHandled: Boolean;
                         begin
                             case ExpectedInput_G of
                                 ExpectedInput_G::Paket:
@@ -67,7 +68,11 @@ page 5407511 "BET FN Scanpage Package Weight"
                                             LogisticMgt_LC.GetCustNoForWhsShip(WhsShipHeader_LT, CustomerNo_L, CompanyName_L);
                                             Customer_LT.ChangeCompany(CompanyName_L);
                                             Customer_LT.Get(CustomerNo_L);
-                                            Report.Run(Report::"BET FN Package Content List", false, false, PackageHeader_GT);
+
+                                            IsHandled := false;
+                                            OnValidateInputWeightBeforePrintPackageContentLine(PackageHeader_GT, IsHandled);
+                                            if not IsHandled then
+                                                Report.Run(Report::"BET FN Package Content List", false, false, PackageHeader_GT);
                                             PackageHeader_GT.Reset();
                                         end;
 
@@ -227,5 +232,11 @@ page 5407511 "BET FN Scanpage Package Weight"
         ExpectedInput_G: Option Paket,Gewicht;
         CustNo_G: Code[20];
         CustFromCompany_G: Text[30];
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateInputWeightBeforePrintPackageContentLine(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
 }
 

@@ -387,6 +387,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         NewPackageNo_L: Code[20];
         Weight_L: Decimal;
+        IsHandled: Boolean;
     begin
         //1. Behälter (bleibt stehen)
         //2. EAN
@@ -525,7 +526,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListDocument(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::"Label and Document":
@@ -537,7 +542,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListLabelAndDocument(PackageHeader_LT, IsHandled);
+
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
                     end;
 
@@ -1124,6 +1134,16 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     #region Event Publisher
     [IntegrationEvent(false, false)]
     local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRun(var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
     begin
     end;
     #endregion Event Publisher

@@ -409,11 +409,18 @@ page 5232550 "BET FN Package"
                     var
                         PackageHeader_LT: Record "BET FN Package Header";
                         PackageContentlist_LR: Report "BET FN Package Content List";
+                        IsHandled: boolean;
                     begin
                         PackageHeader_LT.Reset();
                         PackageHeader_LT.SetRange("No.", Rec."No.");
 
                         Clear(PackageContentlist_LR);
+
+                        IsHandled := false;
+                        OnBeforePrintPackageContenlist(PackageHeader_LT, IsHandled);
+                        if IsHandled then
+                            exit;
+
                         PackageContentlist_LR.SetTableView(PackageHeader_LT);
                         PackageContentlist_LR.RunModal();
                     end;
@@ -490,5 +497,10 @@ page 5232550 "BET FN Package"
             }
         }
     }
+    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintPackageContenlist(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
 }
 

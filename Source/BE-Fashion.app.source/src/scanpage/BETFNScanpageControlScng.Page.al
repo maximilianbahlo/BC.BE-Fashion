@@ -1130,6 +1130,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         PackageTypeScannedTxt: Label 'Package Type %1 scanned', Comment = '%1';
         WhseShipScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
         NoValidWeightTxt: Label 'No valid weight: %1', Comment = '%1';
+        IsHandled: Boolean;
     begin
         MultiplierEditable_G := false;
         ErrorMsg_G := '';
@@ -1251,7 +1252,10 @@ page 5407509 "BET FN Scanpage Control Scng"
                             begin
                                 PackageHeader_LT := PackageHeader_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListDocument(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::"Label and Document":
@@ -1263,7 +1267,11 @@ page 5407509 "BET FN Scanpage Control Scng"
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := PackageHeader_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListLabelAndDocument(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
                     end;
 
@@ -1610,6 +1618,16 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(true, false)]
     procedure OnScanCodeWeightBeforeExit()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
     begin
     end;
 }

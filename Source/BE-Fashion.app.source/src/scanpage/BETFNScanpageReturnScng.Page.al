@@ -927,6 +927,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         PackageScannedTxt: Label 'Package %1 scanned', Comment = '%1';
         WhseShipmScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
         NoValidWeightTxt: Label 'No valid weight: %1', Comment = '%1';
+        IsHandled: boolean;
     begin
         ErrorMsg_G := '';
         Hint_G := '';
@@ -1053,7 +1054,10 @@ page 5407510 "BET FN Scanpage Return Scng"
                             begin
                                 PackageHeader_LT := PackageHeader_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListDocument(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
 
 
@@ -1066,7 +1070,10 @@ page 5407510 "BET FN Scanpage Return Scng"
                                 Clear(PackageHeader_LT);
                                 PackageHeader_LT := PackageHeader_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentListLabelAndDocument(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content List", false, false, PackageHeader_LT);
                             end;
                     end;
 
@@ -1278,6 +1285,16 @@ page 5407510 "BET FN Scanpage Return Scng"
     begin
         OpenShipment_G := OpenShipment_P;
         OpenPackage_G := OpenPackage_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
     end;
 }
 
