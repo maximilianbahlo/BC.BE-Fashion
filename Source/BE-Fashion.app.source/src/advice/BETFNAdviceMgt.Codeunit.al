@@ -427,11 +427,13 @@ codeunit 5079203 "BET FN Advice Mgt"
 
                 //BEDAV FD 01.02.17...
                 AdviceLine_LT.Validate("Quantity Received Total", AdviceLine_LT."Quantity Received Total" + AdviceLine_LT."Qty. to Receive Total");
-                if AdviceLine_LT."Outstanding Quantity" < 0 then
-                    AdviceLine_LT.Validate("Outstanding Quantity", 0)
-                else begin
+                if AdviceLine_LT."Outstanding Quantity" < 0 then begin
+                    AdviceLine_LT."Outstanding Quantity" := 0;
+                    AdviceLine_LT."Outstanding Quantity (Base)" := 0;
+                    AdviceLine_LT."Qty. to Receive Total" := 0;
+                end else begin
                     if not FinishAdviceAfterTransfer_L then
-                        AdviceLine_LT.Validate("Qty. to Receive Total", 0);
+                        AdviceLine_LT."Qty. to Receive Total" := 0;
                 end;
                 //statt:
                 //AdviceLine_LT."Quantity Received Total" := AdviceLine_LT."Quantity Received Total" + AdviceLine_LT."Qty. to Receive Total";
