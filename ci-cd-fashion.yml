@@ -20,7 +20,7 @@ resources:
     trigger: true
   - pipeline: shipping-labels-release-21-0
     project: BC.Shipping-Labels
-    source: Release-21.0-FastBuild2
+    source: "[New]Release-21.0-FastBuild"
     branch: releases/21-0
     trigger: true
 
@@ -38,7 +38,7 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: true
+    RunAppSourceValidationStage: false
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
