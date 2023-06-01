@@ -398,6 +398,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         DimensionMgtFunctions_LC.CreatePurchaseLineDim(PurchLine, CallingFieldNo, TableID, No);
     end;
 
+    [Obsolete('#25694 Pending removal - procedure will be removed in future updates.')]
     [EventSubscriber(ObjectType::Table, database::"Purchase Line", 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
