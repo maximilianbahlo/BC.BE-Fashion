@@ -107,8 +107,8 @@ report 5079284 "BET FN NOS Proposal Fillment"
                     end;
 
                     SetRange("BET FN NOS", true);
-                    SetRange("BET FN Replenishment By", "BET FN Replenishment By"::"Keep in Stock Quantities");
-
+                    //SetRange("BET FN Replenishment By", "BET FN Replenishment By"::"Keep in Stock Quantities");
+                    SetFilter("BET FN Replenishment By", '%1|%2', "BET FN Replenishment By"::"Keep in Stock Quantities", "BET FN Replenishment By"::"Keep on Stock Quantities");
                     DialogMgt_GC.OpenDialog(Count(), GetNosItemLbl);
                 end;
             }
