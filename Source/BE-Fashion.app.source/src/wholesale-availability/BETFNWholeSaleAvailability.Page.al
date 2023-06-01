@@ -731,6 +731,7 @@ page 5079307 "BET FN Whole Sale Availability"
         AvailableTxt: Label 'Available';
         PlTxt: Label 'PL';
         LatestAvailabilityTxt: Label 'Latest Availability';
+        IsHandled: Boolean;
     begin
         Clear(F_G);
         Clear(B_G);
@@ -762,11 +763,16 @@ page 5079307 "BET FN Whole Sale Availability"
             ValueEntry_LT.SetRange("BET FN Colour", Rec."Colour Code");
             ValueEntry_LT.SetRange("BET FN Size", G_G[i_L]);
             ValueEntry_LT.SetFilter("Location Code", InventoryLocationFilter_L);
-            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
 
-            B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
-            AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                '', SalesLocationFilter_L, '');
+            IsHandled := false;
+            OnCalculateInventoryBeforeCalcSumsOnValueEntry(ValueEntry_LT, B_G[i_L], IsHandled);
+            if not IsHandled then begin
+                ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+
+                B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
+                AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", Rec."Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                    '', SalesLocationFilter_L, '');
+            end;
             if B_G[i_L] <> 0 then
                 BStr_G[i_L] := Format(B_G[i_L]);
             BG_G := BG_G + B_G[i_L];
@@ -1256,6 +1262,7 @@ page 5079307 "BET FN Whole Sale Availability"
         FoundNegative_L: Boolean;
         i_L: Integer;
         TheoInventoryTxt: Label 'Theo. Inventory';
+        IsHandled: Boolean;
     begin
         if CompName_G <> '' then begin
             ValueEntry_LT.ChangeCompany(CompName_G);
@@ -1302,11 +1309,16 @@ page 5079307 "BET FN Whole Sale Availability"
                     ValueEntry_LT.SetRange("Location Code", CheckLocationCode_G);
                     ValueEntry_LT.SetRange("BET FN Size", G_G[i_L]);
                     ValueEntry_LT.SetRange("Posting Date", 0D, TempAvailDateBuffer_GT."Last of week");
-                    ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                    IsHandled := false;
+                    OnCalculateTheoreticalInventoryBeforeCalcSumsOnValueEntry(ValueEntry_LT, B_G[i_L], IsHandled);
+                    if not IsHandled then
+                        ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
 
                     A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)";
                     O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
-                    B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
+
+                    if not IsHandled then
+                        B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
                     F_G[i_L] := B_G[i_L] + O_G[i_L] - A_G[i_L];
                     if F_G[i_L] < 0 then
                         FoundNegative_L := true;
@@ -1358,6 +1370,7 @@ page 5079307 "BET FN Whole Sale Availability"
         ReleasedTxt: Label '...Released';
         PackedTxt: Label '...Packed';
         NotAllocatedInventoryTxt: Label 'Not allocated Inventory';
+        IsHandled: Boolean;
     begin
         if CompName_G <> '' then begin
             ValueEntry_LT.ChangeCompany(CompName_G);
@@ -1384,8 +1397,12 @@ page 5079307 "BET FN Whole Sale Availability"
 
         for i_L := 1 to NosOfSizes_G do begin
             ValueEntry_LT.SetRange("BET FN Size", G_G[i_L]);
-            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-            B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
+            IsHandled := false;
+            OnCalculateChangesBeforeCalcSumsOnValueEntry(ValueEntry_LT, B_G[i_L], IsHandled);
+            if not IsHandled then begin
+                ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
+            end;
             if B_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(B_G[i_L]);
         end;
@@ -2012,5 +2029,21 @@ page 5079307 "BET FN Whole Sale Availability"
             Calculate();
         CurrPage.Update(false);
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateInventoryBeforeCalcSumsOnValueEntry(var ValueEntry: Record "Value Entry"; var ItemVariantInventory: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateTheoreticalInventoryBeforeCalcSumsOnValueEntry(var ValueEntry: Record "Value Entry"; var ItemVariantInventory: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateChangesBeforeCalcSumsOnValueEntry(var ValueEntry: Record "Value Entry"; var ItemVariantInventory: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
