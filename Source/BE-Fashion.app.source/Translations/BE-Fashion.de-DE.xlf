@@ -101118,7 +101118,6 @@
         <trans-unit id="Codeunit 3461227621 - Method 1528185918 - NamedType 78623644" size-unit="char" translate="yes" xml:space="preserve">
           <source>The given RecordVariant is not a valid IN ORDRSP Header record.</source>
           <target state="translated">Die angegebene RecordVariant ist kein gültiger IN ORDRSP Header-Datensatz.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDRSP EDI Msg. Mgt. - Method Archive - NamedType RecordVariantIsNotINORDRSPHeaderErr</note>
         </trans-unit>
@@ -104461,14 +104460,12 @@
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 2029301961" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to finish the scan and process %1 line(s)?</source>
           <target state="needs-adaptation">Wollen Sie den Paket Scan abschließen und %1 Paket(e) verarbeiten?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1: Line Count</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method FinishPackageScan - NamedType ConfirmFinishQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 1857732403" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are no lines to process.</source>
           <target state="needs-adaptation">Es wurden keine Pakete gescannt.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method FinishPackageScan - NamedType NoPackagesMsg</note>
         </trans-unit>
@@ -275570,7 +275567,7 @@
         </trans-unit>
         <trans-unit id="Page 4032129180 - Method 3817455747 - NamedType 848096590" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory</source>
-          <target state="translated">Inventur</target>
+          <target state="translated">Bestand </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Whole Sale Availability - Method CalculateChanges - NamedType InventoryTxt</note>
         </trans-unit>
@@ -307233,7 +307230,6 @@
         <trans-unit id="PageExtension 1736498840 - Action 3376284734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Print/Send</source>
           <target state="needs-adaptation">Drucken</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Print - Property Caption</note>
         </trans-unit>
