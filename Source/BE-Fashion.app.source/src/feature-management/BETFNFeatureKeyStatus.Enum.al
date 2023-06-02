@@ -1,0 +1,16 @@
+/// <summary>
+/// [feature-management]
+/// </summary>
+enum 5079267 "BET FN Feature Key Status"
+{
+    Extensible = true;
+
+    value(0; Disabled)
+    {
+        Caption = 'Disabled';
+    }
+    value(1; Enabled)
+    {
+        Caption = 'Enabled';
+    }
+}
