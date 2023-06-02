@@ -38,7 +38,7 @@ page 5232573 "BET FN Sales Channels"
                 }
                 field("Require Availability Check"; Rec."Require Availability Check")
                 {
-                    ToolTip = 'Specifies that order types used in combination with this Sales Channel need to have the "Check Availability" flag.';
+                    ToolTip = 'Specifies that orders created via this Sales Channel require an availability check before they can be released.';
                     ApplicationArea = All;
                 }
                 field("In-house Collection"; Rec."In-house Collection")
@@ -48,12 +48,12 @@ page 5232573 "BET FN Sales Channels"
                 }
                 field("Default Order Type"; Rec."Default Order Type")
                 {
-                    ToolTip = 'Specifies the Order Type (variable) to use when creating Sales Orders via the Sales Channel.';
+                    ToolTip = 'Specifies the Order Type (variable) to use when creating Sales Orders via this Sales Channel.';
                     ApplicationArea = All;
                 }
                 field("Default Shipping Agent Code"; Rec."Default Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code to use when creating Sales Orders via the Sales Channel.';
+                    ToolTip = 'Specifies the Shipping Agent Code to use when creating Sales Orders via this Sales Channel.';
                     ApplicationArea = All;
                 }
                 field("Send Mails from BC"; Rec."Send Mails from BC")

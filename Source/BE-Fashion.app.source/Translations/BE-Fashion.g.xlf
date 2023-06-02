@@ -214544,12 +214544,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Create Whse. Shpmt. on Release - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 3705000559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order Type (variable) to use when creating Sales Orders via the Sales Channel.</source>
+          <source>Specifies the Order Type (variable) to use when creating Sales Orders via this Sales Channel.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Default Order Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2109459519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Shipping Agent Code to use when creating Sales Orders via the Sales Channel.</source>
+          <source>Specifies the Shipping Agent Code to use when creating Sales Orders via this Sales Channel.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Default Shipping Agent Code - Property ToolTip</note>
         </trans-unit>
@@ -214564,7 +214564,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control In-house Collection - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2311504318 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies that order types used in combination with this Sales Channel need to have the "Check Availability" flag.</source>
+          <source>Specifies that orders created via this Sales Channel require an availability check before they can be released.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Require Availability Check - Property ToolTip</note>
         </trans-unit>

@@ -41129,13 +41129,13 @@
         </trans-unit>
         <trans-unit id="Table 2095797249 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Subtype</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsunterart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Head Arch - Field Source Subtype - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2095797249 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Head Arch - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -41387,19 +41387,19 @@
         </trans-unit>
         <trans-unit id="Table 4161724 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Header - Field Source No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4161724 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Subtype</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsunterart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Header - Field Source Subtype - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4161724 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Header - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -41591,25 +41591,25 @@
         </trans-unit>
         <trans-unit id="Table 2516170819 - Field 312545736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftszeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field Source Line No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2516170819 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field Source No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2516170819 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Subtype</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsunterart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field Source Subtype - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2516170819 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -41825,25 +41825,25 @@
         </trans-unit>
         <trans-unit id="Table 2566349851 - Field 312545736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Line No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftszeilennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field Source Line No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2566349851 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field Source No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2566349851 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Subtype</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsunterart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field Source Subtype - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2566349851 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Herkunftsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Request Line Arch - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -56981,7 +56981,7 @@
         </trans-unit>
         <trans-unit id="Table 2367093476 - Field 1527563463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Externe Belegnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Scan Line - Field External Document No. - Property Caption</note>
         </trans-unit>
@@ -57143,7 +57143,7 @@
         </trans-unit>
         <trans-unit id="Table 2262073060 - Field 1527563463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Externe Belegnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Package Scan Line Arch - Field External Document No. - Property Caption</note>
         </trans-unit>
@@ -85817,19 +85817,19 @@
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 2587562825 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Warehouse Shipment on Release</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstelle Warenausgang bei Freigabe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Create Whse. Shpmt. on Release - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 3705000559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Order Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vorgabe Auftragsart</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Default Order Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 2109459519 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default Shipping Agent Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Vorgabe Zustellercode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Default Shipping Agent Code - Property Caption</note>
         </trans-unit>
@@ -85841,19 +85841,19 @@
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 4079611692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field In-house Collection - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 2311504318 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Require Availability Check</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verfügbarkeitsprüfung notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Require Availability Check - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 2783244067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Mails from Business Central</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sende E-Mails aus Business Central</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Send Mails from BC - Property Caption</note>
         </trans-unit>
@@ -92621,7 +92621,7 @@
         </trans-unit>
         <trans-unit id="Table 3660867139 - Field 341638548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Warehouse Shipments to collect</source>
-          <target state="needs-translation"/>
+          <target state="translated">Geb. Warenausgänge zur Abholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Posted WS to collect - Property Caption</note>
         </trans-unit>
@@ -92729,7 +92729,7 @@
         </trans-unit>
         <trans-unit id="Table 3660867139 - Field 3498702020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Orders for In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsaufträge für Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Sales Orders for Collect - Property Caption</note>
         </trans-unit>
@@ -92807,7 +92807,7 @@
         </trans-unit>
         <trans-unit id="Table 3660867139 - Field 2724015416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Shipments to pick</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgänge zu kommissionieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Warehouse Shipments to pick - Property Caption</note>
         </trans-unit>
@@ -99551,13 +99551,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 1616544181 - NamedType 2476748180" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method SendEmailDocumentEntry - NamedType InhouseCollectionDocNameLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 1616544181 - NamedType 829770026" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method SendEmailDocumentEntry - NamedType ItemReqDocNameLbl</note>
         </trans-unit>
@@ -103703,49 +103703,49 @@
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 2210318227 - NamedType 441760916" size-unit="char" translate="yes" xml:space="preserve">
           <source>Due to insufficient availability, the order was not released. An Item Request has been created.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aufgrund ungenügender Verfügbarkeit wurde der Auftrag nicht freigegeben. Eine Artikelanforderung wurde erstellt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method CheckAvailabilityWithItemRequest - NamedType RequestCreatedMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 3757758010 - NamedType 860573007" size-unit="char" translate="yes" xml:space="preserve">
           <source>Print the invoice(s)?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Rechnung(en) ausdrucken?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method PostProcessInHouseCollection - NamedType WithPrintQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 2518774180 - NamedType 3109694040" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Warehouse Shipment %1 was collected already.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gebuchter Warenausgang %1 wurde bereits abgeholt.</target>
           <note from="Developer" annotates="general" priority="2">%1: Posted Warehouse Shipment ID</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailInhouseCollection - NamedType PackageClaimedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 2518774180 - NamedType 3359871277" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to send an e-mail to the customer to inform them that their order is ready to be collected?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Soll eine E-Mail an den Kunden gesendet werden, die darüber informiert, dass der Auftrag zur Abholung bereit ist?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailInhouseCollection - NamedType SendMailQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 2518774180 - NamedType 85527011" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-mail was sent.</source>
-          <target state="needs-translation"/>
+          <target state="translated">E-Mail wurde verschickt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailInhouseCollection - NamedType MailWasSentMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4183895827 - NamedType 3996564340" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no Item Request for this order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es gibt keine Artikelanforderung für diesen Auftrag.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailItemRequest - NamedType NoItemRequestErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4183895827 - NamedType 3359871277" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to send an e-mail to the customer to inform them about existing Item Requests?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Soll eine E-Mail an den Kunden gesendet werden, die über bestehende Artikelanforderungen informiert?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailItemRequest - NamedType SendMailQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4183895827 - NamedType 85527011" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-mail was sent.</source>
-          <target state="needs-translation"/>
+          <target state="translated">E-Mail wurde verschickt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method SendMailItemRequest - NamedType MailWasSentMsg</note>
         </trans-unit>
@@ -104429,13 +104429,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1349079434 - NamedType 3794945912" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location of the posted warehouse shipment (%1) does not match that of the current document (%2).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der Lagerort des gebuchten Warenausgangs (%1) passt nicht zu dem des aktuellen Belegs (%2).</target>
           <note from="Developer" annotates="general" priority="2">%1: Location Code, %2: Current Location Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method CheckPostedWhseShipment - NamedType LocationMismatchErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1349079434 - NamedType 1624101992" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Warehouse Shipment %1 is already marked as having been collected.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der gebuchte Warenausgang %1 ist bereits als "abgeholt" gekennzeichnet.</target>
           <note from="Developer" annotates="general" priority="2">%1: External Document No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method CheckPostedWhseShipment - NamedType AlreadyCollectedErr</note>
         </trans-unit>
@@ -104459,13 +104459,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 2029301961" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to finish the scan and process %1 line(s)?</source>
-          <target state="needs-adaptation">Wollen Sie den Paket Scan abschließen und %1 Paket(e) verarbeiten?</target>
+          <target state="translated">Wollen Sie den Paket Scan abschließen und %1 Zeile(n) verarbeiten?</target>
           <note from="Developer" annotates="general" priority="2">%1: Line Count</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method FinishPackageScan - NamedType ConfirmFinishQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 3370789730 - NamedType 1857732403" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are no lines to process.</source>
-          <target state="needs-adaptation">Es wurden keine Pakete gescannt.</target>
+          <target state="translated">Es gibt keine zu verarbeitenden Zeilen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method FinishPackageScan - NamedType NoPackagesMsg</note>
         </trans-unit>
@@ -104501,25 +104501,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1673862943 - NamedType 1531178868" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no posted warehouse shipment with no. %1.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es gibt keinen gebuchten Warenausgang mit der Nummer %1.</target>
           <note from="Developer" annotates="general" priority="2">%1: Posted Whse. Shipment Header No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertWhseShipmentFromScanfield - NamedType OrderNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1673862943 - NamedType 5479147" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scanned posted warehouse shipment is not marked for in-house collection.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der gescannte gebuchte Warenausgang ist nicht als Filialabholung gekennzeichnet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertWhseShipmentFromScanfield - NamedType NoInhouseCollectionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1673862943 - NamedType 995393901" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code %1 was already scanned.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Code %1 wurde bereits gescannt.</target>
           <note from="Developer" annotates="general" priority="2">%1: External Document No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertWhseShipmentFromScanfield - NamedType AlreadyScannedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1616692610 - Method 1673862943 - NamedType 3732338414" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code %1 was not scanned yet and cannot be cancelled.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Code %1 wurde noch nicht gescannt und kann nicht storniert werden.</target>
           <note from="Developer" annotates="general" priority="2">%1: External Document No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Package Scan Mgt. - Method InsertWhseShipmentFromScanfield - NamedType CancellationErr</note>
         </trans-unit>
@@ -106913,7 +106913,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 133127797 - NamedType 228619339" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location %1 cannot be used for Sales Channel %2 (check failed: "%3").</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort %1 kann nicht für Vertriebskanal %2 verwendet werden (Prüfung fehlgeschlagen: "%3").</target>
           <note from="Developer" annotates="general" priority="2">%1: Location Code, %2: Sales Channel Code, %3: Location field caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method CheckLocationForSalesChannel - NamedType LocationInvalidErr</note>
         </trans-unit>
@@ -124853,73 +124853,73 @@
         </trans-unit>
         <trans-unit id="Page 1139071211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Click &amp; Collect Activities</source>
-          <target state="needs-translation"/>
+          <target state="translated">Click &amp; Collect Aktivitäten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 266865850 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Orders</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufsaufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control OrderCues - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 3498702020 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Open Sales Orders for In-house Collection.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die offenen Verkaufsaufträge für Filialabholungen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Sales Orders for Collect - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 3498702020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open</source>
-          <target state="needs-translation"/>
+          <target state="translated">Offen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Sales Orders for Collect - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 506993686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Actions</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control ScanActions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Action 962006530 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open a new package scan document to process an in-house collection.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eine Filialabholung zu bearbeiten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Action Collect - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Action 962006530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collect</source>
-          <target state="needs-translation"/>
+          <target state="translated">Abholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Action Collect - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 3111251463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Shipments</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgänge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control WarehouseShipmentCues - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 341638548 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Posted Warehouse Shipments to be collected in-house.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die gebuchten Warenausgänge für Filialabholungen an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Posted WS to collect - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 341638548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted - to Collect</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gebucht - zur Abholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Posted WS to collect - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 2724015416 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Warehouse Shipments for In-house Collection to be picked.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Warenausgänge für Filialabholungen an, die kommissioniert werden können.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Warehouse Shipments to pick - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Control 2724015416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>To Pick</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zu kommissionieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Control Warehouse Shipments to pick - Property Caption</note>
         </trans-unit>
@@ -220067,7 +220067,7 @@
         </trans-unit>
         <trans-unit id="Page 157846238 - Control 1527563463 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the External Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Externe Belegnummer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Sub - Control External Document No. - Property ToolTip</note>
         </trans-unit>
@@ -220133,7 +220133,7 @@
         </trans-unit>
         <trans-unit id="Page 3445001534 - Control 1527563463 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the External Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Externe Belegnummer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Sub Arch - Control External Document No. - Property ToolTip</note>
         </trans-unit>
@@ -220199,19 +220199,19 @@
         </trans-unit>
         <trans-unit id="Page 3445001534 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeile</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Sub Arch - Action Line - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3445001534 - Action 1884120257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens the card page of the posted sales invoice for the selected line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Öffnet die Karte der gebuchten Verkaufsrechnung für die gewählte Zeile.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Sub Arch - Action NavigatePostedInvoice - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3445001534 - Action 1884120257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Invoice</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gebuchte Rechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Package Scan Sub Arch - Action NavigatePostedInvoice - Property Caption</note>
         </trans-unit>
@@ -257447,19 +257447,19 @@
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2587562825 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies that a Warehouse Shipment is created automatically on Release. Locations used in combination with this Sales Channel need to have the "Require Shipment" flag.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, dass bei Freigabe automatisch ein Warenausgang erzeugt wird. Lagerorte, die im Zusammenhang mit diesem Vertriebskanal verwendet werden, müssen das Kennzeichen "Warenausgang erforderlich" haben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Create Whse. Shpmt. on Release - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 3705000559 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Order Type (variable) to use when creating Sales Orders via the Sales Channel.</source>
-          <target state="needs-translation"/>
+          <source>Specifies the Order Type (variable) to use when creating Sales Orders via this Sales Channel.</source>
+          <target state="translated">Gibt die Auftragsart (variabel) an, die verwendet wird, wenn Aufträge über diesen Vertriebskanal angelegt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Default Order Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2109459519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Shipping Agent Code to use when creating Sales Orders via the Sales Channel.</source>
-          <target state="needs-translation"/>
+          <source>Specifies the Shipping Agent Code to use when creating Sales Orders via this Sales Channel.</source>
+          <target state="translated">Gibt den Zustellercode an, der verwendet wird, wenn Aufträge über diesen Vertriebskanal angelegt werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Default Shipping Agent Code - Property ToolTip</note>
         </trans-unit>
@@ -257471,19 +257471,19 @@
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 4079611692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies that the wares will be collected in-house, so they do not need to leave the store.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, dass die Ware in der Filiale abgeholt wird, und somit nicht verschickt werden muss.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control In-house Collection - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2311504318 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies that order types used in combination with this Sales Channel need to have the "Check Availability" flag.</source>
-          <target state="needs-translation"/>
+          <source>Specifies that orders created via this Sales Channel require an availability check before they can be released.</source>
+          <target state="translated">Legt fest, dass Aufträge, die über diesen Vertriebskanal angelegt werden, eine Verfügbarkeitsprüfung erfordern bevor sie freigegeben werden können.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Require Availability Check - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2783244067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether to send mails directly from Business Central.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Legt fest, ob E-Mails direkt aus Business Central heraus verschickt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Send Mails from BC - Property ToolTip</note>
         </trans-unit>
@@ -281621,7 +281621,7 @@
         </trans-unit>
         <trans-unit id="Report 2631959141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In-house Collection Info</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung Info</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN In-house Collection - Property Caption</note>
         </trans-unit>
@@ -282125,13 +282125,13 @@
         </trans-unit>
         <trans-unit id="Report 1534693167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Fail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Fehlgeschlagene Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Request Fail - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1887100761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Start</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gestartete Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Request Start - Property Caption</note>
         </trans-unit>
@@ -285017,7 +285017,7 @@
         </trans-unit>
         <trans-unit id="Report 1469430071 - ReportLabel 1029536196" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Externe Belegnummer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Picking Document FN - ReportLabel ExternalDocNo_Caption_Lbl</note>
         </trans-unit>
@@ -291035,7 +291035,7 @@
         </trans-unit>
         <trans-unit id="Report 437230258 - NamedType 3630968764" size-unit="char" translate="yes" xml:space="preserve">
           <source>The invoice has been paid.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Rechnung wurde bezahlt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Invoice Fashion - NamedType AlreadyPaidLbl</note>
         </trans-unit>
@@ -291245,7 +291245,7 @@
         </trans-unit>
         <trans-unit id="Report 437230258 - NamedType 3539596564" size-unit="char" translate="yes" xml:space="preserve">
           <source>The invoice has been partially paid. The remaining amount is %1</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Rechnung wurde teilweise bezahlt. Der Restbetrag ist %1</target>
           <note from="Developer" annotates="general" priority="2">%1=an amount</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Invoice Fashion - NamedType PartiallyPaidLbl</note>
         </trans-unit>
@@ -302627,13 +302627,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3704764655 - Action 2157294946 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2839142818">
           <source>Send an e-mail to the customer to inform them that their order is ready to be collected.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sendet eine E-Mail an den Kunden zur Information, dass der Auftrag abgeholt werden kann.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Posted Whse Shpt Ext - Action BET FN Send in-house collection mail - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3704764655 - Action 2157294946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2839142818">
           <source>Send in-house collection mail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sende Filialabholung E-Mail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Posted Whse Shpt Ext - Action BET FN Send in-house collection mail - Property Caption</note>
         </trans-unit>
@@ -307193,13 +307193,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3021069017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Item Requests</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelanforderungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Item Request - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3021069017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Item Requests</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelanforderungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Item Request - Property Caption</note>
         </trans-unit>
@@ -307229,7 +307229,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3376284734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Print/Send</source>
-          <target state="needs-adaptation">Drucken</target>
+          <target state="translated">Drucken/Senden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Print - Property Caption</note>
         </trans-unit>
@@ -307247,13 +307247,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 1086049070 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Send an e-mail to the customer to inform them about existing item requests.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sendet eine E-Mail an den Kunden, um über bestehende Artikelanforderungen zu informieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Send item request mail - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 1086049070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Send item request info mail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sende Artikelanforderung Info-Mail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Send item request mail - Property Caption</note>
         </trans-unit>
@@ -318023,13 +318023,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 4052634904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Collected</source>
-          <target state="needs-translation"/>
+          <target state="translated">Abgeholt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Collected - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 2972911771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Collection Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Abhol-Datum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Collection Date - Property Caption</note>
         </trans-unit>
@@ -318071,7 +318071,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 2631959141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN In-house Collection - Property Caption</note>
         </trans-unit>
@@ -325901,7 +325901,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 2293308213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Create Warehouse Shipment on Release</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstelle Warenausgang bei Freigabe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Create WS on Release - Property Caption</note>
         </trans-unit>
@@ -326009,7 +326009,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 2631959141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN In-house Collection - Property Caption</note>
         </trans-unit>
@@ -328211,7 +328211,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 1016333338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Quantity in Item Request</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge in Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Quantity in Request - Property Caption</note>
         </trans-unit>
@@ -331805,7 +331805,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 988468914 - Field 2631959141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN In-house Collection - Property Caption</note>
         </trans-unit>
@@ -332879,7 +332879,7 @@
         </trans-unit>
         <trans-unit id="Enum 2696867159 - EnumValue 1811704429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Email Doc. Entry Type - EnumValue Inh.Coll. - Property Caption</note>
         </trans-unit>
@@ -332897,13 +332897,13 @@
         </trans-unit>
         <trans-unit id="Enum 2696867159 - EnumValue 378415614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Fail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Fehlgeschlagene Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Email Doc. Entry Type - EnumValue Req.Fail - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2696867159 - EnumValue 1934598268 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Request Start</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gestartete Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Email Doc. Entry Type - EnumValue Req.Start - Property Caption</note>
         </trans-unit>
@@ -333329,7 +333329,7 @@
         </trans-unit>
         <trans-unit id="Enum 2847242786 - EnumValue 3452634612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In-house Collect</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Package Scan Type - EnumValue In-house Collect - Property Caption</note>
         </trans-unit>
@@ -334301,7 +334301,7 @@
         </trans-unit>
         <trans-unit id="EnumExtension 3665079878 - EnumValue 3016709124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1788069285">
           <source>In-house Collection</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialabholung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Rep Sel Usage Sales Ext - EnumValue BET FN Inh.Coll. - Property Caption</note>
         </trans-unit>
@@ -334313,19 +334313,19 @@
         </trans-unit>
         <trans-unit id="EnumExtension 3665079878 - EnumValue 4100157611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1788069285">
           <source>Item Request Fail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Fehlgeschlagene Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Rep Sel Usage Sales Ext - EnumValue BET FN Req.Fail - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3665079878 - EnumValue 4003054613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1788069285">
           <source>Item Request Start</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gestartete Artikelanforderung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Rep Sel Usage Sales Ext - EnumValue BET FN Req.Start - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 288892469 - EnumValue 3016709124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3528066925">
           <source>Inh.Coll.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Inh.Coll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Report Sel. Usage Ext. - EnumValue BET FN Inh.Coll. - Property Caption</note>
         </trans-unit>
@@ -334337,13 +334337,13 @@
         </trans-unit>
         <trans-unit id="EnumExtension 288892469 - EnumValue 4100157611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3528066925">
           <source>Req.Fail</source>
-          <target state="needs-translation"/>
+          <target state="translated">Req.Fail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Report Sel. Usage Ext. - EnumValue BET FN Req.Fail - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 288892469 - EnumValue 4003054613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3528066925">
           <source>Req.Start</source>
-          <target state="needs-translation"/>
+          <target state="translated">Req.Start</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Report Sel. Usage Ext. - EnumValue BET FN Req.Start - Property Caption</note>
         </trans-unit>
