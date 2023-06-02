@@ -29,12 +29,16 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         Inbound_L: Boolean;
         PostingType_L: Option Shipment,Receipt,WithoutTransit;
     begin
+        OnBeforePostTransferWithoutTransit(Rec);
+
         // Innercompany Umlagerungen: Es wird keine Umlagerung gebucht, sondern über VK- und EK-Rechnung gebucht.
         PostAsInnercompany_G := InnercompanyPostingMgt_LC.IsSalesNeeded(Rec, Inbound_L, PostingType_L::WithoutTransit);
         if PostAsInnercompany_G then
             InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(Rec, Inbound_L, PostingType_L::WithoutTransit);
 
         FashionPostShipment(Rec);
+
+        OnAfterPostTransferWithoutTransit(Rec, TransShptHeader_GT, TransRcptHeader_GT);
     end;
 
     var
@@ -425,7 +429,14 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         Item_LT: Record Item;
         Location_LT: Record Location;
         Location2_LT: Record Location;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostItemJnlLine(TransShptHeader2_PT, TransLine3_PT, TransShptLine2_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         // Post transfer
         CreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT);
         ItemJnlPostLine_GC.RunWithCheck(ItemJnlLine_GT);
@@ -805,6 +816,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransShptHeader_GT."BET FN Transfer To Zone Code" := TransferHeader_LT."BET FN Transfer To Zone Code";
 
         TransShptHeader_GT."BET FN General Bus Post Gr" := TransferHeader_LT."BET FN General Bus Post Gr";
+
+        OnBeforeInsertTransferShipmentHeader(TransferHeader_LT, TransShptHeader_GT);
+
         TransShptHeader_GT.Insert();
     end;
 
@@ -895,6 +909,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 PostWhseJnlLineForShipment(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G);
 
         end;
+
+        OnBeforeInsertTransferShipmentLine(TransShptHeader_LT, TransferLine_LT, TransShptLine_LT);
+
         TransShptLine_LT.Insert();
     end;
 
@@ -964,6 +981,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
         TransRcptHeader_GT."BET FN General Bus Post Gr" := TransferHeader_LT."BET FN General Bus Post Gr";
 
+        OnBeforeInsertTransferReceiptHeader(TransferHeader_LT, TransRcptHeader_GT);
+
         TransRcptHeader_GT.Insert();
     end;
 
@@ -1029,9 +1048,14 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
         TransRcptLine_GT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";
 
+        OnBeforeInsertTransferReceiptLine(TransRcptHeader_PT, TransferLine_PT, TransRcptLine_GT);
+
         TransRcptLine_GT.Insert();
 
         TransferLine_PT.Validate("Quantity Received", TransferLine_PT."Quantity Shipped");
+
+        OnBeforeModifyTransferReceiptLine(TransRcptHeader_PT, TransferLine_PT, TransRcptLine_GT);
+
         TransferLine_PT.Modify();
 
         if WhsePostingReceipt_G then begin
@@ -1053,5 +1077,44 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostTransferWithoutTransit(var TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostTransferWithoutTransit(var TransferHeader: Record "Transfer Header"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferReceiptHeader: Record "Transfer Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferShipmentHeader(TransferHeader: Record "Transfer Header"; var TransferShipmentHeader: Record "Transfer Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferReceiptHeader(TransferHeader: Record "Transfer Header"; var TransferReceiptHeader: Record "Transfer Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferShipmentLine(TransferShipmentHeader: Record "Transfer Shipment Header"; TransferLine: Record "Transfer Line"; var TransferShipmentLine: Record "Transfer Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferReceiptLine(TransferReceiptHeader: Record "Transfer Receipt Header"; TransferLine: Record "Transfer Line"; var TransferReceiptLine: Record "Transfer Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTransferReceiptLine(TransferReceiptHeader: Record "Transfer Receipt Header"; TransferLine: Record "Transfer Line"; var TransferReceiptLine: Record "Transfer Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemJnlLine(TransferShipmentHeader: Record "Transfer Shipment Header"; TransferLine: Record "Transfer Line"; TransferShipmentLine: Record "Transfer Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
