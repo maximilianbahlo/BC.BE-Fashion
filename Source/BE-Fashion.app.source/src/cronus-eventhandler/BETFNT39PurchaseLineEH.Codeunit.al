@@ -19,9 +19,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
                 // [commission] Create sales commission lines for purchase line.
                 CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
 
-                // [component-providing] Create or update Purchase Component Line.
-                ProductionMgt_LC.CreateOrUpdateProductionCompLine(Rec, Rec, RunTrigger);
-
                 // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TracePurchaseLineOnInsert(Rec);
             end;
@@ -32,10 +29,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     var
         PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
     begin
-        if not Rec.IsTemporary() then
-            // [component-providing] Create or update Purchase Component Line.
-            if RunTrigger then
-                PurchaseComponentMgt_LC.CreateOrUpdateProductionCompLine(Rec, xRec, RunTrigger);
+        if not Rec.IsTemporary() then;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnBeforeDeleteEvent', '', false, false)]
@@ -134,6 +128,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
     begin
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document.
@@ -141,6 +136,9 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
             // [cronus-object-functions] Perform FN checks.
             PurchaseLineFunctions_LC.CheckItemNo(Rec, xRec, CurrFieldNo);
+
+            // [component-providing] Create or update Purchase Component Line.
+            BETFNPurchaseComponentMgt.CreateOrUpdateProductionCompLine2(Rec, xRec, CurrFieldNo);
         end;
     end;
 
@@ -186,6 +184,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
     begin
         if not Rec.IsTemporary() then begin
             // [component-providing] Set "Amount (LCY)" to zero if amount/quantity is zero.
@@ -196,6 +195,9 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
             // [invoiced-qty] Update "Quantity in Cr. Memo".
             BETFNInvoicedQtyMgt.UpdateQuantityInCrMemo(Rec, xRec);
+
+            // [component-providing] Create or update Purchase Component Line.
+            BETFNPurchaseComponentMgt.CreateOrUpdateProductionCompLine2(Rec, xRec, CurrFieldNo);
         end;
     end;
 
@@ -299,6 +301,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
     begin
         if not Rec.IsTemporary() then begin
             // [cronus-object-functions] Set FN fields after variant validation.
@@ -306,6 +309,9 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
             // [cronus-object-functions] Calc Gross Sales Price.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForVariantCode(Rec, xRec);
+
+            // [component-providing] Create or update Purchase Component Line.
+            BETFNPurchaseComponentMgt.CreateOrUpdateProductionCompLine2(Rec, xRec, CurrFieldNo);
         end;
     end;
 
@@ -443,6 +449,24 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             StatusCheckSuspended := false;
             IsHandled := false;
         end;
+    end;
+
+    //OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY 
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY', '', false, false)]
+
+    local procedure OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY_FN(var PurchaseLine: Record "Purchase Line")
+    var
+        BETFNStandardUnitCost: Record "BET FN Standard Unit Cost";
+        BETFNUnitCostMgt: Codeunit "BET FN Unit Cost Mgt.";
+    begin
+        if BETFNUnitCostMgt.GetFNUnitCost(PurchaseLine."No.",
+                                        PurchaseLine."BET FN Colour",
+                                        PurchaseLine."Variant Code",
+                                        PurchaseLine."Order Date",
+                                        PurchaseLine."BET FN Order Season",
+                                        BETFNStandardUnitCost)
+        then
+            PurchaseLine."Unit Cost (LCY)" := BETFNStandardUnitCost."Unit Cost (LCY)";
     end;
 }
 

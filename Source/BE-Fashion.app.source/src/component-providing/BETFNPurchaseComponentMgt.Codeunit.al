@@ -12,6 +12,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
+    [Obsolete('Replaced by CreateOrUpdateProductionCompLine2()', '22.0')]
     procedure CreateOrUpdateProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; RunTrigger_P: Boolean)
     var
         Item_LT: Record Item;
@@ -132,6 +133,158 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                 PurchaseComponentLine_LT.Validate("Component Quantity");
                 PurchaseComponentLine_LT.Modify();
             end;
+        until ProductionBOMLine_LT.Next() = 0;
+    end;
+
+    procedure CreateOrUpdateProductionCompLine2(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        Item_LT: Record Item;
+        ProvidingSetup_LT: Record "BET FN Providing Setup";
+        ProductionBOMHeader_LT: Record "Production BOM Header";
+        ProductionBOMLine_LT: Record "Production BOM Line";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        LineNo_L: Integer;
+        IsHandled: Boolean;
+        ExistPurchCompLine: Boolean;
+        OnlyQtyIsChanged: Boolean;
+    begin
+        //Änderung erfolgt im falschen Mandanten, und muss nicht ausgeführt werden
+        if (PurchaseLine_PT."BET FN Intercompany Dest No" <> '') and (PurchaseLine_PT."BET FN Intercompany Dest Co" = CompanyName()) then
+            exit;
+
+        if PurchaseLine_PT."Document Type" <> PurchaseLine_PT."Document Type"::Order then
+            exit;
+
+        if (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) and (xPurchaseLine_PT.Type <> xPurchaseLine_PT.Type::Item) then
+            exit;
+
+        if not ProvidingSetup_LT.Get() then
+            exit;
+
+        if not ProvidingSetup_LT."Component Providing active" then
+            exit;
+
+        //if Changed the Item Attributes, then delete the production bom line
+        if CurrFieldNo in [PurchaseLine_PT.FieldNo("Variant Code"), PurchaseLine_PT.FieldNo("BET FN Colour"),
+                           PurchaseLine_PT.FieldNo("BET FN Size"), PurchaseLine_PT.FieldNo("BET FN Size Run")
+                           , PurchaseLine_PT.FieldNo("No.")]
+        then
+            if PurchaseLine_PT."Variant Code" <> xPurchaseLine_PT."Variant Code" then
+                DeleteProductionCompLine(PurchaseLine_PT, true, false);
+
+        if (PurchaseLine_PT."No." = '') or (PurchaseLine_PT."Variant Code" = '') then
+            exit;
+
+        //exists Purchase component lines, then only updated the qty. values 
+        PurchaseComponentLine_LT.Reset();
+        PurchaseComponentLine_LT.SetCurrentKey("Document Type", "Document No.", "Document Line No.", "Line No.");
+        PurchaseComponentLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        PurchaseComponentLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        PurchaseComponentLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+        ExistPurchCompLine := not PurchaseComponentLine_LT.IsEmpty();
+
+        if (PurchaseLine_PT.Type = xPurchaseLine_PT.Type) and
+            (PurchaseLine_PT."No." = xPurchaseLine_PT."No.") and
+            (PurchaseLine_PT."Variant Code" = xPurchaseLine_PT."Variant Code") and
+            (PurchaseLine_PT.Quantity = xPurchaseLine_PT.Quantity) and
+            (ExistPurchCompLine)
+        then
+            exit;
+
+        OnlyQtyIsChanged := (PurchaseLine_PT.Type = xPurchaseLine_PT.Type) and
+                         (PurchaseLine_PT."No." = xPurchaseLine_PT."No.") and
+                         (PurchaseLine_PT."Variant Code" = xPurchaseLine_PT."Variant Code") and
+                         (PurchaseLine_PT.Quantity <> xPurchaseLine_PT.Quantity) and
+                         (ExistPurchCompLine);
+
+        if OnlyQtyIsChanged then begin
+            UpdateValuesPerPurchaseLineOnPurchCompLine(PurchaseLine_PT, xPurchaseLine_PT);
+            exit;
+        end;
+
+        if (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) or
+           (PurchaseLine_PT."No." = '') or
+           (PurchaseLine_PT."Variant Code" = '')
+        then
+            exit;
+
+        Item_LT.Get(PurchaseLine_PT."No.");
+        if Item_LT."Production BOM No." = '' then
+            exit;
+
+        IsHandled := false;
+        OnAfterCheckBeforeStart(PurchaseLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
+        OnBeforeGetProductionBomHeader(ProductionBOMHeader_LT, PurchaseLine_PT, IsHandled);
+        if not IsHandled then begin
+            ProductionBOMHeader_LT.Get(Item_LT."Production BOM No.");
+            ProductionBOMHeader_LT.TestField("BET FN Model No", Item_LT."No.");
+            ProductionBOMHeader_LT.TestField("Unit of Measure Code", PurchaseLine_PT."Unit of Measure Code");
+            ProductionBOMHeader_LT.TestField(Status, ProductionBOMHeader_LT.Status::Certified);
+        end;
+
+        ProductionBOMHeader_LT.TestField("No.");
+
+        ProductionBOMLine_LT.Reset();
+        ProductionBOMLine_LT.SetRange("Production BOM No.", ProductionBOMHeader_LT."No.");
+        ProductionBOMLine_LT.SetRange("Version Code", '');   //Achtung
+        ProductionBOMLine_LT.SetRange("BET FN Model No", PurchaseLine_PT."No.");
+        ProductionBOMLine_LT.SetRange("BET FN Model Variant", PurchaseLine_PT."Variant Code");
+        ProductionBOMLine_LT.SetRange("BET FN Will Be Provided", true);
+        ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
+        OnAfterFilterProductionBOMLine(ProductionBOMLine_LT);
+        if ProductionBOMLine_LT.IsEmpty() then
+            exit;
+        ProductionBOMLine_LT.FindSet(true);
+
+        Clear(LineNo_L);
+        PurchaseComponentLine_LT.Reset();
+        PurchaseComponentLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        PurchaseComponentLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        PurchaseComponentLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+        OnAfterFilterPurchaseComponentLine(PurchaseComponentLine_LT, PurchaseLine_PT);
+        if PurchaseComponentLine_LT.FindLast() then
+            LineNo_L := PurchaseComponentLine_LT."Line No.";
+
+        repeat
+            PurchaseComponentLine_LT.Reset();
+            PurchaseComponentLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+            PurchaseComponentLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+            PurchaseComponentLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+            PurchaseComponentLine_LT.SetRange("Production BOM No.", ProductionBOMLine_LT."Production BOM No.");
+            PurchaseComponentLine_LT.SetRange("Production BOM Version Code", ProductionBOMLine_LT."Version Code");
+            PurchaseComponentLine_LT.SetRange("Production BOM Line No.", ProductionBOMLine_LT."Line No.");
+            OnAfterFilterPurchaseComponentLine(PurchaseComponentLine_LT, PurchaseLine_PT);
+
+            if not PurchaseComponentLine_LT.FindFirst() then begin
+                LineNo_L += 10000;
+
+                PurchaseComponentLine_LT.Reset();
+                PurchaseComponentLine_LT.Init();
+                PurchaseComponentLine_LT."Document Type" := PurchaseLine_PT."Document Type";
+                PurchaseComponentLine_LT."Document No." := PurchaseLine_PT."Document No.";
+                PurchaseComponentLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
+                PurchaseComponentLine_LT."Line No." := LineNo_L;
+                InitValuesFromPurchaseLine(PurchaseComponentLine_LT, PurchaseLine_PT, false);
+                PurchaseComponentLine_LT.Insert(); //not true, because the double call of fct. InitValuesFromPurchaseLine, only for manualy lines
+
+                PurchaseComponentLine_LT."Production BOM No." := ProductionBOMLine_LT."Production BOM No.";
+                PurchaseComponentLine_LT."Production BOM Version Code" := ProductionBOMLine_LT."Version Code";
+                PurchaseComponentLine_LT."Production BOM Line No." := ProductionBOMLine_LT."Line No.";
+
+                PurchaseComponentLine_LT.Validate("Item No.", ProductionBOMLine_LT."No.");
+                PurchaseComponentLine_LT.Validate("Variant Code", ProductionBOMLine_LT."Variant Code");
+                PurchaseComponentLine_LT."Manual changed" := false;
+                PurchaseComponentLine_LT."Component Quantity" := ProductionBOMLine_LT."Quantity per";
+                PurchaseComponentLine_LT."Original Component Quantity" := PurchaseComponentLine_LT."Component Quantity";
+                PurchaseComponentLine_LT.Validate("Component Quantity");
+                OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine_LT, ProductionBOMLine_LT, ProductionBOMHeader_LT, PurchaseLine_PT);
+                PurchaseComponentLine_LT.Modify();
+            end;
+
+            UpdatePurchaseComponentValue(PurchaseComponentLine_LT, PurchaseLine_PT, xPurchaseLine_PT);
         until ProductionBOMLine_LT.Next() = 0;
     end;
 
@@ -491,5 +644,260 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             PurchaseLine_PT.Modify();
         end;
     end;
-}
 
+    procedure InitValuesFromPurchaseLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; RunTrigger: Boolean)
+    var
+        Vendor: Record Vendor;
+        ProvidingSetup: Record "BET FN Providing Setup";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+    begin
+
+        ProvidingSetup.Get();
+        ProvidingSetup.TestField("Prod. Component Location Code");
+
+        if BETFNPurchaseComponentLine."Manual Created" then
+            PurchaseLine.Get(BETFNPurchaseComponentLine."Document Type", BETFNPurchaseComponentLine."Document No.", BETFNPurchaseComponentLine."Document Line No."); //Line are exists
+
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+        Vendor.TestField("BET FN Prodctn Comp Loc Code");
+
+        BETFNPurchaseComponentLine."Purchase Quantity" := PurchaseLine.Quantity;
+        BETFNPurchaseComponentLine."Purchase Quantity (Base)" := PurchaseLine."Quantity (Base)";
+        BETFNPurchaseComponentLine."Purchase Outstanding Qty." := PurchaseLine."Outstanding Quantity";
+        BETFNPurchaseComponentLine."Purch. Outstanding Qty. (Base)" := PurchaseLine."Outstanding Qty. (Base)";
+        BETFNPurchaseComponentLine."Providing Date" := PurchaseLine."BET FN Component Providing D";
+        BETFNPurchaseComponentLine."Component Location Code" := ProvidingSetup."Prod. Component Location Code";
+        BETFNPurchaseComponentLine."Vendor Component Location Code" := Vendor."BET FN Prodctn Comp Loc Code";
+        BETFNPurchaseComponentLine."Model No." := PurchaseLine."No.";
+        BETFNPurchaseComponentLine."Model Variant Code" := PurchaseLine."Variant Code";
+
+        if BETFNPurchaseComponentLine."Manual Created" then begin
+            PurchaseComponentLine_LT.Reset();
+            PurchaseComponentLine_LT.SetRange("Document Type", BETFNPurchaseComponentLine."Document Type");
+            PurchaseComponentLine_LT.SetRange("Document No.", BETFNPurchaseComponentLine."Document No.");
+            PurchaseComponentLine_LT.SetRange("Document Line No.", BETFNPurchaseComponentLine."Document Line No.");
+            if not PurchaseComponentLine_LT.FindLast() then
+                Clear(PurchaseComponentLine_LT);
+
+            BETFNPurchaseComponentLine."Line No." := PurchaseComponentLine_LT."Line No." + 10000;
+        end;
+    end;
+
+    local procedure UpdateValuesPerPurchaseLineOnPurchCompLine(PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+    begin
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetCurrentKey("Document Type", "Document No.", "Document Line No.", "Line No.");
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+        BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+        BETFNPurchaseComponentLine.FindSet(); //kann auch mit if, abwarten ;)
+        repeat
+            UpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine);
+        until BETFNPurchaseComponentLine.Next() = 0;
+    end;
+
+    local procedure UpdatePurchaseComponentValue(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    var
+        QtyChange: Boolean;
+        CancelQtyChange: Boolean;
+        OverShipQtyChange: Boolean;
+    begin
+        Clear(QtyChange);
+        Clear(CancelQtyChange);
+        Clear(OverShipQtyChange);
+
+        QtyChange := PurchaseLine.Quantity <> xPurchaseLine.Quantity;
+        CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity";
+        OverShipQtyChange := PurchaseLine."BET FN Quantity To Overship" <> xPurchaseLine."BET FN Quantity To Overship";
+
+        if QtyChange or CancelQtyChange or OverShipQtyChange then begin
+            if not (CancelQtyChange or OverShipQtyChange) then begin
+                BETFNPurchaseComponentLine.TestField("Quantity Provided", 0);
+                BETFNPurchaseComponentLine.TestField("Consumed Quantity", 0);
+            end;
+            BETFNPurchaseComponentLine."Purchase Quantity" := PurchaseLine.Quantity;
+            BETFNPurchaseComponentLine."Purchase Quantity (Base)" := PurchaseLine."Quantity (Base)";
+            BETFNPurchaseComponentLine."Purchase Outstanding Qty." := PurchaseLine."Outstanding Quantity";
+            BETFNPurchaseComponentLine."Purch. Outstanding Qty. (Base)" := PurchaseLine."Outstanding Qty. (Base)";
+
+            if CancelQtyChange then
+                BETFNPurchaseComponentLine."Canceled Qty. to Provide" := BETFNPurchaseComponentLine."Component Quantity" * PurchaseLine."BET FN Canceled Quantity";
+
+            if OverShipQtyChange then //dont change Quantity, because the Quantity was shipped to the producer , only reduce the component quantity for the Consumpation..
+                BETFNPurchaseComponentLine.Validate(Quantity)
+            else
+                BETFNPurchaseComponentLine.Validate("Component Quantity");
+            BETFNPurchaseComponentLine.Modify();
+        end;
+
+    end;
+
+    procedure UpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; AskConfirm: Boolean)
+    var
+        PurchaseLine: Record "Purchase Line";
+        ConfirmUpdatePurchCompQST: Label 'Do you want to update the purchase components?';
+        CanceledbyUserErr: Label 'Canceled by User.';
+        BomListWasUpdatedMsg: Label 'Purchase Components was updated';
+    begin
+        //Called from Purchase Header
+
+        PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::Order);
+        PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
+        if AskConfirm then begin
+            if not Confirm(ConfirmUpdatePurchCompQST, true) then
+                Error(CanceledbyUserErr);
+        end;
+
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.FindSet(true);
+        repeat
+            UpdatePurchaseComponentLines(PurchaseLine, false);
+        until PurchaseLine.Next() = 0;
+
+        if AskConfirm then
+            Message(BomListWasUpdatedMsg);
+    end;
+
+    procedure UpdatePurchaseComponentLines(var PurchaseLine: Record "Purchase Line"; AskConfirm: Boolean)
+    var
+        xPurchaseLine: Record "Purchase Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
+        CanceledbyUserErr: Label 'Canceled by User.';
+        UpdateBomListLbl: Label 'Update Bom List.';
+        BomListWasUpdatedMsg: Label 'Purchase Components was updated';
+    begin
+        //Called from Purchase Header or possible from Purchase line
+        if AskConfirm then
+            if not Confirm(ConfirmUpdatePurchCompQst, true) then
+                Error(CanceledbyUserErr);
+
+        PurchaseLine.FindSet(true);
+        BETFNDialogMgt.OpenDialog(PurchaseLine.Count(), UpdateBomListLbl);
+        repeat
+            BETFNDialogMgt.UpdateDialog(0);
+            PurchaseLine.TestField("Document Type", PurchaseLine."Document Type"::Order);
+            PurchaseLine.TestField(Type, PurchaseLine.Type::Item);
+            DeleteProductionCompLine(PurchaseLine, true, false);
+            CreateOrUpdateProductionCompLine2(PurchaseLine, xPurchaseLine, 0);
+        until PurchaseLine.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
+
+        if AskConfirm then
+            Message(BomListWasUpdatedMsg);
+    end;
+
+    procedure UpdateQuantityOnPurchaseComponentLine(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; AskConfirm: Boolean; NewValueByExternalCall: Decimal)
+    var
+        BETFNPurchaseComponentLine2: Record "BET FN Purchase Component Line";
+        BETFNPurchCompDialog: Page "BET FN Purch.Comp.Dialog";
+        TotalOriginalComponentQty: Decimal;
+        MyDecimal: Decimal;
+        GetNewQtyQst: Label 'Please enter a new quantity (in %4) for item variant: \%1 - %2 - %3:\Old quantity is %5 %6  #1######';
+        AllocateQtyOnPurchCompQst: Label 'Do you want to distribute the new quantity %1 in %2 now?\Continue?', Comment = '%1: New Quantity, %2: Unit of Measure Code';
+        WrongInputErr: Label 'The input was incorrect. Please enter a decimal value.';
+        CanceledByUserErr: Label 'Canceled by User.';
+        QtyProvidedNotZeroErr: Label 'Quantity Provided must be zero.';
+        DialogPageLbl: Label 'Input Dialog';
+        NewComponentQty: Decimal;
+        NewTotalComponentQty: Decimal;
+        Percent: Decimal;
+        OutstandingQty: Decimal;
+
+    //Bitte geben Sie ein neue Menge (in %4) für Artikelvariante an: \%1 - %2 - %3:\Alte Menge beträgt %5 %6
+    begin
+        //User stands on a material variant, he gets the quantities displayed, these are then distributed proportionally to the other purchase component lines
+        //focus here are outer fabrics that get a new amount for these models
+        BETFNPurchaseComponentLine2.Reset();
+        BETFNPurchaseComponentLine2.SetRange("Document Type", BETFNPurchaseComponentLine."Document Type");
+        BETFNPurchaseComponentLine2.SetRange("Document No.", BETFNPurchaseComponentLine."Document No.");
+        BETFNPurchaseComponentLine2.SetRange("Item No.", BETFNPurchaseComponentLine."Item No.");
+        BETFNPurchaseComponentLine2.SetRange("Colour Code", BETFNPurchaseComponentLine."Colour Code");
+        BETFNPurchaseComponentLine2.SetRange("Size Run", BETFNPurchaseComponentLine."Size Run");
+        BETFNPurchaseComponentLine2.SetRange(Size, BETFNPurchaseComponentLine.Size);
+        BETFNPurchaseComponentLine2.CalcSums(Quantity, "Quantity Provided");
+
+        //check that nothing ist provided
+        if BETFNPurchaseComponentLine2."Quantity Provided" > 0 then
+            Error(QtyProvidedNotZeroErr);
+
+        TotalOriginalComponentQty := Round(BETFNPurchaseComponentLine2.Quantity, 0.01);
+        if AskConfirm then begin
+            Clear(BETFNPurchCompDialog);
+            BETFNPurchCompDialog.SetQuantity(TotalOriginalComponentQty);
+            BETFNPurchCompDialog.LookupMode := true;
+            BETFNPurchCompDialog.Caption(DialogPageLbl);
+            if BETFNPurchCompDialog.RunModal() <> Action::LookupOK then
+                Error(CanceledByUserErr);
+
+            BETFNPurchCompDialog.GetQuantityFromUser(MyDecimal);
+        end else
+            MyDecimal := NewValueByExternalCall;
+
+        if MyDecimal < 0 then
+            Error(WrongInputErr);
+
+        if AskConfirm then
+            if not Confirm(AllocateQtyOnPurchCompQst, true, MyDecimal, BETFNPurchaseComponentLine."Unit of Measure Code") then
+                Error(CanceledByUserErr);
+
+        //now allocate 
+        Clear(NewComponentQty);
+        Clear(NewTotalComponentQty);
+        BETFNPurchaseComponentLine2.FindSet(true);
+        repeat
+            Percent := BETFNPurchaseComponentLine2.Quantity / TotalOriginalComponentQty;
+            NewComponentQty := Round(Percent * MyDecimal, 0.01);
+
+            BETFNPurchaseComponentLine2.Validate(Quantity, NewComponentQty);
+            BETFNPurchaseComponentLine2.Modify();
+            NewTotalComponentQty += BETFNPurchaseComponentLine2.Quantity;
+
+        until BETFNPurchaseComponentLine2.Next() = 0;
+
+        //Outstanding qty after allocate because the rounding (negativ and positiv)
+        OutstandingQty := MyDecimal - NewTotalComponentQty;
+        if OutstandingQty = 0 then
+            exit;
+
+        //sort by the largest quantity
+        BETFNPurchaseComponentLine2.SetCurrentKey(Quantity);
+        BETFNPurchaseComponentLine2.SetAscending(Quantity, false);
+        BETFNPurchaseComponentLine2.FindSet(true);
+        BETFNPurchaseComponentLine2.Validate(Quantity, BETFNPurchaseComponentLine2.Quantity + OutstandingQty);
+
+        BETFNPurchaseComponentLine2.Modify();
+    end;
+
+    //Integrationsevents
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckBeforeStart(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterProductionBOMLine(var ProductionBOMLine: Record "Production BOM Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPurchaseComponentLine(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetProductionBomHeader(var ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line"; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+}

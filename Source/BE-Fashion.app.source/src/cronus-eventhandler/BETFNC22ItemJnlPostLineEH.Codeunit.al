@@ -154,5 +154,25 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         // [cronus-object-functions] FN-Felder füllen in ItemApplnEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertApplEntry(ItemApplicationEntry, GlobalItemLedgerEntry, OldItemLedgerEntry);
     end;
+
+    //OnBeforeRetrieveCostPerUnit //Copy & Paste from CU22
+    //We got the Unit Cost from Standard FN UnitCost and he take them from ItemJournalLine instead of from Item or SKU
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeRetrieveCostPerUnit', '', false, false)]
+    local procedure OnBeforeRetrieveCostPerUnit_FN(ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; var IsHandled: Boolean)
+    var
+        Item: Record Item;
+    begin
+        Item.Get(ItemJournalLine."Item No.");
+        if (Item."Costing Method" = Item."Costing Method"::Standard) and
+            (ItemJournalLine."Value Entry Type" = ItemJournalLine."Value Entry Type"::"Direct Cost") and
+            (ItemJournalLine."Item Charge No." = '') and
+            (ItemJournalLine."Applies-from Entry" = 0) and
+            not ItemJournalLine.Adjustment
+
+        then begin
+            UnitCost := ItemJournalLine."Unit Cost";
+            IsHandled := true;
+        end;
+    end;
 }
 

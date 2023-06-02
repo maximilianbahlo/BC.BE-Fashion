@@ -43,4 +43,19 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             }
         }
     }
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Rec."BET FN Base BOM" := true;
+    end;
+
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    begin
+        Rec."BET FN Base BOM" := true;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Rec.FilterGroup(6);
+        Rec.SetRange("BET FN Base BOM", true);
+    end;
 }

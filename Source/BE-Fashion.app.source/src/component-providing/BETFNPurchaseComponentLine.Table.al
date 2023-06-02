@@ -544,47 +544,14 @@ table 5407831 "BET FN Purchase Component Line"
     trigger OnDelete()
     begin
         TestProviding();
-        if not "Manual Created" then
-            TestField("Manual changed", false);
     end;
 
     trigger OnInsert()
     var
-        Vendor_LT: Record Vendor;
         PurchaseLine_LT: Record "Purchase Line";
-        ProvidingSetup_LT: Record "BET FN Providing Setup";
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
     begin
-
-        ProvidingSetup_LT.Get();
-        ProvidingSetup_LT.TestField("Prod. Component Location Code");
-
-        PurchaseLine_LT.Get("Document Type", "Document No.", "Document Line No.");
-
-        Vendor_LT.Get(PurchaseLine_LT."Buy-from Vendor No.");
-        Vendor_LT.TestField("BET FN Prodctn Comp Loc Code");
-
-        "Purchase Quantity" := PurchaseLine_LT.Quantity;
-        "Purchase Quantity (Base)" := PurchaseLine_LT."Quantity (Base)";
-        "Purchase Outstanding Qty." := PurchaseLine_LT."Outstanding Quantity";
-        "Purch. Outstanding Qty. (Base)" := PurchaseLine_LT."Outstanding Qty. (Base)";
-        "Providing Date" := PurchaseLine_LT."BET FN Component Providing D";
-        "Component Location Code" := ProvidingSetup_LT."Prod. Component Location Code";
-        "Vendor Component Location Code" := Vendor_LT."BET FN Prodctn Comp Loc Code";
-        "Model No." := PurchaseLine_LT."No.";
-        "Model Variant Code" := PurchaseLine_LT."Variant Code";
-
-        if "Manual Created" then begin
-            PurchaseComponentLine_LT.Reset();
-            PurchaseComponentLine_LT.SetRange("Document Type", "Document Type");
-            PurchaseComponentLine_LT.SetRange("Document No.", "Document No.");
-            PurchaseComponentLine_LT.SetRange("Document Line No.", "Document Line No.");
-            if not PurchaseComponentLine_LT.FindLast() then
-                Clear(PurchaseComponentLine_LT);
-
-            "Line No." := PurchaseComponentLine_LT."Line No." + 10000;
-        end;
-
+        BETFNPurchaseComponentMgt.InitValuesFromPurchaseLine(Rec, PurchaseLine_LT, true);
         TestPurchStatus();
     end;
 

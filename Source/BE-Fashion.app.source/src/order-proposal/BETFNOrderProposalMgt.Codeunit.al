@@ -7,7 +7,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     // BEDAV USC 14.10.14 Korrektur in Fkt. BuildBuffer vorgenommen
     // beterna MTH 17.08.18 KBS
     // beterna MTH 10.09.18 Umstellung auf Basismengen
-
+    // beterna BF SFI 28.04.23 Komponenten, nicht mehr über alle Artikel, sondern nur über die Basis der Bestellkomp. Mengen
 
     trigger OnRun()
     begin
@@ -334,14 +334,15 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         UnitofMeasureManagement_LC: Codeunit "Unit of Measure Management";
         SalesLineOrdProp_LQ: Query "BET FN Sales Line Ord Prpsl";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
+        BETFNPurchCompOrdPrps: Query "BET FN Purch Comp Ord Prps";
         LineNo_L: Integer;
     begin
         if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Model, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
             // beterna MTH 17.08.18
             if OrderProposalHeader_PT."Sales Orders until Ship.-Date" <> 0D then
                 SalesLineOrdProp_LQ.SetFilter(ShipmenDateFilter, '..%1', OrderProposalHeader_PT."Sales Orders until Ship.-Date");
-            if OrderProposalHeader_PT."Location Filter" <> '' then
-                SalesLineOrdProp_LQ.SetFilter(LocationFilter, OrderProposalHeader_PT."Location Filter");
+            //if OrderProposalHeader_PT."Location Filter" <> '' then
+            //    SalesLineOrdProp_LQ.SetFilter(LocationFilter, OrderProposalHeader_PT."Location Filter");
             if OrderProposalHeader_PT."Order Season Filter" <> '' then
                 SalesLineOrdProp_LQ.SetFilter(OrderSaesonFilter, OrderProposalHeader_PT."Order Season Filter");
             if OrderProposalHeader_PT."Item Category Filter" <> '' then
@@ -385,7 +386,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 OrderProposalLine_PTT."Outs. Qty. Sales Order (Base)" := SalesLineOrdProp_LQ.SumOutstandingQuantitySales;
                 // beterna MTH 17.08.18...
                 Item_LT.Get(OrderProposalLine_PTT."Item No.");
-                OrderProposalLine_PTT."Component Line" := Item_LT."BET FN Ingredient";
+                OrderProposalLine_PTT."Component Line" := false;
                 // ...beterna MTH 17.08.18
                 Clear(InventoryPerLocation_LQ);
                 // beterna CLI 20.05.2020 #1238...
@@ -413,80 +414,81 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             ProvidingSetup_LT.Get();
             ProvidingSetup_LT.TestField("Prod. Component Location Code");
 
-            Item_LT.Reset();
-            Item_LT.SetRange("BET FN Ingredient", true);
+            // beterna BF SFI 28.04.23 basis are the purch. comp. line, not all item or Variants --> Performance
+            Clear(BETFNPurchCompOrdPrps);
+            BETFNPurchCompOrdPrps.SetFilter(Component_Location_Code, ProvidingSetup_LT."Prod. Component Location Code");
+            //if OrderProposalHeader_PT."Location Filter" <> '' then
+            //    BETFNPurchCompOrdPrps.SetFilter(Component_Location_Code, OrderProposalHeader_PT."Location Filter");
             if OrderProposalHeader_PT."Item Category Filter" <> '' then
-                Item_LT.SetFilter("Item Category Code", OrderProposalHeader_PT."Item Category Filter");
+                BETFNPurchCompOrdPrps.SetFilter(ItemCategoryFilter, OrderProposalHeader_PT."Item Category Filter");
             if OrderProposalHeader_PT."Item No. Filter" <> '' then
-                Item_LT.SetFilter("No.", OrderProposalHeader_PT."Item No. Filter");
+                BETFNPurchCompOrdPrps.SetFilter(ItemNo, OrderProposalHeader_PT."Item No. Filter");
             if OrderProposalHeader_PT."Item No. 2 Filter" <> '' then
-                Item_LT.SetFilter("No. 2", OrderProposalHeader_PT."Item No. 2 Filter");
+                BETFNPurchCompOrdPrps.SetFilter(ItemNo2, OrderProposalHeader_PT."Item No. 2 Filter");
             if OrderProposalHeader_PT."Vendor Filter" <> '' then
-                Item_LT.SetFilter("Vendor No.", OrderProposalHeader_PT."Vendor Filter");
-            if Item_LT.FindSet(false) then
-                repeat
-                    Item_LT.TestField("Purch. Unit of Measure");    // beterna MTH 10.09.18
+                BETFNPurchCompOrdPrps.SetFilter(Component_Buy_from_Vendor_No_, OrderProposalHeader_PT."Vendor Filter");
 
-                    ItemVariant_LT.Reset();
-                    ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
-                    if ItemVariant_LT.FindSet() then
-                        repeat
-                            OrderProposalLine_PTT.Reset();
-                            OrderProposalLine_PTT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
-                            OrderProposalLine_PTT.SetRange("Item No.", ItemVariant_LT."Item No.");
-                            OrderProposalLine_PTT.SetRange("Variant Code", ItemVariant_LT.Code);
-                            OrderProposalLine_PTT.SetRange("Location Code", ProvidingSetup_LT."Prod. Component Location Code");
-                            if OrderProposalLine_PTT.IsEmpty() then begin
-                                OrderProposalLine_PTT.Reset();
+            //TODO ??? BETFNPurchCompOrdPrps.SetRange(Document_Type, BETFNPurchCompOrdPrps.Document_Type::Order);
+            BETFNPurchCompOrdPrps.SetRange(Providing_Date, 0D, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
+            //BETFNPurchCompOrdPrps.SetRange(In_Providing_Document, false);
+            BETFNPurchCompOrdPrps.Open();
+            while BETFNPurchCompOrdPrps.Read() do
+                if BETFNPurchCompOrdPrps.Outstanding_Quantity__Base_ > 0 then begin
+                    OrderProposalLine_PTT.Reset();
+                    OrderProposalLine_PTT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
+                    OrderProposalLine_PTT.SetRange("Item No.", BETFNPurchCompOrdPrps.ItemNo2);
+                    OrderProposalLine_PTT.SetRange("Variant Code", BETFNPurchCompOrdPrps.VariantCode);
+                    OrderProposalLine_PTT.SetRange("Location Code", ProvidingSetup_LT."Prod. Component Location Code");
+                    if OrderProposalLine_PTT.IsEmpty() then begin
+                        Item_LT.Get(BETFNPurchCompOrdPrps.ItemNo);
+                        ItemVariant_LT.Get(BETFNPurchCompOrdPrps.ItemNo, BETFNPurchCompOrdPrps.VariantCode);
+                        OrderProposalLine_PTT.Reset();
 
-                                LineNo_L += 10000;
-                                OrderProposalLine_PTT.Init();
-                                OrderProposalLine_PTT."Order Proposal No." := OrderProposalHeader_PT."No.";
-                                OrderProposalLine_PTT."Line No." := LineNo_L;
-                                OrderProposalLine_PTT."Location Code" := ProvidingSetup_LT."Prod. Component Location Code";
-                                OrderProposalLine_PTT."Item No." := ItemVariant_LT."Item No.";
-                                OrderProposalLine_PTT."Variant Code" := ItemVariant_LT.Code;
-                                OrderProposalLine_PTT.Description := Item_LT.Description;
-                                OrderProposalLine_PTT."Description 2" := Item_LT."Description 2";
-                                OrderProposalLine_PTT."Item No. 2" := Item_LT."No. 2";
-                                OrderProposalLine_PTT."Size Run" := ItemVariant_LT."BET FN Size Run";
-                                OrderProposalLine_PTT."Size Sequence" := ItemVariant_LT."BET FN Sequence Size";
-                                OrderProposalLine_PTT.Size := ItemVariant_LT."BET FN Size";
-                                OrderProposalLine_PTT.Colour := ItemVariant_LT."BET FN Colour";
-                                ItemVariant_LT.CalcFields("BET FN Colour Description");
-                                OrderProposalLine_PTT."Colour Description" := ItemVariant_LT."BET FN Colour Description";
-                                OrderProposalLine_PTT."Vendor No." := Item_LT."Vendor No.";
-                                Item_LT.CalcFields("BET FN Vendor Name");
-                                OrderProposalLine_PTT."Vendor Name" := Item_LT."BET FN Vendor Name";
-                                OrderProposalLine_PTT."Item Category Code" := Item_LT."Item Category Code";
-                                // beterna MTH 10.09.18...
-                                OrderProposalLine_PTT."Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
-                                OrderProposalLine_PTT."Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, OrderProposalLine_PTT."Purch. Unit of Measure");
-                                // ...beterna MTH 10.09.18
-                                OrderProposalLine_PTT."Outs. Qty. Sales Order (Base)" := 0;
-                                OrderProposalLine_PTT."Component Line" := Item_LT."BET FN Ingredient";
+                        LineNo_L += 10000;
+                        OrderProposalLine_PTT.Init();
+                        OrderProposalLine_PTT."Order Proposal No." := OrderProposalHeader_PT."No.";
+                        OrderProposalLine_PTT."Line No." := LineNo_L;
+                        OrderProposalLine_PTT."Location Code" := ProvidingSetup_LT."Prod. Component Location Code";
+                        OrderProposalLine_PTT."Item No." := ItemVariant_LT."Item No.";
+                        OrderProposalLine_PTT."Variant Code" := ItemVariant_LT.Code;
+                        OrderProposalLine_PTT.Description := Item_LT.Description;
+                        OrderProposalLine_PTT."Description 2" := Item_LT."Description 2";
+                        OrderProposalLine_PTT."Item No. 2" := Item_LT."No. 2";
+                        OrderProposalLine_PTT."Size Run" := ItemVariant_LT."BET FN Size Run";
+                        OrderProposalLine_PTT."Size Sequence" := ItemVariant_LT."BET FN Sequence Size";
+                        OrderProposalLine_PTT.Size := ItemVariant_LT."BET FN Size";
+                        OrderProposalLine_PTT.Colour := ItemVariant_LT."BET FN Colour";
+                        ItemVariant_LT.CalcFields("BET FN Colour Description");
+                        OrderProposalLine_PTT."Colour Description" := ItemVariant_LT."BET FN Colour Description";
+                        OrderProposalLine_PTT."Vendor No." := Item_LT."Vendor No.";
+                        Item_LT.CalcFields("BET FN Vendor Name");
+                        OrderProposalLine_PTT."Vendor Name" := Item_LT."BET FN Vendor Name";
+                        OrderProposalLine_PTT."Item Category Code" := Item_LT."Item Category Code";
+                        // beterna MTH 10.09.18...
+                        OrderProposalLine_PTT."Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
+                        OrderProposalLine_PTT."Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, OrderProposalLine_PTT."Purch. Unit of Measure");
+                        // ...beterna MTH 10.09.18
+                        OrderProposalLine_PTT."Outs. Qty. Sales Order (Base)" := 0;
+                        OrderProposalLine_PTT."Component Line" := true;
 
-                                Clear(InventoryPerLocation_LQ);
-                                // beterna CLI 20.05.2020 #1238...
-                                // statt:
-                                // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
-                                // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
-                                // InventoryPerLocation_LQ.SetRange(Location_Filter,OrderProposalLine_PTT."Location Code");
-                                InventoryPerLocation_LQ.SetRange(ItemNo, OrderProposalLine_PTT."Item No.");
-                                InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
-                                InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
-                                InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-                                // ...beterna CLI 20.05.2020
-                                InventoryPerLocation_LQ.Open();
-                                InventoryPerLocation_LQ.Read();
-
-                                OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
-                                OrderProposalLine_PTT.Insert();
-                            end;
-                        until ItemVariant_LT.Next() = 0;
-                until Item_LT.Next() = 0;
+                        Clear(InventoryPerLocation_LQ);
+                        // beterna CLI 20.05.2020 #1238...
+                        // statt:
+                        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
+                        // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
+                        // InventoryPerLocation_LQ.SetRange(Location_Filter,OrderProposalLine_PTT."Location Code");
+                        InventoryPerLocation_LQ.SetRange(ItemNo, OrderProposalLine_PTT."Item No.");
+                        InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
+                        InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
+                        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
+                        // ...beterna CLI 20.05.2020
+                        InventoryPerLocation_LQ.Open();
+                        if InventoryPerLocation_LQ.Read() then
+                            OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
+                        OrderProposalLine_PTT.Insert();
+                    end;
+                end;
         end;
-        // ...beterna MTH 17.08.18
     end;
 
     procedure GetPurchOrderQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
@@ -519,6 +521,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseComponentLine_LT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
         PurchaseComponentLine_LT.SetRange("Component Location Code", OrderProposalLine_PT."Location Code");
         PurchaseComponentLine_LT.SetRange("Providing Date", 0D, ToDate_P);
+        PurchaseComponentLine_LT.SetRange("In Providing Document", false);
         PurchaseComponentLine_LT.CalcSums("Outstanding Quantity (Base)");
         exit(PurchaseComponentLine_LT."Outstanding Quantity (Base)");
     end;

@@ -754,6 +754,20 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     // ... Fashion BEDAV YB 29.11.16
                 end;
             }
+            action("BET FN Update Bom List")
+            {
+                ApplicationArea = All;
+                Caption = 'Update the purchase components.';
+                Tooltip = 'Update the purchase components. \Existing purchase components are deleted.';
+                Image = UpdateDescription;
+
+                trigger OnAction()
+                var
+                    BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                begin
+                    BETFNPurchaseComponentMgt.UpdatePurchaseComponentFromT38(Rec, true);
+                end;
+            }
             action("BET FN Create Identification Numbers")
             {
                 ApplicationArea = All;

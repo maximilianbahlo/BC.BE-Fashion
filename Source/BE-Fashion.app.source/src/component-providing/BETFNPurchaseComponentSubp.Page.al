@@ -215,33 +215,69 @@ page 5407831 "BET FN Purchase Component Subp"
     {
         area(processing)
         {
-            action(CopyLine)
+            group("&Line")
             {
-                ApplicationArea = All;
-                Caption = 'Copy Line';
-                Tooltip = 'Copy Line';
-                Image = CopyBOMHeader;
-
-                trigger OnAction()
-                var
-                    ProductionMgt_LC: Codeunit "BET FN Purchase Component Mgt";
-                begin
-                    // beterna MTH 06.07.18...
-                    Clear(ProductionMgt_LC);
-                    ProductionMgt_LC.CopyComponentLine(Rec, true);
-                    // ...beterna MTH 06.07.18
-                end;
-            }
-            action(CompLines)
-            {
-                ApplicationArea = All;
-                Caption = 'Component Providing Lines';
-                Tooltip = 'Component Providing Lines';
+                Caption = 'Line';
                 Image = Line;
-                RunObject = Page "BET FN Component Providing Lns";
-                RunPageLink = "Item No." = FIELD("Item No."),
-                              "Variant Code" = FIELD("Variant Code");
-                RunPageView = SORTING("Item No.", "Variant Code");
+                action(CompLines)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Component Providing Lines';
+                    Tooltip = 'Component Providing Lines';
+                    Image = Line;
+                    RunObject = Page "BET FN Component Providing Lns";
+                    RunPageLink = "Item No." = FIELD("Item No."),
+                                "Variant Code" = FIELD("Variant Code");
+                    RunPageView = SORTING("Item No.", "Variant Code");
+                }
+                action(CompDetailLines)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Component Providing Lines';
+                    Tooltip = 'show the Component Providing Lines for this purchase order';
+                    Image = Line;
+                    RunObject = Page "BET FN Comp.Prov.Detail.Lines";
+                    RunPageLink = "Purch. Comp. Document Type" = FIELD("Document Type"),
+                                "Purch. Comp. Document No." = FIELD("Document No."),
+                                "Purch. Comp. Document Line No." = FIELD("Document Line No."),
+                                "Purch. Comp. Line No." = FIELD("Line No.");
+                }
+
+            }
+            group("&Function")
+            {
+                Caption = 'Function';
+                Image = Action;
+                action(CopyLine)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Copy Line';
+                    Tooltip = 'Copy Line';
+                    Image = CopyBOMHeader;
+
+                    trigger OnAction()
+                    var
+                        ProductionMgt_LC: Codeunit "BET FN Purchase Component Mgt";
+                    begin
+                        Clear(ProductionMgt_LC);
+                        ProductionMgt_LC.CopyComponentLine(Rec, true);
+                    end;
+                }
+                action(AllocatNewQty)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Allocate new Quantity';
+                    Tooltip = 'Allocate new Quantity on the same purchase component variants';
+                    Image = AllocatedCapacity;
+
+                    trigger OnAction()
+                    var
+                        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+                    begin
+                        Clear(BETFNPurchaseComponentMgt);
+                        BETFNPurchaseComponentMgt.UpdateQuantityOnPurchaseComponentLine(Rec, true, 0);
+                    end;
+                }
             }
         }
     }

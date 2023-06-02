@@ -6,9 +6,19 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 {
     // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
 
+    TableNo = "BET FN Post Consumptions";
+    Permissions = TableData "BET FN Post Consumptions" = rm;
 
     trigger OnRun()
     begin
+        if PostConsumptions(Rec."Purchase Order No.", Rec."Purch. Rcpt. No.") then begin
+            Rec.Posted := true;
+            Rec."Posted at" := CurrentDateTime();
+            Rec."Has Error" := false;
+            Rec."Error Text" := '';
+        end else
+            Rec."Not Needed" := true;
+        Rec.Modify();
     end;
 
     procedure OnAfterPurchRcptLineInsert(PurchaseHeader_PT: Record "Purchase Header"; PurchRcpHdrNo_P: Code[20]; RetShptHdrNo_P: Code[20]; PurchInvHdrNo_P: Code[20]; PurchCrMemoHdrNo_P: Code[20])
@@ -18,7 +28,6 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         ConsQty_L: Decimal;
     begin
-
         if PurchRcpHdrNo_P = '' then
             exit;
 
@@ -28,29 +37,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         if not ProvidingSetup_LT."Component Providing active" then
             exit;
 
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PurchRcpHdrNo_P);
-        PurchRcptLine_LT.SetRange(Type, PurchRcptLine_LT.Type::Item);
-        PurchRcptLine_LT.SetFilter(Quantity, '<>%1', 0);
-        if PurchRcptLine_LT.FindSet() then
-            repeat
-                PurchaseComponentLine_LT.Reset();
-                PurchaseComponentLine_LT.SetRange("Document Type", PurchaseComponentLine_LT."Document Type"::Order);
-                PurchaseComponentLine_LT.SetRange("Document No.", PurchRcptLine_LT."Order No.");
-                PurchaseComponentLine_LT.SetRange("Document Line No.", PurchRcptLine_LT."Order Line No.");
-                if PurchaseComponentLine_LT.IsEmpty() then
-                    exit;
-
-                PurchaseComponentLine_LT.FindSet(true);
-                repeat
-                    PurchaseComponentLine_LT.TestField("Qty. per Unit of Measure");
-                    ConsQty_L := PurchRcptLine_LT."Quantity (Base)" * PurchaseComponentLine_LT."Component Quantity";
-
-                    PostComponentAdjustment(PurchaseHeader_PT, PurchRcptLine_LT, PurchaseComponentLine_LT, ConsQty_L);
-                    UpdateComponentLines(PurchRcptLine_LT, PurchaseComponentLine_LT, ConsQty_L);
-                    CreatePstdComponentLine(PurchRcptLine_LT, PurchaseComponentLine_LT, ConsQty_L);
-                until PurchaseComponentLine_LT.Next() = 0;
-            until PurchRcptLine_LT.Next() = 0;
+        ProvidingSetup_LT.Get();
+        if ProvidingSetup_LT."Post Consumption with NAS" then
+            CreatePostConsumptionEntry(PurchRcpHdrNo_P, PurchaseHeader_PT."No.")
+        else
+            PostConsumptions(PurchaseHeader_PT."No.", PurchRcpHdrNo_P);
     end;
 
     local procedure UpdateComponentLines(PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchaseComponentLine_PT: Record "BET FN Purchase Component Line"; ConsQty_P: Decimal)
@@ -115,20 +106,82 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     local procedure CreatePstdComponentLine(PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PurchaseComponentLine_PT: Record "BET FN Purchase Component Line"; ConsQty_P: Decimal)
     var
-        PstdPurchaseComponentLine_LT: Record "BET FN Posted Purchase Comp Ln";
+        BETFNPostedPurchaseCompLn_LT: Record "BET FN Posted Purchase Comp Ln";
     begin
+        BETFNPostedPurchaseCompLn_LT.Init();
+        BETFNPostedPurchaseCompLn_LT.TransferFields(PurchaseComponentLine_PT);
+        BETFNPostedPurchaseCompLn_LT."Document No." := PurchRcptLine_PT."Document No.";
+        BETFNPostedPurchaseCompLn_LT."Document Line No." := PurchRcptLine_PT."Line No.";
+        BETFNPostedPurchaseCompLn_LT.Validate(Quantity, ConsQty_P);
+        BETFNPostedPurchaseCompLn_LT."Unit Amount (LCY)" := BETFNPostedPurchaseCompLn_LT."Unit Cost (LCY)" * BETFNPostedPurchaseCompLn_LT.Quantity;
+        BETFNPostedPurchaseCompLn_LT."Source Type" := Database::"Purchase Line";
+        BETFNPostedPurchaseCompLn_LT."Source Subtype" := 1;
+        BETFNPostedPurchaseCompLn_LT."Source No." := PurchRcptLine_PT."Order No.";
+        BETFNPostedPurchaseCompLn_LT."Source Line No." := PurchRcptLine_PT."Order Line No.";
+        BETFNPostedPurchaseCompLn_LT.Insert();
+    end;
 
-        PstdPurchaseComponentLine_LT.Init();
-        PstdPurchaseComponentLine_LT.TransferFields(PurchaseComponentLine_PT);
-        PstdPurchaseComponentLine_LT."Document No." := PurchRcptLine_PT."Document No.";
-        PstdPurchaseComponentLine_LT."Document Line No." := PurchRcptLine_PT."Line No.";
-        PstdPurchaseComponentLine_LT.Validate(Quantity, ConsQty_P);
-        PstdPurchaseComponentLine_LT."Unit Amount (LCY)" := PstdPurchaseComponentLine_LT."Unit Cost (LCY)" * PstdPurchaseComponentLine_LT.Quantity;
-        PstdPurchaseComponentLine_LT."Source Type" := Database::"Purchase Line";
-        PstdPurchaseComponentLine_LT."Source Subtype" := 1;
-        PstdPurchaseComponentLine_LT."Source No." := PurchRcptLine_PT."Order No.";
-        PstdPurchaseComponentLine_LT."Source Line No." := PurchRcptLine_PT."Order Line No.";
-        PstdPurchaseComponentLine_LT.Insert();
+    local procedure PostConsumptions(PurchaseOrderNo_P: Code[20]; PurchRcpHdrNo_P: Code[20]): Boolean;
+    var
+        PurchPurchRcptLine: Record "Purch. Rcpt. Line";
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        PurchaseHeader: Record "Purchase Header";
+        ConsQty_L: Decimal;
+    begin
+        //Call from NAS or from heare
+        if PurchRcpHdrNo_P = '' then
+            exit(false);
+
+        if PurchaseOrderNo_P = '' then
+            exit(false);
+
+        PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, PurchaseOrderNo_P);
+
+        PurchPurchRcptLine.Reset();
+        PurchPurchRcptLine.SetRange("Document No.", PurchRcpHdrNo_P);
+        PurchPurchRcptLine.SetRange(Type, PurchPurchRcptLine.Type::Item);
+        PurchPurchRcptLine.SetFilter(Quantity, '<>%1', 0);
+        if PurchPurchRcptLine.FindSet() then
+            repeat
+                BETFNPurchaseComponentLine.Reset();
+                BETFNPurchaseComponentLine.SetRange("Document Type", BETFNPurchaseComponentLine."Document Type"::Order);
+                BETFNPurchaseComponentLine.SetRange("Document No.", PurchPurchRcptLine."Order No.");
+                BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchPurchRcptLine."Order Line No.");
+                if BETFNPurchaseComponentLine.IsEmpty() then
+                    exit(false);
+
+                BETFNPurchaseComponentLine.FindSet(true);
+                repeat
+                    BETFNPurchaseComponentLine.TestField("Qty. per Unit of Measure");
+                    ConsQty_L := Round(PurchPurchRcptLine."Quantity (Base)" * BETFNPurchaseComponentLine."Component Quantity", 0.01);
+                    if ConsQty_L <> 0 then
+                        PostComponentAdjustment(PurchaseHeader, PurchPurchRcptLine, BETFNPurchaseComponentLine, ConsQty_L);
+                    UpdateComponentLines(PurchPurchRcptLine, BETFNPurchaseComponentLine, ConsQty_L);
+                    CreatePstdComponentLine(PurchPurchRcptLine, BETFNPurchaseComponentLine, ConsQty_L);
+                until BETFNPurchaseComponentLine.Next() = 0;
+            until PurchPurchRcptLine.Next() = 0;
+
+        exit(true);
+    end;
+
+    procedure CreatePostConsumptionEntry(PurchRcpHdrNo: Code[20]; PurchaseOrderNo: Code[20])
+    var
+        BETFNPostConsumptions: Record "BET FN Post Consumptions";
+    begin
+        if (PurchRcpHdrNo <> '') and not BETFNPostConsumptions.Get(PurchRcpHdrNo) then begin
+            BETFNPostConsumptions.Init();
+            BETFNPostConsumptions."Purch. Rcpt. No." := PurchRcpHdrNo;
+            BETFNPostConsumptions."Created at" := CurrentDateTime();
+            BETFNPostConsumptions."Created from" := UserId();
+            BETFNPostConsumptions."Purchase Order No." := PurchaseOrderNo;
+            BETFNPostConsumptions.Insert();
+        end;
+    end;
+
+    procedure ResetErrorsPostConsumptionEntry(BETFNPostConsumptions: Record "BET FN Post Consumptions")
+    begin
+        BETFNPostConsumptions."Has Error" := false;
+        BETFNPostConsumptions."Error Text" := '';
+        BETFNPostConsumptions.Modify();
     end;
 }
-

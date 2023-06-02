@@ -781,6 +781,7 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
                         ProdBOMMatrix_GC.InitConsumptionFromBaseBOM(ProdBOMNo_G, ModelNo_G, ModelColour_G);
 
+                        TempProdBOMMatrixSize_GT.Reset();
                         TempProdBOMMatrixSize_GT.DeleteAll();
                         ProdBOMMatrix_GC.CreateMatrixConsumption(ProdBOMNo_G, Item_GT, ModelColour_G, TempProdBOMMatrixSize_GT);
                     end;

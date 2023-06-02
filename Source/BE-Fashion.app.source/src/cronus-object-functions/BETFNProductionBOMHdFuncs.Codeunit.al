@@ -1,0 +1,28 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
+codeunit 5079474 "BET FN Production BOM Hd Funcs"
+{
+    trigger OnRun()
+    begin
+    end;
+
+    procedure OnAfterValidateStatus_FN(var Rec: Record "Production BOM Header"; var XRec: Record "Production BOM Header"; CurrFieldNo: Integer)
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        LinesExistsMsg: Label 'This BOM exists in purchase lines as purchase component line.';
+    begin
+        //Change Status from Certified then Check
+        if not ((Rec.Status <> Rec.Status::Certified) and (xRec.Status = XRec.Status::Certified)) then
+            exit;
+
+        BETFNPurchaseComponentLine.Reset();
+        //isempty doesnt need a key
+        BETFNPurchaseComponentLine.SetRange("Production BOM No.", Rec."No.");
+        //BETFNPurchaseComponentLine.SetRange("Production BOM Line No.");
+        BETFNPurchaseComponentLine.SetRange("Production BOM Version Code", Rec."Version Nos.");
+        if not BETFNPurchaseComponentLine.IsEmpty() then
+            Message(LinesExistsMsg);
+    end;
+}

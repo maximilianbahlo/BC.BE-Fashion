@@ -49,6 +49,16 @@ page 5407830 "BET FN Providing Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Comp. neg.Adj. Reason Code.';
                 }
+                field("Unit Cost Type"; Rec."Unit Cost Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost Type.';
+                }
+                field("Post Consumption with NAS"; Rec."Post Consumption with NAS")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Post Consumption with NAS.';
+                }
             }
         }
     }
