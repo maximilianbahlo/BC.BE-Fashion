@@ -585,6 +585,7 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.FinishScanCheck(ScanCheckHeader_GT, true);
+                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT."Source No.");
                     CurrPage.Close();
                 end;
             }

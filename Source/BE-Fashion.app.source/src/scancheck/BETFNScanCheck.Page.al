@@ -311,6 +311,8 @@ page 5407682 "BET FN Scan Check"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.FinishScanCheck(Rec, true);
+                    ScanCheckMgt_LC.DeleteScanCheck(Rec."Source No.");
+                    CurrPage.Close();
                 end;
             }
             action(ApproveDoc)

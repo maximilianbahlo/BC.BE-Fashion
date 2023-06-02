@@ -1378,6 +1378,21 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         exit(true);
     end;
 
+    procedure DeleteScanCheck(DocumentNo: Code[20]): Boolean
+    var
+        ScanCheckHeader: Record "BET FN Scan Check Header";
+    begin
+        ScanCheckHeader.SetRange("Source No.", DocumentNo);
+        ScanCheckHeader.SetCurrentKey("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+
+        if ScanCheckHeader.FindFirst() then
+            if ScanCheckHeader."Document Posted" and ScanCheckHeader."Scan Finished" then begin
+                ScanCheckHeader.Delete(true);
+                exit(true)
+            end;
+        exit(false);
+    end;
+
     #endregion Hilfsfunktionen
 
     var
