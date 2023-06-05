@@ -119,11 +119,45 @@ page 5079440 "BET FN EDI Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                        ObsoleteTag = '22.0';
+                        Visible = false;
                     }
                     field("Az Shared Access Signature"; Rec."ABS Shared Access Signature")
                     {
                         ToolTip = 'Specifies the SAS-Token (account level).';
                         ApplicationArea = All;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                        ObsoleteTag = '22.0';
+                        Visible = false;
+                    }
+                    field("ABS Shared Key IS"; ABSSharedKeyImport)
+                    {
+                        Caption = 'ABS Shared Key Import IS';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
+                        Editable = PageEdit;
+                        ExtendedDatatype = Masked;
+
+                        trigger OnValidate()
+                        begin
+                            Rec.SetABSSharedKeyImport(ABSSharedKeyImport);
+                        end;
+                    }
+                    field("Az Shared Access Signature IS"; ABSSAStoken)
+                    {
+                        Caption = 'ABS SAS-token IS';
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the SAS-Token (account level).';
+                        Editable = PageEdit;
+                        ExtendedDatatype = Masked;
+
+                        trigger OnValidate()
+                        begin
+                            Rec.SetABSSAStoken(ABSSAStoken);
+                        end;
                     }
                     field("ABS StgAcc."; Rec."ABS StgAcc.")
                     {
@@ -158,11 +192,45 @@ page 5079440 "BET FN EDI Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                        ObsoleteTag = '22.0';
+                        Visible = false;
                     }
                     field("ABS Shared Access Sign. Test"; Rec."ABS Shared Access Sign. Test")
                     {
                         ToolTip = 'Specifies the SAS-Token (account level) for the test system.';
                         ApplicationArea = All;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                        ObsoleteTag = '22.0';
+                        Visible = false;
+                    }
+                    field("ABS Shared Key Test IS"; ABSSharedKeyImportTest)
+                    {
+                        Caption = 'ABS Shared Key Import Test IS';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the azure blob storage shared key for the storage account that is used for EDI-files.';
+                        Editable = PageEdit;
+                        ExtendedDatatype = Masked;
+
+                        trigger OnValidate()
+                        begin
+                            Rec.SetABSSharedKeyImportTest(ABSSharedKeyImportTest);
+                        end;
+                    }
+                    field("ABS Shared Access Sign. Test IS"; ABSSAStokenTest)
+                    {
+                        Caption = 'ABS SAS-token Test IS';
+                        ApplicationArea = All;
+                        ToolTip = 'Specifies the SAS-Token (account level) for the test system.';
+                        Editable = PageEdit;
+                        ExtendedDatatype = Masked;
+
+                        trigger OnValidate()
+                        begin
+                            Rec.SetABSSAStokenTest(ABSSAStokenTest);
+                        end;
                     }
                     field("ABS StgAcc. Test"; Rec."ABS StgAcc. Test")
                     {
@@ -856,6 +924,7 @@ page 5079440 "BET FN EDI Setup"
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
+        PageEdit := CurrPage.Editable;
         BETFNLicenseCheckMgt.CheckLicense();
 
         Rec.Reset();
@@ -864,4 +933,20 @@ page 5079440 "BET FN EDI Setup"
             Rec.Insert();
         end;
     end;
+
+    trigger OnAfterGetRecord()
+    begin
+        PageEdit := CurrPage.Editable;
+        ABSSharedKeyImport := Rec.GetABSSharedKeyImport();
+        ABSSAStoken := Rec.GetABSSAStoken();
+        ABSSharedKeyImportTest := Rec.GetABSSharedKeyImportTest();
+        ABSSAStokenTest := Rec.GetABSSAStokenTest();
+    end;
+
+    var
+        [InDataSet]
+        ABSSharedKeyImport, ABSSharedKeyImportTest, ABSSAStoken, ABSSAStokenTest : Text;
+        [InDataSet]
+        PageEdit: Boolean;
+
 }

@@ -484,17 +484,16 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         GetFashionSetup();
         if BETFNFashionSetup."Test Database" then begin
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
-            if BETFNEDISetup."ABS Shared Access Sign. Test" = '' then begin
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
-            end else
-                Authorization := CreateAccountSAS(BETFNEDISetup."ABS Shared Access Sign. Test");
-        end else begin
+            if BETFNEDISetup.GetABSSharedKeyImportTest() = '' then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSAStokenTest())
+            else
+                Authorization := CreateAccountSAS(BETFNEDISetup.GetABSSharedKeyImportTest());
+        end else
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
-            if BETFNEDISetup."ABS Shared Access Signature" = '' then begin
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
-            end else
-                Authorization := CreateAccountSAS(BETFNEDISetup."ABS Shared Access Signature");
-        end;
+            if BETFNEDISetup.GetABSSharedKeyImport() = '' then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSAStoken())
+            else
+                Authorization := CreateAccountSAS(BETFNEDISetup.GetABSSharedKeyImport());
         exit(Authorization);
     end;
 

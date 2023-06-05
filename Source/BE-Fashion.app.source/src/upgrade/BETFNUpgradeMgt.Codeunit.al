@@ -72,6 +72,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             InsertEDIINInterfaceImplementations();
             UpgradeTagMgt.SetUpgradeTag(GetInsertEDIINInterfaceImplematationsTag());
         end;
+
+        // move Azure Blob storage keys to isolated storage
+        if not UpgradeTagMgt.HasUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag()) then begin
+            MoveAzBlobStorageKeysToIsolatedStorage();
+            UpgradeTagMgt.SetUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -110,7 +116,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
-    local procedure GetMoveBrandPicturesUpgradeTag(): Text
+    local procedure GetMoveBrandPicturesUpgradeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-1-MoveBrandPictures-20210203');
@@ -127,7 +133,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
-        if ItemVariant.FindSet(true) then begin
+        if ItemVariant.FindSet(true) then
             repeat
                 if Item."No." <> ItemVariant."Item No." then
                     Item.Get(ItemVariant."Item No.");
@@ -136,10 +142,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 ItemVariant."Description 2" := Item."Description 2";
                 ItemVariant.Modify();
             until ItemVariant.Next() = 0;
-        end;
     end;
 
-    local procedure GetSyncItemVariantDescriptionTag(): Text
+    local procedure GetSyncItemVariantDescriptionTag(): Code[250]
     begin
         // #16734
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -160,7 +165,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
-        if ItemVariant.FindSet(true) then begin
+        if ItemVariant.FindSet(true) then
             repeat
                 if (BETFNSizesAssigned."Size Run" <> ItemVariant."BET FN Size Run") or (BETFNSizesAssigned.Size <> ItemVariant."BET FN Size") then
                     BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
@@ -168,11 +173,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
                 ItemVariant.Modify();
             until ItemVariant.Next() = 0;
-        end;
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
-    local procedure GetVariantSequenceSizeTag(): Text
+    local procedure GetVariantSequenceSizeTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-15565-VariantSequenceSize-20220111');
@@ -190,7 +194,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNFashionDocTypAssgd.ModifyAll("Create thumbnail", true);
     end;
 
-    local procedure GetDefaulThumbnailsTag(): Text
+    local procedure GetDefaulThumbnailsTag(): Code[250]
     begin
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-19077-DefaulThumbnails-20220627');
@@ -213,7 +217,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
     end;
 
-    local procedure GetUpdateSalesBonusTypesTag(): Text
+    local procedure GetUpdateSalesBonusTypesTag(): Code[250]
     begin
         // #18473
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -247,7 +251,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::exclusive);
     end;
 
-    local procedure GetUpdatePriceClassRangeSignsTag(): Text
+    local procedure GetUpdatePriceClassRangeSignsTag(): Code[250]
     begin
         // #18474
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -271,7 +275,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Text output");
     end;
 
-    local procedure GetUpdateLabelTypeProcessTag(): Text
+    local procedure GetUpdateLabelTypeProcessTag(): Code[250]
     begin
         // #18475
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -288,7 +292,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             BETFNLabelType.ModifyAll("Report ID", Report::"BET FN Item Label");
     end;
 
-    local procedure GetDefaultLabelReportIDTag(): Text
+    local procedure GetDefaultLabelReportIDTag(): Code[250]
     begin
         // #23100
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -384,7 +388,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until Vendor.Next() = 0;
     end;
 
-    local procedure GetUpdateSanctionTag(): Text
+    local procedure GetUpdateSanctionTag(): Code[250]
     begin
         // #18560
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -414,7 +418,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             until BETFNPriceNotifEntry.Next() = 0;
     end;
 
-    local procedure GetUpdatePriceNotifReductionDateTag(): Text
+    local procedure GetUpdatePriceNotifReductionDateTag(): Code[250]
     begin
         // #24068
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
@@ -430,7 +434,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNINEDIMessageSetup.InsertEDIINInterfaceImplementations();
     end;
 
-    local procedure GetInsertEDIINInterfaceImplematationsTag(): Text
+    local procedure GetInsertEDIINInterfaceImplematationsTag(): Code[250]
     begin
         // #25438
         // #25601
@@ -439,6 +443,45 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-25601-InsertEDIINInterfaceImplementations-20230531');
     end;
     #endregion edi interface
+
+    #region azure blob storage keys
+    local procedure MoveAzBlobStorageKeysToIsolatedStorage()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+    begin
+        BETFNEDISetup.LockTable();
+        if BETFNEDISetup.Get() then begin
+            BETFNEDISetup.SetABSSharedKeyImport(BETFNEDISetup."ABS Shared Key");
+            BETFNEDISetup.SetABSSAStoken(BETFNEDISetup."ABS Shared Access Signature");
+            BETFNEDISetup.SetABSSharedKeyImportTest(BETFNEDISetup."ABS Shared Key Test");
+            BETFNEDISetup.SetABSSAStokenTest(BETFNEDISetup."ABS Shared Access Sign. Test");
+            BETFNEDISetup."ABS Shared Key" := '';
+            BETFNEDISetup."ABS Shared Access Signature" := '';
+            BETFNEDISetup."ABS Shared Key Test" := '';
+            BETFNEDISetup."ABS Shared Access Sign. Test" := '';
+            BETFNEDISetup.Modify();
+        end;
+
+        BETFNFashionDocTypAssgd.Reset();
+        BETFNFashionDocTypAssgd.SetRange("Storage Type Ex", BETFNFashionDocTypAssgd."Storage Type Ex"::"Azure Blob Storage");
+        if BETFNFashionDocTypAssgd.FindSet(true) then
+            repeat
+                BETFNFashionDocTypAssgd.SetAzSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
+                BETFNFashionDocTypAssgd.SetAzSharedAccessSignature(BETFNFashionDocTypAssgd."Az Shared Access Signature");
+                BETFNFashionDocTypAssgd."Az Shared Key" := '';
+                BETFNFashionDocTypAssgd."Az Shared Access Signature" := '';
+                BETFNFashionDocTypAssgd.Modify();
+            until BETFNFashionDocTypAssgd.Next() = 0;
+    end;
+
+    local procedure GetMoveAzBlobStorageKeysToIsolatedStorageTag(): Code[250]
+    begin
+        // #25413
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-25413-MoveAzBlobStorageKeysToIsolatedStorage-20230519');
+    end;
+    #endregion
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
@@ -455,6 +498,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetDefaultLabelReportIDTag());
         PerCompanyUpgradeTags.Add(GetUpdatePriceNotifReductionDateTag());
         PerCompanyUpgradeTags.Add(GetInsertEDIINInterfaceImplematationsTag());
+        PerCompanyUpgradeTags.Add(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
     end;
 
 }

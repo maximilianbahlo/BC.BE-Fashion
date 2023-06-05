@@ -82,6 +82,23 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                    ObsoleteTag = '22.0';
+                    Visible = false;
+                }
+                field("Shared Key IS"; AzSharedKey)
+                {
+                    Caption = 'Az Shared Key';
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
+                    Editable = PageEdit;
+                    ExtendedDatatype = Masked;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetAzSharedKey(AzSharedKey);
+                    end;
                 }
                 field("Storage Account"; Rec."Az Storage Account")
                 {
@@ -102,6 +119,23 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                 {
                     ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
                     ApplicationArea = All;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+                    ObsoleteTag = '22.0';
+                    Visible = false;
+                }
+                field("Az Shared Access Signature IS"; AzSharedAccessSignature)
+                {
+                    Caption = 'Az Shared Access Signature';
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
+                    Editable = PageEdit;
+                    ExtendedDatatype = Masked;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetAzSharedAccessSignature(AzSharedAccessSignature);
+                    end;
                 }
             }
         }
@@ -145,4 +179,22 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        PageEdit := CurrPage.Editable;
+        AzSharedKey := Rec.GetAzSharedKey();
+        AzSharedAccessSignature := Rec.GetAzSharedAccessSignature();
+    end;
+
+    trigger OnOpenPage()
+    begin
+        PageEdit := CurrPage.Editable;
+    end;
+
+    var
+        [InDataSet]
+        AzSharedKey, AzSharedAccessSignature : Text;
+        [InDataSet]
+        PageEdit: Boolean;
 }

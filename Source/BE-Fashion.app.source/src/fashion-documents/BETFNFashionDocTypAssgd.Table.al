@@ -99,6 +99,9 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Az Shared Key';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
 
             trigger OnValidate()
             begin
@@ -126,6 +129,9 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Az Shared Access Signature';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
 
             trigger OnValidate()
             begin
@@ -160,4 +166,30 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             Clustered = true;
         }
     }
+
+    internal procedure SetAzSharedKey(AzSharedKey: Text)
+    begin
+        IsolatedStorage.Set('FNDoc-AzSharedKey', AzSharedKey, DataScope::Module);
+    end;
+
+    internal procedure SetAzSharedAccessSignature(AzSharedAccessSignature: Text)
+    begin
+        IsolatedStorage.Set('FNDoc-AzSharedAccessSignature', AzSharedAccessSignature, DataScope::Module);
+    end;
+
+    internal procedure GetAzSharedKey(): Text
+    var
+        AzSharedKey: Text;
+    begin
+        if IsolatedStorage.Get('FNDoc-AzSharedKey', DataScope::Module, AzSharedKey) then
+            exit(AzSharedKey);
+    end;
+
+    internal procedure GetAzSharedAccessSignature(): Text
+    var
+        AzSharedAccessSignature: Text;
+    begin
+        if IsolatedStorage.Get('FNDoc-AzSharedAccessSignature', DataScope::Module, AzSharedAccessSignature) then
+            exit(AzSharedAccessSignature);
+    end;
 }

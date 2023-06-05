@@ -161,16 +161,16 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
 
-        if (BETFNFashionDocTypAssgd."Az Shared Access Signature" = '') and (BETFNFashionDocTypAssgd."Az Shared Key" = '') then
-            Error(MissingKeysErr, BETFNFashionDocTypAssgd.FieldCaption("Az Shared Access Signature"), BETFNFashionDocTypAssgd.FieldCaption("Az Shared Key"));
+        if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '') and (BETFNFashionDocTypAssgd.GetAzSharedKey() = '') then
+            Error(MissingKeysErr, 'Az Shared Access Signature', 'Az Shared Key');
 
-        if (BETFNFashionDocTypAssgd."Az Shared Access Signature" <> '') and (BETFNFashionDocTypAssgd."Az Shared Key" <> '') then
+        if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() <> '') and (BETFNFashionDocTypAssgd.GetAzSharedKey() <> '') then
             Error(DoubleKeysErr);
 
-        if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
-        end else
-            Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
+        if BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '' then
+            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKey())
+        else
+            Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignature());
 
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;

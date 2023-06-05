@@ -102,6 +102,9 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
 
             trigger OnValidate()
             begin
@@ -114,6 +117,9 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'ABS SAS-token';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
 
             trigger OnValidate()
             begin
@@ -153,6 +159,9 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'ABS Shared Key Import Test';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
         }
         field(47; "ABS StgAcc. Test"; Text[50])
         {
@@ -184,6 +193,9 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'ABS SAS-token test';
             ExtendedDatatype = Masked;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
+            ObsoleteTag = '22.0';
 
             trigger OnValidate()
             begin
@@ -820,5 +832,57 @@ table 5079440 "BET FN EDI Setup"
 
         exit(CalcDate("Del. Date For. IN ORDERS Arch.", Today()));
         // ... beterna BL 16.03.2017
+    end;
+
+    internal procedure SetABSSharedKeyImport(ABSSharedKeyImport: Text)
+    begin
+        IsolatedStorage.Set('EDI-ABSSharedKeyImport', ABSSharedKeyImport, DataScope::Module);
+    end;
+
+    internal procedure SetABSSAStoken(ABSSAStoken: Text)
+    begin
+        IsolatedStorage.Set('EDI-ABSSAStoken', ABSSAStoken, DataScope::Module);
+    end;
+
+    internal procedure SetABSSharedKeyImportTest(ABSSharedKeyImportTest: Text)
+    begin
+        IsolatedStorage.Set('EDI-ABSSharedKeyImportTest', ABSSharedKeyImportTest, DataScope::Module);
+    end;
+
+    internal procedure SetABSSAStokenTest(ABSSAStokenTest: Text)
+    begin
+        IsolatedStorage.Set('EDI-ABSSAStokenTest', ABSSAStokenTest, DataScope::Module);
+    end;
+
+    internal procedure GetABSSharedKeyImport(): Text
+    var
+        ABSSharedKeyImport: Text;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImport', DataScope::Module, ABSSharedKeyImport) then
+            exit(ABSSharedKeyImport);
+    end;
+
+    internal procedure GetABSSAStoken(): Text
+    var
+        ABSSAStoken: Text;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSAStoken', DataScope::Module, ABSSAStoken) then
+            exit(ABSSAStoken);
+    end;
+
+    internal procedure GetABSSharedKeyImportTest(): Text
+    var
+        ABSSharedKeyImportTest: Text;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImportTest', DataScope::Module, ABSSharedKeyImportTest) then
+            exit(ABSSharedKeyImportTest);
+    end;
+
+    internal procedure GetABSSAStokenTest(): Text
+    var
+        ABSSAStokenTest: Text;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSAStokenTest', DataScope::Module, ABSSAStokenTest) then
+            exit(ABSSAStokenTest);
     end;
 }
