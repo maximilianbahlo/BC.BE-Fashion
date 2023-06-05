@@ -99,6 +99,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         WHSPostWhseJnlLineBatch_LC: Codeunit "BET FN Whse Posting Mgt";
         LineCount_L: Integer;
         NextLineNo_L: Integer;
+        IsHandled: Boolean;
     begin
         if Rec_PT.Status = Rec_PT.Status::Open then begin
             Codeunit.Run(Codeunit::"Release Transfer Document", Rec_PT);
@@ -156,10 +157,22 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         SourceCode_G := SourceCodeSetup_LT.Transfer;
         InvtSetup_GT.Get();
         InvtSetup_GT.TestField("Posted Transfer Shpt. Nos.");
-        InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-from Code");
-        InventoryPostingSetup_GT.Find('-');
-        InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
-        InventoryPostingSetup_GT.Find('-');
+
+        IsHandled := false;
+        OnBeforeCheckInventoryPostingTransferFromLocation(TransHeader_GT, IsHandled);
+
+        if not IsHandled then begin
+            InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-from Code");
+            InventoryPostingSetup_GT.Find('-');
+        end;
+
+        IsHandled := false;
+        OnBeforeCheckInventoryPostingTransferToLocation(TransHeader_GT, IsHandled);
+
+        if not IsHandled then begin
+            InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
+            InventoryPostingSetup_GT.Find('-');
+        end;
 
         if TransHeader_GT.RecordLevelLocking() then begin
             NoSeriesLine_GT.LockTable();
@@ -1114,6 +1127,16 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostItemJnlLine(TransferShipmentHeader: Record "Transfer Shipment Header"; TransferLine: Record "Transfer Line"; TransferShipmentLine: Record "Transfer Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInventoryPostingTransferFromLocation(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInventoryPostingTransferToLocation(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
     begin
     end;
 }

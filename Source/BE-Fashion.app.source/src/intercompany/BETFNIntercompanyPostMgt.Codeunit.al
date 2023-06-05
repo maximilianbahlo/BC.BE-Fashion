@@ -1912,8 +1912,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLSetup_LT: Record "General Ledger Setup";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         AtLeastOneLineCreated_L: Boolean;
+        IsHandled: Boolean;
     begin
         // ACHTUNG! Diese Funktion ist nicht für Direktlieferungen VK angepaßt (bei Bedarf siehe NB)
+        IsHandled := false;
+        OnBeforeUpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, IsHandled);
+
+        if IsHandled then
+            exit;
 
         ICSetup_LT.Get();
 
@@ -2838,6 +2844,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(var PurchaseHeader: Record "Purchase Header"; DestinationSalesHeader: Record "Sales Header"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateICDocsFromDestinationDoc(ICInboxTransaction: Record "IC Inbox Transaction"; var IsHandled: Boolean)
     begin
     end;
     #endregion
