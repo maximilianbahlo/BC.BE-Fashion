@@ -772,6 +772,9 @@ table 5079451 "BET FN IN PRICAT Line"
         key(Key4; "Has Error", "EAN (internal)")
         {
         }
+        key(Key5; "EAN (internal)", "GLN Vendor", "GLN Customer")
+        {
+        }
     }
 
     fieldgroups

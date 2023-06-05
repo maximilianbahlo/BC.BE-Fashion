@@ -1208,17 +1208,18 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     procedure ProcessInPricatLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean): Boolean
     var
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
+        INPRICATLine2_LT: Record "BET FN IN PRICAT Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
         Clear(ErrorText_P);
 
-        // Prüfen, ob auf der Zeile Fehler auftreten ...
+        // Check for errors on the line...
         if not CheckEanItemVariantExists(INPRICATLine_PT) then begin
             INPRICATLine_PT.Modify();
             exit(false);
         end;
 
-        // Verarbeitung enthält Commit!
+        // Processing includes commit!
         if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.", FileImport_P, HideDialog_G) then begin
             ErrorText_P := GetLastErrorText();
             exit(false);
@@ -1227,18 +1228,29 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
         INPRICATLine_LT.Reset();
-        INPRICATLine_LT.SetCurrentKey("EAN (internal)", "Has Error", "Document Date");
+        INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
         INPRICATLine_LT.SetRange("GLN Customer", INPRICATLine_PT."GLN Customer");
         INPRICATLine_LT.SetRange("GLN Vendor", INPRICATLine_PT."GLN Vendor");
         INPRICATLine_LT.SetRange("EAN (internal)", INPRICATLine_PT."EAN (internal)");
-        if not INPRICATLine_LT.IsEmpty() then begin
-            INPRICATLine_LT.ModifyAll("Item No. (internal)", INPRICATLine_PT."Item No. (internal)");
-            INPRICATLine_LT.ModifyAll("Variant Code (internal)", INPRICATLine_PT."Variant Code (internal)");
-            INPRICATLine_LT.ModifyAll("EAN created", INPRICATLine_PT."EAN created");
-            INPRICATLine_LT.ModifyAll("EAN Creation Date", INPRICATLine_PT."EAN Creation Date");
-            INPRICATLine_LT.ModifyAll("EAN Creation Time", INPRICATLine_PT."EAN Creation Time");
-            INPRICATLine_LT.DeleteAll(true);
-        end;
+
+        if not INPRICATLine_LT.FindSet(true) then
+            exit(true);
+
+        repeat
+            INPRICATLine2_LT := INPRICATLine_LT;
+
+            // the current line has already been adjusted in processing
+            if (INPRICATLine2_LT."Document No." <> INPRICATLine_PT."Document No.") or (INPRICATLine2_LT."Line No." <> INPRICATLine_PT."Line No.") then begin
+                INPRICATLine2_LT."Item No. (internal)" := INPRICATLine_PT."Item No. (internal)";
+                INPRICATLine2_LT."Variant Code (internal)" := INPRICATLine_PT."Variant Code (internal)";
+                INPRICATLine2_LT."EAN created" := INPRICATLine_PT."EAN created";
+                INPRICATLine2_LT."EAN Creation Date" := INPRICATLine_PT."EAN Creation Date";
+                INPRICATLine2_LT."EAN Creation Time" := INPRICATLine_PT."EAN Creation Time";
+                INPRICATLine2_LT.Modify();
+            end;
+
+            INPRICATLine2_LT.Delete(true);
+        until INPRICATLine_LT.Next() = 0;
 
         exit(true);
     end;
