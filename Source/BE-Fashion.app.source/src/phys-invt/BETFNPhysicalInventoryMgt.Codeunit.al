@@ -365,7 +365,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         ItemJnlLine_LT: Record "Item Journal Line";
         ItemJnlBatch_LT: Record "Item Journal Batch";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
-        NextDocNo_L: Code[10];
+        NextDocNo_L: Code[20];
     begin
         ItemJnlBatch_LT.Get(PhysInventoryMgt_PT."Journal Template Name", PhysInventoryMgt_PT."Journal Batch Name");
         NextDocNo_L := NoSeriesMgt_LC.GetNextNo(ItemJnlBatch_LT."No. Series", PhysInventoryMgt_PT."Phys. Inventory Date", false);
@@ -721,14 +721,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         CalcPhysInvtOrderLines_LR: Report "Calc. Phys. Invt. Order Lines";
-        CreationDate_L: Date;
+        // CreationDate_L: Date;
         PhysInvtOrderForLocationAlreadyExistsMsg: Label 'There is already an existing phys. inventory order for location %1.', Comment = '%1';
-        PhysInvtHasToBeCreatedForLocationMsg: Label 'Phys. Inventory has to be created on %2 for location %1.', Comment = '%1 %2';
     begin
-        if PhysInventoryManagement_PT."Phys. Inventory Date Precision" = PhysInventoryManagement_PT."Phys. Inventory Date Precision"::Morning then
-            CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date" - 1
-        else
-            CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date";
+        // if PhysInventoryManagement_PT."Phys. Inventory Date Precision" = PhysInventoryManagement_PT."Phys. Inventory Date Precision"::Morning then
+        //     CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date" - 1
+        // else
+        //     CreationDate_L := PhysInventoryManagement_PT."Phys. Inventory Date";
 
         // beterna FD 15.07.21 deaktiviert, weil unklar
         // if WorkDate() <= CreationDate_L then begin
@@ -909,7 +908,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure ImportPhysInventoryFile(FileName_P: Text; EraseFileAfterProcessing_P: Boolean; WithoutGUI_P: Boolean; ThrowError_P: Boolean; CreateNewRecording_P: Boolean; var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header")
     var
         TempBlob_LC: Codeunit "Temp Blob";
-        FileManagement_LC: Codeunit "File Management";
         FileName_L: Text;
     begin
         //FileManagement_LC.BLOBImportWithFilter(TempBlob_LC, '', '', FileName_P, '');
@@ -1449,9 +1447,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             BETFNPhysicalInventoryMgt.SetRange("Document No.", PhysInvtOrderHeader."No.");
             if not BETFNPhysicalInventoryMgt.FindFirst() and
                (BETFNPhysicalInventoryMgt."Phys. Inventory Type" <> BETFNPhysicalInventoryMgt."Phys. Inventory Type"::"Phys. Inventory")
-            then begin
+            then
                 Error(CreatedFromPhysInvMgtErr);
-            end;
         end;
     end;
 }
