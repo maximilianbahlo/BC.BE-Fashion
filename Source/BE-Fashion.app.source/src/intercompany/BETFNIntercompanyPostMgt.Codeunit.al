@@ -647,7 +647,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WhseRcptHeader_PT."Vendor Shipment No." := SalesShpmtHeader_PT."No.";
         WhseRcptHeader_PT."BET FN Shipment No" := SalesShpmtHeader_PT."No.";
         WhseRcptHeader_PT."Posting Date" := SalesShpmtHeader_PT."Posting Date";
+
+        OnBeforeModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
         WhseRcptHeader_PT.Modify();
+        OnAfterModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
     end;
 
     procedure CreateWhseRcptLine(SalesShpmtLine_PT: Record "Sales Shipment Line"; var WhseRcptHeader_PT: Record "Warehouse Receipt Header")
@@ -655,6 +658,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
+        IsHandled: Boolean;
     begin
         PurchaseLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtLine_PT."BET FN Intercompany Src Subt"), SalesShpmtLine_PT."BET FN Intercompany Source No", SalesShpmtLine_PT."BET FN Intercompany Src Ln No");
         WhseCreateSourceDoc_LC.PurchLine2ReceiptLine(WhseRcptHeader_PT, PurchaseLine_LT);
@@ -667,16 +671,25 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WhseRcptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
         WhseRcptLine_LT.FindSet(true);
 
-        // beterna CLI 09.08.19...
-        // WhseRcptLine_LT.AllowingOverShip_FN(true);
-        WhseRcptHeader_PT."BET FN Allowance Overship" := true;
-        WhseRcptHeader_PT.Modify();
-        // ...beterna CLI 09.08.19
+        IsHandled := false;
+        OnBeforeSetAllowanceOvership(SalesShpmtLine_PT, WhseRcptHeader_PT, IsHandled);
+
+        if not IsHandled then begin
+            // beterna CLI 09.08.19...
+            // WhseRcptLine_LT.AllowingOverShip_FN(true);
+            WhseRcptHeader_PT."BET FN Allowance Overship" := true;
+            WhseRcptHeader_PT.Modify();
+            // ...beterna CLI 09.08.19
+        end;
+
         WhseRcptLine_LT.Validate(Quantity, WhseRcptLine_LT."Qty. Received" + SalesShpmtLine_PT.Quantity);
         WhseRcptLine_LT.Validate("Qty. to Receive", SalesShpmtLine_PT.Quantity);
         WhseRcptLine_LT."BET FN Shipment No" := SalesShpmtLine_PT."Document No.";
         WhseRcptLine_LT."BET FN Shipment Line No" := SalesShpmtLine_PT."Line No.";
+
+        OnBeforeModifyWarehouseReceiptLine(SalesShpmtLine_PT, WhseRcptLine_LT);
         WhseRcptLine_LT.Modify();
+        OnAfterModifyWarehouseReceiptLine(SalesShpmtLine_PT, WhseRcptLine_LT);
     end;
 
     procedure ReopenOrTestPurchHeader(var PurchHeader_PT: Record "Purchase Header"; var PurchHeaderWasReopened_P: Boolean; PurchOrderNo_P: Code[20])
@@ -2849,6 +2862,31 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateICDocsFromDestinationDoc(ICInboxTransaction: Record "IC Inbox Transaction"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetAllowanceOvership(SalesShipmentLine: Record "Sales Shipment Line"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWarehouseReceiptLine(SalesShipmentLine: Record "Sales Shipment Line"; var WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyWarehouseReceiptLine(SalesShipmentLine: Record "Sales Shipment Line"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
     #endregion
