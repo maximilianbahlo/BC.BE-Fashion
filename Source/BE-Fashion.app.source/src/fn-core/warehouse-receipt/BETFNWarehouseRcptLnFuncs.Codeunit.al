@@ -394,6 +394,8 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         if WhseReceiptLine_PT."BET FN Quantity To Rc Part QM" > WhseReceiptLine_PT."Qty. to Receive" then
             Error(CannotBeLargerThanErr, WhseReceiptLine_PT.FieldCaption("BET FN Quantity To Rc Part QM"),
                             WhseReceiptLine_PT.FieldCaption("Qty. to Receive"));
+
+        OnAfterCheckQuantities_FN(WhseReceiptLine_PT);
     end;
 
     procedure ClearQtyToRecPartQM(var WhseReceiptLine_PT: Record "Warehouse Receipt Line")
@@ -404,6 +406,11 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeConfirmIncreaseOrderQty(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckQuantities_FN(WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
 }
