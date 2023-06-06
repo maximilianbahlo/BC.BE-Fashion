@@ -30,9 +30,9 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     end;
 
     /// <summary>
-    // beterna SKe 25.07.2019
-    // Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
-    // Instead, codeunit "TransferOrder-Without Transfer" must be used
+    /// beterna SKe 25.07.2019
+    /// Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
+    /// Instead, codeunit "TransferOrder-Without Transfer" must be used
     /// </summary>
     /// <param name="TransferHeader">record to be posted.</param>
     procedure CheckDirectTransferWithFN(TransferHeader: Record "Transfer Header")
