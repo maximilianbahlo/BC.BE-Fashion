@@ -610,6 +610,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesShpmtLine_LT.SetRange(Type, SalesShpmtLine_LT.Type::Item);
         SalesShpmtLine_LT.SetFilter(Quantity, '<>%1', 0);
         if SalesShpmtLine_LT.Find('-') then begin
+            OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShpmtHeader_LT);
+
             CreateWhseRcptHeader(SalesShpmtHeader_LT, WhseRcptHeader_LT);
             ICInboxTransaction_LT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
               ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
@@ -2889,6 +2891,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     local procedure OnAfterModifyWarehouseReceiptLine(SalesShipmentLine: Record "Sales Shipment Line"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateWarehouseReceipt(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header")
+    begin
+    end;
     #endregion
 }
-
