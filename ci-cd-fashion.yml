@@ -18,10 +18,10 @@ resources:
     source: Release-22.0-CI-CD-R0
     branch: releases/22-0
     trigger: true
-  - pipeline: shipping-labels-release-21-0
+  - pipeline: shipping-labels-release-22-0
     project: BC.Shipping-Labels
-    source: "[New]Release-21.0-FastBuild"
-    branch: releases/21-0
+    source: "[New]Release-22.0-FastBuild"
+    branch: releases/22-0
     trigger: true
 
 pool:
@@ -38,7 +38,7 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: false
+    RunAppSourceValidationStage: true
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
@@ -77,7 +77,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '321ee7f4-bfd4-4670-85e8-f67d0be3b91e/d92c7235-6151-47a6-a2ad-a029b856340c'
         vstsFeedPackage: '936badef-36d5-4243-996a-b68351d1e143'
-        vstsPackageVersion: '21.*'
+        vstsPackageVersion: '22.0.*'
     - task: UniversalPackages@0
       displayName: 'Download BC.BE-Code to .alpackages'
       inputs:
