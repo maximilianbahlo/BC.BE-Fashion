@@ -8,8 +8,7 @@
 #>
 
 Param (
-    [string] 
-    $DependencyJSON = "BC.BE-Fashion\Source\dependency.json"
+    [string] $DependencyJSON = "BC.BE-Fashion\Source\dependency.json"
 )
 
 #Requires -RunAsAdministrator
@@ -34,6 +33,12 @@ if ($ExistingApp) {
     Remove-Item -Path "$($ExistingApp.FullName)"
 }
 
+# https://dev.azure.com/BE-terna-Development/BC.Shipping-Labels/
+$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_Shipping Labels_*.app")
+if ($ExistingApp) {
+    Remove-Item -Path "$($ExistingApp.FullName)"
+}
+
 # login to azure
 Write-Host "login to azure..." -ForegroundColor Magenta
 az login --allow-no-subscriptions
@@ -46,10 +51,7 @@ az extension add --name azure-devops
 az upgrade
 
 Write-Host "Get latest BE-Fashion stack..." -ForegroundColor Magenta
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "22.0.*" --path $SourcePath
-
-
-
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "22.1.*" --path $SourcePath
 
 # Publish the current stack
 Write-Host "Publish and install current BE-Fashion apps on the database? This will update all apps as defined in $DependencyJSON (y/n):" -ForegroundColor Magenta
