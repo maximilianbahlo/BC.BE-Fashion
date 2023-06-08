@@ -54,18 +54,19 @@ codeunit 5079410 "BET FN Item Functions"
         UpdateWeightsOnItemVariantsQst: Label 'Do You also want to update the weights on the item variants?';
     begin
         // beterna MTH 27.07.18 #1158
-        if CurrFieldNo_P <> 0 then
-            if not Confirm(UpdateWeightsOnItemVariantsQst, false) then
-                exit;
 
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
-        if ItemVariant_LT.FindSet() then
-            repeat
-                ItemVariant_LT.Validate("BET FN Net Weight", Item_PT."Net Weight");
-                ItemVariant_LT.Validate("BET FN Gross Weight", Item_PT."Gross Weight");
-                ItemVariant_LT.Modify();
-            until ItemVariant_LT.Next() = 0;
+        if CurrFieldNo_P <> 0 then begin
+
+            ItemVariant_LT.Reset();
+            ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
+            if ItemVariant_LT.FindSet(true) then
+                if Confirm(UpdateWeightsOnItemVariantsQst, false) then
+                    repeat
+                        ItemVariant_LT.Validate("BET FN Net Weight", Item_PT."Net Weight");
+                        ItemVariant_LT.Validate("BET FN Gross Weight", Item_PT."Gross Weight");
+                        ItemVariant_LT.Modify();
+                    until ItemVariant_LT.Next() = 0;
+        end;
     end;
 
     procedure CopyDefaultValuesFromItemCategory(var Item: Record Item; var xItem: Record Item)
