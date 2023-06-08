@@ -29,6 +29,14 @@ page 5138731 "BET FN Status Colours"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Picture.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
+                    ObsoleteTag = '22.0';
+                }
+                field("Picture (Media)"; Rec."Picture (Media)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
@@ -50,6 +58,15 @@ page 5138731 "BET FN Status Colours"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the RGB-Value (Blue).';
                 }
+            }
+        }
+
+        area(factboxes)
+        {
+            part(BETFNStatusColoursPicPart; "BET FN Status Colours Pic Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = Status = FIELD(Status);
             }
         }
     }

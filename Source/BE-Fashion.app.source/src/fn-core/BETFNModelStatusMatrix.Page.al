@@ -1283,9 +1283,8 @@ page 5138690 "BET FN Model Status Matrix"
         if UpperCase(Format(FieldRef1.Type())) <> 'BLOB' then
             exit;
 
-        if StatusColours_LT.Get(Status_P) then begin
-            StatusColours_LT.CalcFields(Picture);
-            if StatusColours_LT.Picture.HasValue() then begin
+        if StatusColours_LT.Get(Status_P) then
+            if StatusColours_LT."Picture (Media)".HasValue() then begin
                 RecordRef2.GetTable(StatusColours_LT);
                 FieldRef2 := RecordRef2.Field(20);
                 FieldRef2.CalcField();
@@ -1293,7 +1292,6 @@ page 5138690 "BET FN Model Status Matrix"
                 FieldRef1.CalcField();
                 RecordRef1.SetTable(Rec);
             end;
-        end;
         // end;
     end;
 }

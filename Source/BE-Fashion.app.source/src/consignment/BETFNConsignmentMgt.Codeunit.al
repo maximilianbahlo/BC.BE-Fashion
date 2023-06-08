@@ -380,7 +380,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Obsolete('#22038', '21.1.')]
+    [Obsolete('#22038', '21.1')]
     procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
     var
         Vendor_LT: Record Vendor;
@@ -553,7 +553,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         SetCreatePurchDiffOrder(EDIExportEntry_PT);
     end;
 
-    [Obsolete('#22038', '21.1.')]
+    [Obsolete('#22038', '21.1')]
     procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
     var
         Vendor_LT: Record Vendor;

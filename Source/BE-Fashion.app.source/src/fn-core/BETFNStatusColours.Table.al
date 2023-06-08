@@ -25,6 +25,9 @@ table 5138731 "BET FN Status Colours"
             DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
+            ObsoleteTag = '22.0';
         }
         field(21; "RGB Value"; Integer)
         {
@@ -33,7 +36,7 @@ table 5138731 "BET FN Status Colours"
 
             trigger OnValidate()
             begin
-                ValidateColour("RGB Value");
+                ValidateColorRGB("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
@@ -46,7 +49,7 @@ table 5138731 "BET FN Status Colours"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
+                ValidateColorRGB("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
         }
         field(23; "RGB Value (Green)"; Integer)
@@ -57,7 +60,7 @@ table 5138731 "BET FN Status Colours"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
+                ValidateColorRGB("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
         }
         field(24; "RGB Value (Blue)"; Integer)
@@ -68,7 +71,7 @@ table 5138731 "BET FN Status Colours"
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
-                ValidateColour("RGB Value");
+                ValidateColorRGB("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
             end;
         }
         field(25; "Picture (Media)"; Media)
@@ -92,6 +95,7 @@ table 5138731 "BET FN Status Colours"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
+    [Obsolete('#20573 - Pending removal - procedure will be replaced with ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer).', '22.0')]
     procedure ValidateColour(Color_P: Integer)
     // var
     //     OutStream_L: OutStream;
@@ -105,6 +109,13 @@ table 5138731 "BET FN Status Colours"
         // Height_L := 10;
         // ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
         // ... beterna KWE 12.10.21 disabled
+    end;
+
+    local procedure ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer)
+    var
+        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+    begin
+        BETFNColourFunctionsFN.ImportColourImageToStatusColours(Red, Green, Blue, Rec);
     end;
 }
 

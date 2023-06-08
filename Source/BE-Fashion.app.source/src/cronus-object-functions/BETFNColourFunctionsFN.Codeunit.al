@@ -118,4 +118,23 @@ codeunit 5407590 "BET FN Colour Functions FN"
                 BETFNColoursAssigned.Modify();
             until BETFNColoursAssigned.Next() = 0;
     end;
+
+    /// <summary>
+    /// Saves a new image from the given RGB values to the "BET FN Status Colours" table.
+    /// </summary>
+    /// <param name="Red">The red component. Valid values are 0 through 255.</param>
+    /// <param name="Green">The green component. Valid values are 0 through 255.</param>
+    /// <param name="Blue">The blue component. Valid values are 0 through 255.</param>
+    /// <param name="BETFNStatusColours">VAR Record "BET FN Status Colours".</param>
+    procedure ImportColourImageToStatusColours(Red: Integer; Green: Integer; Blue: Integer; var BETFNStatusColours: Record "BET FN Status Colours")
+    var
+        Tempblob: Codeunit "Temp Blob";
+        InStream: InStream;
+        OutStream: OutStream;
+    begin
+        Tempblob.CreateOutStream(OutStream);
+        CreateColourImage(Red, Green, Blue, OutStream);
+        Tempblob.CreateInStream(InStream);
+        BETFNStatusColours."Picture (Media)".ImportStream(InStream, 'Colour Image');
+    end;
 }
