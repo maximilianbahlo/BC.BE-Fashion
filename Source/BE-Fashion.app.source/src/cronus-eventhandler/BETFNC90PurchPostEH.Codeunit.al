@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407796 "BET FN C90PurchPostEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostPurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePostPurchaseDoc", '', false, false)]
     local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean; var HideProgressWindow: Boolean; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line"; var IsHandled: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -22,7 +22,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPostPurchaseDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPostPurchaseDoc", '', false, false)]
     local procedure OnAfterPostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; PurchRcpHdrNo: Code[20]; RetShptHdrNo: Code[20]; PurchInvHdrNo: Code[20]; PurchCrMemoHdrNo: Code[20])
     var
         PostComponentProviding_LC: Codeunit "BET FN Posting Comp Prov Mgt";
@@ -42,7 +42,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.SetReceivedtNotInvoicedOnPurchRcptHeader(PurchInvHdrNo);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPurchInvHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPurchInvHeaderInsert", '', false, false)]
     local procedure OnAfterPurchInvHeaderInsert_FN(var PurchInvHeader: Record "Purch. Inv. Header"; var PurchHeader: Record "Purchase Header")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -51,7 +51,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         CommissionMgt_LC.SetPurchaseCommissionHeaderPosted(PurchInvHeader, PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPurchInvLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPurchInvLineInsert", '', false, false)]
     local procedure OnAfterPurchInvLineInsert_FN(var PurchInvLine: Record "Purch. Inv. Line"; PurchInvHeader: Record "Purch. Inv. Header"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -60,7 +60,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         CommissionMgt_LC.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPurchCrMemoLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPurchCrMemoLineInsert", '', false, false)]
     local procedure OnAfterPurchCrMemoLineInsert_FN(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -69,7 +69,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         CommissionMgt_LC.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterFinalizePosting', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterFinalizePosting", '', false, false)]
     local procedure OnAfterFinalizePosting_FN(var PurchHeader: Record "Purchase Header"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var ReturnShptHeader: Record "Return Shipment Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
     var
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
@@ -78,7 +78,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostICPostingFunct_LC.CreateICReturnShipmentForReturnOrder(PurchHeader, ReturnShptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchRcptHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePurchRcptHeaderInsert", '', false, false)]
     local procedure OnBeforePurchRcptHeaderInsert_FN(var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchaseHeader: Record "Purchase Header")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -87,7 +87,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInInsertReceiptHeader(PurchRcptHeader, PurchaseHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeReturnShptLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeReturnShptLineInsert", '', false, false)]
     local procedure OnBeforeReturnShptLineInsert_FN(var ReturnShptLine: Record "Return Shipment Line"; var ReturnShptHeader: Record "Return Shipment Header"; var PurchLine: Record "Purchase Line")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -100,7 +100,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNInvoicedQtyMgt.SetQtyInCrMemoFieldsForShipAndInvoice(ReturnShptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeReturnShptHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeReturnShptHeaderInsert", '', false, false)]
     local procedure OnBeforeReturnShptHeaderInsert_FN(var ReturnShptHeader: Record "Return Shipment Header"; var PurchHeader: Record "Purchase Header")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -109,7 +109,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentHeader(ReturnShptHeader, PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchRcptLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePurchRcptLineInsert", '', false, false)]
     local procedure OnBeforePurchRcptLineInsert_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchLine: Record "Purchase Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; CommitIsSupressed: Boolean)
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
@@ -126,7 +126,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNInvoicedQtyMgt.SetQtyInInvoiceForReceiveAndInvoice(PurchRcptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePostLines", '', false, false)]
     local procedure OnBeforePostLines_FN(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -135,7 +135,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FilterEmptyPurchaseLines(PurchLine, PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterCheckPurchDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterCheckPurchDoc", '', false, false)]
     local procedure OnAfterCheckPurchDoc_FN(var PurchHeader: Record "Purchase Header"; CommitIsSupressed: Boolean; WhseShip: Boolean; WhseReceive: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -144,7 +144,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.CheckPurchaseType(PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeDeleteAfterPosting', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeDeleteAfterPosting", '', false, false)]
     local procedure OnBeforeDeleteAfterPosting_FN(var PurchaseHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var SkipDelete: Boolean; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -153,7 +153,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.ArchivePurchaseDocumentOnDelete(PurchaseHeader, SkipDelete);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchInvLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePurchInvLineInsert", '', false, false)]
     local procedure OnBeforePurchInvLineInsert_FN(var PurchInvLine: Record "Purch. Inv. Line"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchaseLine: Record "Purchase Line"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -165,7 +165,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.UpdateEDIExportEntryForInvoice(PurchInvLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchCrMemoLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePurchCrMemoLineInsert", '', false, false)]
     local procedure OnBeforePurchCrMemoLineInsert_FN(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -178,7 +178,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         EDIExportMgt_LC.UpdateEDIExportEntryForCrMemo(PurchCrMemoLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterInitAssocItemJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterInitAssocItemJnlLine", '', false, false)]
     local procedure OnAfterInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; PurchaseHeader: Record "Purchase Header")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -187,7 +187,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInInitAssocItemJnlLine(ItemJournalLine, SalesHeader, SalesLine, PurchaseHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchLineDeleteAll', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePurchLineDeleteAll", '', false, false)]
     local procedure OnBeforePurchLineDeleteAll_FN(var PurchaseLine: Record "Purchase Line"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -196,7 +196,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.DeleteDropShipmentLinksOnAssocSalesLine(PurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 90, 'OnBeforeSalesShptHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 90, "OnBeforeSalesShptHeaderInsert", '', false, false)]
     local procedure OnBeforeSalesShptHeaderInsert_FN(var SalesShptHeader: Record "Sales Shipment Header"; SalesOrderHeader: Record "Sales Header"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -205,7 +205,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInInsertSalesShptHeader(SalesShptHeader, SalesOrderHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 90, 'OnBeforeSalesShptLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 90, "OnBeforeSalesShptLineInsert", '', false, false)]
     local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; CommitIsSupressed: Boolean; DropShptPostBuffer: Record "Drop Shpt. Post. Buffer")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -214,7 +214,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInsertSalesShptLine(SalesShptLine, SalesShptHeader, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostUpdateOrderLineModifyTempLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforePostUpdateOrderLineModifyTempLine", '', false, false)]
     local procedure OnBeforePostUpdateOrderLineModifyTempLine_FN(var TempPurchaseLine: Record "Purchase Line" temporary; WhseShip: Boolean; WhseReceive: Boolean; PurchHeader: Record "Purchase Header"; CommitIsSuppressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
@@ -223,7 +223,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeSendICDocument', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeSendICDocument", '', false, false)]
     local procedure OnBeforeSendICDocument_FN(var PurchHeader: Record "Purchase Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
     var
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
@@ -232,7 +232,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostICPostingFunct_LC.DeactivateSendICDocument(PurchHeader, ModifyHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeUpdateHandledICInboxTransaction', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeUpdateHandledICInboxTransaction", '', false, false)]
     local procedure OnBeforeUpdateHandledICInboxTransaction_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
@@ -241,7 +241,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostICPostingFunct_LC.DeactivateUpdateHandledICInboxTransaction(PurchaseHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnCheckAndUpdateOnBeforeCalcInvDiscount', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnCheckAndUpdateOnBeforeCalcInvDiscount", '', false, false)]
     local procedure OnCheckAndUpdateOnBeforeCalcInvDiscount_FN(var PurchaseHeader: Record "Purchase Header"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseReceive: Boolean; WhseShip: Boolean; var RefreshNeeded: Boolean)
     var
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
@@ -250,7 +250,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostICPostingFunct_LC.CheckICPartnerCode(PurchaseHeader, WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPostPurchaseDocDropShipment', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPostPurchaseDocDropShipment", '', false, false)]
     local procedure OnAfterPostPurchaseDocDropShipment_FN(SalesShptNo: Code[20]; CommitIsSupressed: Boolean)
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";

@@ -60,7 +60,7 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
         exit(false);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Mgt Facade", 'OnGetImplementation', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Mgt Facade", "OnGetImplementation", '', false, false)]
     local procedure OnGetImplementation(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts"; var BETFNFeatureDataUpdate: Interface "BET FN Feature Data Update"; var ImplementedId: Text[50]);
     var
         BETFNFeatureToUpdate: Enum "BET FN Feature To Update";
@@ -73,13 +73,13 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
             ImplementedId := '';
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Data EH", 'OnLogError', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Data EH", "OnLogError", '', false, false)]
     local procedure LogErrorHandler(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts");
     begin
         LogError(BETFNFeatureDataUpdateSts);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Mgt Facade", 'OnShowTaskLog', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Mgt Facade", "OnShowTaskLog", '', false, false)]
     local procedure OnShowTaskLog(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts");
     begin
         ShowTaskLog(BETFNFeatureDataUpdateSts);

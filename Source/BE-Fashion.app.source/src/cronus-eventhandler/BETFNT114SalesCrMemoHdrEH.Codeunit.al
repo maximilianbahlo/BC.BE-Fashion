@@ -5,7 +5,7 @@
 /// </summary>
 codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", "OnBeforeInsertEvent", '', false, false)]
     local procedure SetToPrintOnSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
@@ -18,7 +18,7 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", "OnAfterInsertEvent", '', false, false)]
     local procedure InsertEMailDocumentFromSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";

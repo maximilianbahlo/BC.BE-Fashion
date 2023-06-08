@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407751 "BET FN C905AssemblyLineMgtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly Line Management", 'OnBeforeReplaceAssemblyLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly Line Management", "OnBeforeReplaceAssemblyLines", '', false, false)]
     local procedure OnBeforeReplaceAssemblyLines_FN(AssemblyHeader: Record "Assembly Header"; var TempAssemblyLine: Record "Assembly Line" temporary; var IsHandled: Boolean)
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";

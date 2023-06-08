@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407631 "BET FN T3PaymentTermsEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Payment Terms", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Payment Terms", "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Payment Terms"; RunTrigger: Boolean)
     var
         PaymentTermsFunctions_LC: Codeunit "BET FN Payment Terms Functions";

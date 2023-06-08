@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079223 "BET FN C730CopyItemEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnAfterCopyItem', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", "OnAfterCopyItem", '', false, false)]
     local procedure OnAfterCopyItem_FN(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";
@@ -37,7 +37,7 @@ codeunit 5079223 "BET FN C730CopyItemEH"
         CopyItemMgt_LC.CopyColourPosition(CopyItemBuffer, SourceItem, TargetItem);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnBeforeCopyItemVariants', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", "OnBeforeCopyItemVariants", '', false, false)]
     local procedure OnBeforeCopyItemVariants_FN(var TempCopyItemBuffer: Record "Copy Item Buffer" temporary; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";

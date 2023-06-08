@@ -8,7 +8,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     // SKe 30.08.2021 - #14759 Disable cronus availability notification.
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -19,7 +19,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
                 SalesLineFunctions_LC.SetModificationFieldsOnSalesLine_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterInsertEvent", '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -39,7 +39,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -61,7 +61,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterDeleteEvent", '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -93,7 +93,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Quantity', false, false)]
     local procedure OnAfterValidateQuantityEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -121,7 +121,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnValidateNoOnBeforeUpdateDates', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnValidateNoOnBeforeUpdateDates", '', false, false)]
     local procedure OnValidateNoOnBeforeUpdateDates_FN(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -130,7 +130,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.CalcShipmentDate(SalesHeader, SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterAssignHeaderValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterAssignHeaderValues", '', false, false)]
     local procedure OnAfterAssignHeaderValues_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -139,7 +139,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.AssignHeaderValues_FN(SalesLine, SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Shipment Date', false, false)]
     local procedure OnAfterValidateShipmentDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
@@ -151,7 +151,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForShipmentDate(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Type', false, false)]
     local procedure OnAfterValidateType_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -166,7 +166,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'No.', false, false)]
     local procedure OnAfterValidateNo_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -193,7 +193,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -213,7 +213,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     end;
 
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Variant Code', false, false)]
     local procedure OnAfterValidateVariant_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -234,7 +234,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Unit Price', false, false)]
     local procedure OnAfterValidateUnitPrice_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -244,7 +244,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Posting Date', false, false)]
     local procedure OnAfterValidatePostingDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -254,7 +254,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Unit of Measure', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Unit of Measure', false, false)]
     local procedure OnAfterValidateUnitOfMeasureCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -264,7 +264,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterUpdateAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterUpdateAmounts", '', false, false)]
     local procedure OnAfterUpdateAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -279,7 +279,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.CalcRealizedGrossSalesPrice_FN(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterUpdateBaseAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterUpdateBaseAmounts", '', false, false)]
     local procedure OnAfterUpdateBaseAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -288,7 +288,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterAssignItemUOM', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterAssignItemUOM", '', false, false)]
     local procedure OnAfterAssignItemUOM_FN(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -297,7 +297,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.GetWeights_FN(SalesLine, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterInitOutstandingAmount', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterInitOutstandingAmount", '', false, false)]
     local procedure OnAfterInitOutstandingAmount_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Currency: Record Currency)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -306,7 +306,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.InitOutstandingAmount_FN(SalesLine, Currency);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterCopyFromItem', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterCopyFromItem", '', false, false)]
     local procedure OnAfterCopyFromItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -322,7 +322,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.CallSetIsInnerCompanyPosting(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnUpdateUnitPriceOnBeforeFindPrice', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnUpdateUnitPriceOnBeforeFindPrice", '', false, false)]
     local procedure OnUpdateUnitPriceOnBeforeFindPrice_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -331,7 +331,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.GetUnitPriceForReturnOrder(SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeValidateEvent', 'Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeValidateEvent", 'Unit Price', false, false)]
     local procedure OnBeforeValidateUnitPrice_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -340,7 +340,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.TestStatusOpen(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeGetUnitCost', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeGetUnitCost", '', false, false)]
     local procedure OnBeforeGetUnitCost_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -349,7 +349,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.GetUnitCost_FN(SalesLine, 0, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeUpdateDates', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeUpdateDates", '', false, false)]
     local procedure OnBeforeUpdateDates_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -358,7 +358,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.SkipUpdateDates(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterCreateDimTableIDs", '', false, false)]
     local procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -367,7 +367,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeCheckItemAvailable', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeCheckItemAvailable", '', false, false)]
     local procedure OnBeforeCheckItemAvailable_FN(var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; var IsHandled: Boolean; CurrentFieldNo: Integer; xSalesLine: Record "Sales Line")
     var
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407754 "BET FN C7307WhseActivityRegEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", 'OnBeforeWhseJnlRegisterLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", "OnBeforeWhseJnlRegisterLine", '', false, false)]
     local procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
@@ -12,7 +12,7 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
         WhseJnlLineFunctions_LC.OnBeforeWhseJnlRegisterLine_FN(WarehouseJournalLine, WarehouseActivityLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", 'OnAfterCreateRegActivHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", "OnAfterCreateRegActivHeader", '', false, false)]
     local procedure OnAfterCreateRegActivHeader_FN(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
@@ -21,7 +21,7 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
         RegWhseActReqFunctions_LC.InsertRegistWhseActivityRequest(WarehouseActivityHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnBeforeCreateRegActivHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 7307, "OnBeforeCreateRegActivHeader", '', false, false)]
     local procedure OnBeforeCreateRegActivHeader(var WhseActivityHeader: Record "Warehouse Activity Header"; var IsHandled: Boolean; var RegisteredWhseActivityHdr: Record "Registered Whse. Activity Hdr."; var RegisteredInvtMovementHdr: Record "Registered Invt. Movement Hdr.")
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
@@ -30,7 +30,7 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
         RegWhseActReqFunctions_LC.OnBeforeCreateRegActivHeader(WhseActivityHeader, IsHandled, RegisteredWhseActivityHdr, RegisteredInvtMovementHdr);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnAfterInitRegActLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 7307, "OnAfterInitRegActLine", '', false, false)]
     local procedure OnAfterInitRegActLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var RegisteredWhseActivityLine: Record "Registered Whse. Activity Line")
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
@@ -39,7 +39,7 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
         RegWhseActReqFunctions_LC.OnAfterInitRegActLine(WarehouseActivityLine, RegisteredWhseActivityLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnAfterInitRegInvtMovementLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 7307, "OnAfterInitRegInvtMovementLine", '', false, false)]
     local procedure OnAfterInitRegInvtMovementLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var RegisteredInvtMovementLine: Record "Registered Invt. Movement Line")
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
@@ -48,7 +48,7 @@ codeunit 5407754 "BET FN C7307WhseActivityRegEH"
         RegWhseActReqFunctions_LC.OnAfterInitRegInvtMovementLine(WarehouseActivityLine, RegisteredInvtMovementLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnBeforeCheckLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 7307, "OnBeforeCheckLines", '', false, false)]
     local procedure OnBeforeCheckLines(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line")
     var
         RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";

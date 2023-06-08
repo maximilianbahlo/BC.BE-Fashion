@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407833 "BET FN T5744TransferShptHdrEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Transfer Shipment Header", 'OnAfterCopyFromTransferHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Shipment Header", "OnAfterCopyFromTransferHeader", '', false, false)]
     local procedure OnAfterCopyFromTransferHeader_FN(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";

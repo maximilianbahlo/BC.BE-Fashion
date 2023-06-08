@@ -7,7 +7,7 @@ codeunit 5407816 "BET FN T5107SalesHeaderArchEH"
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", "OnAfterDeleteEvent", '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Sales Header Archive"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";

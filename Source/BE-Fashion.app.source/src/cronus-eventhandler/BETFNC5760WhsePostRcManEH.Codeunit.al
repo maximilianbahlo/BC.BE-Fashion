@@ -7,25 +7,25 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         CreateInvoice := NewCreateInvoice;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforeRun', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnBeforeRun", '', false, false)]
     local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean)
     begin
         ClearWhseJnlBuffer();
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnCodeOnAfterGetWhseRcptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnCodeOnAfterGetWhseRcptHeader", '', false, false)]
     local procedure OnCodeOnAfterGetWarehouseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         FashionChecks(WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnAfterCode', '', true, true)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnAfterCode", '', true, true)]
     local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
         ProcessAfterPosting(WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforePostWhseJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnBeforePostWhseJnlLine", '', false, false)]
     local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     begin
         // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.

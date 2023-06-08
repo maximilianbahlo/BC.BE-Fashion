@@ -6,7 +6,7 @@ codeunit 5407644 "BET FN T222ShiptoAddressEH"
 {
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Ship-to Address"; RunTrigger: Boolean)
     var
         ShiptoAddressFunctions_LC: Codeunit "BET FN Ship To Address Funcs";
@@ -21,7 +21,7 @@ codeunit 5407644 "BET FN T222ShiptoAddressEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", "OnBeforeRenameEvent", '', false, false)]
     local procedure OnBeforeRename(var Rec: Record "Ship-to Address"; var xRec: Record "Ship-to Address"; RunTrigger: Boolean)
     var
         ShiptoAddressFunctions_LC: Codeunit "BET FN Ship To Address Funcs";
@@ -30,7 +30,7 @@ codeunit 5407644 "BET FN T222ShiptoAddressEH"
         ShiptoAddressFunctions_LC.ThrowErrorOnRename(Rec, xRec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModify(var Rec: Record "Ship-to Address"; var xRec: Record "Ship-to Address"; RunTrigger: Boolean)
     var
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
@@ -40,7 +40,7 @@ codeunit 5407644 "BET FN T222ShiptoAddressEH"
             CustomerStructureMgt_LC.ProcessShipToAddrModification(Rec, xRec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", "OnBeforeInsertEvent", '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Ship-to Address"; RunTrigger: Boolean)
     var
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";

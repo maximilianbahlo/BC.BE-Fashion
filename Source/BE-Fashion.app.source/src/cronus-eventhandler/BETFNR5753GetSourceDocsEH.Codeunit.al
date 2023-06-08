@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232615 "BET FN R5753GetSourceDocsEH"
 {
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateRcptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnSalesLineOnAfterCreateRcptHeader", '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -13,7 +13,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         GetSourceDocumentsMgt_LC.FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateShptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnSalesLineOnAfterCreateShptHeader", '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(var WhseShptHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -26,7 +26,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         BETFNValueAddedServMgt_LC.VASSalesHeader2WhseShptHeader(SalesHeader, WhseShptHeader); // beterna FD 02.11.2021
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateRcptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnPurchaseLineOnAfterCreateRcptHeader", '', false, false)]
     local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; PurchaseHeader: Record "Purchase Header"; WarehouseRequest: Record "Warehouse Request")
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -35,7 +35,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnTransferLineOnAfterCreateRcptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnTransferLineOnAfterCreateRcptHeader", '', false, false)]
     local procedure OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; TransferHeader: Record "Transfer Header"; WarehouseRequest: Record "Warehouse Request")
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -44,7 +44,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         GetSourceDocumentsMgt_LC.FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnBeforeWhseShptHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnBeforeWhseShptHeaderInsert", '', false, false)]
     local procedure OnBeforeWhseShptHeaderInsert_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line")
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -53,7 +53,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         WhseShpmtHeaderFunctions_LC.FillFNFieldsInWhseShptHeader(WarehouseShipmentHeader, WarehouseRequest, SalesLine, TransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnAfterProcessDocumentLine', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnAfterProcessDocumentLine", '', false, false)]
     local procedure OnAfterProcessDocumentLine_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LineCreated: Boolean)
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -62,7 +62,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         GetSourceDocumentsMgt_LC.SortWhseDoc(WarehouseShipmentHeader, WarehouseRequest);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnBeforeWhseReceiptHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnBeforeWhseReceiptHeaderInsert", '', false, false)]
     local procedure OnBeforeWhseReceiptHeaderInsert_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseRequest: Record "Warehouse Request")
     var
         AdviceMgt: Codeunit "BET FN Advice Mgt";
@@ -71,7 +71,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         AdviceMgt.SetCreateAdviceFlag(WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader", '', false, false)]
     local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader(var PurchaseLine: Record "Purchase Line"; var WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var OneHeaderCreated: Boolean; var WhseHeaderCreated: Boolean; var LineCreated: Boolean; var ErrorOccured: Boolean)
     var
         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
@@ -79,7 +79,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
         GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WarehouseReceiptHeader, OneHeaderCreated, LineCreated, PurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateShptHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", "OnPurchaseLineOnAfterCreateShptHeader", '', false, false)]
     local procedure OnPurchaseLineOnAfterCreateShptHeader_RO(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var WhseShptHeader: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request"; WhseHeaderCreated: Boolean)
     var
         GetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";

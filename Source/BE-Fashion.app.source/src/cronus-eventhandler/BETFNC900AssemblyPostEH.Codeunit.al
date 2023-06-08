@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407888 "BET FN C900AssemblyPostEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", 'OnBeforePostItemConsumption', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", "OnBeforePostItemConsumption", '', false, false)]
     local procedure OnBeforePostItemConsumption_FN(var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ItemJournalLine: Record "Item Journal Line")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
@@ -13,7 +13,7 @@ codeunit 5407888 "BET FN C900AssemblyPostEH"
         AssemblyLineFunctions_LC.FillFNFieldsInPostItemConsumption(AssemblyHeader, AssemblyLine, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", 'OnAfterCreateItemJnlLineFromAssemblyHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", "OnAfterCreateItemJnlLineFromAssemblyHeader", '', false, false)]
     local procedure OnAfterCreateItemJnlLineFromAssemblyHeader_FN(var ItemJournalLine: Record "Item Journal Line"; AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";

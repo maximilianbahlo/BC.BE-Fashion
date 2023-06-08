@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407886 "BET FN C333ReqWkshMakeOrderEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", 'OnAfterInitPurchOrderLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", "OnAfterInitPurchOrderLine", '', false, false)]
     local procedure OnAfterInitPurchOrderLine_FN(var PurchaseLine: Record "Purchase Line"; RequisitionLine: Record "Requisition Line")
     var
         ReqWkshMakeOrderFcts_LC: Codeunit "BET FN Req Wksh Make Ord Funcs";

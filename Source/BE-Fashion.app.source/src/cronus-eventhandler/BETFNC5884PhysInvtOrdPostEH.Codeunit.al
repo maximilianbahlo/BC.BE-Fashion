@@ -6,7 +6,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
 {
     // SKe 25.08.2021 - #14998 Nachahmung der Variantenvalidierung in OnBeforeItemJnlPostLine_FN()
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", 'OnAfterOnRun', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", "OnAfterOnRun", '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
     var
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
@@ -18,7 +18,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         PhysInvtOrderPostFunct_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", 'OnBeforeItemJnlPostLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", "OnBeforeItemJnlPostLine", '', false, false)]
     local procedure OnBeforeItemJnlPostLine_FN(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         xItemJournalLine: Record "Item Journal Line";
@@ -56,7 +56,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         BETFNPhysInvtOrdPostFunc.FillFNFieldsOnItemJnlPostLine(ItemJournalLine, PhysInvtOrderLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", 'OnBeforeCode', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", "OnBeforeCode", '', false, false)]
     local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
     var
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";

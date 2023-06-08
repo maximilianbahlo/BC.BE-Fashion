@@ -6,7 +6,7 @@ codeunit 5407779 "BET FN T5875PhysInvtOrdHdrEH"
 {
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Phys. Invt. Order Header"; RunTrigger: Boolean)
     var
         PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
@@ -17,7 +17,7 @@ codeunit 5407779 "BET FN T5875PhysInvtOrdHdrEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", 'OnAfterInitRecord', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", "OnAfterInitRecord", '', false, false)]
     local procedure OnAfterInitRecord_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";

@@ -5,7 +5,7 @@
 codeunit 5407765 "BET FN C92PurchPostPrintEH"
 {
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeSelectPostReturnOrderOption', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", "OnBeforeSelectPostReturnOrderOption", '', false, false)]
     local procedure OnBeforeSelectPostReturnOrderOption(var PurchaseHeader: Record "Purchase Header"; DefaultOption: Integer; var Result: Boolean; var IsHandled: Boolean)
     var
         BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
@@ -18,7 +18,7 @@ codeunit 5407765 "BET FN C92PurchPostPrintEH"
         BETFNReturnOrderScanMgt.SetPostFlagForPurchOrdFromPullBackScanReq(PurchaseHeader, IsHandled, Result)
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeRunPurchPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", "OnBeforeRunPurchPost", '', false, false)]
     local procedure RunPurchPost(var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
@@ -27,7 +27,7 @@ codeunit 5407765 "BET FN C92PurchPostPrintEH"
         BETFNPurchasePostPrtFuncs.RunPurchPostWithSuppressCommit(PurchHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnAfterPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", "OnAfterPost", '', false, false)]
     local procedure OnAfterPost(var PurchaseHeader: Record "Purchase Header");
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";

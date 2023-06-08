@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407842 "BET FN C408DimensionMgtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, 'OnAfterSetupObjectNoList', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, "OnAfterSetupObjectNoList", '', false, false)]
     local procedure OnAfterSetupObjectNoList_FN(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
     var
         DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";

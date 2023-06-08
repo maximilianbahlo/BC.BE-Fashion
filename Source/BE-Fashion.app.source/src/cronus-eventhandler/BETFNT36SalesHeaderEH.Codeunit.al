@@ -7,7 +7,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterInsertEvent", '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -17,7 +17,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -27,7 +27,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             SalesHeaderFunctions_LC.SetDeletedManually(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterDeleteEvent", '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -47,7 +47,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'BET FN Customer Block Rsn Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'BET FN Customer Block Rsn Code', false, false)]
     local procedure OnAfterValidateBlockReason_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -56,7 +56,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CustomerBlockReasonMgt_LC.CreateChangeLogEntryForSalesHeader(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInitRecord', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterInitRecord", '', false, false)]
     local procedure OnAfterInitRecord_FN(var SalesHeader: Record "Sales Header")
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -65,7 +65,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.InitSalesHeader_FN(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnUpdateSalesLineByChangedFieldName', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnUpdateSalesLineByChangedFieldName", '', false, false)]
     local procedure OnUpdateSalesLineByChangedFieldName_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; ChangedFieldName: Text[100])
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -74,7 +74,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateSalesLineByChangedFieldName_FN(SalesHeader, SalesLine, ChangedFieldName);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -84,7 +84,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Promised Delivery Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Promised Delivery Date', false, false)]
     local procedure OnAfterValidatePromisedDeliveryDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -93,7 +93,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.OnAfterValidatePromisedDeliveryDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Country/Region Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Country/Region Code', false, false)]
     local procedure OnAfterValidateShiptoCountryRegionCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -102,7 +102,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateShiptoCountryRegionCodeOnSalesLines(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Document Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Document Date', false, false)]
     local procedure OnAfterValidateDocumentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -111,7 +111,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.ValidateValutaDays(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Method Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Shipment Method Code', false, false)]
     local procedure OnAfterValidateShipmentMethodCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -120,7 +120,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.ValidateValutaDays2(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Order Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Order Date', false, false)]
     local procedure OnAfterValidateOrderDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -129,7 +129,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateOrderDateOnSalesLines(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Code', false, false)]
     local procedure OnAfterValidateShiptoCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -139,7 +139,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateShipToCodeOnSalesLines(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Due Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Due Date', false, false)]
     local procedure OnAfterValidateDueDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -148,7 +148,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateDueDateOnSalesLines(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Shipment Date', false, false)]
     local procedure OnAfterValidateShipmentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -157,7 +157,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.ValidateValutaDays(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcDueDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnValidatePaymentTermsCodeOnBeforeCalcDueDate", '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -166,7 +166,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.CalcDueDate2_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate", '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -175,7 +175,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.CalcPmtDiscDate_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnValidatePaymentTermsCodeOnBeforeValidateDueDate", '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -184,7 +184,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.CalcDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank", '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -193,7 +193,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.CalcDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckSellToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterCheckSellToCust", '', false, false)]
     local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -244,7 +244,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.ClearSupplierCondition(SalesHeader, xSalesHeader, Customer);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckBillToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterCheckBillToCust", '', false, false)]
     local procedure OnAfterCheckBillToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -253,7 +253,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeUpdateSalesLineAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeUpdateSalesLineAmounts", '', false, false)]
     local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -262,7 +262,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.SkipUpdateAmounts(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeCheckCreditLimitIfLineNotInsertedYet', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeCheckCreditLimitIfLineNotInsertedYet", '', false, false)]
     local procedure OnBeforeCheckCreditLimitIfLineNotInsertedYet_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -272,7 +272,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
             SalesHeaderFunctions_LC.SkipCheckCreditLimit(SalesHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertTempSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterInsertTempSalesLine", '', false, false)]
     local procedure OnAfterInsertTempSalesLine_FN(SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -281,7 +281,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CommissionMgt_LC.SaveSalesLineCommissionLinesInBuffer(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterRecreateSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterRecreateSalesLine", '', false, false)]
     local procedure OnAfterRecreateSalesLine_FN(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -290,7 +290,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CommissionMgt_LC.RewriteSalesLineCommissionLinesFromBuffer(TempSalesLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeRecreateSalesLinesHandler', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeRecreateSalesLinesHandler", '', false, false)]
     local procedure OnBeforeRecreateSalesLinesHandler_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; ChangedFieldName: Text[100]; var IsHandled: Boolean)
     var
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
@@ -299,7 +299,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         DocCommissionLineBuffer_LC.ClearBuffer();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Sell-to Customer No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Sell-to Customer No.', false, false)]
     local procedure OnAfterValidateSellToCustomerNo_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -308,7 +308,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterCreateDimTableIDs", '', false, false)]
     local procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
@@ -317,7 +317,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNSalesHeaderFunctions.OnAfterCreateDimTableIDs_FN(SalesHeader, CallingFieldNo, TableID, No);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeValidateEvent", 'Location Code', false, false)]
     local procedure OnBeforeValidateLocationCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";

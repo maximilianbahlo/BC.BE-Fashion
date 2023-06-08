@@ -470,7 +470,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
             TelemetryCustomDimensions.Add('EvaluationCompany', Format(Company."Evaluation Company", 0, 9));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Company", OnAfterDeleteEvent, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Company", "OnAfterDeleteEvent", '', false, false)]
     local procedure OnAfterCompanyDeleteRemoveReferences(var Rec: Record Company; RunTrigger: Boolean)
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
@@ -482,7 +482,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Company", OnAfterRenameEvent, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Company", "OnAfterRenameEvent", '', false, false)]
     local procedure OnAfterCompanyRenameMoveReferences(var Rec: Record Company; var xRec: Record Company)
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";

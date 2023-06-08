@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407857 "BET FN C315SalesInvPrintedEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv.-Printed", 'OnBeforeModify', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv.-Printed", "OnBeforeModify", '', false, false)]
     local procedure OnBeforeModify(var SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";

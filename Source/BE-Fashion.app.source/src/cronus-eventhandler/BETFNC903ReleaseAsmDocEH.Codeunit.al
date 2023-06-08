@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407855 "BET FN C903ReleaseAsmDocEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Assembly Document", 'OnBeforeReleaseAssemblyDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Assembly Document", "OnBeforeReleaseAssemblyDoc", '', false, false)]
     local procedure OnBeforeReleaseAssemblyDoc_FN(var AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";

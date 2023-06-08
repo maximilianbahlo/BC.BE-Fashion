@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407877 "BET FN C5706TransOrdPostYesNEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", 'OnBeforePost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", "OnBeforePost", '', false, false)]
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         TransfOrderPostYesNoFun_LC: Codeunit "BET FN TransOrd PostYesNo Func";

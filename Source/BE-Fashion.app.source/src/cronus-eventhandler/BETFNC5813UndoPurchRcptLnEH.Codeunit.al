@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterCopyItemJnlLineFromPurchRcpt', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", "OnAfterCopyItemJnlLineFromPurchRcpt", '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromPurchRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, PurchRcptHeader, PurchRcptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnBeforeNewPurchRcptLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", "OnBeforeNewPurchRcptLineInsert", '', false, false)]
     local procedure OnBeforeNewPurchRcptLineInsert_FN(var NewPurchRcptLine: Record "Purch. Rcpt. Line"; OldPurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
@@ -22,7 +22,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInInsertNewReceiptLine(NewPurchRcptLine, OldPurchRcptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterInsertNewReceiptLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", "OnAfterInsertNewReceiptLine", '', false, false)]
     local procedure OnAfterInsertNewReceiptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
     var
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
@@ -31,7 +31,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
         AdviceMgt_LC.CheckIfUncanceledAdviceExists(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterCode', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", "OnAfterCode", '', false, false)]
     local procedure OnAfterCode_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
@@ -40,7 +40,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
         UndoPurchReceiptLineFcts_LC.UpdateReceivedNotInvoicedOnWhseRecHeader(PurchRcptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnBeforeCheckPurchRcptLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", "OnBeforeCheckPurchRcptLine", '', false, false)]
     local procedure OnBeforeCheckPurchRcptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";

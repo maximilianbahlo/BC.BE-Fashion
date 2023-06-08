@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", 'OnAfterCheckItemJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", "OnAfterCheckItemJnlLine", '', false, false)]
     local procedure OnAfterCheckItemJnlLine_FN(var ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "BET FN Item Jnl Chk Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
         ItemJnlCheckLineFunctions_LC.CallFashionCheckMgt(ItemJnlLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", 'OnBeforeCheckDimensions', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", "OnBeforeCheckDimensions", '', false, false)]
     local procedure OnBeforeCheckDimensions_FN(var ItemJournalLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled: Boolean)
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "BET FN Item Jnl Chk Ln Funcs";

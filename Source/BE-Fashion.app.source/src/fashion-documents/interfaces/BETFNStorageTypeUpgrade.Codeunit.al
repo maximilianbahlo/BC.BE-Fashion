@@ -38,7 +38,7 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", 'OnGetPerCompanyUpgradeTags', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
     local procedure OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]]);
     begin
         PerCompanyUpgradeTags.Add(StrSubstNo(ReasonLbl, CompanyName));

@@ -404,13 +404,13 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             PriceListLine := BestPriceListLine;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Mgt.", 'OnFindSupportedSetup', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Mgt.", "OnFindSupportedSetup", '', false, false)]
     local procedure OnFindImplementationHandler(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
     begin
         AddSupportedSetup(TempPriceCalculationSetup);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", 'OnCompanyInitialize', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", "OnCompanyInitialize", '', false, false)]
     local procedure OnCompanyInitializeHandler()
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";

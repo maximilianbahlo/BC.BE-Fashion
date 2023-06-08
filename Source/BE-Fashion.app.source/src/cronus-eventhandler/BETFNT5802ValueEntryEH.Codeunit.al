@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407837 "BET FN T5802ValueEntryEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Value Entry", 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Value Entry", "OnBeforeInsertEvent", '', false, false)]
     local procedure OnBeforeInsertValueEntryTab_FN(var Rec: Record "Value Entry"; RunTrigger: Boolean)
     var
         ValueEntryFunctions_LC: Codeunit "BET FN Value Entry Functions";
@@ -13,7 +13,7 @@ codeunit 5407837 "BET FN T5802ValueEntryEH"
         ValueEntryFunctions_LC.CalcCostAmountLCY(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Value Entry", 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Value Entry", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModifyValueEntryTab_FN(var Rec: Record "Value Entry"; var xRec: Record "Value Entry"; RunTrigger: Boolean)
     var
         ValueEntryFunctions_LC: Codeunit "BET FN Value Entry Functions";

@@ -8,7 +8,7 @@ codeunit 5407810 "BET FN T23VendorEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
     // SKe 01.09.2021 - #14891 removed OnAfterValidateFactoryCertified_FN(), OnAfterValidateVendorType_FN().
 
-    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, "OnBeforeDeleteEvent", '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";
@@ -18,7 +18,7 @@ codeunit 5407810 "BET FN T23VendorEH"
             VendorFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, "OnAfterDeleteEvent", '', false, false)]
     local procedure OnAfterDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";

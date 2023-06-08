@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407862 "BET FN C5764WhsePostShptYesNEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment (Yes/No)", 'OnBeforeConfirmWhseShipmentPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment (Yes/No)", "OnBeforeConfirmWhseShipmentPost", '', false, false)]
     local procedure OnBeforeConfirmWhseShipmentPost_FN(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
     var
         WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
