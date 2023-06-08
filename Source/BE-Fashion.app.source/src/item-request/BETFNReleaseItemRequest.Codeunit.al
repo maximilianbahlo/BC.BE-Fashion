@@ -27,7 +27,13 @@ codeunit 5079296 "BET FN Release Item Request"
     local procedure Code()
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCode(BETFNItemRequestHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Open);
 
         BETFNItemRequestLine.Reset();
@@ -67,11 +73,8 @@ codeunit 5079296 "BET FN Release Item Request"
 
     local procedure CheckItemRequestFields(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; CalcFromLocation: Boolean): Boolean
     var
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         Contact: Record Contact;
-        Customer: Record Customer;
-        ShipToAdressCode: Code[10];
         CountArray: array[5] of Integer;
         CheckItemRequestMsg: Label 'Check item request';
         CreateCustMsg: Label 'Customer creation';
@@ -263,5 +266,10 @@ codeunit 5079296 "BET FN Release Item Request"
     procedure SetTryFromLocation(NewTryFromLocation: Boolean)
     begin
         TryFromLocation := NewTryFromLocation;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCode(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var IsHandled: Boolean)
+    begin
     end;
 }
