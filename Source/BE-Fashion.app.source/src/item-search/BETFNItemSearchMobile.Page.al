@@ -581,8 +581,8 @@ page 5407555 "BET FN Item Search Mobile"
 
                 trigger OnAction()
                 var
-                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                     ItemVariant: Record "Item Variant";
+                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                 begin
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", Rec."Item No.");
@@ -627,9 +627,9 @@ page 5407555 "BET FN Item Search Mobile"
                     InventoryMatrix_LP.SetSkipPurchases(true);
                     InventoryMatrix_LP.SetOnlyItemWithInv(true);
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        InventoryMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                        InventoryMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        InventoryMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+                        InventoryMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
                     InventoryMatrix_LP.RunModal();
                 end;
             }
@@ -650,9 +650,9 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);
                     // BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        BETFNMobileInventoryMatrix.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        BETFNMobileInventoryMatrix.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
                     BETFNMobileInventoryMatrix.Run();
                 end;
             }
@@ -670,9 +670,9 @@ page 5407555 "BET FN Item Search Mobile"
                     Clear(AvailabilityMatrix_LP);
                     AvailabilityMatrix_LP.SetItemNoFilter(Rec."Item No.");
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        AvailabilityMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                        AvailabilityMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 35));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        AvailabilityMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+                        AvailabilityMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 10));
                     AvailabilityMatrix_LP.Run();
                 end;
             }
@@ -800,12 +800,12 @@ page 5407555 "BET FN Item Search Mobile"
 
                 trigger OnAction()
                 var
+                    TempBETFNItemSearch: Record "BET FN Item Search" temporary;
                     BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
-                    BETFNItemSearchTemp: Record "BET FN Item Search" temporary;
                 begin
-                    BETFNItemSearchTemp.Copy(Rec, true);
-                    CurrPage.SetSelectionFilter(BETFNItemSearchTemp);
-                    BETFNItemSearchMgt.CreateTransferOrder(BETFNItemSearchTemp, LocationCode);
+                    TempBETFNItemSearch.Copy(Rec, true);
+                    CurrPage.SetSelectionFilter(TempBETFNItemSearch);
+                    BETFNItemSearchMgt.CreateTransferOrder(TempBETFNItemSearch, LocationCode);
                 end;
             }
             action("Create Label Print Job")
@@ -872,10 +872,10 @@ page 5407555 "BET FN Item Search Mobile"
 
     trigger OnOpenPage()
     var
-        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         WarehouseEmployee: Record "Warehouse Employee";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         MyNotification: Notification;
-        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1';
     begin
         // [licensing]
         CheckLicence();
@@ -891,18 +891,17 @@ page 5407555 "BET FN Item Search Mobile"
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item Search Mobile");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search Mobile");
 
-        // Bug 23786
-        // WarehouseEmployee.Reset(); 
-        // WarehouseEmployee.SetRange("User ID", UserId());
-        // WarehouseEmployee.SetRange(Default, true);
-        // if WarehouseEmployee.FindFirst() then begin
-        //     LocationCode := WarehouseEmployee."Location Code";
-        //     ItemSearch_GT."Location Filter" := LocationCode;
-        // end else begin
-        //     MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-        //     MyNotification.Scope := NotificationScope::LocalScope;
-        //     MyNotification.Send();
-        // end;
+        WarehouseEmployee.Reset();
+        WarehouseEmployee.SetRange("User ID", UserId());
+        WarehouseEmployee.SetRange(Default, true);
+        if WarehouseEmployee.FindFirst() then
+            LocationCode := WarehouseEmployee."Location Code"
+            //ItemSearch_GT."Location Filter" := LocationCode; 
+        else begin
+            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end;
     end;
 
     var
@@ -946,13 +945,13 @@ page 5407555 "BET FN Item Search Mobile"
 
     local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
     begin
-        RecRef_LRR.GetTable(Rec);
-        FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
-        FieldRef_LFR.SetFilter(FilterText_P);
-        RecRef_LRR.SetTable(Rec);
+        RecordRef.GetTable(Rec);
+        FieldRef := RecordRef.Field(FieldNo_P);
+        FieldRef.SetFilter(FilterText_P);
+        RecordRef.SetTable(Rec);
     end;
 
     local procedure ReleaseFilters()
@@ -978,42 +977,42 @@ page 5407555 "BET FN Item Search Mobile"
 
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Item No. Filter" := ItemFilter_P;
+        ItemSearch_GT."Item No. Filter" := CopyStr(ItemFilter_P, 1, 50);
     end;
 
     procedure SetItemNo2Filter(ItemNo2Filter_P: Text[1024])
     begin
-        ItemSearch_GT."Item No. 2 Filter" := ItemNo2Filter_P;
+        ItemSearch_GT."Item No. 2 Filter" := CopyStr(ItemNo2Filter_P, 1, 50);
     end;
 
     procedure SetColourFilter(ColourFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Colour Filter" := ColourFilter_P;
+        ItemSearch_GT."Colour Filter" := CopyStr(ColourFilter_P, 1, 50);
     end;
 
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Customer No. Filter" := CustFilter_P;
+        ItemSearch_GT."Customer No. Filter" := CopyStr(CustFilter_P, 1, 50);
     end;
 
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Vendor No. Filter" := VendFilter_P;
+        ItemSearch_GT."Vendor No. Filter" := CopyStr(VendFilter_P, 1, 50);
     end;
 
     procedure SetSeasonFilter(SeasonFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Season Code Filter" := SeasonFilter_P;
+        ItemSearch_GT."Season Code Filter" := CopyStr(SeasonFilter_P, 1, 10);
     end;
 
     procedure SetCollectionFilter(CollectionFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Collection No. Filter" := CollectionFilter_P;
+        ItemSearch_GT."Collection No. Filter" := CopyStr(CollectionFilter_P, 1, 10);
     end;
 
     procedure SetThemeFilter(ThemeFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Main Collection Filter" := ThemeFilter_P;
+        ItemSearch_GT."Main Collection Filter" := CopyStr(ThemeFilter_P, 1, 50);
     end;
 
     procedure SetOnlyWithInventory(OnlyWithInventory_P: Boolean)
