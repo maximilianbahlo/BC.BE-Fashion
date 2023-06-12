@@ -18423,6 +18423,91 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Statistic Entry - Field Vendor No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 3367791877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Background Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Background Task - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 4141588837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirmed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Confirmed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 3947663796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Update Required</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Data Update Required - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 42252997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Feature Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Feature Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 2157280740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Company Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Feature Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 2907113995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Server Instance Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Server Instance Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 2897649021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Session Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Session Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 2521436282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Date/Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Start Date/Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3909172206 - Field 2889527988 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Task Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Task Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Feature Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 3947663796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Update Required</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Data Update Required - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 3641927271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 2426491291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is One Way</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Is One Way - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 104955548 - Field 1624573723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Learn more</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Learn More Link - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3244436423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Financial Year</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -56058,6 +56143,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field View Entry No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2538781687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Consumptions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 340792511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created at</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Created at - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 3486763658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created from</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Created from - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 1476062623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Error Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 2915771342 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Has Error</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Has Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 3239376298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not Needed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Not Needed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 35450067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Posted - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 4218049328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted at</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Posted at - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 3639230210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch. Rcpt. No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Purch. Rcpt. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2538781687 - Field 2877945414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Purchase Order No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3144148139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Advice Header</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -62628,6 +62763,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Component Providing Nos. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1246686446 - Field 837204709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Consumption with NAS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Post Consumption with NAS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Primary Key</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -62642,6 +62782,21 @@
           <source>Purch. Component Order Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Purch. Component Order Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1246686446 - Field 1754184895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1246686446 - Field 1754184895 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season,Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1246686446 - Field 1754184895 - Method 2126772001 - NamedType 2023288319" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value cannot be changed because lines exist.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Method OnValidate - NamedType UnitCostLinesExistsErr</note>
         </trans-unit>
         <trans-unit id="Table 1145158306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pull Back From Location</source>
@@ -76103,6 +76258,71 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sizes Total - Field Transfer To Cash Reg. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1953677087 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Unit Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Method 3616092176 - NamedType 3119582619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.</source>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4, %5, %6, %7, %8</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Method CheckItemVariantExists - NamedType MultipleVariantsErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Method 107825255 - NamedType 341875956" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please use no different types in this setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Method CheckTypes - NamedType CheckTypesErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 3397177271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Colour Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Colour Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 1038849004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Season Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 3281431868 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Size Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 3386280827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Size Run Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 474480784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>start date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Start Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season,Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 68186622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Unit Cost (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1953677087 - Field 3450651614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Field Variant Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 494494615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistic Colour</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -83253,6 +83473,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Stats Entrs Mgt - Method OnRun - NamedType RecreatePlanningStatisticsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2788602145 - NamedType 1943873903" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must sign out and then sign in again to make the changes take effect.</source>
+          <note from="Developer" annotates="general" priority="2">"sign out" and "sign in" are the same terms as shown in the Business Central client.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Mgt Impl. - NamedType SignInAgainMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 220862438 - Method 1516888481 - NamedType 1818167495" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connection to az container %1 not successful. %2</source>
           <note from="Developer" annotates="general" priority="2">%1: name of container, %2: error message</note>
@@ -87208,11 +87433,6 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CreatePhysInventoryOrderFromInvMgt - NamedType PhysInvtOrderForLocationAlreadyExistsMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2530805830 - Method 3778721509 - NamedType 2252612306" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Phys. Inventory has to be created on %2 for location %1.</source>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Physical Inventory Mgt - Method CreatePhysInventoryOrderFromInvMgt - NamedType PhysInvtHasToBeCreatedForLocationMsg</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2530805830 - Method 764974441 - NamedType 65920557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Order for: \\</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -87868,6 +88088,16 @@
           <note from="Developer" annotates="general" priority="2">%1 = number of Price Notifications</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenSelection - NamedType CompleteQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 3742871568" size-unit="char" translate="yes" xml:space="preserve">
+          <source>,Active Location,Active Price Management</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectPriceMgtsToCompleteQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 636024766" size-unit="char" translate="yes" xml:space="preserve">
+          <source>,Active Location,Active Price Management,Active Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Price Mgt - Method CompleteOpenYesNo - NamedType SelectItemsToCompleteQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1936915340 - Method 2201827509 - NamedType 4264139298" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to open all Price Managements for Location %1?</source>
           <note from="Developer" annotates="general" priority="2">%1 = Location Code</note>
@@ -88012,6 +88242,11 @@
           <source>Element does not exist in Colour %1.</source>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Prod BOM Mgt - Method MatrixColourInsertColour - NamedType ElementDoesNotExistInColourErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2790400843 - Method 2028545660 - NamedType 425468480" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This BOM exists in purchase lines as purchase component line.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Production BOM Hd Funcs - Method OnAfterValidateStatus_FN - NamedType LinesExistsMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 812034417 - Method 2695003316 - NamedType 3010897027" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update not allowed, colour-/size matrix already exists.</source>
@@ -88362,6 +88597,71 @@
           <source>There is at least one component provided. It is not possible to delete.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method DeleteProductionCompLine - NamedType CannotDeleteErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1151299112 - NamedType 1695528532" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to update the purchase components?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentFromT38 - NamedType ConfirmUpdatePurchCompQST</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1151299112 - NamedType 628129908" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled by User.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentFromT38 - NamedType CanceledbyUserErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1151299112 - NamedType 2225936189" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Components was updated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentFromT38 - NamedType BomListWasUpdatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1269532412 - NamedType 2692070292" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to update the purchase components?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentLines - NamedType ConfirmUpdatePurchCompQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1269532412 - NamedType 628129908" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled by User.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentLines - NamedType CanceledbyUserErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1269532412 - NamedType 541800131" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Bom List.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentLines - NamedType UpdateBomListLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 1269532412 - NamedType 2225936189" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Components was updated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentLines - NamedType BomListWasUpdatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 3160449852" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please enter a new quantity (in %4) for item variant: \%1 - %2 - %3:\Old quantity is %5 %6  #1######</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType GetNewQtyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 678846269" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to distribute the new quantity %1 in %2 now?\Continue?</source>
+          <note from="Developer" annotates="general" priority="2">%1: New Quantity, %2: Unit of Measure Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType AllocateQtyOnPurchCompQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 2900304420" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The input was incorrect. Please enter a decimal value.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType WrongInputErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 842655636" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled by User.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType CanceledByUserErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 1485638995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity Provided must be zero.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType QtyProvidedNotZeroErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 1871253771" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Input Dialog</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType DialogPageLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 371373750 - Method 3934524485 - NamedType 85494854" size-unit="char" translate="yes" xml:space="preserve">
           <source>Discard Changes.</source>
@@ -106778,6 +107078,51 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Commission Setup - Control Commission Nos. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3203770437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comp.Prov.Detail.Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 2480638018 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Document Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Document No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 1285116901 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purch. Comp. Document Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Document Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 3062078319 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purch. Comp. Document No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 3999144622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purch. Comp. Document Type field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Document Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 1069893048 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purch. Comp. Line No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Line No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3203770437 - Control 2227934544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Quantity Provided field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Quantity Provided - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2036576853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -117588,6 +117933,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 789588704 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 789588704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Shared Key Import IS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2988888992 - Control 327477481 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage account on which EDI-files to be processed are made available.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -117618,6 +117973,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the SAS-Token (account level).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS SAS-token IS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2988888992 - Control 745197316 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Storage Provider.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -117633,10 +117998,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 1002941008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the SAS-Token (account level) for the test system.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 1002941008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS SAS-token Test IS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1439038044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 561426262 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 561426262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ABS Shared Key Import Test IS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 3857819251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage account on which EDI-files to be processed are made available.</source>
@@ -120048,6 +120433,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Az Shared Access Signature - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1911337900 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Az Shared Access Signature field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Az Shared Access Signature IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1911337900 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Shared Access Signature</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Az Shared Access Signature IS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1911337900 - Control 3962123916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -120072,6 +120467,16 @@
           <source>Specifies the Azure Blob Storage Shared Key.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1911337900 - Control 949982128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Azure Blob Storage Shared Key.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1911337900 - Control 949982128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Shared Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key IS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1911337900 - Control 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source table id where the external documents are assigned to.</source>
@@ -125633,6 +126038,136 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Statistic Entrs - Action Functions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3463907208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Feature Management</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
+          <source>new features,feature key,opt in,turn off features,enable features,early access,preview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Property AdditionalSearchTerms</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - NamedType 1601324261" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Learn more</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType LearnMoreLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - NamedType 2696496991" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This feature has already been enabled and cannot be disabled.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType OneWayAlreadyEnabledErr</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - NamedType 1040507220" size-unit="char" translate="yes" xml:space="preserve">
+          <source>After you enable this feature for all users, you cannot turn it off again. This is because the feature may include changes to your data and may initiate an upgrade of some database tables as soon as you enable it.\\We strongly recommend that you first enable and test this feature on a sandbox environment that has a copy of production data before doing this on a production environment.\\For detailed information about the impact of enabling this feature, you should choose No and use the Learn more link.\\Are you sure you want to enable this feature?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType OneWayWarningMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 1295697111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the status of data update in the current company. Until it is complete the feature is not fully enabled in the current company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control DataUpdateStatus - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 1295697111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Company Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control DataUpdateStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 3489456882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the feature is enabled or not.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control EnabledFor - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 3489456882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control EnabledFor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 2325998030 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The name of the new capability or change in design.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control FeatureDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 2325998030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Feature</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control FeatureDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 3832370403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View a detailed description of new capabilities and behaviors that are available when the feature is enabled (opens in a new tab).</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control LearnMore - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 3832370403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Learn more</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control LearnMore - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 3975658731 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the service instance id where the task is being ran.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Server Instance ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 2897649021 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the session id where the task is being ran.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Session Id - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 1030634255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the earliest date and time when the data update task should be run.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Start Date\Time - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 1030634255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Start Date/Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Start Date\Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Control 2889527988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the id of the scheduled task.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Task Id - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 1706775459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action DataUpdate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 966664442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel the scheduled data update task.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action CancelScheduling - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 966664442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel Scheduled Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action CancelScheduling - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 2019212495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Schedule or run the data update task in the current or background session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Schedule - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 2019212495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Schedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 2764035238 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show the error log entry.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action ShowTaskLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 2764035238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action ShowTaskLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3463907208 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Data Upgrade</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Category_Category4 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1704970740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fields List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -125853,6 +126388,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Az Shared Access Signature - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Az Shared Access Signature field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Az Shared Access Signature IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Shared Access Signature</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Az Shared Access Signature IS - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3013698149 - Control 3962123916 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -125882,6 +126427,16 @@
           <source>Specifies the Azure Blob Storage Shared Key.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Shared Key - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 949982128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Azure Blob Storage Shared Key.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Shared Key IS - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3013698149 - Control 949982128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Az Shared Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Shared Key IS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the source table id where the external documents are assigned to.</source>
@@ -154750,7 +155305,7 @@
         </trans-unit>
         <trans-unit id="Page 534604340 - Method 716454850 - NamedType 3583853223" size-unit="char" translate="yes" xml:space="preserve">
           <source>No default location defined for employee "%1". Please define one in "Warehouse Employee".</source>
-          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Method OnOpenPage - NamedType NoDefaultLocationLbl</note>
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 3011597373 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -194953,6 +195508,106 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Plng Doc Lvl Buf Edit - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2538781687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Component Consumptions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 340792511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Created at field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created at - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 3486763658 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Created from field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Created from - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 1476062623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Error Text field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Error Text - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 2915771342 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Has Error field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Has Error - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 3239376298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Not Needed field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Not Needed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 35450067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Posted field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Posted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 4218049328 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Posted at field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Posted at - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 3639230210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purch. Rcpt. No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Purch. Rcpt. No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 2877945414 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Purchase Order No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Purchase Order No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 577209412 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the SystemCreatedAt field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control SystemCreatedAt - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 4000648066 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the SystemCreatedBy field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control SystemCreatedBy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 1367528460 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the SystemId field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control SystemId - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 2453272523 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the SystemModifiedAt field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control SystemModifiedAt - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Control 4085837753 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the SystemModifiedBy field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control SystemModifiedBy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Action 3951948734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Function</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Action Function - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Action 1940157546 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post the line manually.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Action PostLine - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Action 1940157546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Action PostLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Action 960787391 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset the current error. Then it is possible to post manually or with NAS.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Action ResetError - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2538781687 - Action 960787391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reset Error</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Action ResetError - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3516839426 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Advice</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -201168,6 +201823,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Providing Setup - Control Component Providing Nos. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1246686446 - Control 837204709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Post Consumption with NAS.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Providing Setup - Control Post Consumption with NAS - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1246686446 - Control 3283332428 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Prod. Component Location Code.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -201177,6 +201837,11 @@
           <source>Specifies the Purch. Component Order Type.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Providing Setup - Control Purch. Component Order Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1246686446 - Control 1754184895 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Unit Cost Type.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Providing Setup - Control Unit Cost Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 353899217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Sales Shipments</source>
@@ -202883,6 +203548,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch Line Matrix Lot - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1010966690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch.Comp.Dialog</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1010966690 - Control 2056959839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the new quantity.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Control GetQuantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1010966690 - Control 2056959839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please insert a new quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Control GetQuantity - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 667987060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Component Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -203258,15 +203938,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Control Vendor Component Location Code - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 3808110861 - Action 3048808456 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Component Providing Lines</source>
+        <trans-unit id="Page 3808110861 - Action 754006768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Function</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action &amp;Function - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3808110861 - Action 3048808456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Component Providing Lines</source>
+        <trans-unit id="Page 3808110861 - Action 1792105084 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocate new Quantity on the same purchase component variants</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action AllocatNewQty - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 1792105084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocate new Quantity</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action AllocatNewQty - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 2079994637 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy Line</source>
@@ -203277,6 +203962,31 @@
           <source>Copy Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CopyLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 1402615620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action &amp;Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 1407544047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>show the Component Providing Lines for this purchase order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompDetailLines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 1407544047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Component Providing Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompDetailLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 3048808456 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Component Providing Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3808110861 - Action 3048808456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Component Providing Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action CompLines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4287608159 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Line Matrix</source>
@@ -221128,6 +221838,121 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario Dimension Line - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4153933273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>BE-Fashion Feature Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - NamedType 3970746100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is no data to be updated. Complete the update in the current session to enable the feature.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType NoDataMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - NamedType 2247491078" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The feature %1 cannot be enabled because data update handling is not implemented.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - feature key id</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType NotImplementedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - NamedType 1154975446" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review affected data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType ReviewDataTok</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2916936581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Step1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2758287844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the user does understand the update procedure and agree to proceed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Agreed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2758287844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>I accept the data update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Agreed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 872480034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>What is updated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control general - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of what is going to happen during the data update task.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2279239964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Step2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 3335115421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the task should be run in the current or in the background session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundTask - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 3335115421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run In Background Session</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundTask - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 3752326231 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The data update task will be running in the background session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundSessionText - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 518794847 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The data update task will be running in the current session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control CurrSessionText - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 1207971745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Schedule Background Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 746829113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the task should be run immediately in the background session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control RunNow - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 746829113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run Immediately</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control RunNow - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2521436282 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the earliest date and time when the task should be run in the background session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Start Date/Time - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Control 2521436282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Start Date/Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Start Date/Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Action 742034285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Back</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Action Back - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Action 1235620153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Next</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Action Next - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Action 2019212495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Schedule</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Action Schedule - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4153933273 - Action 642782499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Action Update - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 291242424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Page Repack Multi Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -224628,6 +225453,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sizes Assigned Subpage - Control Statistic Size Run - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1122240266 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Unit Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 3397177271 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Colour field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Colour Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Item No. field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Season Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Size Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Size - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 3386280827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Size Run Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Size Run Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 474480784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Start Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Typ field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 68186622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Unit Cost (LCY) field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1122240266 - Control 3450651614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Variant Code field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Variant Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2587752802 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistic Colours</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -224678,6 +225553,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours - Control Picture - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3595028504 - Control 2758517875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Picture.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours - Control Picture (Media) - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3595028504 - Control 1164807496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the RGB-Value.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -224702,6 +225582,16 @@
           <source>Specifies the Status.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours - Control Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2043005499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status Colours Picture</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours Pic Part - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2043005499 - Control 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the picture.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours Pic Part - Control Picture - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4101072967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stockt. Depr.% Division/Period</source>
@@ -254048,6 +254938,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Process Chain - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3671664844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Update the purchase components. \Existing purchase components are deleted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Update Bom List - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1131956313 - Action 3671664844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
+          <source>Update the purchase components.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Update Bom List - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3855393639 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Send PDF directly as email</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -277422,6 +278322,51 @@
           <source>Item Request Start</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Email Doc. Entry Type - EnumValue Req.Start - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1058604952 - EnumValue 1864907812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Key Status - EnumValue Disabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1058604952 - EnumValue 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Key Status - EnumValue Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 2588201939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Completed Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Complete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 1864907812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Disabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 2891538263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enabled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 4037505346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incomplete Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Incomplete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Pending - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 3431804371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scheduled Data Update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Scheduled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4263087909 - EnumValue 4044244568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updating Data</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Updating - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1996147502 - EnumValue 3500612037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Azure Blob Storage</source>

@@ -1656,8 +1656,8 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure CompleteOpenYesNo(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     var
         Selection: Integer;
-        SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management', Locked = true;
-        SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item', Locked = true;
+        SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management';
+        SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item';
         OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
         CompleteAllLocationQst: Label 'Do you want to complete all Price Managements for Location %1?', Comment = '%1 = Location Code';
         AllLocationQst: Text;
