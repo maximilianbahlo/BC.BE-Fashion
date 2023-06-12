@@ -667,7 +667,12 @@ table 5079415 "BET FN Package Header"
     var
         PackageHeader_LT: Record "BET FN Package Header";
         PackageLabel_LR: Report "BET FN Package Label";
+        IsHandled: Boolean;
     begin
+        OnBeforePrintDefaultLabel(PackageHeader_PT, CheckPackageHeader_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // Fashion FL 29.03.16...
         if PackageHeader_PT."No." = '' then
             exit;
@@ -826,6 +831,11 @@ table 5079415 "BET FN Package Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintPackageContentList(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintDefaultLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
