@@ -82,16 +82,23 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
     local procedure GetAuth(): Interface "Storage Service Authorization"
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
+        BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
         Authorization: Interface "Storage Service Authorization";
     begin
         GetEDISetup();
         GetFashionSetup();
         if BETFNFashionSetup."Test Database" then begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
-        end else begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
-        end;
+            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
+            if BETFNEDISetup.GetABSSAStokenTest() = '' then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTest())
+            else
+                Authorization := BETFNEDIAzBlobStorage.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest());
+        end else
+            // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
+            if BETFNEDISetup.GetABSSAStoken() = '' then
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImport())
+            else
+                Authorization := BETFNEDIAzBlobStorage.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken());
         exit(Authorization);
     end;
-
 }
