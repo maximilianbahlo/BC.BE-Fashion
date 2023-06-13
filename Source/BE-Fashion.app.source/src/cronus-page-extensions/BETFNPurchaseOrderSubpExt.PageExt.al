@@ -805,7 +805,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         Vendor_LT: Record Vendor;
     begin
-        if xRec."No." = Rec."No." then
+        if (xRec."No." = Rec."No.") and (Rec."No." <> '') then
             exit;
         // BEDAV USC 05.11.15...
         if Vendor_LT.Get(VendorNo_P) then
