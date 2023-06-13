@@ -1110,6 +1110,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 ColoursAssigned_LT.Insert();
             end;
         end;
+        OnAfterTestCell(MatrixLine_PT, MatrixLineSize_LT, Format(MatrixLineFieldRefSize_G.Value()), Number_L);
     end;
 
     procedure WriteOrderline(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; SizeLine_PT: Record "BET FN Purchase Line Matrix"; Quant_P: Decimal; Size_P: Code[10]; DirectCost_P: Decimal; VKPrice_P: Decimal; LPrice_P: Decimal; DisbandAtCurrPos_P: Boolean)
@@ -1495,6 +1496,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchLineAtDisband(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTestCell(BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; BETFNPurchaseLineMatrix_Size: Record "BET FN Purchase Line Matrix"; Size: Code[10]; Quantity: Decimal)
     begin
     end;
 }
