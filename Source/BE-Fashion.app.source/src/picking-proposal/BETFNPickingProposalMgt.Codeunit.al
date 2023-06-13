@@ -883,11 +883,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Dialog_L: Dialog;
         NextLineNo_L: Integer;
         ExistsSourceNoInPickingProp_L: Boolean;
+        IsHandled: Boolean;
         CancelledErr: Label 'Cancelled.';
         OrderNoIsEmptyErr: Label 'Order no. is empty.';
         CalculateValuesLbl: Label 'Calculating Values...';
         FilterIsEmptyErr: Label 'Filter %1 is empty.', Comment = '%1';
     begin
+        OnBeforePreselection(PickingProposalPresFilter_PT, PickingProposalHeader_PT, CalledFromSingleOrder_P, OrdersWithItemNo_P, OrdersWithItemNo2_P, OrdersItemCat_P, IsHandled);
+        if IsHandled then
+            exit;
+
         PickingProposalHeader_PT.TestField("No.");
         PickingProposalHeader_PT.TestField(Status, PickingProposalHeader_PT.Status::Open);
 
@@ -2187,6 +2192,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreselection(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; CalledFromSingleOrder_P: Boolean; OrdersWithItemNo_P: Code[200]; OrdersWithItemNo2_P: Code[200]; OrdersItemCat_P: Code[200]; var IsHandled: Boolean)
     begin
     end;
 }
