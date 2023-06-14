@@ -39,7 +39,8 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
 
     dataset
     {
-        dataitem("Sales Header"; "Sales Header")
+        dataitem("Sales Header";
+        "Sales Header")
         {
             DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST(Order));
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed", Status;
@@ -108,6 +109,30 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     {
                     }
                     column(CompanyAddr6; CompanyAddr[6])
+                    {
+                    }
+                    column(DocumenDateLbl; DocumenDateLbl)
+                    {
+                    }
+                    column(DocumentDate_SalesHeader; Format("Sales Header"."Document Date", 0, 7))
+                    {
+                    }
+                    column(SalesPurchPersonCodeLbl; SalesPurchPersonCodeLbl)
+                    {
+                    }
+                    column(SalesPurchPersonCode; "Sales Header"."Salesperson Code")
+                    {
+                    }
+                    column(SalesPurchPersonPhoneNoLbl; SalesPurchPersonPhoneNoLbl)
+                    {
+                    }
+                    column(SalesPurchPersonPhoneNo; SalesPurchPersonPhoneNo)
+                    {
+                    }
+                    column(SalesPurchPersonEMailLbl; SalesPurchPersonEMailLbl)
+                    {
+                    }
+                    column(SalesPurchPersonEMail; SalesPurchPersonEMail)
                     {
                     }
                     column(CompanyInfoEmail; CompanyInfo."E-Mail")
@@ -2315,6 +2340,12 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                                 PrintMatrix_G := false;
                         end;
                     }
+                    field("Show Shipment Date"; ShowShipmentDate)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Show Shipment Date';
+                        ToolTip = 'Specifies the value of the Show Shipment Date field.';
+                    }
                     field("Archive Document"; ArchiveDocument)
                     {
                         ApplicationArea = All;
@@ -2548,6 +2579,8 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         TotalText: Text[50];
         TotalExclVATText: Text[50];
         TotalInclVATText: Text[50];
+        SalesPurchPersonPhoneNo: Text[30];
+        SalesPurchPersonEMail: Text[80];
         MoreLines: Boolean;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
@@ -2557,6 +2590,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         OldDimText: Text[75];
         [InDataSet]
         ShowInternalInfo: Boolean;
+        ShowShipmentDate: Boolean;
         Continue: Boolean;
         ArchiveDocument: Boolean;
         LogInteraction: Boolean;
@@ -2667,6 +2701,9 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         PrepmtVATAmountLine__VAT_Identifier_CaptionLbl: Label 'VAT Identifier';
         PrepmtVATAmountLine__VAT_Base__Control208CaptionLbl: Label 'Total';
         PrepmtPaymentTerms_DescriptionCaptionLbl: Label 'Prepmt. Payment Terms';
+        SalesPurchPersonCodeLbl: Label 'Salesperson';
+        SalesPurchPersonPhoneNoLbl: Label 'Phone No.';
+        SalesPurchPersonEMailLbl: Label 'Email';
         SrLbl: Label 'SR';
         ShipmentDateLbl: Label 'Shpt. Date';
         DiscountPercentageLbl: Label 'Disc. %';
@@ -2680,6 +2717,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         YourReferenceLbl: Label 'Your Reference';
         ColourLbl: Label 'Colour';
         ShipDateLbl: Label 'Ship. Date';
+        DocumenDateLbl: Label 'Document Date';
         TotalQuantityLbl: Label 'Total Quantity';
         VatRegistrationNoLbl: Label 'VAT Registration No.';
         BillToCustomerNoLbl: Label 'Bill-to Customer No.';
@@ -2721,6 +2759,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesHeader."Salesperson Code", SalesPersonText);
+        GetSalesPersonData(SalesPurchPerson);
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesHeader."Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, SalesHeader."Prepmt. Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesHeader."Shipment Method Code", SalesHeader."Language Code");
@@ -2732,6 +2771,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         ExternalDocumentNoCaption_G := FormatDocument.SetText(SalesHeader."External Document No." <> '', ExtDocNoLbl);
         CopyText := FormatDocument.SetText(SalesHeader."No. Printed" <> 0, CopyLbl);
 
+    end;
+
+    local procedure GetSalesPersonData(Salesperson: Record "Salesperson/Purchaser")
+    begin
+        SalesPurchPersonPhoneNo := '';
+        SalesPurchPersonEMail := '';
+
+        SalesPurchPersonPhoneNo := Salesperson."Phone No.";
+        SalesPurchPersonEMail := Salesperson."E-Mail";
     end;
 
     procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
