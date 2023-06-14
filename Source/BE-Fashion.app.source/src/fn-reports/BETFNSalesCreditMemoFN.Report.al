@@ -133,6 +133,24 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     column(SalesPurchPersonName; SalesPurchPerson.Name)
                     {
                     }
+                    column(SalesPurchPersonCodeLbl; SalesPurchPersonCodeLbl)
+                    {
+                    }
+                    column(SalesPurchPersonCode; "Sales Cr.Memo Header"."Salesperson Code")
+                    {
+                    }
+                    column(SalesPurchPersonEmailLbl; SalesPurchPersonEmailLbl)
+                    {
+                    }
+                    column(SalesPurchPersonEMail; SalesPurchPersonEMail)
+                    {
+                    }
+                    column(SalesPurchPersonPhoneNoLbl; SalesPurchPersonPhoneNoLbl)
+                    {
+                    }
+                    column(SalesPurchPersonPhoneNo; SalesPurchPersonPhoneNo)
+                    {
+                    }
                     column(AppliedToText; AppliedToText)
                     {
                     }
@@ -2012,6 +2030,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
         TotalText: Text[50];
         TotalExclVATText: Text[50];
         TotalInclVATText: Text[50];
+        SalesPurchPersonEmail: Text[80];
+        SalesPurchPersonPhoneNo: Text[30];
         MoreLines: Boolean;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
@@ -2059,8 +2079,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
         DocCreditMemoLbl: Label 'Sales - Credit Memo %1', Comment = 'Substitute %1 can be COPY or blank';
         DocCreditMemoPrepmtLbl: Label 'Sales - Prepmt. Credit Memo %1', Comment = 'Substitute %1 can be COPY or blank';
-        DocDELbl: Label 'Sales - Invoice Correction %1', Comment = 'Subsitute %1 can be COPY or blank';
-        DocDEPrepmtLbl: Label 'Sales - Prepmt. Invoice Correction %1', Comment = 'Substitute %1 can be COPY or blank';
+        DocDELbl: Label 'Sales - Credit Memo %1', Comment = 'Subsitute %1 can be COPY or blank';
+        DocDEPrepmtLbl: Label 'Sales - Prepmt. Credit Memo %1', Comment = 'Substitute %1 can be COPY or blank';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoFaxNoCaptionLbl: Label 'Fax No.';
         CompanyInfoVATRegNoCaptionLbl: Label 'VAT Reg. No.';
@@ -2118,6 +2138,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
         ReturnOrderNoLbl: Label 'Return Order No.';
         PricesInclVatLbl: Label 'Prices Including VAT';
         PriceLbl: Label 'Price';
+        SalesPurchPersonCodeLbl: Label 'Salesperson';
+        SalesPurchPersonEmailLbl: Label 'Email';
+        SalesPurchPersonPhoneNoLbl: Label 'Phone No.';
 
     procedure InitLogInteraction()
     begin
@@ -2326,7 +2349,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         FashionLayoutMgt_GC.SetTotalLabels(SalesCrMemoHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", SalesPersonText);
         FashionLayoutMgt_GC.GetFooterFromSalesCrMemo(Report::"BET FN Sales Credit Memo FN", SalesCrMemoHeader, FooterArray_G);
-
+        GetSalesPersonData(SalesPurchPerson);
         ReturnOrderNoText := FormatDocument.SetText(SalesCrMemoHeader."Return Order No." <> '', ReturnOrderNoLbl);
         ReferenceText := FormatDocument.SetText(SalesCrMemoHeader."Your Reference" <> '', YourRefLbl);
         VATNoText := FormatDocument.SetText(SalesCrMemoHeader."VAT Registration No." <> '', VatRegNoLbl);
@@ -2335,6 +2358,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                                 SalesCrMemoHeader."Applies-to Doc. No.")));
         CopyText := FormatDocument.SetText(SalesCrMemoHeader."No. Printed" <> 0, CopyLbl);
 
+    end;
+
+    local procedure GetSalesPersonData(Salesperson: Record "Salesperson/Purchaser")
+    begin
+        SalesPurchPersonPhoneNo := '';
+        SalesPurchPersonEMail := '';
+        SalesPurchPersonPhoneNo := Salesperson."Phone No.";
+        SalesPurchPersonEMail := Salesperson."E-Mail";
     end;
 
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
