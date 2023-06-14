@@ -26,6 +26,7 @@ codeunit 5079258 "BET FN Install"
     trigger OnInstallAppPerCompany()
     begin
         InsertCueSetup();
+        SetupReports();
     end;
 
     local procedure HandleFreshInstall();
@@ -148,5 +149,43 @@ codeunit 5079258 "BET FN Install"
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Scan Checks WR from TransOrd"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Scan Checks WR from Item Rqst"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Scan Checks TO from Item Rqst"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
+    end;
+
+    procedure SetupReports()
+    var
+    begin
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Ret.Rcpt.", 5079231);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Order", 5079320);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Return", 5079321);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv1", 5079397);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv2", 5079398);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv3", 5079399);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Order", 5079400);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Invoice", 5079401);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Shipment", 5079402);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Cr.Memo", 5079403);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Return", 5079404);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Invoice", 5079405);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Cr.Memo", 5079406);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Ret.Shpt.", 5079407);
+    end;
+
+    local procedure SetupSingleReport(Usage: Enum "Report Selection Usage"; ReportID: Integer)
+    var
+        ReportSelections: Record "Report Selections";
+    begin
+        ReportSelections.Reset();
+        ReportSelections.SetRange(Usage, Usage);
+        ReportSelections.SetRange(Sequence, '1');
+        ReportSelections.SetFilter("Report ID", '<>%1', ReportID);
+        if ReportSelections.FindFirst() then begin
+            ReportSelections.Delete(true);
+
+            ReportSelections.Init();
+            ReportSelections.Usage := Usage;
+            ReportSelections.Sequence := '1';
+            ReportSelections.Validate("Report ID", ReportID);
+            ReportSelections.Insert(true);
+        end;
     end;
 }
