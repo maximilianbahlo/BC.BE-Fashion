@@ -177,7 +177,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         IsolatedStorage.Set('FNDoc-AzSharedAccessSignature', AzSharedAccessSignature, DataScope::Module);
     end;
 
-    internal procedure GetAzSharedKey(): Text
+    procedure GetAzSharedKey(): Text
     var
         AzSharedKey: Text;
     begin
@@ -185,7 +185,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             exit(AzSharedKey);
     end;
 
-    internal procedure GetAzSharedAccessSignature(): Text
+    procedure GetAzSharedAccessSignature(): Text
     var
         AzSharedAccessSignature: Text;
     begin

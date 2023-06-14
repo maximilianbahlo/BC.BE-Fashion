@@ -854,7 +854,7 @@ table 5079440 "BET FN EDI Setup"
         IsolatedStorage.Set('EDI-ABSSAStokenTest', ABSSAStokenTest, DataScope::Module);
     end;
 
-    internal procedure GetABSSharedKeyImport(): Text
+    procedure GetABSSharedKeyImport(): Text
     var
         ABSSharedKeyImport: Text;
     begin
@@ -862,7 +862,7 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSharedKeyImport);
     end;
 
-    internal procedure GetABSSAStoken(): Text
+    procedure GetABSSAStoken(): Text
     var
         ABSSAStoken: Text;
     begin
@@ -870,7 +870,7 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSAStoken);
     end;
 
-    internal procedure GetABSSharedKeyImportTest(): Text
+    procedure GetABSSharedKeyImportTest(): Text
     var
         ABSSharedKeyImportTest: Text;
     begin
@@ -878,7 +878,7 @@ table 5079440 "BET FN EDI Setup"
             exit(ABSSharedKeyImportTest);
     end;
 
-    internal procedure GetABSSAStokenTest(): Text
+    procedure GetABSSAStokenTest(): Text
     var
         ABSSAStokenTest: Text;
     begin
