@@ -5,7 +5,7 @@
 page 5407767 "BET FN OUT SLSRPT Entry List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'OUT SLSRPT Entries';
     DeleteAllowed = false;
     Editable = false;
