@@ -165,7 +165,10 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 Caption = 'Start Transfer Scan';
                 ToolTip = 'Start Transfer Scan';
                 Image = TransferOrder;
-                Visible = not Rec."Scan finished";
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteTag = '22.1';
+                ObsoleteReason = 'replaced by "BET FN Scan Document" action';
 
                 trigger OnAction()
                 var
@@ -175,9 +178,97 @@ page 5594122 "BET FN Restacking Scan Reqs."
                     CurrPage.Close();
                 end;
             }
+            action("BET FN Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Scan Document';
+                ToolTip = 'Creates a new scan document.';
+                Image = Check;
+                Gesture = RightSwipe;
+                Enabled = not Rec."Scan finished";
+
+                trigger OnAction()
+                var
+                    BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+                begin
+                    BETFNRestackingMgt.StartTransferScan(Rec);
+                    CurrPage.Close();
+                end;
+            }
+            action("BET FN Scan Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Scan Documents';
+                ToolTip = 'Show all scan documents for the current transfer order.';
+                Image = ShowList;
+                Enabled = (Rec."Scan started") and (not Rec."Scan finished");
+
+                trigger OnAction()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+                    BETFNScanCheckList: Page "BET FN Scan Check List";
+                begin
+                    TransferHeader.Reset();
+                    TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
+                    TransferHeader.SetRange("BET FN Source No", Rec."Sub Document No.");
+                    TransferHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferHeader.SetRange("Transfer-from Code", Rec."From Location Code");
+                    TransferHeader.SetRange("Transfer-to Code", Rec."To Location Code");
+                    TransferHeader.FindFirst();
+
+                    BETFNScanCheckHeader.Reset();
+                    BETFNScanCheckHeader.SetRange("Source No.", TransferHeader."No.");
+                    BETFNScanCheckList.SetTableView(BETFNScanCheckHeader);
+                    BETFNScanCheckList.Run();
+                end;
+            }
+            action("Finish Restacking Scan Request")
+            {
+                ApplicationArea = All;
+                Caption = 'Finish Restacking Scan Request';
+                ToolTip = 'Finish the Restacking Scan Request';
+                Image = Approval;
+                Enabled = (Rec."Scan started") and (not Rec."Scan finished");
+
+                trigger OnAction()
+                var
+                    TransferHeader: Record "Transfer Header";
+                    BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+                begin
+                    TransferHeader.Reset();
+                    TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
+                    TransferHeader.SetRange("BET FN Source No", Rec."Sub Document No.");
+                    TransferHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferHeader.SetRange("Transfer-from Code", Rec."From Location Code");
+                    TransferHeader.SetRange("Transfer-to Code", Rec."To Location Code");
+                    TransferHeader.FindFirst();
+                    BETFNRestackingMgt.FinishScan(TransferHeader);
+                end;
+            }
         }
         area(Promoted)
         {
+            group(Scanning)
+            {
+                Caption = 'Scanning';
+                Image = Check;
+                actionref(StartScan_Promoted; StartScan)
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.1';
+                    ObsoleteReason = 'replaced by "BET FN Scan Document_Promoted" actionref';
+                }
+                actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
+                {
+                }
+                actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
+                {
+                }
+                actionref("Finish Restacking Scan Request_Promoted"; "Finish Restacking Scan Request")
+                {
+                }
+            }
             group(Category_Report)
             {
                 Caption = 'Reports';
@@ -185,17 +276,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 actionref(ScanRequestForLocation_Promoted; ScanRequestForLocation)
                 {
                 }
-
                 actionref(OutboundQty_Promoted; OutboundQty)
-                {
-                }
-            }
-
-            group(Category_Process)
-            {
-                Caption = 'Functions';
-
-                actionref(StartScan_Promoted; StartScan)
                 {
                 }
             }

@@ -213,6 +213,11 @@ table 5407678 "BET FN Scan Check Header"
             Caption = 'Vendor Shipment No.';
             DataClassification = CustomerContent;
         }
+        field(114; "Transfer Order Post Type"; Enum "Transfer Order Post")
+        {
+            Caption = 'Transfer Order Post';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

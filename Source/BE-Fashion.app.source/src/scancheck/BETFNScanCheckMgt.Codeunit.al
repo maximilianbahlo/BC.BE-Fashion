@@ -4,11 +4,6 @@
 /// </summary>
 codeunit 5407673 "BET FN Scan Check Mgt"
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     #region Erstellen
 
     procedure CreateScanDocument(Variant_PV: Variant; OpenPage_P: Boolean): Code[20]
@@ -19,7 +14,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferReceiptHeader_LT: Record "Transfer Receipt Header";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         RecordRef_LRR: RecordRef;
-        DocumentNo_L: Code[20];
+        ScanDocumentNo: Code[20];
         TableNotValidErr: Label 'Table %1 has to be implemented.', Comment = '%1';
         InputNoTValidErr: Label 'You can only use tables for input.';
     begin
@@ -32,46 +27,48 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Transfer Header":
                 begin
                     RecordRef_LRR.SetTable(TransferHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(Database::"Transfer Header", 0, TransferHeader_LT."No.", '');
-                    if DocumentNo_L = '' then
-                        DocumentNo_L := CreateDocumentFromTransferOrder(TransferHeader_LT);
+                    ScanDocumentNo := CheckHeaderCreated(Database::"Transfer Header", 0, TransferHeader_LT."No.", '');
+                    if GetTransferOrderPostingOptionMenuWindow(ScanDocumentNo, OpenPage_P) then
+                        if ScanDocumentNo = '' then
+                            ScanDocumentNo := CreateDocumentFromTransferOrder(TransferHeader_LT);
+
                 end;
             Database::"Transfer Receipt Header":
                 begin
                     RecordRef_LRR.SetTable(TransferReceiptHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(Database::"Transfer Receipt Header", 0, TransferReceiptHeader_LT."No.", '');
-                    if DocumentNo_L = '' then
-                        DocumentNo_L := CreateDocumentFromTransferReceipt(TransferReceiptHeader_LT);
+                    ScanDocumentNo := CheckHeaderCreated(Database::"Transfer Receipt Header", 0, TransferReceiptHeader_LT."No.", '');
+                    if ScanDocumentNo = '' then
+                        ScanDocumentNo := CreateDocumentFromTransferReceipt(TransferReceiptHeader_LT);
                 end;
             Database::"Warehouse Receipt Header":
                 begin
                     RecordRef_LRR.SetTable(WarehouseReceiptHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_LT."No.", '');
-                    if DocumentNo_L = '' then
-                        DocumentNo_L := CreateDocumentFromWarehouseReceipt(WarehouseReceiptHeader_LT);
+                    ScanDocumentNo := CheckHeaderCreated(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_LT."No.", '');
+                    if ScanDocumentNo = '' then
+                        ScanDocumentNo := CreateDocumentFromWarehouseReceipt(WarehouseReceiptHeader_LT);
                 end;
             Database::"BET FN Label Print Job Header":
                 begin
                     RecordRef_LRR.SetTable(LabelPrintJobHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(Database::"BET FN Label Print Job Header", 0, LabelPrintJobHeader_LT."No.", '');
-                    if DocumentNo_L = '' then
-                        DocumentNo_L := CreateDocumentFromPrintjob(LabelPrintJobHeader_LT);
+                    ScanDocumentNo := CheckHeaderCreated(Database::"BET FN Label Print Job Header", 0, LabelPrintJobHeader_LT."No.", '');
+                    if ScanDocumentNo = '' then
+                        ScanDocumentNo := CreateDocumentFromPrintjob(LabelPrintJobHeader_LT);
                 end;
             Database::"Phys. Invt. Record Header":
                 begin
                     RecordRef_LRR.SetTable(PhysInvtRecordingHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(Database::"Phys. Invt. Record Header", PhysInvtRecordingHeader_LT."Recording No.", PhysInvtRecordingHeader_LT."Order No.", '');
-                    if DocumentNo_L = '' then
-                        DocumentNo_L := CreateDocumentFromPhysInvRecording(PhysInvtRecordingHeader_LT);
+                    ScanDocumentNo := CheckHeaderCreated(Database::"Phys. Invt. Record Header", PhysInvtRecordingHeader_LT."Recording No.", PhysInvtRecordingHeader_LT."Order No.", '');
+                    if ScanDocumentNo = '' then
+                        ScanDocumentNo := CreateDocumentFromPhysInvRecording(PhysInvtRecordingHeader_LT);
                 end;
             else
                 Error(TableNotValidErr, RecordRef_LRR.Number);
         end;
 
         if OpenPage_P then
-            OpenScanCheck(DocumentNo_L);
+            OpenScanCheck(ScanDocumentNo);
 
-        exit(DocumentNo_L);
+        exit(ScanDocumentNo);
     end;
 
     local procedure CreateDocumentFromTransferOrder(TransferHeader_PT: Record "Transfer Header"): Code[20]
@@ -91,6 +88,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         TransferLine_LT.Reset();
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+        TransferLine_LT.SetRange("Derived From Line No.", 0);
         if TransferLine_LT.IsEmpty() then
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
@@ -103,44 +101,50 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Only Qty. Recorded avail." := TransferLine_LT.IsEmpty;
         ScanCheckHeader_LT."Origin Source Type" := TransferHeader_PT."BET FN Source Type";
         ScanCheckHeader_LT."Origin Source Type2" := TransferHeader_PT."BET FN Source Type2";
+        if TransferOrderPost = TransferOrderPost::Ship then
+            ScanCheckHeader_LT."Transfer Order Post Type" := ScanCheckHeader_LT."Transfer Order Post Type"::Ship
+        else
+            ScanCheckHeader_LT."Transfer Order Post Type" := ScanCheckHeader_LT."Transfer Order Post Type"::Receive;
+
         ScanCheckHeader_LT.Modify();
 
         if TransferLine_LT.FindSet() then
             repeat
-                //Summenzeilen
-                if ScanCheckSourceTable_LT."Scan Check Sum Item" then
-                    CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Outstanding Quantity", LineNo_L);
-                if ScanCheckSourceTable_LT."Scan Check Sum Item Colour" then
-                    CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."BET FN Colour", TransferLine_LT."Outstanding Quantity", LineNo_L);
-                if ScanCheckSourceTable_LT."Scan Check Sum Item Variant" then
-                    CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", TransferLine_LT."Outstanding Quantity", LineNo_L);
-
-                //Prüfe Identnummern - nicht in Schritt 1
-                /*
-                if TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] then begin
-                  RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,Database::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
-                  if ItemLedgerEntry_LTT.FindSet() then begin
-                    repeat
-                      if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                    ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Outstanding Quantity",TransferReceiptLine_LT."Line No.",LineNo_L) then begin
-                        AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
-                        AddSumLineFields(ScanCheckLine_LT,ScanCheckLineItem_LT."Line No.",ScanCheckLineColour_LT."Line No.",ScanCheckLineVariant_LT."Line No.");
-                        ScanCheckLine_LT.Modify();
-                      end;
-                    until ItemLedgerEntry_LTT.Next() = 0;
-                  end;
-                end else begin
-                */
-                if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", '',
-                              '', TransferLine_LT."Outstanding Quantity", TransferLine_LT."Line No.", LineNo_L) then begin
-                    AddFieldsFromTransOrderLine(ScanCheckLine_LT, TransferLine_LT);
-                    AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
-                    ScanCheckLine_LT.Modify();
+                //sum lines 
+                case ScanCheckHeader_LT."Transfer Order Post Type" of
+                    ScanCheckHeader_LT."Transfer Order Post Type"::Ship: // --> Take Outstanding Quantity
+                        begin
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item" then
+                                CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Outstanding Quantity", LineNo_L);
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item Colour" then
+                                CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."BET FN Colour", TransferLine_LT."Outstanding Quantity", LineNo_L);
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item Variant" then
+                                CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", TransferLine_LT."Outstanding Quantity", LineNo_L);
+                            if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", '',
+                                          '', TransferLine_LT."Outstanding Quantity", TransferLine_LT."Line No.", LineNo_L) then begin
+                                AddFieldsFromTransOrderLine(ScanCheckLine_LT, TransferLine_LT);
+                                AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
+                                ScanCheckLine_LT.Modify();
+                            end;
+                        end;
+                    ScanCheckHeader_LT."Transfer Order Post Type"::Receive: // --> Take Quantity Shipped - Quantity Received
+                        begin
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item" then
+                                CreateItemLine(ScanCheckLineItem_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Quantity Shipped" - TransferLine_LT."Quantity Received", LineNo_L);
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item Colour" then
+                                CreateItemColourLine(ScanCheckLineColour_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."BET FN Colour", TransferLine_LT."Quantity Shipped" - TransferLine_LT."Quantity Received", LineNo_L);
+                            if ScanCheckSourceTable_LT."Scan Check Sum Item Variant" then
+                                CreateItemVariantLine(ScanCheckLineVariant_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", TransferLine_LT."Quantity Shipped" - TransferLine_LT."Quantity Received", LineNo_L);
+                            if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferLine_LT."Item No.", TransferLine_LT."Variant Code", '',
+                                          '', TransferLine_LT."Quantity Shipped" - TransferLine_LT."Quantity Received", TransferLine_LT."Line No.", LineNo_L) then begin
+                                AddFieldsFromTransOrderLine(ScanCheckLine_LT, TransferLine_LT);
+                                AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
+                                ScanCheckLine_LT.Modify();
+                            end;
+                        end;
                 end;
-            //end;
             until TransferLine_LT.Next() = 0;
         exit(ScanCheckHeader_LT."Document No.");
-
     end;
 
     local procedure CreateDocumentFromTransferReceipt(TransferReceiptHeader_PT: Record "Transfer Receipt Header"): Code[20]
@@ -172,7 +176,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT."Only Qty. Recorded avail." := TransferReceiptLine_LT.IsEmpty;
         ScanCheckHeader_LT.Modify();
 
-        if TransferReceiptLine_LT.FindSet() then begin
+        if TransferReceiptLine_LT.FindSet() then
             repeat
                 //Summenzeilen
                 if ScanCheckSourceTable_LT."Scan Check Sum Item" then
@@ -185,7 +189,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 //Prüfe Identnummern
                 if TransferReceiptLine_LT."BET FN Identification Nos Type" in [TransferReceiptLine_LT."BET FN Identification Nos Type"::"Single Ident", TransferReceiptLine_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
                     RetrieveEntriesFromShptRcpt(TempItemLedgerEntry_LTT, Database::"Transfer Receipt Line", 0, TransferReceiptLine_LT."Document No.", '', 0, TransferReceiptLine_LT."Line No.");
-                    if TempItemLedgerEntry_LTT.FindSet() then begin
+                    if TempItemLedgerEntry_LTT.FindSet() then
                         repeat
                             if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", TempItemLedgerEntry_LTT."Serial No.",
                                           TempItemLedgerEntry_LTT."Lot No.", TempItemLedgerEntry_LTT.Quantity, TransferReceiptLine_LT."Line No.", LineNo_L) then begin
@@ -194,17 +198,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 ScanCheckLine_LT.Modify();
                             end;
                         until TempItemLedgerEntry_LTT.Next() = 0;
-                    end;
-                end else begin
+                end else
                     if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", '',
                                   '', TransferReceiptLine_LT.Quantity, TransferReceiptLine_LT."Line No.", LineNo_L) then begin
                         AddFieldsFromTransReceiptLine(ScanCheckLine_LT, TransferReceiptLine_LT);
                         AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                         ScanCheckLine_LT.Modify();
                     end;
-                end;
             until TransferReceiptLine_LT.Next() = 0;
-        end;
         exit(ScanCheckHeader_LT."Document No.");
     end;
 
@@ -266,41 +267,40 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                       until ItemLedgerEntry_LTT.Next() = 0;
                     end;
                     */
-                end else begin
+                end else
                     if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", '',
                                   '', WarehouseReceiptLine_LT."Qty. Outstanding", WarehouseReceiptLine_LT."Line No.", LineNo_L) then begin
                         AddFieldsFromWhseReceiptLine(ScanCheckLine_LT, WarehouseReceiptLine_LT);
                         AddSumLineFields(ScanCheckLine_LT, ScanCheckLineItem_LT."Line No.", ScanCheckLineColour_LT."Line No.", ScanCheckLineVariant_LT."Line No.");
                         ScanCheckLine_LT.Modify();
                     end;
-                end;
             until WarehouseReceiptLine_LT.Next() = 0;
         exit(ScanCheckHeader_LT."Document No.");
 
     end;
 
-    local procedure CreateDocumentFromPrintjob(Printjob_PT: Record "BET FN Label Print Job Header"): Code[20]
+    local procedure CreateDocumentFromPrintjob(BETFNLabelPrintjobHeader: Record "BET FN Label Print Job Header"): Code[20]
     var
-        ScanCheckHeader_LT: Record "BET FN Scan Check Header";
-        ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
+        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
     begin
-        ScanCheckSourceTable_LT.Get(Database::"BET FN Label Print Job Header");
+        BETFNScanCheckSourceTable.Get(Database::"BET FN Label Print Job Header");
 
         //Lagerort muss gefüllt sein, sonst keine Zuordnung im Store Manager möglich
-        if Printjob_PT."Location Code" = '' then
+        if BETFNLabelPrintjobHeader."Location Code" = '' then
             exit;
 
         //Haken muss gesetzt sein
-        if not ScanCheckSourceTable_LT."Create also for empty document" then
+        if not BETFNScanCheckSourceTable."Create also for empty document" then
             exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, Database::"BET FN Label Print Job Header", 0, Printjob_PT."No.", '');
+        CreateDocumentHeader(BETFNScanCheckHeader, Database::"BET FN Label Print Job Header", 0, BETFNLabelPrintjobHeader."No.", '');
 
-        ScanCheckHeader_LT."Store Location Code" := Printjob_PT."Location Code";
-        ScanCheckHeader_LT."Only Qty. Recorded avail." := true;
-        ScanCheckHeader_LT.Modify();
+        BETFNScanCheckHeader."Store Location Code" := BETFNLabelPrintjobHeader."Location Code";
+        BETFNScanCheckHeader."Only Qty. Recorded avail." := true;
+        BETFNScanCheckHeader.Modify();
 
-        exit(ScanCheckHeader_LT."Document No.");
+        exit(BETFNScanCheckHeader."Document No.");
     end;
 
     local procedure CreateDocumentFromPhysInvRecording(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"): Code[20]
@@ -512,47 +512,51 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
 
-    local procedure AddSourceFields(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; Type_P: Integer; Subtype_P: Integer; ID_P: Code[20]; BatchName_P: Code[10]; ProdOrderLine_P: Integer; RefNo_P: Integer)
+    local procedure AddSourceFields(var ScanCheckLine: Record "BET FN Scan Check Line"; Type: Integer; Subtype: Integer; ID: Code[20]; BatchName: Code[10]; ProdOrderLine: Integer; RefNo: Integer)
     begin
-        ScanCheckLine_PT."Source Type" := Type_P;
-        ScanCheckLine_PT."Source Subtype" := Subtype_P;
-        ScanCheckLine_PT."Source ID" := ID_P;
-        ScanCheckLine_PT."Source Batch Name" := BatchName_P;
-        ScanCheckLine_PT."Source Prod. Order Line" := ProdOrderLine_P;
-        ScanCheckLine_PT."Source Ref. No." := RefNo_P;
+        ScanCheckLine."Source Type" := Type;
+        ScanCheckLine."Source Subtype" := Subtype;
+        ScanCheckLine."Source ID" := ID;
+        ScanCheckLine."Source Batch Name" := BatchName;
+        ScanCheckLine."Source Prod. Order Line" := ProdOrderLine;
+        ScanCheckLine."Source Ref. No." := RefNo;
     end;
 
-    local procedure AddFieldsFromTransOrderLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; TransferLine_PT: Record "Transfer Line")
+    local procedure AddFieldsFromTransOrderLine(var ScanCheckLine: Record "BET FN Scan Check Line"; TransferLine: Record "Transfer Line")
     begin
-        ScanCheckLine_PT."Location Code" := TransferLine_PT."Transfer-from Code";
-        ScanCheckLine_PT."New Location Code" := TransferLine_PT."Transfer-to Code";
-        ScanCheckLine_PT.Validate("Qty. Expected", TransferLine_PT.Quantity);
-        ScanCheckLine_PT."EAN-Code" := TransferLine_PT."BET FN EAN Code";
+        ScanCheckLine."Location Code" := TransferLine."Transfer-from Code";
+        ScanCheckLine."New Location Code" := TransferLine."Transfer-to Code";
+        ScanCheckLine."EAN-Code" := TransferLine."BET FN EAN Code";
+
+        if TransferOrderPost = TransferOrderPost::Ship then
+            ScanCheckLine.Validate("Qty. Expected", TransferLine."Outstanding Quantity")
+        else
+            ScanCheckLine.Validate("Qty. Expected", TransferLine."Quantity Shipped" - TransferLine."Quantity Received");
     end;
 
     local procedure AddFieldsFromTransReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; TransferReceiptLine_PT: Record "Transfer Receipt Line")
     begin
         ScanCheckLine_PT."Location Code" := TransferReceiptLine_PT."Transfer-from Code";
         ScanCheckLine_PT."New Location Code" := TransferReceiptLine_PT."Transfer-to Code";
-        ScanCheckLine_PT.Validate("Qty. Expected", TransferReceiptLine_PT.Quantity);
         ScanCheckLine_PT."EAN-Code" := TransferReceiptLine_PT."BET FN EAN Code";
+        ScanCheckLine_PT.Validate("Qty. Expected", TransferReceiptLine_PT.Quantity);
     end;
 
     local procedure AddFieldsFromWhseReceiptLine(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
         ScanCheckLine_PT."Location Code" := WarehouseReceiptLine_PT."Location Code";
-        ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine_PT."Qty. Outstanding");
         ScanCheckLine_PT."EAN-Code" := WarehouseReceiptLine_PT."BET FN EAN Code";
+        ScanCheckLine_PT.Validate("Qty. Expected", WarehouseReceiptLine_PT."Qty. Outstanding");
     end;
 
     local procedure AddFieldsFromItemLedgerEntry(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; ItemLedgerEntry_PT: Record "Item Ledger Entry"; Factor_P: Integer)
     begin
         ScanCheckLine_PT."Location Code" := ItemLedgerEntry_PT."BET FN Equation Location Code";
         ScanCheckLine_PT."New Location Code" := ItemLedgerEntry_PT."Location Code";
+        ScanCheckLine_PT."EAN-Code" := ItemLedgerEntry_PT."BET FN EAN Code";
         ScanCheckLine_PT.Validate("Qty. Expected", ItemLedgerEntry_PT.Quantity * Factor_P);
         ScanCheckLine_PT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         ScanCheckLine_PT."Lot No." := ItemLedgerEntry_PT."Lot No.";
-        ScanCheckLine_PT."EAN-Code" := ItemLedgerEntry_PT."BET FN EAN Code";
         ScanCheckLine_PT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
     end;
 
@@ -566,14 +570,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine_PT.Colour := ItemVariant_LT."BET FN Colour";
             ScanCheckLine_PT."Sequence Size" := ItemVariant_LT."BET FN Sequence Size";
             ScanCheckLine_PT.CalcFields("Colour Description");
-            ScanCheckLine_PT."Variant Text" := ScanCheckLine_PT.Colour + ' - ' + ScanCheckLine_PT."Colour Description" + ', ' +
-                                                    ScanCheckLine_PT."Size Run" + ' ' + ScanCheckLine_PT.Size;
-        end else begin
+            ScanCheckLine_PT."Variant Text" := CopyStr(ScanCheckLine_PT.Colour + ' - ' + ScanCheckLine_PT."Colour Description" + ', ' +
+                                                    ScanCheckLine_PT."Size Run" + ' ' + ScanCheckLine_PT.Size, 1, 50);
+        end else
             if ScanCheckLine_PT."Line Type" = ScanCheckLine_PT."Line Type"::Colour then begin
                 ScanCheckLine_PT.CalcFields("Colour Description");
-                ScanCheckLine_PT."Variant Text" := ScanCheckLine_PT.Colour + ' - ' + ScanCheckLine_PT."Colour Description";
+                ScanCheckLine_PT."Variant Text" := CopyStr(ScanCheckLine_PT.Colour + ' - ' + ScanCheckLine_PT."Colour Description", 1, 50);
             end;
-        end;
     end;
 
     local procedure AddSumLineFields(var ScanCheckLine_PT: Record "BET FN Scan Check Line"; SumLineItem_P: Integer; SumLineColour_P: Integer; SumLineVariant_P: Integer)
@@ -824,7 +827,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanAlreadyFinishedErr: Label 'Scan is finished already.';
     begin
-        //Abschluss der Scans und Prüfen, ob Genehmigung notwendig
+        //Finish scan and check if approval is nessessary
         if ScanCheckHeader_PT."Scan Finished" then begin
             if ShowDialog_P then
                 Error(ScanAlreadyFinishedErr);
@@ -837,7 +840,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         case ScanCheckHeader_PT."Source Type" of
             Database::"Transfer Header":
-                Error('Noch zu programmieren');
+                CheckApprovalTransferHeader(ScanCheckHeader_PT);
             Database::"Transfer Receipt Header":
                 CheckApprovalTransferReceipt(ScanCheckHeader_PT);
             Database::"Warehouse Receipt Header":
@@ -848,12 +851,24 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Phys. Invt. Record Header":
                 CheckApprovalPhysInvRecording(ScanCheckHeader_PT);
         end;
-
         ScanCheckHeader_PT.Validate("Scan Finished", true);
         ScanCheckHeader_PT.Modify();
+
         if not ScanCheckHeader_PT."Approval needed" then
             PostScanCheck(ScanCheckHeader_PT, false);
     end;
+
+    local procedure CheckApprovalTransferHeader(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
+    var
+        ScanCheckLine_LT: Record "BET FN Scan Check Line";
+        UnknownSKUTxt: Label 'Unknown SKU';
+    begin
+        ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
+        ScanCheckLine_LT.SetRange("Manually created", true);
+        if not ScanCheckLine_LT.IsEmpty() then
+            SetApprovalReason(ScanCheckHeader_PT, UnknownSKUTxt);
+    end;
+
 
     local procedure CheckApprovalTransferReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
@@ -923,7 +938,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         ScanCheckHeader_PT."Approval needed" := true;
         if ScanCheckHeader_PT."Approval Reason" = '' then
-            ScanCheckHeader_PT."Approval Reason" := Reason_P
+            ScanCheckHeader_PT."Approval Reason" := CopyStr(Reason_P, 1, 100)
         else
             ScanCheckHeader_PT."Approval Reason" := CopyStr(ScanCheckHeader_PT."Approval Reason" + ' ; ' + Reason_P, 1, MaxStrLen(ScanCheckHeader_PT."Approval Reason"));
     end;
@@ -935,19 +950,18 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanUnfinishedErr: Label 'Scan must be finished.';
         NoAppNeededErr: Label 'No approval needed.';
     begin
-        if not ScanCheckHeader_PT."Scan Finished" then begin
+        if not ScanCheckHeader_PT."Scan Finished" then
             if ShowDialog_P then
                 Error(ScanUnfinishedErr)
             else
                 exit;
-        end;
 
-        if not ScanCheckHeader_PT."Approval needed" then begin
+        if not ScanCheckHeader_PT."Approval needed" then
             if ShowDialog_P then
                 Error(NoAppNeededErr)
             else
                 exit;
-        end;
+
 
         if ShowDialog_P then
             if not Confirm(ConfResultQst, false) then
@@ -955,7 +969,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader_PT."Document is approved" := true;
         ScanCheckHeader_PT."Approval Date" := CurrentDateTime();
-        ScanCheckHeader_PT."Approval User" := UserId();
+        ScanCheckHeader_PT."Approval User" := CopyStr(UserId(), 1, 50);
         ScanCheckHeader_PT.Modify();
     end;
 
@@ -967,26 +981,23 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanFinishedErr: Label 'Scan must be finished.';
     begin
-        if not ScanCheckHeader_PT."Scan Finished" then begin
+        if not ScanCheckHeader_PT."Scan Finished" then
             if ShowDialog_P then
                 Error(ScanFinishedErr)
             else
                 exit;
-        end;
 
-        if ScanCheckHeader_PT."Approval needed" and not ScanCheckHeader_PT."Document is approved" then begin
+        if ScanCheckHeader_PT."Approval needed" and not ScanCheckHeader_PT."Document is approved" then
             if ShowDialog_P then
                 Error(DocNotApprErr)
             else
                 exit;
-        end;
 
-        if ScanCheckHeader_PT."Document Posted" then begin
+        if ScanCheckHeader_PT."Document Posted" then
             if ShowDialog_P then
                 Error(DocPostedErr)
             else
                 exit;
-        end;
 
         if ShowDialog_P then
             if not Confirm(FinishQst, false, ScanCheckHeader_PT.TableCaption, ScanCheckHeader_PT."Document No.") then
@@ -994,7 +1005,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         case ScanCheckHeader_PT."Source Type" of
             Database::"Transfer Header":
-                Error('Noch zu programmieren');
+                PostScanDocTransferHeader(ScanCheckHeader_PT);
             Database::"Transfer Receipt Header":
                 PostScanDocTransferReceipt(ScanCheckHeader_PT);
             Database::"Warehouse Receipt Header":
@@ -1008,6 +1019,111 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader_PT.Validate("Document Posted", true);
         ScanCheckHeader_PT.Modify();
+    end;
+
+    local procedure PostScanDocTransferHeader(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
+    var
+        ScanCheckLine2: Record "BET FN Scan Check Line";
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
+        Assignable: Decimal;
+        QtyToAssign: Decimal;
+        NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
+        ProcessLineTxt: Label 'Processing lines';
+    begin
+        // Get and go through all needed scan lines  
+        ScanCheckLine.Reset();
+        ScanCheckLine.SetRange("Document No.", ScanCheckHeader_PT."Document No.");
+        ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
+        ScanCheckLine.SetFilter("Qty. Recorded", '<>%1', 0);
+        ScanCheckLine.SetRange("Line processed", false);
+        if ScanCheckLine.FindSet(true) then begin
+            Clear(DialogMgt);
+            DialogMgt.OpenDialog(ScanCheckLine.Count(), ProcessLineTxt);
+
+            TransferLine.Reset();
+            TransferLine.SetRange("Document No.", ScanCheckLine."Source ID");
+            repeat
+                // Set scaned qty
+                QtyToAssign := ScanCheckLine."Qty. Recorded";
+
+                // Get and go through all needed transfer lines  
+                Clear(TransferLine);
+                TransferLine.Reset();
+                TransferLine.SetRange("Document No.", ScanCheckLine."Source ID");
+                TransferLine.SetRange("Item No.", ScanCheckLine."Item No.");
+                TransferLine.SetRange("Variant Code", ScanCheckLine."Variant Code");
+                if TransferLine.FindSet(true) then begin
+                    repeat
+                        // Fill Qty on Transfer Lines depending on ship vs receive 
+                        case ScanCheckHeader_PT."Transfer Order Post Type" of
+                            ScanCheckHeader_PT."Transfer Order Post Type"::Ship:
+                                begin
+                                    // Set max. possible assignable qty 
+                                    Assignable := TransferLine."Outstanding Quantity";
+
+                                    if Assignable > 0 then begin
+                                        if (Assignable >= QtyToAssign) then begin
+                                            TransferLine.Validate("Qty. to Ship", QtyToAssign);
+                                            QtyToAssign := 0;
+                                        end else begin
+                                            TransferLine.Validate("Qty. to Ship", Assignable);
+                                            QtyToAssign := QtyToAssign - Assignable;
+                                        end;
+                                        TransferLine.Modify();
+                                    end;
+                                end;
+                            ScanCheckHeader_PT."Transfer Order Post Type"::Receive:
+                                begin
+                                    // Set max possible assignable qty 
+                                    Assignable := TransferLine."Quantity Shipped" - TransferLine."Quantity Received";
+
+                                    if Assignable > 0 then begin
+                                        if (Assignable >= QtyToAssign) then begin
+                                            TransferLine.Validate("Qty. to Receive", QtyToAssign);
+                                            QtyToAssign := 0;
+                                        end else begin
+                                            TransferLine.Validate("Qty. to Receive", Assignable);
+                                            QtyToAssign := QtyToAssign - Assignable;
+                                        end;
+                                        TransferLine.Modify();
+                                    end;
+                                end;
+                        end;
+                    until (TransferLine.Next() = 0) or (QtyToAssign <= 0);
+
+                    //increase Qty on last line if threre is still a qty to assign
+                    if QtyToAssign > 0 then begin
+                        if ScanCheckHeader_PT."Transfer Order Post Type" = ScanCheckHeader_PT."Transfer Order Post Type"::Ship then
+                            TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship" + QtyToAssign)
+                        else
+                            TransferLine.Validate("Qty. to Receive", TransferLine."Qty. to Receive" + QtyToAssign);
+                        TransferLine.Modify();
+                        QtyToAssign := 0;
+                    end;
+                end;
+
+                ScanCheckLine2.Get(ScanCheckLine."Document No.", ScanCheckLine."Line No.");
+                ScanCheckLine2."Line processed" := true;
+                ScanCheckLine2.Modify();
+
+                DialogMgt.UpdateDialog(0);
+
+            until ScanCheckLine.Next() = 0;
+        end;
+
+        // Post whole Transfer Header with the specfied Qties
+        TransferHeader.Get(TransferLine."Document No.");
+        if ScanCheckHeader_PT."Transfer Order Post Type" = ScanCheckHeader_PT."Transfer Order Post Type"::Ship then
+            BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader)
+        else
+            BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
+
+        DialogMgt.CloseDialog();
     end;
 
     local procedure PostScanDocTransferReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
@@ -1092,13 +1208,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure PostScanDocWarehouseReceipt(var ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
-        IdentCard_LT: Record "BET FN Identification Card";
         ScanCheckLine2_LT: Record "BET FN Scan Check Line";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         Assignable_L: Decimal;
         QtyToAssign_L: Decimal;
@@ -1161,9 +1275,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 end;
 
                 //TODO - Neue Zeile einfügen - kann über R5079411 gemacht werden, wenn Preise bekannt sind
-                if QtyToAssign_L > 0 then begin
+                if QtyToAssign_L > 0 then
                     Error(NoLineFoundErr, ScanCheckLine_LT."Item No.", ScanCheckLine_LT."Variant Code");
-                end;
 
                 ScanCheckLine2_LT.Get(ScanCheckLine_LT."Document No.", ScanCheckLine_LT."Line No.");
                 ScanCheckLine2_LT."Line processed" := true;
@@ -1276,10 +1389,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckBrick_LP: Page "BET FN Scan Check Brick";
     begin
-        ScanCheckHeader_LT.Get(DocumentNo_P);
-
-        ScanCheckBrick_LP.SetHeader(ScanCheckHeader_LT);
-        ScanCheckBrick_LP.Run();
+        if ScanCheckHeader_LT.Get(DocumentNo_P) then begin
+            ScanCheckBrick_LP.SetHeader(ScanCheckHeader_LT);
+            ScanCheckBrick_LP.Run();
+        end
     end;
 
 
@@ -1319,19 +1432,17 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemEntryRelation.SetRange("Source Batch Name", BatchName);
         ItemEntryRelation.SetRange("Source Prod. Order Line", ProdOrderLine);
         ItemEntryRelation.SetRange("Source Ref. No.", RefNo);
-        if ItemEntryRelation.FindSet() then begin
+        if ItemEntryRelation.FindSet() then
             repeat
                 ItemLedgEntry.Get(ItemEntryRelation."Item Entry No.");
                 TempItemLedgEntry := ItemLedgEntry;
                 TempItemLedgEntry.Insert();
             until ItemEntryRelation.Next() = 0;
-        end;
     end;
 
     #endregion Kopiert aus CU 6503
 
     #region Hilfsfunktionen
-
 
     procedure GetTableCaption(TableNo_P: Integer): Text
     var
@@ -1358,7 +1469,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
 
-
     procedure ExistsScanDocumentPostAbout(DocumentNo_P: Code[20]; ShowError_P: Boolean): Boolean
     var
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
@@ -1371,9 +1481,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if ScanCheckHeader_LT.IsEmpty() then
             exit(false);
 
-        if ShowError_P then begin
+        if ShowError_P then
             Error(DocExistingErr);
-        end;
 
         exit(true);
     end;
@@ -1393,9 +1502,75 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         exit(false);
     end;
 
+    /// <summary>
+    /// Opens an option window where the user can choose whether to scan inbound or outbound. Also it checks if a new scan check has to be created.
+    /// </summary>
+    /// <param name="ScanDocumentNo"></param>
+    /// <param name="OpenPage"></param>
+    /// <returns></returns>
+    local procedure GetTransferOrderPostingOptionMenuWindow(var ScanDocumentNo: Code[20]; OpenPage: Boolean): Boolean
+    var
+        ScanCheckHeader: Record "BET FN Scan Check Header";
+        Selection: Integer;
+        OptionTxt: Label 'Shipment,Receive';
+    begin
+        if OpenPage then
+            Selection := StrMenu(OptionTxt, GetDefaultNumber(ScanDocumentNo));
+        case Selection of
+            0: // Cancel
+                exit(false);
+            1: // Shipment
+                begin
+                    TransferOrderPost := TransferOrderPost::Ship;
+
+                    // Del Scan Check for receive if user wants to scan shippment.
+                    if ScanDocumentNo <> '' then begin
+                        ScanCheckHeader.Get(ScanDocumentNo);
+                        if ScanCheckHeader."Transfer Order Post Type" = ScanCheckHeader."Transfer Order Post Type"::Receive then
+                            if not ScanCheckHeader.IsEmpty() then begin
+                                ScanCheckHeader.Delete(true);
+                                ScanDocumentNo := '';
+                                exit(true);
+                            end;
+                    end
+                end;
+            2: // Receive
+                begin
+                    TransferOrderPost := TransferOrderPost::Receive;
+
+                    // Del Scan Check for shippment if user wants to scan receive.
+                    if ScanDocumentNo <> '' then begin
+                        ScanCheckHeader.Get(ScanDocumentNo);
+                        if ScanCheckHeader."Transfer Order Post Type" = ScanCheckHeader."Transfer Order Post Type"::Ship then
+                            if not ScanCheckHeader.IsEmpty() then begin
+                                ScanCheckHeader.Delete(true);
+                                ScanDocumentNo := '';
+                                exit(true);
+                            end;
+                    end
+                end;
+        end;
+        exit(true);
+    end;
+
+    local procedure GetDefaultNumber(DocumentNo: Code[20]) DefaultNumber: Integer
+    var
+        TransferLine: Record "Transfer Line";
+    begin
+        TransferLine.Reset();
+        TransferLine.SetRange("Document No.", DocumentNo);
+        if TransferLine.Find('-') then
+            repeat
+                if (TransferLine."Quantity Shipped" < TransferLine.Quantity) and (DefaultNumber = 0) then
+                    DefaultNumber := 1
+                else
+                    DefaultNumber := 2;
+            until (TransferLine.Next() = 0) or (DefaultNumber > 0);
+    end;
+
     #endregion Hilfsfunktionen
 
     var
         TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
+        TransferOrderPost: Enum "Transfer Order Post";
 }
-

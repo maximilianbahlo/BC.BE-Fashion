@@ -7,6 +7,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     begin
     end;
 
+    #region get functions
+
     procedure GetItems(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
         PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
@@ -287,6 +289,86 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackHeader_PT.Modify();
     end;
 
+    procedure GetToLocation(PullBackHeader_PT: Record "BET FN Pull Back Header"; FromLocation_P: Code[10]): Code[10]
+    begin
+        // PullBackHeader_PT.TestField("Pull Back to Location");
+        if PullBackHeader_PT."Pull Back to Location" <> '' then
+            exit(PullBackHeader_PT."Pull Back to Location");
+        // end else begin
+        //     //!!Location_LT.Get(FromLocation_P);
+        //     //!!Location_LT.TestField("Allocated Blocked Location");
+        //     //!!EXIT(Location_LT."Allocated Blocked Location");
+        // end;
+    end;
+
+    procedure GetInventoryQtyForMoreCompanies(var Company_PT: Record Company; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; ColourCode_P: Code[35]; Date_P: Date): Decimal
+    var
+        Value_L: Decimal;
+    begin
+        Value_L := 0;
+        if Company_PT.FindSet() then
+            repeat
+                Value_L += GetInventoryQty(Company_PT.Name,
+                                           LocationFilter_P,
+                                           ItemNo_P,
+                                           VariantCode_P,
+                                           SizeRun_P,
+                                           Size_P,
+                                           ColourCode_P,
+                                           Date_P);
+            until Company_PT.Next() = 0;
+
+        exit(Value_L);
+    end;
+
+    procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[35]; Date_P: Date) Quantity_RP: Decimal
+    var
+        InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
+    begin
+        InventoryPerLocation_LQ.SetFilter(Location_Code_QF, LocationFilter_P);
+        InventoryPerLocation_LQ.SetRange(Item_No_QF, ItemNo_P);
+        if Date_P <> 0D then
+            InventoryPerLocation_LQ.SetFilter(Date_Filter, '..%1', Date_P);
+        if VariantCode_P <> '' then
+            InventoryPerLocation_LQ.SetRange(Variant_Code_QF, VariantCode_P)
+        else begin
+            InventoryPerLocation_LQ.SetFilter(Size_Run_QF, SizeRun_P);
+            InventoryPerLocation_LQ.SetFilter(Size_QF, Size_P);
+            InventoryPerLocation_LQ.SetFilter(Colour_QF, Colour_P);
+        end;
+
+        InventoryPerLocation_LQ.Open();
+        while InventoryPerLocation_LQ.Read() do
+            Quantity_RP += InventoryPerLocation_LQ.InventoryQty_Sum;
+
+        InventoryPerLocation_LQ.Close();
+    end;
+
+    local procedure TestToGetTransferHeader(var TargetTransferHeader: Record "Transfer Header"; SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]): Boolean
+    var
+        TransferHeader: Record "Transfer Header";
+    begin
+        TransferHeader.Reset();
+        if SourceDocumentType = SourceDocumentType::"Restacking Document" then
+            TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
+        if SourceDocumentType = SourceDocumentType::"Pull Back Document" then
+            TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
+        if SourceDocumentType = SourceDocumentType::"Price Labeling" then
+            Error('Not Implemented!');
+        TransferHeader.SetRange("BET FN Source Subtype", 0);
+        TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
+        TransferHeader.SetRange("Transfer-from Code", FromLocationCode);
+        TransferHeader.SetRange("Transfer-to Code", ToLocationCode);
+        if TransferHeader.FindFirst() then begin
+            TargetTransferHeader := TransferHeader;
+            exit(true)
+        end else
+            exit(false);
+    end;
+
+    #endregion get functions
+
+    #region restacking page functions
     procedure CalculateSKUperLocation(var PullBackHeader_PT: Record "BET FN Pull Back Header"; OnlyLinesWithInventory_P: Boolean)
     var
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
@@ -489,18 +571,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackHeader_PT.Modify();
     end;
 
-    procedure GetToLocation(PullBackHeader_PT: Record "BET FN Pull Back Header"; FromLocation_P: Code[10]): Code[10]
-    begin
-        // PullBackHeader_PT.TestField("Pull Back to Location");
-        if PullBackHeader_PT."Pull Back to Location" <> '' then
-            exit(PullBackHeader_PT."Pull Back to Location");
-        // end else begin
-        //     //!!Location_LT.Get(FromLocation_P);
-        //     //!!Location_LT.TestField("Allocated Blocked Location");
-        //     //!!EXIT(Location_LT."Allocated Blocked Location");
-        // end;
-    end;
-
     procedure ResetStatus(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
         PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
@@ -618,48 +688,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             exit(PullBackHeader_PT."No. of Loc. Scan finished" / PullBackHeader_PT."No. of From Locations" * 10000);
     end;
 
-    procedure GetInventoryQtyForMoreCompanies(var Company_PT: Record Company; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; ColourCode_P: Code[35]; Date_P: Date): Decimal
-    var
-        Value_L: Decimal;
-    begin
-        Value_L := 0;
-        if Company_PT.FindSet() then
-            repeat
-                Value_L += GetInventoryQty(Company_PT.Name,
-                                           LocationFilter_P,
-                                           ItemNo_P,
-                                           VariantCode_P,
-                                           SizeRun_P,
-                                           Size_P,
-                                           ColourCode_P,
-                                           Date_P);
-            until Company_PT.Next() = 0;
+    #endregion restacking page functions
 
-        exit(Value_L);
-    end;
-
-    procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[35]; Date_P: Date) Quantity_RP: Decimal
-    var
-        InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
-    begin
-        InventoryPerLocation_LQ.SetFilter(Location_Code_QF, LocationFilter_P);
-        InventoryPerLocation_LQ.SetRange(Item_No_QF, ItemNo_P);
-        if Date_P <> 0D then
-            InventoryPerLocation_LQ.SetFilter(Date_Filter, '..%1', Date_P);
-        if VariantCode_P <> '' then
-            InventoryPerLocation_LQ.SetRange(Variant_Code_QF, VariantCode_P)
-        else begin
-            InventoryPerLocation_LQ.SetFilter(Size_Run_QF, SizeRun_P);
-            InventoryPerLocation_LQ.SetFilter(Size_QF, Size_P);
-            InventoryPerLocation_LQ.SetFilter(Colour_QF, Colour_P);
-        end;
-
-        InventoryPerLocation_LQ.Open();
-        while InventoryPerLocation_LQ.Read() do
-            Quantity_RP += InventoryPerLocation_LQ.InventoryQty_Sum;
-
-        InventoryPerLocation_LQ.Close();
-    end;
+    #region source-target doc management
 
     procedure FindSourcePullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; var ToLocationCode_P: Code[10]; var PullBackScanRequest_PT: Record "BET FN Pull Back Scan Request"; var RestackingScanRequest_PT: Record "BET FN Restacking Scan Request"; ShowError_P: Boolean)
     var
@@ -696,143 +727,101 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                 Error(DocNoNotFound_Err);
     end;
 
-    procedure CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var TargetTransferHeader_PT: Record "Transfer Header"; AskQuestion_P: Boolean)
+    procedure CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]; var TargetTransferHeader: Record "Transfer Header"; AskQuestion: Boolean)
     var
-        TransferHeader_LT: Record "Transfer Header";
-        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
-        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
-        PullBackHeader_LT: Record "BET FN Pull Back Header";
+        TransferHeader: Record "Transfer Header";
+        PullBackScanRequest: Record "BET FN Pull Back Scan Request";
+        RestackingScanRequest: Record "BET FN Restacking Scan Request";
+        PullBackHeader: Record "BET FN Pull Back Header";
+        TransferRoute: Record "Transfer Route";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
-        DocTypeNotDefined_Err: Label 'Document Type not defined.';
-        OpenNewTransferDoc_Qst: Label 'There exists a Transfer Order / Posted Transfer Order. Open a new Transfer Document. Continue?';
-        StartTransferForDoc_Qst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
-        SourceType_L: Integer;
+        TransitLocationCode: Code[10];
+        DocTypeNotDefinedErr: Label 'Document Type not defined.';
+        StartTransferForDocQst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo';
+        NoTransferRouteTitleErr: Label 'Transfer Route is missing!';
+        NoTransferRouteErr: Label 'There is no Transfer Route from Location %1 to Location %2', Comment = '%1; %2';
+        SourceType: Integer;
+        ErrorInfo: ErrorInfo;
     begin
-        if AskQuestion_P then
-            if not Confirm(StrSubstNo(StartTransferForDoc_Qst, SourceDocumentNo_P), true) then
+        if AskQuestion then
+            if not Confirm(StrSubstNo(StartTransferForDocQst, SourceDocumentNo), true) then
                 exit;
+        // find source document
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode, PullBackScanRequest, RestackingScanRequest, true);
 
-        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, PullBackScanRequest_LT, RestackingScanRequest_LT, true);
+        // Check and get existing document
+        if TestToGetTransferHeader(TargetTransferHeader, SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode) then
+            exit;
 
-        // Prüfen ob es auch tatsächlich noch keinen Beleg gibt........
-        if CheckIfDocumentIsExisting(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
-            if not Confirm(OpenNewTransferDoc_Qst, false) then
-                exit;
-
-        case SourceDocumentType_P of
-            SourceDocumentType_P::"Pull Back Document":
+        case SourceDocumentType of
+            SourceDocumentType::"Pull Back Document":
                 begin
-                    SourceType_L := Database::"BET FN Pull Back Scan Request";
-                    FromLocationCode_P := PullBackScanRequest_LT."From Location Code";
-                    ToLocationCode_P := PullBackScanRequest_LT."To Location Code";
+                    SourceType := Database::"BET FN Pull Back Scan Request";
+                    FromLocationCode := PullBackScanRequest."From Location Code";
+                    ToLocationCode := PullBackScanRequest."To Location Code";
                 end;
 
-            SourceDocumentType_P::"Restacking Document":
+            SourceDocumentType::"Restacking Document":
                 begin
-                    SourceType_L := Database::"BET FN Restacking Scan Request";
-                    FromLocationCode_P := RestackingScanRequest_LT."From Location Code";
-                    ToLocationCode_P := RestackingScanRequest_LT."To Location Code";
+                    SourceType := Database::"BET FN Restacking Scan Request";
+                    FromLocationCode := RestackingScanRequest."From Location Code";
+                    ToLocationCode := RestackingScanRequest."To Location Code";
                 end;
-            else
-                SourceType_L := 0;
+        // SourceDocumentType::"Price Labeling":
+        //     Error('Not Implemented!');
         end;
 
-        // Umlagerungskopf anlegen......................
-        TransferHeader_LT.Reset();
-        TransferHeader_LT.Init();
-        TransferHeader_LT."No." := '';
-        TransferHeader_LT.Insert(true);
-        TransferHeader_LT.Validate("Transfer-from Code", FromLocationCode_P);
-        TransferHeader_LT.Validate("Transfer-to Code", ToLocationCode_P);
-        TransferHeader_LT."BET FN Source Type" := SourceType_L;
-        TransferHeader_LT."BET FN Source Subtype" := 0;
-        TransferHeader_LT."BET FN Source No" := SourceDocumentNo_P;
-        TransferHeader_LT.Modify();
+        // Get Transfer Route or raise error
+        if TransferRoute.Get(FromLocationCode, ToLocationCode) then
+            TransitLocationCode := TransferRoute."In-Transit Code"
+        else begin
+            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+            ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
+            ErrorInfo.Title := NoTransferRouteTitleErr;
+            ErrorInfo.Message := StrSubstNo(NoTransferRouteErr, FromLocationCode, ToLocationCode);
+            ErrorInfo.AddAction('Open Transfer Route', Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
+            Error(ErrorInfo);
+        end;
 
-        // Kennzeichen "Scannen" begonnen auf den Beleg / Belegzeile setzen.................
-        case SourceDocumentType_P of
-            SourceDocumentType_P::"Pull Back Document":
+        // Create Transfer Header
+        TransferHeader.Reset();
+        TransferHeader.Init();
+        TransferHeader."No." := '';
+        TransferHeader.Insert(true);
+        TransferHeader.Validate("Transfer-from Code", FromLocationCode);
+        TransferHeader.Validate("Transfer-to Code", ToLocationCode);
+        TransferHeader.Validate("In-Transit Code", TransitLocationCode);
+        TransferHeader."BET FN Source Type" := SourceType;
+        TransferHeader."BET FN Source Subtype" := 0;
+        TransferHeader."BET FN Source No" := SourceDocumentNo;
+        TransferHeader.Modify();
+
+        // Set connection between source doc and Transfer header
+        // and update scan request status
+        case SourceDocumentType of
+            SourceDocumentType::"Pull Back Document":
                 begin
-                    PullBackScanRequest_LT.Validate("Scan Started", true);
-                    PullBackScanRequest_LT.Modify();
+                    PullBackScanRequest.Validate("Scan Started", true);
+                    PullBackScanRequest.Modify();
 
-                    PullBackHeader_LT.Get(PullBackScanRequest_LT."Document No.");
-                    TransferHeader_LT.Validate("BET FN Return Reason Code", PullBackHeader_LT."Return Reason Code");
-                    TransferHeader_LT.Modify();
+                    PullBackHeader.Get(PullBackScanRequest."Document No.");
+                    TransferHeader.Validate("BET FN Return Reason Code", PullBackHeader."Return Reason Code");
+                    TransferHeader.Validate("External Document No.", PullBackHeader."No.");
+                    TransferHeader.Modify();
                 end;
 
-            SourceDocumentType_P::"Restacking Document":
+            SourceDocumentType::"Restacking Document":
                 begin
                     // init lines if necessary
-                    BETFNRestackingMgt.AddTransferLines(RestackingScanRequest_LT, TransferHeader_LT);
+                    BETFNRestackingMgt.AddTransferLines(RestackingScanRequest, TransferHeader);
 
-                    RestackingScanRequest_LT.Validate("Scan started", true);
-                    RestackingScanRequest_LT.Modify();
+                    RestackingScanRequest.Validate("Scan started", true);
+                    RestackingScanRequest.Modify();
                 end;
             else
-                Error(DocTypeNotDefined_Err);
+                Error(DocTypeNotDefinedErr);
         end;
-
-        TargetTransferHeader_PT := TransferHeader_LT;
-    end;
-
-    procedure CheckIfDocumentIsExisting(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]): Boolean
-    var
-        TransferHeader_LT: Record "Transfer Header";
-        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
-        PurchaseHeader: Record "Purchase Header";
-        ReturnShipmentHeader: Record "Return Shipment Header";
-        SourceType_L: Integer;
-    begin
-        case SourceDocumentType_P of
-            SourceDocumentType_P::"Pull Back Document":
-                SourceType_L := Database::"BET FN Pull Back Scan Request";
-            SourceDocumentType_P::"Restacking Document":
-                SourceType_L := Database::"BET FN Restacking Scan Request";
-            //!!SourceDocumentType_P::"Price Labeling"      : //nicht implementiert
-            else
-                SourceType_L := 0;
-        end;
-
-        // Prüfen ob es einen UA Beleg gibt.............
-        TransferHeader_LT.Reset();
-        //!!TransferHeader_LT.SETCURRENTKEY("Source Document No.","Source Type","Transfer-from Code","Transfer-to Code");
-        TransferHeader_LT.SetRange("BET FN Source Type", SourceType_L);
-        TransferHeader_LT.SetRange("BET FN Source Subtype", 0);
-        TransferHeader_LT.SetRange("BET FN Source No", SourceDocumentNo_P);
-        TransferHeader_LT.SetRange("Transfer-from Code", FromLocationCode_P);
-        TransferHeader_LT.SetRange("Transfer-to Code", ToLocationCode_P);
-        if not TransferHeader_LT.IsEmpty then
-            exit(true);
-
-        // Prüfen ob es einen geb. UAA Beleg gibt.............
-        TransferShipmentHeader_LT.Reset();
-        //!!TransferShipmentHeader_LT.SETCURRENTKEY("Source Document No.","Source Type","Transfer-from Code","Transfer-to Code");
-        TransferShipmentHeader_LT.SetRange("BET FN Source Type", SourceType_L);
-        TransferShipmentHeader_LT.SetRange("BET FN Source Subtype", 0);
-        TransferShipmentHeader_LT.SetRange("BET FN Source No", SourceDocumentNo_P);
-        TransferShipmentHeader_LT.SetRange("Transfer-from Code", FromLocationCode_P);
-        TransferShipmentHeader_LT.SetRange("Transfer-to Code", ToLocationCode_P);
-        if not TransferShipmentHeader_LT.IsEmpty then
-            exit(true);
-
-        // Check if Purchase Header exists
-        PurchaseHeader.Reset();
-        PurchaseHeader.SetRange("BET FN Source Type", SourceType_L);
-        PurchaseHeader.SetRange("BET FN Source No", SourceDocumentNo_P);
-        PurchaseHeader.SetRange("Location Code", FromLocationCode_P);
-        if not PurchaseHeader.IsEmpty then
-            exit(true);
-
-        // Check if Return Shipment Header exists
-        ReturnShipmentHeader.Reset();
-        ReturnShipmentHeader.SetRange("BET FN Source Type", SourceType_L);
-        ReturnShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo_P);
-        ReturnShipmentHeader.SetRange("Location Code", FromLocationCode_P);
-        if not ReturnShipmentHeader.IsEmpty then
-            exit(true);
-
-        exit(false);
+        TargetTransferHeader := TransferHeader;
     end;
 
     procedure CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var TargetPurchaseHeader_PT: Record "Purchase Header"; AskQuestion_P: Boolean)
@@ -914,6 +903,104 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         TargetPurchaseHeader_PT := PurchaseHeader;
     end;
 
+    #endregion source-target doc management
+
+    #region check functions
+
+    procedure CheckIfDocumentIsExisting(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode_P: Code[10]): Boolean
+    var
+        TransferHeader: Record "Transfer Header";
+        PurchaseHeader: Record "Purchase Header";
+        SourceType: Integer;
+    begin
+        case SourceDocumentType of
+            SourceDocumentType::"Pull Back Document":
+                begin
+                    SourceType := Database::"BET FN Pull Back Scan Request";
+
+                    // Check if transfer order already exists
+                    TransferHeader.Reset();
+                    TransferHeader.SetRange("BET FN Source Type", SourceType);
+                    TransferHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    TransferHeader.SetRange("Transfer-from Code", FromLocationCode);
+                    TransferHeader.SetRange("Transfer-to Code", ToLocationCode_P);
+                    if not TransferHeader.IsEmpty then
+                        exit(true);
+
+                    // Check if Purchase Header exists
+                    PurchaseHeader.Reset();
+                    PurchaseHeader.SetRange("BET FN Source Type", SourceType);
+                    PurchaseHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    PurchaseHeader.SetRange("Location Code", FromLocationCode);
+                    if not PurchaseHeader.IsEmpty then
+                        exit(true);
+                end;
+            SourceDocumentType::"Restacking Document":
+                begin
+                    SourceType := Database::"BET FN Restacking Scan Request";
+
+                    TransferHeader.Reset();
+                    TransferHeader.SetRange("BET FN Source Type", SourceType);
+                    TransferHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    TransferHeader.SetRange("Transfer-from Code", FromLocationCode);
+                    TransferHeader.SetRange("Transfer-to Code", ToLocationCode_P);
+                    if not TransferHeader.IsEmpty then
+                        exit(true);
+                end;
+            // SourceDocumentType::"Price Labeling":
+            //     Error('Not Implemented!');
+            else
+                SourceType := 0;
+        end;
+        exit(false);
+    end;
+
+    local procedure CheckIfDocumentIsPosted(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode_P: Code[10]): Boolean
+    var
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        ReturnShipmentHeader: Record "Return Shipment Header";
+    begin
+        case SourceDocumentType of
+            SourceDocumentType::"Pull Back Document":
+                begin
+                    // Check if posted transfer order already exists
+                    TransferShipmentHeader.Reset();
+                    TransferShipmentHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
+                    TransferShipmentHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    TransferShipmentHeader.SetRange("Transfer-from Code", FromLocationCode);
+                    TransferShipmentHeader.SetRange("Transfer-to Code", ToLocationCode_P);
+                    if not TransferShipmentHeader.IsEmpty then
+                        exit(true);
+
+                    // Check if Return Shipment Header exists
+                    ReturnShipmentHeader.Reset();
+                    ReturnShipmentHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
+                    ReturnShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    ReturnShipmentHeader.SetRange("Location Code", FromLocationCode);
+                    if not ReturnShipmentHeader.IsEmpty then
+                        exit(true);
+                end;
+            SourceDocumentType::"Restacking Document":
+                begin
+                    // Check if posted transfer order already exists
+                    TransferShipmentHeader.Reset();
+                    TransferShipmentHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
+                    TransferShipmentHeader.SetRange("BET FN Source Subtype", 0);
+                    TransferShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
+                    TransferShipmentHeader.SetRange("Transfer-from Code", FromLocationCode);
+                    TransferShipmentHeader.SetRange("Transfer-to Code", ToLocationCode_P);
+                    if not TransferShipmentHeader.IsEmpty then
+                        exit(true);
+                end;
+        // SourceDocumentType::"Price Labeling":
+        //     Error('Not Implemented!');
+        end;
+        exit(false);
+    end;
+
     procedure CheckIfPurchReturnOrderIsExisting(var TargetDocument_PT: Record "Purchase Header"; SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]): Boolean
     var
         PurchaseHeader: Record "Purchase Header";
@@ -965,63 +1052,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         exit(false);
     end;
 
-    procedure FinishPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; AskQuestion_P: Boolean; ShowMessage_P: Boolean)
-    var
-        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
-        RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
-        DocTypeNotDefined_Err: Label 'Document Type not defined.';
-        FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
-        CloseScanRequests_Qst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?';
-        ScanRequestCompleted_Lbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
-        IsHandled: Boolean;
-    begin
-        if AskQuestion_P then
-            if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo_P), true) then
-                exit;
+    #endregion check functions
 
-        //Beleg holen..............
-        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, PullBackScanRequest_LT, RestackingScanRequest_LT, true);
-
-        // Prüfen ob es auch tatsächlich schon einen Beleg gibt........
-        if SourceDocumentType_P <> SourceDocumentType_P::"Price Labeling" then
-            if not CheckIfDocumentIsExisting(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
-                if not Confirm(StrSubstNo(CloseScanRequests_Qst, SourceDocumentNo_P), false) then
-                    exit;
-
-        // Kennzeichen auf Beleg / Belegzeile setzen.......
-        case SourceDocumentType_P of
-            SourceDocumentType_P::"Pull Back Document":
-                begin
-                    if not PullBackScanRequest_LT."Scan Started" then
-                        PullBackScanRequest_LT.Validate("Scan Started", true);
-
-                    PullBackScanRequest_LT.Validate("Scan Finished", true);
-                    PullBackScanRequest_LT.Modify();
-                end;
-
-            SourceDocumentType_P::"Restacking Document":
-                begin
-                    if not RestackingScanRequest_LT."Scan started" then
-                        RestackingScanRequest_LT.Validate("Scan started", true);
-
-                    RestackingScanRequest_LT.Validate("Scan finished", true);
-                    RestackingScanRequest_LT.Modify();
-                    IsHandled := false;
-                    OnAfterFinishPullBackOrRestackingDocument(RestackingScanRequest_LT, IsHandled);
-                    if IsHandled then
-                        exit;
-                end;
-            // SourceDocumentType_P::"Price Labeling":
-            //     begin
-            //         // nicht implementiert
-            //     end;
-            else
-                Error(DocTypeNotDefined_Err);
-        end;
-
-        if ShowMessage_P then
-            Message(ScanRequestCompleted_Lbl, SourceDocumentNo_P);
-    end;
+    #region scanning
 
     procedure CheckPullBackTransferScan(var TransferHeader_PT: Record "Transfer Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; IsCancel_P: Boolean)
     var
@@ -1081,6 +1114,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure StartTransferScan(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     var
         TransferHeader: Record "Transfer Header";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
 
@@ -1089,7 +1123,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         Commit();
 
         if TransferHeader."No." <> '' then
-            Page.Run(Page::"BET FN Mob Transf Order Card", TransferHeader)         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            ScanCheckMgt.CreateScanDocument(TransferHeader, true)
         else
             Error(NoTransferDocumentErr);
     end;
@@ -1161,8 +1195,64 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             Error(NoPullBackScanRequestErr, TransferHeader."No.");
     end;
 
+    procedure FinishPullBackOrRestackingDocument(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]; AskQuestion: Boolean; ShowMessage: Boolean)
+    var
+        PullBackScanRequest: Record "BET FN Pull Back Scan Request";
+        RestackingScanRequest: Record "BET FN Restacking Scan Request";
+        DocTypeNotDefinedErr: Label 'Document Type not defined.';
+        FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
+        CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?';
+        ScanRequestCompletedLbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
+        IsHandled: Boolean;
+    begin
+        if AskQuestion then
+            if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo), true) then
+                exit;
 
+        // // find source document
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode, PullBackScanRequest, RestackingScanRequest, true);
 
+        // check for existing document
+        if SourceDocumentType <> SourceDocumentType::"Price Labeling" then
+            if not CheckIfDocumentIsExisting(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode) then
+                if not Confirm(StrSubstNo(CloseScanRequestsQst, SourceDocumentNo), false) then
+                    exit;
+
+        //  update scan request status
+        case SourceDocumentType of
+            SourceDocumentType::"Pull Back Document":
+                begin
+                    if not PullBackScanRequest."Scan Started" then
+                        PullBackScanRequest.Validate("Scan Started", true);
+
+                    PullBackScanRequest.Validate("Scan Finished", true);
+                    PullBackScanRequest.Modify();
+                end;
+
+            SourceDocumentType::"Restacking Document":
+                begin
+                    if not RestackingScanRequest."Scan started" then
+                        RestackingScanRequest.Validate("Scan started", true);
+
+                    RestackingScanRequest.Validate("Scan finished", true);
+                    RestackingScanRequest.Modify();
+
+                    IsHandled := false;
+                    OnAfterFinishPullBackOrRestackingDocument(RestackingScanRequest, IsHandled);
+                    if IsHandled then
+                        exit;
+                end;
+            // SourceDocumentType::"Price Labeling":
+            //     Error('Not Implemented!');
+            else
+                Error(DocTypeNotDefinedErr);
+        end;
+
+        if ShowMessage then
+            Message(ScanRequestCompletedLbl, SourceDocumentNo);
+    end;
+
+    #endregion scanning
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFinishPullBackOrRestackingDocument(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean);

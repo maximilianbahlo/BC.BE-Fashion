@@ -193,16 +193,17 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
     procedure StartTransferScan()
     var
-        TransferHeader_LT: Record "Transfer Header";
-        PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        TransferHeader: Record "Transfer Header";
+        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
     begin
-        PullBackMgt_LC.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader_LT, false);
+        PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
         Commit();
 
-        if TransferHeader_LT."No." <> '' then begin
+        if TransferHeader."No." <> '' then begin
             PlaySound(Enum::"BET ADD AudioType"::Success, '');
-            Page.Run(Page::"BET FN Mob Transf Order Card", TransferHeader_LT);         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            ScanCheckMgt.CreateScanDocument(TransferHeader, true)
         end else
             PlaySound(Enum::"BET ADD AudioType"::Error, NoTransferDocumentErr);
 

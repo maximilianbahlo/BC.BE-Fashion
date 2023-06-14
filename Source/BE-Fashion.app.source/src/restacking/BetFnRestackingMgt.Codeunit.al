@@ -2352,6 +2352,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
     var
         TransferHeader: Record "Transfer Header";
         PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
     begin
@@ -2361,7 +2362,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
 
         if TransferHeader."No." <> '' then
-            Page.Run(Page::"BET FN Mob Transf Order Card", TransferHeader)         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            ScanCheckMgt.CreateScanDocument(TransferHeader, true)
         else
             Error(NoTransferDocumentErr);
     end;

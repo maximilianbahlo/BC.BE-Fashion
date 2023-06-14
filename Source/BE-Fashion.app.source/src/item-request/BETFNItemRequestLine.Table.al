@@ -216,7 +216,7 @@ table 5079284 "BET FN Item Request Line"
                 if Rec."Quantity In Transfer Orders" > 0 then
                     if xRec.Quantity > Rec.Quantity then
                         if (Quantity <= "Quantity Shipped") or (Quantity <= "Quantity Received") then
-                            Error('The quantity must be greater than the quantity shipped and the quantity received.'); //TODO XX
+                            Error('The quantity must be greater than the quantity shipped and the quantity received.');
 
                 if Rec."Transfer-from Code" <> '' then begin
                     Item.Get(Rec."Item No.");

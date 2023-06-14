@@ -204,5 +204,6 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         key("BET FN Key3"; "BET FN From Rplnsht Doc No")
         {
         }
+        key("BET FN Key4"; "BET FN Source Type", "BET FN Source No", "BET FN Source Subtype") { }
     }
 }

@@ -841,14 +841,6 @@ page 5232591 "BET FN Item Request"
         ErrorMessageMgt.PushContext(ErrorContextElement, Rec.RecordId, 0, '');
 
         Codeunit.Run(PostingCodeunitID, Rec);
-        // TODO wirft Fehler:
-        /* 
-        The following AL methods are limited during write transactions because one or more tables will be locked
-        */
-        //     ErrorMessageHandler.ShowErrors();
-        //     exit(false)
-        // end;
-        // exit(true);
     end;
 
     local procedure SetMandatoryForContactFields()

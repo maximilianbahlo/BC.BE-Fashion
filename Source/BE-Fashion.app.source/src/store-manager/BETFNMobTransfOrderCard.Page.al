@@ -8,6 +8,9 @@ page 5407543 "BET FN Mob Transf Order Card"
     ApplicationArea = All;
     UsageCategory = None;
     SourceTable = "Transfer Header";
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.1';
+    ObsoleteReason = 'Replaced by Scan Check';
 
     layout
     {

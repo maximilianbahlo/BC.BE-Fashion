@@ -441,6 +441,15 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
+    #region error handling
+    procedure OpenTransferRoutes(ReceivedErr: ErrorInfo)
+    var
+        TransferRoutes: Page "Transfer Routes";
+    begin
+        TransferRoutes.Run();
+    end;
+    #endregion error handling
+
     [IntegrationEvent(false, false)]
     local procedure OnElseDrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type"; var IsHandled: Boolean)
     begin

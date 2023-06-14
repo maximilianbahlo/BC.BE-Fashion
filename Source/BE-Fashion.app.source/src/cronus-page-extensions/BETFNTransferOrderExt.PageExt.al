@@ -107,11 +107,11 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                         Clear(TransferLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
 
                         BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
 
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
 
                         TransferHeaderFunctions_LC.GetLastScannInformation_FN(Rec, Barcode_L,
                                                    LastScanItemNo_G,
@@ -238,6 +238,37 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     CopyTransferDocument_LR.RunModal();
                 end;
             }
+
+            #region [scancheck]
+
+            action("BET FN Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Scan Document';
+                ToolTip = 'Creates a new scan document.';
+                Image = Check;
+                Gesture = RightSwipe;
+
+                trigger OnAction()
+                var
+                    BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    BETFNScanCheckMgt.CreateScanDocument(Rec, true);
+                end;
+            }
+            action("BET FN Scan Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Scan Documents';
+                ToolTip = 'Show all scan documents for the current transfer order.';
+                Image = ShowList;
+                RunObject = Page "BET FN Scan Check List";
+                RunPageLink = "Source No." = field("No.");
+                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+            }
+
+            #endregion [scancheck]
+
             action("BET FN Get completly Inventory")
             {
                 ApplicationArea = All;
@@ -305,22 +336,23 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 }
             }
         }
-        addlast(navigation)
-        {
-            action("BET FN Scan Documents")
-            {
-                ApplicationArea = All;
-                Caption = 'Scan Documents';
-                Image = ShowList;
-                RunObject = Page "BET FN Scan Check List";
-                RunPageLink = "Source No." = field("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
-            }
-        }
-        addlast(Category_New)
+
+        addlast(Promoted)
         {
             actionref("BET FN Copy Document_Promoted"; "BET FN Copy Document")
             {
+            }
+            group("BET FN Scanning_Promoted")
+            {
+                Caption = 'Scanning';
+                Image = Check;
+
+                actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
+                {
+                }
+                actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
+                {
+                }
             }
         }
     }
@@ -367,6 +399,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     #region [item-request]
+
     local procedure RejectItemRequestTransferOrderAndForward()
     var
         RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
@@ -388,5 +421,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     begin
         RejectTransferOrderMgt.ShowRejectTransferRequest(Rec, RejectItemRequestTransferOrderVisible);
     end;
+
     #endregion [item-request]
 }
