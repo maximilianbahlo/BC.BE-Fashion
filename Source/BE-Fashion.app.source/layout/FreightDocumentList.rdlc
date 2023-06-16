@@ -11,133 +11,6 @@
       <rd:DataSourceID>48a6e61a-de5e-4ea0-b7d5-91fd6e64a8d4</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="DocumenCaption">
-          <DataField>DocumenCaption</DataField>
-        </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="No_LoadListHeader">
-          <DataField>No_LoadListHeader</DataField>
-        </Field>
-        <Field Name="Description_LoadListHeader">
-          <DataField>Description_LoadListHeader</DataField>
-        </Field>
-        <Field Name="ShippingAgentCode_LoadListHeader">
-          <DataField>ShippingAgentCode_LoadListHeader</DataField>
-        </Field>
-        <Field Name="ShippingAgentServiceCode_LoadListHeader">
-          <DataField>ShippingAgentServiceCode_LoadListHeader</DataField>
-        </Field>
-        <Field Name="ShippingAgentName_LoadListHeader">
-          <DataField>ShippingAgentName_LoadListHeader</DataField>
-        </Field>
-        <Field Name="TotalQuantity_LoadListHeader">
-          <DataField>TotalQuantity_LoadListHeader</DataField>
-        </Field>
-        <Field Name="TotalQuantity_LoadListHeaderFormat">
-          <DataField>TotalQuantity_LoadListHeaderFormat</DataField>
-        </Field>
-        <Field Name="TotalWeight_LoadListHeader">
-          <DataField>TotalWeight_LoadListHeader</DataField>
-        </Field>
-        <Field Name="TotalWeight_LoadListHeaderFormat">
-          <DataField>TotalWeight_LoadListHeaderFormat</DataField>
-        </Field>
-        <Field Name="Licenseplatetruck_LoadListHeader">
-          <DataField>Licenseplatetruck_LoadListHeader</DataField>
-        </Field>
-        <Field Name="SealNumber_LoadListHeader">
-          <DataField>SealNumber_LoadListHeader</DataField>
-        </Field>
-        <Field Name="ShippingAgentCapLbl">
-          <DataField>ShippingAgentCapLbl</DataField>
-        </Field>
-        <Field Name="TotalWeightCapLbl">
-          <DataField>TotalWeightCapLbl</DataField>
-        </Field>
-        <Field Name="TotalQtyCapLbl">
-          <DataField>TotalQtyCapLbl</DataField>
-        </Field>
-        <Field Name="SignCapLbl">
-          <DataField>SignCapLbl</DataField>
-        </Field>
-        <Field Name="Line_CustNoCapLbl">
-          <DataField>Line_CustNoCapLbl</DataField>
-        </Field>
-        <Field Name="Line_CustNameCapLbl">
-          <DataField>Line_CustNameCapLbl</DataField>
-        </Field>
-        <Field Name="Line_QtyCap">
-          <DataField>Line_QtyCap</DataField>
-        </Field>
-        <Field Name="DateCApLbl">
-          <DataField>DateCApLbl</DataField>
-        </Field>
-        <Field Name="PrintDate_G">
-          <DataField>PrintDate_G</DataField>
-        </Field>
-        <Field Name="Line_WeightCap">
-          <DataField>Line_WeightCap</DataField>
-        </Field>
-        <Field Name="Line_DocCap">
-          <DataField>Line_DocCap</DataField>
-        </Field>
-        <Field Name="Line_TypeCap">
-          <DataField>Line_TypeCap</DataField>
-        </Field>
-        <Field Name="SealNumberCap">
-          <DataField>SealNumberCap</DataField>
-        </Field>
-        <Field Name="LicenseplatetruckCap">
-          <DataField>LicenseplatetruckCap</DataField>
-        </Field>
-        <Field Name="Line_LogisticDocCapLbl">
-          <DataField>Line_LogisticDocCapLbl</DataField>
-        </Field>
-        <Field Name="DocumentNo_LoadListLine">
-          <DataField>DocumentNo_LoadListLine</DataField>
-        </Field>
-        <Field Name="LineNo_LoadListLine">
-          <DataField>LineNo_LoadListLine</DataField>
-        </Field>
-        <Field Name="Type_LoadListLine">
-          <DataField>Type_LoadListLine</DataField>
-        </Field>
-        <Field Name="SourceNo_LoadListLine">
-          <DataField>SourceNo_LoadListLine</DataField>
-        </Field>
-        <Field Name="DestinationNo_LoadListLine">
-          <DataField>DestinationNo_LoadListLine</DataField>
-        </Field>
-        <Field Name="DestinationName_LoadListLine">
-          <DataField>DestinationName_LoadListLine</DataField>
-        </Field>
-        <Field Name="FreightDocumentLine_LogisticDocument">
-          <DataField>FreightDocumentLine_LogisticDocument</DataField>
-        </Field>
-        <Field Name="Quantity_LoadListLine">
-          <DataField>Quantity_LoadListLine</DataField>
-        </Field>
-        <Field Name="Quantity_LoadListLineFormat">
-          <DataField>Quantity_LoadListLineFormat</DataField>
-        </Field>
-        <Field Name="Weight_LoadListLine">
-          <DataField>Weight_LoadListLine</DataField>
-        </Field>
-        <Field Name="Weight_LoadListLineFormat">
-          <DataField>Weight_LoadListLineFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1825,12 +1698,6 @@ Fields!No_LoadListHeader.Value &amp; Chr(177) &amp;Fields!PageCaption.Value,1)</
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -1915,4 +1782,131 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="DocumenCaption">
+          <DataField>DocumenCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="No_LoadListHeader">
+          <DataField>No_LoadListHeader</DataField>
+        </Field>
+        <Field Name="Description_LoadListHeader">
+          <DataField>Description_LoadListHeader</DataField>
+        </Field>
+        <Field Name="ShippingAgentCode_LoadListHeader">
+          <DataField>ShippingAgentCode_LoadListHeader</DataField>
+        </Field>
+        <Field Name="ShippingAgentServiceCode_LoadListHeader">
+          <DataField>ShippingAgentServiceCode_LoadListHeader</DataField>
+        </Field>
+        <Field Name="ShippingAgentName_LoadListHeader">
+          <DataField>ShippingAgentName_LoadListHeader</DataField>
+        </Field>
+        <Field Name="TotalQuantity_LoadListHeader">
+          <DataField>TotalQuantity_LoadListHeader</DataField>
+        </Field>
+        <Field Name="TotalQuantity_LoadListHeaderFormat">
+          <DataField>TotalQuantity_LoadListHeaderFormat</DataField>
+        </Field>
+        <Field Name="TotalWeight_LoadListHeader">
+          <DataField>TotalWeight_LoadListHeader</DataField>
+        </Field>
+        <Field Name="TotalWeight_LoadListHeaderFormat">
+          <DataField>TotalWeight_LoadListHeaderFormat</DataField>
+        </Field>
+        <Field Name="Licenseplatetruck_LoadListHeader">
+          <DataField>Licenseplatetruck_LoadListHeader</DataField>
+        </Field>
+        <Field Name="SealNumber_LoadListHeader">
+          <DataField>SealNumber_LoadListHeader</DataField>
+        </Field>
+        <Field Name="ShippingAgentCapLbl">
+          <DataField>ShippingAgentCapLbl</DataField>
+        </Field>
+        <Field Name="TotalWeightCapLbl">
+          <DataField>TotalWeightCapLbl</DataField>
+        </Field>
+        <Field Name="TotalQtyCapLbl">
+          <DataField>TotalQtyCapLbl</DataField>
+        </Field>
+        <Field Name="SignCapLbl">
+          <DataField>SignCapLbl</DataField>
+        </Field>
+        <Field Name="Line_CustNoCapLbl">
+          <DataField>Line_CustNoCapLbl</DataField>
+        </Field>
+        <Field Name="Line_CustNameCapLbl">
+          <DataField>Line_CustNameCapLbl</DataField>
+        </Field>
+        <Field Name="Line_QtyCap">
+          <DataField>Line_QtyCap</DataField>
+        </Field>
+        <Field Name="DateCApLbl">
+          <DataField>DateCApLbl</DataField>
+        </Field>
+        <Field Name="PrintDate_G">
+          <DataField>PrintDate_G</DataField>
+        </Field>
+        <Field Name="Line_WeightCap">
+          <DataField>Line_WeightCap</DataField>
+        </Field>
+        <Field Name="Line_DocCap">
+          <DataField>Line_DocCap</DataField>
+        </Field>
+        <Field Name="Line_TypeCap">
+          <DataField>Line_TypeCap</DataField>
+        </Field>
+        <Field Name="SealNumberCap">
+          <DataField>SealNumberCap</DataField>
+        </Field>
+        <Field Name="LicenseplatetruckCap">
+          <DataField>LicenseplatetruckCap</DataField>
+        </Field>
+        <Field Name="Line_LogisticDocCapLbl">
+          <DataField>Line_LogisticDocCapLbl</DataField>
+        </Field>
+        <Field Name="DocumentNo_LoadListLine">
+          <DataField>DocumentNo_LoadListLine</DataField>
+        </Field>
+        <Field Name="LineNo_LoadListLine">
+          <DataField>LineNo_LoadListLine</DataField>
+        </Field>
+        <Field Name="Type_LoadListLine">
+          <DataField>Type_LoadListLine</DataField>
+        </Field>
+        <Field Name="SourceNo_LoadListLine">
+          <DataField>SourceNo_LoadListLine</DataField>
+        </Field>
+        <Field Name="DestinationNo_LoadListLine">
+          <DataField>DestinationNo_LoadListLine</DataField>
+        </Field>
+        <Field Name="DestinationName_LoadListLine">
+          <DataField>DestinationName_LoadListLine</DataField>
+        </Field>
+        <Field Name="FreightDocumentLine_LogisticDocument">
+          <DataField>FreightDocumentLine_LogisticDocument</DataField>
+        </Field>
+        <Field Name="Quantity_LoadListLine">
+          <DataField>Quantity_LoadListLine</DataField>
+        </Field>
+        <Field Name="Quantity_LoadListLineFormat">
+          <DataField>Quantity_LoadListLineFormat</DataField>
+        </Field>
+        <Field Name="Weight_LoadListLine">
+          <DataField>Weight_LoadListLine</DataField>
+        </Field>
+        <Field Name="Weight_LoadListLineFormat">
+          <DataField>Weight_LoadListLineFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

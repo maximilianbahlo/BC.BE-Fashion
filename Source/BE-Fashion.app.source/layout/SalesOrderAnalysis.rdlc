@@ -3528,320 +3528,320 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="Agent_Lbl">
+    <ReportParameter Name="AgentLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Agent_Lbl</Value>
+          <Value>AgentLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Agent_Lbl</Prompt>
+      <Prompt>AgentLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="AgentFilter_Lbl">
+    <ReportParameter Name="AgentFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>AgentFilter_Lbl</Value>
+          <Value>AgentFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>AgentFilter_Lbl</Prompt>
+      <Prompt>AgentFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Brand_Lbl">
+    <ReportParameter Name="BrandLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Brand_Lbl</Value>
+          <Value>BrandLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Brand_Lbl</Prompt>
+      <Prompt>BrandLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="BrandFilter_Lbl">
+    <ReportParameter Name="BrandFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>BrandFilter_Lbl</Value>
+          <Value>BrandFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>BrandFilter_Lbl</Prompt>
+      <Prompt>BrandFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Canceled_Lbl">
+    <ReportParameter Name="CanceledLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Canceled_Lbl</Value>
+          <Value>CanceledLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Canceled_Lbl</Prompt>
+      <Prompt>CanceledLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Customer_Lbl">
+    <ReportParameter Name="CustomerLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Customer_Lbl</Value>
+          <Value>CustomerLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Customer_Lbl</Prompt>
+      <Prompt>CustomerLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="CustomerFilter_Lbl">
+    <ReportParameter Name="CustomerFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>CustomerFilter_Lbl</Value>
+          <Value>CustomerFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>CustomerFilter_Lbl</Prompt>
+      <Prompt>CustomerFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="DivisionFilter_Lbl">
+    <ReportParameter Name="DivisionFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>DivisionFilter_Lbl</Value>
+          <Value>DivisionFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>DivisionFilter_Lbl</Prompt>
+      <Prompt>DivisionFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="DocumentNo_Lbl">
+    <ReportParameter Name="DocumentNoLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>DocumentNo_Lbl</Value>
+          <Value>DocumentNoLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>DocumentNo_Lbl</Prompt>
+      <Prompt>DocumentNoLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="EvaluationPeriod_Lbl">
+    <ReportParameter Name="EvaluationPeriodLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>EvaluationPeriod_Lbl</Value>
+          <Value>EvaluationPeriodLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>EvaluationPeriod_Lbl</Prompt>
+      <Prompt>EvaluationPeriodLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Invoiced_Lbl">
+    <ReportParameter Name="InvoicedLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Invoiced_Lbl</Value>
+          <Value>InvoicedLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Invoiced_Lbl</Prompt>
+      <Prompt>InvoicedLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Item_Lbl">
+    <ReportParameter Name="ItemLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Item_Lbl</Value>
+          <Value>ItemLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Item_Lbl</Prompt>
+      <Prompt>ItemLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemCategory_Lbl">
+    <ReportParameter Name="ItemCategoryLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemCategory_Lbl</Value>
+          <Value>ItemCategoryLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemCategory_Lbl</Prompt>
+      <Prompt>ItemCategoryLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemCategoryFilter_Lbl">
+    <ReportParameter Name="ItemCategoryFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemCategoryFilter_Lbl</Value>
+          <Value>ItemCategoryFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemCategoryFilter_Lbl</Prompt>
+      <Prompt>ItemCategoryFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemDescription_Lbl">
+    <ReportParameter Name="ItemDescriptionLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemDescription_Lbl</Value>
+          <Value>ItemDescriptionLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemDescription_Lbl</Prompt>
+      <Prompt>ItemDescriptionLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemFilter_Lbl">
+    <ReportParameter Name="ItemFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemFilter_Lbl</Value>
+          <Value>ItemFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemFilter_Lbl</Prompt>
+      <Prompt>ItemFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemNo_Lbl">
+    <ReportParameter Name="ItemNoLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemNo_Lbl</Value>
+          <Value>ItemNoLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemNo_Lbl</Prompt>
+      <Prompt>ItemNoLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="LocationFilter_Lbl">
+    <ReportParameter Name="LocationFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>LocationFilter_Lbl</Value>
+          <Value>LocationFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>LocationFilter_Lbl</Prompt>
+      <Prompt>LocationFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="MainWaregroupFilter_Lbl">
+    <ReportParameter Name="MainWaregroupFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>MainWaregroupFilter_Lbl</Value>
+          <Value>MainWaregroupFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>MainWaregroupFilter_Lbl</Prompt>
+      <Prompt>MainWaregroupFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Name_Lbl">
+    <ReportParameter Name="NameLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Name_Lbl</Value>
+          <Value>NameLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Name_Lbl</Prompt>
+      <Prompt>NameLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Of_Lbl">
+    <ReportParameter Name="OfLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Of_Lbl</Value>
+          <Value>OfLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Of_Lbl</Prompt>
+      <Prompt>OfLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Order_Lbl">
+    <ReportParameter Name="OrderLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Order_Lbl</Value>
+          <Value>OrderLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Order_Lbl</Prompt>
+      <Prompt>OrderLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="OrderTypeFilter_Lbl">
+    <ReportParameter Name="OrderTypeFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>OrderTypeFilter_Lbl</Value>
+          <Value>OrderTypeFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>OrderTypeFilter_Lbl</Prompt>
+      <Prompt>OrderTypeFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Outstanding_Lbl">
+    <ReportParameter Name="OutstandingLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Outstanding_Lbl</Value>
+          <Value>OutstandingLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Outstanding_Lbl</Prompt>
+      <Prompt>OutstandingLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Overall_Lbl">
+    <ReportParameter Name="OverallLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Overall_Lbl</Value>
+          <Value>OverallLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Overall_Lbl</Prompt>
+      <Prompt>OverallLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Packed_Lbl">
+    <ReportParameter Name="PackedLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Packed_Lbl</Value>
+          <Value>PackedLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Packed_Lbl</Prompt>
+      <Prompt>PackedLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Page_Lbl">
+    <ReportParameter Name="PageLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Page_Lbl</Value>
+          <Value>PageLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Page_Lbl</Prompt>
+      <Prompt>PageLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Quantity_Lbl">
+    <ReportParameter Name="QuantityLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Quantity_Lbl</Value>
+          <Value>QuantityLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Quantity_Lbl</Prompt>
+      <Prompt>QuantityLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Season_Lbl">
+    <ReportParameter Name="SeasonLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Season_Lbl</Value>
+          <Value>SeasonLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Season_Lbl</Prompt>
+      <Prompt>SeasonLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="SeasonFilter_Lbl">
+    <ReportParameter Name="SeasonFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>SeasonFilter_Lbl</Value>
+          <Value>SeasonFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>SeasonFilter_Lbl</Prompt>
+      <Prompt>SeasonFilterLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Shipped_Lbl">
+    <ReportParameter Name="ShippedLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Shipped_Lbl</Value>
+          <Value>ShippedLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Shipped_Lbl</Prompt>
+      <Prompt>ShippedLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ShipmentDate_Lbl">
+    <ReportParameter Name="ShipmentDateLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ShipmentDate_Lbl</Value>
+          <Value>ShipmentDateLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ShipmentDate_Lbl</Prompt>
+      <Prompt>ShipmentDateLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Supplied_Lbl">
+    <ReportParameter Name="SuppliedLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Supplied_Lbl</Value>
+          <Value>SuppliedLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Supplied_Lbl</Prompt>
+      <Prompt>SuppliedLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ToPack_Lbl">
+    <ReportParameter Name="ToPackLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ToPack_Lbl</Value>
+          <Value>ToPackLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ToPack_Lbl</Prompt>
+      <Prompt>ToPackLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="VendorFilter_Lbl">
+    <ReportParameter Name="VendorFilterLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>VendorFilter_Lbl</Value>
+          <Value>VendorFilterLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>VendorFilter_Lbl</Prompt>
+      <Prompt>VendorFilterLbl</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -3852,177 +3852,177 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>Agent_Lbl</ParameterName>
+          <ParameterName>AgentLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>1</RowIndex>
-          <ParameterName>AgentFilter_Lbl</ParameterName>
+          <ParameterName>AgentFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>2</RowIndex>
-          <ParameterName>Brand_Lbl</ParameterName>
+          <ParameterName>BrandLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>3</RowIndex>
-          <ParameterName>BrandFilter_Lbl</ParameterName>
+          <ParameterName>BrandFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>4</RowIndex>
-          <ParameterName>Canceled_Lbl</ParameterName>
+          <ParameterName>CanceledLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>5</RowIndex>
-          <ParameterName>Customer_Lbl</ParameterName>
+          <ParameterName>CustomerLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>6</RowIndex>
-          <ParameterName>CustomerFilter_Lbl</ParameterName>
+          <ParameterName>CustomerFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>7</RowIndex>
-          <ParameterName>DivisionFilter_Lbl</ParameterName>
+          <ParameterName>DivisionFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>8</RowIndex>
-          <ParameterName>DocumentNo_Lbl</ParameterName>
+          <ParameterName>DocumentNoLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>9</RowIndex>
-          <ParameterName>EvaluationPeriod_Lbl</ParameterName>
+          <ParameterName>EvaluationPeriodLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>10</RowIndex>
-          <ParameterName>Invoiced_Lbl</ParameterName>
+          <ParameterName>InvoicedLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>11</RowIndex>
-          <ParameterName>Item_Lbl</ParameterName>
+          <ParameterName>ItemLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>12</RowIndex>
-          <ParameterName>ItemCategory_Lbl</ParameterName>
+          <ParameterName>ItemCategoryLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>13</RowIndex>
-          <ParameterName>ItemCategoryFilter_Lbl</ParameterName>
+          <ParameterName>ItemCategoryFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>14</RowIndex>
-          <ParameterName>ItemDescription_Lbl</ParameterName>
+          <ParameterName>ItemDescriptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>15</RowIndex>
-          <ParameterName>ItemFilter_Lbl</ParameterName>
+          <ParameterName>ItemFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>16</RowIndex>
-          <ParameterName>ItemNo_Lbl</ParameterName>
+          <ParameterName>ItemNoLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>17</RowIndex>
-          <ParameterName>LocationFilter_Lbl</ParameterName>
+          <ParameterName>LocationFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>18</RowIndex>
-          <ParameterName>MainWaregroupFilter_Lbl</ParameterName>
+          <ParameterName>MainWaregroupFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>19</RowIndex>
-          <ParameterName>Name_Lbl</ParameterName>
+          <ParameterName>NameLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>20</RowIndex>
-          <ParameterName>Of_Lbl</ParameterName>
+          <ParameterName>OfLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>21</RowIndex>
-          <ParameterName>Order_Lbl</ParameterName>
+          <ParameterName>OrderLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>22</RowIndex>
-          <ParameterName>OrderTypeFilter_Lbl</ParameterName>
+          <ParameterName>OrderTypeFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>23</RowIndex>
-          <ParameterName>Outstanding_Lbl</ParameterName>
+          <ParameterName>OutstandingLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>24</RowIndex>
-          <ParameterName>Overall_Lbl</ParameterName>
+          <ParameterName>OverallLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>25</RowIndex>
-          <ParameterName>Packed_Lbl</ParameterName>
+          <ParameterName>PackedLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>26</RowIndex>
-          <ParameterName>Page_Lbl</ParameterName>
+          <ParameterName>PageLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>27</RowIndex>
-          <ParameterName>Quantity_Lbl</ParameterName>
+          <ParameterName>QuantityLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>28</RowIndex>
-          <ParameterName>Season_Lbl</ParameterName>
+          <ParameterName>SeasonLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>29</RowIndex>
-          <ParameterName>SeasonFilter_Lbl</ParameterName>
+          <ParameterName>SeasonFilterLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>30</RowIndex>
-          <ParameterName>Shipped_Lbl</ParameterName>
+          <ParameterName>ShippedLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>31</RowIndex>
-          <ParameterName>ShipmentDate_Lbl</ParameterName>
+          <ParameterName>ShipmentDateLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>32</RowIndex>
-          <ParameterName>Supplied_Lbl</ParameterName>
+          <ParameterName>SuppliedLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>33</RowIndex>
-          <ParameterName>ToPack_Lbl</ParameterName>
+          <ParameterName>ToPackLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>34</RowIndex>
-          <ParameterName>VendorFilter_Lbl</ParameterName>
+          <ParameterName>VendorFilterLbl</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -4076,143 +4076,143 @@ end function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="ReportName_G">
-          <DataField>ReportName_G</DataField>
+        <Field Name="ReportName">
+          <DataField>ReportName</DataField>
         </Field>
-        <Field Name="ServerName_G">
-          <DataField>ServerName_G</DataField>
+        <Field Name="ServerName">
+          <DataField>ServerName</DataField>
         </Field>
-        <Field Name="CompanyName_G">
-          <DataField>CompanyName_G</DataField>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
         </Field>
-        <Field Name="ObjectID_G">
-          <DataField>ObjectID_G</DataField>
+        <Field Name="ObjectID">
+          <DataField>ObjectID</DataField>
         </Field>
-        <Field Name="ItemFilterText_Parameter">
-          <DataField>ItemFilterText_Parameter</DataField>
+        <Field Name="ItemFilterTextParameter">
+          <DataField>ItemFilterTextParameter</DataField>
         </Field>
-        <Field Name="BrandFilterText_Parameter">
-          <DataField>BrandFilterText_Parameter</DataField>
+        <Field Name="BrandFilterTextParameter">
+          <DataField>BrandFilterTextParameter</DataField>
         </Field>
-        <Field Name="LocationFilterText_Parameter">
-          <DataField>LocationFilterText_Parameter</DataField>
+        <Field Name="LocationFilterTextParameter">
+          <DataField>LocationFilterTextParameter</DataField>
         </Field>
-        <Field Name="SeasonFilterText_Parameter">
-          <DataField>SeasonFilterText_Parameter</DataField>
+        <Field Name="SeasonFilterTextParameter">
+          <DataField>SeasonFilterTextParameter</DataField>
         </Field>
-        <Field Name="ItemCategoryFilterText_Parameter">
-          <DataField>ItemCategoryFilterText_Parameter</DataField>
+        <Field Name="ItemCategoryFilterTextParameter">
+          <DataField>ItemCategoryFilterTextParameter</DataField>
         </Field>
-        <Field Name="MainWaregroupFilterText_Parameter">
-          <DataField>MainWaregroupFilterText_Parameter</DataField>
+        <Field Name="MainWaregroupFilterTextParameter">
+          <DataField>MainWaregroupFilterTextParameter</DataField>
         </Field>
-        <Field Name="DivisionFilterText_Parameter">
-          <DataField>DivisionFilterText_Parameter</DataField>
+        <Field Name="DivisionFilterTextParameter">
+          <DataField>DivisionFilterTextParameter</DataField>
         </Field>
-        <Field Name="VendorFilterText_Parameter">
-          <DataField>VendorFilterText_Parameter</DataField>
+        <Field Name="VendorFilterTextParameter">
+          <DataField>VendorFilterTextParameter</DataField>
         </Field>
-        <Field Name="CustomerFilterText_Parameter">
-          <DataField>CustomerFilterText_Parameter</DataField>
+        <Field Name="CustomerFilterTextParameter">
+          <DataField>CustomerFilterTextParameter</DataField>
         </Field>
-        <Field Name="OrderTypeFilterText_Parameter">
-          <DataField>OrderTypeFilterText_Parameter</DataField>
+        <Field Name="OrderTypeFilterTextParameter">
+          <DataField>OrderTypeFilterTextParameter</DataField>
         </Field>
-        <Field Name="AgentFilterText_Parameter">
-          <DataField>AgentFilterText_Parameter</DataField>
+        <Field Name="AgentFilterTextParameter">
+          <DataField>AgentFilterTextParameter</DataField>
         </Field>
-        <Field Name="StartDate_Parameter">
-          <DataField>StartDate_Parameter</DataField>
+        <Field Name="StartDateParameter">
+          <DataField>StartDateParameter</DataField>
         </Field>
-        <Field Name="EndDate_Parameter">
-          <DataField>EndDate_Parameter</DataField>
+        <Field Name="EndDateParameter">
+          <DataField>EndDateParameter</DataField>
         </Field>
-        <Field Name="RecID_Results">
-          <DataField>RecID_Results</DataField>
+        <Field Name="RecIDResults">
+          <DataField>RecIDResults</DataField>
         </Field>
-        <Field Name="RequestID_Results">
-          <DataField>RequestID_Results</DataField>
+        <Field Name="RequestIDResults">
+          <DataField>RequestIDResults</DataField>
         </Field>
-        <Field Name="OrderType_Results">
-          <DataField>OrderType_Results</DataField>
+        <Field Name="OrderTypeResults">
+          <DataField>OrderTypeResults</DataField>
         </Field>
-        <Field Name="DocumentNo_Results">
-          <DataField>DocumentNo_Results</DataField>
+        <Field Name="DocumentNoResults">
+          <DataField>DocumentNoResults</DataField>
         </Field>
-        <Field Name="CustomerNo_Results">
-          <DataField>CustomerNo_Results</DataField>
+        <Field Name="CustomerNoResults">
+          <DataField>CustomerNoResults</DataField>
         </Field>
-        <Field Name="Agent_Results">
-          <DataField>Agent_Results</DataField>
+        <Field Name="AgentResults">
+          <DataField>AgentResults</DataField>
         </Field>
-        <Field Name="Season_Results">
-          <DataField>Season_Results</DataField>
+        <Field Name="SeasonResults">
+          <DataField>SeasonResults</DataField>
         </Field>
-        <Field Name="ShipmentDate_Results">
-          <DataField>ShipmentDate_Results</DataField>
+        <Field Name="ShipmentDateResults">
+          <DataField>ShipmentDateResults</DataField>
         </Field>
-        <Field Name="ItemNo_Results">
-          <DataField>ItemNo_Results</DataField>
+        <Field Name="ItemNoResults">
+          <DataField>ItemNoResults</DataField>
         </Field>
-        <Field Name="ItemCategory_Results">
-          <DataField>ItemCategory_Results</DataField>
+        <Field Name="ItemCategoryResults">
+          <DataField>ItemCategoryResults</DataField>
         </Field>
-        <Field Name="QuantityOverall_Results">
-          <DataField>QuantityOverall_Results</DataField>
+        <Field Name="QuantityOverallResults">
+          <DataField>QuantityOverallResults</DataField>
         </Field>
-        <Field Name="QuantityOverall_ResultsFormat">
-          <DataField>QuantityOverall_ResultsFormat</DataField>
+        <Field Name="QuantityOverallResultsFormat">
+          <DataField>QuantityOverallResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityOutstOrder_Results">
-          <DataField>QuantityOutstOrder_Results</DataField>
+        <Field Name="QuantityOutstOrderResults">
+          <DataField>QuantityOutstOrderResults</DataField>
         </Field>
-        <Field Name="QuantityOutstOrder_ResultsFormat">
-          <DataField>QuantityOutstOrder_ResultsFormat</DataField>
+        <Field Name="QuantityOutstOrderResultsFormat">
+          <DataField>QuantityOutstOrderResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityShipped_Results">
-          <DataField>QuantityShipped_Results</DataField>
+        <Field Name="QuantityShippedResults">
+          <DataField>QuantityShippedResults</DataField>
         </Field>
-        <Field Name="QuantityShipped_ResultsFormat">
-          <DataField>QuantityShipped_ResultsFormat</DataField>
+        <Field Name="QuantityShippedResultsFormat">
+          <DataField>QuantityShippedResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityInvoiced_Results">
-          <DataField>QuantityInvoiced_Results</DataField>
+        <Field Name="QuantityInvoicedResults">
+          <DataField>QuantityInvoicedResults</DataField>
         </Field>
-        <Field Name="QuantityInvoiced_ResultsFormat">
-          <DataField>QuantityInvoiced_ResultsFormat</DataField>
+        <Field Name="QuantityInvoicedResultsFormat">
+          <DataField>QuantityInvoicedResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityCanceled_Results">
-          <DataField>QuantityCanceled_Results</DataField>
+        <Field Name="QuantityCanceledResults">
+          <DataField>QuantityCanceledResults</DataField>
         </Field>
-        <Field Name="QuantityCanceled_ResultsFormat">
-          <DataField>QuantityCanceled_ResultsFormat</DataField>
+        <Field Name="QuantityCanceledResultsFormat">
+          <DataField>QuantityCanceledResultsFormat</DataField>
         </Field>
-        <Field Name="QuantitySupplied_Results">
-          <DataField>QuantitySupplied_Results</DataField>
+        <Field Name="QuantitySuppliedResults">
+          <DataField>QuantitySuppliedResults</DataField>
         </Field>
-        <Field Name="QuantitySupplied_ResultsFormat">
-          <DataField>QuantitySupplied_ResultsFormat</DataField>
+        <Field Name="QuantitySuppliedResultsFormat">
+          <DataField>QuantitySuppliedResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityPacked_Results">
-          <DataField>QuantityPacked_Results</DataField>
+        <Field Name="QuantityPackedResults">
+          <DataField>QuantityPackedResults</DataField>
         </Field>
-        <Field Name="QuantityPacked_ResultsFormat">
-          <DataField>QuantityPacked_ResultsFormat</DataField>
+        <Field Name="QuantityPackedResultsFormat">
+          <DataField>QuantityPackedResultsFormat</DataField>
         </Field>
-        <Field Name="QuantityToPack_Results">
-          <DataField>QuantityToPack_Results</DataField>
+        <Field Name="QuantityToPackResults">
+          <DataField>QuantityToPackResults</DataField>
         </Field>
-        <Field Name="QuantityToPack_ResultsFormat">
-          <DataField>QuantityToPack_ResultsFormat</DataField>
+        <Field Name="QuantityToPackResultsFormat">
+          <DataField>QuantityToPackResultsFormat</DataField>
         </Field>
-        <Field Name="BrandDescription_G">
-          <DataField>BrandDescription_G</DataField>
+        <Field Name="BrandDescription">
+          <DataField>BrandDescription</DataField>
         </Field>
-        <Field Name="CustomerName_G">
-          <DataField>CustomerName_G</DataField>
+        <Field Name="CustomerName">
+          <DataField>CustomerName</DataField>
         </Field>
-        <Field Name="ItemDescription_G">
-          <DataField>ItemDescription_G</DataField>
+        <Field Name="ItemDescription">
+          <DataField>ItemDescription</DataField>
         </Field>
       </Fields>
       <Query>

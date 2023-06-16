@@ -11,160 +11,6 @@
       <rd:DataSourceID>c3a8e22f-80cf-4e36-964f-5aa093a7c9bd</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="No_PackageHeader">
-          <DataField>No_PackageHeader</DataField>
-        </Field>
-        <Field Name="Package_ContentCaption">
-          <DataField>Package_ContentCaption</DataField>
-        </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="Recipient_Caption">
-          <DataField>Recipient_Caption</DataField>
-        </Field>
-        <Field Name="DestinationNo_WhsShipHeader">
-          <DataField>DestinationNo_WhsShipHeader</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-        <Field Name="Sender_Caption">
-          <DataField>Sender_Caption</DataField>
-        </Field>
-        <Field Name="CompanyAddr1">
-          <DataField>CompanyAddr1</DataField>
-        </Field>
-        <Field Name="CompanyAddr2">
-          <DataField>CompanyAddr2</DataField>
-        </Field>
-        <Field Name="CompanyAddr3">
-          <DataField>CompanyAddr3</DataField>
-        </Field>
-        <Field Name="CompanyAddr4">
-          <DataField>CompanyAddr4</DataField>
-        </Field>
-        <Field Name="CompanyAddr5">
-          <DataField>CompanyAddr5</DataField>
-        </Field>
-        <Field Name="CompanyAddr6">
-          <DataField>CompanyAddr6</DataField>
-        </Field>
-        <Field Name="CompanyAddr7">
-          <DataField>CompanyAddr7</DataField>
-        </Field>
-        <Field Name="CompanyAddr8">
-          <DataField>CompanyAddr8</DataField>
-        </Field>
-        <Field Name="LogoPositiononDocuments_SalesSetup">
-          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
-        </Field>
-        <Field Name="BoxCaption">
-          <DataField>BoxCaption</DataField>
-        </Field>
-        <Field Name="WeightCaption">
-          <DataField>WeightCaption</DataField>
-        </Field>
-        <Field Name="Package_Header_Weight">
-          <DataField>Package_Header_Weight</DataField>
-        </Field>
-        <Field Name="Package_Header_WeightFormat">
-          <DataField>Package_Header_WeightFormat</DataField>
-        </Field>
-        <Field Name="kgCaption">
-          <DataField>kgCaption</DataField>
-        </Field>
-        <Field Name="DocNoAsBarcodeNew_G">
-          <DataField>DocNoAsBarcodeNew_G</DataField>
-        </Field>
-        <Field Name="ShipNo_PackageLine">
-          <DataField>ShipNo_PackageLine</DataField>
-        </Field>
-        <Field Name="Number_PackageLine">
-          <DataField>Number_PackageLine</DataField>
-        </Field>
-        <Field Name="ItemNo_PackageLine_Caption">
-          <DataField>ItemNo_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_PackageLine">
-          <DataField>ItemNo_PackageLine</DataField>
-        </Field>
-        <Field Name="Description_Item_Caption">
-          <DataField>Description_Item_Caption</DataField>
-        </Field>
-        <Field Name="Description_Item">
-          <DataField>Description_Item</DataField>
-        </Field>
-        <Field Name="SizeRun_PackageLine_Caption">
-          <DataField>SizeRun_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="SizeRun_PackageLine">
-          <DataField>SizeRun_PackageLine</DataField>
-        </Field>
-        <Field Name="Size_PackageLine_Caption">
-          <DataField>Size_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Size_PackageLine">
-          <DataField>Size_PackageLine</DataField>
-        </Field>
-        <Field Name="Colour_PackageLine_Caption">
-          <DataField>Colour_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Colour_PackageLine">
-          <DataField>Colour_PackageLine</DataField>
-        </Field>
-        <Field Name="ColourDescription_PackageLine">
-          <DataField>ColourDescription_PackageLine</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLine_Caption">
-          <DataField>Quantity_PackageLine_Caption</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLine">
-          <DataField>Quantity_PackageLine</DataField>
-        </Field>
-        <Field Name="Quantity_PackageLineFormat">
-          <DataField>Quantity_PackageLineFormat</DataField>
-        </Field>
-        <Field Name="Total_Caption">
-          <DataField>Total_Caption</DataField>
-        </Field>
-        <Field Name="TotalQty">
-          <DataField>TotalQty</DataField>
-        </Field>
-        <Field Name="TotalQtyFormat">
-          <DataField>TotalQtyFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1743,4 +1589,158 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>06f547dc-8893-453a-8a04-5563ff7ca70e</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_PackageHeader">
+          <DataField>No_PackageHeader</DataField>
+        </Field>
+        <Field Name="Package_ContentCaption">
+          <DataField>Package_ContentCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="Recipient_Caption">
+          <DataField>Recipient_Caption</DataField>
+        </Field>
+        <Field Name="DestinationNo_WhsShipHeader">
+          <DataField>DestinationNo_WhsShipHeader</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+        <Field Name="Sender_Caption">
+          <DataField>Sender_Caption</DataField>
+        </Field>
+        <Field Name="CompanyAddr1">
+          <DataField>CompanyAddr1</DataField>
+        </Field>
+        <Field Name="CompanyAddr2">
+          <DataField>CompanyAddr2</DataField>
+        </Field>
+        <Field Name="CompanyAddr3">
+          <DataField>CompanyAddr3</DataField>
+        </Field>
+        <Field Name="CompanyAddr4">
+          <DataField>CompanyAddr4</DataField>
+        </Field>
+        <Field Name="CompanyAddr5">
+          <DataField>CompanyAddr5</DataField>
+        </Field>
+        <Field Name="CompanyAddr6">
+          <DataField>CompanyAddr6</DataField>
+        </Field>
+        <Field Name="CompanyAddr7">
+          <DataField>CompanyAddr7</DataField>
+        </Field>
+        <Field Name="CompanyAddr8">
+          <DataField>CompanyAddr8</DataField>
+        </Field>
+        <Field Name="LogoPositiononDocuments_SalesSetup">
+          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
+        </Field>
+        <Field Name="BoxCaption">
+          <DataField>BoxCaption</DataField>
+        </Field>
+        <Field Name="WeightCaption">
+          <DataField>WeightCaption</DataField>
+        </Field>
+        <Field Name="Package_Header_Weight">
+          <DataField>Package_Header_Weight</DataField>
+        </Field>
+        <Field Name="Package_Header_WeightFormat">
+          <DataField>Package_Header_WeightFormat</DataField>
+        </Field>
+        <Field Name="kgCaption">
+          <DataField>kgCaption</DataField>
+        </Field>
+        <Field Name="DocNoAsBarcodeNew_G">
+          <DataField>DocNoAsBarcodeNew_G</DataField>
+        </Field>
+        <Field Name="ShipNo_PackageLine">
+          <DataField>ShipNo_PackageLine</DataField>
+        </Field>
+        <Field Name="Number_PackageLine">
+          <DataField>Number_PackageLine</DataField>
+        </Field>
+        <Field Name="ItemNo_PackageLine_Caption">
+          <DataField>ItemNo_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_PackageLine">
+          <DataField>ItemNo_PackageLine</DataField>
+        </Field>
+        <Field Name="Description_Item_Caption">
+          <DataField>Description_Item_Caption</DataField>
+        </Field>
+        <Field Name="Description_Item">
+          <DataField>Description_Item</DataField>
+        </Field>
+        <Field Name="SizeRun_PackageLine_Caption">
+          <DataField>SizeRun_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="SizeRun_PackageLine">
+          <DataField>SizeRun_PackageLine</DataField>
+        </Field>
+        <Field Name="Size_PackageLine_Caption">
+          <DataField>Size_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Size_PackageLine">
+          <DataField>Size_PackageLine</DataField>
+        </Field>
+        <Field Name="Colour_PackageLine_Caption">
+          <DataField>Colour_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Colour_PackageLine">
+          <DataField>Colour_PackageLine</DataField>
+        </Field>
+        <Field Name="ColourDescription_PackageLine">
+          <DataField>ColourDescription_PackageLine</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLine_Caption">
+          <DataField>Quantity_PackageLine_Caption</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLine">
+          <DataField>Quantity_PackageLine</DataField>
+        </Field>
+        <Field Name="Quantity_PackageLineFormat">
+          <DataField>Quantity_PackageLineFormat</DataField>
+        </Field>
+        <Field Name="Total_Caption">
+          <DataField>Total_Caption</DataField>
+        </Field>
+        <Field Name="TotalQty">
+          <DataField>TotalQty</DataField>
+        </Field>
+        <Field Name="TotalQtyFormat">
+          <DataField>TotalQtyFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

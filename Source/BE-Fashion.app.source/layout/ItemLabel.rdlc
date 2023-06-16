@@ -11,52 +11,6 @@
       <rd:DataSourceID>230dbc22-d57d-4ab2-84d1-aa142f7fd71d</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="ItemColour_">
-          <DataField>ItemColour_</DataField>
-        </Field>
-        <Field Name="ItemDescription_">
-          <DataField>ItemDescription_</DataField>
-        </Field>
-        <Field Name="ColourDescription_">
-          <DataField>ColourDescription_</DataField>
-        </Field>
-        <Field Name="PrintSize_">
-          <DataField>PrintSize_</DataField>
-        </Field>
-        <Field Name="EAN_">
-          <DataField>EAN_</DataField>
-        </Field>
-        <Field Name="EANBarcodePicture_">
-          <DataField>EANBarcodePicture_</DataField>
-        </Field>
-        <Field Name="UnitPrice_">
-          <DataField>UnitPrice_</DataField>
-        </Field>
-        <Field Name="LabelPriceLCY_">
-          <DataField>LabelPriceLCY_</DataField>
-        </Field>
-        <Field Name="LotSerialNo_">
-          <DataField>LotSerialNo_</DataField>
-        </Field>
-        <Field Name="CompanyName_">
-          <DataField>CompanyName_</DataField>
-        </Field>
-        <Field Name="CompanyPicture_">
-          <DataField>CompanyPicture_</DataField>
-        </Field>
-        <Field Name="BrandPicture_">
-          <DataField>BrandPicture_</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -620,12 +574,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -665,4 +613,50 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="ItemColour_">
+          <DataField>ItemColour_</DataField>
+        </Field>
+        <Field Name="ItemDescription_">
+          <DataField>ItemDescription_</DataField>
+        </Field>
+        <Field Name="ColourDescription_">
+          <DataField>ColourDescription_</DataField>
+        </Field>
+        <Field Name="PrintSize_">
+          <DataField>PrintSize_</DataField>
+        </Field>
+        <Field Name="EAN_">
+          <DataField>EAN_</DataField>
+        </Field>
+        <Field Name="EANBarcodePicture_">
+          <DataField>EANBarcodePicture_</DataField>
+        </Field>
+        <Field Name="UnitPrice_">
+          <DataField>UnitPrice_</DataField>
+        </Field>
+        <Field Name="LabelPriceLCY_">
+          <DataField>LabelPriceLCY_</DataField>
+        </Field>
+        <Field Name="LotSerialNo_">
+          <DataField>LotSerialNo_</DataField>
+        </Field>
+        <Field Name="CompanyName_">
+          <DataField>CompanyName_</DataField>
+        </Field>
+        <Field Name="CompanyPicture_">
+          <DataField>CompanyPicture_</DataField>
+        </Field>
+        <Field Name="BrandPicture_">
+          <DataField>BrandPicture_</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

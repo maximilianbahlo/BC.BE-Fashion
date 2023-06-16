@@ -10,196 +10,6 @@
       <rd:DataSourceID>ea4de43c-9b64-4513-a6bc-029812b01234</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="Head_CompanyToUse">
-          <DataField>Head_CompanyToUse</DataField>
-        </Field>
-        <Field Name="Head_WorkDate">
-          <DataField>Head_WorkDate</DataField>
-        </Field>
-        <Field Name="Head_PrintTime">
-          <DataField>Head_PrintTime</DataField>
-        </Field>
-        <Field Name="Head_UserID">
-          <DataField>Head_UserID</DataField>
-        </Field>
-        <Field Name="Head_CopyText">
-          <DataField>Head_CopyText</DataField>
-        </Field>
-        <Field Name="Head_BarcodePullBackNo">
-          <DataField>Head_BarcodePullBackNo</DataField>
-        </Field>
-        <Field Name="Head_PullBackNo">
-          <DataField>Head_PullBackNo</DataField>
-        </Field>
-        <Field Name="Head_ReturnReasonCode">
-          <DataField>Head_ReturnReasonCode</DataField>
-        </Field>
-        <Field Name="Head_ReturnReasonDescr">
-          <DataField>Head_ReturnReasonDescr</DataField>
-        </Field>
-        <Field Name="Head_DocumentNo">
-          <DataField>Head_DocumentNo</DataField>
-        </Field>
-        <Field Name="Head_CopyNo">
-          <DataField>Head_CopyNo</DataField>
-        </Field>
-        <Field Name="Head_StartDate">
-          <DataField>Head_StartDate</DataField>
-        </Field>
-        <Field Name="Head_EndDate">
-          <DataField>Head_EndDate</DataField>
-        </Field>
-        <Field Name="Head_FromLocationCode">
-          <DataField>Head_FromLocationCode</DataField>
-        </Field>
-        <Field Name="Head_ToLocationCode">
-          <DataField>Head_ToLocationCode</DataField>
-        </Field>
-        <Field Name="Head_DocDescription">
-          <DataField>Head_DocDescription</DataField>
-        </Field>
-        <Field Name="Head_TextAllSizes">
-          <DataField>Head_TextAllSizes</DataField>
-        </Field>
-        <Field Name="Head_SKUCalcAtDate">
-          <DataField>Head_SKUCalcAtDate</DataField>
-        </Field>
-        <Field Name="Report_Caption">
-          <DataField>Report_Caption</DataField>
-        </Field>
-        <Field Name="ItemCat_Caption">
-          <DataField>ItemCat_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_Caption">
-          <DataField>ItemNo_Caption</DataField>
-        </Field>
-        <Field Name="Colour_Caption">
-          <DataField>Colour_Caption</DataField>
-        </Field>
-        <Field Name="Descr_Caption">
-          <DataField>Descr_Caption</DataField>
-        </Field>
-        <Field Name="CalcQty_Caption">
-          <DataField>CalcQty_Caption</DataField>
-        </Field>
-        <Field Name="Comment_Caption">
-          <DataField>Comment_Caption</DataField>
-        </Field>
-        <Field Name="FinishedBy_Caption">
-          <DataField>FinishedBy_Caption</DataField>
-        </Field>
-        <Field Name="FinishedDate_Caption">
-          <DataField>FinishedDate_Caption</DataField>
-        </Field>
-        <Field Name="FinishedTime_Caption">
-          <DataField>FinishedTime_Caption</DataField>
-        </Field>
-        <Field Name="DocNo_Caption">
-          <DataField>DocNo_Caption</DataField>
-        </Field>
-        <Field Name="StartDate_Caption">
-          <DataField>StartDate_Caption</DataField>
-        </Field>
-        <Field Name="EndDate_Caption">
-          <DataField>EndDate_Caption</DataField>
-        </Field>
-        <Field Name="FromLoc_Caption">
-          <DataField>FromLoc_Caption</DataField>
-        </Field>
-        <Field Name="ToLoc_Caption">
-          <DataField>ToLoc_Caption</DataField>
-        </Field>
-        <Field Name="Company_Caption">
-          <DataField>Company_Caption</DataField>
-        </Field>
-        <Field Name="PrintDate_Caption">
-          <DataField>PrintDate_Caption</DataField>
-        </Field>
-        <Field Name="PrintTime_Caption">
-          <DataField>PrintTime_Caption</DataField>
-        </Field>
-        <Field Name="PrintUser_Caption">
-          <DataField>PrintUser_Caption</DataField>
-        </Field>
-        <Field Name="Size_Caption">
-          <DataField>Size_Caption</DataField>
-        </Field>
-        <Field Name="Page_Caption">
-          <DataField>Page_Caption</DataField>
-        </Field>
-        <Field Name="TotalQty_Caption">
-          <DataField>TotalQty_Caption</DataField>
-        </Field>
-        <Field Name="Of_Caption">
-          <DataField>Of_Caption</DataField>
-        </Field>
-        <Field Name="Head_DoNotPost">
-          <DataField>Head_DoNotPost</DataField>
-        </Field>
-        <Field Name="BarcodeBlob">
-          <DataField>BarcodeBlob</DataField>
-        </Field>
-        <Field Name="Com_IsComment">
-          <DataField>Com_IsComment</DataField>
-        </Field>
-        <Field Name="Com_Comment">
-          <DataField>Com_Comment</DataField>
-        </Field>
-        <Field Name="Line_IsLine">
-          <DataField>Line_IsLine</DataField>
-        </Field>
-        <Field Name="Line_LineNo">
-          <DataField>Line_LineNo</DataField>
-        </Field>
-        <Field Name="Line_ItemCatCode">
-          <DataField>Line_ItemCatCode</DataField>
-        </Field>
-        <Field Name="Line_ItemNo2">
-          <DataField>Line_ItemNo2</DataField>
-        </Field>
-        <Field Name="Line_Colour">
-          <DataField>Line_Colour</DataField>
-        </Field>
-        <Field Name="Line_ColourText">
-          <DataField>Line_ColourText</DataField>
-        </Field>
-        <Field Name="Line_Description">
-          <DataField>Line_Description</DataField>
-        </Field>
-        <Field Name="Line_InvQuantity">
-          <DataField>Line_InvQuantity</DataField>
-        </Field>
-        <Field Name="Line_InvQuantityFormat">
-          <DataField>Line_InvQuantityFormat</DataField>
-        </Field>
-        <Field Name="Line_SumQuantity">
-          <DataField>Line_SumQuantity</DataField>
-        </Field>
-        <Field Name="Line_SumQuantityFormat">
-          <DataField>Line_SumQuantityFormat</DataField>
-        </Field>
-        <Field Name="Size_IsSize">
-          <DataField>Size_IsSize</DataField>
-        </Field>
-        <Field Name="Size_Size">
-          <DataField>Size_Size</DataField>
-        </Field>
-        <Field Name="Size_InvQty">
-          <DataField>Size_InvQty</DataField>
-        </Field>
-        <Field Name="Size_InvQtyFormat">
-          <DataField>Size_InvQtyFormat</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -2362,4 +2172,206 @@ End Function</Code>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>6ea851da-9a2c-4d76-90d8-f31e65b148c8</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Head_CompanyToUse">
+          <DataField>Head_CompanyToUse</DataField>
+        </Field>
+        <Field Name="Head_WorkDate">
+          <DataField>Head_WorkDate</DataField>
+        </Field>
+        <Field Name="Head_PrintTime">
+          <DataField>Head_PrintTime</DataField>
+        </Field>
+        <Field Name="Head_UserID">
+          <DataField>Head_UserID</DataField>
+        </Field>
+        <Field Name="Head_CopyText">
+          <DataField>Head_CopyText</DataField>
+        </Field>
+        <Field Name="Head_BarcodePullBackNo">
+          <DataField>Head_BarcodePullBackNo</DataField>
+        </Field>
+        <Field Name="Head_PullBackNo">
+          <DataField>Head_PullBackNo</DataField>
+        </Field>
+        <Field Name="Head_ReturnReasonCode">
+          <DataField>Head_ReturnReasonCode</DataField>
+        </Field>
+        <Field Name="Head_ReturnReasonDescr">
+          <DataField>Head_ReturnReasonDescr</DataField>
+        </Field>
+        <Field Name="Head_DocumentNo">
+          <DataField>Head_DocumentNo</DataField>
+        </Field>
+        <Field Name="Head_CopyNo">
+          <DataField>Head_CopyNo</DataField>
+        </Field>
+        <Field Name="Head_StartDate">
+          <DataField>Head_StartDate</DataField>
+        </Field>
+        <Field Name="Head_EndDate">
+          <DataField>Head_EndDate</DataField>
+        </Field>
+        <Field Name="Head_FromLocationCode">
+          <DataField>Head_FromLocationCode</DataField>
+        </Field>
+        <Field Name="Head_ToLocationCode">
+          <DataField>Head_ToLocationCode</DataField>
+        </Field>
+        <Field Name="Head_DocDescription">
+          <DataField>Head_DocDescription</DataField>
+        </Field>
+        <Field Name="Head_TextAllSizes">
+          <DataField>Head_TextAllSizes</DataField>
+        </Field>
+        <Field Name="Head_SKUCalcAtDate">
+          <DataField>Head_SKUCalcAtDate</DataField>
+        </Field>
+        <Field Name="Report_Caption">
+          <DataField>Report_Caption</DataField>
+        </Field>
+        <Field Name="ItemCat_Caption">
+          <DataField>ItemCat_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_Caption">
+          <DataField>ItemNo_Caption</DataField>
+        </Field>
+        <Field Name="Colour_Caption">
+          <DataField>Colour_Caption</DataField>
+        </Field>
+        <Field Name="Descr_Caption">
+          <DataField>Descr_Caption</DataField>
+        </Field>
+        <Field Name="CalcQty_Caption">
+          <DataField>CalcQty_Caption</DataField>
+        </Field>
+        <Field Name="Comment_Caption">
+          <DataField>Comment_Caption</DataField>
+        </Field>
+        <Field Name="FinishedBy_Caption">
+          <DataField>FinishedBy_Caption</DataField>
+        </Field>
+        <Field Name="FinishedDate_Caption">
+          <DataField>FinishedDate_Caption</DataField>
+        </Field>
+        <Field Name="FinishedTime_Caption">
+          <DataField>FinishedTime_Caption</DataField>
+        </Field>
+        <Field Name="DocNo_Caption">
+          <DataField>DocNo_Caption</DataField>
+        </Field>
+        <Field Name="StartDate_Caption">
+          <DataField>StartDate_Caption</DataField>
+        </Field>
+        <Field Name="EndDate_Caption">
+          <DataField>EndDate_Caption</DataField>
+        </Field>
+        <Field Name="FromLoc_Caption">
+          <DataField>FromLoc_Caption</DataField>
+        </Field>
+        <Field Name="ToLoc_Caption">
+          <DataField>ToLoc_Caption</DataField>
+        </Field>
+        <Field Name="Company_Caption">
+          <DataField>Company_Caption</DataField>
+        </Field>
+        <Field Name="PrintDate_Caption">
+          <DataField>PrintDate_Caption</DataField>
+        </Field>
+        <Field Name="PrintTime_Caption">
+          <DataField>PrintTime_Caption</DataField>
+        </Field>
+        <Field Name="PrintUser_Caption">
+          <DataField>PrintUser_Caption</DataField>
+        </Field>
+        <Field Name="Size_Caption">
+          <DataField>Size_Caption</DataField>
+        </Field>
+        <Field Name="Page_Caption">
+          <DataField>Page_Caption</DataField>
+        </Field>
+        <Field Name="TotalQty_Caption">
+          <DataField>TotalQty_Caption</DataField>
+        </Field>
+        <Field Name="Of_Caption">
+          <DataField>Of_Caption</DataField>
+        </Field>
+        <Field Name="Head_DoNotPost">
+          <DataField>Head_DoNotPost</DataField>
+        </Field>
+        <Field Name="ShowVendor">
+          <DataField>ShowVendor</DataField>
+        </Field>
+        <Field Name="BarcodeBlob">
+          <DataField>BarcodeBlob</DataField>
+        </Field>
+        <Field Name="Com_IsComment">
+          <DataField>Com_IsComment</DataField>
+        </Field>
+        <Field Name="Com_Comment">
+          <DataField>Com_Comment</DataField>
+        </Field>
+        <Field Name="Line_IsLine">
+          <DataField>Line_IsLine</DataField>
+        </Field>
+        <Field Name="Line_LineNo">
+          <DataField>Line_LineNo</DataField>
+        </Field>
+        <Field Name="Line_ItemCatCode">
+          <DataField>Line_ItemCatCode</DataField>
+        </Field>
+        <Field Name="Line_ItemNo2">
+          <DataField>Line_ItemNo2</DataField>
+        </Field>
+        <Field Name="Line_VendorItemNo">
+          <DataField>Line_VendorItemNo</DataField>
+        </Field>
+        <Field Name="Line_VendorNo">
+          <DataField>Line_VendorNo</DataField>
+        </Field>
+        <Field Name="Line_VendorName">
+          <DataField>Line_VendorName</DataField>
+        </Field>
+        <Field Name="Line_Colour">
+          <DataField>Line_Colour</DataField>
+        </Field>
+        <Field Name="Line_ColourText">
+          <DataField>Line_ColourText</DataField>
+        </Field>
+        <Field Name="Line_Description">
+          <DataField>Line_Description</DataField>
+        </Field>
+        <Field Name="Line_InvQuantity">
+          <DataField>Line_InvQuantity</DataField>
+        </Field>
+        <Field Name="Line_InvQuantityFormat">
+          <DataField>Line_InvQuantityFormat</DataField>
+        </Field>
+        <Field Name="Line_SumQuantity">
+          <DataField>Line_SumQuantity</DataField>
+        </Field>
+        <Field Name="Line_SumQuantityFormat">
+          <DataField>Line_SumQuantityFormat</DataField>
+        </Field>
+        <Field Name="Size_IsSize">
+          <DataField>Size_IsSize</DataField>
+        </Field>
+        <Field Name="Size_Size">
+          <DataField>Size_Size</DataField>
+        </Field>
+        <Field Name="Size_InvQty">
+          <DataField>Size_InvQty</DataField>
+        </Field>
+        <Field Name="Size_InvQtyFormat">
+          <DataField>Size_InvQtyFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

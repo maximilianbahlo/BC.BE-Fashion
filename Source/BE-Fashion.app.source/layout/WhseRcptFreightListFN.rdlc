@@ -11,220 +11,6 @@
       <rd:DataSourceID>b94ff777-e675-4463-b842-36f96be3f41b</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="FreightListNo">
-          <DataField>FreightListNo</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-        <Field Name="CompAddr1">
-          <DataField>CompAddr1</DataField>
-        </Field>
-        <Field Name="CompAddr2">
-          <DataField>CompAddr2</DataField>
-        </Field>
-        <Field Name="CompAddr3">
-          <DataField>CompAddr3</DataField>
-        </Field>
-        <Field Name="CompAddr4">
-          <DataField>CompAddr4</DataField>
-        </Field>
-        <Field Name="CompAddr5">
-          <DataField>CompAddr5</DataField>
-        </Field>
-        <Field Name="CompAddr6">
-          <DataField>CompAddr6</DataField>
-        </Field>
-        <Field Name="CompAddr7">
-          <DataField>CompAddr7</DataField>
-        </Field>
-        <Field Name="CompAddr8">
-          <DataField>CompAddr8</DataField>
-        </Field>
-        <Field Name="WhseRcptFreightListCaption">
-          <DataField>WhseRcptFreightListCaption</DataField>
-        </Field>
-        <Field Name="WhseRcptFreightListNoCaption">
-          <DataField>WhseRcptFreightListNoCaption</DataField>
-        </Field>
-        <Field Name="PhoneNo_CompanyInformationCaption">
-          <DataField>PhoneNo_CompanyInformationCaption</DataField>
-        </Field>
-        <Field Name="PhoneNo_CompanyInformation">
-          <DataField>PhoneNo_CompanyInformation</DataField>
-        </Field>
-        <Field Name="FaxNo_CompanyInformationCaption">
-          <DataField>FaxNo_CompanyInformationCaption</DataField>
-        </Field>
-        <Field Name="FaxNo_CompanyInformation">
-          <DataField>FaxNo_CompanyInformation</DataField>
-        </Field>
-        <Field Name="HomePage_CompanyInformationCaption">
-          <DataField>HomePage_CompanyInformationCaption</DataField>
-        </Field>
-        <Field Name="HomePage_CompanyInformation">
-          <DataField>HomePage_CompanyInformation</DataField>
-        </Field>
-        <Field Name="EMail_CompanyInformationCaption">
-          <DataField>EMail_CompanyInformationCaption</DataField>
-        </Field>
-        <Field Name="EMail_CompanyInformation">
-          <DataField>EMail_CompanyInformation</DataField>
-        </Field>
-        <Field Name="Picture_CompanyInformation">
-          <DataField>Picture_CompanyInformation</DataField>
-        </Field>
-        <Field Name="LogoPositiononDocuments_SalesSetup">
-          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
-        </Field>
-        <Field Name="Footer_1_1">
-          <DataField>Footer_1_1</DataField>
-        </Field>
-        <Field Name="Footer_1_2">
-          <DataField>Footer_1_2</DataField>
-        </Field>
-        <Field Name="Footer_1_3">
-          <DataField>Footer_1_3</DataField>
-        </Field>
-        <Field Name="Footer_1_4">
-          <DataField>Footer_1_4</DataField>
-        </Field>
-        <Field Name="Footer_2_1">
-          <DataField>Footer_2_1</DataField>
-        </Field>
-        <Field Name="Footer_2_2">
-          <DataField>Footer_2_2</DataField>
-        </Field>
-        <Field Name="Footer_2_3">
-          <DataField>Footer_2_3</DataField>
-        </Field>
-        <Field Name="Footer_2_4">
-          <DataField>Footer_2_4</DataField>
-        </Field>
-        <Field Name="Footer_3_1">
-          <DataField>Footer_3_1</DataField>
-        </Field>
-        <Field Name="Footer_3_2">
-          <DataField>Footer_3_2</DataField>
-        </Field>
-        <Field Name="Footer_3_3">
-          <DataField>Footer_3_3</DataField>
-        </Field>
-        <Field Name="Footer_3_4">
-          <DataField>Footer_3_4</DataField>
-        </Field>
-        <Field Name="Footer_4_1">
-          <DataField>Footer_4_1</DataField>
-        </Field>
-        <Field Name="Footer_4_2">
-          <DataField>Footer_4_2</DataField>
-        </Field>
-        <Field Name="Footer_4_3">
-          <DataField>Footer_4_3</DataField>
-        </Field>
-        <Field Name="Footer_4_4">
-          <DataField>Footer_4_4</DataField>
-        </Field>
-        <Field Name="WhseRcptPackageNoCaption">
-          <DataField>WhseRcptPackageNoCaption</DataField>
-        </Field>
-        <Field Name="ItemNoCaption">
-          <DataField>ItemNoCaption</DataField>
-        </Field>
-        <Field Name="DescriptionCaption">
-          <DataField>DescriptionCaption</DataField>
-        </Field>
-        <Field Name="ColourCaption">
-          <DataField>ColourCaption</DataField>
-        </Field>
-        <Field Name="SizeRunCaption">
-          <DataField>SizeRunCaption</DataField>
-        </Field>
-        <Field Name="SizeCaption">
-          <DataField>SizeCaption</DataField>
-        </Field>
-        <Field Name="QtyCaption">
-          <DataField>QtyCaption</DataField>
-        </Field>
-        <Field Name="UOMCaption">
-          <DataField>UOMCaption</DataField>
-        </Field>
-        <Field Name="TotalQty">
-          <DataField>TotalQty</DataField>
-        </Field>
-        <Field Name="TotalQtyFormat">
-          <DataField>TotalQtyFormat</DataField>
-        </Field>
-        <Field Name="Line_No_">
-          <DataField>Line_No_</DataField>
-        </Field>
-        <Field Name="Whse__Rcpt__Package_No_">
-          <DataField>Whse__Rcpt__Package_No_</DataField>
-        </Field>
-        <Field Name="PackageQty">
-          <DataField>PackageQty</DataField>
-        </Field>
-        <Field Name="PackageQtyFormat">
-          <DataField>PackageQtyFormat</DataField>
-        </Field>
-        <Field Name="PackageLine_No_">
-          <DataField>PackageLine_No_</DataField>
-        </Field>
-        <Field Name="ItemNo">
-          <DataField>ItemNo</DataField>
-        </Field>
-        <Field Name="Description">
-          <DataField>Description</DataField>
-        </Field>
-        <Field Name="Colour">
-          <DataField>Colour</DataField>
-        </Field>
-        <Field Name="SizeRun">
-          <DataField>SizeRun</DataField>
-        </Field>
-        <Field Name="Size">
-          <DataField>Size</DataField>
-        </Field>
-        <Field Name="Qty">
-          <DataField>Qty</DataField>
-        </Field>
-        <Field Name="QtyFormat">
-          <DataField>QtyFormat</DataField>
-        </Field>
-        <Field Name="UOM">
-          <DataField>UOM</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -2959,12 +2745,6 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -3019,4 +2799,218 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>9224cc78-cf8d-4a53-be77-f23124cb79bb</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="FreightListNo">
+          <DataField>FreightListNo</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+        <Field Name="CompAddr1">
+          <DataField>CompAddr1</DataField>
+        </Field>
+        <Field Name="CompAddr2">
+          <DataField>CompAddr2</DataField>
+        </Field>
+        <Field Name="CompAddr3">
+          <DataField>CompAddr3</DataField>
+        </Field>
+        <Field Name="CompAddr4">
+          <DataField>CompAddr4</DataField>
+        </Field>
+        <Field Name="CompAddr5">
+          <DataField>CompAddr5</DataField>
+        </Field>
+        <Field Name="CompAddr6">
+          <DataField>CompAddr6</DataField>
+        </Field>
+        <Field Name="CompAddr7">
+          <DataField>CompAddr7</DataField>
+        </Field>
+        <Field Name="CompAddr8">
+          <DataField>CompAddr8</DataField>
+        </Field>
+        <Field Name="WhseRcptFreightListCaption">
+          <DataField>WhseRcptFreightListCaption</DataField>
+        </Field>
+        <Field Name="WhseRcptFreightListNoCaption">
+          <DataField>WhseRcptFreightListNoCaption</DataField>
+        </Field>
+        <Field Name="PhoneNo_CompanyInformationCaption">
+          <DataField>PhoneNo_CompanyInformationCaption</DataField>
+        </Field>
+        <Field Name="PhoneNo_CompanyInformation">
+          <DataField>PhoneNo_CompanyInformation</DataField>
+        </Field>
+        <Field Name="FaxNo_CompanyInformationCaption">
+          <DataField>FaxNo_CompanyInformationCaption</DataField>
+        </Field>
+        <Field Name="FaxNo_CompanyInformation">
+          <DataField>FaxNo_CompanyInformation</DataField>
+        </Field>
+        <Field Name="HomePage_CompanyInformationCaption">
+          <DataField>HomePage_CompanyInformationCaption</DataField>
+        </Field>
+        <Field Name="HomePage_CompanyInformation">
+          <DataField>HomePage_CompanyInformation</DataField>
+        </Field>
+        <Field Name="EMail_CompanyInformationCaption">
+          <DataField>EMail_CompanyInformationCaption</DataField>
+        </Field>
+        <Field Name="EMail_CompanyInformation">
+          <DataField>EMail_CompanyInformation</DataField>
+        </Field>
+        <Field Name="Picture_CompanyInformation">
+          <DataField>Picture_CompanyInformation</DataField>
+        </Field>
+        <Field Name="LogoPositiononDocuments_SalesSetup">
+          <DataField>LogoPositiononDocuments_SalesSetup</DataField>
+        </Field>
+        <Field Name="Footer_1_1">
+          <DataField>Footer_1_1</DataField>
+        </Field>
+        <Field Name="Footer_1_2">
+          <DataField>Footer_1_2</DataField>
+        </Field>
+        <Field Name="Footer_1_3">
+          <DataField>Footer_1_3</DataField>
+        </Field>
+        <Field Name="Footer_1_4">
+          <DataField>Footer_1_4</DataField>
+        </Field>
+        <Field Name="Footer_2_1">
+          <DataField>Footer_2_1</DataField>
+        </Field>
+        <Field Name="Footer_2_2">
+          <DataField>Footer_2_2</DataField>
+        </Field>
+        <Field Name="Footer_2_3">
+          <DataField>Footer_2_3</DataField>
+        </Field>
+        <Field Name="Footer_2_4">
+          <DataField>Footer_2_4</DataField>
+        </Field>
+        <Field Name="Footer_3_1">
+          <DataField>Footer_3_1</DataField>
+        </Field>
+        <Field Name="Footer_3_2">
+          <DataField>Footer_3_2</DataField>
+        </Field>
+        <Field Name="Footer_3_3">
+          <DataField>Footer_3_3</DataField>
+        </Field>
+        <Field Name="Footer_3_4">
+          <DataField>Footer_3_4</DataField>
+        </Field>
+        <Field Name="Footer_4_1">
+          <DataField>Footer_4_1</DataField>
+        </Field>
+        <Field Name="Footer_4_2">
+          <DataField>Footer_4_2</DataField>
+        </Field>
+        <Field Name="Footer_4_3">
+          <DataField>Footer_4_3</DataField>
+        </Field>
+        <Field Name="Footer_4_4">
+          <DataField>Footer_4_4</DataField>
+        </Field>
+        <Field Name="WhseRcptPackageNoCaption">
+          <DataField>WhseRcptPackageNoCaption</DataField>
+        </Field>
+        <Field Name="ItemNoCaption">
+          <DataField>ItemNoCaption</DataField>
+        </Field>
+        <Field Name="DescriptionCaption">
+          <DataField>DescriptionCaption</DataField>
+        </Field>
+        <Field Name="ColourCaption">
+          <DataField>ColourCaption</DataField>
+        </Field>
+        <Field Name="SizeRunCaption">
+          <DataField>SizeRunCaption</DataField>
+        </Field>
+        <Field Name="SizeCaption">
+          <DataField>SizeCaption</DataField>
+        </Field>
+        <Field Name="QtyCaption">
+          <DataField>QtyCaption</DataField>
+        </Field>
+        <Field Name="UOMCaption">
+          <DataField>UOMCaption</DataField>
+        </Field>
+        <Field Name="TotalQty">
+          <DataField>TotalQty</DataField>
+        </Field>
+        <Field Name="TotalQtyFormat">
+          <DataField>TotalQtyFormat</DataField>
+        </Field>
+        <Field Name="Line_No_">
+          <DataField>Line_No_</DataField>
+        </Field>
+        <Field Name="Whse__Rcpt__Package_No_">
+          <DataField>Whse__Rcpt__Package_No_</DataField>
+        </Field>
+        <Field Name="PackageQty">
+          <DataField>PackageQty</DataField>
+        </Field>
+        <Field Name="PackageQtyFormat">
+          <DataField>PackageQtyFormat</DataField>
+        </Field>
+        <Field Name="PackageLine_No_">
+          <DataField>PackageLine_No_</DataField>
+        </Field>
+        <Field Name="ItemNo">
+          <DataField>ItemNo</DataField>
+        </Field>
+        <Field Name="Description">
+          <DataField>Description</DataField>
+        </Field>
+        <Field Name="Colour">
+          <DataField>Colour</DataField>
+        </Field>
+        <Field Name="SizeRun">
+          <DataField>SizeRun</DataField>
+        </Field>
+        <Field Name="Size">
+          <DataField>Size</DataField>
+        </Field>
+        <Field Name="Qty">
+          <DataField>Qty</DataField>
+        </Field>
+        <Field Name="QtyFormat">
+          <DataField>QtyFormat</DataField>
+        </Field>
+        <Field Name="UOM">
+          <DataField>UOM</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

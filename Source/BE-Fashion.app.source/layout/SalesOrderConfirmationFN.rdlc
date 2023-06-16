@@ -32156,30 +32156,6 @@ End Function</Code>
         <Field Name="CompanyAddr6">
           <DataField>CompanyAddr6</DataField>
         </Field>
-        <Field Name="DocumenDateLbl">
-          <DataField>DocumenDateLbl</DataField>
-        </Field>
-        <Field Name="DocumentDate_SalesHeader">
-          <DataField>DocumentDate_SalesHeader</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonCodeLbl">
-          <DataField>SalesPurchPersonCodeLbl</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonCode">
-          <DataField>SalesPurchPersonCode</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonPhoneNoLbl">
-          <DataField>SalesPurchPersonPhoneNoLbl</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonPhoneNo">
-          <DataField>SalesPurchPersonPhoneNo</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonEMailLbl">
-          <DataField>SalesPurchPersonEMailLbl</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonEMail">
-          <DataField>SalesPurchPersonEMail</DataField>
-        </Field>
         <Field Name="CompanyInfoEmail">
           <DataField>CompanyInfoEmail</DataField>
         </Field>

@@ -11,112 +11,6 @@
       <rd:DataSourceID>207e2212-fb8e-4e9c-bf15-be9782283ba3</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="No_">
-          <DataField>No_</DataField>
-        </Field>
-        <Field Name="Lenght">
-          <DataField>Lenght</DataField>
-        </Field>
-        <Field Name="LenghtFormat">
-          <DataField>LenghtFormat</DataField>
-        </Field>
-        <Field Name="Width">
-          <DataField>Width</DataField>
-        </Field>
-        <Field Name="WidthFormat">
-          <DataField>WidthFormat</DataField>
-        </Field>
-        <Field Name="Height">
-          <DataField>Height</DataField>
-        </Field>
-        <Field Name="HeightFormat">
-          <DataField>HeightFormat</DataField>
-        </Field>
-        <Field Name="Gross_Weight">
-          <DataField>Gross_Weight</DataField>
-        </Field>
-        <Field Name="Gross_WeightFormat">
-          <DataField>Gross_WeightFormat</DataField>
-        </Field>
-        <Field Name="PackageNoBarcode">
-          <DataField>PackageNoBarcode</DataField>
-        </Field>
-        <Field Name="LengthCaption">
-          <DataField>LengthCaption</DataField>
-        </Field>
-        <Field Name="WidthCaption">
-          <DataField>WidthCaption</DataField>
-        </Field>
-        <Field Name="HeightCaption">
-          <DataField>HeightCaption</DataField>
-        </Field>
-        <Field Name="GrossWeightCaption">
-          <DataField>GrossWeightCaption</DataField>
-        </Field>
-        <Field Name="Total_Quantity">
-          <DataField>Total_Quantity</DataField>
-        </Field>
-        <Field Name="Total_QuantityFormat">
-          <DataField>Total_QuantityFormat</DataField>
-        </Field>
-        <Field Name="ItemNoCaption">
-          <DataField>ItemNoCaption</DataField>
-        </Field>
-        <Field Name="ItemDescriptionCaption">
-          <DataField>ItemDescriptionCaption</DataField>
-        </Field>
-        <Field Name="UnitOfMeasureCaption">
-          <DataField>UnitOfMeasureCaption</DataField>
-        </Field>
-        <Field Name="Line_No_">
-          <DataField>Line_No_</DataField>
-        </Field>
-        <Field Name="Item_No_">
-          <DataField>Item_No_</DataField>
-        </Field>
-        <Field Name="Item_No__2">
-          <DataField>Item_No__2</DataField>
-        </Field>
-        <Field Name="ItemDescription">
-          <DataField>ItemDescription</DataField>
-        </Field>
-        <Field Name="Colour">
-          <DataField>Colour</DataField>
-        </Field>
-        <Field Name="Size_Run">
-          <DataField>Size_Run</DataField>
-        </Field>
-        <Field Name="Size">
-          <DataField>Size</DataField>
-        </Field>
-        <Field Name="Quantity">
-          <DataField>Quantity</DataField>
-        </Field>
-        <Field Name="QuantityFormat">
-          <DataField>QuantityFormat</DataField>
-        </Field>
-        <Field Name="ShipToName">
-          <DataField>ShipToName</DataField>
-        </Field>
-        <Field Name="ShipToAdress">
-          <DataField>ShipToAdress</DataField>
-        </Field>
-        <Field Name="ShipToAdress2">
-          <DataField>ShipToAdress2</DataField>
-        </Field>
-        <Field Name="ShipToAdress3">
-          <DataField>ShipToAdress3</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1411,12 +1305,6 @@
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -1456,4 +1344,110 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_">
+          <DataField>No_</DataField>
+        </Field>
+        <Field Name="Lenght">
+          <DataField>Lenght</DataField>
+        </Field>
+        <Field Name="LenghtFormat">
+          <DataField>LenghtFormat</DataField>
+        </Field>
+        <Field Name="Width">
+          <DataField>Width</DataField>
+        </Field>
+        <Field Name="WidthFormat">
+          <DataField>WidthFormat</DataField>
+        </Field>
+        <Field Name="Height">
+          <DataField>Height</DataField>
+        </Field>
+        <Field Name="HeightFormat">
+          <DataField>HeightFormat</DataField>
+        </Field>
+        <Field Name="Gross_Weight">
+          <DataField>Gross_Weight</DataField>
+        </Field>
+        <Field Name="Gross_WeightFormat">
+          <DataField>Gross_WeightFormat</DataField>
+        </Field>
+        <Field Name="PackageNoBarcode">
+          <DataField>PackageNoBarcode</DataField>
+        </Field>
+        <Field Name="LengthCaption">
+          <DataField>LengthCaption</DataField>
+        </Field>
+        <Field Name="WidthCaption">
+          <DataField>WidthCaption</DataField>
+        </Field>
+        <Field Name="HeightCaption">
+          <DataField>HeightCaption</DataField>
+        </Field>
+        <Field Name="GrossWeightCaption">
+          <DataField>GrossWeightCaption</DataField>
+        </Field>
+        <Field Name="Total_Quantity">
+          <DataField>Total_Quantity</DataField>
+        </Field>
+        <Field Name="Total_QuantityFormat">
+          <DataField>Total_QuantityFormat</DataField>
+        </Field>
+        <Field Name="ItemNoCaption">
+          <DataField>ItemNoCaption</DataField>
+        </Field>
+        <Field Name="ItemDescriptionCaption">
+          <DataField>ItemDescriptionCaption</DataField>
+        </Field>
+        <Field Name="UnitOfMeasureCaption">
+          <DataField>UnitOfMeasureCaption</DataField>
+        </Field>
+        <Field Name="Line_No_">
+          <DataField>Line_No_</DataField>
+        </Field>
+        <Field Name="Item_No_">
+          <DataField>Item_No_</DataField>
+        </Field>
+        <Field Name="Item_No__2">
+          <DataField>Item_No__2</DataField>
+        </Field>
+        <Field Name="ItemDescription">
+          <DataField>ItemDescription</DataField>
+        </Field>
+        <Field Name="Colour">
+          <DataField>Colour</DataField>
+        </Field>
+        <Field Name="Size_Run">
+          <DataField>Size_Run</DataField>
+        </Field>
+        <Field Name="Size">
+          <DataField>Size</DataField>
+        </Field>
+        <Field Name="Quantity">
+          <DataField>Quantity</DataField>
+        </Field>
+        <Field Name="QuantityFormat">
+          <DataField>QuantityFormat</DataField>
+        </Field>
+        <Field Name="ShipToName">
+          <DataField>ShipToName</DataField>
+        </Field>
+        <Field Name="ShipToAdress">
+          <DataField>ShipToAdress</DataField>
+        </Field>
+        <Field Name="ShipToAdress2">
+          <DataField>ShipToAdress2</DataField>
+        </Field>
+        <Field Name="ShipToAdress3">
+          <DataField>ShipToAdress3</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

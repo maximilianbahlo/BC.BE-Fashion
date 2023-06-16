@@ -1192,11 +1192,11 @@ End Function
         <Field Name="Absender_Caption">
           <DataField>Absender_Caption</DataField>
         </Field>
-        <Field Name="WarehouseShipmentBarcodeTempBlob_PackageHeader">
-          <DataField>WarehouseShipmentBarcodeTempBlob_PackageHeader</DataField>
+        <Field Name="WhseShptNoBarcode">
+          <DataField>WhseShptNoBarcode</DataField>
         </Field>
-        <Field Name="PackageNoBarcodeTempBlob_PackageHeader">
-          <DataField>PackageNoBarcodeTempBlob_PackageHeader</DataField>
+        <Field Name="PackageNoBarcode">
+          <DataField>PackageNoBarcode</DataField>
         </Field>
       </Fields>
       <Query>

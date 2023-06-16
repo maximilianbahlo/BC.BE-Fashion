@@ -25799,11 +25799,11 @@ End Function</Code>
         <Field Name="VATAmtLineInvDiscAmtFormat">
           <DataField>VATAmtLineInvDiscAmtFormat</DataField>
         </Field>
-        <Field Name="TempVATAmountLine_GTTVAT">
-          <DataField>TempVATAmountLine_GTTVAT</DataField>
+        <Field Name="VATAmountLineVAT">
+          <DataField>VATAmountLineVAT</DataField>
         </Field>
-        <Field Name="TempVATAmountLine_GTTVATFormat">
-          <DataField>TempVATAmountLine_GTTVATFormat</DataField>
+        <Field Name="VATAmountLineVATFormat">
+          <DataField>VATAmountLineVATFormat</DataField>
         </Field>
         <Field Name="VATAmtLineVATIdentifier">
           <DataField>VATAmtLineVATIdentifier</DataField>

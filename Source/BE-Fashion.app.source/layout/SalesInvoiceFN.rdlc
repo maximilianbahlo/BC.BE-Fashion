@@ -10,1615 +10,6 @@
       <rd:DataSourceID>12d81108-9a70-43c5-b4f9-3ae744c8faa7</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="No_SalesInvHdr">
-          <DataField>No_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="Number_CopyLoop">
-          <DataField>Number_CopyLoop</DataField>
-        </Field>
-        <Field Name="CompanyInfo2Picture">
-          <DataField>CompanyInfo2Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfo1Picture">
-          <DataField>CompanyInfo1Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfo3Picture">
-          <DataField>CompanyInfo3Picture</DataField>
-        </Field>
-        <Field Name="DocumentCaption">
-          <DataField>DocumentCaption</DataField>
-        </Field>
-        <Field Name="CustAddr1">
-          <DataField>CustAddr1</DataField>
-        </Field>
-        <Field Name="CompanyAddr1">
-          <DataField>CompanyAddr1</DataField>
-        </Field>
-        <Field Name="CustAddr2">
-          <DataField>CustAddr2</DataField>
-        </Field>
-        <Field Name="CompanyAddr2">
-          <DataField>CompanyAddr2</DataField>
-        </Field>
-        <Field Name="CustAddr3">
-          <DataField>CustAddr3</DataField>
-        </Field>
-        <Field Name="CompanyAddr3">
-          <DataField>CompanyAddr3</DataField>
-        </Field>
-        <Field Name="CustAddr4">
-          <DataField>CustAddr4</DataField>
-        </Field>
-        <Field Name="CompanyAddr4">
-          <DataField>CompanyAddr4</DataField>
-        </Field>
-        <Field Name="CustAddr5">
-          <DataField>CustAddr5</DataField>
-        </Field>
-        <Field Name="CompanyInfoPhoneNo">
-          <DataField>CompanyInfoPhoneNo</DataField>
-        </Field>
-        <Field Name="CustAddr6">
-          <DataField>CustAddr6</DataField>
-        </Field>
-        <Field Name="CompanyInfoHomePage">
-          <DataField>CompanyInfoHomePage</DataField>
-        </Field>
-        <Field Name="CompanyInfoEMail">
-          <DataField>CompanyInfoEMail</DataField>
-        </Field>
-        <Field Name="CompanyInfoVATRegNo">
-          <DataField>CompanyInfoVATRegNo</DataField>
-        </Field>
-        <Field Name="CompanyInfoGiroNo">
-          <DataField>CompanyInfoGiroNo</DataField>
-        </Field>
-        <Field Name="CompanyInfoBankName">
-          <DataField>CompanyInfoBankName</DataField>
-        </Field>
-        <Field Name="CompanyInfoBankAccountNo">
-          <DataField>CompanyInfoBankAccountNo</DataField>
-        </Field>
-        <Field Name="PaymentTermsDescription">
-          <DataField>PaymentTermsDescription</DataField>
-        </Field>
-        <Field Name="ShipmentMethodDescription">
-          <DataField>ShipmentMethodDescription</DataField>
-        </Field>
-        <Field Name="BillToCustNo_SalesInvHdr">
-          <DataField>BillToCustNo_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="PostingDate_SalesInvHdr">
-          <DataField>PostingDate_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="VATNoText">
-          <DataField>VATNoText</DataField>
-        </Field>
-        <Field Name="VATRegNo_SalesInvHeader">
-          <DataField>VATRegNo_SalesInvHeader</DataField>
-        </Field>
-        <Field Name="DueDate_SalesInvHeader">
-          <DataField>DueDate_SalesInvHeader</DataField>
-        </Field>
-        <Field Name="SalesPersonText">
-          <DataField>SalesPersonText</DataField>
-        </Field>
-        <Field Name="SalesPurchPersonName">
-          <DataField>SalesPurchPersonName</DataField>
-        </Field>
-        <Field Name="ReferenceText">
-          <DataField>ReferenceText</DataField>
-        </Field>
-        <Field Name="YourReference_SalesInvHdr">
-          <DataField>YourReference_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="OrderNoText">
-          <DataField>OrderNoText</DataField>
-        </Field>
-        <Field Name="OrderNo_SalesInvHeader">
-          <DataField>OrderNo_SalesInvHeader</DataField>
-        </Field>
-        <Field Name="CustAddr7">
-          <DataField>CustAddr7</DataField>
-        </Field>
-        <Field Name="CustAddr8">
-          <DataField>CustAddr8</DataField>
-        </Field>
-        <Field Name="CompanyAddr5">
-          <DataField>CompanyAddr5</DataField>
-        </Field>
-        <Field Name="CompanyAddr6">
-          <DataField>CompanyAddr6</DataField>
-        </Field>
-        <Field Name="DocDate_SalesInvoiceHdr">
-          <DataField>DocDate_SalesInvoiceHdr</DataField>
-        </Field>
-        <Field Name="PricesInclVATYesNo">
-          <DataField>PricesInclVATYesNo</DataField>
-        </Field>
-        <Field Name="RemainingAmountText">
-          <DataField>RemainingAmountText</DataField>
-        </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
-        </Field>
-        <Field Name="CompanyInfoRegNo">
-          <DataField>CompanyInfoRegNo</DataField>
-        </Field>
-        <Field Name="PhoneNoCaption">
-          <DataField>PhoneNoCaption</DataField>
-        </Field>
-        <Field Name="HomePageCaption">
-          <DataField>HomePageCaption</DataField>
-        </Field>
-        <Field Name="VATRegNoCaption">
-          <DataField>VATRegNoCaption</DataField>
-        </Field>
-        <Field Name="GiroNoCaption">
-          <DataField>GiroNoCaption</DataField>
-        </Field>
-        <Field Name="BankNameCaption">
-          <DataField>BankNameCaption</DataField>
-        </Field>
-        <Field Name="BankAccountNoCaption">
-          <DataField>BankAccountNoCaption</DataField>
-        </Field>
-        <Field Name="DueDateCaption">
-          <DataField>DueDateCaption</DataField>
-        </Field>
-        <Field Name="InvoiceNoCaption">
-          <DataField>InvoiceNoCaption</DataField>
-        </Field>
-        <Field Name="PostingDateCaption">
-          <DataField>PostingDateCaption</DataField>
-        </Field>
-        <Field Name="RegNoCaption">
-          <DataField>RegNoCaption</DataField>
-        </Field>
-        <Field Name="BillToCustNo_SalesInvHdrCaption">
-          <DataField>BillToCustNo_SalesInvHdrCaption</DataField>
-        </Field>
-        <Field Name="PricesInclVAT_SalesInvHdrCaption">
-          <DataField>PricesInclVAT_SalesInvHdrCaption</DataField>
-        </Field>
-        <Field Name="EMailCaption">
-          <DataField>EMailCaption</DataField>
-        </Field>
-        <Field Name="PaymentTermsCaption">
-          <DataField>PaymentTermsCaption</DataField>
-        </Field>
-        <Field Name="ShipmentMethodCaption">
-          <DataField>ShipmentMethodCaption</DataField>
-        </Field>
-        <Field Name="DocumentDateCaption">
-          <DataField>DocumentDateCaption</DataField>
-        </Field>
-        <Field Name="DimensionsCaption">
-          <DataField>DimensionsCaption</DataField>
-        </Field>
-        <Field Name="UnitPriceCaption">
-          <DataField>UnitPriceCaption</DataField>
-        </Field>
-        <Field Name="DiscountCaption">
-          <DataField>DiscountCaption</DataField>
-        </Field>
-        <Field Name="PostedShipmentDateCaption">
-          <DataField>PostedShipmentDateCaption</DataField>
-        </Field>
-        <Field Name="SubtotalCaption">
-          <DataField>SubtotalCaption</DataField>
-        </Field>
-        <Field Name="PaymentDiscVATCaption">
-          <DataField>PaymentDiscVATCaption</DataField>
-        </Field>
-        <Field Name="Description_SalesInvLineCaption">
-          <DataField>Description_SalesInvLineCaption</DataField>
-        </Field>
-        <Field Name="No_SalesInvoiceLineCaption">
-          <DataField>No_SalesInvoiceLineCaption</DataField>
-        </Field>
-        <Field Name="UOM_SalesInvoiceLineCaption">
-          <DataField>UOM_SalesInvoiceLineCaption</DataField>
-        </Field>
-        <Field Name="VATIdent_SalesInvLineCaption">
-          <DataField>VATIdent_SalesInvLineCaption</DataField>
-        </Field>
-        <Field Name="InvDiscountAmountCaption">
-          <DataField>InvDiscountAmountCaption</DataField>
-        </Field>
-        <Field Name="SizeRun_SalesInvoiceLine_Caption">
-          <DataField>SizeRun_SalesInvoiceLine_Caption</DataField>
-        </Field>
-        <Field Name="Size_SalesInvoiceLine_Caption">
-          <DataField>Size_SalesInvoiceLine_Caption</DataField>
-        </Field>
-        <Field Name="Colour_SalesInvoiceLine_Caption">
-          <DataField>Colour_SalesInvoiceLine_Caption</DataField>
-        </Field>
-        <Field Name="ShipmentCaption">
-          <DataField>ShipmentCaption</DataField>
-        </Field>
-        <Field Name="LineDimensionsCaption">
-          <DataField>LineDimensionsCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_No_Caption">
-          <DataField>MatrixLine_No_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_Colour_Caption">
-          <DataField>MatrixLine_Colour_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_SizeRun_Caption">
-          <DataField>MatrixLine_SizeRun_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_PostedShipmentDate_Caption">
-          <DataField>MatrixLine_PostedShipmentDate_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_UnitPrice_Caption">
-          <DataField>MatrixLine_UnitPrice_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineDiscount_Caption">
-          <DataField>MatrixLine_LineDiscount_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_LocationCode_Caption">
-          <DataField>MatrixLine_LocationCode_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_Description_Caption">
-          <DataField>MatrixLine_Description_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_UnitOfMeasure_Caption">
-          <DataField>MatrixLine_UnitOfMeasure_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity_Caption">
-          <DataField>MatrixLine_Quantity_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size_Caption">
-          <DataField>MatrixLine_Size_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_Sum_Caption">
-          <DataField>MatrixLine_Sum_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineAmount_Caption">
-          <DataField>MatrixLine_LineAmount_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_SubtotalCaption">
-          <DataField>MatrixLine_SubtotalCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_InvDiscountAmountCaption">
-          <DataField>MatrixLine_InvDiscountAmountCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalPaymentDiscountOnVAT">
-          <DataField>MatrixLine_TotalPaymentDiscountOnVAT</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalPaymentDiscountOnVATFormat">
-          <DataField>MatrixLine_TotalPaymentDiscountOnVATFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_TariffNoCaption">
-          <DataField>MatrixLine_TariffNoCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_NetWeightCaption">
-          <DataField>MatrixLine_NetWeightCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_CountryRegionOfOrigin_Caption">
-          <DataField>MatrixLine_CountryRegionOfOrigin_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalQty_Caption">
-          <DataField>MatrixLine_TotalQty_Caption</DataField>
-        </Field>
-        <Field Name="MatrixLine_ShipmentCaption">
-          <DataField>MatrixLine_ShipmentCaption</DataField>
-        </Field>
-        <Field Name="LineDimensions2Caption">
-          <DataField>LineDimensions2Caption</DataField>
-        </Field>
-        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption">
-          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption</DataField>
-        </Field>
-        <Field Name="VATAmntSpecificCaption">
-          <DataField>VATAmntSpecificCaption</DataField>
-        </Field>
-        <Field Name="InvDiscBaseAmtCaption">
-          <DataField>InvDiscBaseAmtCaption</DataField>
-        </Field>
-        <Field Name="LineAmountCaption">
-          <DataField>LineAmountCaption</DataField>
-        </Field>
-        <Field Name="InvDiscountAmountCaption2">
-          <DataField>InvDiscountAmountCaption2</DataField>
-        </Field>
-        <Field Name="VATCaption">
-          <DataField>VATCaption</DataField>
-        </Field>
-        <Field Name="VATBaseCaption">
-          <DataField>VATBaseCaption</DataField>
-        </Field>
-        <Field Name="VATAmountCaption">
-          <DataField>VATAmountCaption</DataField>
-        </Field>
-        <Field Name="VATIdentifierCaption">
-          <DataField>VATIdentifierCaption</DataField>
-        </Field>
-        <Field Name="TotalCaption">
-          <DataField>TotalCaption</DataField>
-        </Field>
-        <Field Name="VATClausesCaption">
-          <DataField>VATClausesCaption</DataField>
-        </Field>
-        <Field Name="VATClauseVATIdentifierCaption">
-          <DataField>VATClauseVATIdentifierCaption</DataField>
-        </Field>
-        <Field Name="VATClauseVATAmtCaption">
-          <DataField>VATClauseVATAmtCaption</DataField>
-        </Field>
-        <Field Name="VATLCYCaption">
-          <DataField>VATLCYCaption</DataField>
-        </Field>
-        <Field Name="VATBaseLCYCaption">
-          <DataField>VATBaseLCYCaption</DataField>
-        </Field>
-        <Field Name="VATAmountLCYCaption">
-          <DataField>VATAmountLCYCaption</DataField>
-        </Field>
-        <Field Name="VATIdentifierLCYCaption">
-          <DataField>VATIdentifierLCYCaption</DataField>
-        </Field>
-        <Field Name="TotalLCYCaption">
-          <DataField>TotalLCYCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_TariffNoCaption">
-          <DataField>TariffNoLoop_TariffNoCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_TariffDescriptionCaption">
-          <DataField>TariffNoLoop_TariffDescriptionCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_CountryOfOriginCaption">
-          <DataField>TariffNoLoop_CountryOfOriginCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_NetWeightCaption">
-          <DataField>TariffNoLoop_NetWeightCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_QuantityCaption">
-          <DataField>TariffNoLoop_QuantityCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_AmountCaption">
-          <DataField>TariffNoLoop_AmountCaption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_TotalCaption">
-          <DataField>TariffNoLoop_TotalCaption</DataField>
-        </Field>
-        <Field Name="ShipToAddressCaption">
-          <DataField>ShipToAddressCaption</DataField>
-        </Field>
-        <Field Name="SellToCustNo_SalesInvHdrCaption">
-          <DataField>SellToCustNo_SalesInvHdrCaption</DataField>
-        </Field>
-        <Field Name="ItemRefNo_Caption">
-          <DataField>ItemRefNo_Caption</DataField>
-        </Field>
-        <Field Name="Item_TariffNoCaption">
-          <DataField>Item_TariffNoCaption</DataField>
-        </Field>
-        <Field Name="NetWeight_SalesInvoiceLineCaption">
-          <DataField>NetWeight_SalesInvoiceLineCaption</DataField>
-        </Field>
-        <Field Name="Quantity_SalesInvoiceLineCaption">
-          <DataField>Quantity_SalesInvoiceLineCaption</DataField>
-        </Field>
-        <Field Name="CountryRegionOfOrigin_Caption">
-          <DataField>CountryRegionOfOrigin_Caption</DataField>
-        </Field>
-        <Field Name="Footer_1_1">
-          <DataField>Footer_1_1</DataField>
-        </Field>
-        <Field Name="Footer_1_2">
-          <DataField>Footer_1_2</DataField>
-        </Field>
-        <Field Name="Footer_1_3">
-          <DataField>Footer_1_3</DataField>
-        </Field>
-        <Field Name="Footer_1_4">
-          <DataField>Footer_1_4</DataField>
-        </Field>
-        <Field Name="Footer_2_1">
-          <DataField>Footer_2_1</DataField>
-        </Field>
-        <Field Name="Footer_2_2">
-          <DataField>Footer_2_2</DataField>
-        </Field>
-        <Field Name="Footer_2_3">
-          <DataField>Footer_2_3</DataField>
-        </Field>
-        <Field Name="Footer_2_4">
-          <DataField>Footer_2_4</DataField>
-        </Field>
-        <Field Name="Footer_3_1">
-          <DataField>Footer_3_1</DataField>
-        </Field>
-        <Field Name="Footer_3_2">
-          <DataField>Footer_3_2</DataField>
-        </Field>
-        <Field Name="Footer_3_3">
-          <DataField>Footer_3_3</DataField>
-        </Field>
-        <Field Name="Footer_3_4">
-          <DataField>Footer_3_4</DataField>
-        </Field>
-        <Field Name="Footer_4_1">
-          <DataField>Footer_4_1</DataField>
-        </Field>
-        <Field Name="Footer_4_2">
-          <DataField>Footer_4_2</DataField>
-        </Field>
-        <Field Name="Footer_4_3">
-          <DataField>Footer_4_3</DataField>
-        </Field>
-        <Field Name="Footer_4_4">
-          <DataField>Footer_4_4</DataField>
-        </Field>
-        <Field Name="UseEpostLayout">
-          <DataField>UseEpostLayout</DataField>
-        </Field>
-        <Field Name="AmountCaption">
-          <DataField>AmountCaption</DataField>
-        </Field>
-        <Field Name="DimText">
-          <DataField>DimText</DataField>
-        </Field>
-        <Field Name="Number_Integer">
-          <DataField>Number_Integer</DataField>
-        </Field>
-        <Field Name="LineNo_SalesCommentLine">
-          <DataField>LineNo_SalesCommentLine</DataField>
-        </Field>
-        <Field Name="Comment_SalesCommentLine">
-          <DataField>Comment_SalesCommentLine</DataField>
-        </Field>
-        <Field Name="LineAmt_SalesInvoiceLine">
-          <DataField>LineAmt_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="LineAmt_SalesInvoiceLineFormat">
-          <DataField>LineAmt_SalesInvoiceLineFormat</DataField>
-        </Field>
-        <Field Name="Description_SalesInvLine">
-          <DataField>Description_SalesInvLine</DataField>
-        </Field>
-        <Field Name="No_SalesInvoiceLine">
-          <DataField>No_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Quantity_SalesInvoiceLine">
-          <DataField>Quantity_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Quantity_SalesInvoiceLineFormat">
-          <DataField>Quantity_SalesInvoiceLineFormat</DataField>
-        </Field>
-        <Field Name="UOM_SalesInvoiceLine">
-          <DataField>UOM_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="UnitPrice_SalesInvLine">
-          <DataField>UnitPrice_SalesInvLine</DataField>
-        </Field>
-        <Field Name="UnitPrice_SalesInvLineFormat">
-          <DataField>UnitPrice_SalesInvLineFormat</DataField>
-        </Field>
-        <Field Name="LineDisc_SalesInvoiceLine">
-          <DataField>LineDisc_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="LineDisc_SalesInvoiceLineFormat">
-          <DataField>LineDisc_SalesInvoiceLineFormat</DataField>
-        </Field>
-        <Field Name="VATIdent_SalesInvLine">
-          <DataField>VATIdent_SalesInvLine</DataField>
-        </Field>
-        <Field Name="PostedShipmentDate">
-          <DataField>PostedShipmentDate</DataField>
-        </Field>
-        <Field Name="SalesLineType">
-          <DataField>SalesLineType</DataField>
-        </Field>
-        <Field Name="InvDiscountAmount">
-          <DataField>InvDiscountAmount</DataField>
-        </Field>
-        <Field Name="InvDiscountAmountFormat">
-          <DataField>InvDiscountAmountFormat</DataField>
-        </Field>
-        <Field Name="TotalSubTotal">
-          <DataField>TotalSubTotal</DataField>
-        </Field>
-        <Field Name="TotalSubTotalFormat">
-          <DataField>TotalSubTotalFormat</DataField>
-        </Field>
-        <Field Name="TotalInvoiceDiscountAmt">
-          <DataField>TotalInvoiceDiscountAmt</DataField>
-        </Field>
-        <Field Name="TotalInvoiceDiscountAmtFormat">
-          <DataField>TotalInvoiceDiscountAmtFormat</DataField>
-        </Field>
-        <Field Name="TotalText">
-          <DataField>TotalText</DataField>
-        </Field>
-        <Field Name="Amount_SalesInvoiceLine">
-          <DataField>Amount_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Amount_SalesInvoiceLineFormat">
-          <DataField>Amount_SalesInvoiceLineFormat</DataField>
-        </Field>
-        <Field Name="TotalAmount">
-          <DataField>TotalAmount</DataField>
-        </Field>
-        <Field Name="TotalAmountFormat">
-          <DataField>TotalAmountFormat</DataField>
-        </Field>
-        <Field Name="AmountIncludingVATAmount">
-          <DataField>AmountIncludingVATAmount</DataField>
-        </Field>
-        <Field Name="AmountIncludingVATAmountFormat">
-          <DataField>AmountIncludingVATAmountFormat</DataField>
-        </Field>
-        <Field Name="AmtInclVAT_SalesInvLine">
-          <DataField>AmtInclVAT_SalesInvLine</DataField>
-        </Field>
-        <Field Name="AmtInclVAT_SalesInvLineFormat">
-          <DataField>AmtInclVAT_SalesInvLineFormat</DataField>
-        </Field>
-        <Field Name="VATAmtLineVATAmtText">
-          <DataField>VATAmtLineVATAmtText</DataField>
-        </Field>
-        <Field Name="TotalExclVATText">
-          <DataField>TotalExclVATText</DataField>
-        </Field>
-        <Field Name="TotalInclVATText">
-          <DataField>TotalInclVATText</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVAT">
-          <DataField>TotalAmountInclVAT</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVATFormat">
-          <DataField>TotalAmountInclVATFormat</DataField>
-        </Field>
-        <Field Name="TotalAmountVAT">
-          <DataField>TotalAmountVAT</DataField>
-        </Field>
-        <Field Name="TotalAmountVATFormat">
-          <DataField>TotalAmountVATFormat</DataField>
-        </Field>
-        <Field Name="VATBaseDisc_SalesInvHdr">
-          <DataField>VATBaseDisc_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="VATBaseDisc_SalesInvHdrFormat">
-          <DataField>VATBaseDisc_SalesInvHdrFormat</DataField>
-        </Field>
-        <Field Name="TotalPaymentDiscountOnVAT">
-          <DataField>TotalPaymentDiscountOnVAT</DataField>
-        </Field>
-        <Field Name="TotalPaymentDiscountOnVATFormat">
-          <DataField>TotalPaymentDiscountOnVATFormat</DataField>
-        </Field>
-        <Field Name="LineNo_SalesInvoiceLine">
-          <DataField>LineNo_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="PricesInclVAT_SalesInvHdr">
-          <DataField>PricesInclVAT_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="SizeRun_SalesInvoiceLine">
-          <DataField>SizeRun_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Size_SalesInvoiceLine">
-          <DataField>Size_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Colour_SalesInvoiceLine">
-          <DataField>Colour_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="ColourDescription_SalesInvoiceLine">
-          <DataField>ColourDescription_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="Picture_Item">
-          <DataField>Picture_Item</DataField>
-        </Field>
-        <Field Name="Item_TariffNo">
-          <DataField>Item_TariffNo</DataField>
-        </Field>
-        <Field Name="TariffNumber_Description">
-          <DataField>TariffNumber_Description</DataField>
-        </Field>
-        <Field Name="NetWeight_SalesInvoiceLine">
-          <DataField>NetWeight_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="NetWeight_SalesInvoiceLineFormat">
-          <DataField>NetWeight_SalesInvoiceLineFormat</DataField>
-        </Field>
-        <Field Name="CountryRegionOfOrigin_Code">
-          <DataField>CountryRegionOfOrigin_Code</DataField>
-        </Field>
-        <Field Name="CountryRegionOfOrigin_Name">
-          <DataField>CountryRegionOfOrigin_Name</DataField>
-        </Field>
-        <Field Name="PrepaymentLine_SalesInvoiceLine">
-          <DataField>PrepaymentLine_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="ItemRefNo_SalesInvoiceLine">
-          <DataField>ItemRefNo_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="SalesShpBufferPostingDate">
-          <DataField>SalesShpBufferPostingDate</DataField>
-        </Field>
-        <Field Name="SalesShpBufferQuantity">
-          <DataField>SalesShpBufferQuantity</DataField>
-        </Field>
-        <Field Name="SalesShpBufferQuantityFormat">
-          <DataField>SalesShpBufferQuantityFormat</DataField>
-        </Field>
-        <Field Name="Number_DimensionLoop2">
-          <DataField>Number_DimensionLoop2</DataField>
-        </Field>
-        <Field Name="DimText_DimensionLoop2">
-          <DataField>DimText_DimensionLoop2</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineUOMCode">
-          <DataField>TempPostedAsmLineUOMCode</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineQuantity">
-          <DataField>TempPostedAsmLineQuantity</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineQuantityFormat">
-          <DataField>TempPostedAsmLineQuantityFormat</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineVariantCode">
-          <DataField>TempPostedAsmLineVariantCode</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineDesc">
-          <DataField>TempPostedAsmLineDesc</DataField>
-        </Field>
-        <Field Name="TempPostedAsmLineNo">
-          <DataField>TempPostedAsmLineNo</DataField>
-        </Field>
-        <Field Name="LineNo_SalesCommentLine2">
-          <DataField>LineNo_SalesCommentLine2</DataField>
-        </Field>
-        <Field Name="Comment_SalesCommentLine2">
-          <DataField>Comment_SalesCommentLine2</DataField>
-        </Field>
-        <Field Name="TariffTable_Caption">
-          <DataField>TariffTable_Caption</DataField>
-        </Field>
-        <Field Name="Total_Caption">
-          <DataField>Total_Caption</DataField>
-        </Field>
-        <Field Name="TariffNo_TariffLoop">
-          <DataField>TariffNo_TariffLoop</DataField>
-        </Field>
-        <Field Name="Description_TariffLoop">
-          <DataField>Description_TariffLoop</DataField>
-        </Field>
-        <Field Name="NetWeightProd_TariffLoop">
-          <DataField>NetWeightProd_TariffLoop</DataField>
-        </Field>
-        <Field Name="NetWeightProd_TariffLoopFormat">
-          <DataField>NetWeightProd_TariffLoopFormat</DataField>
-        </Field>
-        <Field Name="CountryCode_TariffLoop">
-          <DataField>CountryCode_TariffLoop</DataField>
-        </Field>
-        <Field Name="CountryName_TariffLoop">
-          <DataField>CountryName_TariffLoop</DataField>
-        </Field>
-        <Field Name="LineAmt_TariffLoop">
-          <DataField>LineAmt_TariffLoop</DataField>
-        </Field>
-        <Field Name="LineAmt_TariffLoopFormat">
-          <DataField>LineAmt_TariffLoopFormat</DataField>
-        </Field>
-        <Field Name="Quantity_TariffLoop">
-          <DataField>Quantity_TariffLoop</DataField>
-        </Field>
-        <Field Name="Quantity_TariffLoopFormat">
-          <DataField>Quantity_TariffLoopFormat</DataField>
-        </Field>
-        <Field Name="LCY_GLSetup">
-          <DataField>LCY_GLSetup</DataField>
-        </Field>
-        <Field Name="DiscountCaption_PaymentTerms">
-          <DataField>DiscountCaption_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount_PaymentTerms">
-          <DataField>Discount_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount_PaymentTermsFormat">
-          <DataField>Discount_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="PayDate1_PaymentTerms">
-          <DataField>PayDate1_PaymentTerms</DataField>
-        </Field>
-        <Field Name="PayDate2_PaymentTerms">
-          <DataField>PayDate2_PaymentTerms</DataField>
-        </Field>
-        <Field Name="PayDate3_PaymentTerms">
-          <DataField>PayDate3_PaymentTerms</DataField>
-        </Field>
-        <Field Name="PayDate4_PaymentTerms">
-          <DataField>PayDate4_PaymentTerms</DataField>
-        </Field>
-        <Field Name="PayDate5_PaymentTerms">
-          <DataField>PayDate5_PaymentTerms</DataField>
-        </Field>
-        <Field Name="DueDate_PaymentTerms">
-          <DataField>DueDate_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount2_PaymentTerms">
-          <DataField>Discount2_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount2_PaymentTermsFormat">
-          <DataField>Discount2_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="Discount3_PaymentTerms">
-          <DataField>Discount3_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount3_PaymentTermsFormat">
-          <DataField>Discount3_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="Discount4_PaymentTerms">
-          <DataField>Discount4_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount4_PaymentTermsFormat">
-          <DataField>Discount4_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="Discount5_PaymentTerms">
-          <DataField>Discount5_PaymentTerms</DataField>
-        </Field>
-        <Field Name="Discount5_PaymentTermsFormat">
-          <DataField>Discount5_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="DueDateCalculation_PaymentTerms">
-          <DataField>DueDateCalculation_PaymentTerms</DataField>
-        </Field>
-        <Field Name="PaymentDate_Caption">
-          <DataField>PaymentDate_Caption</DataField>
-        </Field>
-        <Field Name="PayableAmount_Caption">
-          <DataField>PayableAmount_Caption</DataField>
-        </Field>
-        <Field Name="LastLine_PaymentTerms">
-          <DataField>LastLine_PaymentTerms</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVAT_PaymentTerms">
-          <DataField>TotalAmountInclVAT_PaymentTerms</DataField>
-        </Field>
-        <Field Name="TotalAmountInclVAT_PaymentTermsFormat">
-          <DataField>TotalAmountInclVAT_PaymentTermsFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_EntryNo">
-          <DataField>MatrixLine_EntryNo</DataField>
-        </Field>
-        <Field Name="MatrixLine_Type">
-          <DataField>MatrixLine_Type</DataField>
-        </Field>
-        <Field Name="MatrixLine_No">
-          <DataField>MatrixLine_No</DataField>
-        </Field>
-        <Field Name="MatrixLine_Colour">
-          <DataField>MatrixLine_Colour</DataField>
-        </Field>
-        <Field Name="MatrixLine_ColourDescription">
-          <DataField>MatrixLine_ColourDescription</DataField>
-        </Field>
-        <Field Name="MatrixLine_SizeRun">
-          <DataField>MatrixLine_SizeRun</DataField>
-        </Field>
-        <Field Name="MatrixLine_PostedShipmentDate">
-          <DataField>MatrixLine_PostedShipmentDate</DataField>
-        </Field>
-        <Field Name="MatrixLine_UnitPrice">
-          <DataField>MatrixLine_UnitPrice</DataField>
-        </Field>
-        <Field Name="MatrixLine_UnitPriceFormat">
-          <DataField>MatrixLine_UnitPriceFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineDiscount">
-          <DataField>MatrixLine_LineDiscount</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineDiscountFormat">
-          <DataField>MatrixLine_LineDiscountFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_LocationCode">
-          <DataField>MatrixLine_LocationCode</DataField>
-        </Field>
-        <Field Name="MatrixLine_Description">
-          <DataField>MatrixLine_Description</DataField>
-        </Field>
-        <Field Name="MatrixLine_UnitOfMeasure">
-          <DataField>MatrixLine_UnitOfMeasure</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity01">
-          <DataField>MatrixLine_Quantity01</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity01Format">
-          <DataField>MatrixLine_Quantity01Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity02">
-          <DataField>MatrixLine_Quantity02</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity02Format">
-          <DataField>MatrixLine_Quantity02Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity03">
-          <DataField>MatrixLine_Quantity03</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity03Format">
-          <DataField>MatrixLine_Quantity03Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity04">
-          <DataField>MatrixLine_Quantity04</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity04Format">
-          <DataField>MatrixLine_Quantity04Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity05">
-          <DataField>MatrixLine_Quantity05</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity05Format">
-          <DataField>MatrixLine_Quantity05Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity06">
-          <DataField>MatrixLine_Quantity06</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity06Format">
-          <DataField>MatrixLine_Quantity06Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity07">
-          <DataField>MatrixLine_Quantity07</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity07Format">
-          <DataField>MatrixLine_Quantity07Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity08">
-          <DataField>MatrixLine_Quantity08</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity08Format">
-          <DataField>MatrixLine_Quantity08Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity09">
-          <DataField>MatrixLine_Quantity09</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity09Format">
-          <DataField>MatrixLine_Quantity09Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity10">
-          <DataField>MatrixLine_Quantity10</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity10Format">
-          <DataField>MatrixLine_Quantity10Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity11">
-          <DataField>MatrixLine_Quantity11</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity11Format">
-          <DataField>MatrixLine_Quantity11Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity12">
-          <DataField>MatrixLine_Quantity12</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity12Format">
-          <DataField>MatrixLine_Quantity12Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity13">
-          <DataField>MatrixLine_Quantity13</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity13Format">
-          <DataField>MatrixLine_Quantity13Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity14">
-          <DataField>MatrixLine_Quantity14</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity14Format">
-          <DataField>MatrixLine_Quantity14Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity15">
-          <DataField>MatrixLine_Quantity15</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity15Format">
-          <DataField>MatrixLine_Quantity15Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity16">
-          <DataField>MatrixLine_Quantity16</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity16Format">
-          <DataField>MatrixLine_Quantity16Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity17">
-          <DataField>MatrixLine_Quantity17</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity17Format">
-          <DataField>MatrixLine_Quantity17Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity18">
-          <DataField>MatrixLine_Quantity18</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity18Format">
-          <DataField>MatrixLine_Quantity18Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity19">
-          <DataField>MatrixLine_Quantity19</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity19Format">
-          <DataField>MatrixLine_Quantity19Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity20">
-          <DataField>MatrixLine_Quantity20</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity20Format">
-          <DataField>MatrixLine_Quantity20Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity21">
-          <DataField>MatrixLine_Quantity21</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity21Format">
-          <DataField>MatrixLine_Quantity21Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity22">
-          <DataField>MatrixLine_Quantity22</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity22Format">
-          <DataField>MatrixLine_Quantity22Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity23">
-          <DataField>MatrixLine_Quantity23</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity23Format">
-          <DataField>MatrixLine_Quantity23Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity24">
-          <DataField>MatrixLine_Quantity24</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity24Format">
-          <DataField>MatrixLine_Quantity24Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity25">
-          <DataField>MatrixLine_Quantity25</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity25Format">
-          <DataField>MatrixLine_Quantity25Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity26">
-          <DataField>MatrixLine_Quantity26</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity26Format">
-          <DataField>MatrixLine_Quantity26Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity27">
-          <DataField>MatrixLine_Quantity27</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity27Format">
-          <DataField>MatrixLine_Quantity27Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity28">
-          <DataField>MatrixLine_Quantity28</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity28Format">
-          <DataField>MatrixLine_Quantity28Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity29">
-          <DataField>MatrixLine_Quantity29</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity29Format">
-          <DataField>MatrixLine_Quantity29Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity30">
-          <DataField>MatrixLine_Quantity30</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity30Format">
-          <DataField>MatrixLine_Quantity30Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity31">
-          <DataField>MatrixLine_Quantity31</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity31Format">
-          <DataField>MatrixLine_Quantity31Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity32">
-          <DataField>MatrixLine_Quantity32</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity32Format">
-          <DataField>MatrixLine_Quantity32Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity33">
-          <DataField>MatrixLine_Quantity33</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity33Format">
-          <DataField>MatrixLine_Quantity33Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity34">
-          <DataField>MatrixLine_Quantity34</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity34Format">
-          <DataField>MatrixLine_Quantity34Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity35">
-          <DataField>MatrixLine_Quantity35</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity35Format">
-          <DataField>MatrixLine_Quantity35Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity36">
-          <DataField>MatrixLine_Quantity36</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity36Format">
-          <DataField>MatrixLine_Quantity36Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity37">
-          <DataField>MatrixLine_Quantity37</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity37Format">
-          <DataField>MatrixLine_Quantity37Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity38">
-          <DataField>MatrixLine_Quantity38</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity38Format">
-          <DataField>MatrixLine_Quantity38Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity39">
-          <DataField>MatrixLine_Quantity39</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity39Format">
-          <DataField>MatrixLine_Quantity39Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity40">
-          <DataField>MatrixLine_Quantity40</DataField>
-        </Field>
-        <Field Name="MatrixLine_Quantity40Format">
-          <DataField>MatrixLine_Quantity40Format</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size01">
-          <DataField>MatrixLine_Size01</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size02">
-          <DataField>MatrixLine_Size02</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size03">
-          <DataField>MatrixLine_Size03</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size04">
-          <DataField>MatrixLine_Size04</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size05">
-          <DataField>MatrixLine_Size05</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size06">
-          <DataField>MatrixLine_Size06</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size07">
-          <DataField>MatrixLine_Size07</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size08">
-          <DataField>MatrixLine_Size08</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size09">
-          <DataField>MatrixLine_Size09</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size10">
-          <DataField>MatrixLine_Size10</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size11">
-          <DataField>MatrixLine_Size11</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size12">
-          <DataField>MatrixLine_Size12</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size13">
-          <DataField>MatrixLine_Size13</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size14">
-          <DataField>MatrixLine_Size14</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size15">
-          <DataField>MatrixLine_Size15</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size16">
-          <DataField>MatrixLine_Size16</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size17">
-          <DataField>MatrixLine_Size17</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size18">
-          <DataField>MatrixLine_Size18</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size19">
-          <DataField>MatrixLine_Size19</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size20">
-          <DataField>MatrixLine_Size20</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size21">
-          <DataField>MatrixLine_Size21</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size22">
-          <DataField>MatrixLine_Size22</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size23">
-          <DataField>MatrixLine_Size23</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size24">
-          <DataField>MatrixLine_Size24</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size25">
-          <DataField>MatrixLine_Size25</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size26">
-          <DataField>MatrixLine_Size26</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size27">
-          <DataField>MatrixLine_Size27</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size28">
-          <DataField>MatrixLine_Size28</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size29">
-          <DataField>MatrixLine_Size29</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size30">
-          <DataField>MatrixLine_Size30</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size31">
-          <DataField>MatrixLine_Size31</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size32">
-          <DataField>MatrixLine_Size32</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size33">
-          <DataField>MatrixLine_Size33</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size34">
-          <DataField>MatrixLine_Size34</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size35">
-          <DataField>MatrixLine_Size35</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size36">
-          <DataField>MatrixLine_Size36</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size37">
-          <DataField>MatrixLine_Size37</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size38">
-          <DataField>MatrixLine_Size38</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size39">
-          <DataField>MatrixLine_Size39</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size40">
-          <DataField>MatrixLine_Size40</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize1">
-          <DataField>MatrixLine_PrintSize1</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize2">
-          <DataField>MatrixLine_PrintSize2</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize3">
-          <DataField>MatrixLine_PrintSize3</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize4">
-          <DataField>MatrixLine_PrintSize4</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize5">
-          <DataField>MatrixLine_PrintSize5</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize6">
-          <DataField>MatrixLine_PrintSize6</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize7">
-          <DataField>MatrixLine_PrintSize7</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize8">
-          <DataField>MatrixLine_PrintSize8</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize9">
-          <DataField>MatrixLine_PrintSize9</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize10">
-          <DataField>MatrixLine_PrintSize10</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize11">
-          <DataField>MatrixLine_PrintSize11</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize12">
-          <DataField>MatrixLine_PrintSize12</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize13">
-          <DataField>MatrixLine_PrintSize13</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize14">
-          <DataField>MatrixLine_PrintSize14</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize15">
-          <DataField>MatrixLine_PrintSize15</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize16">
-          <DataField>MatrixLine_PrintSize16</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize17">
-          <DataField>MatrixLine_PrintSize17</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize18">
-          <DataField>MatrixLine_PrintSize18</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize19">
-          <DataField>MatrixLine_PrintSize19</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize20">
-          <DataField>MatrixLine_PrintSize20</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize21">
-          <DataField>MatrixLine_PrintSize21</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize22">
-          <DataField>MatrixLine_PrintSize22</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize23">
-          <DataField>MatrixLine_PrintSize23</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize24">
-          <DataField>MatrixLine_PrintSize24</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize25">
-          <DataField>MatrixLine_PrintSize25</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize26">
-          <DataField>MatrixLine_PrintSize26</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize27">
-          <DataField>MatrixLine_PrintSize27</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize28">
-          <DataField>MatrixLine_PrintSize28</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize29">
-          <DataField>MatrixLine_PrintSize29</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize30">
-          <DataField>MatrixLine_PrintSize30</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize31">
-          <DataField>MatrixLine_PrintSize31</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize32">
-          <DataField>MatrixLine_PrintSize32</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize33">
-          <DataField>MatrixLine_PrintSize33</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize34">
-          <DataField>MatrixLine_PrintSize34</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize35">
-          <DataField>MatrixLine_PrintSize35</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize36">
-          <DataField>MatrixLine_PrintSize36</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize37">
-          <DataField>MatrixLine_PrintSize37</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize38">
-          <DataField>MatrixLine_PrintSize38</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize39">
-          <DataField>MatrixLine_PrintSize39</DataField>
-        </Field>
-        <Field Name="MatrixLine_PrintSize40">
-          <DataField>MatrixLine_PrintSize40</DataField>
-        </Field>
-        <Field Name="MatrixLine_Sum">
-          <DataField>MatrixLine_Sum</DataField>
-        </Field>
-        <Field Name="MatrixLine_SumFormat">
-          <DataField>MatrixLine_SumFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_Item_Picture">
-          <DataField>MatrixLine_Item_Picture</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineAmount">
-          <DataField>MatrixLine_LineAmount</DataField>
-        </Field>
-        <Field Name="MatrixLine_LineAmountFormat">
-          <DataField>MatrixLine_LineAmountFormat</DataField>
-        </Field>
-        <Field Name="PrintNonItemLineCaptions">
-          <DataField>PrintNonItemLineCaptions</DataField>
-        </Field>
-        <Field Name="PrintNonItemDiscountCaption">
-          <DataField>PrintNonItemDiscountCaption</DataField>
-        </Field>
-        <Field Name="PrintSecondMatrixLine">
-          <DataField>PrintSecondMatrixLine</DataField>
-        </Field>
-        <Field Name="PrintThirdMatrixLine">
-          <DataField>PrintThirdMatrixLine</DataField>
-        </Field>
-        <Field Name="PrintFourthMatrixLine">
-          <DataField>PrintFourthMatrixLine</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalSubTotal">
-          <DataField>MatrixLine_TotalSubTotal</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalSubTotalFormat">
-          <DataField>MatrixLine_TotalSubTotalFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalInvoiceDiscountAmt">
-          <DataField>MatrixLine_TotalInvoiceDiscountAmt</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalInvoiceDiscountAmtFormat">
-          <DataField>MatrixLine_TotalInvoiceDiscountAmtFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalText">
-          <DataField>MatrixLine_TotalText</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalExclVATText">
-          <DataField>MatrixLine_TotalExclVATText</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmount">
-          <DataField>MatrixLine_TotalAmount</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmountFormat">
-          <DataField>MatrixLine_TotalAmountFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_VATAmtLineVATAmtText">
-          <DataField>MatrixLine_VATAmtLineVATAmtText</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmountVAT">
-          <DataField>MatrixLine_TotalAmountVAT</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmountVATFormat">
-          <DataField>MatrixLine_TotalAmountVATFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalInclVATText">
-          <DataField>MatrixLine_TotalInclVATText</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmountInclVAT">
-          <DataField>MatrixLine_TotalAmountInclVAT</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalAmountInclVATFormat">
-          <DataField>MatrixLine_TotalAmountInclVATFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_PaymentDiscVATCaption">
-          <DataField>MatrixLine_PaymentDiscVATCaption</DataField>
-        </Field>
-        <Field Name="MatrixLine_PricesInclVAT_SalesInvoiceHeader">
-          <DataField>MatrixLine_PricesInclVAT_SalesInvoiceHeader</DataField>
-        </Field>
-        <Field Name="MatrixLine_CurrencyCode">
-          <DataField>MatrixLine_CurrencyCode</DataField>
-        </Field>
-        <Field Name="MatrixLine_TariffNo">
-          <DataField>MatrixLine_TariffNo</DataField>
-        </Field>
-        <Field Name="MatrixLine_TariffNumber_Description">
-          <DataField>MatrixLine_TariffNumber_Description</DataField>
-        </Field>
-        <Field Name="MatrixLine_NetWeight">
-          <DataField>MatrixLine_NetWeight</DataField>
-        </Field>
-        <Field Name="MatrixLine_NetWeightFormat">
-          <DataField>MatrixLine_NetWeightFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_CountryRegionOfOrigin_Code">
-          <DataField>MatrixLine_CountryRegionOfOrigin_Code</DataField>
-        </Field>
-        <Field Name="MatrixLine_CountryRegionOfOrigin_Name">
-          <DataField>MatrixLine_CountryRegionOfOrigin_Name</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalQty">
-          <DataField>MatrixLine_TotalQty</DataField>
-        </Field>
-        <Field Name="MatrixLine_TotalQtyFormat">
-          <DataField>MatrixLine_TotalQtyFormat</DataField>
-        </Field>
-        <Field Name="Matrix_PrintTariffInfo">
-          <DataField>Matrix_PrintTariffInfo</DataField>
-        </Field>
-        <Field Name="MatrixLine_Size_SalesInvoiceLine">
-          <DataField>MatrixLine_Size_SalesInvoiceLine</DataField>
-        </Field>
-        <Field Name="MatrixLine_SalesShpBufferPostingDate">
-          <DataField>MatrixLine_SalesShpBufferPostingDate</DataField>
-        </Field>
-        <Field Name="MatrixLine_SalesShpBufferQuantity">
-          <DataField>MatrixLine_SalesShpBufferQuantity</DataField>
-        </Field>
-        <Field Name="MatrixLine_SalesShpBufferQuantityFormat">
-          <DataField>MatrixLine_SalesShpBufferQuantityFormat</DataField>
-        </Field>
-        <Field Name="Number_DimensionLoop3">
-          <DataField>Number_DimensionLoop3</DataField>
-        </Field>
-        <Field Name="DimText_DimensionLoop3">
-          <DataField>DimText_DimensionLoop3</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineUOMCode">
-          <DataField>MatrixLine_TempPostedAsmLineUOMCode</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineQuantity">
-          <DataField>MatrixLine_TempPostedAsmLineQuantity</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineQuantityFormat">
-          <DataField>MatrixLine_TempPostedAsmLineQuantityFormat</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineVariantCode">
-          <DataField>MatrixLine_TempPostedAsmLineVariantCode</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineDesc">
-          <DataField>MatrixLine_TempPostedAsmLineDesc</DataField>
-        </Field>
-        <Field Name="MatrixLine_TempPostedAsmLineNo">
-          <DataField>MatrixLine_TempPostedAsmLineNo</DataField>
-        </Field>
-        <Field Name="SizeFromComment">
-          <DataField>SizeFromComment</DataField>
-        </Field>
-        <Field Name="Comment_SalesCommentLine3">
-          <DataField>Comment_SalesCommentLine3</DataField>
-        </Field>
-        <Field Name="SalesInvoiceLineMatrixEntry_Size">
-          <DataField>SalesInvoiceLineMatrixEntry_Size</DataField>
-        </Field>
-        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo">
-          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo</DataField>
-        </Field>
-        <Field Name="VATAmountLineVATBase">
-          <DataField>VATAmountLineVATBase</DataField>
-        </Field>
-        <Field Name="VATAmountLineVATBaseFormat">
-          <DataField>VATAmountLineVATBaseFormat</DataField>
-        </Field>
-        <Field Name="VATAmountLineVATAmount">
-          <DataField>VATAmountLineVATAmount</DataField>
-        </Field>
-        <Field Name="VATAmountLineVATAmountFormat">
-          <DataField>VATAmountLineVATAmountFormat</DataField>
-        </Field>
-        <Field Name="VATAmountLineLineAmount">
-          <DataField>VATAmountLineLineAmount</DataField>
-        </Field>
-        <Field Name="VATAmountLineLineAmountFormat">
-          <DataField>VATAmountLineLineAmountFormat</DataField>
-        </Field>
-        <Field Name="VATAmtLineInvDiscBaseAmt">
-          <DataField>VATAmtLineInvDiscBaseAmt</DataField>
-        </Field>
-        <Field Name="VATAmtLineInvDiscBaseAmtFormat">
-          <DataField>VATAmtLineInvDiscBaseAmtFormat</DataField>
-        </Field>
-        <Field Name="VATAmtLineInvDiscountAmt">
-          <DataField>VATAmtLineInvDiscountAmt</DataField>
-        </Field>
-        <Field Name="VATAmtLineInvDiscountAmtFormat">
-          <DataField>VATAmtLineInvDiscountAmtFormat</DataField>
-        </Field>
-        <Field Name="VATAmountLineVAT">
-          <DataField>VATAmountLineVAT</DataField>
-        </Field>
-        <Field Name="VATAmountLineVATFormat">
-          <DataField>VATAmountLineVATFormat</DataField>
-        </Field>
-        <Field Name="VATAmtLineVATIdentifier">
-          <DataField>VATAmtLineVATIdentifier</DataField>
-        </Field>
-        <Field Name="VATClauseVATIdentifier">
-          <DataField>VATClauseVATIdentifier</DataField>
-        </Field>
-        <Field Name="VATClauseCode">
-          <DataField>VATClauseCode</DataField>
-        </Field>
-        <Field Name="VATClauseDescription">
-          <DataField>VATClauseDescription</DataField>
-        </Field>
-        <Field Name="VATClauseDescription2">
-          <DataField>VATClauseDescription2</DataField>
-        </Field>
-        <Field Name="VATClauseAmount">
-          <DataField>VATClauseAmount</DataField>
-        </Field>
-        <Field Name="VATClauseAmountFormat">
-          <DataField>VATClauseAmountFormat</DataField>
-        </Field>
-        <Field Name="VALSpecLCYHeader">
-          <DataField>VALSpecLCYHeader</DataField>
-        </Field>
-        <Field Name="VALExchRate">
-          <DataField>VALExchRate</DataField>
-        </Field>
-        <Field Name="VALVATBaseLCY">
-          <DataField>VALVATBaseLCY</DataField>
-        </Field>
-        <Field Name="VALVATBaseLCYFormat">
-          <DataField>VALVATBaseLCYFormat</DataField>
-        </Field>
-        <Field Name="VALVATAmountLCY">
-          <DataField>VALVATAmountLCY</DataField>
-        </Field>
-        <Field Name="VALVATAmountLCYFormat">
-          <DataField>VALVATAmountLCYFormat</DataField>
-        </Field>
-        <Field Name="VATAmountLineVAT_VatCounterLCY">
-          <DataField>VATAmountLineVAT_VatCounterLCY</DataField>
-        </Field>
-        <Field Name="VATAmountLineVAT_VatCounterLCYFormat">
-          <DataField>VATAmountLineVAT_VatCounterLCYFormat</DataField>
-        </Field>
-        <Field Name="VATAmtLineVATIdentifier_VatCounterLCY">
-          <DataField>VATAmtLineVATIdentifier_VatCounterLCY</DataField>
-        </Field>
-        <Field Name="TariffLoopTable_Caption">
-          <DataField>TariffLoopTable_Caption</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_TariffNo">
-          <DataField>TariffNoLoop_TariffNo</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_TariffDescription">
-          <DataField>TariffNoLoop_TariffDescription</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_CountryOfOriginCode">
-          <DataField>TariffNoLoop_CountryOfOriginCode</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_CountryOfOriginDescription">
-          <DataField>TariffNoLoop_CountryOfOriginDescription</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_NetWeight">
-          <DataField>TariffNoLoop_NetWeight</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_NetWeightFormat">
-          <DataField>TariffNoLoop_NetWeightFormat</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_Quantity">
-          <DataField>TariffNoLoop_Quantity</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_QuantityFormat">
-          <DataField>TariffNoLoop_QuantityFormat</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_Amount">
-          <DataField>TariffNoLoop_Amount</DataField>
-        </Field>
-        <Field Name="TariffNoLoop_AmountFormat">
-          <DataField>TariffNoLoop_AmountFormat</DataField>
-        </Field>
-        <Field Name="BillToCustNo_SalesInvHdr2">
-          <DataField>BillToCustNo_SalesInvHdr2</DataField>
-        </Field>
-        <Field Name="SellToCustNo_SalesInvHdr">
-          <DataField>SellToCustNo_SalesInvHdr</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -35762,12 +34153,6 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
       </Page>
     </ReportSection>
   </ReportSections>
-  <ReportParametersLayout>
-    <GridLayoutDefinition>
-      <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>2</NumberOfRows>
-    </GridLayoutDefinition>
-  </ReportParametersLayout>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
         Return ""
@@ -35821,4 +34206,1613 @@ End Function</Code>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>6ff8de5a-cbcc-4803-a89f-e50137d8cf52</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="No_SalesInvHdr">
+          <DataField>No_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="Number_CopyLoop">
+          <DataField>Number_CopyLoop</DataField>
+        </Field>
+        <Field Name="CompanyInfo2Picture">
+          <DataField>CompanyInfo2Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfo1Picture">
+          <DataField>CompanyInfo1Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfo3Picture">
+          <DataField>CompanyInfo3Picture</DataField>
+        </Field>
+        <Field Name="DocumentCaption">
+          <DataField>DocumentCaption</DataField>
+        </Field>
+        <Field Name="CustAddr1">
+          <DataField>CustAddr1</DataField>
+        </Field>
+        <Field Name="CompanyAddr1">
+          <DataField>CompanyAddr1</DataField>
+        </Field>
+        <Field Name="CustAddr2">
+          <DataField>CustAddr2</DataField>
+        </Field>
+        <Field Name="CompanyAddr2">
+          <DataField>CompanyAddr2</DataField>
+        </Field>
+        <Field Name="CustAddr3">
+          <DataField>CustAddr3</DataField>
+        </Field>
+        <Field Name="CompanyAddr3">
+          <DataField>CompanyAddr3</DataField>
+        </Field>
+        <Field Name="CustAddr4">
+          <DataField>CustAddr4</DataField>
+        </Field>
+        <Field Name="CompanyAddr4">
+          <DataField>CompanyAddr4</DataField>
+        </Field>
+        <Field Name="CustAddr5">
+          <DataField>CustAddr5</DataField>
+        </Field>
+        <Field Name="CompanyInfoPhoneNo">
+          <DataField>CompanyInfoPhoneNo</DataField>
+        </Field>
+        <Field Name="CustAddr6">
+          <DataField>CustAddr6</DataField>
+        </Field>
+        <Field Name="CompanyInfoHomePage">
+          <DataField>CompanyInfoHomePage</DataField>
+        </Field>
+        <Field Name="CompanyInfoEMail">
+          <DataField>CompanyInfoEMail</DataField>
+        </Field>
+        <Field Name="CompanyInfoVATRegNo">
+          <DataField>CompanyInfoVATRegNo</DataField>
+        </Field>
+        <Field Name="CompanyInfoGiroNo">
+          <DataField>CompanyInfoGiroNo</DataField>
+        </Field>
+        <Field Name="CompanyInfoBankName">
+          <DataField>CompanyInfoBankName</DataField>
+        </Field>
+        <Field Name="CompanyInfoBankAccountNo">
+          <DataField>CompanyInfoBankAccountNo</DataField>
+        </Field>
+        <Field Name="PaymentTermsDescription">
+          <DataField>PaymentTermsDescription</DataField>
+        </Field>
+        <Field Name="ShipmentMethodDescription">
+          <DataField>ShipmentMethodDescription</DataField>
+        </Field>
+        <Field Name="BillToCustNo_SalesInvHdr">
+          <DataField>BillToCustNo_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="PostingDate_SalesInvHdr">
+          <DataField>PostingDate_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="VATNoText">
+          <DataField>VATNoText</DataField>
+        </Field>
+        <Field Name="VATRegNo_SalesInvHeader">
+          <DataField>VATRegNo_SalesInvHeader</DataField>
+        </Field>
+        <Field Name="DueDate_SalesInvHeader">
+          <DataField>DueDate_SalesInvHeader</DataField>
+        </Field>
+        <Field Name="SalesPersonText">
+          <DataField>SalesPersonText</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonName">
+          <DataField>SalesPurchPersonName</DataField>
+        </Field>
+        <Field Name="ReferenceText">
+          <DataField>ReferenceText</DataField>
+        </Field>
+        <Field Name="YourReference_SalesInvHdr">
+          <DataField>YourReference_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="OrderNoText">
+          <DataField>OrderNoText</DataField>
+        </Field>
+        <Field Name="OrderNo_SalesInvHeader">
+          <DataField>OrderNo_SalesInvHeader</DataField>
+        </Field>
+        <Field Name="CustAddr7">
+          <DataField>CustAddr7</DataField>
+        </Field>
+        <Field Name="CustAddr8">
+          <DataField>CustAddr8</DataField>
+        </Field>
+        <Field Name="CompanyAddr5">
+          <DataField>CompanyAddr5</DataField>
+        </Field>
+        <Field Name="CompanyAddr6">
+          <DataField>CompanyAddr6</DataField>
+        </Field>
+        <Field Name="DocDate_SalesInvoiceHdr">
+          <DataField>DocDate_SalesInvoiceHdr</DataField>
+        </Field>
+        <Field Name="PricesInclVATYesNo">
+          <DataField>PricesInclVATYesNo</DataField>
+        </Field>
+        <Field Name="RemainingAmountText">
+          <DataField>RemainingAmountText</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="CompanyInfoRegNo">
+          <DataField>CompanyInfoRegNo</DataField>
+        </Field>
+        <Field Name="PhoneNoCaption">
+          <DataField>PhoneNoCaption</DataField>
+        </Field>
+        <Field Name="HomePageCaption">
+          <DataField>HomePageCaption</DataField>
+        </Field>
+        <Field Name="VATRegNoCaption">
+          <DataField>VATRegNoCaption</DataField>
+        </Field>
+        <Field Name="GiroNoCaption">
+          <DataField>GiroNoCaption</DataField>
+        </Field>
+        <Field Name="BankNameCaption">
+          <DataField>BankNameCaption</DataField>
+        </Field>
+        <Field Name="BankAccountNoCaption">
+          <DataField>BankAccountNoCaption</DataField>
+        </Field>
+        <Field Name="DueDateCaption">
+          <DataField>DueDateCaption</DataField>
+        </Field>
+        <Field Name="InvoiceNoCaption">
+          <DataField>InvoiceNoCaption</DataField>
+        </Field>
+        <Field Name="PostingDateCaption">
+          <DataField>PostingDateCaption</DataField>
+        </Field>
+        <Field Name="RegNoCaption">
+          <DataField>RegNoCaption</DataField>
+        </Field>
+        <Field Name="BillToCustNo_SalesInvHdrCaption">
+          <DataField>BillToCustNo_SalesInvHdrCaption</DataField>
+        </Field>
+        <Field Name="PricesInclVAT_SalesInvHdrCaption">
+          <DataField>PricesInclVAT_SalesInvHdrCaption</DataField>
+        </Field>
+        <Field Name="EMailCaption">
+          <DataField>EMailCaption</DataField>
+        </Field>
+        <Field Name="PaymentTermsCaption">
+          <DataField>PaymentTermsCaption</DataField>
+        </Field>
+        <Field Name="ShipmentMethodCaption">
+          <DataField>ShipmentMethodCaption</DataField>
+        </Field>
+        <Field Name="DocumentDateCaption">
+          <DataField>DocumentDateCaption</DataField>
+        </Field>
+        <Field Name="DimensionsCaption">
+          <DataField>DimensionsCaption</DataField>
+        </Field>
+        <Field Name="UnitPriceCaption">
+          <DataField>UnitPriceCaption</DataField>
+        </Field>
+        <Field Name="DiscountCaption">
+          <DataField>DiscountCaption</DataField>
+        </Field>
+        <Field Name="PostedShipmentDateCaption">
+          <DataField>PostedShipmentDateCaption</DataField>
+        </Field>
+        <Field Name="SubtotalCaption">
+          <DataField>SubtotalCaption</DataField>
+        </Field>
+        <Field Name="PaymentDiscVATCaption">
+          <DataField>PaymentDiscVATCaption</DataField>
+        </Field>
+        <Field Name="Description_SalesInvLineCaption">
+          <DataField>Description_SalesInvLineCaption</DataField>
+        </Field>
+        <Field Name="No_SalesInvoiceLineCaption">
+          <DataField>No_SalesInvoiceLineCaption</DataField>
+        </Field>
+        <Field Name="UOM_SalesInvoiceLineCaption">
+          <DataField>UOM_SalesInvoiceLineCaption</DataField>
+        </Field>
+        <Field Name="VATIdent_SalesInvLineCaption">
+          <DataField>VATIdent_SalesInvLineCaption</DataField>
+        </Field>
+        <Field Name="InvDiscountAmountCaption">
+          <DataField>InvDiscountAmountCaption</DataField>
+        </Field>
+        <Field Name="SizeRun_SalesInvoiceLine_Caption">
+          <DataField>SizeRun_SalesInvoiceLine_Caption</DataField>
+        </Field>
+        <Field Name="Size_SalesInvoiceLine_Caption">
+          <DataField>Size_SalesInvoiceLine_Caption</DataField>
+        </Field>
+        <Field Name="Colour_SalesInvoiceLine_Caption">
+          <DataField>Colour_SalesInvoiceLine_Caption</DataField>
+        </Field>
+        <Field Name="ShipmentCaption">
+          <DataField>ShipmentCaption</DataField>
+        </Field>
+        <Field Name="LineDimensionsCaption">
+          <DataField>LineDimensionsCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_No_Caption">
+          <DataField>MatrixLine_No_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_Colour_Caption">
+          <DataField>MatrixLine_Colour_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_SizeRun_Caption">
+          <DataField>MatrixLine_SizeRun_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_PostedShipmentDate_Caption">
+          <DataField>MatrixLine_PostedShipmentDate_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_UnitPrice_Caption">
+          <DataField>MatrixLine_UnitPrice_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineDiscount_Caption">
+          <DataField>MatrixLine_LineDiscount_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LocationCode_Caption">
+          <DataField>MatrixLine_LocationCode_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_Description_Caption">
+          <DataField>MatrixLine_Description_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_UnitOfMeasure_Caption">
+          <DataField>MatrixLine_UnitOfMeasure_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity_Caption">
+          <DataField>MatrixLine_Quantity_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size_Caption">
+          <DataField>MatrixLine_Size_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_Sum_Caption">
+          <DataField>MatrixLine_Sum_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineAmount_Caption">
+          <DataField>MatrixLine_LineAmount_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_SubtotalCaption">
+          <DataField>MatrixLine_SubtotalCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_InvDiscountAmountCaption">
+          <DataField>MatrixLine_InvDiscountAmountCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalPaymentDiscountOnVAT">
+          <DataField>MatrixLine_TotalPaymentDiscountOnVAT</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalPaymentDiscountOnVATFormat">
+          <DataField>MatrixLine_TotalPaymentDiscountOnVATFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_TariffNoCaption">
+          <DataField>MatrixLine_TariffNoCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_NetWeightCaption">
+          <DataField>MatrixLine_NetWeightCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_CountryRegionOfOrigin_Caption">
+          <DataField>MatrixLine_CountryRegionOfOrigin_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalQty_Caption">
+          <DataField>MatrixLine_TotalQty_Caption</DataField>
+        </Field>
+        <Field Name="MatrixLine_ShipmentCaption">
+          <DataField>MatrixLine_ShipmentCaption</DataField>
+        </Field>
+        <Field Name="LineDimensions2Caption">
+          <DataField>LineDimensions2Caption</DataField>
+        </Field>
+        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption">
+          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption</DataField>
+        </Field>
+        <Field Name="VATAmntSpecificCaption">
+          <DataField>VATAmntSpecificCaption</DataField>
+        </Field>
+        <Field Name="InvDiscBaseAmtCaption">
+          <DataField>InvDiscBaseAmtCaption</DataField>
+        </Field>
+        <Field Name="LineAmountCaption">
+          <DataField>LineAmountCaption</DataField>
+        </Field>
+        <Field Name="InvDiscountAmountCaption2">
+          <DataField>InvDiscountAmountCaption2</DataField>
+        </Field>
+        <Field Name="VATCaption">
+          <DataField>VATCaption</DataField>
+        </Field>
+        <Field Name="VATBaseCaption">
+          <DataField>VATBaseCaption</DataField>
+        </Field>
+        <Field Name="VATAmountCaption">
+          <DataField>VATAmountCaption</DataField>
+        </Field>
+        <Field Name="VATIdentifierCaption">
+          <DataField>VATIdentifierCaption</DataField>
+        </Field>
+        <Field Name="TotalCaption">
+          <DataField>TotalCaption</DataField>
+        </Field>
+        <Field Name="VATClausesCaption">
+          <DataField>VATClausesCaption</DataField>
+        </Field>
+        <Field Name="VATClauseVATIdentifierCaption">
+          <DataField>VATClauseVATIdentifierCaption</DataField>
+        </Field>
+        <Field Name="VATClauseVATAmtCaption">
+          <DataField>VATClauseVATAmtCaption</DataField>
+        </Field>
+        <Field Name="VATLCYCaption">
+          <DataField>VATLCYCaption</DataField>
+        </Field>
+        <Field Name="VATBaseLCYCaption">
+          <DataField>VATBaseLCYCaption</DataField>
+        </Field>
+        <Field Name="VATAmountLCYCaption">
+          <DataField>VATAmountLCYCaption</DataField>
+        </Field>
+        <Field Name="VATIdentifierLCYCaption">
+          <DataField>VATIdentifierLCYCaption</DataField>
+        </Field>
+        <Field Name="TotalLCYCaption">
+          <DataField>TotalLCYCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_TariffNoCaption">
+          <DataField>TariffNoLoop_TariffNoCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_TariffDescriptionCaption">
+          <DataField>TariffNoLoop_TariffDescriptionCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_CountryOfOriginCaption">
+          <DataField>TariffNoLoop_CountryOfOriginCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_NetWeightCaption">
+          <DataField>TariffNoLoop_NetWeightCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_QuantityCaption">
+          <DataField>TariffNoLoop_QuantityCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_AmountCaption">
+          <DataField>TariffNoLoop_AmountCaption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_TotalCaption">
+          <DataField>TariffNoLoop_TotalCaption</DataField>
+        </Field>
+        <Field Name="ShipToAddressCaption">
+          <DataField>ShipToAddressCaption</DataField>
+        </Field>
+        <Field Name="SellToCustNo_SalesInvHdrCaption">
+          <DataField>SellToCustNo_SalesInvHdrCaption</DataField>
+        </Field>
+        <Field Name="ItemRefNo_Caption">
+          <DataField>ItemRefNo_Caption</DataField>
+        </Field>
+        <Field Name="Item_TariffNoCaption">
+          <DataField>Item_TariffNoCaption</DataField>
+        </Field>
+        <Field Name="NetWeight_SalesInvoiceLineCaption">
+          <DataField>NetWeight_SalesInvoiceLineCaption</DataField>
+        </Field>
+        <Field Name="Quantity_SalesInvoiceLineCaption">
+          <DataField>Quantity_SalesInvoiceLineCaption</DataField>
+        </Field>
+        <Field Name="CountryRegionOfOrigin_Caption">
+          <DataField>CountryRegionOfOrigin_Caption</DataField>
+        </Field>
+        <Field Name="Footer_1_1">
+          <DataField>Footer_1_1</DataField>
+        </Field>
+        <Field Name="Footer_1_2">
+          <DataField>Footer_1_2</DataField>
+        </Field>
+        <Field Name="Footer_1_3">
+          <DataField>Footer_1_3</DataField>
+        </Field>
+        <Field Name="Footer_1_4">
+          <DataField>Footer_1_4</DataField>
+        </Field>
+        <Field Name="Footer_2_1">
+          <DataField>Footer_2_1</DataField>
+        </Field>
+        <Field Name="Footer_2_2">
+          <DataField>Footer_2_2</DataField>
+        </Field>
+        <Field Name="Footer_2_3">
+          <DataField>Footer_2_3</DataField>
+        </Field>
+        <Field Name="Footer_2_4">
+          <DataField>Footer_2_4</DataField>
+        </Field>
+        <Field Name="Footer_3_1">
+          <DataField>Footer_3_1</DataField>
+        </Field>
+        <Field Name="Footer_3_2">
+          <DataField>Footer_3_2</DataField>
+        </Field>
+        <Field Name="Footer_3_3">
+          <DataField>Footer_3_3</DataField>
+        </Field>
+        <Field Name="Footer_3_4">
+          <DataField>Footer_3_4</DataField>
+        </Field>
+        <Field Name="Footer_4_1">
+          <DataField>Footer_4_1</DataField>
+        </Field>
+        <Field Name="Footer_4_2">
+          <DataField>Footer_4_2</DataField>
+        </Field>
+        <Field Name="Footer_4_3">
+          <DataField>Footer_4_3</DataField>
+        </Field>
+        <Field Name="Footer_4_4">
+          <DataField>Footer_4_4</DataField>
+        </Field>
+        <Field Name="UseEpostLayout">
+          <DataField>UseEpostLayout</DataField>
+        </Field>
+        <Field Name="AmountCaption">
+          <DataField>AmountCaption</DataField>
+        </Field>
+        <Field Name="DimText">
+          <DataField>DimText</DataField>
+        </Field>
+        <Field Name="Number_Integer">
+          <DataField>Number_Integer</DataField>
+        </Field>
+        <Field Name="LineNo_SalesCommentLine">
+          <DataField>LineNo_SalesCommentLine</DataField>
+        </Field>
+        <Field Name="Comment_SalesCommentLine">
+          <DataField>Comment_SalesCommentLine</DataField>
+        </Field>
+        <Field Name="LineAmt_SalesInvoiceLine">
+          <DataField>LineAmt_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="LineAmt_SalesInvoiceLineFormat">
+          <DataField>LineAmt_SalesInvoiceLineFormat</DataField>
+        </Field>
+        <Field Name="Description_SalesInvLine">
+          <DataField>Description_SalesInvLine</DataField>
+        </Field>
+        <Field Name="No_SalesInvoiceLine">
+          <DataField>No_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Quantity_SalesInvoiceLine">
+          <DataField>Quantity_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Quantity_SalesInvoiceLineFormat">
+          <DataField>Quantity_SalesInvoiceLineFormat</DataField>
+        </Field>
+        <Field Name="UOM_SalesInvoiceLine">
+          <DataField>UOM_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="UnitPrice_SalesInvLine">
+          <DataField>UnitPrice_SalesInvLine</DataField>
+        </Field>
+        <Field Name="UnitPrice_SalesInvLineFormat">
+          <DataField>UnitPrice_SalesInvLineFormat</DataField>
+        </Field>
+        <Field Name="LineDisc_SalesInvoiceLine">
+          <DataField>LineDisc_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="LineDisc_SalesInvoiceLineFormat">
+          <DataField>LineDisc_SalesInvoiceLineFormat</DataField>
+        </Field>
+        <Field Name="VATIdent_SalesInvLine">
+          <DataField>VATIdent_SalesInvLine</DataField>
+        </Field>
+        <Field Name="PostedShipmentDate">
+          <DataField>PostedShipmentDate</DataField>
+        </Field>
+        <Field Name="SalesLineType">
+          <DataField>SalesLineType</DataField>
+        </Field>
+        <Field Name="InvDiscountAmount">
+          <DataField>InvDiscountAmount</DataField>
+        </Field>
+        <Field Name="InvDiscountAmountFormat">
+          <DataField>InvDiscountAmountFormat</DataField>
+        </Field>
+        <Field Name="TotalSubTotal">
+          <DataField>TotalSubTotal</DataField>
+        </Field>
+        <Field Name="TotalSubTotalFormat">
+          <DataField>TotalSubTotalFormat</DataField>
+        </Field>
+        <Field Name="TotalInvoiceDiscountAmt">
+          <DataField>TotalInvoiceDiscountAmt</DataField>
+        </Field>
+        <Field Name="TotalInvoiceDiscountAmtFormat">
+          <DataField>TotalInvoiceDiscountAmtFormat</DataField>
+        </Field>
+        <Field Name="TotalText">
+          <DataField>TotalText</DataField>
+        </Field>
+        <Field Name="Amount_SalesInvoiceLine">
+          <DataField>Amount_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Amount_SalesInvoiceLineFormat">
+          <DataField>Amount_SalesInvoiceLineFormat</DataField>
+        </Field>
+        <Field Name="TotalAmount">
+          <DataField>TotalAmount</DataField>
+        </Field>
+        <Field Name="TotalAmountFormat">
+          <DataField>TotalAmountFormat</DataField>
+        </Field>
+        <Field Name="AmountIncludingVATAmount">
+          <DataField>AmountIncludingVATAmount</DataField>
+        </Field>
+        <Field Name="AmountIncludingVATAmountFormat">
+          <DataField>AmountIncludingVATAmountFormat</DataField>
+        </Field>
+        <Field Name="AmtInclVAT_SalesInvLine">
+          <DataField>AmtInclVAT_SalesInvLine</DataField>
+        </Field>
+        <Field Name="AmtInclVAT_SalesInvLineFormat">
+          <DataField>AmtInclVAT_SalesInvLineFormat</DataField>
+        </Field>
+        <Field Name="VATAmtLineVATAmtText">
+          <DataField>VATAmtLineVATAmtText</DataField>
+        </Field>
+        <Field Name="TotalExclVATText">
+          <DataField>TotalExclVATText</DataField>
+        </Field>
+        <Field Name="TotalInclVATText">
+          <DataField>TotalInclVATText</DataField>
+        </Field>
+        <Field Name="TotalAmountInclVAT">
+          <DataField>TotalAmountInclVAT</DataField>
+        </Field>
+        <Field Name="TotalAmountInclVATFormat">
+          <DataField>TotalAmountInclVATFormat</DataField>
+        </Field>
+        <Field Name="TotalAmountVAT">
+          <DataField>TotalAmountVAT</DataField>
+        </Field>
+        <Field Name="TotalAmountVATFormat">
+          <DataField>TotalAmountVATFormat</DataField>
+        </Field>
+        <Field Name="VATBaseDisc_SalesInvHdr">
+          <DataField>VATBaseDisc_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="VATBaseDisc_SalesInvHdrFormat">
+          <DataField>VATBaseDisc_SalesInvHdrFormat</DataField>
+        </Field>
+        <Field Name="TotalPaymentDiscountOnVAT">
+          <DataField>TotalPaymentDiscountOnVAT</DataField>
+        </Field>
+        <Field Name="TotalPaymentDiscountOnVATFormat">
+          <DataField>TotalPaymentDiscountOnVATFormat</DataField>
+        </Field>
+        <Field Name="LineNo_SalesInvoiceLine">
+          <DataField>LineNo_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="PricesInclVAT_SalesInvHdr">
+          <DataField>PricesInclVAT_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="SizeRun_SalesInvoiceLine">
+          <DataField>SizeRun_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Size_SalesInvoiceLine">
+          <DataField>Size_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Colour_SalesInvoiceLine">
+          <DataField>Colour_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="ColourDescription_SalesInvoiceLine">
+          <DataField>ColourDescription_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="Picture_Item">
+          <DataField>Picture_Item</DataField>
+        </Field>
+        <Field Name="Item_TariffNo">
+          <DataField>Item_TariffNo</DataField>
+        </Field>
+        <Field Name="TariffNumber_Description">
+          <DataField>TariffNumber_Description</DataField>
+        </Field>
+        <Field Name="NetWeight_SalesInvoiceLine">
+          <DataField>NetWeight_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="NetWeight_SalesInvoiceLineFormat">
+          <DataField>NetWeight_SalesInvoiceLineFormat</DataField>
+        </Field>
+        <Field Name="CountryRegionOfOrigin_Code">
+          <DataField>CountryRegionOfOrigin_Code</DataField>
+        </Field>
+        <Field Name="CountryRegionOfOrigin_Name">
+          <DataField>CountryRegionOfOrigin_Name</DataField>
+        </Field>
+        <Field Name="PrepaymentLine_SalesInvoiceLine">
+          <DataField>PrepaymentLine_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="ItemRefNo_SalesInvoiceLine">
+          <DataField>ItemRefNo_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="SalesShpBufferPostingDate">
+          <DataField>SalesShpBufferPostingDate</DataField>
+        </Field>
+        <Field Name="SalesShpBufferQuantity">
+          <DataField>SalesShpBufferQuantity</DataField>
+        </Field>
+        <Field Name="SalesShpBufferQuantityFormat">
+          <DataField>SalesShpBufferQuantityFormat</DataField>
+        </Field>
+        <Field Name="Number_DimensionLoop2">
+          <DataField>Number_DimensionLoop2</DataField>
+        </Field>
+        <Field Name="DimText_DimensionLoop2">
+          <DataField>DimText_DimensionLoop2</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineUOMCode">
+          <DataField>TempPostedAsmLineUOMCode</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineQuantity">
+          <DataField>TempPostedAsmLineQuantity</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineQuantityFormat">
+          <DataField>TempPostedAsmLineQuantityFormat</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineVariantCode">
+          <DataField>TempPostedAsmLineVariantCode</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineDesc">
+          <DataField>TempPostedAsmLineDesc</DataField>
+        </Field>
+        <Field Name="TempPostedAsmLineNo">
+          <DataField>TempPostedAsmLineNo</DataField>
+        </Field>
+        <Field Name="LineNo_SalesCommentLine2">
+          <DataField>LineNo_SalesCommentLine2</DataField>
+        </Field>
+        <Field Name="Comment_SalesCommentLine2">
+          <DataField>Comment_SalesCommentLine2</DataField>
+        </Field>
+        <Field Name="TariffTable_Caption">
+          <DataField>TariffTable_Caption</DataField>
+        </Field>
+        <Field Name="Total_Caption">
+          <DataField>Total_Caption</DataField>
+        </Field>
+        <Field Name="TariffNo_TariffLoop">
+          <DataField>TariffNo_TariffLoop</DataField>
+        </Field>
+        <Field Name="Description_TariffLoop">
+          <DataField>Description_TariffLoop</DataField>
+        </Field>
+        <Field Name="NetWeightProd_TariffLoop">
+          <DataField>NetWeightProd_TariffLoop</DataField>
+        </Field>
+        <Field Name="NetWeightProd_TariffLoopFormat">
+          <DataField>NetWeightProd_TariffLoopFormat</DataField>
+        </Field>
+        <Field Name="CountryCode_TariffLoop">
+          <DataField>CountryCode_TariffLoop</DataField>
+        </Field>
+        <Field Name="CountryName_TariffLoop">
+          <DataField>CountryName_TariffLoop</DataField>
+        </Field>
+        <Field Name="LineAmt_TariffLoop">
+          <DataField>LineAmt_TariffLoop</DataField>
+        </Field>
+        <Field Name="LineAmt_TariffLoopFormat">
+          <DataField>LineAmt_TariffLoopFormat</DataField>
+        </Field>
+        <Field Name="Quantity_TariffLoop">
+          <DataField>Quantity_TariffLoop</DataField>
+        </Field>
+        <Field Name="Quantity_TariffLoopFormat">
+          <DataField>Quantity_TariffLoopFormat</DataField>
+        </Field>
+        <Field Name="LCY_GLSetup">
+          <DataField>LCY_GLSetup</DataField>
+        </Field>
+        <Field Name="DiscountCaption_PaymentTerms">
+          <DataField>DiscountCaption_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount_PaymentTerms">
+          <DataField>Discount_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount_PaymentTermsFormat">
+          <DataField>Discount_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="PayDate1_PaymentTerms">
+          <DataField>PayDate1_PaymentTerms</DataField>
+        </Field>
+        <Field Name="PayDate2_PaymentTerms">
+          <DataField>PayDate2_PaymentTerms</DataField>
+        </Field>
+        <Field Name="PayDate3_PaymentTerms">
+          <DataField>PayDate3_PaymentTerms</DataField>
+        </Field>
+        <Field Name="PayDate4_PaymentTerms">
+          <DataField>PayDate4_PaymentTerms</DataField>
+        </Field>
+        <Field Name="PayDate5_PaymentTerms">
+          <DataField>PayDate5_PaymentTerms</DataField>
+        </Field>
+        <Field Name="DueDate_PaymentTerms">
+          <DataField>DueDate_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount2_PaymentTerms">
+          <DataField>Discount2_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount2_PaymentTermsFormat">
+          <DataField>Discount2_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="Discount3_PaymentTerms">
+          <DataField>Discount3_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount3_PaymentTermsFormat">
+          <DataField>Discount3_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="Discount4_PaymentTerms">
+          <DataField>Discount4_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount4_PaymentTermsFormat">
+          <DataField>Discount4_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="Discount5_PaymentTerms">
+          <DataField>Discount5_PaymentTerms</DataField>
+        </Field>
+        <Field Name="Discount5_PaymentTermsFormat">
+          <DataField>Discount5_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="DueDateCalculation_PaymentTerms">
+          <DataField>DueDateCalculation_PaymentTerms</DataField>
+        </Field>
+        <Field Name="PaymentDate_Caption">
+          <DataField>PaymentDate_Caption</DataField>
+        </Field>
+        <Field Name="PayableAmount_Caption">
+          <DataField>PayableAmount_Caption</DataField>
+        </Field>
+        <Field Name="LastLine_PaymentTerms">
+          <DataField>LastLine_PaymentTerms</DataField>
+        </Field>
+        <Field Name="TotalAmountInclVAT_PaymentTerms">
+          <DataField>TotalAmountInclVAT_PaymentTerms</DataField>
+        </Field>
+        <Field Name="TotalAmountInclVAT_PaymentTermsFormat">
+          <DataField>TotalAmountInclVAT_PaymentTermsFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_EntryNo">
+          <DataField>MatrixLine_EntryNo</DataField>
+        </Field>
+        <Field Name="MatrixLine_Type">
+          <DataField>MatrixLine_Type</DataField>
+        </Field>
+        <Field Name="MatrixLine_No">
+          <DataField>MatrixLine_No</DataField>
+        </Field>
+        <Field Name="MatrixLine_Colour">
+          <DataField>MatrixLine_Colour</DataField>
+        </Field>
+        <Field Name="MatrixLine_ColourDescription">
+          <DataField>MatrixLine_ColourDescription</DataField>
+        </Field>
+        <Field Name="MatrixLine_SizeRun">
+          <DataField>MatrixLine_SizeRun</DataField>
+        </Field>
+        <Field Name="MatrixLine_PostedShipmentDate">
+          <DataField>MatrixLine_PostedShipmentDate</DataField>
+        </Field>
+        <Field Name="MatrixLine_UnitPrice">
+          <DataField>MatrixLine_UnitPrice</DataField>
+        </Field>
+        <Field Name="MatrixLine_UnitPriceFormat">
+          <DataField>MatrixLine_UnitPriceFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineDiscount">
+          <DataField>MatrixLine_LineDiscount</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineDiscountFormat">
+          <DataField>MatrixLine_LineDiscountFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_LocationCode">
+          <DataField>MatrixLine_LocationCode</DataField>
+        </Field>
+        <Field Name="MatrixLine_Description">
+          <DataField>MatrixLine_Description</DataField>
+        </Field>
+        <Field Name="MatrixLine_UnitOfMeasure">
+          <DataField>MatrixLine_UnitOfMeasure</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity01">
+          <DataField>MatrixLine_Quantity01</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity01Format">
+          <DataField>MatrixLine_Quantity01Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity02">
+          <DataField>MatrixLine_Quantity02</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity02Format">
+          <DataField>MatrixLine_Quantity02Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity03">
+          <DataField>MatrixLine_Quantity03</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity03Format">
+          <DataField>MatrixLine_Quantity03Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity04">
+          <DataField>MatrixLine_Quantity04</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity04Format">
+          <DataField>MatrixLine_Quantity04Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity05">
+          <DataField>MatrixLine_Quantity05</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity05Format">
+          <DataField>MatrixLine_Quantity05Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity06">
+          <DataField>MatrixLine_Quantity06</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity06Format">
+          <DataField>MatrixLine_Quantity06Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity07">
+          <DataField>MatrixLine_Quantity07</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity07Format">
+          <DataField>MatrixLine_Quantity07Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity08">
+          <DataField>MatrixLine_Quantity08</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity08Format">
+          <DataField>MatrixLine_Quantity08Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity09">
+          <DataField>MatrixLine_Quantity09</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity09Format">
+          <DataField>MatrixLine_Quantity09Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity10">
+          <DataField>MatrixLine_Quantity10</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity10Format">
+          <DataField>MatrixLine_Quantity10Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity11">
+          <DataField>MatrixLine_Quantity11</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity11Format">
+          <DataField>MatrixLine_Quantity11Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity12">
+          <DataField>MatrixLine_Quantity12</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity12Format">
+          <DataField>MatrixLine_Quantity12Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity13">
+          <DataField>MatrixLine_Quantity13</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity13Format">
+          <DataField>MatrixLine_Quantity13Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity14">
+          <DataField>MatrixLine_Quantity14</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity14Format">
+          <DataField>MatrixLine_Quantity14Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity15">
+          <DataField>MatrixLine_Quantity15</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity15Format">
+          <DataField>MatrixLine_Quantity15Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity16">
+          <DataField>MatrixLine_Quantity16</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity16Format">
+          <DataField>MatrixLine_Quantity16Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity17">
+          <DataField>MatrixLine_Quantity17</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity17Format">
+          <DataField>MatrixLine_Quantity17Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity18">
+          <DataField>MatrixLine_Quantity18</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity18Format">
+          <DataField>MatrixLine_Quantity18Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity19">
+          <DataField>MatrixLine_Quantity19</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity19Format">
+          <DataField>MatrixLine_Quantity19Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity20">
+          <DataField>MatrixLine_Quantity20</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity20Format">
+          <DataField>MatrixLine_Quantity20Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity21">
+          <DataField>MatrixLine_Quantity21</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity21Format">
+          <DataField>MatrixLine_Quantity21Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity22">
+          <DataField>MatrixLine_Quantity22</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity22Format">
+          <DataField>MatrixLine_Quantity22Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity23">
+          <DataField>MatrixLine_Quantity23</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity23Format">
+          <DataField>MatrixLine_Quantity23Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity24">
+          <DataField>MatrixLine_Quantity24</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity24Format">
+          <DataField>MatrixLine_Quantity24Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity25">
+          <DataField>MatrixLine_Quantity25</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity25Format">
+          <DataField>MatrixLine_Quantity25Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity26">
+          <DataField>MatrixLine_Quantity26</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity26Format">
+          <DataField>MatrixLine_Quantity26Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity27">
+          <DataField>MatrixLine_Quantity27</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity27Format">
+          <DataField>MatrixLine_Quantity27Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity28">
+          <DataField>MatrixLine_Quantity28</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity28Format">
+          <DataField>MatrixLine_Quantity28Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity29">
+          <DataField>MatrixLine_Quantity29</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity29Format">
+          <DataField>MatrixLine_Quantity29Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity30">
+          <DataField>MatrixLine_Quantity30</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity30Format">
+          <DataField>MatrixLine_Quantity30Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity31">
+          <DataField>MatrixLine_Quantity31</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity31Format">
+          <DataField>MatrixLine_Quantity31Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity32">
+          <DataField>MatrixLine_Quantity32</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity32Format">
+          <DataField>MatrixLine_Quantity32Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity33">
+          <DataField>MatrixLine_Quantity33</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity33Format">
+          <DataField>MatrixLine_Quantity33Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity34">
+          <DataField>MatrixLine_Quantity34</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity34Format">
+          <DataField>MatrixLine_Quantity34Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity35">
+          <DataField>MatrixLine_Quantity35</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity35Format">
+          <DataField>MatrixLine_Quantity35Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity36">
+          <DataField>MatrixLine_Quantity36</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity36Format">
+          <DataField>MatrixLine_Quantity36Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity37">
+          <DataField>MatrixLine_Quantity37</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity37Format">
+          <DataField>MatrixLine_Quantity37Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity38">
+          <DataField>MatrixLine_Quantity38</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity38Format">
+          <DataField>MatrixLine_Quantity38Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity39">
+          <DataField>MatrixLine_Quantity39</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity39Format">
+          <DataField>MatrixLine_Quantity39Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity40">
+          <DataField>MatrixLine_Quantity40</DataField>
+        </Field>
+        <Field Name="MatrixLine_Quantity40Format">
+          <DataField>MatrixLine_Quantity40Format</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size01">
+          <DataField>MatrixLine_Size01</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size02">
+          <DataField>MatrixLine_Size02</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size03">
+          <DataField>MatrixLine_Size03</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size04">
+          <DataField>MatrixLine_Size04</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size05">
+          <DataField>MatrixLine_Size05</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size06">
+          <DataField>MatrixLine_Size06</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size07">
+          <DataField>MatrixLine_Size07</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size08">
+          <DataField>MatrixLine_Size08</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size09">
+          <DataField>MatrixLine_Size09</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size10">
+          <DataField>MatrixLine_Size10</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size11">
+          <DataField>MatrixLine_Size11</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size12">
+          <DataField>MatrixLine_Size12</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size13">
+          <DataField>MatrixLine_Size13</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size14">
+          <DataField>MatrixLine_Size14</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size15">
+          <DataField>MatrixLine_Size15</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size16">
+          <DataField>MatrixLine_Size16</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size17">
+          <DataField>MatrixLine_Size17</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size18">
+          <DataField>MatrixLine_Size18</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size19">
+          <DataField>MatrixLine_Size19</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size20">
+          <DataField>MatrixLine_Size20</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size21">
+          <DataField>MatrixLine_Size21</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size22">
+          <DataField>MatrixLine_Size22</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size23">
+          <DataField>MatrixLine_Size23</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size24">
+          <DataField>MatrixLine_Size24</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size25">
+          <DataField>MatrixLine_Size25</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size26">
+          <DataField>MatrixLine_Size26</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size27">
+          <DataField>MatrixLine_Size27</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size28">
+          <DataField>MatrixLine_Size28</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size29">
+          <DataField>MatrixLine_Size29</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size30">
+          <DataField>MatrixLine_Size30</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size31">
+          <DataField>MatrixLine_Size31</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size32">
+          <DataField>MatrixLine_Size32</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size33">
+          <DataField>MatrixLine_Size33</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size34">
+          <DataField>MatrixLine_Size34</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size35">
+          <DataField>MatrixLine_Size35</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size36">
+          <DataField>MatrixLine_Size36</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size37">
+          <DataField>MatrixLine_Size37</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size38">
+          <DataField>MatrixLine_Size38</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size39">
+          <DataField>MatrixLine_Size39</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size40">
+          <DataField>MatrixLine_Size40</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize1">
+          <DataField>MatrixLine_PrintSize1</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize2">
+          <DataField>MatrixLine_PrintSize2</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize3">
+          <DataField>MatrixLine_PrintSize3</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize4">
+          <DataField>MatrixLine_PrintSize4</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize5">
+          <DataField>MatrixLine_PrintSize5</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize6">
+          <DataField>MatrixLine_PrintSize6</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize7">
+          <DataField>MatrixLine_PrintSize7</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize8">
+          <DataField>MatrixLine_PrintSize8</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize9">
+          <DataField>MatrixLine_PrintSize9</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize10">
+          <DataField>MatrixLine_PrintSize10</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize11">
+          <DataField>MatrixLine_PrintSize11</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize12">
+          <DataField>MatrixLine_PrintSize12</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize13">
+          <DataField>MatrixLine_PrintSize13</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize14">
+          <DataField>MatrixLine_PrintSize14</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize15">
+          <DataField>MatrixLine_PrintSize15</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize16">
+          <DataField>MatrixLine_PrintSize16</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize17">
+          <DataField>MatrixLine_PrintSize17</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize18">
+          <DataField>MatrixLine_PrintSize18</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize19">
+          <DataField>MatrixLine_PrintSize19</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize20">
+          <DataField>MatrixLine_PrintSize20</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize21">
+          <DataField>MatrixLine_PrintSize21</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize22">
+          <DataField>MatrixLine_PrintSize22</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize23">
+          <DataField>MatrixLine_PrintSize23</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize24">
+          <DataField>MatrixLine_PrintSize24</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize25">
+          <DataField>MatrixLine_PrintSize25</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize26">
+          <DataField>MatrixLine_PrintSize26</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize27">
+          <DataField>MatrixLine_PrintSize27</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize28">
+          <DataField>MatrixLine_PrintSize28</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize29">
+          <DataField>MatrixLine_PrintSize29</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize30">
+          <DataField>MatrixLine_PrintSize30</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize31">
+          <DataField>MatrixLine_PrintSize31</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize32">
+          <DataField>MatrixLine_PrintSize32</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize33">
+          <DataField>MatrixLine_PrintSize33</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize34">
+          <DataField>MatrixLine_PrintSize34</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize35">
+          <DataField>MatrixLine_PrintSize35</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize36">
+          <DataField>MatrixLine_PrintSize36</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize37">
+          <DataField>MatrixLine_PrintSize37</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize38">
+          <DataField>MatrixLine_PrintSize38</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize39">
+          <DataField>MatrixLine_PrintSize39</DataField>
+        </Field>
+        <Field Name="MatrixLine_PrintSize40">
+          <DataField>MatrixLine_PrintSize40</DataField>
+        </Field>
+        <Field Name="MatrixLine_Sum">
+          <DataField>MatrixLine_Sum</DataField>
+        </Field>
+        <Field Name="MatrixLine_SumFormat">
+          <DataField>MatrixLine_SumFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_Item_Picture">
+          <DataField>MatrixLine_Item_Picture</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineAmount">
+          <DataField>MatrixLine_LineAmount</DataField>
+        </Field>
+        <Field Name="MatrixLine_LineAmountFormat">
+          <DataField>MatrixLine_LineAmountFormat</DataField>
+        </Field>
+        <Field Name="PrintNonItemLineCaptions">
+          <DataField>PrintNonItemLineCaptions</DataField>
+        </Field>
+        <Field Name="PrintNonItemDiscountCaption">
+          <DataField>PrintNonItemDiscountCaption</DataField>
+        </Field>
+        <Field Name="PrintSecondMatrixLine">
+          <DataField>PrintSecondMatrixLine</DataField>
+        </Field>
+        <Field Name="PrintThirdMatrixLine">
+          <DataField>PrintThirdMatrixLine</DataField>
+        </Field>
+        <Field Name="PrintFourthMatrixLine">
+          <DataField>PrintFourthMatrixLine</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalSubTotal">
+          <DataField>MatrixLine_TotalSubTotal</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalSubTotalFormat">
+          <DataField>MatrixLine_TotalSubTotalFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalInvoiceDiscountAmt">
+          <DataField>MatrixLine_TotalInvoiceDiscountAmt</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalInvoiceDiscountAmtFormat">
+          <DataField>MatrixLine_TotalInvoiceDiscountAmtFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalText">
+          <DataField>MatrixLine_TotalText</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalExclVATText">
+          <DataField>MatrixLine_TotalExclVATText</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmount">
+          <DataField>MatrixLine_TotalAmount</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmountFormat">
+          <DataField>MatrixLine_TotalAmountFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_VATAmtLineVATAmtText">
+          <DataField>MatrixLine_VATAmtLineVATAmtText</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmountVAT">
+          <DataField>MatrixLine_TotalAmountVAT</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmountVATFormat">
+          <DataField>MatrixLine_TotalAmountVATFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalInclVATText">
+          <DataField>MatrixLine_TotalInclVATText</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmountInclVAT">
+          <DataField>MatrixLine_TotalAmountInclVAT</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalAmountInclVATFormat">
+          <DataField>MatrixLine_TotalAmountInclVATFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_PaymentDiscVATCaption">
+          <DataField>MatrixLine_PaymentDiscVATCaption</DataField>
+        </Field>
+        <Field Name="MatrixLine_PricesInclVAT_SalesInvoiceHeader">
+          <DataField>MatrixLine_PricesInclVAT_SalesInvoiceHeader</DataField>
+        </Field>
+        <Field Name="MatrixLine_CurrencyCode">
+          <DataField>MatrixLine_CurrencyCode</DataField>
+        </Field>
+        <Field Name="MatrixLine_TariffNo">
+          <DataField>MatrixLine_TariffNo</DataField>
+        </Field>
+        <Field Name="MatrixLine_TariffNumber_Description">
+          <DataField>MatrixLine_TariffNumber_Description</DataField>
+        </Field>
+        <Field Name="MatrixLine_NetWeight">
+          <DataField>MatrixLine_NetWeight</DataField>
+        </Field>
+        <Field Name="MatrixLine_NetWeightFormat">
+          <DataField>MatrixLine_NetWeightFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_CountryRegionOfOrigin_Code">
+          <DataField>MatrixLine_CountryRegionOfOrigin_Code</DataField>
+        </Field>
+        <Field Name="MatrixLine_CountryRegionOfOrigin_Name">
+          <DataField>MatrixLine_CountryRegionOfOrigin_Name</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalQty">
+          <DataField>MatrixLine_TotalQty</DataField>
+        </Field>
+        <Field Name="MatrixLine_TotalQtyFormat">
+          <DataField>MatrixLine_TotalQtyFormat</DataField>
+        </Field>
+        <Field Name="Matrix_PrintTariffInfo">
+          <DataField>Matrix_PrintTariffInfo</DataField>
+        </Field>
+        <Field Name="MatrixLine_Size_SalesInvoiceLine">
+          <DataField>MatrixLine_Size_SalesInvoiceLine</DataField>
+        </Field>
+        <Field Name="MatrixLine_SalesShpBufferPostingDate">
+          <DataField>MatrixLine_SalesShpBufferPostingDate</DataField>
+        </Field>
+        <Field Name="MatrixLine_SalesShpBufferQuantity">
+          <DataField>MatrixLine_SalesShpBufferQuantity</DataField>
+        </Field>
+        <Field Name="MatrixLine_SalesShpBufferQuantityFormat">
+          <DataField>MatrixLine_SalesShpBufferQuantityFormat</DataField>
+        </Field>
+        <Field Name="Number_DimensionLoop3">
+          <DataField>Number_DimensionLoop3</DataField>
+        </Field>
+        <Field Name="DimText_DimensionLoop3">
+          <DataField>DimText_DimensionLoop3</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineUOMCode">
+          <DataField>MatrixLine_TempPostedAsmLineUOMCode</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineQuantity">
+          <DataField>MatrixLine_TempPostedAsmLineQuantity</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineQuantityFormat">
+          <DataField>MatrixLine_TempPostedAsmLineQuantityFormat</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineVariantCode">
+          <DataField>MatrixLine_TempPostedAsmLineVariantCode</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineDesc">
+          <DataField>MatrixLine_TempPostedAsmLineDesc</DataField>
+        </Field>
+        <Field Name="MatrixLine_TempPostedAsmLineNo">
+          <DataField>MatrixLine_TempPostedAsmLineNo</DataField>
+        </Field>
+        <Field Name="SizeFromComment">
+          <DataField>SizeFromComment</DataField>
+        </Field>
+        <Field Name="Comment_SalesCommentLine3">
+          <DataField>Comment_SalesCommentLine3</DataField>
+        </Field>
+        <Field Name="SalesInvoiceLineMatrixEntry_Size">
+          <DataField>SalesInvoiceLineMatrixEntry_Size</DataField>
+        </Field>
+        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo">
+          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo</DataField>
+        </Field>
+        <Field Name="VATAmountLineVATBase">
+          <DataField>VATAmountLineVATBase</DataField>
+        </Field>
+        <Field Name="VATAmountLineVATBaseFormat">
+          <DataField>VATAmountLineVATBaseFormat</DataField>
+        </Field>
+        <Field Name="VATAmountLineVATAmount">
+          <DataField>VATAmountLineVATAmount</DataField>
+        </Field>
+        <Field Name="VATAmountLineVATAmountFormat">
+          <DataField>VATAmountLineVATAmountFormat</DataField>
+        </Field>
+        <Field Name="VATAmountLineLineAmount">
+          <DataField>VATAmountLineLineAmount</DataField>
+        </Field>
+        <Field Name="VATAmountLineLineAmountFormat">
+          <DataField>VATAmountLineLineAmountFormat</DataField>
+        </Field>
+        <Field Name="VATAmtLineInvDiscBaseAmt">
+          <DataField>VATAmtLineInvDiscBaseAmt</DataField>
+        </Field>
+        <Field Name="VATAmtLineInvDiscBaseAmtFormat">
+          <DataField>VATAmtLineInvDiscBaseAmtFormat</DataField>
+        </Field>
+        <Field Name="VATAmtLineInvDiscountAmt">
+          <DataField>VATAmtLineInvDiscountAmt</DataField>
+        </Field>
+        <Field Name="VATAmtLineInvDiscountAmtFormat">
+          <DataField>VATAmtLineInvDiscountAmtFormat</DataField>
+        </Field>
+        <Field Name="VATAmountLineVAT">
+          <DataField>VATAmountLineVAT</DataField>
+        </Field>
+        <Field Name="VATAmountLineVATFormat">
+          <DataField>VATAmountLineVATFormat</DataField>
+        </Field>
+        <Field Name="VATAmtLineVATIdentifier">
+          <DataField>VATAmtLineVATIdentifier</DataField>
+        </Field>
+        <Field Name="VATClauseVATIdentifier">
+          <DataField>VATClauseVATIdentifier</DataField>
+        </Field>
+        <Field Name="VATClauseCode">
+          <DataField>VATClauseCode</DataField>
+        </Field>
+        <Field Name="VATClauseDescription">
+          <DataField>VATClauseDescription</DataField>
+        </Field>
+        <Field Name="VATClauseDescription2">
+          <DataField>VATClauseDescription2</DataField>
+        </Field>
+        <Field Name="VATClauseAmount">
+          <DataField>VATClauseAmount</DataField>
+        </Field>
+        <Field Name="VATClauseAmountFormat">
+          <DataField>VATClauseAmountFormat</DataField>
+        </Field>
+        <Field Name="VALSpecLCYHeader">
+          <DataField>VALSpecLCYHeader</DataField>
+        </Field>
+        <Field Name="VALExchRate">
+          <DataField>VALExchRate</DataField>
+        </Field>
+        <Field Name="VALVATBaseLCY">
+          <DataField>VALVATBaseLCY</DataField>
+        </Field>
+        <Field Name="VALVATBaseLCYFormat">
+          <DataField>VALVATBaseLCYFormat</DataField>
+        </Field>
+        <Field Name="VALVATAmountLCY">
+          <DataField>VALVATAmountLCY</DataField>
+        </Field>
+        <Field Name="VALVATAmountLCYFormat">
+          <DataField>VALVATAmountLCYFormat</DataField>
+        </Field>
+        <Field Name="VATAmountLineVAT_VatCounterLCY">
+          <DataField>VATAmountLineVAT_VatCounterLCY</DataField>
+        </Field>
+        <Field Name="VATAmountLineVAT_VatCounterLCYFormat">
+          <DataField>VATAmountLineVAT_VatCounterLCYFormat</DataField>
+        </Field>
+        <Field Name="VATAmtLineVATIdentifier_VatCounterLCY">
+          <DataField>VATAmtLineVATIdentifier_VatCounterLCY</DataField>
+        </Field>
+        <Field Name="TariffLoopTable_Caption">
+          <DataField>TariffLoopTable_Caption</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_TariffNo">
+          <DataField>TariffNoLoop_TariffNo</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_TariffDescription">
+          <DataField>TariffNoLoop_TariffDescription</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_CountryOfOriginCode">
+          <DataField>TariffNoLoop_CountryOfOriginCode</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_CountryOfOriginDescription">
+          <DataField>TariffNoLoop_CountryOfOriginDescription</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_NetWeight">
+          <DataField>TariffNoLoop_NetWeight</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_NetWeightFormat">
+          <DataField>TariffNoLoop_NetWeightFormat</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_Quantity">
+          <DataField>TariffNoLoop_Quantity</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_QuantityFormat">
+          <DataField>TariffNoLoop_QuantityFormat</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_Amount">
+          <DataField>TariffNoLoop_Amount</DataField>
+        </Field>
+        <Field Name="TariffNoLoop_AmountFormat">
+          <DataField>TariffNoLoop_AmountFormat</DataField>
+        </Field>
+        <Field Name="BillToCustNo_SalesInvHdr2">
+          <DataField>BillToCustNo_SalesInvHdr2</DataField>
+        </Field>
+        <Field Name="SellToCustNo_SalesInvHdr">
+          <DataField>SellToCustNo_SalesInvHdr</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

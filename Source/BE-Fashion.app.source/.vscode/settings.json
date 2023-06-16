@@ -6,7 +6,7 @@
     ".netpackages"
   ],
   "al.compilationOptions": {
-    "generateReportLayout": false,
+    "generateReportLayout": true,
   },
   "al.packageCachePath": ".alpackages",
   "editor.codeLens": true,

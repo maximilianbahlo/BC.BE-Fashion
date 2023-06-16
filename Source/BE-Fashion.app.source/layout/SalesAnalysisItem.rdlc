@@ -3194,248 +3194,248 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="Amount_Lbl">
+    <ReportParameter Name="AmountLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Amount_Lbl</Value>
+          <Value>AmountLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Amount_Lbl</Prompt>
+      <Prompt>AmountLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="BrandFilterText_Lbl">
+    <ReportParameter Name="BrandFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>BrandFilterText_Lbl</Value>
+          <Value>BrandFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>BrandFilterText_Lbl</Prompt>
+      <Prompt>BrandFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Code_Lbl">
+    <ReportParameter Name="CodeLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Code_Lbl</Value>
+          <Value>CodeLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Code_Lbl</Prompt>
+      <Prompt>CodeLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Description_Lbl">
+    <ReportParameter Name="DescriptionLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Description_Lbl</Value>
+          <Value>DescriptionLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Description_Lbl</Prompt>
+      <Prompt>DescriptionLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="DivisionFilterText_Lbl">
+    <ReportParameter Name="DivisionFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>DivisionFilterText_Lbl</Value>
+          <Value>DivisionFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>DivisionFilterText_Lbl</Prompt>
+      <Prompt>DivisionFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="EvaluationPeriod_Lbl">
+    <ReportParameter Name="EvaluationPeriodLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>EvaluationPeriod_Lbl</Value>
+          <Value>EvaluationPeriodLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>EvaluationPeriod_Lbl</Prompt>
+      <Prompt>EvaluationPeriodLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Inventory_Lbl">
+    <ReportParameter Name="InventoryLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Inventory_Lbl</Value>
+          <Value>InventoryLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Inventory_Lbl</Prompt>
+      <Prompt>InventoryLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="InventoryTurnover_Lbl">
+    <ReportParameter Name="InventoryTurnoverLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>InventoryTurnover_Lbl</Value>
+          <Value>InventoryTurnoverLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>InventoryTurnover_Lbl</Prompt>
+      <Prompt>InventoryTurnoverLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Item_Lbl">
+    <ReportParameter Name="ItemLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Item_Lbl</Value>
+          <Value>ItemLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Item_Lbl</Prompt>
+      <Prompt>ItemLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemCategoryFilterText_Lbl">
+    <ReportParameter Name="ItemCategoryFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemCategoryFilterText_Lbl</Value>
+          <Value>ItemCategoryFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemCategoryFilterText_Lbl</Prompt>
+      <Prompt>ItemCategoryFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemColour_Lbl">
+    <ReportParameter Name="ItemColourLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemColour_Lbl</Value>
+          <Value>ItemColourLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemColour_Lbl</Prompt>
+      <Prompt>ItemColourLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ItemFilterText_Lbl">
+    <ReportParameter Name="ItemFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ItemFilterText_Lbl</Value>
+          <Value>ItemFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ItemFilterText_Lbl</Prompt>
+      <Prompt>ItemFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="LocationFilterText_Lbl">
+    <ReportParameter Name="LocationFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>LocationFilterText_Lbl</Value>
+          <Value>LocationFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>LocationFilterText_Lbl</Prompt>
+      <Prompt>LocationFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="MainWaregroupFilterText_Lbl">
+    <ReportParameter Name="MainWaregroupFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>MainWaregroupFilterText_Lbl</Value>
+          <Value>MainWaregroupFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>MainWaregroupFilterText_Lbl</Prompt>
+      <Prompt>MainWaregroupFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Margin_Lbl">
+    <ReportParameter Name="MarginLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Margin_Lbl</Value>
+          <Value>MarginLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Margin_Lbl</Prompt>
+      <Prompt>MarginLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Of_Lbl">
+    <ReportParameter Name="OfLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Of_Lbl</Value>
+          <Value>OfLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Of_Lbl</Prompt>
+      <Prompt>OfLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Page_Lbl">
+    <ReportParameter Name="PageLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Page_Lbl</Value>
+          <Value>PageLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Page_Lbl</Prompt>
+      <Prompt>PageLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="ProfitRatio_Lbl">
+    <ReportParameter Name="ProfitRatioLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>ProfitRatio_Lbl</Value>
+          <Value>ProfitRatioLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>ProfitRatio_Lbl</Prompt>
+      <Prompt>ProfitRatioLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Quantity_Lbl">
+    <ReportParameter Name="QuantityLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Quantity_Lbl</Value>
+          <Value>QuantityLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Quantity_Lbl</Prompt>
+      <Prompt>QuantityLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Rate_Lbl">
+    <ReportParameter Name="RateLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Rate_Lbl</Value>
+          <Value>RateLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Rate_Lbl</Prompt>
+      <Prompt>RateLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="SalesQuote_Lbl">
+    <ReportParameter Name="SalesQuoteLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>SalesQuote_Lbl</Value>
+          <Value>SalesQuoteLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>SalesQuote_Lbl</Prompt>
+      <Prompt>SalesQuoteLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="SeasonFilterText_Lbl">
+    <ReportParameter Name="SeasonFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>SeasonFilterText_Lbl</Value>
+          <Value>SeasonFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>SeasonFilterText_Lbl</Prompt>
+      <Prompt>SeasonFilterTextLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Share_Lbl">
+    <ReportParameter Name="ShareLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Share_Lbl</Value>
+          <Value>ShareLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Share_Lbl</Prompt>
+      <Prompt>ShareLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="SortOrder_Lbl">
+    <ReportParameter Name="SortOrderLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>SortOrder_Lbl</Value>
+          <Value>SortOrderLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>SortOrder_Lbl</Prompt>
+      <Prompt>SortOrderLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Top_Lbl">
+    <ReportParameter Name="TopLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Top_Lbl</Value>
+          <Value>TopLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Top_Lbl</Prompt>
+      <Prompt>TopLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Turnover_Lbl">
+    <ReportParameter Name="TurnoverLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Turnover_Lbl</Value>
+          <Value>TurnoverLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Turnover_Lbl</Prompt>
+      <Prompt>TurnoverLbl</Prompt>
     </ReportParameter>
-    <ReportParameter Name="VendorFilterText_Lbl">
+    <ReportParameter Name="VendorFilterTextLbl">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>VendorFilterText_Lbl</Value>
+          <Value>VendorFilterTextLbl</Value>
         </Values>
       </DefaultValue>
-      <Prompt>VendorFilterText_Lbl</Prompt>
+      <Prompt>VendorFilterTextLbl</Prompt>
     </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
@@ -3446,137 +3446,137 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>Amount_Lbl</ParameterName>
+          <ParameterName>AmountLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>1</RowIndex>
-          <ParameterName>BrandFilterText_Lbl</ParameterName>
+          <ParameterName>BrandFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>2</RowIndex>
-          <ParameterName>Code_Lbl</ParameterName>
+          <ParameterName>CodeLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>3</RowIndex>
-          <ParameterName>Description_Lbl</ParameterName>
+          <ParameterName>DescriptionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>4</RowIndex>
-          <ParameterName>DivisionFilterText_Lbl</ParameterName>
+          <ParameterName>DivisionFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>5</RowIndex>
-          <ParameterName>EvaluationPeriod_Lbl</ParameterName>
+          <ParameterName>EvaluationPeriodLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>6</RowIndex>
-          <ParameterName>Inventory_Lbl</ParameterName>
+          <ParameterName>InventoryLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>7</RowIndex>
-          <ParameterName>InventoryTurnover_Lbl</ParameterName>
+          <ParameterName>InventoryTurnoverLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>8</RowIndex>
-          <ParameterName>Item_Lbl</ParameterName>
+          <ParameterName>ItemLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>9</RowIndex>
-          <ParameterName>ItemCategoryFilterText_Lbl</ParameterName>
+          <ParameterName>ItemCategoryFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>10</RowIndex>
-          <ParameterName>ItemColour_Lbl</ParameterName>
+          <ParameterName>ItemColourLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>11</RowIndex>
-          <ParameterName>ItemFilterText_Lbl</ParameterName>
+          <ParameterName>ItemFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>12</RowIndex>
-          <ParameterName>LocationFilterText_Lbl</ParameterName>
+          <ParameterName>LocationFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>13</RowIndex>
-          <ParameterName>MainWaregroupFilterText_Lbl</ParameterName>
+          <ParameterName>MainWaregroupFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>14</RowIndex>
-          <ParameterName>Margin_Lbl</ParameterName>
+          <ParameterName>MarginLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>15</RowIndex>
-          <ParameterName>Of_Lbl</ParameterName>
+          <ParameterName>OfLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>16</RowIndex>
-          <ParameterName>Page_Lbl</ParameterName>
+          <ParameterName>PageLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>17</RowIndex>
-          <ParameterName>ProfitRatio_Lbl</ParameterName>
+          <ParameterName>ProfitRatioLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>18</RowIndex>
-          <ParameterName>Quantity_Lbl</ParameterName>
+          <ParameterName>QuantityLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>19</RowIndex>
-          <ParameterName>Rate_Lbl</ParameterName>
+          <ParameterName>RateLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>20</RowIndex>
-          <ParameterName>SalesQuote_Lbl</ParameterName>
+          <ParameterName>SalesQuoteLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>21</RowIndex>
-          <ParameterName>SeasonFilterText_Lbl</ParameterName>
+          <ParameterName>SeasonFilterTextLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>22</RowIndex>
-          <ParameterName>Share_Lbl</ParameterName>
+          <ParameterName>ShareLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>23</RowIndex>
-          <ParameterName>SortOrder_Lbl</ParameterName>
+          <ParameterName>SortOrderLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>24</RowIndex>
-          <ParameterName>Top_Lbl</ParameterName>
+          <ParameterName>TopLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>25</RowIndex>
-          <ParameterName>Turnover_Lbl</ParameterName>
+          <ParameterName>TurnoverLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>26</RowIndex>
-          <ParameterName>VendorFilterText_Lbl</ParameterName>
+          <ParameterName>VendorFilterTextLbl</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -3627,206 +3627,206 @@ end function</Code>
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="ReportName_G">
-          <DataField>ReportName_G</DataField>
+        <Field Name="ReportName">
+          <DataField>ReportName</DataField>
         </Field>
-        <Field Name="ServerName_G">
-          <DataField>ServerName_G</DataField>
+        <Field Name="ServerName">
+          <DataField>ServerName</DataField>
         </Field>
-        <Field Name="CompanyName_G">
-          <DataField>CompanyName_G</DataField>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
         </Field>
-        <Field Name="ObjectID_G">
-          <DataField>ObjectID_G</DataField>
+        <Field Name="ObjectID">
+          <DataField>ObjectID</DataField>
         </Field>
-        <Field Name="StartDate_Parameter">
-          <DataField>StartDate_Parameter</DataField>
+        <Field Name="StartDateParameter">
+          <DataField>StartDateParameter</DataField>
         </Field>
-        <Field Name="EndDate_Parameter">
-          <DataField>EndDate_Parameter</DataField>
+        <Field Name="EndDateParameter">
+          <DataField>EndDateParameter</DataField>
         </Field>
-        <Field Name="Top_Parameter">
-          <DataField>Top_Parameter</DataField>
+        <Field Name="TopParameter">
+          <DataField>TopParameter</DataField>
         </Field>
-        <Field Name="SortOrder_Parameter">
-          <DataField>SortOrder_Parameter</DataField>
+        <Field Name="SortOrderParameter">
+          <DataField>SortOrderParameter</DataField>
         </Field>
-        <Field Name="SortKey_Parameter">
-          <DataField>SortKey_Parameter</DataField>
+        <Field Name="SortKeyParameter">
+          <DataField>SortKeyParameter</DataField>
         </Field>
-        <Field Name="ItemFilterText_Parameter">
-          <DataField>ItemFilterText_Parameter</DataField>
+        <Field Name="ItemFilterTextParameter">
+          <DataField>ItemFilterTextParameter</DataField>
         </Field>
-        <Field Name="BrandFilterText_Parameter">
-          <DataField>BrandFilterText_Parameter</DataField>
+        <Field Name="BrandFilterTextParameter">
+          <DataField>BrandFilterTextParameter</DataField>
         </Field>
-        <Field Name="LocationFilterText_Parameter">
-          <DataField>LocationFilterText_Parameter</DataField>
+        <Field Name="LocationFilterTextParameter">
+          <DataField>LocationFilterTextParameter</DataField>
         </Field>
-        <Field Name="SeasonFilterText_Parameter">
-          <DataField>SeasonFilterText_Parameter</DataField>
+        <Field Name="SeasonFilterTextParameter">
+          <DataField>SeasonFilterTextParameter</DataField>
         </Field>
-        <Field Name="ItemCategoryFilterText_Parameter">
-          <DataField>ItemCategoryFilterText_Parameter</DataField>
+        <Field Name="ItemCategoryFilterTextParameter">
+          <DataField>ItemCategoryFilterTextParameter</DataField>
         </Field>
-        <Field Name="MainWaregroupFilterText_Parameter">
-          <DataField>MainWaregroupFilterText_Parameter</DataField>
+        <Field Name="MainWaregroupFilterTextParameter">
+          <DataField>MainWaregroupFilterTextParameter</DataField>
         </Field>
-        <Field Name="DivisionFilterText_Parameter">
-          <DataField>DivisionFilterText_Parameter</DataField>
+        <Field Name="DivisionFilterTextParameter">
+          <DataField>DivisionFilterTextParameter</DataField>
         </Field>
-        <Field Name="VendorFilterText_Parameter">
-          <DataField>VendorFilterText_Parameter</DataField>
+        <Field Name="VendorFilterTextParameter">
+          <DataField>VendorFilterTextParameter</DataField>
         </Field>
-        <Field Name="RecID_Results">
-          <DataField>RecID_Results</DataField>
+        <Field Name="RecIDResults">
+          <DataField>RecIDResults</DataField>
         </Field>
-        <Field Name="RequestID_Results">
-          <DataField>RequestID_Results</DataField>
+        <Field Name="RequestIDResults">
+          <DataField>RequestIDResults</DataField>
         </Field>
-        <Field Name="ItemNo_Results">
-          <DataField>ItemNo_Results</DataField>
+        <Field Name="ItemNoResults">
+          <DataField>ItemNoResults</DataField>
         </Field>
-        <Field Name="Description_Results">
-          <DataField>Description_Results</DataField>
+        <Field Name="DescriptionResults">
+          <DataField>DescriptionResults</DataField>
         </Field>
-        <Field Name="Colour_Results">
-          <DataField>Colour_Results</DataField>
+        <Field Name="ColourResults">
+          <DataField>ColourResults</DataField>
         </Field>
-        <Field Name="ColourDescription_Results">
-          <DataField>ColourDescription_Results</DataField>
+        <Field Name="ColourDescriptionResults">
+          <DataField>ColourDescriptionResults</DataField>
         </Field>
-        <Field Name="StartDate_Results">
-          <DataField>StartDate_Results</DataField>
+        <Field Name="StartDateResults">
+          <DataField>StartDateResults</DataField>
         </Field>
-        <Field Name="EndDate_Results">
-          <DataField>EndDate_Results</DataField>
+        <Field Name="EndDateResults">
+          <DataField>EndDateResults</DataField>
         </Field>
-        <Field Name="Sale_Quantity_Results">
-          <DataField>Sale_Quantity_Results</DataField>
+        <Field Name="SaleQuantityResults">
+          <DataField>SaleQuantityResults</DataField>
         </Field>
-        <Field Name="Sale_Quantity_ResultsFormat">
-          <DataField>Sale_Quantity_ResultsFormat</DataField>
+        <Field Name="SaleQuantityResultsFormat">
+          <DataField>SaleQuantityResultsFormat</DataField>
         </Field>
-        <Field Name="Sale_CostAmount_Results">
-          <DataField>Sale_CostAmount_Results</DataField>
+        <Field Name="SaleCostAmountResults">
+          <DataField>SaleCostAmountResults</DataField>
         </Field>
-        <Field Name="Sale_CostAmount_ResultsFormat">
-          <DataField>Sale_CostAmount_ResultsFormat</DataField>
+        <Field Name="SaleCostAmountResultsFormat">
+          <DataField>SaleCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="Sale_RealizedAmountGross_Results">
-          <DataField>Sale_RealizedAmountGross_Results</DataField>
+        <Field Name="SaleRealizedAmountGrossResults">
+          <DataField>SaleRealizedAmountGrossResults</DataField>
         </Field>
-        <Field Name="Sale_RealizedAmountGross_ResultsFormat">
-          <DataField>Sale_RealizedAmountGross_ResultsFormat</DataField>
+        <Field Name="SaleRealizedAmountGrossResultsFormat">
+          <DataField>SaleRealizedAmountGrossResultsFormat</DataField>
         </Field>
-        <Field Name="Sale_GrossAmountLP_Results">
-          <DataField>Sale_GrossAmountLP_Results</DataField>
+        <Field Name="SaleGrossAmountLPResults">
+          <DataField>SaleGrossAmountLPResults</DataField>
         </Field>
-        <Field Name="Sale_GrossAmountLP_ResultsFormat">
-          <DataField>Sale_GrossAmountLP_ResultsFormat</DataField>
+        <Field Name="SaleGrossAmountLPResultsFormat">
+          <DataField>SaleGrossAmountLPResultsFormat</DataField>
         </Field>
-        <Field Name="Inventory_Quantity_Results">
-          <DataField>Inventory_Quantity_Results</DataField>
+        <Field Name="InventoryQuantityResults">
+          <DataField>InventoryQuantityResults</DataField>
         </Field>
-        <Field Name="Inventory_Quantity_ResultsFormat">
-          <DataField>Inventory_Quantity_ResultsFormat</DataField>
+        <Field Name="InventoryQuantityResultsFormat">
+          <DataField>InventoryQuantityResultsFormat</DataField>
         </Field>
-        <Field Name="Inventory_CostAmount_Results">
-          <DataField>Inventory_CostAmount_Results</DataField>
+        <Field Name="InventoryCostAmountResults">
+          <DataField>InventoryCostAmountResults</DataField>
         </Field>
-        <Field Name="Inventory_CostAmount_ResultsFormat">
-          <DataField>Inventory_CostAmount_ResultsFormat</DataField>
+        <Field Name="InventoryCostAmountResultsFormat">
+          <DataField>InventoryCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="Inventory_SaleAmount_Results">
-          <DataField>Inventory_SaleAmount_Results</DataField>
+        <Field Name="InventorySaleAmountResults">
+          <DataField>InventorySaleAmountResults</DataField>
         </Field>
-        <Field Name="Inventory_SaleAmount_ResultsFormat">
-          <DataField>Inventory_SaleAmount_ResultsFormat</DataField>
+        <Field Name="InventorySaleAmountResultsFormat">
+          <DataField>InventorySaleAmountResultsFormat</DataField>
         </Field>
-        <Field Name="Inventory_SaleAmountLP_Results">
-          <DataField>Inventory_SaleAmountLP_Results</DataField>
+        <Field Name="InventorySaleAmountLPResults">
+          <DataField>InventorySaleAmountLPResults</DataField>
         </Field>
-        <Field Name="Inventory_SaleAmountLP_ResultsFormat">
-          <DataField>Inventory_SaleAmountLP_ResultsFormat</DataField>
+        <Field Name="InventorySaleAmountLPResultsFormat">
+          <DataField>InventorySaleAmountLPResultsFormat</DataField>
         </Field>
-        <Field Name="KeyFigure_SaleRateCostAmount_Results">
-          <DataField>KeyFigure_SaleRateCostAmount_Results</DataField>
+        <Field Name="KeyFigureSaleRateCostAmountResults">
+          <DataField>KeyFigureSaleRateCostAmountResults</DataField>
         </Field>
-        <Field Name="KeyFigure_SaleRateCostAmount_ResultsFormat">
-          <DataField>KeyFigure_SaleRateCostAmount_ResultsFormat</DataField>
+        <Field Name="KeyFigureSaleRateCostAmountResultsFormat">
+          <DataField>KeyFigureSaleRateCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="KeyFigure_SaleMarginSales_Results">
-          <DataField>KeyFigure_SaleMarginSales_Results</DataField>
+        <Field Name="KeyFigureSaleMarginSalesResults">
+          <DataField>KeyFigureSaleMarginSalesResults</DataField>
         </Field>
-        <Field Name="KeyFigure_SaleMarginSales_ResultsFormat">
-          <DataField>KeyFigure_SaleMarginSales_ResultsFormat</DataField>
+        <Field Name="KeyFigureSaleMarginSalesResultsFormat">
+          <DataField>KeyFigureSaleMarginSalesResultsFormat</DataField>
         </Field>
-        <Field Name="KeyFigure_LUG_Results">
-          <DataField>KeyFigure_LUG_Results</DataField>
+        <Field Name="KeyFigureLUGResults">
+          <DataField>KeyFigureLUGResults</DataField>
         </Field>
-        <Field Name="KeyFigure_LUG_ResultsFormat">
-          <DataField>KeyFigure_LUG_ResultsFormat</DataField>
+        <Field Name="KeyFigureLUGResultsFormat">
+          <DataField>KeyFigureLUGResultsFormat</DataField>
         </Field>
-        <Field Name="PY_StartDate_Results">
-          <DataField>PY_StartDate_Results</DataField>
+        <Field Name="PYStartDateResults">
+          <DataField>PYStartDateResults</DataField>
         </Field>
-        <Field Name="PY_EndDate_Results">
-          <DataField>PY_EndDate_Results</DataField>
+        <Field Name="PYEndDateResults">
+          <DataField>PYEndDateResults</DataField>
         </Field>
-        <Field Name="PY_Sale_Quantity_Results">
-          <DataField>PY_Sale_Quantity_Results</DataField>
+        <Field Name="PYSaleQuantityResults">
+          <DataField>PYSaleQuantityResults</DataField>
         </Field>
-        <Field Name="PY_Sale_Quantity_ResultsFormat">
-          <DataField>PY_Sale_Quantity_ResultsFormat</DataField>
+        <Field Name="PYSaleQuantityResultsFormat">
+          <DataField>PYSaleQuantityResultsFormat</DataField>
         </Field>
-        <Field Name="PY_Sale_CostAmount_Results">
-          <DataField>PY_Sale_CostAmount_Results</DataField>
+        <Field Name="PYSaleCostAmountResults">
+          <DataField>PYSaleCostAmountResults</DataField>
         </Field>
-        <Field Name="PY_Sale_CostAmount_ResultsFormat">
-          <DataField>PY_Sale_CostAmount_ResultsFormat</DataField>
+        <Field Name="PYSaleCostAmountResultsFormat">
+          <DataField>PYSaleCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="PY_Sale_RealizedAmountGross_Results">
-          <DataField>PY_Sale_RealizedAmountGross_Results</DataField>
+        <Field Name="PYSaleRealizedAmountGrossResults">
+          <DataField>PYSaleRealizedAmountGrossResults</DataField>
         </Field>
-        <Field Name="PY_Sale_RealizedAmountGross_ResultsFormat">
-          <DataField>PY_Sale_RealizedAmountGross_ResultsFormat</DataField>
+        <Field Name="PYSaleRealizedAmountGrossResultsFormat">
+          <DataField>PYSaleRealizedAmountGrossResultsFormat</DataField>
         </Field>
-        <Field Name="PY_Inventory_Quantity_Results">
-          <DataField>PY_Inventory_Quantity_Results</DataField>
+        <Field Name="PYInventoryQuantityResults">
+          <DataField>PYInventoryQuantityResults</DataField>
         </Field>
-        <Field Name="PY_Inventory_Quantity_ResultsFormat">
-          <DataField>PY_Inventory_Quantity_ResultsFormat</DataField>
+        <Field Name="PYInventoryQuantityResultsFormat">
+          <DataField>PYInventoryQuantityResultsFormat</DataField>
         </Field>
-        <Field Name="PY_Inventory_CostAmount_Results">
-          <DataField>PY_Inventory_CostAmount_Results</DataField>
+        <Field Name="PYInventoryCostAmountResults">
+          <DataField>PYInventoryCostAmountResults</DataField>
         </Field>
-        <Field Name="PY_Inventory_CostAmount_ResultsFormat">
-          <DataField>PY_Inventory_CostAmount_ResultsFormat</DataField>
+        <Field Name="PYInventoryCostAmountResultsFormat">
+          <DataField>PYInventoryCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="PY_Inventory_SaleAmount_Results">
-          <DataField>PY_Inventory_SaleAmount_Results</DataField>
+        <Field Name="PYInventorySaleAmountResults">
+          <DataField>PYInventorySaleAmountResults</DataField>
         </Field>
-        <Field Name="PY_Inventory_SaleAmount_ResultsFormat">
-          <DataField>PY_Inventory_SaleAmount_ResultsFormat</DataField>
+        <Field Name="PYInventorySaleAmountResultsFormat">
+          <DataField>PYInventorySaleAmountResultsFormat</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_SaleRateCostAmount_Results">
-          <DataField>PY_KeyFigure_SaleRateCostAmount_Results</DataField>
+        <Field Name="PYKeyFigureSaleRateCostAmountResults">
+          <DataField>PYKeyFigureSaleRateCostAmountResults</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_SaleRateCostAmount_ResultsFormat">
-          <DataField>PY_KeyFigure_SaleRateCostAmount_ResultsFormat</DataField>
+        <Field Name="PYKeyFigureSaleRateCostAmountResultsFormat">
+          <DataField>PYKeyFigureSaleRateCostAmountResultsFormat</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_SaleMarginSales_Results">
-          <DataField>PY_KeyFigure_SaleMarginSales_Results</DataField>
+        <Field Name="PYKeyFigureSaleMarginSalesResults">
+          <DataField>PYKeyFigureSaleMarginSalesResults</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_SaleMarginSales_ResultsFormat">
-          <DataField>PY_KeyFigure_SaleMarginSales_ResultsFormat</DataField>
+        <Field Name="PYKeyFigureSaleMarginSalesResultsFormat">
+          <DataField>PYKeyFigureSaleMarginSalesResultsFormat</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_LUG_Results">
-          <DataField>PY_KeyFigure_LUG_Results</DataField>
+        <Field Name="PYKeyFigureLUGResults">
+          <DataField>PYKeyFigureLUGResults</DataField>
         </Field>
-        <Field Name="PY_KeyFigure_LUG_ResultsFormat">
-          <DataField>PY_KeyFigure_LUG_ResultsFormat</DataField>
+        <Field Name="PYKeyFigureLUGResultsFormat">
+          <DataField>PYKeyFigureLUGResultsFormat</DataField>
         </Field>
       </Fields>
       <Query>
