@@ -208,8 +208,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
                 trigger OnAction()
                 var
-                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                     ItemVariant: Record "Item Variant";
+                    BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                 begin
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", Rec."Item No.");
@@ -316,8 +316,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     trigger OnOpenPage()
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FeatureNotAvailableMsg: Label 'This feature is not activated. Please use Price Management Locations instead.';
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
@@ -347,7 +347,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
         // Use default location if location filter is not set from e.g. tiles
         if LocationFilter = '' then
-            LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), true);
+            LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
 
         BETFNPriceNotifEntry.Reset();
         BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");
@@ -360,6 +360,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
             BETFNDialogMgt.OpenDialog(BETFNPriceNotifEntry.Count, GettingPriceNotificationsLbl);
             xDocumentNo := '';
             xLocationCode := '';
+            EntryNo := 0;
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
                 // For each Item from Price Notif. Entry create Location as the first level line
@@ -374,6 +375,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     Location.Get(BETFNPriceNotifEntry."Location Code");
                     Rec.Description := Location.Name;
                     Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
+                    OnBeforeInsertLocationLine(Rec, BETFNPriceNotifEntry);
                     Rec.Insert();
                 end;
 
@@ -395,6 +397,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                     if BETFNPriceNotifEntry2.IsEmpty() then
                         Rec.Status := Rec.Status::Completed;
                     Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
+                    OnBeforeInsertPriceMgtLine(Rec, BETFNPriceNotifEntry);
                     Rec.Insert();
                 end;
 
@@ -417,6 +420,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Item.Get(BETFNPriceNotifEntry."Item No.");
                 Rec.Description := Item.Description;
                 Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
+                OnBeforeInsertItemLine(Rec, BETFNPriceNotifEntry);
                 Rec.Insert();
 
                 xDocumentNo := BETFNPriceNotifEntry."Document No.";
@@ -433,8 +437,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     local procedure CreateNewPrintJobsForLoc()
     var
-        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         TempBETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer" temporary;
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
         TempBETFNPriceNotifBuffer.Reset();
         TempBETFNPriceNotifBuffer.DeleteAll();
@@ -475,10 +479,10 @@ page 5407571 "BET FN Price Notif. Worksheet"
         LocationFilter := Location;
     end;
 
-    procedure SetStatusFilter(Status: Enum "BET FN Price Mgt Status")
+    procedure SetStatusFilter(BETFNPriceMgtStatus: Enum "BET FN Price Mgt Status")
     begin
         Filtered := true;
-        StatusFilter := Status;
+        StatusFilter := BETFNPriceMgtStatus;
         CurrPage.Run();
     end;
 
@@ -494,6 +498,21 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetFilterOnBETFNPriceNotifEntry(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertLocationLine(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer" temporary; BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPriceMgtLine(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer" temporary; BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertItemLine(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer" temporary; BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")
     begin
     end;
 }
