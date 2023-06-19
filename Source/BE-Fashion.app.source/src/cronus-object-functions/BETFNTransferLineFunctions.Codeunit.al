@@ -215,6 +215,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         TransferShipmentLine_PT."BET FN VAT Bus Posting Gr Pr" := TransferLine_PT."BET FN VAT Bus Posting Gr Pr";
         TransferShipmentLine_PT."BET FN VAT Prod Posting Group" := TransferLine_PT."BET FN VAT Prod Posting Group";
         TransferShipmentLine_PT."BET FN General Bus Post Gr" := TransferLine_PT."BET FN General Bus Post Gr";
+        TransferShipmentLine_PT."BET FN Item No 2" := TransferLine_PT."BET FN Item No 2";
         // BEDAV CZ 22.04.15
         // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen...
         TransferShipmentLine_PT."BET FN Source Type" := TransferLine_PT."BET FN Source Type";
