@@ -1194,9 +1194,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 PurchLine_LT.Delete()
             else begin
                 PurchLine_LT."BET FN Lot Quantity Base" := QuantBase_L;
-                PurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-                PurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
-                PurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+                // PurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
+                // PurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
+                // PurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
 
                 OnBeforeModifyPurchLineAtDisband(PurchLine_LT);
 
@@ -1240,9 +1240,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 NewPurchLine_LT."BET FN Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
                 NewPurchLine_LT."BET FN Vendor Colour Desc" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
 
-                NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-                NewPurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
-                NewPurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+                // NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
+                // NewPurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
+                // NewPurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
 
                 NewPurchLine_LT."BET FN Brand" := TempOldPurchLine_GT."BET FN Brand";
                 NewPurchLine_LT."BET FN Division" := TempOldPurchLine_GT."BET FN Division";

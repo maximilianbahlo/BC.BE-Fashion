@@ -51,6 +51,7 @@ page 5079330 "BET FN Purchase Line Matrix"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if price lines will be shown.';
                     Caption = 'Show Prices';
+                    Visible = false;
 
                     trigger OnValidate()
                     begin
