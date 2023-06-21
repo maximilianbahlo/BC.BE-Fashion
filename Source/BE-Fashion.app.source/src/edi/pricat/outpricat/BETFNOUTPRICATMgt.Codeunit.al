@@ -650,7 +650,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATHeader_PT.Modify();
     end;
 
-    local procedure CreatePRICATLineFromSalesLine(OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header"; NextLineNo_P: Integer; SalesLine_PT: Record "Sales Line")
+    procedure CreatePRICATLineFromSalesLine(OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header"; NextLineNo_P: Integer; SalesLine_PT: Record "Sales Line")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
