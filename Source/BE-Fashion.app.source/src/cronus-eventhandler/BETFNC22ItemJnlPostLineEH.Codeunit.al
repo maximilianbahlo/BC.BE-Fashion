@@ -35,7 +35,11 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
+        // [consignment] check if consignment application is in place
+        BETFNConsignmentMgt.CheckConsignmentApplication(ItemLedgerEntry);
+
         // [stock-value] VK Lagerwertposten errichten
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
 
@@ -173,6 +177,22 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
             UnitCost := ItemJournalLine."Unit Cost";
             IsHandled := true;
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeRunWithCheck, '', false, false)]
+    local procedure OnBeforeRunWithCheck(var ItemJournalLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; CalledFromInvtPutawayPick: Boolean; CalledFromApplicationWorksheet: Boolean; PostponeReservationHandling: Boolean; var IsHandled: Boolean)
+    var
+        BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
+    begin
+        BETFNConsgtReturnMgt.ClearBufferWithC22Check(ItemJournalLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterPostSplitJnlLine, '', false, false)]
+    local procedure OnAfterPostSplitJnlLine(var ItemJournalLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
+    var
+        BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
+    begin
+        BETFNConsgtReturnMgt.PostShipmentAndReceiveWithC22Check();
     end;
 }
 

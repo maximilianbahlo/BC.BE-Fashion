@@ -1606,6 +1606,24 @@ codeunit 5407705 "BET FN Consignment Mgt"
         end;
     end;
 
+    procedure CheckConsignmentApplication(ItemLedgerEntry: Record "Item Ledger Entry")
+    var
+        EventSubscription: Record "Event Subscription";
+        ConsignmentApplicationNotInPlaceErr: Label 'This way of posting customer returns is not supported by BE-Fashion.';
+    begin
+        // nur Kundenrückgaben Konsi
+        if (ItemLedgerEntry."BET FN Retail Consignment Type" <> ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)") or (ItemLedgerEntry."Entry Type" <> ItemLedgerEntry."Entry Type"::Sale) or (ItemLedgerEntry.Quantity <= 0) then
+            exit;
+
+        EventSubscription.Reset();
+        EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C22ItemJnlPostLineManEH");
+        EventSubscription.SetRange(Active, true);
+        EventSubscription.SetFilter("Active Manual Instances", '<>%1', 0);
+
+        if EventSubscription.IsEmpty() then
+            Error(ConsignmentApplicationNotInPlaceErr);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
