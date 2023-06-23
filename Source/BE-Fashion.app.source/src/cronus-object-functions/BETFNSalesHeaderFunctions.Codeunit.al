@@ -33,6 +33,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // beterna USC 01.02.2018
         FashionSetup_LT.Get();
         SalesHeader_PT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
+        OnAfterInitSalesHeader(SalesHeader_PT);
     end;
 
     procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
@@ -850,6 +851,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShipmentDate(var SalesHeader: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitSalesHeader(var SalesHeader: Record "Sales Header")
     begin
     end;
 }
